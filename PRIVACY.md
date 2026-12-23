@@ -11,6 +11,8 @@ use the app.
   delete it to erase everything.
 - The game log (`Client.txt`), read only if you turn it on, to know your area and level.
 - Path of Building files, read to analyse your build. The app never writes to that folder.
+- The app's own log: one file per day, for 3 days, in `%APPDATA%\Redmark\apt-data\logs`. It never records what
+  you type.
 - The loot filter, written to the game's own folder when you save it.
 - The clipboard, read when you press an item hotkey. The app uses it only if it is item text from the game.
 
@@ -26,10 +28,16 @@ As with any site, each one sees your IP address and the request.
 | `poe.ninja`, `pobb.in`, Maxroll and similar | Only when you paste a build link | The link |
 | `poeprices.info` | Only if you turn on its price prediction (off by default) | The item text |
 | `poe2wiki.net` | Portraits in the story window | The file name |
+| `toolsfera.com` | Only when you send a bug, suggestion or praise through the app | What you wrote and what the window shows |
 | `github.com` | App updates, new game data, project notices and the loot filter base | Nothing about you |
 
 **Trade sign-in** opens the official site in a window. The app never sees your password; the session
 cookie stays in the folder above, as in a browser, and goes only to the official site.
+
+**Reports** (bug, suggestion or praise) go only when you click Send. The window shows everything that goes: app
+version, languages, league and, if you leave it ticked, today's log without your Windows user, account, character,
+e-mails or sessions. The site keeps the log for 30 days and the report for 12 months. To erase one earlier, ask
+through the same form with its code.
 
 **AI** is off by default. If you turn it on, the app runs the command you configured and gives it the item
 or build you asked about. What happens to that text depends on the AI service you chose.

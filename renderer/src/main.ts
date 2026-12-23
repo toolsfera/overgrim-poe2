@@ -10,6 +10,7 @@ import { installSkinWatcher } from "./ext/ui/theme/use-skin"; // [ext]
 import { appLanguage } from "./ext/adapters/ee2-config/app-language"; // [ext]
 import { followGameLanguage } from "./ext/adapters/host/game-language"; // [ext]
 import { installEe2Icons } from "./ext/ui/icons/ee2-icons"; // [ext]
+import { installErrorLog } from "./ext/adapters/host/feedback-client"; // [ext]
 (async function () {
   await initConfig();
   await followGameLanguage(); // [ext]
@@ -36,6 +37,7 @@ import { installEe2Icons } from "./ext/ui/icons/ee2-icons"; // [ext]
   );
 
   const app = createApp(App);
+  installErrorLog(app); // [ext] erro da tela também vai para o log
   app.use(i18nPlugin);
   // [ext] pontinho de "alterado e não salvo" nas páginas de configurações
   app.component("UnsavedDot", UnsavedDot);

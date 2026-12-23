@@ -12,6 +12,8 @@ usa o app.
 - O log do jogo (`Client.txt`), lido só se você ligar, para saber a sua área e o seu nível.
 - Os arquivos do Path of Building, lidos para analisar a build. O app nunca grava
   nessa pasta.
+- O log do próprio app: um arquivo por dia, por 3 dias, em `%APPDATA%\Redmark\apt-data\logs`. Ele nunca guarda o
+  que você digita.
 - O filtro de loot, gravado na pasta do próprio jogo quando você salva.
 - A área de transferência, lida quando você aperta o atalho de item. O app só usa se for texto de item
   do jogo.
@@ -28,10 +30,16 @@ Como em qualquer site, cada um vê o seu endereço IP e o pedido.
 | `poe.ninja`, `pobb.in`, Maxroll e parecidos | Só quando você cola um link de build | O link |
 | `poeprices.info` | Só se você ligar a previsão de preço dele (vem desligada) | O texto do item |
 | `poe2wiki.net` | Retratos na janela de história | O nome do arquivo |
+| `toolsfera.com` | Só quando você envia um bug, sugestão ou elogio pelo app | O que você escreveu e o que a janela mostra |
 | `github.com` | Atualizações do app, dados novos do jogo, avisos do projeto e a base do filtro de loot | Nada sobre você |
 
 **O login do trade** abre o site oficial numa janela. O app nunca vê a sua senha; o cookie da sessão fica
 na pasta acima, como num navegador, e só vai para o site oficial.
+
+**Os relatos** (bug, sugestão ou elogio) só vão quando você clica em Enviar. A janela mostra tudo o que vai: versão do
+app, idiomas, liga e, se você deixar marcado, o log de hoje sem o seu usuário do Windows, conta, personagem, e-mails
+ou sessões. O site guarda o log por 30 dias e o relato por 12 meses. Para apagar antes, peça pelo mesmo formulário
+com o código do relato.
 
 **A IA** vem desligada. Se você ligar, o app roda o comando que você configurou e entrega o item ou a build
 da pergunta. O que acontece com esse texto depende do serviço de IA que você escolheu.

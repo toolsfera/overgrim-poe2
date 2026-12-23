@@ -13,9 +13,18 @@
         <a class="border-b" :href="APP_RELEASES_URL" target="_blank">{{
           t("app.release_notes")
         }}</a>
-        <a class="border-b" :href="APP_ISSUES_URL" target="_blank">{{
+        <button
+          v-if="FEEDBACK_ON"
+          type="button"
+          class="border-b"
+          @click="talking = true"
+        >
+          {{ t("ext.feedback.open") }}
+        </button>
+        <a v-else class="border-b" :href="APP_ISSUES_URL" target="_blank">{{
           t("app.report_bug")
         }}</a>
+        <FeedbackDialog v-if="talking" @close="talking = false" />
       </div>
     </div>
     <div
@@ -66,7 +75,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, computed } from "vue";
+import { defineComponent, computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { Host } from "@/web/background/IPC";
 import { DateTime } from "luxon";
@@ -79,6 +88,8 @@ import {
   UPSTREAM_NAME,
   UPSTREAM_URL,
 } from "@ipc/ext/brand";
+import FeedbackDialog from "@/ext/ui/feedback/FeedbackDialog.vue";
+import { FEEDBACK_ON } from "@/ext/ui/feedback/feedback-open";
 
 function checkForUpdates() {
   Host.sendEvent({
@@ -104,6 +115,7 @@ function fmtTime(millis: number) {
 
 export default defineComponent({
   name: "settings.about",
+  components: { FeedbackDialog }, // [ext]
   inheritAttrs: false,
   setup() {
     const { t } = useI18n();
@@ -164,6 +176,8 @@ export default defineComponent({
       info,
       version: Host.version,
       // [ext]
+      FEEDBACK_ON,
+      talking: ref(false),
       APP_TITLE,
       APP_SITE_URL,
       APP_RELEASES_URL,

@@ -20,6 +20,9 @@ import { openTradeLogin } from "./ext/trade-login/trade-login"; // [ext]
 import { GameDataStore } from "./ext/game-data/store"; // [ext]
 import { InstalledGame } from "./ext/game-data/installed-game"; // [ext]
 import { AppNoticeStore } from "./ext/app-notices/store"; // [ext]
+import { Feedback } from "./ext/feedback/routes"; // [ext]
+import type { LogFiles } from "./ext/feedback/log-files"; // [ext]
+import { FEEDBACK_URL } from "../../ipc/ext/feedback"; // [ext]
 import { APP_NOTICES_URL, GAME_DATA_URL } from "../../ipc/ext/brand"; // [ext]
 
 export const server = createServer();
@@ -167,6 +170,7 @@ server.on("upgrade", (req, socket, head) => {
 export async function startServer(
   appUpdater: AppUpdater,
   logger: Logger,
+  logFiles: LogFiles, // [ext]
 ): Promise<number> {
   const configStore = new ConfigStore(eventPipe);
   await gameData.start(); // [ext]
@@ -201,6 +205,18 @@ export async function startServer(
     openTradeLogin,
     gameData,
     appNotices,
+    feedback: new Feedback({
+      // Em dev só envia para o endereço que quem desenvolve disser.
+      url: inDev ? (process.env.FEEDBACK_DEV_URL ?? null) : FEEDBACK_URL,
+      fetch: globalThis.fetch,
+      logToday: () => logFiles.today(),
+      writeLog: (message) => {
+        logger.write(message);
+      },
+      version: app.getVersion(),
+      portable: !!process.env.PORTABLE_EXECUTABLE_DIR,
+      gameData: () => gameData.status().using.game,
+    }),
     installedGame: new InstalledGame(),
     characterImports: new CharacterImports(
       path.join(app.getPath("userData"), "apt-data", "pob-import.json"),

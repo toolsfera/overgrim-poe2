@@ -9,6 +9,7 @@ import { lootFilterTabsEn } from "../loot-filter/loot-filter-tabs-messages";
 import { endgameEn, leagueMechanicsEn } from "../endgame/endgame-messages";
 import { gameDataEn } from "../game-data/game-data-messages";
 import { appNoticesEn } from "../app-notices/app-notices-messages";
+import { feedbackEn } from "../feedback/feedback-messages";
 import { toolsEn } from "../tools/tools-messages";
 import { checkerEn } from "../build-checker/checker-messages";
 import { floatingEn } from "../floating/floating-messages";
@@ -24,6 +25,7 @@ export const en = {
   tools_new: toolsEn,
   game_data: gameDataEn,
   app_notices: appNoticesEn,
+  feedback: feedbackEn,
   endgame: endgameEn,
   league_mechanics: leagueMechanicsEn,
   upgrade: upgradeEn,

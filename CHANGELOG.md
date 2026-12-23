@@ -26,6 +26,8 @@ e um tour na primeira abertura.
 - Electron 45, Vue 3.5 and other libraries updated to versions without known vulnerabilities.
 - Waystones from the current game version are read again: the game added a Monster Level line to them.
 - Releases come with checksums and a build attestation. New privacy page.
+- The app keeps its log in one file per day, for 3 days, with errors from the windows too and never what you
+  type.
 - Short notices from the project (a known problem, an important version) show up on the panel. They come
   from this repository and follow the same switch as new game data.
 

@@ -7,6 +7,7 @@ import os from "node:os";
 import path from "node:path"; // [ext]
 import { existsSync } from "node:fs"; // [ext]
 import { APP_ID } from "../../ipc/ext/brand"; // [ext]
+import { LogFiles } from "./ext/feedback/log-files"; // [ext]
 import {
   startServer,
   eventPipe,
@@ -88,7 +89,11 @@ let tray: AppTray;
 
   app.on("ready", async () => {
     tray = new AppTray(eventPipe);
-    const logger = new Logger(eventPipe);
+    // [ext]
+    const logFiles = new LogFiles(
+      path.join(app.getPath("userData"), "apt-data", "logs"),
+    );
+    const logger = new Logger(eventPipe, logFiles);
     const gameConfig = new GameConfig(eventPipe, logger);
     const poeWindow = new GameWindow();
     const appUpdater = new AppUpdater(eventPipe);
@@ -186,7 +191,7 @@ let tray: AppTray;
           if (changed) syncBackgroundWork();
         };
         syncBackgroundWork();
-        const port = await startServer(appUpdater, logger);
+        const port = await startServer(appUpdater, logger, logFiles);
         // TODO: move up (currently crashes)
         logger.write(`info ${os.type()} ${os.release} / v${app.getVersion()}`);
         overlay.loadAppPage(port);

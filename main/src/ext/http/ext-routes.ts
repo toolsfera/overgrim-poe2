@@ -70,6 +70,12 @@ import {
   type GameDataStatus,
 } from "../../../../ipc/ext/game-data";
 import { APP_NOTICES_ROUTE } from "../../../../ipc/ext/app-notices";
+import {
+  CLIENT_ERROR_ROUTE,
+  FEEDBACK_LIMITS,
+  FEEDBACK_ROUTE,
+} from "../../../../ipc/ext/feedback";
+import type { Feedback } from "../feedback/routes";
 import type { AppNoticeStore } from "../app-notices/store";
 import type { GameDataStore } from "../game-data/store";
 import type { InstalledGame } from "../game-data/installed-game";
@@ -116,6 +122,8 @@ export interface ExtRoutesDeps {
   /** Dados do jogo que o app troca sem reinstalar, e a versão instalada pelo log. */
   gameData?: GameDataStore;
   installedGame?: InstalledGame;
+  /** Bug, sugestão e elogio, e os erros da tela para o log. */
+  feedback?: Feedback;
   /** Avisos do dono do projeto. */
   appNotices?: AppNoticeStore;
   /** Manda um arquivo para a lixeira (no app, `shell.trashItem`). */
@@ -215,6 +223,39 @@ async function handle(
     if (readAddonSettings(config).autoGameData)
       await deps.appNotices.checkIfDue();
     sendJson(res, 200, deps.appNotices.current());
+    return;
+  }
+  if (url.pathname === FEEDBACK_ROUTE && deps.feedback) {
+    const screen = {
+      character: url.searchParams.get("character") ?? "",
+      appLanguage: url.searchParams.get("lang") ?? "",
+    };
+    if (req.method === "GET") {
+      const config = await deps.loadConfig();
+      sendJson(res, 200, deps.feedback.preview(config, screen));
+      return;
+    }
+    if (req.method === "POST") {
+      const body = await readBody(req, FEEDBACK_LIMITS.body);
+      if (body === null) return;
+      const config = await deps.loadConfig();
+      sendJson(
+        res,
+        200,
+        await deps.feedback.send(config, screen, parseJson(body)),
+      );
+      return;
+    }
+  }
+  if (
+    url.pathname === CLIENT_ERROR_ROUTE &&
+    req.method === "POST" &&
+    deps.feedback
+  ) {
+    const message = parseJson((await readBody(req, 64 * 1024)) ?? "");
+    if (typeof message === "string") deps.feedback.clientError(message);
+    res.statusCode = 204;
+    res.end();
     return;
   }
   if (url.pathname === GAME_FILES_ROUTE && req.method === "GET") {
@@ -603,6 +644,14 @@ function readExtKey(contents: string | null): unknown {
 }
 
 /** Lê o corpo inteiro; `null` se passar do limite (a conexão é encerrada). */
+function parseJson(text: string): unknown {
+  try {
+    return JSON.parse(text) as unknown;
+  } catch {
+    return undefined;
+  }
+}
+
 async function readBody(
   req: IncomingMessage,
   maxBytes: number,

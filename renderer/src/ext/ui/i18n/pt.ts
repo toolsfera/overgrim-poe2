@@ -10,6 +10,7 @@ import { lootFilterTabsPt } from "../loot-filter/loot-filter-tabs-messages";
 import { endgamePt, leagueMechanicsPt } from "../endgame/endgame-messages";
 import { gameDataPt } from "../game-data/game-data-messages";
 import { appNoticesPt } from "../app-notices/app-notices-messages";
+import { feedbackPt } from "../feedback/feedback-messages";
 import { toolsPt } from "../tools/tools-messages";
 import { checkerPt } from "../build-checker/checker-messages";
 import { floatingPt } from "../floating/floating-messages";
@@ -25,6 +26,7 @@ export const pt: ExtMessages = {
   tools_new: toolsPt,
   game_data: gameDataPt,
   app_notices: appNoticesPt,
+  feedback: feedbackPt,
   endgame: endgamePt,
   league_mechanics: leagueMechanicsPt,
   upgrade: upgradePt,
