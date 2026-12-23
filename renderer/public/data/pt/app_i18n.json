@@ -376,6 +376,7 @@
     "client_log_explain": "O arquivo de log Client.txt contém informações de depuração e registros de chat. Ele é usado para detectar mudanças de zona e aumentos de nível do jogador."
   },
   "price_check": {
+    "show_item_check_links": "Mostrar os links do item no price check (wiki, poedb)",
     "name": "Verificação de preços",
     "hotkey": "Modo de auto-ocultação",
     "hotkey_locked": "Abrir sem auto-ocultação",

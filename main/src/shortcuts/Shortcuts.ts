@@ -253,8 +253,17 @@ export class Shortcuts {
 
             const pressPosition = screen.getCursorScreenPoint();
 
+            // [ext] as teclas só saem com a área de transferência já limpa
+            const copy = () => {
+              pressKeysToCopyItemText(
+                entry.keepModKeys
+                  ? entry.shortcut.split(" + ").filter((key) => isModKey(key))
+                  : undefined,
+                this.gameConfig.showModsKey,
+              );
+            };
             this.clipboard
-              .readItemText()
+              .readItemText(copy)
               .then((clipboard) => {
                 this.areaTracker.removeListeners();
                 this.server.sendEventTo("last-active", {
@@ -271,13 +280,6 @@ export class Shortcuts {
                 }
               })
               .catch(() => {});
-
-            pressKeysToCopyItemText(
-              entry.keepModKeys
-                ? entry.shortcut.split(" + ").filter((key) => isModKey(key))
-                : undefined,
-              this.gameConfig.showModsKey,
-            );
           } else if (
             entry.action.type === "ocr-text" &&
             entry.action.target === "heist-gems"

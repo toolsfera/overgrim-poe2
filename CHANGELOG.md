@@ -12,7 +12,8 @@ First public version, built on Exiled Exchange 2 1.0.104.
   launch; the old folder is left alone.
 - The app's internal server only answers the app itself: websites open in a browser can no longer read
   settings or send commands to it.
-- Electron, Vue and other libraries updated to versions without known vulnerabilities.
+- Electron 45, Vue 3.5 and other libraries updated to versions without known vulnerabilities.
+- Waystones from the current game version are read again: the game added a Monster Level line to them.
 - Releases come with checksums and a build attestation. New privacy page.
 
 ### Price check
