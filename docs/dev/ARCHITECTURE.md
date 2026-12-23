@@ -472,7 +472,7 @@ personagem; um chefe abre quando o personagem chega na área dele, um ato quando
 janela também deixa abrir um ato à mão ("Já passei daqui") ou mostrar tudo, e a Campanha agora mostra
 quem tem história na área atual. `namePt` é o nome no jogo em português; as áreas usam os nomes de
 `area-sights.json`. No modo detalhado entram os campos `details` e a lista `places` (um texto por área,
-que abre quando o personagem chega nela). O PoE 1 fica em `poe1.json` (`core/lore/poe1.ts`). Detalhes e o roteiro para completar os textos: [LORE.md](./LORE.md).
+que abre quando o personagem chega nela). O PoE 1 fica em `poe1.json` (`core/lore/poe1.ts`).
 
 ### Busca geral ("Procurar tudo")
 ```
