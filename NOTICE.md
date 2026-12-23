@@ -1,7 +1,13 @@
 # Notices and third-party sources
 
-Redmark is a fork of Exiled Exchange 2, itself a fork of Awakened PoE Trade. The code is under
-the [MIT license](./LICENSE). This file lists the software and data the addon builds on, with their
+Redmark: a Path of Exile 2 overlay. Copyright (C) 2026 Redmark contributors.
+
+This program is free software: you can redistribute it and/or modify it under the terms of the
+[GNU General Public License](./LICENSE) as published by the Free Software Foundation, either version 3
+of the License, or (at your option) any later version. It comes WITHOUT ANY WARRANTY.
+
+Redmark is a fork of Exiled Exchange 2, itself a fork of Awakened PoE Trade. Their code is under the
+[MIT license](./LICENSE-MIT) and stays available under it. This file lists the software and data the addon builds on, with their
 licenses and what each one is used for. The same list is shown in the app (Settings > Addon > About)
 from `renderer/public/ext-data/about/sources.json`.
 

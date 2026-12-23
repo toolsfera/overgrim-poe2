@@ -44,6 +44,11 @@ the game's terms of use.
 For a new window, see [docs/dev/DESIGN.md](./docs/dev/DESIGN.md) (in Portuguese) and reuse the pieces of a
 similar one: `renderer/src/ext/ui/design.test.ts` checks the visual rules. Keep texts short, contrast readable and every control reachable with the keyboard.
 
+## License of your contribution
+
+By sending a pull request you agree to publish it under the project's license, the
+[GPL-3.0-or-later](./LICENSE). You keep your copyright.
+
 ## AI-assisted code
 
 Much of this project was written with AI assistance and contributions made that way are fine here,

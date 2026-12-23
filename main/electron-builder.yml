@@ -2,7 +2,7 @@
 # nem divide userData/config com ele; o updater busca as releases deste repo.
 appId: "com.toolsfera.redmark.poe2"
 productName: "Redmark"
-copyright: "Copyright (c) 2026 Redmark contributors. Based on Exiled Exchange 2 and Awakened PoE Trade (MIT)."
+copyright: "Copyright (c) 2026 Redmark contributors. GPL-3.0-or-later. Based on Exiled Exchange 2 and Awakened PoE Trade (MIT)."
 publish:
   - provider: "github"
     owner: "toolsfera"
@@ -20,6 +20,11 @@ files:
     to: "."
     # [ext] mapas de código só servem para depuração (~6 MB)
     filter: ["**/*", "!**/*.map"]
+# [ext] as licenças vão junto com o app
+extraFiles:
+  - from: ".."
+    to: "licenses"
+    filter: ["LICENSE", "LICENSE-MIT", "NOTICE.md"]
 extraMetadata:
   main: "main.js"
   # [ext] nome do pacote empacotado; o productName define a pasta de userData.

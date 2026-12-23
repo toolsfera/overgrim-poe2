@@ -118,8 +118,10 @@ organizado: [docs/dev](../docs/dev).
 
 ## Licença
 
-[MIT](../LICENSE), como o Exiled Exchange 2 e o Awakened PoE Trade. Você pode usar, mudar, compartilhar e até
-vender, desde que mantenha a licença e os créditos. Vem sem garantia.
+[GPL-3.0-or-later](../LICENSE). Você pode usar, mudar, compartilhar e até vender. Se distribuir a sua
+versão, precisa publicar o código dela na mesma licença e manter os créditos. Vem sem garantia.
+
+As partes que vêm do Exiled Exchange 2 e do Awakened PoE Trade estão na [licença MIT](../LICENSE-MIT).
 
 Se publicar a sua versão, use outro nome e outro ícone, por favor, para ninguém confundir com esta.
 Dados e arte do jogo são da Grinding Gear Games e não entram na licença.
