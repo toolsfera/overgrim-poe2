@@ -5,7 +5,7 @@
  *
  *   node src/ext/dev/devtools/status.mjs            escreve o JSON na saída
  *   node src/ext/dev/devtools/status.mjs --fresh    sem usar o que foi buscado há pouco
- *   node src/ext/dev/devtools/status.mjs --public   sem a parte `local`, para publicar
+ *   node src/ext/dev/devtools/status.mjs --public   sem a parte `local` nem as specs, para publicar
  */
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -252,6 +252,11 @@ function readReport() {
   };
 }
 
+/** O que vai para a branch `status`: as specs são planos internos, mesmo quando existem no disco. */
+export function publicStatus(/** @type {Record<string, unknown>} */ status) {
+  return { ...status, specs: [] };
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const { game, export: exported } = currentManifest();
@@ -268,7 +273,7 @@ async function main() {
   });
   console.log(
     JSON.stringify(
-      args.includes("--public") ? rest : { ...rest, local },
+      args.includes("--public") ? publicStatus(rest) : { ...rest, local },
       null,
       2,
     ),

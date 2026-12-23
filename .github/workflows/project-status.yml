@@ -1,0 +1,47 @@
+# De hora em hora: a situação do projeto (para o painel do site) e os avisos do painel (para o app), na
+# branch `status`. O app e o painel leem do GitHub: nenhum dos dois precisa do outro no ar.
+name: Project Status
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+concurrency: project-status
+
+jobs:
+  publish:
+    # Num repositório privado cada minuto é cobrado: só roda quando alguém pede.
+    if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Collect
+        run: |
+          mkdir "$RUNNER_TEMP/status"
+          node src/ext/dev/devtools/status.mjs --fresh --public > "$RUNNER_TEMP/status/status.json"
+          node src/ext/dev/devtools/publish-notices.mjs "$RUNNER_TEMP/status/notices.json" "$NOTICES_URL"
+        working-directory: ./renderer
+        env:
+          # Opcional: outro endereço para os avisos (variável do repositório).
+          NOTICES_URL: ${{ vars.NOTICES_URL }}
+      # A branch guarda só a última versão: um commit sem histórico, para não crescer.
+      - name: Publish
+        run: |
+          cd "$RUNNER_TEMP/status"
+          git init -q -b status
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Situação em $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" status
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

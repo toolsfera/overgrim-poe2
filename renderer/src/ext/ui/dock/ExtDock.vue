@@ -50,6 +50,7 @@
             <ExtIcon name="external" />
           </button>
         </div>
+        <AppNoticeBar />
         <GameDataNotice />
         <div ref="body" class="ext-dock__body" role="tabpanel" />
       </div>
@@ -85,10 +86,12 @@ import { movingHud } from "../hud/hud-mode";
 import { looseLayout } from "../layout/window-magnet";
 import WindowAdvisor from "../ai/WindowAdvisor.vue";
 import ExtFrame from "../components/ExtFrame.vue";
+import AppNoticeBar from "../app-notices/AppNoticeBar.vue";
+import { watchAppNotices } from "../app-notices/app-notices-store";
 import GameDataNotice from "../game-data/GameDataNotice.vue";
 import { noticeTitle, watchGameData } from "../game-data/game-data-store";
 import { showToast } from "../toast/toast-store";
-import { useExtI18n } from "../i18n";
+import { localize, useExtI18n } from "../i18n";
 import {
   activeDockId,
   dockPanel,
@@ -104,7 +107,7 @@ import { WIDGET_TYPE_ICONS, widgetImage } from "./widget-icons";
 
 /** Painel lateral com uma aba por janela grande aberta; só a aba ativa aparece. */
 const wm = inject<WidgetManager>("wm")!;
-const { t } = useExtI18n();
+const { t, locale } = useExtI18n();
 const { t: tGlobal } = useI18n();
 
 const layout = computed(() => getAddonSettings(AppConfig()).layout);
@@ -126,6 +129,19 @@ const tabs = computed(() => {
       };
     });
 });
+
+watchAppNotices(
+  () => overlayOpenedByHotkey.value,
+  (notice) => {
+    if (tabs.value.length) return;
+    showToast({
+      severity: notice.level === "info" ? "info" : "warn",
+      summary: localize(notice.title, locale.value),
+      detail: localize(notice.text, locale.value),
+      life: 8000,
+    });
+  },
+);
 
 watchGameData(
   () => overlayOpenedByHotkey.value,

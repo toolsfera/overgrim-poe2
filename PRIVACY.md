@@ -26,7 +26,7 @@ As with any site, each one sees your IP address and the request.
 | `poe.ninja`, `pobb.in`, Maxroll and similar | Only when you paste a build link | The link |
 | `poeprices.info` | Only if you turn on its price prediction (off by default) | The item text |
 | `poe2wiki.net` | Portraits in the story window | The file name |
-| `github.com` | App updates, new game data and the loot filter base | Nothing about you |
+| `github.com` | App updates, new game data, project notices and the loot filter base | Nothing about you |
 
 **Trade sign-in** opens the official site in a window. The app never sees your password; the session
 cookie stays in the folder above, as in a browser, and goes only to the official site.

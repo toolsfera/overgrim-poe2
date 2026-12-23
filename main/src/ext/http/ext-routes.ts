@@ -69,6 +69,8 @@ import {
   GAME_DATA_ROUTE,
   type GameDataStatus,
 } from "../../../../ipc/ext/game-data";
+import { APP_NOTICES_ROUTE } from "../../../../ipc/ext/app-notices";
+import type { AppNoticeStore } from "../app-notices/store";
 import type { GameDataStore } from "../game-data/store";
 import type { InstalledGame } from "../game-data/installed-game";
 import {
@@ -114,6 +116,8 @@ export interface ExtRoutesDeps {
   /** Dados do jogo que o app troca sem reinstalar, e a versão instalada pelo log. */
   gameData?: GameDataStore;
   installedGame?: InstalledGame;
+  /** Avisos do dono do projeto. */
+  appNotices?: AppNoticeStore;
   /** Manda um arquivo para a lixeira (no app, `shell.trashItem`). */
   trashItem?: (fullPath: string) => Promise<void>;
   /** Motor de cálculo do PoB instalado, num processo à parte. */
@@ -199,6 +203,18 @@ async function handle(
   if (deps.gameData && url.pathname.startsWith(GAME_DATA_ROUTE)) {
     const status = await gameDataStatus(deps, deps.gameData, url, req.method);
     sendJson(res, status ? 200 : 404, status ?? { error: "not-found" });
+    return;
+  }
+  if (
+    url.pathname === APP_NOTICES_ROUTE &&
+    req.method === "GET" &&
+    deps.appNotices
+  ) {
+    // Mesma chave dos dados do jogo: quem desligou não quer pedido sozinho para o GitHub.
+    const config = readExtKey(await deps.loadConfig());
+    if (readAddonSettings(config).autoGameData)
+      await deps.appNotices.checkIfDue();
+    sendJson(res, 200, deps.appNotices.current());
     return;
   }
   if (url.pathname === GAME_FILES_ROUTE && req.method === "GET") {

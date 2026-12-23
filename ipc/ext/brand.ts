@@ -23,6 +23,14 @@ export const GAME_DATA_URL = `${APP_REPO_URL.replace(
   "https://raw.githubusercontent.com/",
 )}/data`;
 
+/** Os endereços do projeto: os únicos para onde um aviso pode levar. */
+export const PROJECT_URLS = [APP_SITE_URL, APP_REPO_URL];
+/** Os avisos do painel, que o workflow project-status.yml publica na branch `status`. */
+export const APP_NOTICES_URL = GAME_DATA_URL.replace(
+  /\/data$/,
+  "/status/notices.json",
+);
+
 /** Fork do Exiled Exchange 2 (MIT): crédito obrigatório na tela Sobre. */
 export const UPSTREAM_NAME = "Exiled Exchange 2";
 export const UPSTREAM_URL = "https://github.com/Kvan7/exiled-exchange-2";

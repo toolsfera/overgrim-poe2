@@ -1,10 +1,6 @@
 import { WebSocketServer, type WebSocket } from "ws";
 import { type AddressInfo } from "net";
-import {
-  createServer,
-  type IncomingMessage,
-  type ServerResponse,
-} from "http";
+import { createServer, type IncomingMessage, type ServerResponse } from "http";
 import { EventEmitter } from "events";
 import * as fs from "fs";
 import * as path from "path";
@@ -23,7 +19,8 @@ import { CharacterImports } from "./ext/pob-engine/character-import"; // [ext]
 import { openTradeLogin } from "./ext/trade-login/trade-login"; // [ext]
 import { GameDataStore } from "./ext/game-data/store"; // [ext]
 import { InstalledGame } from "./ext/game-data/installed-game"; // [ext]
-import { GAME_DATA_URL } from "../../ipc/ext/brand"; // [ext]
+import { AppNoticeStore } from "./ext/app-notices/store"; // [ext]
+import { APP_NOTICES_URL, GAME_DATA_URL } from "../../ipc/ext/brand"; // [ext]
 
 export const server = createServer();
 const websocketServer = new WebSocketServer({ noServer: true });
@@ -37,6 +34,12 @@ const gameData = new GameDataStore({
     ? path.resolve(__dirname, "../../renderer/public/ext-data")
     : path.join(__dirname, "ext-data"),
   baseUrl: inDev ? null : GAME_DATA_URL,
+  fetch: globalThis.fetch,
+});
+// [ext] avisos que o dono do projeto escreve no painel do site
+const appNotices = new AppNoticeStore({
+  url: inDev ? null : APP_NOTICES_URL,
+  version: app.getVersion(),
   fetch: globalThis.fetch,
 });
 
@@ -197,6 +200,7 @@ export async function startServer(
     },
     openTradeLogin,
     gameData,
+    appNotices,
     installedGame: new InstalledGame(),
     characterImports: new CharacterImports(
       path.join(app.getPath("userData"), "apt-data", "pob-import.json"),

@@ -28,7 +28,7 @@ Como em qualquer site, cada um vê o seu endereço IP e o pedido.
 | `poe.ninja`, `pobb.in`, Maxroll e parecidos | Só quando você cola um link de build | O link |
 | `poeprices.info` | Só se você ligar a previsão de preço dele (vem desligada) | O texto do item |
 | `poe2wiki.net` | Retratos na janela de história | O nome do arquivo |
-| `github.com` | Atualizações do app, dados novos do jogo e a base do filtro de loot | Nada sobre você |
+| `github.com` | Atualizações do app, dados novos do jogo, avisos do projeto e a base do filtro de loot | Nada sobre você |
 
 **O login do trade** abre o site oficial numa janela. O app nunca vê a sua senha; o cookie da sessão fica
 na pasta acima, como num navegador, e só vai para o site oficial.
