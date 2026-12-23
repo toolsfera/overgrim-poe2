@@ -23,9 +23,10 @@ yarn-error.log*
 # Electron-builder output
 /dist_electron
 
-# [ext] só nesta máquina: planos, specs e documentos internos. O que é público fica na raiz e em .github
+# [ext] só nesta máquina: planos, specs e documentos internos. De docs/, só docs/dev é público
 /.specs/
-/docs/
+/docs/*
+!/docs/dev/
 
 *.bin
 

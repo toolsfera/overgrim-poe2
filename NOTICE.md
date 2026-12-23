@@ -18,7 +18,7 @@ quest rewards) and game art are © Grinding Gear Games.
 - A few small game images (item frames, sockets, orbs, in `renderer/public/images`, outside `ext`)
   came with Exiled Exchange 2 and Awakened PoE Trade. They are © Grinding Gear Games.
 - Redmark's own art in `renderer/public/images/ext` (icons, banners, skins, loot filter pictures) and the
-  app icon were generated with AI models running locally in
+  app icon were generated with AI models (FLUX.2), most of them running locally in
   [ComfyUI](https://github.com/comfyanonymous/ComfyUI). The
   window ornaments are SVGs drawn in code, the loot filter's ground is drawn by
   `renderer/src/ext/dev/art/ground-scene.py`, and `main/build/ext-brand/generate.mjs` builds the

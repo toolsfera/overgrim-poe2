@@ -22,7 +22,7 @@ the game's terms of use.
 
 ## Pull requests
 
-1. Addon code lives in
+1. Read [docs/dev/ARCHITECTURE.md](./docs/dev/ARCHITECTURE.md) (in Portuguese). Addon code lives in
    `renderer/src/ext`, `main/src/ext` and `ipc/ext`; files from Exiled Exchange 2 are only touched at
    points marked `// [ext]`. This keeps merging upstream updates easy.
 2. Keep the layers: `ui` → `adapters` → `core`. `core` is plain TypeScript with tests.
@@ -41,8 +41,8 @@ the game's terms of use.
 
 6. Do not commit game screenshots, game art, logos or fonts.
 
-For a new window, reuse the pieces of a similar one: `renderer/src/ext/ui/design.test.ts` checks the
-visual rules. Keep texts short, contrast readable and every control reachable with the keyboard.
+For a new window, see [docs/dev/DESIGN.md](./docs/dev/DESIGN.md) (in Portuguese) and reuse the pieces of a
+similar one: `renderer/src/ext/ui/design.test.ts` checks the visual rules. Keep texts short, contrast readable and every control reachable with the keyboard.
 
 ## AI-assisted code
 

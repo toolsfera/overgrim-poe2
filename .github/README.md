@@ -105,15 +105,20 @@ The full list, with licenses, is in [NOTICE.md](../NOTICE.md) and in the app (Se
 ## Made with AI
 
 Most of the code was written with AI assistance ([Claude Code](https://claude.com/claude-code)), and
-the icons and sounds were generated with AI models running locally. Details in
+the icons and sounds were generated with AI models. Details in
 [AI_POLICY.md](../AI_POLICY.md). Exiled Exchange 2 does not accept AI-made contributions, so this fork
 never sends pull requests there.
 
 ## Contributing
 
 Bug reports and ideas are welcome: [CONTRIBUTING.md](../CONTRIBUTING.md). Security issues:
-[SECURITY.md](../SECURITY.md). To build from source: [DEVELOPING.md](../DEVELOPING.md).
+[SECURITY.md](../SECURITY.md). To build from source: [DEVELOPING.md](../DEVELOPING.md). How the code is
+organized: [docs/dev](../docs/dev) (in Portuguese).
 
 ## License
 
-[MIT](../LICENSE), like Exiled Exchange 2 and Awakened PoE Trade.
+[MIT](../LICENSE), like Exiled Exchange 2 and Awakened PoE Trade. You can use, change, share and even sell
+it, as long as you keep the license and the credits. It comes with no warranty.
+
+If you publish your own version, please give it another name and icon, so nobody takes it for this one.
+Game data and art belong to Grinding Gear Games and are not covered by the license.

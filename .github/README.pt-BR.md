@@ -106,15 +106,20 @@ A lista completa, com as licenças, está em [NOTICE.md](../NOTICE.md) e no app 
 ## Feito com IA
 
 A maior parte do código foi escrita com ajuda de IA ([Claude Code](https://claude.com/claude-code)), e os
-ícones e sons foram gerados com modelos rodando no próprio computador. Detalhes em
+ícones e sons foram gerados com modelos de IA. Detalhes em
 [AI_POLICY.md](../AI_POLICY.md). O Exiled Exchange 2 não aceita contribuição feita com IA, então este fork
 nunca manda pull request para lá.
 
 ## Contribuir
 
 Bugs e ideias são bem-vindos: [CONTRIBUTING.md](../CONTRIBUTING.md). Falhas de segurança:
-[SECURITY.md](../SECURITY.md). Para compilar: [DEVELOPING.md](../DEVELOPING.md).
+[SECURITY.md](../SECURITY.md). Para compilar: [DEVELOPING.md](../DEVELOPING.md). Como o código é
+organizado: [docs/dev](../docs/dev).
 
 ## Licença
 
-[MIT](../LICENSE), como o Exiled Exchange 2 e o Awakened PoE Trade.
+[MIT](../LICENSE), como o Exiled Exchange 2 e o Awakened PoE Trade. Você pode usar, mudar, compartilhar e até
+vender, desde que mantenha a licença e os créditos. Vem sem garantia.
+
+Se publicar a sua versão, use outro nome e outro ícone, por favor, para ninguém confundir com esta.
+Dados e arte do jogo são da Grinding Gear Games e não entram na licença.
