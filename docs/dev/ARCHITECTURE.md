@@ -113,6 +113,7 @@ Lista completa do que tocamos fora de `ext/`. Cada um é marcado com `// [ext]` 
 | `renderer/src/web/overlay/OverlayWindow.vue` | Monta `ext/ui/lookup/ExtOverlayHooks.ts` (sem tela), que abre a "Procurar tudo" no atalho |
 | `renderer/src/web/overlay/widget-registry.ts` | Registra os widgets do build checker (`ext-build-checker`), do ranking de únicos (`ext-unique-ranking`), de essências (`ext-essences`), de presságios (`ext-omens`) de runas, núcleos e ídolos (`ext-augments`) o gerador de busca do jogo (`ext-game-search`) mods por base (`ext-mods-by-base`), bases (`ext-bases`), gemas (`ext-gems`), campanha (`ext-campaign`), campanha ao vivo (`ext-campaign-now`), história (`ext-lore`), a busca geral (`ext-lookup`) e o filtro de loot (`ext-loot-filter`); todos aparecem no menu de widgets |
 | `main/src/server.ts` | `addExtRoutes` (rotas `/ext-api/`) com a janela de login do trade (`openTradeLogin`), o motor do PoB (`PobEngine`) e exclusão desse prefixo do servidor de arquivos estáticos; cache do filtro de loot em `userData/apt-data/loot-filter`; pastas dos sons próprios do filtro (`ext-data/loot-filter/sounds`), copiados para `Redmark/` ao gravar |
+| `main/src/server.ts`, `renderer/src/ext/ui/dock/ExtDock.vue` | Avisos do projeto (`AppNoticeStore`): escritos no painel do site, publicados na branch `status` por `project-status.yml` e lidos do GitHub, como os dados do jogo |
 | `renderer/vite.config.mts` | Proxy de `/ext-api` para o main no modo dev; plugins da aba Desenvolvedor (`ext/dev/devtools/vite-plugin.ts`) |
 | `renderer/ext-dev.html` (arquivo novo) | Entrada só de desenvolvimento para a bancada `ext/dev/`; não entra no build |
 | `main/electron-builder.yml` | Identidade própria (appId, productName, nome do pacote → pasta de userData separada da do EE2), `publish` neste repo e arte do instalador NSIS |
@@ -583,9 +584,8 @@ Pequenos, cada um compilando e com os testes passando. O título diz o que muda 
 - Arte: `node main/build/ext-brand/generate.mjs` (Playwright + Chromium) regenera ícones
   (`.png`, `.ico` com DIB até 64 px e PNG a partir de 128 px, `.icns`) e os BMPs do NSIS
   (`installer-sidebar.bmp` 164×314, `installer-header.bmp` 150×57).
-- Instalador: workflow `Addon Release`. Rodar à mão gera o `.exe` como artefato (teste);
-  tag `v*` publica numa release em rascunho deste repo (a versão da tag = `main/package.json`).
-  Gerar NSIS no Linux exige wine, então o build real roda no runner Windows.
+- Instalador: workflow `Addon Release`, que monta e deixa um rascunho de release. Passo a passo em
+  `DEVELOPING.md`; notas e versão em `renderer/src/ext/dev/release/release.mjs`.
 - Modo dev: pasta de dados própria, `%APPDATA%\Redmark Dev` (`main/src/ext/user-data.ts`).
 
 ## Vitrine 1920×1080

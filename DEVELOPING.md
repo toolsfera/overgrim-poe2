@@ -68,12 +68,22 @@ npm run build
 CSC_NAME="Certificate name in Keychain" npm run package
 ```
 
-# How to release a build
+# How to release a version
 
-1. Bump the version in `main/package.json` (and `npm install` in `main` to update the lock file)
-2. Commit, then create and push the tag: `git tag vX.X.X` and `git push origin vX.X.X`
-3. The `Addon Release` workflow builds the files and creates a draft release
-4. Check the draft and publish it. Never upload a file by hand: see [CODE_SIGNING.md](./CODE_SIGNING.md)
+While you work, write what changed under `## Unreleased` in `CHANGELOG.md`, from the player's point of view.
+
+1. **Close the version**: `node renderer/src/ext/dev/release/release.mjs prepare 0.2.0`. It updates
+   `main/package.json` and gives that name to the open part of the changelog. Commit and push.
+2. **Build it**: on GitHub, Actions > Addon Release > Run workflow. In some minutes there is a draft in
+   Releases with every file and the notes.
+3. **Check and publish**: install it from the draft, play a little, and click *Publish release*.
+   Installed apps update themselves.
+
+Found a problem in the draft? Fix it, push and run the workflow again: the draft is replaced. A published
+version is never rebuilt; release the next number instead. Never upload a file by hand: see
+[CODE_SIGNING.md](./CODE_SIGNING.md).
+
+New game data does not need a release: see `.claude/skills/atualizar-patch/ROTEIRO.md`.
 
 # How to build yourself
 

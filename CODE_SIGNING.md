@@ -23,7 +23,7 @@ below.
 ## How a release is made
 
 - Only [`addon-release.yml`](./.github/workflows/addon-release.yml) builds releases, on GitHub's
-  machines, from a version tag. No file is built or uploaded by hand.
+  machines, from a public commit. No file is built or uploaded by hand.
 - The workflow publishes a draft. The maintainer checks it before making it public.
 
 ## Code signing policy

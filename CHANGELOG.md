@@ -5,7 +5,18 @@ All notable changes to Redmark. The base app changes are in the
 
 ## Unreleased
 
+## 0.1.0
+
 First public version, built on Exiled Exchange 2 1.0.104.
+
+- **Price check** that also says if the item fits your build and what to do with it.
+- **Build checker**: compares your Path of Building with a guide and says what to replace first.
+- **Loot filter**, **endgame** and **league** guides, game search, runes, gems, campaign and more.
+- English and Portuguese, with a tour on the first launch.
+
+**Em português:** primeira versão pública. Price check que diz se o item serve na sua build, verificador
+que compara o seu Path of Building com um guia, filtro de loot, guias de endgame, da liga e da campanha,
+e um tour na primeira abertura.
 
 ### Name, safety and data
 - The app is now called Redmark. Settings from the test versions ("PoE2 Addon") are copied on first
@@ -15,6 +26,8 @@ First public version, built on Exiled Exchange 2 1.0.104.
 - Electron 45, Vue 3.5 and other libraries updated to versions without known vulnerabilities.
 - Waystones from the current game version are read again: the game added a Monster Level line to them.
 - Releases come with checksums and a build attestation. New privacy page.
+- Short notices from the project (a known problem, an important version) show up on the panel. They come
+  from this repository and follow the same switch as new game data.
 
 ### Price check
 - Tier of every mod in words (Weak, Fair, Good, Best), the best tier the item level allows and where the roll landed in the range.

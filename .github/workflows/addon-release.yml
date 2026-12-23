@@ -1,24 +1,36 @@
-# Instalador Windows do addon (NSIS + portable).
-# - Manual (Actions > Addon Release > Run workflow): gera o .exe como artefato do run,
-#   sem publicar nada. Serve para testar o instalador.
-# - Tag v* (ex.: v0.1.0): cria uma release em rascunho com os .exe, os hashes e o atestado de
-#   origem; o electron-updater usa depois de publicada. A versão da tag tem de ser a de
-#   main/package.json.
+# Monta uma versão do Redmark: Actions > Addon Release > Run workflow.
+#
+# Sai um rascunho de release com o instalador, o portátil, os hashes e as notas do CHANGELOG. Só quem
+# mantém o projeto vê. Conferiu? "Publish release": a tag nasce ali, e o app instalado se atualiza.
+# Achou problema? Corrija e rode de novo: o rascunho é trocado. A versão é a de main/package.json.
 name: Addon Release
 
 on:
   workflow_dispatch:
-  push:
-    tags: ["v*"]
+
+concurrency: addon-release
 
 jobs:
   renderer:
     runs-on: ubuntu-latest
+    permissions:
+      # Ver rascunho de release pede escrita, mesmo só para ler.
+      contents: write
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
           node-version: 24
+      # Antes de gastar tempo: uma versão publicada não se refaz, porque quem baixou já a tem.
+      - name: Check the version
+        run: |
+          tag="v$(node -p "require('./main/package.json').version")"
+          if [[ "$(gh release view "$tag" --json isDraft --jq .isDraft 2>/dev/null)" == "false" ]]; then
+            echo "::error::A $tag já foi publicada. Suba a versão: veja DEVELOPING.md."
+            exit 1
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: npm ci
         working-directory: ./renderer
       # Retrato do mercado de únicos (poe.ninja) para o ranking. Se falhar, a
@@ -60,15 +72,6 @@ jobs:
         working-directory: ./main
       - run: npm run build
         working-directory: ./main
-      - name: Check the tag
-        if: startsWith(github.ref, 'refs/tags/v')
-        shell: bash
-        run: |
-          version="v$(node -p "require('./main/package.json').version")"
-          if [[ "$GITHUB_REF_NAME" != "$version" ]]; then
-            echo "::error::A tag é $GITHUB_REF_NAME, mas main/package.json diz $version."
-            exit 1
-          fi
       - name: Package
         working-directory: ./main
         run: npx electron-builder --win -p never
@@ -91,31 +94,21 @@ jobs:
             ./main/dist/latest.yml
             ./main/dist/SHA256SUMS.txt
           retention-days: 14
-      # Rascunho: alguém confere e publica. O app instalado se atualiza pelo latest.yml.
       - name: Draft release
-        if: startsWith(github.ref, 'refs/tags/v')
-        working-directory: ./main/dist
         shell: bash
         run: |
-          {
-            echo "## Checksums (SHA-256)"
-            echo '```'
-            cat SHA256SUMS.txt
-            echo '```'
-            if [[ -n "$VT_KEY" ]]; then
-              echo "## VirusTotal"
-              while read -r hash file; do
-                echo "- [${file#\*}](https://www.virustotal.com/gui/file/$hash)"
-              done < SHA256SUMS.txt
-            fi
-          } > notes.md
-          gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "Redmark ${GITHUB_REF_NAME#v}" \
-            --notes-file notes.md Redmark-PoE2-*.exe Redmark-PoE2-*.exe.blockmap latest.yml SHA256SUMS.txt
+          version="$(node -p "require('./main/package.json').version")"
+          node renderer/src/ext/dev/release/release.mjs notes main/dist/SHA256SUMS.txt > notes.md
+          if [[ "$(gh release view "v$version" --json isDraft --jq .isDraft 2>/dev/null)" == "true" ]]; then
+            gh release delete "v$version" --yes
+          fi
+          cd main/dist
+          gh release create "v$version" --draft --target "$GITHUB_SHA" --title "Redmark $version" \
+            --notes-file ../../notes.md Redmark-PoE2-*.exe Redmark-PoE2-*.exe.blockmap latest.yml SHA256SUMS.txt
         env:
           GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
       - name: VirusTotal
-        if: startsWith(github.ref, 'refs/tags/v') && env.VT_KEY != ''
+        if: env.VT_KEY != ''
         continue-on-error: true
         working-directory: ./main/dist
         shell: bash
