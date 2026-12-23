@@ -70,15 +70,10 @@ CSC_NAME="Certificate name in Keychain" npm run package
 
 # How to release a build
 
-1. Commit all changes
-2. Bump version in `main/package.json`
-3. `npm i` in renderer & main (update `package-lock.json` with new version)
-4. `npm run build` in renderer & main
-5. Stage & commit bumped version
-6. `git push`
-7. `git tag vX.X.X`
-8. `git push origin vX.X.X`
-9. Open release page, create release with tag & title as text of tag & save as draft
+1. Bump the version in `main/package.json` (and `npm install` in `main` to update the lock file)
+2. Commit, then create and push the tag: `git tag vX.X.X` and `git push origin vX.X.X`
+3. The `Addon Release` workflow builds the files and creates a draft release
+4. Check the draft and publish it. Never upload a file by hand: see [CODE_SIGNING.md](./CODE_SIGNING.md)
 
 # How to build yourself
 

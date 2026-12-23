@@ -98,7 +98,7 @@ export interface LayoutSettings {
 
 export const DOCK_WIDTH_LIMITS = { min: 25, max: 95 } as const;
 
-/** Motor de IA opcional: um programa que lê o pedido no stdin e responde no stdout (D6). */
+/** Motor de IA opcional: um programa que lê o pedido no stdin e responde no stdout. */
 export interface AiCommandSettings {
   enabled: boolean;
   /** Executável, ex.: `claude` ou um caminho completo. */
@@ -120,7 +120,7 @@ export interface BuildCheckerSettings {
 export interface PriceCheckSettings {
   /** Mostrar preço rápido e histórico do poe.ninja. */
   showNinjaPrice: boolean;
-  /** Mostrar a estimativa local para raros (D14). */
+  /** Mostrar a estimativa local para raros. */
   showRareEstimate: boolean;
   /** Mostrar a posição de únicos no ranking de mercado e o destino sugerido. */
   showUniqueRank: boolean;

@@ -1,7 +1,7 @@
 // @ts-check
 /**
  * A situação do projeto num JSON: versões, o que pede ação e o que está em andamento.
- * Quem lê: a aba Desenvolvedor (Configurações) e, no futuro, o painel administrativo.
+ * Quem lê: a aba Desenvolvedor (Configurações).
  *
  *   node src/ext/dev/devtools/status.mjs            escreve o JSON na saída
  *   node src/ext/dev/devtools/status.mjs --fresh    sem usar o que foi buscado há pouco
