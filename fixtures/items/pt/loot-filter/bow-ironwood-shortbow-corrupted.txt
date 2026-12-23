@@ -1,0 +1,14 @@
+Classe do Item: Arcos
+Raridade: Normal
+Arco Curto de Pau-ferro
+--------
+Qualidade: +10% (augmented)
+Dano Físico: 20-45
+Chance de Golpe Crítico: 5.00%
+Ataques por Segundo: 1.20
+--------
+Requer: Nível 20, 40 Des
+--------
+Nível do Item: 25
+--------
+Corrompido

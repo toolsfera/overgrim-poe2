@@ -1,0 +1,132 @@
+import { onBeforeUnmount, ref, type Ref } from "vue";
+import type { Anchor } from "@/web/overlay/interfaces";
+import { ownEdges, snapPoint } from "@/web/overlay/widget-snap";
+import {
+  anchorFor,
+  anchorPoint,
+  keepInside,
+} from "../../core/layout/drag-anchor";
+import { OCCUPIED_SELECTOR, type useWindowMagnet } from "./window-magnet";
+
+/** Quanto o mouse anda para virar arrasto: um clique tremido na borda não move nada. */
+const DRAG_START_PX = 4;
+
+/** Os pontos em que cada tipo de janela aceita ficar presa. */
+const HANDLES: Record<string, readonly string[]> = {
+  "center": ["cc"],
+  "corners": ["tl", "tr", "br", "bl"],
+  "top-bottom": ["tl", "tc", "tr", "br", "bc", "bl"],
+};
+const ALL = ["tl", "tc", "tr", "cr", "br", "bc", "bl", "cl", "cc"];
+
+/**
+ * Arrasta a janela inteira, segurando a borda ou qualquer ponto dela no modo de mover. Encaixa nas
+ * outras, na tela e na grade; com Alt fica onde soltar.
+ */
+export function useWidgetDrag(
+  anchor: () => Anchor,
+  handles: () => string | string[] | undefined,
+  el: Ref<HTMLElement | null>,
+  magnet: Pick<
+    ReturnType<typeof useWindowMagnet>,
+    "keepSpot" | "startDrag" | "endDrag"
+  >,
+) {
+  const dragging = ref(false);
+  /** Linhas-guia enquanto ela está encaixada na borda de outra. */
+  const guides = ref<{ x?: number; y?: number }>({});
+  const screen = () => ({
+    width: window.innerWidth,
+    height: window.innerHeight,
+  });
+  function allowed(): readonly string[] {
+    const own = handles();
+    if (Array.isArray(own)) return own;
+    return HANDLES[own ?? ""] ?? ALL;
+  }
+  let stop: (() => void) | undefined;
+
+  function start(e: MouseEvent) {
+    const from = el.value?.getBoundingClientRect();
+    if (e.button !== 0 || !from?.width) return;
+    e.preventDefault();
+    stop?.();
+    // Fração, e não px: sem o aperto do ímã, a janela pode mudar de tamanho ao sair do lugar.
+    const grab = {
+      x: (e.clientX - from.left) / from.width,
+      y: (e.clientY - from.top) / from.height,
+    };
+    const { clientX, clientY } = e;
+
+    function move(ev: MouseEvent) {
+      const walked = Math.hypot(ev.clientX - clientX, ev.clientY - clientY);
+      if (!dragging.value) {
+        if (walked < DRAG_START_PX) return;
+        magnet.keepSpot();
+        magnet.startDrag();
+        dragging.value = true;
+      }
+      const own = el.value?.getBoundingClientRect();
+      if (!own) return;
+      const target = anchor();
+      const size = screen();
+      let corner = keepInside(
+        {
+          x: ev.clientX - grab.x * own.width,
+          y: ev.clientY - grab.y * own.height,
+        },
+        own,
+        size,
+      );
+      guides.value = {};
+      if (!ev.altKey) {
+        const point = anchorPoint(target.pos, corner, own);
+        const others = [...document.querySelectorAll(OCCUPIED_SELECTOR)]
+          .filter((other) => other !== el.value)
+          .map((other) => other.getBoundingClientRect())
+          .filter((r) => r.width > 0 && r.height > 0);
+        const snapped = snapPoint(
+          point,
+          others,
+          size,
+          ownEdges(target.pos, own),
+        );
+        guides.value = { x: snapped.guideX, y: snapped.guideY };
+        corner = keepInside(
+          {
+            x: corner.x + snapped.x - point.x,
+            y: corner.y + snapped.y - point.y,
+          },
+          own,
+          size,
+        );
+      }
+      const point = anchorPoint(target.pos, corner, own);
+      target.x = (point.x / size.width) * 100;
+      target.y = (point.y / size.height) * 100;
+    }
+    function end(ev: MouseEvent) {
+      stop?.();
+      if (!dragging.value) return;
+      dragging.value = false;
+      const own = el.value?.getBoundingClientRect();
+      if (own)
+        Object.assign(
+          anchor(),
+          anchorFor({ x: own.left, y: own.top }, own, screen(), allowed()),
+        );
+      magnet.endDrag(ev.altKey);
+    }
+    stop = () => {
+      document.removeEventListener("mousemove", move);
+      document.removeEventListener("mouseup", end);
+      guides.value = {};
+      stop = undefined;
+    };
+    document.addEventListener("mousemove", move);
+    document.addEventListener("mouseup", end);
+  }
+  onBeforeUnmount(() => stop?.());
+
+  return { dragging, guides, start };
+}

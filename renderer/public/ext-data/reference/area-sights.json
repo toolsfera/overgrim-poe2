@@ -1,0 +1,3853 @@
+{
+ "source": {
+  "from": "poe2db (páginas de área); dados do jogo © Grinding Gear Games",
+  "generatedAt": "2026-12-22T16:47:02.958Z"
+ },
+ "areas": {
+  "G1_town": {
+   "name": {
+    "en": "Clearfell Encampment",
+    "pt": "Acampamento Clearfell"
+   },
+   "sights": []
+  },
+  "G1_1": {
+   "name": {
+    "en": "The Riverbank",
+    "pt": "Margem do Rio"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "The Bloated Miller",
+      "pt": "O Moleiro Inchado"
+     },
+     "hint": {
+      "en": "intermittent growls echo along the Riverbank, but there is a distant, rythmic sawing of wood underneath it all...",
+      "pt": "Grunhidos intermitentes ecoam pelas margens do rio, mas, ao fundo, ouve-se o som rítmico e distante de madeira serrada..."
+     }
+    }
+   ]
+  },
+  "G1_2": {
+   "name": {
+    "en": "Clearfell",
+    "pt": "Clearfell"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Beira of the Rotten Pack",
+      "pt": "Beira da Matilha Podre"
+     },
+     "hint": {
+      "en": "a chanting that echoes through Clearfell preceding chilling howls...",
+      "pt": "Um cântico ecoa por Clearfell, precedido por uivos arrepiantes..."
+     },
+     "reward": "G1_2:Beira"
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Mysterious Campsite",
+      "pt": "Acampamento Misterioso"
+     },
+     "hint": {
+      "en": "whispers of an Ogham scouting party slain by a rogue, their supplies left untouched...",
+      "pt": "Rumores sobre um grupo de reconhecimento de Ogham massacrado por um renegado, cujos mantimentos permaneceram intactos..."
+     }
+    }
+   ]
+  },
+  "G1_3": {
+   "name": {
+    "en": "Mud Burrow",
+    "pt": "Buraco de Lama"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "The Devourer",
+      "pt": "O Devorador"
+     },
+     "hint": {
+      "en": "dirt shifts and murmurs beneath your feet as your move through Clearfell...",
+      "pt": "A terra se move e murmura sob seus pés enquanto você atravessa Clearfell..."
+     }
+    }
+   ]
+  },
+  "G1_4": {
+   "name": {
+    "en": "The Grelwood",
+    "pt": "Grelwood"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "The Brambleghast",
+      "pt": "O Sarça-espectral"
+     },
+     "hint": {
+      "en": "some swear they have seen the purple bramble that grows throughout the wood move on its own...",
+      "pt": "Alguns juram ter visto a sarça roxa que cresce pela floresta se mover sozinha..."
+     }
+    },
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "The Tree of Souls",
+      "pt": "A Árvore das Almas"
+     },
+     "hint": {
+      "en": "Una mentioned a curious entity out in these woods...",
+      "pt": "Una mencionou uma entidade curiosa por essas matas..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Witch Hut",
+      "pt": "Cabana da Bruxa"
+     },
+     "hint": {
+      "en": "the local witch has not been heard from in weeks...",
+      "pt": "A bruxa daqui não é vista há semanas..."
+     }
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Areagne, Forgotten Witch",
+      "pt": "Areagne, a Bruxa Esquecida"
+     },
+     "hint": {
+      "en": "they haven't been seen in a long time...",
+      "pt": "Não são vistos há muito tempo..."
+     }
+    },
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "Dead Courier",
+      "pt": "Mensageiro Morto"
+     },
+     "hint": {
+      "en": "a fallen soldier, wearing the Count's livery...",
+      "pt": "Um soldado abatido vestindo a libré do conde..."
+     }
+    }
+   ]
+  },
+  "G1_5": {
+   "name": {
+    "en": "The Red Vale",
+    "pt": "O Vale Vermelho"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "The Rust King",
+      "pt": "O Rei da Ferrugem"
+     },
+     "hint": {
+      "en": "weapons and armour still twist and move sometimes. Rumours say a towering construct can form from them...",
+      "pt": "Armas e armaduras, às vezes, ainda se retorcem e se movem. Dizem que um construto imponente pode se formar a partir delas..."
+     }
+    },
+    {
+     "kind": "camp",
+     "name": {
+      "en": "Tarnished Skeletons",
+      "pt": "Esqueletos Manchados"
+     },
+     "hint": {
+      "en": "skeletons overwhelm the living men...",
+      "pt": "Esqueletos sobrepujam os homens vivos..."
+     }
+    }
+   ]
+  },
+  "G1_6": {
+   "name": {
+    "en": "The Grim Tangle",
+    "pt": "O Emaranhado Cruel"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Ervig, the Rotten Druid",
+      "pt": "Ervig, o Druida Apodrecido"
+     },
+     "hint": {
+      "en": "the fungus in the twisting vines has a master some say...",
+      "pt": "Alguns dizem que o fungo nas videiras retorcidas tem um mestre..."
+     }
+    },
+    {
+     "kind": "rune",
+     "name": {
+      "en": "Decrepit Runestones",
+      "pt": "Pedras Rúnicas Decrépitas"
+     },
+     "hint": {
+      "en": "ancient slabs, swallowed by the earth...",
+      "pt": "Chapas antigas engolidas pela terra..."
+     }
+    }
+   ]
+  },
+  "G1_7": {
+   "name": {
+    "en": "Cemetery of the Eternals",
+    "pt": "O Cemitério dos Eternos"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Lachlann of Endless Lament",
+      "pt": "Lachlann do Lamento Eterno"
+     },
+     "hint": {
+      "en": "driven by madness, twisted by sadness. A danger lurks in the Cemetery of the Eternals...",
+      "pt": "Impulsionado pela loucura, desvirtuado pela tristeza. Um perigo espreita no Cemitério dos Eternos..."
+     },
+     "lastWords": [
+      "Together... at last...",
+      "Finalmente... juntos..."
+     ]
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Ancient Ruin",
+      "pt": "Ruína Antiga"
+     },
+     "hint": {
+      "en": "someone in camp let it slip that there may be jewellery left in the graves here...",
+      "pt": "Alguém no acampamento deixou escapar que pode haver pedrarias deixadas nas sepulturas daqui..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Knight's Grave",
+      "pt": "Túmulo do Cavaleiro"
+     },
+     "hint": {
+      "en": "what is a knight without his sword...",
+      "pt": "O que seria de um cavaleiro sem sua espada..."
+     }
+    }
+   ]
+  },
+  "G1_8": {
+   "name": {
+    "en": "Mausoleum of the Praetor",
+    "pt": "Mausoléu do Pretor"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Draven, the Eternal Praetor",
+      "pt": "Draven, o Pretor Eterno"
+     },
+     "hint": {
+      "en": "a tyrant buried long ago. There is talk he doesn't sleep deeply...",
+      "pt": "Um tirano enterrado há tempos. Dizem que ele não dorme profundamente..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Forgotten Riches",
+      "pt": "Riquezas Esquecidas"
+     },
+     "hint": {
+      "en": "someone let slip that the original plans for the Mausoleum had a hidden room. Although the plans themselves are long lost to time...",
+      "pt": "Alguém deixou escapar que as plantas originais do mausoléu incluíam uma sala secreta. No entanto, as próprias plantas se perderam no tempo..."
+     }
+    },
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Rite of Blood",
+      "pt": "Rito de Sangue"
+     },
+     "hint": {
+      "en": "a long-lost artefact of the Empire...",
+      "pt": "Um artefato do Império há muito perdido..."
+     }
+    }
+   ]
+  },
+  "G1_9": {
+   "name": {
+    "en": "Tomb of the Consort",
+    "pt": "A Tumba da Consorte"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Asinia, the Praetor's Consort",
+      "pt": "Asinia, a Consorte do Pretor"
+     },
+     "hint": {
+      "en": "though tales of her are fewer than Draven, those you have heard sound just as deadly...",
+      "pt": "Embora haja menos histórias sobre ela do que sobre Draven, as que você ouviu soam igualmente mortais..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Embattled Trove",
+      "pt": "Tesouro Disputado"
+     },
+     "hint": {
+      "en": "a spirit bound to a chest. You've been told it won't give up the contents so easily...",
+      "pt": "Um espírito preso a um baú. Disseram que ele não entregaria o conteúdo facilmente..."
+     }
+    }
+   ]
+  },
+  "G1_11": {
+   "name": {
+    "en": "Hunting Grounds",
+    "pt": "Campos de Caça"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "The Crowbell",
+      "pt": "O Sinorvo"
+     },
+     "hint": {
+      "en": "human or beast? Those who fled the Hunting Grounds say there is something that blurs the lines there...",
+      "pt": "Humano ou monstro? Aqueles que fugiram dos Campos de Caça dizem que há algo ali que torna as coisas indefinidas..."
+     },
+     "reward": "G1_11:Crowbell"
+    },
+    {
+     "kind": "ritual",
+     "name": {
+      "en": "Ritual Altar",
+      "pt": "Altar Ritualístico"
+     },
+     "hint": {
+      "en": "a strange altar of wood was spotted among the rolling green grass...",
+      "pt": "Um estranho altar de madeira foi avistado na relva verde ondulante..."
+     }
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Dryadic Ritual",
+      "pt": "Ritual das Dríades"
+     },
+     "hint": {
+      "en": "rumours speak of an ancient circle of stones in the Hunting Grounds...",
+      "pt": "Há rumores de um antigo círculo de pedras nos Campos de Caça..."
+     }
+    },
+    {
+     "kind": "rune",
+     "name": {
+      "en": "Wild Runestones",
+      "pt": "Pedras Rúnicas Selvagens"
+     },
+     "hint": {
+      "en": "one ritual among many on the grounds...",
+      "pt": "Um ritual entre muitos no local..."
+     }
+    }
+   ]
+  },
+  "G1_12": {
+   "name": {
+    "en": "Freythorn",
+    "pt": "Freythorn"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "The King in the Mists",
+      "pt": "O Rei nas Brumas"
+     },
+     "hint": {
+      "en": "the whispering voices. Too many voices! They all lead here...",
+      "pt": "As vozes sussurrantes... Muitas vozes! Todas levam para cá..."
+     },
+     "reward": "G1_12:King In The Mists",
+     "lastWords": [
+      "So long as you know me, I will always exist...",
+      "Enquanto você me conhecer, eu sempre existirei...",
+      "Why do you hate us for wanting to exist?",
+      "Por que você nos odeia por querermos existir?",
+      "This is not the end...",
+      "Esse não é o fim...",
+      "Hahahaha! Your path will always lead back to me...",
+      "Hahahaha! Seu destino é sempre voltar para mim..."
+     ]
+    }
+   ]
+  },
+  "G1_13_1": {
+   "name": {
+    "en": "Ogham Farmlands",
+    "pt": "Glebas de Ogham"
+   },
+   "sights": [
+    {
+     "kind": "gift",
+     "name": {
+      "en": "Una's Hut",
+      "pt": "Cabana de Una"
+     },
+     "hint": {
+      "en": "a treasured possession left behind. The same tale as too many others...",
+      "pt": "Um precioso pertence abandonado. A mesma história de tantos outros..."
+     },
+     "reward": "G1_13_1:Una's Lute"
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Crop Circle",
+      "pt": "Agroglifos"
+     },
+     "hint": {
+      "en": "the farmers forced to leave their fields say a great evil had flattened the fields...",
+      "pt": "Os fazendeiros forçados a abandonar suas propriedades dizem que um grande mal nivelou os campos..."
+     }
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "The Winter Henge",
+      "pt": "O Henge do Inverno"
+     },
+     "hint": {
+      "en": "a trail of prints, outlined in rime...",
+      "pt": "Um rastro de pegadas contornado por geada..."
+     }
+    },
+    {
+     "kind": "rune",
+     "name": {
+      "en": "Bared Runestones",
+      "pt": "Pedras Rúnicas Expostas"
+     },
+     "hint": {
+      "en": "the abandoned crops here hold secrets...",
+      "pt": "Essas plantações abandonadas guardam segredos..."
+     }
+    }
+   ]
+  },
+  "G1_13_2": {
+   "name": {
+    "en": "Ogham Village",
+    "pt": "Vilarejo de Ogham"
+   },
+   "sights": [
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "Renly's Workshop",
+      "pt": "Oficina do Renly"
+     },
+     "hint": {
+      "en": "the tools of a great craftsman, abandoned and unused...",
+      "pt": "As ferramentas abandonadas e inutilizadas de um grande artesão..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Blacksmith Chest",
+      "pt": "Baú do Ferreiro"
+     },
+     "hint": {
+      "en": "Iron dreams beneath its lid, yearning for purpose once more.",
+      "pt": "O ferro sonha sob sua tampa, ansiando novamente por um propósito."
+     }
+    },
+    {
+     "kind": "boss",
+     "name": {
+      "en": "The Executioner",
+      "pt": "O Carrasco"
+     },
+     "hint": {
+      "en": "screams echo through the village. They come from the direction of the castle...",
+      "pt": "Gritos ecoam pelo vilarejo. Eles vêm da direção do castelo..."
+     }
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Yseld, the Burning Sister",
+      "pt": "Yseld, a Irmã Ardente"
+     },
+     "hint": {
+      "en": "vengeance rises from smoke and ash...",
+      "pt": "A vingança surge da fumaça e das cinzas..."
+     },
+     "speakers": [
+      "Yseld, the Raging Pyre"
+     ]
+    }
+   ]
+  },
+  "G1_14": {
+   "name": {
+    "en": "The Manor Ramparts",
+    "pt": "As Muralhas da Mansão"
+   },
+   "sights": [
+    {
+     "kind": "chest",
+     "name": {
+      "en": "The Gallows",
+      "pt": "O Cadafalso"
+     },
+     "hint": {
+      "en": "those who managed to reach Clearfell say not all were so lucky...",
+      "pt": "Aqueles que conseguiram chegar a Clearfell dizem que nem todos tiveram a mesma sorte..."
+     }
+    }
+   ]
+  },
+  "G1_10": {
+   "name": {
+    "en": "Root Hollow",
+    "pt": "Raiz Oca"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "The Hooded One's Request",
+      "pt": "O Pedido do Encapuzado"
+     },
+     "hint": {
+      "en": "a lurking boil, filled with evil, that needs lanced...",
+      "pt": "Uma ferida à espreita, cheia de maldade, que precisa ser drenada..."
+     }
+    }
+   ]
+  },
+  "G1_15": {
+   "name": {
+    "en": "Ogham Manor",
+    "pt": "Mansão de Ogham"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Candlemass, the Living Rite",
+      "pt": "Candelário, o Ritual Vivo"
+     },
+     "hint": {
+      "en": "servants who once worked in the manor tell of a statue in the church that would turn to look at you...",
+      "pt": "Servos que trabalhavam na mansão falam de uma estátua na igreja que se virava para te olhar..."
+     },
+     "reward": "G1_15:Candlemass"
+    },
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Count Geonor",
+      "pt": "Conde Geonor"
+     },
+     "hint": {
+      "en": "behind all this terror. The stories told of his madness are uncountable...",
+      "pt": "por trás de todo esse terror. As histórias contadas sobre sua loucura são inúmeras..."
+     }
+    }
+   ]
+  },
+  "G2_town": {
+   "name": {
+    "en": "The Ardura Caravan",
+    "pt": "A Caravana Ardura"
+   },
+   "sights": []
+  },
+  "G2_1": {
+   "name": {
+    "en": "Vastiri Outskirts",
+    "pt": "Arredores de Vastiri"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Rathbreaker",
+      "pt": "Rompe-fortes"
+     },
+     "hint": {
+      "en": "howls echo across the barrens...",
+      "pt": "Uivos ecoam pelos ermos..."
+     }
+    }
+   ]
+  },
+  "G2_10_1": {
+   "name": {
+    "en": "Mawdun Quarry",
+    "pt": "Pedreira Mawdun"
+   },
+   "sights": [
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Tinker's Tools",
+      "pt": "Ferramentas do Faz-tudo"
+     },
+     "hint": {
+      "en": "a region known for craftsmen of all trades...",
+      "pt": "Uma região conhecida por artesãos de todos os ofícios..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Faridun War Cache",
+      "pt": "Suprimentos de Guerra Faridun"
+     },
+     "hint": {
+      "en": "War does not die. It waits, patient in the dark",
+      "pt": "A guerra não termina. No escuro, ela espera paciente."
+     }
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Rashida, the Punisher",
+      "pt": "Rashida, a Justiceira"
+     },
+     "hint": {
+      "en": "massive creatures cower beneath her whip...",
+      "pt": "Criaturas imensas se encolhem sob o seu chicote..."
+     },
+     "speakers": [
+      "Rashida, the Beast Driver",
+      "Rashida, o Condutor de Feras"
+     ]
+    }
+   ]
+  },
+  "G2_10_2": {
+   "name": {
+    "en": "Mawdun Mine",
+    "pt": "Mina Mawdun"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Rudja, Dread Engineer",
+      "pt": "Rudja, Engenheira Pavorosa"
+     },
+     "hint": {
+      "en": "driven totally insane, and fell in love with fire...",
+      "pt": "Completamente enlouquecida, e apaixonou-se pelo fogo..."
+     }
+    },
+    {
+     "kind": "crystal",
+     "name": {
+      "en": "Essence",
+      "pt": "Essência"
+     },
+     "hint": {
+      "en": "Foes trapped in crystal, unlike any in the mine...",
+      "pt": "Inimigos presos em cristal, diferentes de todos os outros da mina..."
+     }
+    },
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "Entombed Acolyte",
+      "pt": "Acólito Sepultado"
+     },
+     "hint": {
+      "en": "explosives are set near suspicious stone...",
+      "pt": "Explosivos são colocados perto de uma pedra suspeita..."
+     }
+    }
+   ]
+  },
+  "G2_2": {
+   "name": {
+    "en": "Traitor's Passage",
+    "pt": "Estreito da Traidora"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Balbala, the Traitor",
+      "pt": "Balbala, a Traidora"
+     },
+     "hint": {
+      "en": "the tale-women claim the traitor was bound here...",
+      "pt": "As contadoras de histórias afirmam que a traidora foi aprisionada aqui..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Bell Chest",
+      "pt": "Baú-sino"
+     },
+     "hint": {
+      "en": "The ancient bell chest chimes, whispering echoes of forgotten times.",
+      "pt": "O antigo baú-sino ressoa, sussurrando ecos de tempos esquecidos."
+     }
+    }
+   ]
+  },
+  "G2_3": {
+   "name": {
+    "en": "The Halani Gates",
+    "pt": "Os Portões Halani"
+   },
+   "sights": [
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Forward Command Tents",
+      "pt": "Barracas de Comando Avançado"
+     },
+     "hint": {
+      "en": "the bodies of the Gates' dekharas have been raised on spikes...",
+      "pt": "Os corpos das dekharas dos Portões foram suspensos em estacas..."
+     }
+    },
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Jamanra, the Risen King",
+      "pt": "Jamanra, o Rei Renascido"
+     },
+     "hint": {
+      "en": "claims that the Faridun hero himself led the assault...",
+      "pt": "Há relatos de que o próprio herói faridun liderou o ataque..."
+     }
+    }
+   ]
+  },
+  "G2_4_1": {
+   "name": {
+    "en": "Keth",
+    "pt": "Keth"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Kabala, Constrictor Queen",
+      "pt": "Kabala, Rainha Constritora"
+     },
+     "hint": {
+      "en": "whispers that Kabala has returned to Keth...",
+      "pt": "Há rumores de que Kabala retornou a Keth..."
+     },
+     "reward": "G2_4_1:Kabala"
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Abandoned Shrine",
+      "pt": "Altar Abandonado"
+     },
+     "hint": {
+      "en": "untouched by mortals for centuries at the least...",
+      "pt": "Intocado por mortais por, no mínimo, séculos..."
+     }
+    },
+    {
+     "kind": "camp",
+     "name": {
+      "en": "Imperilled Merchant",
+      "pt": "Comerciante em Perigo"
+     },
+     "hint": {
+      "en": "a stranded salesman calls out for aid...",
+      "pt": "Um vendedor em apuros clama por ajuda..."
+     }
+    },
+    {
+     "kind": "rune",
+     "name": {
+      "en": "Emerging Arm",
+      "pt": "Braço Emergente"
+     },
+     "hint": {
+      "en": "its left arm would rise from the sands...",
+      "pt": "Seu braço esquerdo emergia da areia..."
+     }
+    }
+   ]
+  },
+  "G2_5_1": {
+   "name": {
+    "en": "Mastodon Badlands",
+    "pt": "Sertão dos Mastodontes"
+   },
+   "sights": [
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Shrine of Bones",
+      "pt": "Altar dos Ossos"
+     },
+     "hint": {
+      "en": "the Lost Men collect many things...",
+      "pt": "Os perdidos coletam muitas coisas..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Abyss",
+      "pt": "Abismo"
+     },
+     "hint": {
+      "en": "What unholy madness is this?",
+      "pt": "Que loucura sacrílega é essa?"
+     }
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Og, the Mangler",
+      "pt": "Og, o Esquartejador"
+     },
+     "hint": {
+      "en": "among the Lost Men, he stands tall...",
+      "pt": "Entre os perdidos, ele se ergue imponente..."
+     }
+    }
+   ]
+  },
+  "G2_6": {
+   "name": {
+    "en": "Valley of the Titans",
+    "pt": "Vale dos Titãs"
+   },
+   "sights": [
+    {
+     "kind": "gift",
+     "name": {
+      "en": "Medallion",
+      "pt": "Medalhão"
+     },
+     "hint": {
+      "en": "where the Third Pact was forged...",
+      "pt": "Onde o Terceiro Pacto foi selado..."
+     },
+     "reward": "G2_6:Medallion"
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Abyss",
+      "pt": "Abismo"
+     },
+     "hint": {
+      "en": "They dare enter spaces sacred to their ancient enemy.",
+      "pt": "Eles ousam entrar em espaços sagrados ao seu antigo inimigo."
+     }
+    },
+    {
+     "kind": "crystal",
+     "name": {
+      "en": "Essence",
+      "pt": "Essência"
+     },
+     "hint": {
+      "en": "Newly formed crystals hold captive ancient power...",
+      "pt": "Cristais recém-formados guardam um poder ancestral..."
+     }
+    }
+   ]
+  },
+  "G2_4_2": {
+   "name": {
+    "en": "The Lost City",
+    "pt": "A Cidade Perdida"
+   },
+   "sights": [
+    {
+     "kind": "rare",
+     "name": {
+      "en": "The Galleria",
+      "pt": "A Galeria"
+     },
+     "hint": {
+      "en": "where one could once see wonders...",
+      "pt": "Onde antes se podia ver maravilhas..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Golden Tomb",
+      "pt": "Tumba de Ouro"
+     },
+     "hint": {
+      "en": "if you're fool enough to try...",
+      "pt": "se você for tolo o suficiente para tentar..."
+     }
+    }
+   ]
+  },
+  "G2_5_2": {
+   "name": {
+    "en": "The Bone Pits",
+    "pt": "Os Fossos de Ossos"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Ekbab, Ancient Steed",
+      "pt": "Ekbab, Corcel Ancestral"
+     },
+     "hint": {
+      "en": "truly the same Mastodon of legend?...",
+      "pt": "Seria realmente o mesmo mastodonte da lenda...?"
+     }
+    },
+    {
+     "kind": "rune",
+     "name": {
+      "en": "Preserved Witness",
+      "pt": "Testemunha Preservada"
+     },
+     "hint": {
+      "en": "its head would keep watch over the deathless...",
+      "pt": "Sua cabeça vigiava os imortais..."
+     }
+    }
+   ]
+  },
+  "G2_7": {
+   "name": {
+    "en": "The Titan Grotto",
+    "pt": "A Gruta do Titã"
+   },
+   "sights": [
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Titans' Treasure",
+      "pt": "Tesouro do Titã"
+     },
+     "hint": {
+      "en": "ancient relics forged in primordial fire...",
+      "pt": "Relíquias antigas forjadas no fogo primordial..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "The Titan's Fall",
+      "pt": "A Queda do Titã"
+     },
+     "hint": {
+      "en": "Only the echo remains, carved in stone and silence.",
+      "pt": "Resta apenas o eco, esculpido em pedra e silêncio."
+     }
+    },
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Zalmarath, the Colossus",
+      "pt": "Zalmarath, o Colosso"
+     },
+     "hint": {
+      "en": "a champion, sent for the Rite of Flame...",
+      "pt": "Um campeão enviado para o Ritual da Chama..."
+     }
+    }
+   ]
+  },
+  "G2_13": {
+   "name": {
+    "en": "Trial of the Sekhemas",
+    "pt": "Provação das Sekhemas"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Trial of Ascendancy",
+      "pt": "Provação de Ascendência"
+     },
+     "hint": {
+      "en": "choose your path...",
+      "pt": "Escolha seu caminho..."
+     }
+    }
+   ]
+  },
+  "G2_4_3": {
+   "name": {
+    "en": "Buried Shrines",
+    "pt": "Santuários Enterrados"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Azarian, the Forsaken Son",
+      "pt": "Azarian, o Filho Esquecido"
+     },
+     "hint": {
+      "en": "Jamanra was not the only one brought back by Corruption...",
+      "pt": "Jamanra não foi o único trazido de volta pela corrupção..."
+     },
+     "lastWords": [
+      "She didn't... want me...",
+      "Ela não... me quis..."
+     ]
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Guarded Sarcophagus",
+      "pt": "Sarcófago Protegido"
+     },
+     "hint": {
+      "en": "tombs were rarely left unprotected...",
+      "pt": "Os túmulos raramente eram deixados sem proteção..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Elemental Offering",
+      "pt": "Oferenda Elemental"
+     },
+     "hint": {
+      "en": "the gods are kind to those who choose...",
+      "pt": "Os deuses são bons com aqueles que escolhem..."
+     }
+    }
+   ]
+  },
+  "G2_8": {
+   "name": {
+    "en": "Deshar",
+    "pt": "Deshar"
+   },
+   "sights": [
+    {
+     "kind": "gift",
+     "name": {
+      "en": "Final Letter",
+      "pt": "Carta de Despedida"
+     },
+     "hint": {
+      "en": "a dekhara departed for Deshar in the dead of night...",
+      "pt": "Uma dekhara partiu para Deshar na calada da noite..."
+     },
+     "reward": "G2_8:The Final Letter"
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Watchful Twins",
+      "pt": "Gêmeos Vigilantes"
+     },
+     "hint": {
+      "en": "they grow fat on the flesh of the dead...",
+      "pt": "Eles engordam com a carne dos mortos..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "The Forgotten Hollow",
+      "pt": "O Vazio Esquecido"
+     },
+     "hint": {
+      "en": "None came seeking him, and none remember his name.",
+      "pt": "Ninguém veio procurá-lo e ninguém se lembra de seu nome."
+     }
+    },
+    {
+     "kind": "rune",
+     "name": {
+      "en": "Warding Hand",
+      "pt": "Mão da Salvaguarda"
+     },
+     "hint": {
+      "en": "its right arm would guard their bodies...",
+      "pt": "Seu braço direito protegia seus corpos..."
+     }
+    }
+   ]
+  },
+  "G2_9_1": {
+   "name": {
+    "en": "Path of Mourning",
+    "pt": "Caminho do Luto"
+   },
+   "sights": [
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Shifting Vases",
+      "pt": "Vasos Instáveis"
+     },
+     "hint": {
+      "en": "what effect Corruption might have on the dead?...",
+      "pt": "Que efeito a corrupção pode ter sobre os mortos...?"
+     }
+    }
+   ]
+  },
+  "G2_9_2": {
+   "name": {
+    "en": "The Spires of Deshar",
+    "pt": "As Torres de Deshar"
+   },
+   "sights": [
+    {
+     "kind": "gift",
+     "name": {
+      "en": "Sisters of Garukhan",
+      "pt": "Irmãs de Garukhan"
+     },
+     "hint": {
+      "en": "they watch, and judge...",
+      "pt": "Eles observam e julgam..."
+     },
+     "reward": "G2_9_2:Sisters of Garukhan Shrine"
+    },
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Tor Gul, the Defiler",
+      "pt": "Tor Gul, o Profanador"
+     },
+     "hint": {
+      "en": "what trap might Jamanra have in store?...",
+      "pt": "Que armadilha Jamanra pode ter preparado...?"
+     }
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Locust Master of Lelag Leng",
+      "pt": "Mestre dos Gafanhotos de Lelag Leng"
+     },
+     "hint": {
+      "en": "corpses evaluated and prepared for the Beast...",
+      "pt": "Cadáveres avaliados e preparados para a Besta..."
+     }
+    }
+   ]
+  },
+  "G2_11": {
+   "name": {
+    "en": "The Dreadnought's Wake",
+    "pt": "O Despertar do Couraçado"
+   },
+   "sights": []
+  },
+  "G2_12": {
+   "name": {
+    "en": "Dreadnought",
+    "pt": "Couraçado"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Jamanra, the Abomination",
+      "pt": "Jamanra, a Abominação"
+     },
+     "hint": {
+      "en": "he swore vengeance on the Maraketh...",
+      "pt": "Ele jurou vingança contra os maraketh..."
+     },
+     "lastWords": [
+      "All we wanted...",
+      "Tudo que queríamos...",
+      "It doesn't matter... we succeeded...",
+      "Não importa... nós conseguimos...",
+      "I give my life gladly.",
+      "Dou a minha vida de bom grado.",
+      "You have no idea... what you've done...",
+      "Você não tem ideia... do que fez...",
+      "Die... foolish Sekhema!",
+      "Morra... Sekhema tola!",
+      "Tyranny's end is nigh...",
+      "O fim da tirania está próximo...",
+      "The Faridun will not be forgotten...",
+      "Os faridun não serão esquecidos...",
+      "You have accomplished... nothing. Oriana will prevail... and the Faridun will rule the Vastiri.",
+      "Você não conseguiu... nada. Oriana prevalecerá... e os faridun governarão o Vastiri.",
+      "What are.... you waiting for... Give me.... a warrior's death!",
+      "O que... você está esperando...? Dê-me... a morte de um guerreiro!",
+      "Countess? My Queen... she gave us power... she gave us respect... We would have been fools not to try...",
+      "Condessa? Minha rainha... ela nos deu poder... nos deu respeito... Seríamos tolos se não tentássemos...",
+      "She's taking it... far from here... it's beyond you now.",
+      "Ela a está levando... para longe daqui... Você não pode fazer nada agora.",
+      "You thought us weak... we have proven... how wrong you were...",
+      "Você achou que éramos fracos... nós provamos... o quão enganados vocês estavam...",
+      "I die a true warrior.",
+      "Eu morro como um verdadeiro guerreiro."
+     ]
+    }
+   ]
+  },
+  "G3_town": {
+   "name": {
+    "en": "Ziggurat Encampment",
+    "pt": "Acampamento Zigurate"
+   },
+   "sights": []
+  },
+  "G3_1": {
+   "name": {
+    "en": "Sandswept Marsh",
+    "pt": "Pântano das Areias"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Rootdredge",
+      "pt": "Dragaraiz"
+     },
+     "hint": {
+      "en": "the trees move, you best move as well...",
+      "pt": "As árvores se movem, é melhor você se mover também..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Hanging Tree",
+      "pt": "Árvore do Enforcamento"
+     },
+     "hint": {
+      "en": "we give sites like that plenty of space...",
+      "pt": "Mantemos distância de lugares assim..."
+     }
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Orok Campfire",
+      "pt": "Fogueira Orok"
+     },
+     "hint": {
+      "en": "don't be stirring up the Orok!...",
+      "pt": "Não provoque os orok...!"
+     }
+    }
+   ]
+  },
+  "G3_3": {
+   "name": {
+    "en": "Jungle Ruins",
+    "pt": "Ruínas da Selva"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Mighty Silverfist",
+      "pt": "Punho de Prata Poderoso"
+     },
+     "hint": {
+      "en": "you see the silver fur, you run...",
+      "pt": "Se você vir o pelo prateado, corra..."
+     },
+     "reward": "G3_3:Mighty Silverfist"
+    },
+    {
+     "kind": "camp",
+     "name": {
+      "en": "Troubled Camp",
+      "pt": "Acampamento em Apuros"
+     },
+     "hint": {
+      "en": "a few days overdue reporting back...",
+      "pt": "Com alguns dias de atraso no relatório..."
+     }
+    },
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "Vaal Beacon",
+      "pt": "Sinalizador Vaal"
+     },
+     "hint": {
+      "en": "A broken building once housed it...",
+      "pt": "Um prédio em ruínas já abrigou isso..."
+     }
+    },
+    {
+     "kind": "rune",
+     "name": {
+      "en": "A Warning",
+      "pt": "Um Aviso"
+     },
+     "hint": {
+      "en": "a runestone repurposed as a territorial marker...",
+      "pt": "Uma pedra rúnica reaproveitada como marcador territorial..."
+     }
+    }
+   ]
+  },
+  "G3_2_1": {
+   "name": {
+    "en": "Infested Barrens",
+    "pt": "Terras Infestadas"
+   },
+   "sights": [
+    {
+     "kind": "camp",
+     "name": {
+      "en": "Troubled Camp",
+      "pt": "Acampamento em Apuros"
+     },
+     "hint": {
+      "en": "haven't seen them in weeks...",
+      "pt": "Não os vejo há semanas..."
+     }
+    },
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "Vaal Beacon",
+      "pt": "Sinalizador Vaal"
+     },
+     "hint": {
+      "en": "The Barrens hide an ancient secret.",
+      "pt": "Os ermos escondem um segredo antigo."
+     }
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Ant's Nest",
+      "pt": "Formigueiro"
+     },
+     "hint": {
+      "en": "a company of knights have fallen here...",
+      "pt": "Um grupo de cavaleiros tombou aqui..."
+     }
+    }
+   ]
+  },
+  "G3_4": {
+   "name": {
+    "en": "The Venom Crypts",
+    "pt": "As Criptas Venenosas"
+   },
+   "sights": [
+    {
+     "kind": "gift",
+     "name": {
+      "en": "Orok Poison",
+      "pt": "Veneno de Orok"
+     },
+     "hint": {
+      "en": "the source of their vile rot...",
+      "pt": "A fonte de sua podridão vil..."
+     },
+     "reward": "G3_4:Venom Draught"
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Abyss",
+      "pt": "Abismo"
+     },
+     "hint": {
+      "en": "The low and unseen places are vulnerable.",
+      "pt": "Lugares profundos e ocultos são vulneráveis."
+     }
+    },
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "Vaal Beacon",
+      "pt": "Sinalizador Vaal"
+     },
+     "hint": {
+      "en": "What discovery awaits in the Temple of Yaomac?",
+      "pt": "O que será descoberto no Templo de Yaomac?"
+     }
+    },
+    {
+     "kind": "rune",
+     "name": {
+      "en": "A Reprieve",
+      "pt": "Um Alívio"
+     },
+     "hint": {
+      "en": "a site of solace beneath the jungle's chaos...",
+      "pt": "Um lugar de consolo no meio do caos da selva..."
+     }
+    }
+   ]
+  },
+  "G3_5": {
+   "name": {
+    "en": "Chimeral Wetlands",
+    "pt": "Pantanal Quimérico"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Xyclucian, the Chimera",
+      "pt": "Xyclucian, a Quimera"
+     },
+     "hint": {
+      "en": "hunting grounds of an ancient beast...",
+      "pt": "Campos de caça de uma criatura antiga..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Ravaged Camp",
+      "pt": "Acampamento Devastado"
+     },
+     "hint": {
+      "en": "been gone over a month...",
+      "pt": "Desapareceu há mais de um mês..."
+     }
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Toxic Bloom",
+      "pt": "Esplendor Tóxico"
+     },
+     "hint": {
+      "en": "a place of gasping death...",
+      "pt": "Um lugar de morte sufocante..."
+     }
+    },
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "Vaal Beacon",
+      "pt": "Sinalizador Vaal"
+     },
+     "hint": {
+      "en": "Another beacon lies hidden in the jungle.",
+      "pt": "Há outro sinalizador oculto na selva."
+     }
+    },
+    {
+     "kind": "ritual",
+     "name": {
+      "en": "Ritual of the Lost",
+      "pt": "Ritual dos Perdidos"
+     },
+     "hint": {
+      "en": "a familiar chanting in a foreign jungle...",
+      "pt": "Um canto familiar em uma selva estrangeira..."
+     }
+    }
+   ]
+  },
+  "G3_6_1": {
+   "name": {
+    "en": "Jiquani's Machinarium",
+    "pt": "Maquinário de Jiquani"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Blackjaw, the Remnant",
+      "pt": "Bocarra Negra, o Remanescente"
+     },
+     "hint": {
+      "en": "locked away, undying, for his horrific crimes...",
+      "pt": "Trancafiado, imortal; por seus crimes horrendos..."
+     },
+     "reward": "G3_6_1:Blackjaw",
+     "speakers": [
+      "Blackjaw",
+      "Bocarra Negra"
+     ]
+    }
+   ]
+  },
+  "G3_6_2": {
+   "name": {
+    "en": "Jiquani's Sanctum",
+    "pt": "Santuário de Jiquani"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Zicoatl, Warden of the Core",
+      "pt": "Zicoatl, Guardião do Núcleo"
+     },
+     "hint": {
+      "en": "well that's ominous...",
+      "pt": "Então, isso é sinistro..."
+     }
+    },
+    {
+     "kind": "gift",
+     "name": {
+      "en": "Paquate's Mechanism",
+      "pt": "Mecanismo de Paquate"
+     },
+     "hint": {
+      "en": "it's risky, but it's up to you...",
+      "pt": "Arriscado, mas a escolha é sua..."
+     }
+    },
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "Vaal Beacon",
+      "pt": "Sinalizador Vaal"
+     },
+     "hint": {
+      "en": "Jiquani's workshop holds the last.",
+      "pt": "O último está na oficina de Jiquani."
+     }
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Colossus of Corruption",
+      "pt": "Colosso da Corrupção"
+     },
+     "hint": {
+      "en": "it lies in wait for corruption's call...",
+      "pt": "Ele fica à espreita do chamado da corrupção..."
+     }
+    }
+   ]
+  },
+  "G3_10": {
+   "name": {
+    "en": "The Trial of Chaos",
+    "pt": "A Provação do Caos"
+   },
+   "sights": [
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "Ultimatum",
+      "pt": "Ultimato"
+     },
+     "hint": {
+      "en": "where peasants and High Priests alike could face the challenge...",
+      "pt": "Onde camponeses e sumos sacerdotes podiam enfrentar o desafio..."
+     }
+    }
+   ]
+  },
+  "G3_10_Airlock": {
+   "name": {
+    "en": "The Temple of Chaos",
+    "pt": "O Templo do Caos"
+   },
+   "sights": [
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "Ultimatum",
+      "pt": "Ultimato"
+     },
+     "hint": {
+      "en": "where peasants and High Priests alike could face the challenge...",
+      "pt": "Onde camponeses e sumos sacerdotes podiam enfrentar o desafio..."
+     }
+    }
+   ]
+  },
+  "G3_2_2": {
+   "name": {
+    "en": "The Matlan Waterways",
+    "pt": "As Hidrovias de Matlan"
+   },
+   "sights": [
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "Canal Lever",
+      "pt": "Alavanca do Canal"
+     },
+     "hint": {
+      "en": "surely, where the canals can be controlled?...",
+      "pt": "Ora, onde os canais podem ser controlados...?"
+     }
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Narag's Hut",
+      "pt": "Cabana de Narag"
+     },
+     "hint": {
+      "en": "that one has a foul tongue indeed...",
+      "pt": "Essa aí tem uma língua realmente pérfida..."
+     }
+    },
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "Vaal Beacon",
+      "pt": "Sinalizador Vaal"
+     },
+     "hint": {
+      "en": "The Azak revere it, though they know not why.",
+      "pt": "Os azak o reverenciam, embora não saibam o motivo."
+     }
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Chained Beast",
+      "pt": "Fera Acorrentada"
+     }
+    },
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "Grave Findings",
+      "pt": "Descobertas Fúnebres"
+     },
+     "hint": {
+      "en": "we're all still keeping an eye out for Servi's son...",
+      "pt": "Ainda estamos todos de olho no filho de Servi..."
+     }
+    }
+   ]
+  },
+  "G3_7": {
+   "name": {
+    "en": "The Azak Bog",
+    "pt": "O Charco Azak"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Ignagduk, the Bog Witch",
+      "pt": "Ignagduk, a Bruxa do Pântano"
+     },
+     "hint": {
+      "en": "beware the blood moon...",
+      "pt": "Cuidado com a lua de sangue..."
+     },
+     "reward": "G3_7:Ignagduk"
+    },
+    {
+     "kind": "rune",
+     "name": {
+      "en": "A Travesty",
+      "pt": "Um Ultraje"
+     },
+     "hint": {
+      "en": "a stone dragged to the bog for ill purpose...",
+      "pt": "Uma pedra arrastada para o pântano com um propósito maligno..."
+     }
+    }
+   ]
+  },
+  "G3_8": {
+   "name": {
+    "en": "The Drowned City",
+    "pt": "A Cidade Submersa"
+   },
+   "sights": [
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Parasite's Lair",
+      "pt": "Covil do Parasita"
+     },
+     "hint": {
+      "en": "horrors dredged up from the drained lake...",
+      "pt": "Horrores trazidos à tona a partir do lago esvaziado..."
+     }
+    }
+   ]
+  },
+  "G3_9": {
+   "name": {
+    "en": "The Molten Vault",
+    "pt": "O Cofre Derretido"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Mektul, the Forgemaster",
+      "pt": "Mektul, o Mestre da Forja"
+     },
+     "hint": {
+      "en": "infernal hammering at all hours, echoing from the city!...",
+      "pt": "Marteladas infernais a qualquer hora, ecoando pela cidade...!"
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Molten Flow",
+      "pt": "Fluxo Derretido"
+     },
+     "hint": {
+      "en": "something glitters across that river of death...",
+      "pt": "Algo brilha naquela margem do rio da morte..."
+     }
+    }
+   ]
+  },
+  "G3_11": {
+   "name": {
+    "en": "Apex of Filth",
+    "pt": "Ápice da Imundície"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "The Queen of Filth",
+      "pt": "A Rainha da Imundície"
+     },
+     "hint": {
+      "en": "I can't even describe what I saw through the spyglass...",
+      "pt": "Não consigo nem descrever o que vi pela luneta..."
+     }
+    },
+    {
+     "kind": "camp",
+     "name": {
+      "en": "Bubbling Respite",
+      "pt": "Abrigo Borbulhante"
+     },
+     "hint": {
+      "en": "a kind one? I'll believe it when I see it...",
+      "pt": "Alguém gentil? Só acredito vendo..."
+     }
+    },
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "Gnawing Alcove",
+      "pt": "Alcova Mordedora"
+     },
+     "hint": {
+      "en": "a pit of darkness surrounded by filth...",
+      "pt": "Um fosso de escuridão cercado por imundície..."
+     }
+    }
+   ]
+  },
+  "G3_12": {
+   "name": {
+    "en": "Temple of Kopec",
+    "pt": "Templo de Kopec"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Ketzuli, High Priest of the Sun",
+      "pt": "Ketzuli, Sumo Sacerdote do Sol"
+     },
+     "hint": {
+      "en": "been trapped down there, all this time...",
+      "pt": "Ficaram presos lá embaixo todo esse tempo..."
+     },
+     "lastWords": [
+      "Kopec.. will return...",
+      "Kopec... voltará...",
+      "Kopec's... will...",
+      "A vontade... de Kopec...",
+      "The light shall... remain...",
+      "A luz deve... permanecer...",
+      "The Vaal will be saved!",
+      "Os vaal serão salvos!"
+     ]
+    }
+   ]
+  },
+  "G3_14": {
+   "name": {
+    "en": "Utzaal",
+    "pt": "Utzaal"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Viper Napuatzi",
+      "pt": "Víbora Napuatzi"
+     },
+     "hint": {
+      "en": "the Fang of the Vaal will defend her city...",
+      "pt": "A Presa dos Vaal defenderá sua cidade..."
+     },
+     "lastWords": [
+      "I'm sorry... my... queen...",
+      "Desculpe... minha... rainha...",
+      "Free... at... last...",
+      "Enfim... livre...",
+      "Is... is it over...?",
+      "Acabou...?",
+      "A voice... calls to me...",
+      "Uma voz... me chama...",
+      "A vast hand... reaches out...",
+      "Uma grande mão... me procura...",
+      "My war... is not over!",
+      "Minha guerra... não acabou!",
+      "No... I'm not ready...!",
+      "Não... Não é minha hora...!",
+      "Do not let them... leave alive...",
+      "Não deixem... ninguém vivo..."
+     ]
+    },
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "Chaos Statue",
+      "pt": "Estátua do Caos"
+     },
+     "hint": {
+      "en": "a gift for those who seek temptation...",
+      "pt": "Uma dádiva para aqueles que buscam a tentação..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Peculiar Fortunes",
+      "pt": "Tesouros Peculiares"
+     },
+     "hint": {
+      "en": "golden idols abound...",
+      "pt": "Há ídolos dourados por toda parte..."
+     }
+    }
+   ]
+  },
+  "G3_15": {
+   "name": {
+    "en": "Library of Kamasa",
+    "pt": "Biblioteca de Kamasa"
+   },
+   "sights": []
+  },
+  "G3_16": {
+   "name": {
+    "en": "Aggorat",
+    "pt": "Aggorat"
+   },
+   "sights": [
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "Blood Sacrifice",
+      "pt": "Sacrifício de Sangue"
+     },
+     "hint": {
+      "en": "a simple stab to a heart is all it took...",
+      "pt": "Bastou uma simples facada no coração..."
+     },
+     "reward": "G3_16:Blood Sacrifice"
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Undamaged Core",
+      "pt": "Núcleo Intacto"
+     },
+     "hint": {
+      "en": "the use of Soul Cores, to be expected...",
+      "pt": "O uso de Núcleos d'Alma, como era de se esperar..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Peculiar Fortunes",
+      "pt": "Tesouros Peculiares"
+     },
+     "hint": {
+      "en": "they're all about to die, what use do they have for it?...",
+      "pt": "Eles estão prestes a morrer, que utilidade isso tem para eles...?"
+     }
+    }
+   ]
+  },
+  "G3_17": {
+   "name": {
+    "en": "The Black Chambers",
+    "pt": "As Câmaras Sombrias"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Doryani, Royal Thaumaturge",
+      "pt": "Doryani, o Taumaturgo Real"
+     },
+     "hint": {
+      "en": "he would likely be in the depths of the Black Chambers...",
+      "pt": "Ele provavelmente estaria nos confins das Câmaras Sombrias..."
+     }
+    }
+   ]
+  },
+  "G4_town": {
+   "name": {
+    "en": "Kingsmarch",
+    "pt": "Kingsmarch"
+   },
+   "sights": []
+  },
+  "G4_1_1": {
+   "name": {
+    "en": "Isle of Kin",
+    "pt": "Ilha da Família"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "The Blind Beast",
+      "pt": "A Fera Cega"
+     },
+     "hint": {
+      "en": "tortured and enraged for the crowd...",
+      "pt": "Torturada e enfurecida para o público..."
+     },
+     "reward": "G4_1_1:Blind Beast"
+    },
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "Torn Map Piece",
+      "pt": "Parte de Mapa Deteriorado"
+     },
+     "hint": {
+      "en": "Eaten by the Kin, naught but a scrap remains.",
+      "pt": "Devorado pelo clã da família, só sobrou um pedaço."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Doomed Mine",
+      "pt": "Mina Condenada"
+     },
+     "hint": {
+      "en": "The Kin were not the only ones seeking sulphite.",
+      "pt": "O clã da família não foi o único a buscar sulfito."
+     }
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Beast Pen",
+      "pt": "Jaula da Fera"
+     },
+     "hint": {
+      "en": "They trap and lash animals into servitude.",
+      "pt": "Eles capturam e açoitam animais para a servidão."
+     }
+    }
+   ]
+  },
+  "G4_2_1": {
+   "name": {
+    "en": "Kedge Bay",
+    "pt": "Baía Ancoreta"
+   },
+   "sights": [
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "Torn Map Piece",
+      "pt": "Parte de Mapa Deteriorado"
+     },
+     "hint": {
+      "en": "Smugglers listened to the voices...",
+      "pt": "Os contrabandistas ouviram as vozes..."
+     }
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Marooned Bathysphere",
+      "pt": "Esfera de Banho Isolada"
+     },
+     "hint": {
+      "en": "a strange machine, stranded in the fog...",
+      "pt": "Uma máquina estranha encalhada na neblina..."
+     }
+    }
+   ]
+  },
+  "G4_3_1": {
+   "name": {
+    "en": "Whakapanu Island",
+    "pt": "Ilha Whakapanu"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Great White One",
+      "pt": "O Grande Branco"
+     },
+     "hint": {
+      "en": "a maw of ten thousand teeth...",
+      "pt": "Uma bocarra de dez mil dentes..."
+     }
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Dread Crab",
+      "pt": "Caranguejo Pavoroso"
+     },
+     "hint": {
+      "en": "a monstrous crab fills a cave with bones...",
+      "pt": "Um caranguejo monstruoso encheu a caverna de ossos..."
+     }
+    },
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "Torn Map Piece",
+      "pt": "Parte de Mapa Deteriorado"
+     },
+     "hint": {
+      "en": "A warning left unguarded. A soldier left encased in stone.",
+      "pt": "Um alerta abandonado. Um soldado deixado petrificado."
+     }
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Bloated Whale Carcass",
+      "pt": "Carcaça de Baleia Inchada"
+     },
+     "hint": {
+      "en": "the beached whale is a giant among giants...",
+      "pt": "A baleia encalhada é uma gigante entre gigantes..."
+     }
+    }
+   ]
+  },
+  "G4_4_1": {
+   "name": {
+    "en": "Eye of Hinekora",
+    "pt": "Olho de Hinekora"
+   },
+   "sights": [
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "Navali's Rest",
+      "pt": "Refúgio de Navali"
+     },
+     "hint": {
+      "en": "Navali offers wisdom to those who seek it.",
+      "pt": "Navali oferece conselhos a quem busca orientação."
+     },
+     "reward": "G4_4_1:Silent Hall"
+    }
+   ]
+  },
+  "G4_5_1": {
+   "name": {
+    "en": "Abandoned Prison",
+    "pt": "Prisão Abandonada"
+   },
+   "sights": [
+    {
+     "kind": "chest",
+     "name": {
+      "en": "The Armoury",
+      "pt": "O Arsenal"
+     },
+     "hint": {
+      "en": "The armaments rest, but the violence they promise never sleeps.",
+      "pt": "As armas param, mas a violência que prometem não dá trégua."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Forgotten Cells",
+      "pt": "Celas Esquecidas"
+     },
+     "hint": {
+      "en": "they still clamour to be released...",
+      "pt": "Eles ainda clamam por liberdade..."
+     }
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Veron, Eternal Vivisector",
+      "pt": "Veron, Vivissetor Eterno"
+     },
+     "hint": {
+      "en": "the thrumming of saw through bone echoes...",
+      "pt": "O ruído da serra atravessando os ossos ecoa..."
+     }
+    },
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "Goddess of Justice",
+      "pt": "Deusa da Justiça"
+     },
+     "hint": {
+      "en": "Blind to pleas. Deaf to lies.",
+      "pt": "Cega aos apelos. Surda às mentiras."
+     },
+     "reward": "G4_5_1:Goddess of Justice"
+    }
+   ]
+  },
+  "G4_7": {
+   "name": {
+    "en": "Shrike Island",
+    "pt": "Ilha dos Peneireiros"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Scourge of the Skies",
+      "pt": "Flagelo dos Céus"
+     },
+     "hint": {
+      "en": "a horrific abomination bloodies the sky...",
+      "pt": "Uma abominação horrível tinge o céu de sangue..."
+     }
+    },
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "Torn Map Piece",
+      "pt": "Parte de Mapa Deteriorado"
+     },
+     "hint": {
+      "en": "One piece of a lost puzzle.",
+      "pt": "Uma peça de um quebra-cabeça esquecido."
+     }
+    }
+   ]
+  },
+  "G4_1_2": {
+   "name": {
+    "en": "Volcanic Warrens",
+    "pt": "Galerias Vulcânicas"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Krutog, Lord of Kin",
+      "pt": "Krutog, o Senhor da Família"
+     },
+     "hint": {
+      "en": "The kinfolk worship a false god.",
+      "pt": "O clã venera um falso deus."
+     }
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Magma Twins",
+      "pt": "Gêmeos de Magma"
+     },
+     "hint": {
+      "en": "Dust to dust. Flesh to stone.",
+      "pt": "Pó ao pó. Carne à pedra."
+     }
+    }
+   ]
+  },
+  "G4_2_2": {
+   "name": {
+    "en": "Journey's End",
+    "pt": "Fim da Jornada"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Captain Hartlin",
+      "pt": "Capitão Hartlin"
+     },
+     "hint": {
+      "en": "he guards his trove eternal...",
+      "pt": "Ele guarda seu tesouro pela eternidade..."
+     },
+     "lastWords": [
+      "Do not... believe his lies...",
+      "Não... acredite nas mentiras dele..."
+     ]
+    }
+   ]
+  },
+  "G4_3_2": {
+   "name": {
+    "en": "Singing Caverns",
+    "pt": "Cavernas Cantoras"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Diamora, Song of Death",
+      "pt": "Diamora, Canção da Morte"
+     },
+     "hint": {
+      "en": "she sings of a hunger that can never be sated...",
+      "pt": "Ela canta sobre uma fome que não pode ser saciada..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Beckoning Clam",
+      "pt": "Marisco Convidativo"
+     },
+     "hint": {
+      "en": "A faint hum beckons...",
+      "pt": "Uma leve vibração convidativa..."
+     }
+    },
+    {
+     "kind": "camp",
+     "name": {
+      "en": "Shoreline Hideout",
+      "pt": "Refúgio da Costa"
+     },
+     "hint": {
+      "en": "a cove to make a pirate jealous...",
+      "pt": "Uma enseada de deixar pirata com inveja..."
+     }
+    }
+   ]
+  },
+  "G4_4_2": {
+   "name": {
+    "en": "Halls of the Dead",
+    "pt": "Salão dos Mortos"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Yama The White",
+      "pt": "Yama, o Branco"
+     },
+     "hint": {
+      "en": "Monkey business awaits at the bottom of the Halls of the Dead.",
+      "pt": "Assuntos de macaco acontecem no fundo do Salão dos Mortos."
+     },
+     "lastWords": [
+      "Ahhh! Okay, okay. Yama sees you. You are worthy.",
+      "Ahhh! Tá, tá. Yama te reconhece. Você tem valor."
+     ]
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Ancestral Tattoos",
+      "pt": "Tatuagens Ancestrais"
+     },
+     "hint": {
+      "en": "Seek the wisdom of the ancestors.",
+      "pt": "Busque a sabedoria dos Ancestrais."
+     }
+    }
+   ]
+  },
+  "G4_5_2": {
+   "name": {
+    "en": "Solitary Confinement",
+    "pt": "Confinamento Solitário"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "The Prisoner",
+      "pt": "O Prisioneiro"
+     },
+     "hint": {
+      "en": "waiting in the harrowing depths...",
+      "pt": "Aguardando nas profundezas angustiantes..."
+     }
+    },
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "Ichor of Isolation",
+      "pt": "Icor do Isolamento"
+     },
+     "hint": {
+      "en": "blood flows from a sealed passage...",
+      "pt": "Sangue flui de uma passagem selada..."
+     }
+    }
+   ]
+  },
+  "G4_4_3": {
+   "name": {
+    "en": "Trial of the Ancestors",
+    "pt": "Provação dos Ancestrais"
+   },
+   "sights": []
+  },
+  "G4_8a": {
+   "name": {
+    "en": "Arastas",
+    "pt": "Arastas"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Torvian, Hand of the Saviour",
+      "pt": "Torvian, a Mão do Salvador"
+     },
+     "hint": {
+      "en": "guardian of the heart of Arastas...",
+      "pt": "Guardião do coração de Arastas..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Golden Bells",
+      "pt": "Sinos Dourados"
+     },
+     "hint": {
+      "en": "Religion offers a wealth of spiritual guidance.",
+      "pt": "A religião oferece orientação espiritual em abundância."
+     }
+    }
+   ]
+  },
+  "G4_10": {
+   "name": {
+    "en": "The Excavation",
+    "pt": "A Excavação"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Benedictus, First Herald",
+      "pt": "Benedictus, Arauto Primevo"
+     },
+     "hint": {
+      "en": "he proclaims the truth of the New Tomorrow...",
+      "pt": "Ele proclama a verdade do novo amanhã..."
+     }
+    }
+   ]
+  },
+  "G4_9_": {
+   "name": {
+    "en": "Isle of Decay",
+    "pt": "Ilha da Decadência"
+   },
+   "sights": []
+  },
+  "G4_11_1a": {
+   "name": {
+    "en": "Ngakanu",
+    "pt": "Ngakanu"
+   },
+   "sights": [
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Mad Butcher",
+      "pt": "Maníaco Assassino"
+     },
+     "hint": {
+      "en": "blood fever has driven him insane...",
+      "pt": "A febre sangrenta o enlouqueceu..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Abyss",
+      "pt": "Abismo"
+     },
+     "hint": {
+      "en": "The Abyssals are taking advantage of the terror.",
+      "pt": "Os abissais estão se aproveitando do terror."
+     }
+    }
+   ]
+  },
+  "G4_11_2": {
+   "name": {
+    "en": "Heart of the Tribe",
+    "pt": "Coração da Tribo"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Tavakai, Tukohama Chieftain",
+      "pt": "Tavakai, Caudilho de Tukohama"
+     },
+     "hint": {
+      "en": "he seeks to build a mighty future...",
+      "pt": "Ele busca construir um futuro grandioso..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Meeting House",
+      "pt": "Casa da Reunião"
+     },
+     "hint": {
+      "en": "There may be survivors...",
+      "pt": "Pode haver sobreviventes..."
+     }
+    }
+   ]
+  },
+  "G4_13": {
+   "name": {
+    "en": "Plunder's Point",
+    "pt": "Ponto dos Saqueadores"
+   },
+   "sights": [
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Remote Station",
+      "pt": "Estação Isolada"
+     },
+     "hint": {
+      "en": "built atop the ruins of an unfortunate settlement...",
+      "pt": "Construída sobre as ruínas de um assentamento infeliz..."
+     }
+    }
+   ]
+  },
+  "G4_14": {
+   "name": {
+    "en": "Brinerot Cove",
+    "pt": "Enseada Salmoura Podre"
+   },
+   "sights": []
+  },
+  "G5_town": {
+   "name": {
+    "en": "The Hideaway",
+    "pt": "O Refúgio"
+   },
+   "sights": []
+  },
+  "G5_1": {
+   "name": {
+    "en": "Oriath Harbour",
+    "pt": "Porto de Oriath"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Odyg, the Watch Sergeant",
+      "pt": "Odyg, o Sargento da Guarda"
+     },
+     "hint": {
+      "en": "muscle of the Twilight Order...",
+      "pt": "O braço armado da Ordem do Crepúsculo..."
+     }
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "The Admiral",
+      "pt": "O Almirante"
+     },
+     "hint": {
+      "en": "no fleet left to command...",
+      "pt": "Não há mais nenhuma frota para comandar..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "The Fair Marylene",
+      "pt": "A Bela Marylene"
+     },
+     "hint": {
+      "en": "a locked chest on an empty ship...",
+      "pt": "Um baú trancado em um navio vazio..."
+     }
+    }
+   ]
+  },
+  "G5_2": {
+   "name": {
+    "en": "Slums of Theopolis",
+    "pt": "Favelas de Teópolis"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Ursea, Matron of the Slumborn",
+      "pt": "Ursea, a Matriarca dos Favelados"
+     },
+     "hint": {
+      "en": "a caretaker of the many urchins...",
+      "pt": "Uma cuidadora das muitas crianças de rua..."
+     }
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Humble Convent",
+      "pt": "Convento Humilde"
+     },
+     "hint": {
+      "en": "a modest hold of Templar religion...",
+      "pt": "Um modesto abrigo da religião dos templários..."
+     }
+    },
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "Hanging Yard",
+      "pt": "Pátio dos Enforcados"
+     },
+     "hint": {
+      "en": "cages strung from sturdy posts...",
+      "pt": "Gaiolas suspensas em postes robustos..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Thieves' Hollows",
+      "pt": "Covis dos Ladrões"
+     },
+     "hint": {
+      "en": "repurposed rooms and cellars...",
+      "pt": "Salas e porões reaproveitados..."
+     }
+    }
+   ]
+  },
+  "G5_3_1": {
+   "name": {
+    "en": "The Cisterns",
+    "pt": "As Cisternas"
+   },
+   "sights": [
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Rafe's Confession",
+      "pt": "Confissão de Rafe"
+     },
+     "hint": {
+      "en": "goods stolen from Dominus himself...",
+      "pt": "Mercadorias roubadas do próprio Dominus..."
+     }
+    },
+    {
+     "kind": "boss",
+     "name": {
+      "en": "The Vermin Lord",
+      "pt": "O Lorde das Pragas"
+     },
+     "hint": {
+      "en": "a fetid mass of gnashing teeth...",
+      "pt": "Uma massa fétida de dentes que rangem..."
+     }
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Skittering Horror",
+      "pt": "Horror Rastejante"
+     },
+     "hint": {
+      "en": "its large limbs scratch ceaselessly...",
+      "pt": "Seus grandes membros arranham incessantemente..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Smugglers' Stashes",
+      "pt": "Baús dos Contrabandistas"
+     },
+     "hint": {
+      "en": "left here for unknown years...",
+      "pt": "Deixado aqui por anos a fio..."
+     }
+    },
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "Waterwheel",
+      "pt": "Roda d'Água"
+     },
+     "hint": {
+      "en": "a wheel, the cistern's crux...",
+      "pt": "Uma roda, o elemento central da cisterna..."
+     }
+    }
+   ]
+  },
+  "G5_5": {
+   "name": {
+    "en": "Plaza of Patrons",
+    "pt": "Esplanada dos Mecenas"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Reverent Fountain",
+      "pt": "Fonte Reverente"
+     },
+     "hint": {
+      "en": "sculpted to honour Oriathans of legend...",
+      "pt": "Esculpida para homenagear os lendários oriatanos..."
+     }
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Gallery of Heroes",
+      "pt": "Galeria dos Heróis"
+     },
+     "hint": {
+      "en": "a prolific volume of aggrandising statues...",
+      "pt": "Uma grande quantidade de estátuas de exaltação..."
+     }
+    }
+   ]
+  },
+  "G5_6": {
+   "name": {
+    "en": "The Grand Arena",
+    "pt": "A Grande Arena"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Thrax, Cyclops of Trarthus",
+      "pt": "Thrax, Ciclope de Trarthus"
+     },
+     "hint": {
+      "en": "waiting for a worthy contender...",
+      "pt": "Aguarda um desafiante à altura..."
+     },
+     "reward": "G5_6:Dear Veronica",
+     "lastWords": [
+      "Ugh... no... Thrax...",
+      "Ugh... não... Thrax..."
+     ]
+    },
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "A Survivor...?",
+      "pt": "Um sobrevivente...?"
+     },
+     "hint": {
+      "en": "A friendly face? Or another foe?",
+      "pt": "Alguém amigável? Ou mais um inimigo?"
+     }
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Beasts of the Arena",
+      "pt": "Feras da Arena"
+     },
+     "hint": {
+      "en": "starved animals, craving fresh meat...",
+      "pt": "Animais famintos desejando carne fresca..."
+     }
+    }
+   ]
+  },
+  "G5_7": {
+   "name": {
+    "en": "Eternal Pantheon",
+    "pt": "Panteão Eterno"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Auria's Last Disciple",
+      "pt": "Último Discípulo de Auria"
+     },
+     "hint": {
+      "en": "the temple's neglect belies his faith...",
+      "pt": "O abandono do templo contradiz sua fé..."
+     }
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Dark Descent",
+      "pt": "Descida Sombria"
+     },
+     "hint": {
+      "en": "a ladder, tucked away, forgotten...",
+      "pt": "Uma escada guardada e esquecida..."
+     }
+    },
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "Ring of Statues",
+      "pt": "Círculo de Estátuas"
+     },
+     "hint": {
+      "en": "marble eyes focus on the same point...",
+      "pt": "Olhos de mármore se fixam no mesmo ponto..."
+     }
+    }
+   ]
+  },
+  "G5_8_1": {
+   "name": {
+    "en": "The Hallowed Tombs",
+    "pt": "As Tumbas Santificadas"
+   },
+   "sights": [
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Plagued Groundskeeper",
+      "pt": "Zelador Afligido pela Praga"
+     },
+     "hint": {
+      "en": "the dead cannot relieve him of duty...",
+      "pt": "Os mortos não podem dispensá-lo do serviço..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Cemetery Block",
+      "pt": "Quarteirão do Cemitério"
+     },
+     "hint": {
+      "en": "an exposed coffin amidst the headstones...",
+      "pt": "Um caixão exposto em meio às lápides..."
+     }
+    },
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "Sanguar Tomb",
+      "pt": "Tumba Sanguar"
+     },
+     "hint": {
+      "en": "among the dead, something stirs once more...",
+      "pt": "Entre os mortos, algo se agita mais uma vez..."
+     }
+    }
+   ]
+  },
+  "G5_9": {
+   "name": {
+    "en": "Gardens of Cecilia",
+    "pt": "Jardins de Cecilia"
+   },
+   "sights": [
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Anatolia, the Dawn Artist",
+      "pt": "Anatolia, a Artista da Aurora"
+     },
+     "hint": {
+      "en": "sounds of feverish, unceasing scratching...",
+      "pt": "Sons de arranhões delirantes e incessantes..."
+     },
+     "lastWords": [
+      "Forgive me... Dominus...",
+      "Perdoe-me... Dominus...",
+      "I... was never... enough...",
+      "Eu... nunca fui... o suficiente...",
+      "You will never know... true art...",
+      "Você jamais conhecerá... arte de verdade...",
+      "You will never know... his majesty...",
+      "Você jamais conhecerá... sua majestade...",
+      "All my work... wasted...",
+      "Todo o meu trabalho... foi desperdiçado..."
+     ]
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Hedge Maze",
+      "pt": "Labirinto de Sebes"
+     },
+     "hint": {
+      "en": "nobles aimlessly traipsed these paths...",
+      "pt": "Nobres caminhavam sem rumo por esses caminhos..."
+     }
+    },
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "Overgrown Greenhouse",
+      "pt": "Estufa Tomada pela Vegetação"
+     },
+     "hint": {
+      "en": "unattended plants continue to thrive...",
+      "pt": "Plantas abandonadas continuam se desenvolvendo..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Unfinished Match",
+      "pt": "Partida Inacabada"
+     },
+     "hint": {
+      "en": "a game of chess, untouched for years...",
+      "pt": "Uma partida de xadrez abandonada há anos..."
+     }
+    }
+   ]
+  },
+  "G5_10": {
+   "name": {
+    "en": "Fallen Estates",
+    "pt": "Propriedades Caídas"
+   },
+   "sights": [
+    {
+     "kind": "rare",
+     "name": {
+      "en": "The Gemling Commander",
+      "pt": "O Comandante Gemante"
+     },
+     "hint": {
+      "en": "his loyalty is unending...",
+      "pt": "Sua lealdade não tem fim..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Wine Cellar",
+      "pt": "Adega"
+     },
+     "hint": {
+      "en": "dust gathers over shelves and barrels...",
+      "pt": "A poeira se acumula nas prateleiras e nos barris..."
+     }
+    }
+   ]
+  },
+  "G5_8_2": {
+   "name": {
+    "en": "Blighted Crypt",
+    "pt": "Cripta Infestada"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Source of the Blight",
+      "pt": "Fonte da Infestação"
+     },
+     "hint": {
+      "en": "it's grown, unchecked, for decades...",
+      "pt": "Cresceu sem controle por décadas..."
+     },
+     "reward": "G5_8_2:Gemcrust Skull"
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Guarded Nest",
+      "pt": "Ninho Protegido"
+     },
+     "hint": {
+      "en": "a horde of mysterious eggs...",
+      "pt": "Um monte de ovos misteriosos..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Notable Sarcophagus",
+      "pt": "Sarcófago Notável"
+     },
+     "hint": {
+      "en": "decorations indicate the wealthy dead...",
+      "pt": "Os adornos revelam que os mortos eram abastados..."
+     }
+    }
+   ]
+  },
+  "G5_11": {
+   "name": {
+    "en": "Estate of the High Templar",
+    "pt": "Propriedade do Sumo Templário"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "The Dining Hall",
+      "pt": "A Sala de Jantar"
+     },
+     "hint": {
+      "en": "the past blocks the way forward...",
+      "pt": "O passado bloqueia o caminho a seguir..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Gemling Apparatus",
+      "pt": "Mecanismo Gemante"
+     },
+     "hint": {
+      "en": "gems were crafted for immediate implanting...",
+      "pt": "As gemas foram lapidadas para implantação imediata..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Dominus' Bedchamber",
+      "pt": "Quarto de Dominus"
+     },
+     "hint": {
+      "en": "the High Templar's own wardrobe...",
+      "pt": "O guarda-roupa do sumo templário..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Exhibit of Wealth",
+      "pt": "Exibição de Riqueza"
+     },
+     "hint": {
+      "en": "glass cases with glimmering contents...",
+      "pt": "Mostruários com conteúdo cintilante..."
+     }
+    },
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "Hidden Room",
+      "pt": "Sala Secreta"
+     },
+     "hint": {
+      "en": "a soft whirring, behind the manor's walls...",
+      "pt": "Um zumbido suave se fazia ouvir atrás das paredes da mansão..."
+     }
+    }
+   ]
+  },
+  "G5_12": {
+   "name": {
+    "en": "The Undercroft",
+    "pt": "A Cripta Subterrânea"
+   },
+   "sights": [
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Shuddering Pit",
+      "pt": "Fosso Estremecedor"
+     },
+     "hint": {
+      "en": "the sunken floor hisses and quakes...",
+      "pt": "O chão afundado chia e treme..."
+     }
+    },
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "Makeshift Prison",
+      "pt": "Prisão Improvisada"
+     },
+     "hint": {
+      "en": "cells built long before the fall of Oriath...",
+      "pt": "Celas construídas muito antes da queda de Oriath..."
+     }
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Suspicious Vase",
+      "pt": "Vaso Suspeito"
+     },
+     "hint": {
+      "en": "an obscenely large and ornate pot...",
+      "pt": "Vaso absurdamente grande e ornamentado..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Smuggler's Stash",
+      "pt": "Baú do Contrabandista"
+     },
+     "hint": {
+      "en": "packed chests, tucked away...",
+      "pt": "Baús cheios e guardados..."
+     }
+    }
+   ]
+  },
+  "G5_4": {
+   "name": {
+    "en": "Den of Pleasure",
+    "pt": "Antro dos Prazeres"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Theater of Flesh",
+      "pt": "Teatro da Carne"
+     },
+     "hint": {
+      "en": "the show will start soon...",
+      "pt": "O espetáculo começará em breve..."
+     },
+     "reward": "G5_4:Pleasure and Pain"
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Madam's Quarters",
+      "pt": "Alojamentos da Cafetina"
+     },
+     "hint": {
+      "en": "she lingers, surrounded by decadence...",
+      "pt": "Ela permanece ali, rodeada de decadência..."
+     }
+    }
+   ]
+  },
+  "G5_13": {
+   "name": {
+    "en": "Cradle of the Nine",
+    "pt": "Cradle of the Nine"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "The Ceremony",
+      "pt": "A Cerimônia"
+     },
+     "hint": {
+      "en": "voices ring from the reception hall...",
+      "pt": "Vozes ecoam do saguão de recepção..."
+     }
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Rector Austerus, Headmaster",
+      "pt": "Diretor Rector Austerus"
+     },
+     "hint": {
+      "en": "a strict man, whom the children fear...",
+      "pt": "Um homem rigoroso, a quem as crianças temem..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Oriana's Office",
+      "pt": "Escritório da Oriana"
+     },
+     "hint": {
+      "en": "a quiet nook to organise her affairs...",
+      "pt": "Um cantinho tranquilo para organizar seus assuntos..."
+     }
+    },
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "Children's Library",
+      "pt": "Biblioteca das Crianças"
+     },
+     "hint": {
+      "en": "here, the chosen read and learn...",
+      "pt": "Aqui, os escolhidos leem e aprendem..."
+     }
+    }
+   ]
+  },
+  "G5_14": {
+   "name": {
+    "en": "The Procession Hall",
+    "pt": "O Salão da Procissão"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Nero, Pontifex of Utopia",
+      "pt": "Nero, Pontífice da Utopia"
+     },
+     "hint": {
+      "en": "his sermon echoes from on high...",
+      "pt": "Seu sermão ecoa das alturas..."
+     }
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Truth's Hand",
+      "pt": "Mão da Verdade"
+     },
+     "hint": {
+      "en": "truth waits in dark shadows...",
+      "pt": "A verdade aguarda nas sombras escuras..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Forgotten Tithings",
+      "pt": "Dízimos do Crepúsculo"
+     },
+     "hint": {
+      "en": "unattended donations to the Order...",
+      "pt": "Doações deixadas sem supervisão para a ordem..."
+     }
+    }
+   ]
+  },
+  "G5_15": {
+   "name": {
+    "en": "Noble Terraces",
+    "pt": "Esplanadas Nobres"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "The Order's Gavel",
+      "pt": "O Martelo da Ordem"
+     },
+     "hint": {
+      "en": "the final judgement before Utopia...",
+      "pt": "O julgamento final antes da Utopia..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Tolling Bells",
+      "pt": "O Dobrar dos Sinos"
+     },
+     "hint": {
+      "en": "their ringing heralds great fortune...",
+      "pt": "Seu badalo anuncia grande fortuna..."
+     }
+    }
+   ]
+  },
+  "G5_16": {
+   "name": {
+    "en": "Square of the Saviour",
+    "pt": "Praça do Salvador"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Lumerius, Bringer of Utopia",
+      "pt": "Lumerius, o Arauto da Utopia"
+     },
+     "hint": {
+      "en": "the chosen waits on the precipice...",
+      "pt": "O escolhido aguarda no precipício..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Twilight Bureaus",
+      "pt": "Gabinetes do Crepúsculo"
+     },
+     "hint": {
+      "en": "unattended offices of Order leadership...",
+      "pt": "Escritórios sem supervisão da liderança da ordem..."
+     }
+    }
+   ]
+  },
+  "G6_town": {
+   "name": {
+    "en": "All That Remains",
+    "pt": "Tudo o que Resta"
+   },
+   "sights": []
+  },
+  "G6_1": {
+   "name": {
+    "en": "Corrupted Expanse",
+    "pt": "Extensão Corrompida"
+   },
+   "sights": []
+  },
+  "G6_2": {
+   "name": {
+    "en": "Asala's Dream",
+    "pt": "Sonho de Asala"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "The Divine Sekhema",
+      "pt": "A Sekhema Divina"
+     },
+     "hint": {
+      "en": "devote yourself to her, or be destroyed...",
+      "pt": "Dedique-se a ela ou seja destruído..."
+     }
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Ivory Allegiance",
+      "pt": "Lealdade de Marfim"
+     },
+     "hint": {
+      "en": "pale, obedient, unquestioning...",
+      "pt": "Pálido, obediente, que não questiona..."
+     }
+    },
+    {
+     "kind": "unknown",
+     "name": {
+      "en": "Serene Interloper",
+      "pt": "Intruso Sereno"
+     },
+     "hint": {
+      "en": "a place where wishes might be granted...",
+      "pt": "Um lugar onde desejos poderiam ser realizados..."
+     }
+    }
+   ]
+  },
+  "G6_3": {
+   "name": {
+    "en": "Doryani's Dream",
+    "pt": "Sonho de Doryani"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "The Prodigium",
+      "pt": "O Prodígio"
+     },
+     "hint": {
+      "en": "endless torture in pursuit of immortality...",
+      "pt": "Tortura sem fim em busca da imortalidade..."
+     }
+    }
+   ]
+  },
+  "G6_4": {
+   "name": {
+    "en": "Tavakai's Dream",
+    "pt": "Sonho de Tavakai"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "The Ngakuramakoi",
+      "pt": "O Ngakuramakoi"
+     },
+     "hint": {
+      "en": "complete control over mind and body...",
+      "pt": "Controle total sobre a mente e o corpo..."
+     }
+    },
+    {
+     "kind": "rare",
+     "name": {
+      "en": "Jade Legacy",
+      "pt": "Legado de Jade"
+     },
+     "hint": {
+      "en": "a hero's memory, petrified in jade...",
+      "pt": "A memória de um herói petrificada em jade..."
+     }
+    }
+   ]
+  },
+  "G6_5": {
+   "name": {
+    "en": "Oriana's Dream",
+    "pt": "Sonho de Oriana"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "Church of the Fractured",
+      "pt": "Igreja dos Fragmentados"
+     },
+     "hint": {
+      "en": "there is no price too high for her Utopia...",
+      "pt": "Não há preço alto demais para a sua Utopia..."
+     },
+     "reward": "G6_5:Oriana, the Fractured"
+    }
+   ]
+  },
+  "G6_6_1": {
+   "name": {
+    "en": "Domain of the Beast",
+    "pt": "Domínio da Besta"
+   },
+   "sights": [
+    {
+     "kind": "crystal",
+     "name": {
+      "en": "Essences",
+      "pt": "Essências"
+     },
+     "hint": {
+      "en": "Nightmare captured within ancient crystal...",
+      "pt": "Pesadelo aprisionado dentro de um cristal antigo..."
+     }
+    }
+   ]
+  },
+  "G6_6_2": {
+   "name": {
+    "en": "Nexus of Nightmare",
+    "pt": "Nexus do Pesadelo"
+   },
+   "sights": [
+    {
+     "kind": "boss",
+     "name": {
+      "en": "The Beast",
+      "pt": "A Besta"
+     },
+     "hint": {
+      "en": "the culmination of man's arrogance...",
+      "pt": "O ápice da arrogância humana..."
+     }
+    },
+    {
+     "kind": "chest",
+     "name": {
+      "en": "Strongboxes",
+      "pt": "Caixas-forte"
+     },
+     "hint": {
+      "en": "what waits within the mind's manifestations...?",
+      "pt": "O que aguarda dentro das manifestações da mente...?"
+     }
+    }
+   ]
+  },
+  "G_Endgame_Town": {
+   "name": {
+    "en": "The Ziggurat Refuge",
+    "pt": "O Refúgio Zigurate"
+   },
+   "sights": []
+  },
+  "Conquerors_Village_Defence": {
+   "name": {
+    "en": "Threatened Village",
+    "pt": "Vilarejo Ameaçado"
+   },
+   "act": 1,
+   "level": 13,
+   "sights": [
+    {
+     "kind": "battle",
+     "name": {
+      "en": "Threatened Village",
+      "pt": "Vilarejo Ameaçado"
+     }
+    }
+   ]
+  },
+  "Conquerors_Village_Offense": {
+   "name": {
+    "en": "Corrupted Hamlet",
+    "pt": "Povoado Corrompido"
+   },
+   "act": 1,
+   "level": 7,
+   "sights": [
+    {
+     "kind": "battle",
+     "name": {
+      "en": "Corrupted Hamlet",
+      "pt": "Povoado Corrompido"
+     }
+    }
+   ]
+  },
+  "Conquerors_NobleCemetery": {
+   "name": {
+    "en": "Crimson Cemetery",
+    "pt": "Cemitério Carmesim"
+   },
+   "act": 1,
+   "level": 8,
+   "sights": [
+    {
+     "kind": "battle",
+     "name": {
+      "en": "Crimson Cemetery",
+      "pt": "Cemitério Carmesim"
+     },
+     "hint": {
+      "en": "Led by Stenor, the Dusk Bringer and Trivian, the Dawn Caller",
+      "pt": "Sob o comando de Stenor, o Arauto do Crepúsculo e Trivian, o Convocador do Amanhecer"
+     }
+    }
+   ]
+  },
+  "Conquerors_Prison": {
+   "name": {
+    "en": "Ogham Prison",
+    "pt": "Prisão de Ogham"
+   },
+   "act": 1,
+   "level": 15,
+   "sights": [
+    {
+     "kind": "battle",
+     "name": {
+      "en": "Ogham Prison",
+      "pt": "Prisão de Ogham"
+     },
+     "hint": {
+      "en": "Led by Moricar, the Fell Warden",
+      "pt": "Sob o comando de Moricar, o Guardião Malévolo"
+     }
+    }
+   ]
+  },
+  "Conquerors_ForestCamp": {
+   "name": {
+    "en": "Forest Outpost",
+    "pt": "Entreposto da Floresta"
+   },
+   "act": 1,
+   "level": 5,
+   "sights": [
+    {
+     "kind": "battle",
+     "name": {
+      "en": "Forest Outpost",
+      "pt": "Entreposto da Floresta"
+     }
+    }
+   ]
+  },
+  "Conquerors_Caravan": {
+   "name": {
+    "en": "Bandit Caravan",
+    "pt": "Caravana de Bandidos"
+   },
+   "act": 2,
+   "level": 20,
+   "sights": [
+    {
+     "kind": "battle",
+     "name": {
+      "en": "Bandit Caravan",
+      "pt": "Caravana de Bandidos"
+     }
+    }
+   ]
+  },
+  "Conquerors_WaterTemple": {
+   "name": {
+    "en": "Sacred Temple",
+    "pt": "Templo Sagrado"
+   },
+   "act": 2,
+   "level": 28,
+   "sights": [
+    {
+     "kind": "battle",
+     "name": {
+      "en": "Sacred Temple",
+      "pt": "Templo Sagrado"
+     }
+    }
+   ]
+  },
+  "Conquerors_FaridunQimah": {
+   "name": {
+    "en": "Arid Reservoir",
+    "pt": "Reservatório Árido"
+   },
+   "act": 2,
+   "level": 32,
+   "sights": [
+    {
+     "kind": "battle",
+     "name": {
+      "en": "Arid Reservoir",
+      "pt": "Reservatório Árido"
+     },
+     "hint": {
+      "en": "Led by Azmadi, the Faridun Prince",
+      "pt": "Sob o comando de Azmadi, o Príncipe Faridun"
+     }
+    }
+   ]
+  },
+  "Conquerors_SerpentClan": {
+   "name": {
+    "en": "Serpent Clan Stronghold",
+    "pt": "Fortaleza do Clã da Serpente"
+   },
+   "act": 2,
+   "level": 24,
+   "sights": [
+    {
+     "kind": "battle",
+     "name": {
+      "en": "Serpent Clan Stronghold",
+      "pt": "Fortaleza do Clã da Serpente"
+     },
+     "hint": {
+      "en": "Led by Elzarah, the Cobra Lord",
+      "pt": "Sob o comando de Elzarah, o Senhor das Najas"
+     }
+    }
+   ]
+  },
+  "Conquerors_FaridunGates": {
+   "name": {
+    "en": "Fortified Gate",
+    "pt": "Portão Fortificado"
+   },
+   "act": 2,
+   "level": 23,
+   "sights": [
+    {
+     "kind": "battle",
+     "name": {
+      "en": "Fortified Gate",
+      "pt": "Portão Fortificado"
+     },
+     "hint": {
+      "en": "Led by Vornas, the Fell Flame",
+      "pt": "Sob o comando de Vornas, a Chama Malévola"
+     }
+    }
+   ]
+  },
+  "Conquerors_Carver": {
+   "name": {
+    "en": "Azak Village",
+    "pt": "Aldeia Azak"
+   },
+   "act": 3,
+   "level": 38,
+   "sights": [
+    {
+     "kind": "battle",
+     "name": {
+      "en": "Azak Village",
+      "pt": "Aldeia Azak"
+     },
+     "hint": {
+      "en": "Led by Ixlitzi, the Blood Drinker and Jikatzi, the Flesh Tearer",
+      "pt": "Sob o comando de Ixlitzi, a Bebedora de Sangue e Jikatzi, o Dilacerador de Carnes"
+     }
+    }
+   ]
+  },
+  "Conquerors_Ziggurat": {
+   "name": {
+    "en": "Imperilled Encampment",
+    "pt": "Acampamento em Perigo"
+   },
+   "act": 3,
+   "level": 35,
+   "sights": [
+    {
+     "kind": "battle",
+     "name": {
+      "en": "Imperilled Encampment",
+      "pt": "Acampamento em Perigo"
+     }
+    }
+   ]
+  },
+  "Conquerors_Picts_Ritual": {
+   "name": {
+    "en": "Menacing Ritual Site",
+    "pt": "Local de Ritual Ameaçador"
+   },
+   "act": 3,
+   "level": 40,
+   "sights": [
+    {
+     "kind": "battle",
+     "name": {
+      "en": "Menacing Ritual Site",
+      "pt": "Local de Ritual Ameaçador"
+     },
+     "hint": {
+      "en": "Led by Rakkar, the Frozen Talon",
+      "pt": "Sob o comando de Rakkar, a Garra Congelada"
+     }
+    }
+   ]
+  },
+  "Conquerors_Picts_Village": {
+   "name": {
+    "en": "Foreboding Village",
+    "pt": "Vilarejo Sinistro"
+   },
+   "act": 3,
+   "level": 44,
+   "sights": [
+    {
+     "kind": "battle",
+     "name": {
+      "en": "Foreboding Village",
+      "pt": "Vilarejo Sinistro"
+     },
+     "hint": {
+      "en": "Led by Lythara, the Wayward Spear",
+      "pt": "Sob o comando de Lythara, a Lança Desgarrada"
+     }
+    }
+   ],
+   "alias": [
+    "Conquerors_Picts_Village2"
+   ]
+  },
+  "Conquerors_GoblinCamp": {
+   "name": {
+    "en": "Kinfolk Bestiary",
+    "pt": "Bestiário do Clã da Família"
+   },
+   "act": 4,
+   "level": 47,
+   "sights": [
+    {
+     "kind": "battle",
+     "name": {
+      "en": "Kinfolk Bestiary",
+      "pt": "Bestiário do Clã da Família"
+     },
+     "hint": {
+      "en": "Led by Gilgakire, the Sand Stalker",
+      "pt": "Sob o comando de Gilgakire, o Perseguidor das Areias"
+     }
+    }
+   ]
+  },
+  "Conquerors_LostMen_Ritual": {
+   "name": {
+    "en": "Lost Men Ritual Site",
+    "pt": "Local de Ritual dos Perdidos"
+   },
+   "act": 4,
+   "level": 47,
+   "sights": [
+    {
+     "kind": "battle",
+     "name": {
+      "en": "Lost Men Ritual Site",
+      "pt": "Local de Ritual dos Perdidos"
+     },
+     "hint": {
+      "en": "Led by Tek Bor Gug, the Bonemancer",
+      "pt": "Sob o comando de Tek Bor Gug, o Ossomante"
+     }
+    }
+   ]
+  },
+  "Conquerors_Karui_Offence": {
+   "name": {
+    "en": "Raider Village",
+    "pt": "Vila dos Saqueadores"
+   },
+   "act": 4,
+   "level": 47,
+   "sights": [
+    {
+     "kind": "battle",
+     "name": {
+      "en": "Raider Village",
+      "pt": "Vila dos Saqueadores"
+     }
+    }
+   ]
+  },
+  "Conquerors_Karui_Defence": {
+   "name": {
+    "en": "Embattled Tribe",
+    "pt": "Tribo Disputada"
+   },
+   "act": 4,
+   "level": 47,
+   "sights": [
+    {
+     "kind": "battle",
+     "name": {
+      "en": "Embattled Tribe",
+      "pt": "Tribo Disputada"
+     }
+    }
+   ]
+  },
+  "Conquerors_EstateSiege": {
+   "name": {
+    "en": "Garrisoned Estate",
+    "pt": "Propriedade Guarnecida"
+   },
+   "act": 5,
+   "level": 58,
+   "sights": [
+    {
+     "kind": "battle",
+     "name": {
+      "en": "Garrisoned Estate",
+      "pt": "Propriedade Guarnecida"
+     }
+    }
+   ]
+  },
+  "Conquerors_Lighthouse": {
+   "name": {
+    "en": "Twilight Watchtower",
+    "pt": "Torre de Vigia do Crepúsculo"
+   },
+   "act": 5,
+   "level": 57,
+   "sights": [
+    {
+     "kind": "battle",
+     "name": {
+      "en": "Twilight Watchtower",
+      "pt": "Torre de Vigia do Crepúsculo"
+     },
+     "hint": {
+      "en": "Led by Pruvius, the Unbroken",
+      "pt": "Sob o comando de Pruvius, o Inquebrável"
+     }
+    }
+   ],
+   "alias": [
+    "Conquerors_Lighthouse2",
+    "Conquerors_Docks"
+   ]
+  },
+  "Conquerors_QuarryCamp": {
+   "name": {
+    "en": "Enslavement Quarry",
+    "pt": "Pedreira de Escravização"
+   },
+   "act": 5,
+   "level": 55,
+   "sights": [
+    {
+     "kind": "battle",
+     "name": {
+      "en": "Enslavement Quarry",
+      "pt": "Pedreira de Escravização"
+     },
+     "hint": {
+      "en": "Led by Valen, the Dread Carnifex",
+      "pt": "Sob o comando de Valen, o Carnífice Pavoroso"
+     }
+    }
+   ]
+  },
+  "Conquerors_Temples": {
+   "name": {
+    "en": "Heretical Temple",
+    "pt": "Templo Herético"
+   },
+   "act": 5,
+   "level": 60,
+   "sights": [
+    {
+     "kind": "battle",
+     "name": {
+      "en": "Heretical Temple",
+      "pt": "Templo Herético"
+     },
+     "hint": {
+      "en": "Led by Kyros, the Ruptured",
+      "pt": "Sob o comando de Kyros, o Rompido"
+     }
+    }
+   ]
+  }
+ }
+}

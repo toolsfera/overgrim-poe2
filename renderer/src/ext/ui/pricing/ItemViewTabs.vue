@@ -1,0 +1,31 @@
+<template>
+  <div class="ext-theme ext-view-tabs">
+    <ExtTabs
+      :model-value="modelValue"
+      :tabs="[
+        { value: 'price', label: t('item_views.price') },
+        { value: 'side', label: t('item_views.side') },
+      ]"
+      @update:model-value="emit('update:modelValue', $event)"
+    />
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ExtTabs } from "../components";
+import { useExtI18n } from "../i18n";
+
+/** Preço ou item, em tela estreita demais para os dois lado a lado. */
+defineProps<{ modelValue: "price" | "side" }>();
+const emit = defineEmits<{
+  (e: "update:modelValue", value: "price" | "side"): void;
+}>();
+const { t } = useExtI18n();
+</script>
+
+<style scoped>
+.ext-view-tabs {
+  padding: var(--ext-space-2);
+  background: var(--ext-panel);
+}
+</style>

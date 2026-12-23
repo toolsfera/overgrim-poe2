@@ -1,0 +1,26 @@
+import type { SwapLevel } from "./item-answer";
+import type { ItemPotential } from "./potential";
+
+/**
+ * Gastar mais um orbe nesta peça?
+ * - `equip`: já passa a peça em uso e não há onde melhorar;
+ * - `equip-more`: já passa, e o espaço livre é aposta;
+ * - `go`: ainda não passa, mas pode, com boa parte dos mods ajudando;
+ * - `risky`: pode passar, com poucos mods ajudando;
+ * - `short`: nem com os melhores mods passaria;
+ * - `full`: sem espaço livre e não passa.
+ */
+export type OrbAdvice =
+  "equip" | "equip-more" | "go" | "risky" | "short" | "full";
+
+export function orbAdvice(
+  swap: SwapLevel | undefined,
+  potential: ItemPotential | undefined,
+): OrbAdvice {
+  const wins = swap === "better" || swap === "empty";
+  if (wins)
+    return potential && potential.level !== "low" ? "equip-more" : "equip";
+  if (!potential) return "full";
+  if (potential.level === "low") return "short";
+  return potential.level === "high" ? "go" : "risky";
+}

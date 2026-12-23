@@ -1,0 +1,4 @@
+# Estes arquivos são lidos linha a linha pelo app: sempre LF, também no Windows.
+renderer/public/ext-data/** text=auto eol=lf
+*.filter text eol=lf
+fixtures/** text=auto eol=lf

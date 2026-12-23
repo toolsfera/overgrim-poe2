@@ -1,0 +1,452 @@
+<template>
+  <widget
+    :config="config"
+    :hideable="false"
+    :removable="false"
+    move-handles="corners"
+    v-slot="{ isEditing }"
+  >
+    <!-- [ext] Menu no visual do addon: widgets por categoria e catálogo para adicionar. -->
+    <ExtFrame>
+      <div class="ext-theme ext-menu">
+        <div class="ext-menu__bar">
+          <MenuBrand :vertical="multiline" />
+          <div ref="groupList" class="ext-menu__groups">
+            <ExtWell
+              v-for="group in widgetGroups"
+              :key="group.category"
+              :title="t(`ext.widget_menu.categories.${group.category}`)"
+              :data-tour="group.category"
+            >
+              <div class="ext-menu__icons">
+                <div
+                  v-for="widget in group.items"
+                  :key="widget.wmId"
+                  class="ext-menu__slot"
+                  :class="{
+                    'ext-menu__slot--confirm': confirmId === widget.wmId,
+                  }"
+                  @mouseleave="confirmId = null"
+                >
+                  <!-- [ext] Arte do addon quando o tipo tem ícone pintado. -->
+                  <ExtSlot
+                    button
+                    :class="{
+                      'ext-menu__btn--text': !widget.image && !widget.icon,
+                    }"
+                    :image="widget.image"
+                    :icon="widget.glyph"
+                    :mark="widget.copy"
+                    :active="widget.wmWants === 'show'"
+                    :danger="confirmId === widget.wmId"
+                    :label="widget.name"
+                    :data-tour="widget.wmType"
+                    @click="toggle(widget)"
+                  >
+                    <i
+                      v-if="!widget.image && widget.savedIcon"
+                      class="fas"
+                      :class="widget.savedIcon"
+                      aria-hidden="true"
+                    />
+                    <span v-if="widget.title">{{ widget.title }}</span>
+                  </ExtSlot>
+                  <!-- Remover: o primeiro clique arma, o segundo remove; sair do ícone desarma. -->
+                  <button
+                    v-if="widget.removable"
+                    type="button"
+                    class="ext-menu__remove"
+                    :title="removeLabel(widget)"
+                    :aria-label="removeLabel(widget)"
+                    @click="removeWidget(widget.wmId)"
+                  >
+                    <i
+                      class="fas"
+                      :class="
+                        confirmId === widget.wmId ? 'fa-trash-can' : 'fa-xmark'
+                      "
+                      aria-hidden="true"
+                    />
+                  </button>
+                </div>
+              </div>
+            </ExtWell>
+            <ExtSlot
+              button
+              class="ext-menu__add"
+              :icon="adding ? 'close' : 'plus'"
+              :active="adding"
+              :label="
+                adding
+                  ? t('ext.widget_menu.add_close')
+                  : t('ext.widget_menu.add')
+              "
+              data-tour="add"
+              @click="adding = !adding"
+            />
+          </div>
+          <!-- [ext] atalhos do addon numa coluna só deles, fora da fila de janelas -->
+          <MenuExtras :vertical="multiline" />
+        </div>
+        <!-- [ext] O campo de colar item do EE2 saiu: o preço abre pelo atalho. -->
+      </div>
+    </ExtFrame>
+    <!-- [ext] O que o menu abre fica por cima das janelas: crescendo, ele empurraria todas. -->
+    <div
+      v-if="adding || isEditing"
+      class="ext-theme ext-menu__pop"
+      :data-up="popUp || undefined"
+      :data-end="popEnd || undefined"
+      :style="{ '--pop-room': `${popRoom}px` }"
+    >
+      <WidgetCatalog v-if="adding" :entries="catalog" @pick="createOfType" />
+      <div v-if="isEditing" class="ext-menu__foot">
+        <ui-toggle v-model="config.alwaysShow">{{
+          t(":always_show")
+        }}</ui-toggle>
+      </div>
+    </div>
+    <Teleport v-if="adding" to="#overlay-window">
+      <div class="ext-menu-shade" @click="adding = false" />
+    </Teleport>
+  </widget>
+</template>
+
+<script lang="ts">
+import {
+  defineComponent,
+  PropType,
+  computed,
+  inject,
+  onMounted,
+  ref,
+  watch,
+} from "vue";
+import { useOpenWidget } from "@/ext/ui/composables/use-open-widget"; // [ext]
+import { useDialog } from "@/ext/ui/composables/use-dialog"; // [ext]
+import { useLeaveOverlay } from "@/ext/ui/composables/use-leave-overlay"; // [ext]
+import { offerUndo } from "@/ext/ui/toast/toast-store"; // [ext]
+import { AppConfig } from "@/web/Config"; // [ext]
+import UiToggle from "@/web/ui/UiToggle.vue";
+import {
+  Widget as IWidget,
+  WidgetManager,
+  WidgetMenu,
+  WidgetSpec,
+} from "./interfaces";
+import { registry } from "./widget-registry";
+import Widget from "./Widget.vue";
+import { useI18nNs } from "@/web/i18n";
+import {
+  DEFAULT_SAVED_ICONS,
+  DEFAULT_SAVED_TITLES,
+  WIDGET_TYPE_ICONS,
+  widgetImage,
+} from "@/ext/ui/dock/widget-icons"; // [ext]
+import { useShrinkWrap } from "@/ext/ui/dock/use-shrink-wrap"; // [ext]
+import MenuExtras from "@/ext/ui/dock/MenuExtras.vue"; // [ext]
+import MenuBrand from "@/ext/ui/dock/MenuBrand.vue"; // [ext]
+import { groupByCategory } from "@/ext/ui/dock/widget-categories"; // [ext]
+import WidgetCatalog from "@/ext/ui/dock/WidgetCatalog.vue"; // [ext]
+import { ExtFrame, ExtSlot, ExtWell } from "@/ext/ui/components"; // [ext]
+
+/** [ext] Folga entre o que abre e a borda da tela. */
+const POP_GAP_PX = 16;
+
+export default defineComponent({
+  widget: {
+    type: "menu",
+    instances: "single",
+    initInstance: (): WidgetMenu => {
+      return {
+        wmId: 0,
+        wmType: "menu",
+        wmTitle: "",
+        wmWants: "show",
+        wmZorder: 1,
+        wmFlags: ["invisible-on-blur", "menu::skip"],
+        anchor: {
+          pos: "tl",
+          x: 5,
+          y: 5,
+        },
+        alwaysShow: false,
+      };
+    },
+  } satisfies WidgetSpec,
+  components: {
+    MenuBrand,
+    MenuExtras,
+    Widget,
+    UiToggle,
+    WidgetCatalog,
+    ExtFrame,
+    ExtSlot,
+    ExtWell,
+  },
+  props: {
+    config: {
+      type: Object as PropType<WidgetMenu>,
+      required: true,
+    },
+  },
+  setup(props) {
+    const wm = inject<WidgetManager>("wm")!;
+    const { t } = useI18nNs("widget_menu");
+
+    const widgets = computed(() => {
+      return wm.widgets.value
+        .filter(
+          (widget) =>
+            !widget.wmFlags.includes("menu::skip") &&
+            (props.config.alwaysShow || widget.wmWants === "hide"),
+        )
+        .map((widget) => {
+          const regexMatch = widget.wmTitle.match(
+            /^(?:\{icon=(?<icon>[^}]+)\}\s*)?(?<title>.*)$/,
+          );
+          // [ext] Sem título salvo, usa o nome traduzido do tipo em vez de "#<id>".
+          const trNameKey = registry.widgets.find(
+            ({ widget: spec }) => spec.type === widget.wmType,
+          )?.widget.trNameKey;
+          const typeName = trNameKey ? t(trNameKey) : undefined;
+          // [ext] O título padrão do tipo ("XP") não é escolha do usuário: vale a arte.
+          const rawTitle = regexMatch?.groups!.title;
+          const savedTitle =
+            rawTitle === DEFAULT_SAVED_TITLES[widget.wmType] ? "" : rawTitle;
+          // [ext] Sem título salvo, widgets com ícone conhecido mostram só o ícone
+          // (nome no tooltip) para a barra não vazar da tela com muitos widgets.
+          const savedIcon = regexMatch?.groups!.icon;
+          const glyph =
+            savedIcon || savedTitle
+              ? undefined
+              : WIDGET_TYPE_ICONS[widget.wmType];
+          const icon = savedIcon ?? glyph;
+          const spec = registry.widgets.find(
+            ({ widget: s }) => s.type === widget.wmType,
+          )?.widget;
+          const sameType = wm.widgets.value.filter(
+            (w) => w.wmType === widget.wmType,
+          );
+          return {
+            wmId: widget.wmId,
+            wmType: widget.wmType,
+            // [ext] Nome para leitores de tela e o botão de remover.
+            name: savedTitle || typeName || `#${widget.wmId}`,
+            // [ext] Só os tipos que se pode criar de novo saem do menu.
+            removable: spec?.instances === "multi",
+            copy:
+              sameType.length > 1
+                ? sameType.findIndex((w) => w.wmId === widget.wmId) + 1
+                : undefined,
+            wmWants: widget.wmWants,
+            title:
+              savedTitle ||
+              (!icon ? (typeName ?? `#${widget.wmId}`) : undefined),
+            icon,
+            glyph,
+            savedIcon,
+            image:
+              icon &&
+              (!savedIcon || savedIcon === DEFAULT_SAVED_ICONS[widget.wmType])
+                ? widgetImage(widget.wmType)
+                : undefined,
+          };
+        });
+    });
+
+    const openExtWidget = useOpenWidget(); // [ext]
+    // [ext] o menu acaba onde os ícones acabam, sem um vazio no fim da linha
+    const groupList = ref<HTMLElement | null>(null);
+    const { multiline } = useShrinkWrap(groupList, () => widgets.value);
+    // [ext] Catálogo para adicionar, aberto no próprio menu (sem o popover branco).
+    const adding = ref(false);
+    // [ext] Para que lado ele abre: o que tem mais espaço a partir do menu.
+    const popUp = ref(false);
+    const popEnd = ref(false);
+    const popRoom = ref(0);
+    function placePop() {
+      const menu = groupList.value
+        ?.closest(".ext-frame")
+        ?.getBoundingClientRect();
+      if (!menu) return;
+      const below = window.innerHeight - menu.bottom;
+      popUp.value = menu.top > below;
+      popEnd.value = menu.left > window.innerWidth - menu.right;
+      popRoom.value = Math.max(menu.top, below) - POP_GAP_PX;
+    }
+    watch(adding, placePop, { flush: "sync" });
+    onMounted(placePop);
+    useLeaveOverlay(() => (adding.value = false)); // [ext]
+    // [ext] Esc fecha só o catálogo
+    useDialog(
+      () => adding.value,
+      () => (adding.value = false),
+    );
+    // [ext] Remover em dois cliques no "x" do ícone.
+    const confirmId = ref<number | null>(null);
+    // [ext] Tipos que dá para criar; o que já está no menu aparece marcado no catálogo.
+    const catalog = computed(() => {
+      const present = new Set(wm.widgets.value.map((w) => w.wmType));
+      return registry.widgets
+        .filter(({ widget }) => widget.instances === "multi")
+        .map(({ widget }) => ({
+          type: widget.type,
+          name: t(widget.trNameKey ?? widget.type),
+          present: present.has(widget.type),
+        }));
+    });
+
+    return {
+      t,
+      groupList,
+      multiline,
+      widgets,
+      adding,
+      popUp,
+      popEnd,
+      popRoom,
+      confirmId,
+      removeWidget(wmId: number) {
+        if (confirmId.value !== wmId) {
+          confirmId.value = wmId;
+          return;
+        }
+        confirmId.value = null;
+        const before = AppConfig().widgets;
+        wm.remove(wmId);
+        // [ext]
+        offerUndo("widget", () => (AppConfig().widgets = before));
+      },
+      widgetGroups: computed(() =>
+        groupByCategory(widgets.value, (w) => w.wmType),
+      ),
+      catalog,
+      removeLabel: (widget: { wmId: number; name: string }) =>
+        confirmId.value === widget.wmId
+          ? t("ext.widget_menu.remove_confirm")
+          : t("ext.widget_menu.remove", [widget.name]),
+      createOfType(type: string) {
+        // [ext] Janela do addon que já existe: mostra a que está aberta em vez de
+        // criar outra igual (abas repetidas no painel).
+        if (type.startsWith("ext-") && openExtWidget) openExtWidget(type);
+        else wm.create(type);
+        adding.value = false;
+      },
+      toggle(widget: Pick<IWidget, "wmId" | "wmWants">) {
+        if (widget.wmWants === "hide") {
+          wm.show(widget.wmId);
+        } else {
+          wm.hide(widget.wmId);
+        }
+      },
+    };
+  },
+});
+</script>
+
+<style scoped>
+.ext-menu {
+  /* A marca soma a largura dela: os grupos quebram como antes. */
+  max-width: calc(min(52rem, 64vw) + 9rem);
+  border: var(--ext-frame);
+  border-radius: var(--ext-radius);
+  background: var(--ext-panel-surface);
+}
+.ext-menu__groups {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--ext-space-2);
+  min-width: 0;
+}
+.ext-menu__bar {
+  display: flex;
+  align-items: stretch;
+  gap: var(--ext-space-2);
+  padding: var(--ext-space-3) var(--ext-space-3) var(--ext-space-2);
+}
+.ext-menu__icons {
+  display: flex;
+  gap: var(--ext-space-1);
+}
+.ext-menu__slot {
+  position: relative;
+}
+.ext-menu__btn--text {
+  width: auto;
+  padding: 0 var(--ext-space-2);
+  color: var(--ext-ink);
+}
+.ext-menu__remove {
+  position: absolute;
+  top: -0.375rem;
+  right: -0.375rem;
+  display: none;
+  place-items: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 1px solid var(--ext-field-line);
+  border-radius: 50%;
+  background: var(--ext-panel);
+  color: var(--ext-muted);
+  font-size: 0.625rem;
+}
+.ext-menu__slot:hover .ext-menu__remove,
+.ext-menu__remove:focus-visible {
+  display: grid;
+}
+.ext-menu__remove:hover {
+  border-color: var(--ext-verdict-skip);
+  color: var(--ext-verdict-skip);
+}
+.ext-menu__slot--confirm .ext-menu__remove {
+  display: grid;
+  border-color: var(--ext-verdict-skip);
+  background: var(--ext-verdict-skip);
+  color: var(--ext-bg);
+}
+.ext-menu__add {
+  align-self: flex-end;
+  margin-bottom: calc(var(--ext-space-2) + 1px);
+  border-style: dashed;
+}
+.ext-menu__pop {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  z-index: 3;
+  width: min(56rem, 70vw);
+  max-height: var(--pop-room);
+  overflow-y: auto;
+  border: 1px solid var(--ext-bronze);
+  border-radius: var(--ext-radius);
+  background: var(--ext-panel-surface);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.7);
+}
+.ext-menu__pop[data-up] {
+  top: auto;
+  bottom: calc(100% + 2px);
+}
+.ext-menu__pop[data-end] {
+  right: 0;
+  left: auto;
+}
+.ext-menu__foot {
+  padding: var(--ext-space-3);
+}
+</style>
+
+<style>
+/* [ext] Com o catálogo aberto, tudo menos o menu escurece, e nada sai do lugar. */
+.ext-menu-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 950;
+  background: rgb(0 0 0 / 0.65);
+}
+#overlay-window:has(> .ext-menu-shade) [data-wm-type="menu"] {
+  z-index: 951 !important;
+}
+</style>

@@ -1,0 +1,49 @@
+import { createApp, watch } from "vue";
+import App from "./web/App.vue";
+import * as I18n from "./web/i18n";
+import * as Data from "./assets/data";
+import { initConfig, AppConfig } from "./web/Config";
+import { Host } from "./web/background/IPC";
+import UnsavedDot from "./ext/ui/settings/unsaved/UnsavedDot.vue"; // [ext]
+import { getAddonSettings } from "./ext/adapters/ee2-config/addon-settings"; // [ext]
+import { installSkinWatcher } from "./ext/ui/theme/use-skin"; // [ext]
+import { appLanguage } from "./ext/adapters/ee2-config/app-language"; // [ext]
+import { followGameLanguage } from "./ext/adapters/host/game-language"; // [ext]
+import { installEe2Icons } from "./ext/ui/icons/ee2-icons"; // [ext]
+(async function () {
+  await initConfig();
+  await followGameLanguage(); // [ext]
+  installSkinWatcher(() => getAddonSettings(AppConfig()).appearance); // [ext]
+  installEe2Icons(); // [ext] os ícones de fonte do EE2 viram glifos nossos
+  // [ext] o idioma dos textos é o do addon; o dos itens, o do jogo
+  const i18nPlugin = await I18n.init(appLanguage(AppConfig()));
+  await Data.init(AppConfig().language);
+  await Host.init();
+
+  watch(
+    () => appLanguage(AppConfig()), // [ext]
+    (language) => I18n.loadLang(language),
+  );
+  // [ext] Os itens ficam em módulos, fora do estado das telas: outro idioma do jogo pede tela nova.
+  watch(
+    () => AppConfig().language,
+    (language) => {
+      // Na janela própria a pessoa está nas configurações: nada ali mostra item.
+      if (Host.isSettingsWindow) return Data.loadForLang(language);
+      // Dá tempo de a configuração chegar ao processo principal.
+      setTimeout(() => location.reload(), 500);
+    },
+  );
+
+  const app = createApp(App);
+  app.use(i18nPlugin);
+  // [ext] pontinho de "alterado e não salvo" nas páginas de configurações
+  app.component("UnsavedDot", UnsavedDot);
+  app.mount("#app");
+  if (import.meta.env.DEV) {
+    app.config.performance = true;
+    console.error("DEV MODE");
+  }
+})().catch((err: unknown) => {
+  console.error("[boot] failed to mount app", err);
+});

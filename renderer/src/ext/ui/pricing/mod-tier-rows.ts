@@ -1,0 +1,203 @@
+import { computed, ref, toRaw, type Ref } from "vue";
+import type { ParsedItem } from "@/parser";
+import type { ParsedModifier } from "@/parser/advanced-mod-desc";
+import { AppConfig } from "@/web/Config";
+import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
+import {
+  canShowModTiers,
+  itemModTiers,
+} from "../../adapters/ee2-item/mod-tier-input";
+import { loadModTiers } from "../../adapters/ext-data/load-crafting-data";
+import type { ModTierData, TierReport } from "../../core/crafting/mod-tiers";
+import { formatNumber, useExtI18n } from "../i18n";
+
+export type TierStatus = "best" | "cap" | "reach" | "none";
+
+export interface ModTierRow {
+  /** O mod do item de onde a linha veio. */
+  modifier: ParsedModifier;
+  label: string;
+  fractured: boolean;
+  status: TierStatus;
+  rank?: number;
+  total: number;
+  tier: string;
+  /** Quão bom é o tier, em palavra: ninguém precisa saber que T1 é o melhor. */
+  grade?: TierGrade;
+  gradeText: string;
+  tierHint: string;
+  statusText: string;
+  statusHint: string;
+  roll?: string;
+  rollPct?: number;
+  rollHint?: string;
+  rollLevel?: "low" | "mid" | "high";
+}
+
+type Translate = (key: string, ...args: unknown[]) => string;
+
+export function tierStatus(report: TierReport): TierStatus {
+  if (!report.rank) return "none";
+  if (report.rank === 1) return "best";
+  if (!report.bestRankAtLevel || report.rank <= report.bestRankAtLevel) {
+    return "cap";
+  }
+  return "reach";
+}
+
+export type TierGrade = "weak" | "fair" | "good" | "top";
+
+/** Só o T1 é `top`; o resto divide a escada da base em três partes. */
+export function tierGrade(rank: number, total: number): TierGrade {
+  if (total <= 1 || rank <= 1) return "top";
+  const ratio = (total - Math.min(rank, total)) / (total - 1);
+  return ratio >= 0.66 ? "good" : ratio >= 0.33 ? "fair" : "weak";
+}
+
+/** Em PoE o número menor é o melhor; o tooltip diz isso com todas as letras. */
+function tierHint(rank: number | undefined, total: number, t: Translate) {
+  if (!rank) return t("crafting.tiers.unknown");
+  if (rank === 1) return t("crafting.tiers.tier_hint_best", { total });
+  if (rank >= total)
+    return t("crafting.tiers.tier_hint_worst", { rank, total });
+  return t("crafting.tiers.tier_hint", { rank, total, above: rank - 1 });
+}
+
+/** "26%"; a faixa vem em valores do EE2 (média nos mods de dois números). */
+function rollText(
+  report: TierReport,
+  t: Translate,
+  num: (value: number) => string,
+): Pick<ModTierRow, "roll" | "rollPct" | "rollHint" | "rollLevel"> {
+  if (report.rollQuality === undefined) return {};
+  const pct = Math.round(report.rollQuality * 100);
+  const stat = report.current?.stats[0];
+  return {
+    roll: t("crafting.tiers.roll", { pct: `${pct}%` }),
+    rollPct: pct,
+    rollHint:
+      stat?.min !== undefined && stat.max !== undefined
+        ? t("crafting.tiers.roll_hint", {
+            min: num(stat.min),
+            max: num(stat.max),
+          })
+        : undefined,
+    rollLevel: pct >= 80 ? "high" : pct < 30 ? "low" : "mid",
+  };
+}
+
+/** Num tier bom é o roll que decide o valor da peça; num fraco ele só distrai. */
+export function showsRoll(row: Pick<ModTierRow, "grade" | "rollPct">): boolean {
+  return (
+    row.rollPct !== undefined && (row.grade === "good" || row.grade === "top")
+  );
+}
+
+/** Tudo sobre o tier de um mod, uma frase por linha, para a dica do mouse. */
+export function tierRowHint(row: ModTierRow, t: Translate): string {
+  return [
+    row.label,
+    `${row.gradeText}. ${row.tierHint}`,
+    row.status === "reach" ? `${row.statusText}. ${row.statusHint}` : "",
+    row.roll ? `${t("crafting.tiers.roll_short")}: ${row.roll}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
+/** Uma linha por mod do item que bate com algum tier conhecido da base. */
+export function buildModTierRows(
+  item: ParsedItem,
+  data: ModTierData,
+  t: Translate,
+  num: (value: number) => string,
+): ModTierRow[] {
+  const mods = itemModTiers(item, data) ?? [];
+  return mods
+    .filter((m) => m.report)
+    .map((m) => {
+      const report = m.report!;
+      const s = tierStatus(report);
+      const above = report.rank && report.rank > 1 ? report.rank - 1 : 0;
+      return {
+        modifier: m.modifier,
+        label: m.label,
+        fractured: m.fractured,
+        status: s,
+        rank: report.rank,
+        total: report.total,
+        tier: report.rank
+          ? t("crafting.tiers.tier", { rank: report.rank, total: report.total })
+          : "",
+        grade: report.rank ? tierGrade(report.rank, report.total) : undefined,
+        gradeText: report.rank
+          ? t(`crafting.tiers.grade.${tierGrade(report.rank, report.total)}`)
+          : "",
+        tierHint: tierHint(report.rank, report.total, t),
+        statusText:
+          s === "best"
+            ? t("crafting.tiers.best")
+            : s === "cap"
+              ? t("crafting.tiers.at_cap")
+              : s === "reach"
+                ? t("crafting.tiers.can_reach", {
+                    rank: report.bestRankAtLevel,
+                  })
+                : "",
+        statusHint: above
+          ? t("crafting.tiers.next_hint", {
+              rank: above,
+              level: report.nextLevel,
+            })
+          : t("crafting.tiers.best_hint", { level: report.best.level }),
+        ...rollText(report, t, num),
+      };
+    });
+}
+
+/**
+ * Linhas de tier dos mods do item, já com os dados carregados. `force` ignora a
+ * opção "mostrar tiers" do price check (janela de qualidade do item).
+ */
+export function useModTierRows(
+  item: Ref<ParsedItem> | (() => ParsedItem),
+  options: { force?: () => boolean | undefined } = {},
+) {
+  const { t, locale } = useExtI18n();
+  const num = (value: number) => formatNumber(value, locale.value);
+  const getItem = typeof item === "function" ? item : () => item.value;
+
+  const visible = computed(
+    () =>
+      (options.force?.() ||
+        getAddonSettings(AppConfig()).priceCheck.showModTiers) &&
+      canShowModTiers(getItem()),
+  );
+
+  const data = ref<ModTierData | null>(null);
+  const loadError = ref<string | null>(null);
+  if (visible.value) {
+    loadModTiers()
+      .then((result) =>
+        result.match(
+          (value) => (data.value = value),
+          (error) => (loadError.value = error),
+        ),
+      )
+      .catch((e: unknown) => (loadError.value = String(e)));
+  }
+
+  const rows = computed(() =>
+    data.value && visible.value
+      ? buildModTierRows(getItem(), data.value, t, num)
+      : [],
+  );
+
+  /** Linhas dos mods dados (um filtro pode juntar vários mods do item). */
+  function rowsFor(modifiers: readonly ParsedModifier[]): ModTierRow[] {
+    const wanted = new Set(modifiers.map((m) => toRaw(m)));
+    return rows.value.filter((r) => wanted.has(toRaw(r.modifier)));
+  }
+
+  return { visible, rows, loadError, rowsFor };
+}

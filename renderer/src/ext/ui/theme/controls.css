@@ -1,0 +1,892 @@
+/*
+ * Controles do addon e do EE2 num visual só. As classes ficam globais de propósito: os
+ * componentes de ext/ui/components (ExtButton, ExtInput...) e os Ui* do EE2 usam as mesmas.
+ * Regra: tela nova usa o componente; classe solta só quando ele não atende.
+ */
+
+/* --- Glifos (ExtIcon) --------------------------------------------------- */
+/* Um pouco maior que a letra: o entalhe do desenho some em 1em. */
+.ext-icon {
+  flex: none;
+}
+.ext-icon:not(.fas) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-style: normal;
+}
+/* Um caractere sem largura dá ao ícone a linha de base e a altura do texto: ele fica no meio
+   da primeira linha em qualquer alinhamento, sem ajuste em cada tela. */
+.ext-icon:not(.fas)::before {
+  content: "\200b";
+}
+.ext-icon > svg {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+.ext-icon--spin.fas,
+.ext-icon--spin > svg {
+  animation: ext-spin 1s linear infinite;
+}
+@keyframes ext-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* --- Campos ------------------------------------------------------------ */
+.ext-input,
+.ext-select {
+  box-sizing: border-box;
+  min-height: var(--ext-control);
+  padding: 0.125rem var(--ext-control-pad);
+  border: 1px solid var(--ext-field-line);
+  border-radius: var(--ext-radius);
+  background-color: var(--ext-field);
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.5);
+  color: var(--ext-ink);
+  font: inherit;
+  font-size: var(--ext-control-text);
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  transition: border-color 120ms;
+}
+.ext-input::placeholder {
+  color: var(--ext-muted);
+  opacity: 1;
+}
+.ext-input:hover:not(:disabled),
+.ext-select:hover:not(:disabled) {
+  border-color: var(--ext-bronze);
+}
+.ext-input:focus,
+.ext-select:focus {
+  outline: none;
+  border-color: var(--ext-gold);
+}
+.ext-input[aria-invalid="true"] {
+  border-color: var(--ext-verdict-skip);
+}
+textarea.ext-input {
+  padding-block: var(--ext-space-1);
+  resize: vertical;
+}
+.ext-input[type="number"] {
+  font-variant-numeric: tabular-nums;
+}
+.ext-input[type="search"]::-webkit-search-cancel-button {
+  appearance: none;
+}
+.ext-input[type="color"] {
+  width: 2.25rem;
+  padding: 2px;
+}
+/* A seta do sistema é cinza-clara e ignora a skin: desenha uma com a cor dela. */
+.ext-select {
+  appearance: none;
+  padding-right: 1.625rem;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ext-gold) 50%),
+    linear-gradient(-45deg, transparent 50%, var(--ext-gold) 50%);
+  background-position:
+    right 0.75rem center,
+    right 0.5rem center;
+  background-repeat: no-repeat;
+  background-size: 0.25rem 0.25rem;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.ext-select option {
+  background: var(--ext-panel);
+  color: var(--ext-ink);
+}
+
+/* Campo com ícone à esquerda e botão de limpar à direita (ExtInput). */
+.ext-inputbox {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+}
+.ext-inputbox > .ext-input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+.ext-inputbox > .ext-inputbox__icon {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--ext-space-2);
+  display: flex;
+  align-items: center;
+  color: var(--ext-muted);
+  font-size: var(--ext-text-md);
+  pointer-events: none;
+}
+.ext-inputbox--icon > .ext-input {
+  padding-left: 1.75rem;
+}
+.ext-inputbox--clear > .ext-input {
+  padding-right: 1.75rem;
+}
+.ext-inputbox__clear {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  color: var(--ext-muted);
+  font-size: var(--ext-text-xs);
+}
+.ext-inputbox__clear:hover {
+  color: var(--ext-ink);
+}
+
+/* --- Botões ------------------------------------------------------------ */
+.ext-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ext-space-2);
+  box-sizing: border-box;
+  min-height: var(--ext-control);
+  padding: 0.125rem var(--ext-control-pad);
+  border: var(--ext-frame);
+  border-radius: var(--ext-radius);
+  background: linear-gradient(var(--ext-panel-raised), var(--ext-panel));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+  color: var(--ext-gold);
+  font-family: var(--ext-font-display);
+  font-size: var(--ext-control-text);
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 120ms,
+    color 120ms,
+    background-color 120ms;
+}
+.ext-button:hover:not(:disabled) {
+  border-color: var(--ext-gold);
+  color: var(--ext-ink);
+}
+.ext-button:active:not(:disabled) {
+  background: var(--ext-field);
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.6);
+}
+.ext-button--sm {
+  min-height: var(--ext-control-sm);
+  padding-inline: var(--ext-control-sm-pad);
+  font-size: var(--ext-control-sm-text);
+}
+.ext-button--icon {
+  width: var(--ext-control);
+  padding-inline: 0;
+}
+.ext-button--icon.ext-button--sm {
+  width: var(--ext-control-sm);
+}
+/* Ação secundária: sem fundo, para não competir com a principal. */
+.ext-button--ghost {
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+  color: var(--ext-muted);
+}
+.ext-button--ghost:hover:not(:disabled) {
+  border-color: var(--ext-line);
+  background: var(--ext-hover);
+  color: var(--ext-gold);
+}
+.ext-button--danger {
+  border-color: color-mix(
+    in srgb,
+    var(--ext-verdict-skip) 65%,
+    var(--ext-line)
+  );
+  color: var(--ext-verdict-skip);
+}
+.ext-button--danger:hover:not(:disabled) {
+  border-color: var(--ext-verdict-skip);
+  color: var(--ext-ink);
+}
+.ext-button[aria-pressed="true"],
+.ext-button[aria-expanded="true"] {
+  border-color: var(--ext-gold);
+  background: var(--ext-selected);
+}
+/* Ação secundária em texto, para não encher o painel de botões. */
+.ext-link {
+  padding: 0;
+  color: var(--ext-gold);
+  text-decoration: underline;
+  text-decoration-color: var(--ext-bronze);
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.ext-link:hover {
+  color: var(--ext-ink);
+}
+
+/* --- Marcar e ligar ---------------------------------------------------- */
+.ext-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ext-space-2);
+  text-align: left;
+  cursor: pointer;
+}
+.ext-check:hover .ext-check__box,
+.ext-check:hover .ext-switch__track {
+  border-color: var(--ext-gold);
+}
+.ext-check[aria-disabled="true"] {
+  opacity: var(--ext-dim);
+  cursor: not-allowed;
+}
+/* O input nativo recebe foco e teclado; o desenho é dele mesmo. */
+.ext-check__box,
+.ext-theme input[type="checkbox"]:not(.ext-switch__track) {
+  appearance: none;
+  display: inline-grid;
+  flex: none;
+  place-content: center;
+  box-sizing: border-box;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  border: 1px solid var(--ext-field-line);
+  border-radius: var(--ext-radius);
+  background: var(--ext-field);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.6);
+  cursor: pointer;
+}
+.ext-check__box::before,
+.ext-theme input[type="checkbox"]:not(.ext-switch__track)::before {
+  content: "";
+  width: 0.625rem;
+  height: 0.625rem;
+  background: var(--ext-bg);
+  clip-path: polygon(14% 44%, 0 62%, 40% 100%, 100% 18%, 82% 4%, 38% 66%);
+  transform: scale(0);
+}
+.ext-check__box:checked,
+.ext-check__box[data-checked="true"],
+.ext-theme input[type="checkbox"]:not(.ext-switch__track):checked {
+  border-color: var(--ext-gold);
+  background: var(--ext-gold);
+}
+.ext-check__box:checked::before,
+.ext-check__box[data-checked="true"]::before,
+.ext-theme input[type="checkbox"]:not(.ext-switch__track):checked::before {
+  transform: scale(1);
+}
+.ext-check__box:indeterminate::before {
+  background: var(--ext-gold);
+  clip-path: inset(40% 0);
+  transform: scale(1);
+}
+.ext-check__box--radio,
+.ext-check__box--radio::before {
+  border-radius: 50%;
+}
+.ext-check__box--radio::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  clip-path: none;
+}
+
+/* Interruptor: pílula com bolinha. Desligado é vazado e apagado; ligado, preenchido. */
+.ext-switch__track {
+  appearance: none;
+  position: relative;
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  width: 2.25rem;
+  height: 1.25rem;
+  margin: 0;
+  border: 1px solid var(--ext-field-line);
+  border-radius: 999px;
+  background: var(--ext-field);
+  cursor: pointer;
+  transition:
+    border-color 120ms,
+    background-color 120ms;
+}
+.ext-switch__track::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0.1875rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-top: -0.375rem;
+  border-radius: 50%;
+  background: var(--ext-muted);
+  transition:
+    left 120ms,
+    background-color 120ms;
+}
+.ext-switch__track:checked,
+.ext-switch__track[data-checked="true"] {
+  border-color: var(--ext-gold);
+  background: var(--ext-gold);
+}
+.ext-switch__track:checked::before,
+.ext-switch__track[data-checked="true"]::before {
+  left: calc(100% - 0.9375rem);
+  background: var(--ext-bg);
+}
+
+.ext-theme input[type="range"],
+.ext-range {
+  appearance: none;
+  height: 1.125rem;
+  background: none;
+  cursor: pointer;
+}
+.ext-theme input[type="range"]::-webkit-slider-runnable-track,
+.ext-range::-webkit-slider-runnable-track {
+  height: 0.375rem;
+  border: 1px solid var(--ext-field-line);
+  border-radius: var(--ext-radius);
+  background: var(--ext-field);
+}
+.ext-theme input[type="range"]::-webkit-slider-thumb,
+.ext-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-top: -0.25rem;
+  border: 1px solid var(--ext-bg);
+  border-radius: 50%;
+  background: var(--ext-gold);
+}
+
+/* --- Abas, chips e selos ----------------------------------------------- */
+.ext-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.ext-tabs__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ext-space-1);
+  min-height: var(--ext-control-sm);
+  padding: 0.125rem var(--ext-control-sm-pad);
+  border: 1px solid var(--ext-line);
+  border-radius: var(--ext-radius);
+  background: var(--ext-well);
+  color: var(--ext-muted);
+  font-size: var(--ext-control-sm-text);
+  line-height: 1.2;
+}
+.ext-tabs__tab:hover:not(:disabled) {
+  border-color: var(--ext-field-line);
+  color: var(--ext-ink);
+}
+.ext-tabs__tab[aria-selected="true"] {
+  border-color: var(--ext-bronze);
+  background: var(--ext-selected);
+  color: var(--ext-gold);
+}
+/* No painel sobra lugar: a opção ganha respiro e letra maior. */
+.ext-docked .ext-tabs__tab {
+  min-height: var(--ext-option);
+  padding: 0 var(--ext-option-pad);
+  font-size: var(--ext-option-text);
+}
+/* Troca de tela dentro da janela: mais forte que uma escolha de opção. */
+.ext-tabs--nav {
+  gap: var(--ext-space-2);
+}
+.ext-tabs.ext-tabs--nav > .ext-tabs__tab {
+  gap: var(--ext-space-2);
+  min-height: var(--ext-nav);
+  padding: 0 var(--ext-nav-pad);
+  border-color: var(--ext-bronze);
+  color: var(--ext-ink);
+  font-family: var(--ext-font-display);
+  font-size: var(--ext-nav-text);
+}
+.ext-tabs--nav > .ext-tabs__tab:hover:not(:disabled) {
+  border-color: var(--ext-gold);
+}
+.ext-tabs--nav > .ext-tabs__tab[aria-selected="true"] {
+  border-color: var(--ext-gold);
+  background: var(--ext-panel-raised);
+  box-shadow: inset 0 -2px 0 var(--ext-gold);
+  color: var(--ext-gold);
+}
+.ext-tabs__tab:disabled {
+  opacity: var(--ext-dim);
+}
+.ext-tabs__count {
+  color: var(--ext-muted);
+  font-size: var(--ext-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.ext-badge {
+  --ext-tone: var(--ext-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ext-space-1);
+  padding: 0 0.375rem;
+  border: 1px solid color-mix(in srgb, var(--ext-tone) 55%, transparent);
+  border-radius: var(--ext-radius);
+  background: color-mix(in srgb, var(--ext-tone) 12%, transparent);
+  color: var(--ext-tone);
+  font-size: var(--ext-text-xs);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.ext-badge--gold {
+  --ext-tone: var(--ext-gold);
+}
+.ext-badge--good {
+  --ext-tone: var(--ext-verdict-run);
+}
+.ext-badge--warn {
+  --ext-tone: var(--ext-verdict-caution);
+}
+.ext-badge--bad {
+  --ext-tone: var(--ext-verdict-skip);
+}
+
+/* Barra de ordenação (ExtSort): o critério ativo mostra a direção. */
+.ext-sort {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ext-space-1);
+}
+.ext-sort__label {
+  margin-right: var(--ext-space-1);
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
+}
+.ext-sort__dir {
+  width: 0.625rem;
+  font-size: 0.625rem;
+  text-align: center;
+}
+/* Cabeçalho de coluna que ordena (ExtSortHeader). */
+.ext-sorthead {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ext-space-1);
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+}
+.ext-sorthead:hover,
+.ext-sorthead--on {
+  color: var(--ext-gold);
+}
+.ext-sorthead:not(.ext-sorthead--on) .ext-sort__dir {
+  opacity: 0.45;
+}
+
+/* --- Caixas ------------------------------------------------------------ */
+/* Compartimento rebaixado com o nome em cima (ExtWell). */
+.ext-well {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ext-space-1);
+  padding: var(--ext-space-1) var(--ext-space-2) var(--ext-space-2);
+  border: var(--ext-hairline);
+  border-radius: var(--ext-radius);
+  background: var(--ext-well);
+  box-shadow: var(--ext-well-shadow);
+}
+.ext-caption {
+  margin: 0;
+  color: var(--ext-muted);
+  font-family: var(--ext-font-display);
+  font-size: var(--ext-text-sm);
+  font-weight: normal;
+  line-height: 1.2;
+}
+
+/* Encaixe do inventário do jogo: fundo fundo, luz no centro e chanfro por dentro (ExtSlot). */
+.ext-slot {
+  position: relative;
+  display: grid;
+  flex: none;
+  grid-template: 100% / 100%;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--ext-slot-size, 2.75rem);
+  height: var(--ext-slot-size, 2.75rem);
+  border: 1px solid color-mix(in srgb, var(--ext-field-line) 55%, var(--ext-bg));
+  border-radius: var(--ext-radius);
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      color-mix(in srgb, var(--ext-bronze) 18%, transparent),
+      transparent 70%
+    ),
+    var(--ext-field);
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.7),
+    inset 0 1px 0 rgb(255 255 255 / 0.05);
+  color: var(--ext-muted);
+}
+.ext-slot__img {
+  width: 76%;
+  height: 76%;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.8));
+}
+.ext-slot__mark {
+  position: absolute;
+  bottom: 1px;
+  left: 3px;
+  color: var(--ext-gold);
+  font-size: 0.6875rem;
+  line-height: 1;
+  text-shadow: 0 0 2px #000;
+}
+button.ext-slot:hover:not(:disabled),
+:is(a, button):hover > .ext-slot {
+  border-color: var(--ext-bronze);
+}
+.ext-slot--on {
+  border-color: var(--ext-gold);
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      color-mix(in srgb, var(--ext-gold) 26%, transparent),
+      transparent 74%
+    ),
+    var(--ext-field);
+}
+.ext-slot--danger {
+  border-color: var(--ext-verdict-skip);
+  background: color-mix(in srgb, var(--ext-verdict-skip) 22%, var(--ext-field));
+}
+
+/* Recado curto dentro de um painel (ExtNote). */
+.ext-note {
+  margin: 0;
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
+}
+.ext-note--good {
+  color: var(--ext-verdict-run);
+}
+.ext-note--warn {
+  color: var(--ext-verdict-caution);
+}
+.ext-note--bad {
+  color: var(--ext-verdict-skip);
+}
+
+/* --- Estados comuns ---------------------------------------------------- */
+:is(.ext-input, .ext-select, .ext-button, .ext-slot, .ext-check__box):disabled {
+  cursor: not-allowed;
+}
+:is(.ext-input, .ext-select, .ext-check__box):disabled {
+  opacity: var(--ext-dim);
+}
+.ext-slot:disabled {
+  opacity: 0.5;
+}
+/* Desativado perde o relevo e a cor, mas o rótulo continua legível. */
+.ext-button:disabled {
+  border-color: var(--ext-line);
+  background: none;
+  box-shadow: none;
+  color: rgb(var(--ext-gray-600));
+}
+/* Foco só para teclado: anel visível em qualquer controle. */
+:is(
+  .ext-theme button,
+  .ext-theme a,
+  .ext-button,
+  .ext-input,
+  .ext-select,
+  .ext-tabs__tab,
+  .ext-check__box,
+  .ext-switch__track,
+  .ext-check
+):focus-visible {
+  outline: 2px solid var(--ext-gold);
+  outline-offset: 2px;
+}
+.ext-inputbox > .ext-input:focus-visible,
+.ext-input:focus-visible {
+  outline-offset: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ext-switch__track,
+  .ext-switch__track::before {
+    transition: none;
+  }
+}
+
+/*
+ * Janelas do EE2: os campos crus de lá (classes do Tailwind) ganham o mesmo visual sem
+ * editar cada arquivo do upstream.
+ */
+#app :is(input, select, textarea):is(.bg-gray-900, .bg-gray-700) {
+  border: 1px solid var(--ext-field-line);
+  border-radius: var(--ext-radius);
+  background-color: var(--ext-field);
+  color: var(--ext-ink);
+}
+#app :is(input, select, textarea):is(.bg-gray-900, .bg-gray-700):focus {
+  border-color: var(--ext-gold);
+}
+.btn {
+  border: 1px solid var(--ext-line);
+  border-radius: var(--ext-radius);
+}
+.btn:hover:not(:disabled) {
+  border-color: var(--ext-bronze);
+  color: var(--ext-gold);
+}
+
+/* Popover do EE2 (tippy "light"): painel do addon no lugar da moldura branca. */
+.tippy-box.tippy-box[data-theme~="light"] {
+  border: var(--ext-frame);
+  border-radius: var(--ext-radius);
+  background: var(--ext-panel-surface);
+  box-shadow: var(--ext-shadow);
+  color: var(--ext-ink);
+}
+.tippy-box.tippy-box[data-theme~="light"] > .tippy-content {
+  padding: 0;
+}
+.tippy-box.tippy-box[data-theme~="light"][data-placement^="top"]
+  > .tippy-arrow::before {
+  border-top-color: var(--ext-bronze);
+}
+.tippy-box.tippy-box[data-theme~="light"][data-placement^="bottom"]
+  > .tippy-arrow::before {
+  border-bottom-color: var(--ext-bronze);
+}
+.tippy-box.tippy-box[data-theme~="light"][data-placement^="left"]
+  > .tippy-arrow::before {
+  border-left-color: var(--ext-bronze);
+}
+.tippy-box.tippy-box[data-theme~="light"][data-placement^="right"]
+  > .tippy-arrow::before {
+  border-right-color: var(--ext-bronze);
+}
+
+/* Janela solta que o ímã pôs num vão menor que ela: a moldura e o conteúdo encolhem juntos. */
+[data-ext-fit] > .ext-frame {
+  min-width: 0;
+  max-width: var(--ext-fit-width);
+  max-height: var(--ext-fit-height);
+}
+/* Sem os 10px da moldura de cada lado; o conteúdo já tem a própria rolagem. */
+[data-ext-fit] > .ext-frame > :first-child {
+  min-width: 0 !important;
+  max-width: calc(var(--ext-fit-width) - 20px) !important;
+  max-height: calc(var(--ext-fit-height) - 20px) !important;
+}
+
+/* A faixa do topo usa a largura toda do espaço livre. */
+[data-ext-fit="fill"] > .ext-frame {
+  width: var(--ext-fit-width) !important;
+}
+[data-ext-fit="fill"] > .ext-frame > :first-child {
+  width: 100% !important;
+}
+
+/* "Aperte a tecla para continuar editando", por cima do jogo. */
+.ext-resume {
+  position: absolute;
+  top: var(--ext-space-4);
+  left: 50%;
+  z-index: 998;
+  padding: var(--ext-space-3) var(--ext-space-4);
+  transform: translateX(-50%);
+  border: 1px solid var(--ext-bronze);
+  border-radius: var(--ext-radius);
+  background: var(--ext-panel-surface);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 55%);
+  color: var(--ext-ink);
+  font-size: 1rem;
+}
+.ext-resume kbd {
+  padding: 0 var(--ext-space-2);
+  border: 1px solid var(--ext-field-line);
+  border-radius: var(--ext-radius);
+  background: var(--ext-field);
+  color: var(--ext-gold);
+  font-family: var(--ext-font-body);
+}
+
+/*
+ * Tudo que abre surge com o mesmo fade. Um elemento que estava em display:none refaz a animação ao
+ * voltar, então vale a cada abertura. O tempo vem de Configurações → Skins (--ext-fade).
+ */
+@keyframes ext-appear {
+  from {
+    opacity: 0;
+  }
+}
+.ext-appear,
+.ext-dock,
+.ext-docked,
+.ext-resume,
+.ext-support,
+.ext-tour,
+#price-window,
+[data-wm-widget] {
+  animation: ext-appear var(--ext-fade, 150ms) ease-out;
+}
+
+/* As peças que a pessoa veste, por ícone, espalhadas na largura toda da janela. */
+.ext-theme .ext-pieces {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr));
+  gap: var(--ext-space-2);
+}
+.ext-theme .ext-piece {
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: var(--ext-space-1);
+  padding: var(--ext-space-2) var(--ext-space-1);
+  border: 1px solid var(--ext-line);
+  border-radius: var(--ext-radius);
+  background: var(--ext-well);
+  color: var(--ext-muted);
+  font-size: 0.75rem;
+  line-height: 1.25;
+  text-align: center;
+}
+/* O mouse muda só a borda: dourado é da escolhida, e ela ganha mesmo com o mouse em cima. */
+.ext-theme .ext-piece:hover:where(:not(:disabled)) {
+  border-color: var(--ext-bronze);
+}
+.ext-theme .ext-piece:is([aria-pressed="true"], [aria-checked="true"]) {
+  border-color: var(--ext-gold);
+  background: var(--ext-panel-raised);
+  color: var(--ext-gold);
+}
+.ext-theme .ext-piece__art {
+  width: 4rem;
+  height: 4rem;
+  object-fit: contain;
+}
+/* Como a peça está, numa faixa embaixo; sem tom, está tudo bem. */
+.ext-theme .ext-piece:has(> .ext-piece__state) {
+  grid-template-rows: auto 1fr auto;
+  padding: var(--ext-space-2) 0 0;
+  overflow: hidden;
+}
+.ext-theme .ext-piece__state {
+  --state: var(--ext-muted);
+  justify-self: stretch;
+  padding: 0.125rem var(--ext-space-1);
+  background: color-mix(in srgb, var(--state) 14%, transparent);
+  color: var(--state);
+}
+.ext-piece__state[data-tone="good"] {
+  --state: var(--ext-verdict-run);
+}
+.ext-piece__state[data-tone="warn"] {
+  --state: var(--ext-verdict-caution);
+}
+.ext-piece__state[data-tone="bad"] {
+  --state: var(--ext-verdict-skip);
+}
+.ext-theme .ext-piece .ext-slot {
+  font-size: 1.5rem;
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+}
+/* As armas do jogo são finas e escuras: clareia para dar para reconhecer. */
+.ext-theme .ext-piece .ext-slot__img {
+  width: 100%;
+  height: 100%;
+  filter: brightness(1.35);
+}
+
+/* A tecla da faixa de experiência pôs o mouse nela: o contorno diz que dá para clicar. */
+.ext-theme.ext-xp-editing {
+  outline: 2px solid var(--ext-gold);
+  outline-offset: 2px;
+  background: var(--ext-panel);
+}
+
+/* Item, gema ou busca para escolher, com a arte ao lado do nome. */
+.ext-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ext-space-2);
+  min-height: var(--ext-option);
+  padding: var(--ext-pad-chip);
+  border: 1px solid var(--ext-line);
+  border-radius: var(--ext-radius);
+  background: var(--ext-well);
+  color: var(--ext-ink);
+  text-align: start;
+}
+.ext-chip:hover {
+  border-color: var(--ext-bronze);
+}
+.ext-chip[aria-pressed="true"] {
+  border-color: var(--ext-gold);
+  color: var(--ext-gold);
+}
+.ext-chip > img {
+  width: 1.75rem;
+  height: 1.75rem;
+  object-fit: contain;
+}
+.ext-tabs__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+}
+
+/* Parte que abre com um clique (ExtFold). */
+.ext-fold > summary {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ext-space-2);
+  width: fit-content;
+  color: var(--ext-gold);
+  font: normal var(--ext-text-lg) / 1.5 var(--ext-font-display);
+  list-style: none;
+  cursor: pointer;
+}
+.ext-fold > summary::-webkit-details-marker {
+  display: none;
+}
+.ext-fold > summary:hover {
+  color: var(--ext-ink);
+}
+.ext-fold__arrow {
+  transition: transform 120ms;
+}
+.ext-fold[open] > summary > .ext-fold__arrow {
+  transform: rotate(90deg);
+}
+.ext-fold__body {
+  display: grid;
+  gap: var(--ext-space-3);
+  margin-top: var(--ext-space-2);
+}
+
+/* Ícone e texto que pode quebrar: a segunda linha continua embaixo do texto, não do ícone. */
+.ext-line {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ext-space-2);
+}

@@ -1,0 +1,248 @@
+/* "O que ajuda", no Verificador: a mesma folha para a tela e os dois lados dela. */
+.ext-impact {
+  display: grid;
+  gap: var(--ext-space-3);
+  container: impact / inline-size;
+}
+.ext-impact p,
+.ext-impact h2,
+.ext-impact__box h3 {
+  margin: 0;
+}
+.ext-impact__muted {
+  color: var(--ext-muted);
+  font-size: var(--ext-text-md);
+}
+.ext-impact__info {
+  color: var(--ext-muted);
+  font-size: var(--ext-text-md);
+  cursor: help;
+}
+.ext-impact__fail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ext-space-3);
+  padding: var(--ext-pad-box);
+  border: 1px solid var(--ext-line);
+  border-radius: var(--ext-radius);
+  background: var(--ext-well);
+}
+.ext-impact__fail > .ext-icon {
+  color: var(--ext-verdict-caution);
+  font-size: 1.5rem;
+}
+.ext-impact__fail p {
+  flex: 1 1 18rem;
+}
+.ext-impact__fail small {
+  display: block;
+  color: var(--ext-muted);
+  overflow-wrap: anywhere;
+}
+.ext-impact__source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ext-space-1) var(--ext-space-4);
+  color: var(--ext-muted);
+  font-size: var(--ext-text-md);
+}
+.ext-impact__source > span {
+  cursor: help;
+}
+.ext-impact__source strong {
+  margin-left: var(--ext-space-1);
+  color: var(--ext-ink);
+  font-size: var(--ext-text-lg);
+}
+/* Os cartões das habilidades, com lugar para o nome e o dano. */
+.ext-impact .ext-impact__skills {
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+}
+.ext-impact__skills .ext-piece {
+  color: var(--ext-ink);
+  font-size: var(--ext-text-md);
+}
+.ext-impact__skills .ext-piece > span {
+  padding-inline: var(--ext-space-1);
+}
+/* Aqui a peça é só escolha: o dano vai em texto, sem tarja verde em todas. */
+.ext-impact .ext-impact__skills .ext-piece__state {
+  background: none;
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
+}
+.ext-impact__skills .ext-piece:has([data-idle]):not(:hover) {
+  opacity: var(--ext-dim);
+}
+.ext-impact__hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ext-space-3) var(--ext-space-4);
+  padding: var(--ext-pad-box);
+  border: 1px solid var(--ext-bronze);
+  border-radius: var(--ext-radius);
+  background: var(--ext-panel-raised);
+}
+.ext-impact__hero h2 {
+  color: var(--ext-gold);
+  font: normal var(--ext-text-hero) / 1.2 var(--ext-font-display);
+}
+.ext-impact__hero h2 small {
+  display: block;
+  color: var(--ext-muted);
+  font: var(--ext-text-md) var(--ext-font-body);
+}
+.ext-impact__hero > p:not(.ext-impact__dps) {
+  flex: 1 1 20rem;
+}
+.ext-impact__dps {
+  margin-left: auto !important;
+  color: var(--ext-muted);
+}
+.ext-impact__dps strong {
+  margin-right: var(--ext-space-1);
+  color: var(--ext-ink);
+  font: normal 2rem/1 var(--ext-font-display);
+}
+.ext-impact__sides {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr));
+  align-items: start;
+  gap: var(--ext-space-3);
+}
+.ext-impact__box {
+  display: grid;
+  gap: var(--ext-space-2);
+  min-width: 0;
+  padding: var(--ext-pad-box);
+  border: 1px solid var(--ext-line);
+  border-radius: var(--ext-radius);
+  background: var(--ext-well);
+  container: impact / inline-size;
+}
+.ext-impact__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ext-space-2);
+}
+.ext-impact__using + .ext-impact__head {
+  margin-top: var(--ext-space-3);
+}
+.ext-impact__head h3 {
+  color: var(--ext-ink);
+  font: normal var(--ext-text-box) var(--ext-font-display);
+}
+.ext-impact__head h3 small {
+  margin-left: var(--ext-space-2);
+  color: var(--ext-muted);
+  font: var(--ext-text-sm) var(--ext-font-body);
+}
+.ext-impact__filter {
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-2);
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
+}
+.ext-impact__using {
+  display: grid;
+  gap: var(--ext-space-1);
+}
+.ext-impact__box ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* A conta nova está a caminho: a lista antiga fica, apagada. */
+.ext-impact__box [data-stale] {
+  opacity: var(--ext-dim);
+}
+.ext-impact__out {
+  padding: 0 var(--ext-space-2);
+  border-radius: var(--ext-radius);
+  background: var(--ext-gold);
+  color: var(--ext-bg);
+  font-size: var(--ext-text-sm);
+}
+/* Guarda o lugar, para a coluna não andar quando a escolha muda. */
+.ext-impact__out[data-on="false"] {
+  visibility: hidden;
+}
+.ext-impact__plus {
+  justify-content: center;
+  width: 2rem;
+  color: var(--ext-gold);
+}
+.ext-impact__cut,
+.ext-impact__types {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
+  white-space: nowrap;
+}
+.ext-impact__cut {
+  min-width: 4.75rem;
+}
+.ext-impact__cut img,
+.ext-impact__types img {
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: contain;
+}
+.ext-impact__types {
+  justify-content: flex-end;
+  min-width: 7.5rem;
+  cursor: help;
+}
+.ext-impact__types img {
+  filter: brightness(1.35);
+}
+.ext-impact__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ext-space-2);
+}
+.ext-impact__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ext-space-1);
+}
+.ext-impact__chips li {
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-2);
+  padding: var(--ext-pad-chip);
+  border: 1px solid var(--ext-line);
+  border-radius: var(--ext-radius);
+  line-height: 1.2;
+}
+.ext-impact__chips img {
+  width: 1.75rem;
+  height: 1.75rem;
+  object-fit: contain;
+}
+.ext-impact__chips small {
+  display: block;
+  color: var(--ext-muted);
+  font-size: var(--ext-text-xs);
+}
+.ext-impact__nothing {
+  columns: 16rem;
+  column-gap: var(--ext-space-4);
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
+}
+.ext-impact__nothing li {
+  break-inside: avoid;
+  padding: 2px 0;
+}

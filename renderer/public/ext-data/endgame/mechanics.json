@@ -1,0 +1,979 @@
+{
+ "patch": "1.0.0c",
+ "reviewedAt": "2026-12-23",
+ "sources": [
+  "repoe",
+  "poe2db",
+  "mythras"
+ ],
+ "mechanics": [
+  {
+   "id": "conquerors",
+   "kind": "league",
+   "name": {
+    "en": "Conquerors of Wraeclast",
+    "pt": "Conquistadores de Wraeclast"
+   },
+   "what": {
+    "en": "This league's mechanic: you raise an army, win battles with it and take castles.",
+    "pt": "A mecânica desta liga: você monta um exército, vence batalhas com ele e toma castelos."
+   },
+   "steps": [
+    {
+     "en": "In each area, kill the guards of the Supplies cache and loot it. Battles do not start without Supplies.",
+     "pt": "Em cada área, mate os guardas do baú de Supplies e pegue tudo. Sem Supplies a batalha não começa."
+    },
+    {
+     "en": "Talk to Varric in town to hire troops with gold and open the battle.",
+     "pt": "Fale com Varric na cidade para contratar tropas com ouro e abrir a batalha."
+    },
+    {
+     "en": "Place your troops watching the meter that compares both armies.",
+     "pt": "Posicione as tropas olhando o medidor, que compara os dois exércitos."
+    },
+    {
+     "en": "Fight alongside them and go for the ranged enemies first.",
+     "pt": "Lute junto e vá primeiro nos inimigos que atacam de longe."
+    },
+    {
+     "en": "Beat the fortification's boss, take his key and open the treasury.",
+     "pt": "Vença o chefe da fortificação, pegue a chave dele e abra a tesouraria."
+    }
+   ],
+   "care": [
+    {
+     "en": "Troops that die leave your army. Winning with too many losses is expensive.",
+     "pt": "Tropa que morre sai do seu exército. Vencer gastando tropa demais sai caro."
+    },
+    {
+     "en": "An item with a fractured modifier cannot take Forgemarks. Mark everything you want to change before reforging.",
+     "pt": "Item com modificador rompido não recebe Marca da Forja. Marque tudo o que quer trocar antes de reforjar."
+    }
+   ],
+   "rewards": [
+    {
+     "note": {
+      "en": "For weapons and quivers",
+      "pt": "Para arma e aljava"
+     },
+     "items": [
+      "Crimson Iron",
+      "Sanguine Iron",
+      "Sovereign Iron"
+     ]
+    },
+    {
+     "note": {
+      "en": "For armour and belts",
+      "pt": "Para armadura e cinto"
+     },
+     "items": [
+      "Scarlet Hide",
+      "Incurable Hide",
+      "Undying Hide"
+     ]
+    },
+    {
+     "note": {
+      "en": "For amulets and rings",
+      "pt": "Para amuleto e anel"
+     },
+     "items": [
+      "Vermilion Gold",
+      "Auric Gold",
+      "Eternal Gold"
+     ]
+    },
+    {
+     "note": {
+      "en": "For jewels",
+      "pt": "Para joia"
+     },
+     "items": [
+      "Raw Bloodstone"
+     ]
+    },
+    {
+     "note": {
+      "en": "Bloodmarks: one per item, become an exclusive modifier",
+      "pt": "Marcas de Sangue: uma por item, viram um modificador exclusivo"
+     },
+     "items": [
+      "Bloodvial of Komaki",
+      "Bloodvial of Eldra",
+      "Bloodvial of Rithva",
+      "Bloodvial of Sevira"
+     ]
+    }
+   ],
+   "boss": "sevira",
+   "more": [
+    {
+     "title": {
+      "en": "Reforging",
+      "pt": "Reforja"
+     },
+     "points": [
+      {
+       "en": "In act 1, the quest in the *Mausoleum of the Praetor* unlocks Varric's Reforging Bench.",
+       "pt": "No ato 1, a missão no *Mausoléu do Pretor* libera a Bancada de Reforja de Varric."
+      },
+      {
+       "en": "Apply one mark to each modifier you want to replace, with no limit, and reforge.",
+       "pt": "Aplique uma marca em cada modificador que quer trocar, sem limite, e reforje."
+      },
+      {
+       "en": "Each mark becomes a new fractured modifier, which never leaves the item.",
+       "pt": "Cada marca vira um modificador rompido novo, que não sai mais do item."
+      },
+      {
+       "en": "Greater marks give modifiers of level 35 or higher, and perfect ones, 50 or higher.",
+       "pt": "A marca maior dá modificador de nível 35 ou mais, e a perfeita, de 50 ou mais."
+      }
+     ]
+    },
+    {
+     "title": {
+      "en": "Troops",
+      "pt": "Tropas"
+     },
+     "points": [
+      {
+       "en": "Beasts take double Lightning Damage.",
+       "pt": "Fera sofre o dobro de dano elétrico."
+      },
+      {
+       "en": "Fire, Cold and Lightning deal double to vulnerable troops and half to resistant ones.",
+       "pt": "Fogo, frio e raio causam o dobro em tropa vulnerável e metade em tropa resistente."
+      },
+      {
+       "en": "*Recruitment Outpost*: complete a map connected to it to recruit troops there.",
+       "pt": "*Entreposto de Recrutamento*: complete um mapa ligado a ele para contratar tropas ali."
+      }
+     ]
+    },
+    {
+     "title": {
+      "en": "Commanders and castles",
+      "pt": "Comandantes e castelos"
+     },
+     "points": [
+      {
+       "en": "Up to 3 commanders run maps in real time with your troops and waystones. You keep the items; they keep the gold.",
+       "pt": "Até 3 comandantes fazem mapas em tempo real com suas tropas e pedras-guia. Os itens são seus; o ouro fica com eles."
+      },
+      {
+       "en": "Give them tablets to get more out of the map.",
+       "pt": "Dê tábuas a eles para o mapa render mais."
+      },
+      {
+       "en": "Your faction's castles give item rarity and work as Atlas starting points.",
+       "pt": "Castelo da sua facção dá raridade de item e serve de ponto de partida no Atlas."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "breach",
+   "kind": "core",
+   "name": {
+    "en": "Breach",
+    "pt": "Fenda"
+   },
+   "what": {
+    "en": "A rift that pours out monsters from another world for a short time.",
+    "pt": "Um rasgo que solta monstros de outro mundo por pouco tempo."
+   },
+   "steps": [
+    {
+     "en": "Step into the purple tear to open the Unstable Breach.",
+     "pt": "Entre no rasgo roxo para abrir a Fenda Instável."
+    },
+    {
+     "en": "Keep killing: each kill holds the Breach open.",
+     "pt": "Mate sem parar: cada morte segura a Fenda aberta."
+    },
+    {
+     "en": "With enough kills it stabilises. Beat the stronger monsters in the centre.",
+     "pt": "Com mortes suficientes ela se estabiliza. Vença os monstros mais fortes no centro."
+    },
+    {
+     "en": "In a *Breach Hive*, fight to the centre and defend Ailith while she destroys it.",
+     "pt": "Numa *Colmeia da Fenda*, abra caminho até o centro e defenda Ailith enquanto ela destrói tudo."
+    }
+   ],
+   "care": [
+    {
+     "en": "If Ailith dies, the hive stays.",
+     "pt": "Se Ailith morrer, a colmeia continua lá."
+    }
+   ],
+   "rewards": [
+    {
+     "note": {
+      "en": "A full stack becomes a Breachstone",
+      "pt": "Pilha cheia vira Pedra de Fenda"
+     },
+     "items": [
+      "Breach Splinter",
+      "Breachstone"
+     ]
+    },
+    {
+     "note": {
+      "en": "Wombgifts, to grow at the Genesis Tree",
+      "pt": "Dádivas do Ventre, para crescer na Árvore de Gênese"
+     },
+     "items": [
+      "Lavish Wombgift",
+      "Ornate Wombgift",
+      "Banded Wombgift",
+      "Signet Wombgift"
+     ]
+    }
+   ],
+   "passives": [
+    {
+     "name": {
+      "en": "Reality Wound",
+      "pt": "Ferimento da Realidade"
+     },
+     "effect": {
+      "en": "Unstable Breaches last 10 seconds longer.",
+      "pt": "A Fenda Instável dura 10 segundos a mais."
+     }
+    },
+    {
+     "name": {
+      "en": "Reactive Hiveseeding",
+      "pt": "Semeadura Reativa de Colmeias"
+     },
+     "effect": {
+      "en": "10% chance to add a hive to a nearby map.",
+      "pt": "10% de chance de pôr uma colmeia num mapa próximo."
+     }
+    },
+    {
+     "name": {
+      "en": "Swelling Hives",
+      "pt": "Colmeias Inchadas"
+     },
+     "effect": {
+      "en": "Hives have one more wave.",
+      "pt": "As colmeias têm uma leva a mais."
+     }
+    }
+   ],
+   "tablet": "Breach Tablet",
+   "boss": "xesht"
+  },
+  {
+   "id": "delirium",
+   "kind": "core",
+   "name": {
+    "en": "Delirium",
+    "pt": "Delírio"
+   },
+   "what": {
+    "en": "A mirror that covers the map in fog. The deeper you go, the harder it gets and the better the drops.",
+    "pt": "Um espelho que cobre o mapa de névoa. Quanto mais fundo, mais difícil e melhor o que cai."
+   },
+   "steps": [
+    {
+     "en": "Walk through the Delirium Mirror.",
+     "pt": "Atravesse o Espelho de Delírio."
+    },
+    {
+     "en": "Stay inside the fog as it spreads, moving towards the boss.",
+     "pt": "Fique dentro da névoa enquanto ela se espalha, indo em direção ao chefe."
+    },
+    {
+     "en": "Walk close to Fracturing Mirrors: they shatter and bring more monsters.",
+     "pt": "Passe perto dos Espelhos Fractais: eles quebram e trazem mais monstros."
+    },
+    {
+     "en": "Break the Shards too, which have more varied rewards.",
+     "pt": "Quebre também as Lascas, que têm recompensas mais variadas."
+    }
+   ],
+   "care": [
+    {
+     "en": "Leave the fog and it ends. Do not go back for loot halfway through.",
+     "pt": "Saiu da névoa, acabou. Não volte para pegar item no meio do caminho."
+    }
+   ],
+   "rewards": [
+    {
+     "note": {
+      "en": "Liquid Emotions, for amulets and jewels",
+      "pt": "Emoções Líquidas, para amuletos e joias"
+     },
+     "items": [
+      "Diluted Liquid Ire",
+      "Diluted Liquid Guilt",
+      "Diluted Liquid Greed",
+      "Liquid Paranoia",
+      "Liquid Envy",
+      "Liquid Disgust",
+      "Liquid Despair",
+      "Concentrated Liquid Fear",
+      "Concentrated Liquid Suffering",
+      "Concentrated Liquid Isolation"
+     ]
+    },
+    {
+     "note": {
+      "en": "For the Simulacrum",
+      "pt": "Para o Simulacrum"
+     },
+     "items": [
+      "Simulacrum Splinter"
+     ]
+    }
+   ],
+   "passives": [
+    {
+     "name": {
+      "en": "Is this about me... or you?",
+      "pt": "Isso é sobre mim... ou sobre você?"
+     },
+     "effect": {
+      "en": "Lets Simulacrum Splinters drop.",
+      "pt": "Libera os Fragmentos de Simulacrum."
+     }
+    },
+    {
+     "name": {
+      "en": "I know your childhood fears...",
+      "pt": "Eu conheço seus medos de infância..."
+     },
+     "effect": {
+      "en": "25% increased chance of Liquid Emotions.",
+      "pt": "25% mais chance de Emoções Líquidas."
+     }
+    },
+    {
+     "name": {
+      "en": "The mirrors... the mirrors!",
+      "pt": "Os espelhos... os espelhos!"
+     },
+     "effect": {
+      "en": "50% more mirrors in the fog.",
+      "pt": "50% mais espelhos na névoa."
+     }
+    }
+   ],
+   "tablet": "Delirium Tablet",
+   "boss": "raven"
+  },
+  {
+   "id": "ritual",
+   "kind": "core",
+   "name": {
+    "en": "Ritual",
+    "pt": "Ritual"
+   },
+   "what": {
+    "en": "Altars that revive what you killed around them and pay in Tribute.",
+    "pt": "Altares que revivem o que você matou em volta deles e pagam em Tributo."
+   },
+   "steps": [
+    {
+     "en": "Kill the monsters inside the altar's circle.",
+     "pt": "Mate os monstros dentro do círculo do altar."
+    },
+    {
+     "en": "Activate the altar and kill them all again. They pay in Tribute.",
+     "pt": "Ative o altar e mate todos de novo. Eles pagam em Tributo."
+    },
+    {
+     "en": "Repeat at the other altars. Tribute adds up over the map.",
+     "pt": "Repita nos outros altares. O Tributo acumula no mapa."
+    },
+    {
+     "en": "Spend at the end. You can refresh the list for Tribute, or defer a favour by paying only part of it.",
+     "pt": "Gaste no fim. Dá para trocar a lista por Tributo, ou adiar um favor pagando só uma parte."
+    }
+   ],
+   "care": [
+    {
+     "en": "You fight locked inside the circle. Deal with dangerous ground before activating it.",
+     "pt": "Você luta preso no círculo. Limpe o chão perigoso antes de ativar."
+    }
+   ],
+   "rewards": [
+    {
+     "note": {
+      "en": "In endgame, favours are uniques or Omens, such as these",
+      "pt": "No fim de jogo, os favores são únicos ou Presságios, como estes"
+     },
+     "items": [
+      "Omen of the Ancients",
+      "Omen of the Blessed",
+      "Omen of the Hunt"
+     ]
+    },
+    {
+     "note": {
+      "en": "From leftover Tribute",
+      "pt": "Do Tributo que sobra"
+     },
+     "items": [
+      "An Audience with the King"
+     ]
+    }
+   ],
+   "passives": [
+    {
+     "name": {
+      "en": "Tempting Offers",
+      "pt": "Ofertas Tentadoras"
+     },
+     "effect": {
+      "en": "One more favour refresh.",
+      "pt": "Uma troca de favores a mais."
+     }
+    },
+    {
+     "name": {
+      "en": "Patient Devotion",
+      "pt": "Devoção Paciente"
+     },
+     "effect": {
+      "en": "Deferred favours cost half and come back 50% sooner.",
+      "pt": "Favor adiado custa metade e volta 50% mais cedo."
+     }
+    },
+    {
+     "name": {
+      "en": "Reborn in Shadow",
+      "pt": "Renascido nas Sombras"
+     },
+     "effect": {
+      "en": "40% more magic and rare monsters in rituals.",
+      "pt": "40% mais monstros mágicos e raros nos rituais."
+     }
+    }
+   ],
+   "tablet": "Ritual Tablet",
+   "boss": "bodach"
+  },
+  {
+   "id": "expedition",
+   "kind": "core",
+   "name": {
+    "en": "Expedition",
+    "pt": "Expedição"
+   },
+   "what": {
+    "en": "A buried site: you lay the explosives and fight what you dig up.",
+    "pt": "Um sítio enterrado: você arma os explosivos e luta com o que desenterrar."
+   },
+   "steps": [
+    {
+     "en": "Lay the chain of explosives through the marked chests and monsters.",
+     "pt": "Arme a cadeia de explosivos passando por baús e monstros marcados."
+    },
+    {
+     "en": "Read the *Verisium Remnants* first: their modifier applies to everything that blows up after them.",
+     "pt": "Leia os *Vestígios de Verísio* antes: o modificador vale para tudo o que explodir depois deles."
+    },
+    {
+     "en": "Detonate, beat the monsters and open the chests.",
+     "pt": "Detone, vença os monstros e abra os baús."
+    },
+    {
+     "en": "At the Remnant, complete a runeshape. Each extra inscription adds a wave and improves the reward.",
+     "pt": "No Vestígio, monte uma forma rúnica. Cada inscrição a mais soma uma leva e melhora o prêmio."
+    }
+   ],
+   "care": [
+    {
+     "en": "Skip Remnants with an immunity or damage your build cannot take. They last until the end of the chain.",
+     "pt": "Pule o Vestígio com imunidade ou dano que a sua build não aguenta. Ele fica até o fim da cadeia."
+    }
+   ],
+   "rewards": [
+    {
+     "note": {
+      "en": "Verisium, for runeforging",
+      "pt": "Verísio, para runiforjar"
+     },
+     "items": [
+      "Verisium",
+      "Exceptional Verisium"
+     ]
+    },
+    {
+     "note": {
+      "en": "Logbook, which opens a Grand Expedition",
+      "pt": "Diário, que abre uma Grande Expedição"
+     },
+     "items": [
+      "Expedition Logbook"
+     ]
+    },
+    {
+     "note": {
+      "en": "Alloys",
+      "pt": "Ligas"
+     },
+     "items": [
+      "Swift Alloy",
+      "Runic Alloy",
+      "Mystic Alloy",
+      "Sovereign Alloy"
+     ]
+    }
+   ],
+   "passives": [
+    {
+     "name": {
+      "en": "The Quest Continues",
+      "pt": "A Missão Continua"
+     },
+     "effect": {
+      "en": "Logbooks with up to 3 modifiers and one extra level.",
+      "pt": "Diários com até 3 modificadores e um nível a mais."
+     }
+    },
+    {
+     "name": {
+      "en": "Sown Seeds",
+      "pt": "Semeadura"
+     },
+     "effect": {
+      "en": "More logbook chance per runic modifier on the monster.",
+      "pt": "Mais chance de diário por modificador rúnico do monstro."
+     }
+    }
+   ],
+   "tablet": "Expedition Tablet",
+   "boss": "aberration"
+  },
+  {
+   "id": "abyss",
+   "kind": "core",
+   "name": {
+    "en": "Abyss",
+    "pt": "Abismo"
+   },
+   "what": {
+    "en": "A pit with fissures in the ground. Close the fissures and face what comes out.",
+    "pt": "Um fosso com fendas no chão. Feche as fendas e enfrente o que sai dele."
+   },
+   "steps": [
+    {
+     "en": "Follow the fissures and kill the weakened monsters near them.",
+     "pt": "Siga as fendas e mate os monstros enfraquecidos perto delas."
+    },
+    {
+     "en": "When they reach the pit, it releases a horde. Kill them all to close it.",
+     "pt": "Quando chegarem ao fundo, o fosso solta uma horda. Mate todos para fechar."
+    },
+    {
+     "en": "Open the Abyssal Trove, which gives bones.",
+     "pt": "Abra o Repositório Abissal, que dá ossos."
+    },
+    {
+     "en": "The last Abyss can open the *Abyssal Depths*. Go in: the chests are behind the rare at the end.",
+     "pt": "O último Abismo pode abrir as *Profundezas Abissais*. Entre: os baús ficam depois do raro do fim."
+    }
+   ],
+   "care": [
+    {
+     "en": "Abyssals steal modifiers from rares killed near the pit. Kill the ones that are bad for you further away.",
+     "pt": "Os abissais roubam modificadores dos raros mortos perto do fosso. Mate longe os raros que são ruins para você."
+    }
+   ],
+   "rewards": [
+    {
+     "note": {
+      "en": "Bones, to desecrate an item at the Well of Souls",
+      "pt": "Ossos, para profanar um item no Poço das Almas"
+     },
+     "items": [
+      "Preserved Jawbone",
+      "Preserved Rib",
+      "Preserved Collarbone",
+      "Preserved Cranium",
+      "Preserved Vertebrae"
+     ]
+    },
+    {
+     "note": {
+      "en": "Boss key",
+      "pt": "Chave do chefe"
+     },
+     "items": [
+      "Kulemak's Invitation"
+     ]
+    }
+   ],
+   "passives": [
+    {
+     "name": {
+      "en": "Abyssal Ire",
+      "pt": "Ira Abissal"
+     },
+     "effect": {
+      "en": "Unlocks Depths with a boss.",
+      "pt": "Libera as Profundezas com chefe."
+     }
+    },
+    {
+     "name": {
+      "en": "From Below",
+      "pt": "De Baixo"
+     },
+     "effect": {
+      "en": "One more pit per Abyss.",
+      "pt": "Um fosso a mais por Abismo."
+     }
+    },
+    {
+     "name": {
+      "en": "Sprawling Rupture",
+      "pt": "Ruptura Extensa"
+     },
+     "effect": {
+      "en": "25% more monsters.",
+      "pt": "25% mais monstros."
+     }
+    }
+   ],
+   "tablet": "Abyss Tablet",
+   "boss": "kulemak"
+  },
+  {
+   "id": "temple",
+   "kind": "core",
+   "name": {
+    "en": "Atziri's Temple",
+    "pt": "Templo de Atziri"
+   },
+   "what": {
+    "en": "You energise crystals in maps and spend them building a temple, room by room.",
+    "pt": "Você energiza cristais nos mapas e gasta montando um templo, sala por sala."
+   },
+   "steps": [
+    {
+     "en": "In maps, activate *Vaal Beacons* and kill monsters until the crystal fills.",
+     "pt": "Nos mapas, ative os *Sinalizadores Vaal* e mate os monstros até encher o cristal."
+    },
+    {
+     "en": "With 6 crystals, power the terminal at the *Vaal Ruins*.",
+     "pt": "Com 6 cristais, ligue o terminal nas *Ruínas Vaal*."
+    },
+    {
+     "en": "Place reward rooms next to the ones that raise their level.",
+     "pt": "Coloque as salas de prêmio encostadas nas que sobem o nível delas."
+    },
+    {
+     "en": "Go in, clear the rooms and beat the Architect.",
+     "pt": "Entre, passe pelas salas e vença o Arquiteto."
+    }
+   ],
+   "care": [
+    {
+     "en": "Every visit destabilises random rooms, which vanish the next time you leave. Do the valuable ones first.",
+     "pt": "Cada visita desestabiliza salas ao acaso, que somem na próxima saída. Faça primeiro as que valem mais."
+    }
+   ],
+   "rewards": [
+    {
+     "note": {
+      "en": "Temple currency, for corrupted items",
+      "pt": "Moedas do templo, para itens corrompidos"
+     },
+     "items": [
+      "Architect's Orb",
+      "Vaal Cultivation Orb",
+      "Kamasa's Orb of Sacrifice",
+      "Kopec's Orb of Sacrifice",
+      "Yaomac's Orb of Sacrifice",
+      "Yugul's Orb of Sacrifice"
+     ]
+    }
+   ],
+   "passives": [
+    {
+     "name": {
+      "en": "Training and Preparation",
+      "pt": "Preparação e Treinamento"
+     },
+     "effect": {
+      "en": "The temple has one more level.",
+      "pt": "O templo tem um nível a mais."
+     }
+    },
+    {
+     "name": {
+      "en": "Riches of the Empire",
+      "pt": "Riquezas do Império"
+     },
+     "effect": {
+      "en": "15% chance to duplicate Vaal currency.",
+      "pt": "15% de chance de duplicar moeda vaal."
+     }
+    },
+    {
+     "name": {
+      "en": "Stolen Authority",
+      "pt": "Autoridade Roubada"
+     },
+     "effect": {
+      "en": "35% increased medallions.",
+      "pt": "35% mais medalhões."
+     }
+    }
+   ],
+   "tablet": "Temple Tablet",
+   "boss": "atziri"
+  },
+  {
+   "id": "essence",
+   "kind": "extra",
+   "name": {
+    "en": "Essence",
+    "pt": "Essência"
+   },
+   "what": {
+    "en": "A monster trapped in a crystal of corruption.",
+    "pt": "Um monstro preso num cristal de corrupção."
+   },
+   "steps": [
+    {
+     "en": "Click the crystal until it frees the monster, and win the fight.",
+     "pt": "Clique no cristal até soltar o monstro e vença a luta."
+    },
+    {
+     "en": "The essence drops with it and guarantees a modifier on an item.",
+     "pt": "A essência cai com ele e garante um modificador num item."
+    }
+   ],
+   "care": [
+    {
+     "en": "Read the modifiers before freeing it: it is stronger than an ordinary rare.",
+     "pt": "Leia os modificadores antes de soltar: quem está preso é mais forte que um raro comum."
+    }
+   ],
+   "rewards": [
+    {
+     "note": {
+      "en": "Examples",
+      "pt": "Exemplos"
+     },
+     "items": [
+      "Lesser Essence of the Body",
+      "Greater Essence of the Body",
+      "Perfect Essence of the Body"
+     ]
+    }
+   ],
+   "passives": [
+    {
+     "name": {
+      "en": "Edict's Aftermath",
+      "pt": "Consequências do Edito"
+     },
+     "effect": {
+      "en": "300% increased chance to appear, and 15% to come with one more essence.",
+      "pt": "300% mais chance de aparecer, e 15% de vir com uma essência a mais."
+     }
+    }
+   ]
+  },
+  {
+   "id": "strongbox",
+   "kind": "extra",
+   "name": {
+    "en": "Strongbox",
+    "pt": "Caixa-forte"
+   },
+   "what": {
+    "en": "A locked chest that calls monsters when you open it.",
+    "pt": "Um baú trancado que chama monstros quando você abre."
+   },
+   "steps": [
+    {
+     "en": "For more reward and more danger, use orbs on it before opening.",
+     "pt": "Se quiser mais prêmio e mais perigo, use orbes nela antes de abrir."
+    },
+    {
+     "en": "Open it, beat the monsters and take the items.",
+     "pt": "Abra, vença os monstros e pegue os itens."
+    },
+    {
+     "en": "The *Cartographer's* gives waystones, and the *Researcher's* gives currency.",
+     "pt": "A *do Cartógrafo* dá pedras-guia, e a *do Pesquisador* dá moedas."
+    }
+   ],
+   "passives": [
+    {
+     "name": {
+      "en": "Treasured Caches",
+      "pt": "Depósitos Preciosos"
+     },
+     "effect": {
+      "en": "300% increased chance to appear, with one more pack of monsters.",
+      "pt": "300% mais chance de aparecer, com um grupo de monstros a mais."
+     }
+    }
+   ]
+  },
+  {
+   "id": "shrine",
+   "kind": "extra",
+   "name": {
+    "en": "Shrine",
+    "pt": "Altar"
+   },
+   "what": {
+    "en": "Empowers the monsters around it, then passes the power to you.",
+    "pt": "Fortalece os monstros em volta e depois passa o poder para você."
+   },
+   "steps": [
+    {
+     "en": "Kill all the monsters worshipping the shrine.",
+     "pt": "Mate todos os monstros que adoram o altar."
+    },
+    {
+     "en": "Click it and move on: the bonus is temporary.",
+     "pt": "Clique nele e corra: o bônus é temporário."
+    },
+    {
+     "en": "The *Seeking Shrine* gives item rarity. Take it before the boss.",
+     "pt": "O *Altar da Busca* dá raridade de itens. Pegue antes do chefe."
+    }
+   ],
+   "passives": [
+    {
+     "name": {
+      "en": "Scattered Relics",
+      "pt": "Relíquias Espalhadas"
+     },
+     "effect": {
+      "en": "300% increased chance to appear.",
+      "pt": "300% mais chance de aparecer."
+     }
+    }
+   ]
+  },
+  {
+   "id": "azmeri",
+   "kind": "extra",
+   "name": {
+    "en": "Azmeri Spirit",
+    "pt": "Espírito Azmeri"
+   },
+   "what": {
+    "en": "A light that flees from you and empowers the monsters it touches.",
+    "pt": "Uma luz que foge de você e fortalece os monstros que toca."
+   },
+   "steps": [
+    {
+     "en": "Chase the spirit towards packs of monsters.",
+     "pt": "Persiga o espírito na direção de grupos de monstros."
+    },
+    {
+     "en": "Kill the ones it touched before beating the possessed rare or unique: each one improves the reward.",
+     "pt": "Mate os que ele tocou antes de vencer o raro ou único possuído: cada um melhora o prêmio."
+    },
+    {
+     "en": "*Wild* gives Strength items, *Vivid* Dexterity and *Primal* Intelligence.",
+     "pt": "*Selvagem* dá itens de Força, *Vívido* de Destreza e *Primal* de Inteligência."
+    }
+   ],
+   "care": [
+    {
+     "en": "The possessed monster gets much stronger. If the fight is hard, do not feed the spirit.",
+     "pt": "O possuído fica bem mais forte. Se a luta estiver difícil, não alimente o espírito."
+    }
+   ],
+   "passives": [
+    {
+     "name": {
+      "en": "Delwyn's Tracking",
+      "pt": "Rastreamento de Delwyn"
+     },
+     "effect": {
+      "en": "300% increased chance to appear.",
+      "pt": "300% mais chance de aparecer."
+     }
+    }
+   ]
+  },
+  {
+   "id": "circle",
+   "kind": "extra",
+   "name": {
+    "en": "Summoning Circle",
+    "pt": "Círculo de Invocação"
+   },
+   "what": {
+    "en": "Stones that call an extra boss.",
+    "pt": "Pedras que chamam um chefe extra."
+   },
+   "steps": [
+    {
+     "en": "Activate the circle and beat the boss that appears.",
+     "pt": "Ative o círculo e vença o chefe que aparecer."
+    },
+    {
+     "en": "If there are runes in the map, use them to activate the circle again.",
+     "pt": "Se houver runas no mapa, use-as para ativar o círculo de novo."
+    }
+   ],
+   "passives": [
+    {
+     "name": {
+      "en": "Serle's Legacy",
+      "pt": "Legado de Serle"
+     },
+     "effect": {
+      "en": "300% increased chance to appear, and 10% to empower a nearby map's boss.",
+      "pt": "300% mais chance de aparecer, e 10% de fortalecer o chefe de um mapa próximo."
+     }
+    }
+   ]
+  },
+  {
+   "id": "exile",
+   "kind": "extra",
+   "name": {
+    "en": "Rogue Exile",
+    "pt": "Exilado Renegado"
+   },
+   "what": {
+    "en": "An enemy that plays like you, with skills, items and uniques.",
+    "pt": "Um inimigo que joga como você, com habilidades, itens e únicos."
+   },
+   "steps": [
+    {
+     "en": "Win the fight: they drop everything they were wearing, uniques included.",
+     "pt": "Vença a luta: ele larga tudo o que estava usando, inclusive o único."
+    }
+   ],
+   "care": [
+    {
+     "en": "If they kill you, they flee through a portal with all their gear.",
+     "pt": "Se ele matar você, foge por um portal com todo o equipamento."
+    }
+   ],
+   "passives": [
+    {
+     "name": {
+      "en": "Fellow Outcasts",
+      "pt": "Outras Párias"
+     },
+     "effect": {
+      "en": "300% increased chance to appear, and 10% to drop a waystone.",
+      "pt": "300% mais chance de aparecer, e 10% de largar uma pedra-guia."
+     }
+    }
+   ]
+  }
+ ]
+}

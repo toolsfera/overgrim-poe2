@@ -1,0 +1,44 @@
+# CI do fork. Os workflows herdados do EE2 disparam só na branch master e não rodam aqui.
+name: Addon CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  renderer:
+    name: Renderer (testes, tipos, lint do addon, build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./renderer
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npx vitest run
+      # Testes do código do addon no processo main (main não tem test runner próprio)
+      - run: npx vitest run --root ../tests/main-ext
+      - run: npm run check-types
+      - run: npx eslint src/ext
+      - run: npx prettier --check src/ext ../ipc/ext ../tests/main-ext
+      - run: npm run build
+
+  main:
+    name: Main (tipos, lint do addon e build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./main
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npx eslint src/ext src/server.ts src/proxy.ts src/AppTray.ts src/windowing/OverlayWindow.ts
+      - run: npm run build

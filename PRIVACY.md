@@ -1,0 +1,42 @@
+# Privacy
+
+[Em português](./PRIVACY.pt-BR.md)
+
+Redmark has no telemetry, no account and no server of its own. We receive nothing about you or how you
+use the app.
+
+## What stays on your computer
+
+- Settings, saved searches and window layout: `%APPDATA%\Redmark`. Uninstalling keeps this folder;
+  delete it to erase everything.
+- The game log (`Client.txt`), read only if you turn it on, to know your area and level.
+- Path of Building files, read to analyse your build. The app never writes to that folder.
+- The loot filter, written to the game's own folder when you save it.
+- The clipboard, read when you press an item hotkey. The app uses it only if it is item text from the game.
+
+## Who the app talks to
+
+As with any site, each one sees your IP address and the request.
+
+| Address | When | What is sent |
+|---|---|---|
+| `pathofexile.com` and its regional sites | Trade searches and leagues | The search, and your session if you signed in to trade |
+| `web.poecdn.com` | Game icons, currency exchange, castles | The file name |
+| `api.exiledexchange2.dev` | Prices | The league |
+| `poe.ninja`, `pobb.in`, Maxroll and similar | Only when you paste a build link | The link |
+| `poeprices.info` | Only if you turn on its price prediction (off by default) | The item text |
+| `poe2wiki.net` | Portraits in the story window | The file name |
+| `github.com` | App updates, new game data and the loot filter base | Nothing about you |
+
+**Trade sign-in** opens the official site in a window. The app never sees your password; the session
+cookie stays in the folder above, as in a browser, and goes only to the official site.
+
+**AI** is off by default. If you turn it on, the app runs the command you configured and gives it the item
+or build you asked about. What happens to that text depends on the AI service you chose.
+
+## Protections
+
+- The app's internal server accepts only the app itself: no website open in your browser can read your
+  settings or send commands.
+- Updates come only from this repository, over HTTPS, and are checked against the published hash.
+- To report a problem, see [SECURITY.md](./SECURITY.md).

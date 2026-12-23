@@ -1,0 +1,30 @@
+import { shallowRef } from "vue";
+import type { IpcEventPayload } from "@ipc/types";
+import {
+  itemPlace,
+  type ItemPlace,
+} from "../../core/build-checker/cursor-place";
+
+const last = shallowRef<{ text: string; place?: ItemPlace }>();
+
+/** Guarda onde estava o item copiado; um item vindo da busca do app não está em lugar nenhum. */
+export function noteItemPlace(
+  e: IpcEventPayload<"MAIN->CLIENT::item-text">,
+): void {
+  last.value = {
+    text: e.clipboard,
+    place: e.item
+      ? undefined
+      : itemPlace(
+          {
+            x: e.position.x - window.screenX,
+            y: e.position.y - window.screenY,
+          },
+          { width: window.innerWidth, height: window.innerHeight },
+        ),
+  };
+}
+
+export function placeOf(rawText: string): ItemPlace | undefined {
+  return last.value?.text === rawText ? last.value.place : undefined;
+}

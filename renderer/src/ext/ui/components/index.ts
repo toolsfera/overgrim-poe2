@@ -1,0 +1,22 @@
+/** Componentes do addon. Tela nova monta com estes; estilo deles em theme/controls.css. */
+export { default as ExtBadge } from "./ExtBadge.vue";
+export { default as ExtBanner } from "./ExtBanner.vue";
+export { default as ExtButton } from "./ExtButton.vue";
+export { default as ExtCheckbox } from "./ExtCheckbox.vue";
+export { default as ExtField } from "./ExtField.vue";
+export { default as ExtFold } from "./ExtFold.vue";
+export { default as ExtFrame } from "./ExtFrame.vue";
+export { default as ExtHotkeyLink } from "./ExtHotkeyLink.vue";
+export { default as ExtIcon } from "./ExtIcon.vue";
+export { default as ExtInput } from "./ExtInput.vue";
+export { default as ExtNote } from "./ExtNote.vue";
+export { default as ExtSection } from "./ExtSection.vue";
+export { default as ExtSelect } from "./ExtSelect.vue";
+export { default as ExtSlot } from "./ExtSlot.vue";
+export { default as ExtSort } from "./ExtSort.vue";
+export { default as ExtSortHeader } from "./ExtSortHeader.vue";
+export { default as ExtStat } from "./ExtStat.vue";
+export { default as ExtSwitch } from "./ExtSwitch.vue";
+export { default as ExtTabs } from "./ExtTabs.vue";
+export { default as ExtTick } from "./ExtTick.vue";
+export { default as ExtWell } from "./ExtWell.vue";

@@ -1,0 +1,71 @@
+/*
+ * Faixa pintada atrás do cabeçalho de uma janela grande. A janela define a arte em
+ * --ext-banner (public/images/ext/banners). A pintura fica à direita, na altura do
+ * cabeçalho, e se dissolve para a esquerda e para baixo; o texto vai até 55% da
+ * largura, ou até perto da arte quando sobra espaço. Medido: o texto apagado fica acima de 5,4:1 de 600 a 1700 px (ARTE.md).
+ */
+.ext-theme .ext-banner {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  min-height: 5.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: calc(-1 * var(--ext-space-3)) calc(-1 * var(--ext-space-3)) 0;
+  padding: var(--ext-space-3);
+}
+.ext-theme .ext-banner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  aspect-ratio: 1536 / 448;
+  max-width: 100%;
+  background: var(--ext-banner) right center / cover no-repeat;
+  mask-image:
+    linear-gradient(to right, transparent 25%, #000 70%),
+    linear-gradient(to bottom, #000 55%, transparent);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+.ext-theme .ext-banner > * {
+  max-width: max(55%, calc(100% - 24rem));
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.8);
+}
+
+.ext-theme .ext-banner--compact {
+  min-height: 3.25rem;
+  background-color: var(--ext-bg);
+}
+
+.ext-theme .ext-banner--compact::before {
+  mask-image:
+    linear-gradient(to right, transparent 74%, #000 88%),
+    linear-gradient(to bottom, #000 72%, transparent);
+}
+
+.ext-theme .ext-banner--compact > * {
+  max-width: 74%;
+}
+
+.ext-banner__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--ext-space-1) var(--ext-space-3);
+}
+.ext-banner__title {
+  margin: 0;
+  color: var(--ext-gold);
+  font-family: var(--ext-font-display);
+  font-size: var(--ext-text-title);
+  font-weight: normal;
+}
+.ext-banner__intro {
+  margin: var(--ext-space-1) 0 0;
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
+}

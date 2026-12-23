@@ -1,0 +1,67 @@
+<template>
+  <span
+    class="ext-grade"
+    :data-grade="row.grade"
+    :data-compact="compact"
+    :title="compact ? undefined : row.tierHint"
+  >
+    <ExtIcon
+      name="crown"
+      v-if="row.grade === 'top'"
+      class="ext-grade__crown"
+    />{{ row.gradeText }}
+    <span class="ext-grade__tier">{{
+      compact ? `T${row.rank}` : row.tier
+    }}</span>
+  </span>
+</template>
+
+<script lang="ts">
+export default { name: "ExtTierGrade" };
+</script>
+
+<script setup lang="ts">
+import ExtIcon from "../components/ExtIcon.vue";
+import type { ModTierRow } from "./mod-tier-rows";
+
+/**
+ * O tier de um mod numa palavra com cor ("Fraco", "Médio", "Bom", "Ótimo"). O número
+ * vem ao lado, menor: em PoE o T1 é o melhor, e "T8" sozinho parecia alto.
+ */
+defineProps<{ row: ModTierRow; compact?: boolean }>();
+</script>
+
+<style scoped>
+.ext-grade {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.375rem;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.ext-grade[data-grade="weak"] {
+  color: var(--ext-verdict-skip);
+}
+.ext-grade[data-grade="fair"] {
+  color: var(--ext-verdict-caution);
+}
+.ext-grade[data-grade="good"] {
+  color: var(--ext-verdict-run);
+}
+.ext-grade[data-grade="top"] {
+  color: var(--ext-gold);
+}
+.ext-grade__tier {
+  color: var(--ext-muted);
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+}
+/* Em coluna: "T4" e "T10" ocupam o mesmo espaço, e as palavras ficam alinhadas. */
+.ext-grade[data-compact="true"] .ext-grade__tier {
+  min-width: 1.5rem;
+  text-align: right;
+}
+.ext-grade__crown {
+  font-size: 0.8em;
+}
+</style>

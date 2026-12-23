@@ -1,0 +1,28 @@
+import { shallowRef } from "vue";
+import { pobApp } from "../../adapters/host/build-files-client";
+
+/** O PoB instalado: onde está e se está aberto. `null` fora do Windows, sem botão. */
+export const pobStatus = shallowRef<{
+  exe: string | null;
+  running: boolean;
+} | null>(null);
+
+export async function refreshPobStatus(): Promise<void> {
+  const res = await pobApp("status");
+  pobStatus.value = res.isOk() && res.value.ok ? res.value : null;
+}
+
+/** Abre ou fecha o PoB; devolve o motivo quando não deu. */
+export async function togglePobApp(): Promise<string | undefined> {
+  const status = pobStatus.value;
+  if (!status?.exe) return undefined;
+  const res = await pobApp(status.running ? "close" : "open");
+  // Fechar pode esperar o PoB perguntar se salva; confere de novo daqui a pouco.
+  setTimeout(() => {
+    refreshPobStatus().catch(() => undefined);
+  }, 1500);
+  if (res.isErr()) return res.error.detail;
+  if (!res.value.ok) return res.value.detail ?? res.value.error;
+  pobStatus.value = res.value;
+  return undefined;
+}

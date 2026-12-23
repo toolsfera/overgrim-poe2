@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Problem that also happens in Exiled Exchange 2
+    url: https://github.com/Kvan7/exiled-exchange-2/issues
+    about: Item parsing and price check issues shared with EE2 belong there (follow its rules).

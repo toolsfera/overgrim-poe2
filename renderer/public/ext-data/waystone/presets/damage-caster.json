@@ -1,0 +1,13 @@
+{
+  "id": "damage-caster",
+  "axis": "damage",
+  "name": {"en": "Caster / elemental / DoT", "pt": "Caster / elemental / DoT"},
+  "patch": "0.4",
+  "mods": [
+    {"statRef": "#% Monster Elemental Resistances", "decision": "warning", "severity": 2},
+    {"statRef": "Monsters have #% increased Ailment Threshold", "decision": "warning", "severity": 2, "note": {"en": "Hurts builds that rely on ailments.", "pt": "Atrapalha builds que dependem de ailments."}},
+    {"statRef": "Monsters gain #% of maximum Life as Extra maximum Energy Shield", "decision": "warning", "severity": 1},
+    {"statRef": "Area has patches of Mana Siphoning Ground", "decision": "warning", "severity": 1},
+    {"statRef": "#% less effect of Curses on Monsters", "decision": "warning", "severity": 1, "note": {"en": "Only if the build relies on curses.", "pt": "Só se a build depende de curses."}}
+  ]
+}

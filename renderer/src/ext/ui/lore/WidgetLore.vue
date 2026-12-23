@@ -1,0 +1,52 @@
+<template>
+  <Widget :config="config" move-handles="corners">
+    <ExtFrame>
+      <LorePanel class="ext-lore-window" />
+    </ExtFrame>
+  </Widget>
+</template>
+
+<script lang="ts">
+import { defineComponent, inject, type PropType } from "vue";
+import Widget from "@/web/overlay/Widget.vue";
+import type { WidgetManager, WidgetSpec } from "@/web/overlay/interfaces";
+import ExtFrame from "../components/ExtFrame.vue";
+import { extKey } from "../i18n";
+import LorePanel from "./LorePanel.vue";
+import type { EssencesWidget } from "../crafting/widget";
+
+/** Janela da história do jogo, aberta até onde o personagem chegou. */
+export default defineComponent({
+  widget: {
+    type: "ext-lore",
+    instances: "multi",
+    trNameKey: extKey("lore.name"),
+  } satisfies WidgetSpec,
+  components: { Widget, ExtFrame, LorePanel },
+  props: {
+    config: {
+      type: Object as PropType<EssencesWidget>,
+      required: true,
+    },
+  },
+  setup(props) {
+    const wm = inject<WidgetManager>("wm")!;
+    if (props.config.wmFlags[0] === "uninitialized") {
+      props.config.anchor = { pos: "tc", x: 50, y: 8 };
+      props.config.wmFlags = ["invisible-on-blur"];
+      wm.show(props.config.wmId);
+    }
+    return {};
+  },
+});
+</script>
+
+<style scoped>
+.ext-lore-window {
+  width: min(40rem, 94vw);
+  max-height: 85vh;
+  overflow-y: auto;
+  border: var(--ext-frame);
+  border-radius: var(--ext-radius);
+}
+</style>

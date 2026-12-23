@@ -1,0 +1,132 @@
+import { execFile, spawn } from "child_process";
+import type { Dirent } from "fs";
+import fs from "fs/promises";
+import path from "path";
+import type { PobAppResponse } from "../../../../ipc/ext/pob-app";
+
+/** Nome da pasta do instalador oficial (dentro de %APPDATA% ou %LOCALAPPDATA%\Programs). */
+const INSTALL_DIR = "Path of Building Community (PoE2)";
+const DEFAULT_EXE = "Path of Building-PoE2.exe";
+
+function isPobExe(name: string): boolean {
+  const lower = name.toLowerCase();
+  return lower.startsWith("path of building") && lower.endsWith(".exe");
+}
+
+async function exeIn(dir: string): Promise<string | null> {
+  let entries: Dirent[];
+  try {
+    entries = await fs.readdir(dir, { withFileTypes: true });
+  } catch {
+    return null;
+  }
+  const exe = entries.find(
+    (e) =>
+      e.isFile() && isPobExe(e.name) && e.name.toLowerCase() !== "update.exe",
+  );
+  return exe ? path.join(dir, exe.name) : null;
+}
+
+/**
+ * Executável do PoB para PoE2: o instalado (o mais comum) e, depois, o de uma versão
+ * portátil ao lado da pasta de builds configurada.
+ */
+export async function findPobExe(opts: {
+  appData?: string;
+  localAppData?: string;
+  pobFolder?: string;
+}): Promise<string | null> {
+  const dirs = [
+    opts.appData && path.join(opts.appData, INSTALL_DIR),
+    opts.localAppData && path.join(opts.localAppData, "Programs", INSTALL_DIR),
+    opts.pobFolder && path.dirname(path.resolve(opts.pobFolder)),
+  ].filter((d): d is string => Boolean(d));
+  for (const dir of dirs) {
+    const exe = await exeIn(dir);
+    if (exe) return exe;
+  }
+  return null;
+}
+
+/** Saída CSV do `tasklist` filtrado pelo nome: tem linha com o nome se está aberto. */
+export function tasklistHasImage(output: string, image: string): boolean {
+  const needle = `"${image.toLowerCase()}"`;
+  return output
+    .toLowerCase()
+    .split(/\r?\n/)
+    .some((line) => line.startsWith(needle));
+}
+
+async function run(file: string, args: string[]): Promise<string> {
+  return await new Promise((resolve, reject) => {
+    execFile(file, args, { windowsHide: true }, (error, stdout) => {
+      if (error) reject(error);
+      else resolve(stdout);
+    });
+  });
+}
+
+async function isRunning(image: string): Promise<boolean> {
+  const out = await run("tasklist", [
+    "/FI",
+    `IMAGENAME eq ${image}`,
+    "/FO",
+    "CSV",
+    "/NH",
+  ]);
+  return tasklistHasImage(out, image);
+}
+
+export interface PobAppOptions {
+  appData?: string;
+  localAppData?: string;
+  pobFolder?: string;
+}
+
+export async function pobAppStatus(
+  opts: PobAppOptions,
+): Promise<PobAppResponse> {
+  if (process.platform !== "win32") return { ok: false, error: "unsupported" };
+  const exe = await findPobExe(opts);
+  try {
+    const running = await isRunning(exe ? path.basename(exe) : DEFAULT_EXE);
+    return { ok: true, exe, running };
+  } catch (e) {
+    return { ok: false, error: "failed", detail: (e as Error).message };
+  }
+}
+
+/** Abre o PoB fora do app (o processo não morre junto com o overlay). */
+export async function openPobApp(opts: PobAppOptions): Promise<PobAppResponse> {
+  const status = await pobAppStatus(opts);
+  if (!status.ok || status.running) return status;
+  if (!status.exe) return { ok: false, error: "not-found" };
+  try {
+    const child = spawn(status.exe, [], {
+      cwd: path.dirname(status.exe),
+      detached: true,
+      stdio: "ignore",
+    });
+    child.unref();
+    return { ok: true, exe: status.exe, running: true };
+  } catch (e) {
+    return { ok: false, error: "failed", detail: (e as Error).message };
+  }
+}
+
+/**
+ * Fecha como o X da janela (sem `/F`): o PoB ainda pergunta se há alterações não salvas.
+ */
+export async function closePobApp(
+  opts: PobAppOptions,
+): Promise<PobAppResponse> {
+  const status = await pobAppStatus(opts);
+  if (!status.ok || !status.running) return status;
+  const image = status.exe ? path.basename(status.exe) : DEFAULT_EXE;
+  try {
+    await run("taskkill", ["/IM", image]);
+  } catch (e) {
+    return { ok: false, error: "failed", detail: (e as Error).message };
+  }
+  return { ok: true, exe: status.exe, running: false };
+}

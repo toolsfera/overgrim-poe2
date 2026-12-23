@@ -1,0 +1,29 @@
+name: Feature request
+description: An idea that would help while playing.
+title: "[Idea]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas are welcome, in English or Portuguese. Anything that plays the game for you (more than
+        one game action per key press) breaks the game's terms of use and will not be added.
+  - type: textarea
+    id: situation
+    attributes:
+      label: Situation in the game
+      description: When would this help? What do you do today instead?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+      description: What the addon could show or do.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Data source
+      description: Where the information comes from (game data, Path of Building, wiki...), if you know.

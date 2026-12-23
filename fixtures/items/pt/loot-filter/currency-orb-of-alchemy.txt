@@ -1,0 +1,9 @@
+Classe do Item: Moedas Empilháveis
+Raridade: Moeda
+Orbe da Alquimia
+--------
+Tamanho da Pilha: 3/10
+--------
+Aprimora um item Normal para um item Raro
+Clique com o botão direito neste item e depois com o esquerdo em um item Normal para aplicá-lo.
+Shift + clique para desempilhar.

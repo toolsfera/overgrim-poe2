@@ -1,0 +1,11 @@
+{
+  "presets": [
+    "base",
+    "damage-minion",
+    "damage-attack",
+    "damage-caster",
+    "defense-life",
+    "defense-es",
+    "defense-hybrid"
+  ]
+}

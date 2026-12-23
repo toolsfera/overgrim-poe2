@@ -1,0 +1,119 @@
+<p align="center"><img src="../main/build/icons/128x128.png" width="96" alt=""></p>
+
+# Redmark — Path of Exile 2 Overlay by Toolsfera
+
+A Path of Exile 2 overlay for Windows that keeps you in the game: price check, build checker, loot
+filter, endgame and campaign guides, all on top of the game, in English and Portuguese. It is a fork
+of [Exiled Exchange 2](https://github.com/Kvan7/exiled-exchange-2) and keeps everything EE2 does.
+
+[Website and manual](https://toolsfera.com/poe2/redmark) ·
+[Download](https://github.com/toolsfera/redmark-poe2/releases) ·
+[Leia em português](./README.pt-BR.md)
+
+> This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
+
+![Redmark with the menu and the build checker open](images/overlay-en.webp)
+
+## What it adds to Exiled Exchange 2
+
+### Is this item worth it?
+
+![Price check and Campaign now](images/price-campaign-en.webp)
+
+- **Price check** (`Ctrl+D` over an item): the tier of every mod in plain words, a local estimate for
+  rares and what to do with the item (equip, craft, sell or disenchant).
+- **Fits your build**: how much the item changes your damage and effective life, measured by the
+  Path of Building you have installed.
+- **Waystones**: danger marks on each mod, with presets per build.
+
+### Your build against the guide
+
+![Build checker](images/build-checker-en.webp)
+
+- Reads your Path of Building file and an optional guide, and says **what to replace first**.
+- **What helps**: support gems and mods ranked by the real gain, calculated by your Path of Building.
+- Gem steps can stay fixed on the game screen while you level.
+
+### Endgame and league
+
+| | |
+|---|---|
+| ![Endgame](images/endgame-en.webp) | ![League mechanics](images/league-mechanics-en.webp) |
+| **Endgame**: objectives in order, permanent bonuses, pinnacle bosses and how to reach them. | **League mechanics**: what to do in each one, what it gives and today's prices. |
+
+### Loot, search and crafting
+
+| | |
+|---|---|
+| ![Loot filter](images/loot-filter-en.webp) | ![Game search](images/game-search-en.webp) |
+| **Loot filter**: based on NeverSink's, with strictness levels, your build's items highlighted and its own sounds. | **Game search**: tick what you want and paste the search text into the stash or vendor. |
+| ![Runes, cores and idols](images/augments-en.webp) | **Guides**: runes, essences, omens, bases, mods by base, gems, unique ranking, currency exchange, campaign areas and the story without spoilers. One search box finds everything. |
+
+The first launch asks for your language and league, and a tour shows each window.
+
+## Install
+
+Windows 10 or 11, 64-bit. Download from
+[Releases](https://github.com/toolsfera/redmark-poe2/releases), the **only official source**:
+
+| File | For whom |
+|---|---|
+| `Redmark-PoE2-Setup-x.y.z.exe` | Most people. Installs and **updates itself**. |
+| `Redmark-PoE2-Portable-x.y.z.exe` | Runs without installing. Tells you about new versions, but you download them. |
+
+It works next to Exiled Exchange 2, with its own settings, but close one before opening the other:
+they use the same hotkeys.
+
+**Windows warning.** The files are not signed yet, so SmartScreen may show "Windows protected your PC".
+Check the file first (below), then click *More info* and *Run anyway*.
+
+### Check your download
+
+Each release has a `SHA256SUMS.txt` and a build attestation that proves the file came from this source
+code, built by GitHub Actions:
+
+```powershell
+Get-FileHash .\Redmark-PoE2-Setup-x.y.z.exe
+gh attestation verify .\Redmark-PoE2-Setup-x.y.z.exe --repo toolsfera/redmark-poe2
+```
+
+More in [code signing and verification](../CODE_SIGNING.md).
+
+## Privacy and fair play
+
+- **No telemetry, no accounts, no ads.** Your settings stay on your computer.
+- **Nothing plays for you.** Each action starts from a key you press, one action per key.
+- It does not read the game's memory or change its files. It uses the item text the game copies, and
+  the game log if you turn that on.
+- AI is optional and off by default. It runs a command you set up yourself.
+
+Every address the app talks to, and why, is in [PRIVACY.md](../PRIVACY.md).
+
+## Credits
+
+- [Exiled Exchange 2](https://github.com/Kvan7/exiled-exchange-2) and
+  [Awakened PoE Trade](https://github.com/SnosMe/awakened-poe-trade) (MIT): the app this is built on.
+- [Path of Building Community (PoE 2)](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2)
+  (MIT): build calculation and most of the game data.
+- [NeverSink's filter](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2) (MIT): base of the loot filter.
+- [RePoE](https://github.com/repoe-fork/poe2), [poe.ninja](https://poe.ninja) and the
+  [Path of Exile 2 Wiki](https://www.poe2wiki.net): game data, prices and story.
+- Game data and art © Grinding Gear Games.
+
+The full list, with licenses, is in [NOTICE.md](../NOTICE.md) and in the app (Settings > Addon > About).
+
+## Made with AI
+
+Most of the code was written with AI assistance ([Claude Code](https://claude.com/claude-code)), and
+the icons and sounds were generated with AI models running locally. Details in
+[AI_POLICY.md](../AI_POLICY.md). Exiled Exchange 2 does not accept AI-made contributions, so this fork
+never sends pull requests there.
+
+## Contributing
+
+Bug reports and ideas are welcome: [CONTRIBUTING.md](../CONTRIBUTING.md). Security issues:
+[SECURITY.md](../SECURITY.md). To build from source: [DEVELOPING.md](../DEVELOPING.md).
+
+## License
+
+[MIT](../LICENSE), like Exiled Exchange 2 and Awakened PoE Trade.

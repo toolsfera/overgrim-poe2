@@ -1,0 +1,7 @@
+Classe do Item: Pedras-guia
+Raridade: Normal
+Pedra-guia (Nível 15)
+--------
+Nível do Item: 80
+--------
+Pode ser usada em um Dispositivo de Mapa, permitindo entrar em um Mapa. Pedras-guia só podem ser usadas uma vez.

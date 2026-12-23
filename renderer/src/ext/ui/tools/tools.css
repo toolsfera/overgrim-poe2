@@ -1,0 +1,37 @@
+.ext-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  align-items: end;
+  gap: var(--ext-space-2);
+}
+.ext-tools-grid :is(input, select) {
+  width: 100%;
+  min-width: 0;
+}
+.ext-tools-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ext-space-2);
+}
+.ext-tools-grid > .ext-tools-actions {
+  align-self: end;
+}
+.ext-tools-highlight {
+  color: var(--ext-gold);
+  font: 1.35rem var(--ext-font-display);
+}
+.ext-tools-muted {
+  color: var(--ext-muted);
+}
+.ext-tools-box {
+  display: grid;
+  gap: var(--ext-space-1);
+  padding: var(--ext-space-2);
+  border: 1px solid var(--ext-bronze);
+  background: var(--ext-panel-raised);
+}
+.ext-tools-box h3 {
+  color: var(--ext-gold);
+  font-family: var(--ext-font-display);
+}

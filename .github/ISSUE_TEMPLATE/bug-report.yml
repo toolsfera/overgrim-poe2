@@ -1,0 +1,57 @@
+name: Bug report
+description: Something in the addon is wrong or broken.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Português também serve.
+        If the same problem happens in Exiled Exchange 2 (price check parsing, unknown modifiers),
+        it belongs to EE2: please report it there, following its rules.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what you got.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where
+      options:
+        - Price check (tiers, rare estimate, unique rank)
+        - Waystone check
+        - Build checker
+        - Guides (essences, omens, bases, gems, campaign, uniques)
+        - Game search builder
+        - Campaign tracker
+        - Settings or installer
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: Settings > Addon > About.
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: Game client language
+      placeholder: English, Português...
+  - type: textarea
+    id: item
+    attributes:
+      label: Item text
+      description: If it is about an item, hover it in game, press Ctrl+Alt+C and paste here. Otherwise write "None".
+      render: shell
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log output
+      description: Settings > Debug, copy and paste the text box.
+      render: shell

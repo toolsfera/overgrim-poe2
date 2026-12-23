@@ -1,0 +1,154 @@
+{
+ "schema": 1,
+ "game": "1.0.0c",
+ "export": "1.0.0.5.3",
+ "builtAt": "2026-12-23T19:37:39.949Z",
+ "changes": [
+  {
+   "pt": "69 únicos que faltavam entraram, e os outros foram conferidos com a 1.0",
+   "en": "69 missing uniques were added, and the others were checked against 1.0"
+  },
+  {
+   "pt": "Duas gemas novas no guia",
+   "en": "Two new gems in the guide"
+  }
+ ],
+ "files": {
+  "about/sources.json": {
+   "sha256": "69f87cf7922ecfbd6be281e2b6116d19988a4f1ebcf63efd0907e5d41ac11476",
+   "size": 5184
+  },
+  "build-checker/rules.json": {
+   "sha256": "f25d6404656308f500081b41bfa9881d33732d51c27552f5e6ffcb38a2ac49bc",
+   "size": 1423
+  },
+  "crafting/augments.json": {
+   "sha256": "19606ae5ac44d2704def4082bf7a59bfc90cd62abd753e41df593af1416f952b",
+   "size": 119036
+  },
+  "crafting/essences.json": {
+   "sha256": "8de22ca1f147bb384e7ffd1800f5cb3e389b7d6a7d24b2873f30f1efaded7bc6",
+   "size": 42858
+  },
+  "crafting/mod-tiers.json": {
+   "sha256": "3e5d0aefe7f1f0aed79a33f238e2a9b0e7207fede3d351c187cbd981540ee7ec",
+   "size": 655398
+  },
+  "crafting/omens.json": {
+   "sha256": "fe1f98dba199000751f8f596b1fc7b46eec349cf925889eec1450a8c057a6d00",
+   "size": 11818
+  },
+  "crafting/omens.pt.json": {
+   "sha256": "a03d891ee68be28b10b84607d1dc4d4b4af4ffc9dc00bdfd5102066f930e3893",
+   "size": 12685
+  },
+  "endgame/endgame.json": {
+   "sha256": "845cf3b5115d1c0f8dbe43876c8823f8615df169a80176e5004acce379749241",
+   "size": 32126
+  },
+  "endgame/mechanics.json": {
+   "sha256": "0ac7301f8c8452b6dc15efaaff2586aed60904c14afdf625035bfd997d101e68",
+   "size": 26948
+  },
+  "lore/lore.json": {
+   "sha256": "a0c972a5a534022d457fd7b515bed7ce934ae44758ea24953bc3a53e6699b2ac",
+   "size": 72842
+  },
+  "lore/poe1.json": {
+   "sha256": "f22acc9a132ad04422d396f1da5ced6eb4aa63da46b28e0c280c80032fe1f7ff",
+   "size": 21581
+  },
+  "pricing/rare-estimate.json": {
+   "sha256": "93ff93644b3b68b96806d93c62c31ce57bea96ff9e132c64e95da9b050b2ef27",
+   "size": 3676
+  },
+  "reference/area-sights.json": {
+   "sha256": "99324d759344583ff1ef9cd4eff549bc22eb79744b5cb4b4913720f5b948cdaa",
+   "size": 85919
+  },
+  "reference/areas.json": {
+   "sha256": "576490a996d3e0fd3d3c4701af37847d8c7646d1fc13719e68880a3896ef05bb",
+   "size": 11267
+  },
+  "reference/bases.json": {
+   "sha256": "b0bd201d772c601f9633320793f74c9c22c3d60bacd5cc85ed9e3dc57b6f6f01",
+   "size": 255662
+  },
+  "reference/crafting-bases.json": {
+   "sha256": "25bc8f157c08ee9c21fd072526f8ea85a044fd3017eb0923e53867c83dfdb76f",
+   "size": 4918
+  },
+  "reference/gem-descriptions.pt.json": {
+   "sha256": "cbbf186377c06fc0a53a5e415613d6c482e8db68c06ccf6cb10cbc9bacb0b23a",
+   "size": 271656
+  },
+  "reference/gem-names.json": {
+   "sha256": "1dd881af9e20cc020814477f676cb06f22eff17e1c24267846b3392350cb85b2",
+   "size": 32038
+  },
+  "reference/gem-names.pt.json": {
+   "sha256": "dfa7fe0e28979bf4f2ea3bba5093f708c2ad97108d160d30b7a577114f22772a",
+   "size": 14833
+  },
+  "reference/gems.json": {
+   "sha256": "9362c68b2903647b7eae1d8bce6ab8ac2cee6d79fff1f1310cb24a29f6e18d9a",
+   "size": 532386
+  },
+  "reference/item-icons.json": {
+   "sha256": "379445fe539614f0ea4ea5e4d252dc667c7eef0d6c418e1c318d1af87faf8a4a",
+   "size": 118157
+  },
+  "reference/map-names.json": {
+   "sha256": "5ca69dceb2323768c5070ddce05e21456642661cee35a7df84fb43e645da6801",
+   "size": 13687
+  },
+  "reference/passives.json": {
+   "sha256": "9a0abdeb399ae9b2ade9ab484fbedfd4b1b119cb75211b9a223e27d73cf94698",
+   "size": 324054
+  },
+  "reference/unique-mods.json": {
+   "sha256": "5d9cb7d17274b11538d3b28b043558792587da6cfe0f1a577fdebd8eb994794f",
+   "size": 208421
+  },
+  "search/blocks.json": {
+   "sha256": "d793a574c7e9f1d76439078d20d8d40a4bed99ce32d9f98e63efd7e24dab238c",
+   "size": 2272
+  },
+  "waystone/index.json": {
+   "sha256": "80f19978879e888846855dfa1edc7ff588ca7f10b00b5e01a1be22ec6e90b6e2",
+   "size": 157
+  },
+  "waystone/presets/base.json": {
+   "sha256": "ba9825594044a66cc1ff1a68c7f1937c546d621b6a2ab6a764e7ac0dedac0dbc",
+   "size": 1800
+  },
+  "waystone/presets/damage-attack.json": {
+   "sha256": "2b6804817674dd1dc161c178983738483e4fbd696fce8518873e9c07cd413d7e",
+   "size": 536
+  },
+  "waystone/presets/damage-caster.json": {
+   "sha256": "3db91fa53066053e8470cb98e9ae7397e43e17494696caf7e37892890c0a6b2d",
+   "size": 878
+  },
+  "waystone/presets/damage-minion.json": {
+   "sha256": "8653f99e4abed3038a6ce7bd5780048a5bebc0348d5294a96ebf8fa65efb8410",
+   "size": 929
+  },
+  "waystone/presets/defense-es.json": {
+   "sha256": "02395ac532cab5cb39cc6c33af68a5266a4505c9cd4b42669a95acec15095369",
+   "size": 257
+  },
+  "waystone/presets/defense-hybrid.json": {
+   "sha256": "ea28f973addc3cd390424028c1047cd8e2f5fa735f2046384e35f4f6db36508c",
+   "size": 481
+  },
+  "waystone/presets/defense-life.json": {
+   "sha256": "f588f317b4985df7a45549b62d7174c9e073c10eb9ac1b9bc590c7f3d1263f81",
+   "size": 449
+  },
+  "waystone/weights.json": {
+   "sha256": "022419b66d5a17a6cfcf63aa9b2fdf0588584a892a7920159c0c69bb5c22a1fc",
+   "size": 623
+  }
+ }
+}

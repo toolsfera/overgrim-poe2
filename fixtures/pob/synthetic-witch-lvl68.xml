@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SINTÉTICO: escrito à mão seguindo o formato do Path of Building para testar o parser.
+     Trocar/complementar por um XML real exportado do PoB2 (ver README.md). -->
+<PathOfBuilding2>
+	<Build level="68" targetVersion="0_1" className="Witch" ascendClassName="Infernalist" mainSocketGroup="1">
+		<PlayerStat stat="Life" value="1650"/>
+		<PlayerStat stat="EnergyShield" value="420"/>
+		<PlayerStat stat="FireResist" value="75"/>
+		<PlayerStat stat="ColdResist" value="61"/>
+		<PlayerStat stat="LightningResist" value="75"/>
+		<PlayerStat stat="ChaosResist" value="-12"/>
+		<PlayerStat stat="Spirit" value="160"/>
+		<PlayerStat stat="SpiritUnreserved" value="45"/>
+		<PlayerStat stat="SomethingElse" value="9"/>
+	</Build>
+	<Tree activeSpec="1">
+		<Spec treeVersion="0_1" classId="1" ascendClassId="0" nodes="1,2,3"/>
+	</Tree>
+	<Skills activeSkillSet="1">
+		<SkillSet id="1">
+			<Skill enabled="true" label="Main">
+				<Gem gemId="Metadata/Items/Gems/SkillGemVolcano" nameSpec="Volcano" level="11" quality="0" enabled="true"/>
+				<Gem gemId="Metadata/Items/Gems/SupportGemOverabundance" nameSpec="Overabundance" level="1" quality="0" enabled="true"/>
+			</Skill>
+			<Skill enabled="true" label="Minions">
+				<Gem gemId="Metadata/Items/Gem/SkillGemUnearth" nameSpec="Unearth" level="14" quality="10" enabled="true"/>
+			</Skill>
+			<Skill enabled="false" label="Disabled">
+				<Gem gemId="Metadata/Items/Gems/SkillGemContagion" nameSpec="Contagion" level="5" quality="0" enabled="false"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items activeItemSet="1">
+		<Item id="1">
+Rarity: RARE
+Doom Visor
+Expert Hood
+Item Level: 70
+LevelReq: 65
++80 to maximum Life
+		</Item>
+		<Item id="2">
+Rarity: MAGIC
+Plated Greaves of the Fox
+LevelReq: 22
+		</Item>
+		<Item id="3">
+Rarity: UNIQUE
+Enfolding Dawn
+Silk Robe
+LevelReq: 50
+		</Item>
+		<ItemSet id="1">
+			<Slot name="Helmet" itemId="1"/>
+			<Slot name="Boots" itemId="2"/>
+			<Slot name="Body Armour" itemId="3"/>
+			<Slot name="Gloves" itemId="0"/>
+			<Slot name="Flask 1" itemId="2"/>
+		</ItemSet>
+	</Items>
+</PathOfBuilding2>

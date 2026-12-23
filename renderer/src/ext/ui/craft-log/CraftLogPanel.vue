@@ -1,0 +1,445 @@
+<template>
+  <section
+    class="ext-theme ext-craftlog"
+    :class="{ 'ext-craftlog--embedded': embedded }"
+  >
+    <header v-if="embedded" class="ext-craftlog__title">
+      <h3>{{ t("craft_log.name") }}</h3>
+      <ExtTabs
+        v-if="steps.length > 1"
+        :model-value="pinned === null ? view : null"
+        :tabs="viewTabs"
+        @update:model-value="showView"
+      />
+    </header>
+    <ExtBanner v-else compact art="upgrade" :title="t('craft_log.name')" />
+
+    <ExtNote v-if="simpleCopy" tone="warn" :text="t('craft_log.simple_copy')" />
+
+    <div v-if="!open" class="ext-craftlog__empty">
+      <strong>{{ t("craft_log.empty_title") }}</strong>
+      <ol>
+        <li v-for="n in 3" :key="n">
+          {{ t(`craft_log.how.${n}`, { key: hotkey }) }}
+        </li>
+      </ol>
+    </div>
+
+    <template v-else>
+      <div v-if="!embedded" class="ext-craftlog__item">
+        <ExtSlot size="2.5rem" :image="itemIcon(now.base)" />
+        <ExtSelect
+          v-model="openCraftId"
+          class="ext-craftlog__pick"
+          :aria-label="t('craft_log.item')"
+          :options="itemOptions"
+        />
+        <ExtButton
+          icon-only
+          variant="ghost"
+          icon="trash"
+          :label="t('craft_log.forget')"
+          @click="forgetCraft(open.id)"
+        />
+      </div>
+
+      <OrbAdvice
+        v-if="pinned === null && lastCaptured?.id === open.id"
+        :item="lastCaptured.item"
+      />
+      <ExtNote
+        v-if="open.steps.length < 2"
+        :text="t('craft_log.first', { key: hotkey })"
+      />
+      <template v-else>
+        <ExtTabs
+          v-if="!embedded"
+          :model-value="pinned === null ? view : null"
+          :tabs="viewTabs"
+          @update:model-value="showView"
+        />
+
+        <div class="ext-craftlog__head">
+          <ExtBadge
+            v-if="actionName"
+            tone="gold"
+            :label="actionName"
+            :hint="t('craft_log.probably')"
+          />
+          <ExtBadge
+            v-if="diff.rarity"
+            :label="`${t(`craft_log.rarity.${diff.rarity.before}`)} → ${t(`craft_log.rarity.${diff.rarity.after}`)}`"
+          />
+          <ExtBadge
+            v-if="diff.corrupted"
+            tone="bad"
+            :label="t('craft_log.corrupted')"
+          />
+          <ExtBadge
+            v-if="verdict"
+            :tone="
+              verdict === 'better'
+                ? 'good'
+                : verdict === 'worse'
+                  ? 'bad'
+                  : 'muted'
+            "
+            :label="t(`craft_log.verdict.${verdict}`)"
+          />
+        </div>
+
+        <table class="ext-craftlog__table">
+          <thead>
+            <tr>
+              <th>{{ t("craft_log.before") }}</th>
+              <th>{{ t("craft_log.after") }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="(row, i) in changes" :key="i" :data-kind="row.kind">
+              <td>
+                <span v-if="row.before" class="ext-line">
+                  <ExtIcon name="minus" v-if="row.kind === 'removed'" />
+                  {{ row.before }}
+                </span>
+              </td>
+              <td>
+                <span v-if="row.after" class="ext-line">
+                  <ExtIcon
+                    :data-dir="
+                      row.kind !== 'added' &&
+                      ((row.delta ?? 0) < 0 ? 'down' : 'up')
+                    "
+                    :name="
+                      row.kind === 'added'
+                        ? 'plus'
+                        : (row.delta ?? 0) < 0
+                          ? 'arrow-down'
+                          : 'arrow-up'
+                    "
+                  />
+                  {{ row.after }}
+                </span>
+                <ExtBadge
+                  v-if="row.reason"
+                  :tone="row.kind === 'removed' ? 'bad' : 'good'"
+                  :label="row.reason"
+                />
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <ExtFold
+          v-if="kept.length"
+          class="ext-craftlog__kept"
+          :label="t('craft_log.unchanged', { n: kept.length }, kept.length)"
+        >
+          <ul>
+            <li v-for="label in kept" :key="label">{{ label }}</li>
+          </ul>
+        </ExtFold>
+        <ExtNote v-if="!fitBuild" :text="t('craft_log.no_build')" />
+
+        <ol class="ext-craftlog__steps" :aria-label="t('craft_log.timeline')">
+          <li v-for="step in timeline" :key="step.index">
+            <button
+              type="button"
+              class="ext-tabs__tab"
+              :aria-selected="step.index === toIndex && view === 'last'"
+              :disabled="step.index === 0"
+              @click="pinned = step.index"
+            >
+              {{ step.label }}
+              <span class="ext-tabs__count">{{ step.time }}</span>
+            </button>
+          </li>
+        </ol>
+      </template>
+    </template>
+  </section>
+</template>
+
+<script setup lang="ts">
+import { computed, ref, watch } from "vue";
+import type { ItemCategory } from "@/parser";
+import { AppConfig } from "@/web/Config";
+import type { PriceCheckWidget } from "@/web/overlay/widgets";
+import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
+import { itemIcon, localItemName } from "../../adapters/ee2-data/crafting-text";
+import { fitWeight } from "../../core/build-checker/build-fit";
+import {
+  diffItems,
+  type CraftAction,
+  type ItemSnapshot,
+} from "../../core/crafting/item-diff";
+import { useFitBuild } from "../build-checker/use-fit-build";
+import {
+  ExtBadge,
+  ExtBanner,
+  ExtButton,
+  ExtFold,
+  ExtIcon,
+  ExtNote,
+  ExtSelect,
+  ExtSlot,
+  ExtTabs,
+} from "../components";
+import { formatNumber, intlLocale, useExtI18n } from "../i18n";
+import { OPTION_ITEM, useWorkshopSteps } from "../upgrade/workshop-steps";
+import {
+  craftHistory,
+  forgetCraft,
+  lastCaptured,
+  openCraftId,
+  simpleCopy,
+} from "./craft-log-store";
+import OrbAdvice from "./OrbAdvice.vue";
+
+/** `embedded`: ao lado do preço, já no item checado, sem banner nem lista de itens. */
+const props = defineProps<{ embedded?: boolean }>();
+const { t, locale } = useExtI18n();
+const { reasonText } = useWorkshopSteps();
+
+const hotkey = computed(
+  () =>
+    (props.embedded
+      ? AppConfig<PriceCheckWidget>("price-check")?.hotkeyLocked
+      : getAddonSettings(AppConfig()).craftLog.hotkey) ??
+    t("craft_log.the_hotkey"),
+);
+const open = computed(
+  () =>
+    craftHistory.value.find((h) => h.id === openCraftId.value) ??
+    craftHistory.value[0],
+);
+watch(
+  open,
+  (value) => {
+    if (value && value.id !== openCraftId.value) openCraftId.value = value.id;
+  },
+  { immediate: true },
+);
+const itemOptions = computed(() =>
+  craftHistory.value.map(({ id, steps }) => ({
+    value: id,
+    label: `${steps[steps.length - 1].name} · ${t("craft_log.steps", { n: steps.length - 1 }, steps.length - 1)}`,
+  })),
+);
+
+const view = ref<"last" | "total">("last");
+const viewTabs = computed(() =>
+  (["last", "total"] as const).map((value) => ({
+    value,
+    label: t(`craft_log.view.${value}`),
+  })),
+);
+/** Passo escolhido na linha do tempo; `null` acompanha o mais novo. */
+const pinned = ref<number | null>(null);
+watch(
+  () => [open.value?.id, open.value?.steps.length],
+  () => (pinned.value = null),
+);
+function showView(value: "last" | "total") {
+  view.value = value;
+  pinned.value = null;
+}
+
+const steps = computed<ItemSnapshot[]>(() => open.value?.steps ?? []);
+const now = computed(() => steps.value[steps.value.length - 1]);
+const toIndex = computed(() => pinned.value ?? steps.value.length - 1);
+const fromIndex = computed(() =>
+  pinned.value === null && view.value === "total" ? 0 : toIndex.value - 1,
+);
+const diff = computed(() =>
+  diffItems(steps.value[fromIndex.value], steps.value[toIndex.value]),
+);
+
+function nameOf(action: CraftAction | undefined): string {
+  return action ? localItemName(OPTION_ITEM[action]) : "";
+}
+/** Vários passos juntos não têm uma moeda só. */
+const actionName = computed(() =>
+  toIndex.value - fromIndex.value === 1 ? nameOf(diff.value.action) : "",
+);
+
+const { fitBuild, reasonsFor } = useFitBuild(
+  () => now.value?.category as ItemCategory | undefined,
+);
+interface ChangeRow {
+  kind: "added" | "removed" | "changed";
+  before?: string;
+  after?: string;
+  delta?: number;
+  reason?: string;
+}
+const changes = computed<ChangeRow[]>(() => {
+  const mods = diff.value.stats.flatMap((change): ChangeRow[] => {
+    if (change.kind === "kept") return [];
+    const stat = change.kind === "removed" ? change.before : change.after;
+    const reason = reasonsFor(stat.label, [stat.ref])[0];
+    return [
+      {
+        kind: change.kind,
+        before: change.kind === "added" ? undefined : change.before.label,
+        after: change.kind === "removed" ? undefined : change.after.label,
+        delta: change.kind === "changed" ? change.delta : undefined,
+        reason: reason && reasonText(reason),
+      },
+    ];
+  });
+  const props = diff.value.props.map(({ prop, before, after }): ChangeRow => {
+    const label = t(`craft_log.props.${prop}`);
+    return {
+      kind: "changed",
+      before: `${label}: ${formatNumber(before, locale.value)}`,
+      after: `${label}: ${formatNumber(after, locale.value)}`,
+      delta: after - before,
+    };
+  });
+  return [...mods, ...props];
+});
+const kept = computed(() =>
+  diff.value.stats.flatMap((s) => (s.kind === "kept" ? [s.after.label] : [])),
+);
+
+/** Compara quanto os mods de cada lado ajudam a build; valor que subiu desempata. */
+const verdict = computed(() => {
+  if (!fitBuild.value) return undefined;
+  let score = 0;
+  for (const change of diff.value.stats) {
+    if (change.kind === "kept") continue;
+    const stat = change.kind === "removed" ? change.before : change.after;
+    const weight = fitWeight(reasonsFor(stat.label, [stat.ref]));
+    if (change.kind === "added") score += weight;
+    else if (change.kind === "removed") score -= weight;
+    else if (change.delta && change.before.value)
+      score += (weight * change.delta) / Math.abs(change.before.value);
+  }
+  if (Math.abs(score) < 0.005) return "same";
+  return score > 0 ? "better" : "worse";
+});
+
+const time = computed(
+  () =>
+    new Intl.DateTimeFormat(intlLocale(locale.value), {
+      hour: "2-digit",
+      minute: "2-digit",
+    }),
+);
+const timeline = computed(() =>
+  steps.value
+    .map((step, index) => ({
+      index,
+      time: time.value.format(step.at),
+      label: index
+        ? nameOf(diffItems(steps.value[index - 1], step).action) ||
+          t("craft_log.unknown_action")
+        : t("craft_log.start"),
+    }))
+    .reverse(),
+);
+</script>
+
+<style scoped>
+.ext-craftlog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ext-space-3);
+  width: 28rem;
+  max-height: 90vh;
+  padding: var(--ext-space-3);
+  overflow-y: auto;
+  background: var(--ext-panel-surface);
+  font-size: var(--ext-text-md);
+}
+.ext-craftlog--embedded {
+  width: auto;
+  max-height: none;
+  padding: 0;
+  overflow: visible;
+  background: none;
+}
+.ext-craftlog__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ext-space-2);
+}
+.ext-craftlog__title h3 {
+  color: var(--ext-gold);
+  font: 1rem var(--ext-font-display);
+}
+.ext-craftlog__empty ol {
+  margin: var(--ext-space-2) 0 0;
+  padding-left: 1.25rem;
+  color: var(--ext-muted);
+  list-style: decimal;
+}
+.ext-craftlog__item,
+.ext-craftlog__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ext-space-2);
+}
+.ext-craftlog__pick {
+  flex: 1;
+  min-width: 0;
+}
+.ext-craftlog__table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.ext-craftlog__table th {
+  padding: 0 var(--ext-space-2) var(--ext-space-1);
+  border-bottom: 1px solid var(--ext-bronze);
+  color: var(--ext-muted);
+  font-weight: normal;
+  text-align: left;
+}
+.ext-craftlog__table td {
+  padding: var(--ext-space-1) var(--ext-space-2);
+  border-bottom: var(--ext-hairline);
+  vertical-align: top;
+}
+.ext-craftlog__table td + td {
+  border-left: var(--ext-hairline);
+}
+.ext-craftlog__table i {
+  margin-right: var(--ext-space-1);
+  font-size: var(--ext-text-xs);
+}
+.ext-craftlog__table .ext-badge {
+  margin-left: var(--ext-space-1);
+}
+.ext-craftlog__table td:first-child {
+  color: var(--ext-muted);
+}
+[data-kind="added"] td:last-child,
+.ext-craftlog__table .ext-icon[data-dir="up"] {
+  color: var(--ext-verdict-run);
+}
+[data-kind="removed"] td:first-child,
+.ext-craftlog__table .ext-icon[data-dir="down"] {
+  color: var(--ext-verdict-skip);
+}
+.ext-craftlog__kept {
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
+}
+.ext-craftlog__kept ul {
+  margin: var(--ext-space-1) 0 0;
+  padding-left: var(--ext-space-3);
+}
+.ext-craftlog__steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ext-space-1);
+  margin: 0;
+  padding: var(--ext-space-2) 0 0;
+  border-top: var(--ext-hairline);
+  list-style: none;
+}
+</style>

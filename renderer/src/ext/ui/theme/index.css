@@ -1,0 +1,6 @@
+/* Tema do addon, carregado uma vez em App.vue. Componentes não importam estes arquivos. */
+@import url("./tokens.css");
+@import url("./controls.css");
+@import url("./table.css");
+@import url("./pieces.css");
+@import url("./banner.css");

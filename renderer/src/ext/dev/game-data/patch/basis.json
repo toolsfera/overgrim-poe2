@@ -1,0 +1,282 @@
+{
+  "mechanics/conquerors": {
+    "glossary": [
+      "ConquerorsTroopRecruitment",
+      "ConquerorsRecruitmentOutpost",
+      "ConquerorsSupplies",
+      "ConquerorsBeast",
+      "ConquerorsDamageFire",
+      "ConquerorsDamageCold",
+      "ConquerorsDamageLightning",
+      "Forgemark",
+      "Bloodmark",
+      "Fracture"
+    ],
+    "words": ["conqueror", "troop", "castle", "commander", "reforg"]
+  },
+  "mechanics/breach": {
+    "glossary": ["ContainsBreach", "BreachWombgift", "Hiveblood"],
+    "atlas": [
+      "AtlasBreachNotable14",
+      "AtlasBreachNotable1",
+      "AtlasBreachNotable7"
+    ],
+    "words": ["breach", "hive"]
+  },
+  "mechanics/delirium": {
+    "glossary": [
+      "ContainsDelirium",
+      "Delirious",
+      "FracturingMirror",
+      "FracturingMirrorShard",
+      "DeliriumGigaMirror"
+    ],
+    "atlas": [
+      "AtlasDeliriumNotable11_",
+      "AtlasDeliriumNotable16",
+      "AtlasDeliriumNotable1"
+    ],
+    "words": ["delirium", "simulacrum"]
+  },
+  "mechanics/ritual": {
+    "glossary": [
+      "ContainsRitual",
+      "AudienceWithTheKing",
+      "RitualRiteOfTheNameless"
+    ],
+    "atlas": [
+      "AtlasRitualNotable4",
+      "AtlasRitualNotable8",
+      "AtlasRitualNotable5_"
+    ],
+    "words": ["ritual", "tribute"]
+  },
+  "mechanics/expedition": {
+    "glossary": [
+      "ContainsExpedition",
+      "ContainsExpedition2",
+      "GrandExpedition"
+    ],
+    "atlas": ["AtlasExpeditionNotable3_", "AtlasExpeditionNotable10"],
+    "words": ["expedition", "verisium", "logbook"]
+  },
+  "mechanics/abyss": {
+    "glossary": [
+      "ContainsAbyss",
+      "AbyssalDepths",
+      "AbyssalModifiers",
+      "Abyssalify"
+    ],
+    "atlas": [
+      "AtlasAbyssNotable2",
+      "AtlasAbyssNotable12",
+      "AtlasAbyssNotable4_"
+    ],
+    "words": ["abyss"]
+  },
+  "mechanics/temple": {
+    "glossary": [
+      "ContainsIncursion",
+      "IncursionCrystal",
+      "IncursionDestabilization",
+      "IncursionRoomUpgrades",
+      "IncursionTempleCurrency"
+    ],
+    "atlas": [
+      "AtlasIncursionNotable1",
+      "AtlasIncursionNotable16",
+      "AtlasIncursionNotable2"
+    ],
+    "words": ["atziri", "vaal beacon", "temple"]
+  },
+  "mechanics/essence": {
+    "glossary": ["Essence"],
+    "atlas": ["WhiteEssencesSmall"],
+    "words": ["essence"]
+  },
+  "mechanics/strongbox": {
+    "glossary": ["Strongbox", "CartographersStrongbox", "ResearchersStrongbox"],
+    "atlas": ["WhiteStrongboxSmall"],
+    "words": ["strongbox"]
+  },
+  "mechanics/shrine": {
+    "glossary": ["Shrine", "ShrineMonster", "CovetousShrine"],
+    "atlas": ["WhiteShrinesSmall"],
+    "words": ["shrine"]
+  },
+  "mechanics/azmeri": {
+    "glossary": [
+      "AzmeriSpirit",
+      "AzmeriSpiritWild",
+      "AzmeriSpiritVivid",
+      "AzmeriSpiritPrimal",
+      "SpiritPossessed"
+    ],
+    "atlas": ["WhiteAzmeriSpiritSmall_"],
+    "words": ["azmeri"]
+  },
+  "mechanics/circle": {
+    "glossary": ["StoneSummoningCircle"],
+    "atlas": ["WhiteStoneCircleSmall"],
+    "words": ["summoning circle"]
+  },
+  "mechanics/exile": {
+    "glossary": ["RogueExile"],
+    "atlas": ["WhiteRogueExilesSmall"],
+    "words": ["rogue exile"]
+  },
+  "bosses/arbiter-ash": {
+    "glossary": ["Citadel", "PinnacleBoss", "PrecursorTower"],
+    "words": ["arbiter", "citadel", "crisis fragment", "monolith"]
+  },
+  "bosses/arbiter-divinity": {
+    "glossary": ["PinnacleBoss"],
+    "words": ["arbiter", "origin"]
+  },
+  "bosses/xesht": {
+    "glossary": ["ContainsBreach", "BreachWombgift", "PinnacleBoss"],
+    "words": ["xesht", "breachstone", "breachlord"]
+  },
+  "bosses/raven": {
+    "glossary": ["DeliriumGigaMirror", "Delirious", "PinnacleBoss"],
+    "words": ["tangmazu", "raven", "simulacrum"]
+  },
+  "bosses/bodach": {
+    "glossary": [
+      "AudienceWithTheKing",
+      "RitualRiteOfTheNameless",
+      "RitualPinnacleEffigyPiece",
+      "PinnacleBoss"
+    ],
+    "words": ["bodach", "king in the mists"]
+  },
+  "bosses/aberration": {
+    "glossary": ["GrandExpedition", "PinnacleBoss"],
+    "words": ["aberration", "olroth", "triskelion"]
+  },
+  "bosses/kulemak": {
+    "glossary": ["AbyssalDepths", "PinnacleBoss"],
+    "words": ["kulemak"]
+  },
+  "bosses/atziri": {
+    "glossary": [
+      "IncursionCrystal",
+      "IncursionRestrictedRoom",
+      "IncursionDestabilization"
+    ],
+    "words": ["atziri"]
+  },
+  "bosses/sevira": { "words": ["sevira", "signet", "silas"] },
+  "objectives/refuge": {
+    "glossary": ["WeaponSetPassiveSkillPoints"],
+    "words": ["ziggurat refuge"]
+  },
+  "objectives/tower": {
+    "glossary": ["PrecursorTower"],
+    "words": ["precursor tower"]
+  },
+  "objectives/foe": {
+    "glossary": ["PowerfulMapBoss", "MapBossMapDrop"],
+    "words": ["powerful map boss"]
+  },
+  "objectives/fortress": {
+    "glossary": ["BonusMapEvent"],
+    "words": ["fortress", "atlas passive", "atlas point"]
+  },
+  "objectives/monolith": {
+    "glossary": ["Citadel"],
+    "words": ["arbiter of ash", "monolith"]
+  },
+  "objectives/origin": { "words": ["arbiter of divinity", "origin tower"] },
+  "objectives/boon-olroth": {
+    "glossary": ["GrandExpedition"],
+    "words": ["olroth"]
+  },
+  "objectives/boon-vorana": {
+    "glossary": ["GrandExpedition"],
+    "words": ["vorana"]
+  },
+  "objectives/boon-uhtred": {
+    "glossary": ["GrandExpedition"],
+    "words": ["uhtred"]
+  },
+  "objectives/boon-medved": {
+    "glossary": ["GrandExpedition"],
+    "words": ["medved"]
+  },
+  "objectives/flame": {
+    "glossary": ["ContainsBreach"],
+    "words": ["ailith", "monastery"]
+  },
+  "objectives/reflection": {
+    "glossary": ["ContainsDelirium"],
+    "words": ["withered willow", "strange reflection"]
+  },
+  "objectives/maji": {
+    "glossary": ["ContainsRitual"],
+    "words": ["aoife", "caer tarth"]
+  },
+  "objectives/grand-expedition": {
+    "glossary": ["GrandExpedition"],
+    "words": ["grand expedition"]
+  },
+  "objectives/abyssal-power": {
+    "glossary": ["ContainsAbyss"],
+    "words": ["well of souls", "abyssal power"]
+  },
+  "objectives/silas": {
+    "glossary": ["ConquerorsSupplies"],
+    "words": ["last bastion", "silas"]
+  },
+  "objectives/doryani": {
+    "glossary": ["CorruptedNexus"],
+    "words": ["doryani"]
+  },
+  "objectives/jado": { "words": ["jado", "sealed vault"] },
+  "objectives/hilda": { "glossary": ["HildasFavour"], "words": ["hilda"] },
+  "trials/2": { "glossary": ["Honour"], "words": ["ascendan", "sekhema"] },
+  "trials/4": {
+    "glossary": ["UltimatumRuin"],
+    "words": ["ascendan", "trial of chaos", "ultimatum"]
+  },
+  "trials/6": {
+    "glossary": ["Honour", "UltimatumRuin"],
+    "words": ["ascendan", "trial of chaos", "sekhema"]
+  },
+  "trials/8": {
+    "glossary": ["Honour", "UltimatumRuin"],
+    "words": ["ascendan", "trialmaster", "zarokh"]
+  },
+  "tips/waystones": {
+    "glossary": [
+      "Waystone",
+      "LimitedRespawn",
+      "RareMonsterMapDrop",
+      "MapBossMapDrop"
+    ],
+    "words": ["waystone"]
+  },
+  "tips/tablets": {
+    "glossary": ["Tablet"],
+    "atlas": ["WhiteGenericNotable1", "WhiteGenericNotable3_"],
+    "words": ["tablet"]
+  },
+  "tips/powerful": {
+    "glossary": ["PowerfulMapBoss", "DeadlyMapBoss", "MapBossMapDrop"],
+    "words": ["deadly map boss", "powerful map boss"]
+  },
+  "tips/cities": {
+    "glossary": ["Citadel", "CitadelLeagueMechanicBonus"],
+    "words": ["citadel"]
+  },
+  "tips/towers": {
+    "glossary": ["PrecursorTower", "BonusMapEvent"],
+    "atlas": ["RedTowerNotable_"],
+    "words": ["precursor tower", "ancient modifier"]
+  },
+  "tips/nexus": {
+    "glossary": ["CorruptedNexus", "Cleansed"],
+    "atlas": ["RedCleansedNotable"],
+    "words": ["nexus", "cleansed"]
+  }
+}

@@ -1,0 +1,2212 @@
+{
+  "name": "Minion Army Lich Leveling and Endgame - Campaign",
+  "author": "helmbreaker",
+  "link": "https://maxroll.gg/poe2/planner/56dw80q4",
+  "description": "<s>{- This Minion Army Lich build guide uses a large variety of Minions such as <rgb(27, 162, 155)>{Unearth}, <rgb(27, 162, 155)>{Raging Spirits}, <rgb(27, 162, 155)>{Skeletal Arsonist}, <rgb(27, 162, 155)>{Skeletal Cleric}, <rgb(27, 162, 155)>{Spectres}, <rgb(27, 162, 155)>{Skeletal Storm Mage}, <rgb(27, 162, 155)>{Wolf Pack} and <rgb(27, 162, 155)>{Skeletal Warrior} to progress from the start of the campaign and all the way into the endgame.\r\n- Support your Minions with Curses and Spells such as <rgb(27, 162, 155)>{Elemental Weakness}, <rgb(27, 162, 155)>{Despair} and <rgb(27, 162, 155)>{Pain Offering}.}",
+  "ascendancy": "Witch3",
+  "passives": [
+    {
+      "id": "spells18",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #1}}\r\n<s>{- }<i>{<s>{Next node: Spell Damage}}"
+    },
+    {
+      "id": "spells15",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #2}}\r\n<s>{- }<i>{<s>{Next node: Spell Damage}}"
+    },
+    {
+      "id": "spell_criticals2__",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #3}}\r\n<s>{- }<i>{<s>{Next node: Spell Damage}}"
+    },
+    {
+      "id": "spell_criticals1",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #4}}\r\n<s>{- }<i>{<s>{Next node: Raw Power}}"
+    },
+    {
+      "id": "witch_sorceress_notable1",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #5}}\r\n<s>{- }<i>{<s>{Next node: Elemental Damage}}"
+    },
+    {
+      "id": "elemental14",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #6}}\r\n<s>{- }<i>{<s>{Next node: Elemental Damage}}"
+    },
+    {
+      "id": "cold2",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #7}}\r\n<s>{- }<i>{<s>{Next node: Elemental Force}}"
+    },
+    {
+      "id": "cold34",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #8}}\r\n<s>{- }<i>{<s>{Next node: Elemental Damage}}"
+    },
+    {
+      "id": "sorcerer_start2",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #9}}\r\n<s>{- }<i>{<s>{Next node: Elemental Damage}}"
+    },
+    {
+      "id": "elemental15",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #10}}\r\n<s>{- }<i>{<s>{Next node: Attribute}}"
+    },
+    {
+      "id": "intelligence15",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #11}}\r\n<s>{- }<i>{<s>{Next node: Attribute}}"
+    },
+    {
+      "id": "intelligence35_",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #12}}\r\n<s>{- }<i>{<s>{Next node: Spell and Minion Damage}}"
+    },
+    {
+      "id": "spells53",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #13}}\r\n<s>{- }<i>{<s>{Next node: Spell and Minion Damage}}"
+    },
+    {
+      "id": "spells55",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #14}}\r\n<s>{- }<i>{<s>{Next node: Emboldening Lead}}"
+    },
+    {
+      "id": "spells59",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #15}}\r\n<s>{- }<i>{<s>{Next node: Mana Regeneration}}"
+    },
+    {
+      "id": "mana_regeneration14",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #16}}\r\n<s>{- }<i>{<s>{Next node: Open Mind}}"
+    },
+    {
+      "id": "mana_regeneration22_",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #17}}\r\n<s>{- }<i>{<s>{Next node: Attribute}}"
+    },
+    {
+      "id": "intelligence83",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #18}}\r\n<s>{- }<i>{<s>{Next node: Attribute}}"
+    },
+    {
+      "id": "intelligence37",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #19}}\r\n<s>{- }<i>{<s>{Next node: Attribute}}"
+    },
+    {
+      "id": "intelligence38",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #20}}\r\n<s>{- }<i>{<s>{Next node: Duration}}"
+    },
+    {
+      "id": "slowed_enemies6",
+      "level_interval": [
+        1,
+        44
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #21}}\r\n<s>{- }<i>{<s>{Next node: Duration}}"
+    },
+    {
+      "id": "slowed_enemies8",
+      "level_interval": [
+        1,
+        44
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #22}}\r\n<s>{- }<i>{<s>{Next node: Chronomancy}}"
+    },
+    {
+      "id": "slowed_enemies10",
+      "level_interval": [
+        1,
+        44
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #23}}\r\n<s>{- }<i>{<s>{Next node: Attribute}}"
+    },
+    {
+      "id": "intelligence2",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #24}}\r\n<s>{- }<i>{<s>{Next node: Attribute}}"
+    },
+    {
+      "id": "intelligence49",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #25}}\r\n<s>{- }<i>{<s>{Next node: Minion Damage}}"
+    },
+    {
+      "id": "minion_offence41",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #26}}\r\n<s>{- }<i>{<s>{Next node: Minion Damage}}"
+    },
+    {
+      "id": "minion_offence42",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #27}}\r\n<s>{- }<i>{<s>{Next node: Minion Attack and Cast Speed}}"
+    },
+    {
+      "id": "minion_offence46",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #28}}\r\n<s>{- }<i>{<s>{Next node: Minion Attack and Cast Speed}}"
+    },
+    {
+      "id": "minion_offence48",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #29}}\r\n<s>{- }<i>{<s>{Next node: Life}}"
+    },
+    {
+      "id": "AscendancyWitch3Small6_",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #30}}\r\n<s>{- }<i>{<s>{Next node: Soulless Form}}"
+    },
+    {
+      "id": "AscendancyWitch3Notable5",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #31}}\r\n<s>{- }<i>{<s>{Next node: Attribute}}"
+    },
+    {
+      "id": "intelligence16",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #32}}\r\n<s>{- }<i>{<s>{Next node: Attribute}}"
+    },
+    {
+      "id": "intelligence86",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #33}}\r\n<s>{- }<i>{<s>{Next node: Minion Life and Minion Revive Speed}}"
+    },
+    {
+      "id": "minion_defence20",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #34}}\r\n<s>{- }<i>{<s>{Next node: Minion Revive Speed}}"
+    },
+    {
+      "id": "minion_defence18",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #35}}\r\n<s>{- }<i>{<s>{Next node: Minion Revive Speed}}"
+    },
+    {
+      "id": "minion_defence13",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #36}}\r\n<s>{- }<i>{<s>{Next node: Minion Damage}}"
+    },
+    {
+      "id": "minion_offence25",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #37}}\r\n<s>{- }<i>{<s>{Next node: Relentless Fallen}}"
+    },
+    {
+      "id": "minion_offence21_",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #38}}\r\n<s>{- }<i>{<s>{Next node: Minion Damage}}"
+    },
+    {
+      "id": "minion_offence26",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #39}}\r\n<s>{- }<i>{<s>{Next node: Minion Damage}}"
+    },
+    {
+      "id": "minion_offence20",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #40}}\r\n<s>{- }<i>{<s>{Next node: Minion Stun Buildup}}"
+    },
+    {
+      "id": "minion_offence23",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #41}}\r\n<s>{- }<i>{<s>{Next node: Armed Force}}"
+    },
+    {
+      "id": "minion_offence15",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #42}}\r\n<s>{- }<i>{<s>{Next node: Necrotised Flesh}}"
+    },
+    {
+      "id": "minion_defence15",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #43}}\r\n<s>{- }<i>{<s>{Next node: Attribute}}"
+    },
+    {
+      "id": "attributes14",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #44}}\r\n<s>{- }<i>{<s>{Next node: Attribute}}"
+    },
+    {
+      "id": "attributes13",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #45}}\r\n<s>{- }<i>{<s>{Next node: Attribute}}"
+    },
+    {
+      "id": "attributes83",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #46}}\r\n<s>{- }<i>{<s>{Next node: Attribute}}"
+    },
+    {
+      "id": "intelligence51",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #47}}\r\n<s>{- }<i>{<s>{Next node: Minion Damage}}"
+    },
+    {
+      "id": "minion_offence7",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #48}}\r\n<s>{- }<i>{<s>{Next node: Minion Damage}}"
+    },
+    {
+      "id": "minion_offence9",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #49}}\r\n<s>{- }<i>{<s>{Next node: Minion Damage}}"
+    },
+    {
+      "id": "minion_offence10_",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #50}}\r\n<s>{- }<i>{<s>{Next node: Minion Damage}}"
+    },
+    {
+      "id": "minion_offence11",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #51}}\r\n<s>{- }<i>{<s>{Next node: Minion Damage}}"
+    },
+    {
+      "id": "minion_offence12_",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #52}}\r\n<s>{- }<i>{<s>{Next node: Lord of Horrors}}"
+    },
+    {
+      "id": "minion_offence14",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #53}}\r\n<s>{- }<i>{<s>{Next node: Mana}}"
+    },
+    {
+      "id": "AscendancyWitch3Small4",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #54}}\r\n<s>{- }<i>{<s>{Next node: Necromantic Conduit}}"
+    },
+    {
+      "id": "AscendancyWitch3Notable3",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #55}}\r\n<s>{- }<i>{<s>{Next node: Minion Area}}"
+    },
+    {
+      "id": "minion_offence8",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #56}}\r\n<s>{- }<i>{<s>{Next node: Minion Area}}"
+    },
+    {
+      "id": "minion_offence22",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #57}}\r\n<s>{- }<i>{<s>{Next node: Minion Area}}"
+    },
+    {
+      "id": "minion_offence27_",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #58}}\r\n<s>{- }<i>{<s>{Next node: Right Hand of Darkness}}"
+    },
+    {
+      "id": "minion_offence28",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #59}}\r\n<s>{- }<i>{<s>{Next node: Minion Revive Speed}}"
+    },
+    {
+      "id": "minion_offence18",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #60}}\r\n<s>{- }<i>{<s>{Next node: Minion Revive Speed}}"
+    },
+    {
+      "id": "minion_offence17",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #61}}\r\n<s>{- }<i>{<s>{Next node: Restless Dead}}"
+    },
+    {
+      "id": "minion_offence39",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #62}}\r\n<s>{- }<i>{<s>{Next node: Minion Damage}}"
+    },
+    {
+      "id": "minion_offence6",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #63}}\r\n<s>{- }<i>{<s>{Next node: Minion Damage}}"
+    },
+    {
+      "id": "minion_offence5",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #64}}\r\n<s>{- }<i>{<s>{Next node: Minion Damage}}"
+    },
+    {
+      "id": "minion_offence3",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #65}}\r\n<s>{- }<i>{<s>{Next node: Growing Swarm}}"
+    },
+    {
+      "id": "minion_offence40",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #66}}\r\n<s>{- }<i>{<s>{Next node: Minion Revive Speed}}"
+    },
+    {
+      "id": "minion_offence19",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #67}}\r\n<s>{- }<i>{<s>{Next node: Crystalline Flesh}}"
+    },
+    {
+      "id": "minion_defence21",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #68}}\r\n<s>{- }<i>{<s>{Next node: Attribute (<rgb(162, 207, 251)>{Attribute})}}"
+    },
+    {
+      "id": "intelligence41__",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #69}}\r\n<s>{- }<i>{<s>{Next node: Minion Damage}}\r\n\r\n<b>{<m>{Option:}}\r\n<s>{<rgb(162, 207, 251)>{Attribute} is recommended}"
+    },
+    {
+      "id": "minion_reservation6",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #70}}"
+    },
+    {
+      "id": "minion_reservation2___",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #21}}\r\n<s>{- }<i>{<s>{Next node: Minion Damage and Duration}}"
+    },
+    {
+      "id": "minion_reservation7_",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #22}}\r\n<s>{- }<i>{<s>{Next node: Minion Damage}}"
+    },
+    {
+      "id": "minion_reservation8",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #23}}\r\n<s>{- }<i>{<s>{Next node: Attribute}}"
+    },
+    {
+      "id": "minion_reservation10",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #71}}\r\n<s>{- }<i>{<s>{Next node: Minion Duration}}"
+    },
+    {
+      "id": "minion_reservation9",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #72}}\r\n<s>{- }<i>{<s>{Next node: Attribute (<rgb(162, 207, 251)>{Attribute})}}"
+    },
+    {
+      "id": "attributes53",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #73}}\r\n<s>{- }<i>{<s>{Next node: Presence Area}}\r\n\r\n<b>{<m>{Option:}}\r\n<s>{<rgb(162, 207, 251)>{Attribute} is recommended}"
+    },
+    {
+      "id": "auras8",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #74}}\r\n<s>{- }<i>{<s>{Next node: Presence Area}}"
+    },
+    {
+      "id": "auras6",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #75}}\r\n<s>{- }<i>{<s>{Next node: Profane Commander}}"
+    },
+    {
+      "id": "auras19",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #76}}\r\n<s>{- }<i>{<s>{Next node: Attribute (<rgb(162, 207, 251)>{Attribute})}}"
+    },
+    {
+      "id": "intelligence71",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #77}}\r\n<s>{- }<i>{<s>{Next node: Attribute (<rgb(162, 207, 251)>{Attribute})}}\r\n\r\n<b>{<m>{Option:}}\r\n<s>{<rgb(162, 207, 251)>{Attribute} is recommended}"
+    },
+    {
+      "id": "attributes3",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #78}}\r\n<s>{- }<i>{<s>{Next node: Sentinels}}\r\n\r\n<b>{<m>{Option:}}\r\n<s>{<rgb(162, 207, 251)>{Attribute} is recommended}"
+    },
+    {
+      "id": "sentinels5",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #79}}\r\n<s>{- }<i>{<s>{Next node: Sentinels}}"
+    },
+    {
+      "id": "sentinels4",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #80}}\r\n<s>{- }<i>{<s>{Next node: Sentinels}}"
+    },
+    {
+      "id": "sentinels1",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #81}}\r\n<s>{- }<i>{<s>{Next node: Silent Guardian}}"
+    },
+    {
+      "id": "sentinels9",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #82}}\r\n<s>{- }<i>{<s>{Next node: Sentinels}}"
+    },
+    {
+      "id": "sentinels2",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #83}}\r\n<s>{- }<i>{<s>{Next node: Bringer of Order}}"
+    },
+    {
+      "id": "sentinels10",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #84}}\r\n<s>{- }<i>{<s>{Next node: Sentinels}}"
+    },
+    {
+      "id": "sentinels3",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #85}}\r\n<s>{- }<i>{<s>{Next node: Holy Protector}}"
+    },
+    {
+      "id": "sentinels11",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #86}}\r\n<s>{- }<i>{<s>{Next node: Attribute}}"
+    },
+    {
+      "id": "intelligence52",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #87}}\r\n<s>{- }<i>{<s>{Next node: Energy Shield}}"
+    },
+    {
+      "id": "energy_shield9",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #88}}\r\n<s>{- }<i>{<s>{Next node: Energy Shield}}"
+    },
+    {
+      "id": "energy_shield22",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #89}}\r\n<s>{- }<i>{<s>{Next node: Enhanced Barrier}}"
+    },
+    {
+      "id": "energy_shield36",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #90}}\r\n<s>{- }<i>{<s>{Next node: Mana Regeneration}}"
+    },
+    {
+      "id": "mana_regeneration21",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #91}}\r\n<s>{- }<i>{<s>{Next node: Pure Energy}}"
+    },
+    {
+      "id": "witch_sorceress_notable2",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #92}}\r\n<s>{- }<i>{<s>{Next node: Stun and Ailment Threshold from Energy Shield}}"
+    },
+    {
+      "id": "energy_shield10_",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #93}}\r\n<s>{- }<i>{<s>{Next node: Dampening Shield}}"
+    },
+    {
+      "id": "energy_shield37",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #94}}\r\n<s>{- }<i>{<s>{Next node: Attribute (<rgb(162, 207, 251)>{Attribute})}}"
+    },
+    {
+      "id": "intelligence84",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #95}}\r\n<s>{- }<i>{<s>{Next node: Energy Shield}}\r\n\r\n<b>{<m>{Option:}}\r\n<s>{<rgb(162, 207, 251)>{Attribute} is recommended}"
+    },
+    {
+      "id": "energy_shield12",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #96}}\r\n<s>{- }<i>{<s>{Next node: Energy Shield}}"
+    },
+    {
+      "id": "energy_shield16",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #97}}\r\n<s>{- }<i>{<s>{Next node: Melding}}"
+    },
+    {
+      "id": "energy_shield35",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #98}}\r\n<s>{- }<i>{<s>{Next node: Life}}"
+    },
+    {
+      "id": "AscendancyWitch3Small5",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #99}}\r\n<s>{- }<i>{<s>{Next node: Eternal Life}}"
+    },
+    {
+      "id": "AscendancyWitch3Notable6",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #100}}\r\n<s>{- }<i>{<s>{Next node: Energy Shield}}"
+    },
+    {
+      "id": "energy_shield42__",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #101}}\r\n<s>{- }<i>{<s>{Next node: Energy Shield}}"
+    },
+    {
+      "id": "energy_shield43",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #102}}\r\n<s>{- }<i>{<s>{Next node: Heavy Buffer}}"
+    },
+    {
+      "id": "energy_shield38",
+      "level_interval": [
+        45,
+        100
+      ],
+      "additional_text": "<b>{<m>{Allocation Step #103}}"
+    }
+  ],
+  "skills": [
+    {
+      "id": "Metadata/Items/Gem/SkillGemUnearth",
+      "level_interval": [
+        1,
+        8
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemVolcano",
+      "level_interval": [
+        1,
+        8
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemOverabundance",
+          "level_interval": [
+            1,
+            8
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemFireInfusion",
+          "level_interval": [
+            1,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemContagion",
+      "level_interval": [
+        1,
+        8
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemUnleash",
+          "level_interval": [
+            1,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemSkeletalWarriorWeaponSkill",
+      "level_interval": [
+        1,
+        8
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemLastGasp",
+          "level_interval": [
+            1,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemSkeletalArsonist",
+      "level_interval": [
+        1,
+        8
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemScattershot",
+          "level_interval": [
+            1,
+            8
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemLastGasp",
+          "level_interval": [
+            1,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemFrostBomb",
+      "level_interval": [
+        1,
+        8
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemUnearth",
+      "level_interval": [
+        9,
+        14
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemVolcano",
+      "level_interval": [
+        9,
+        14
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemArcaneSurge",
+          "level_interval": [
+            9,
+            14
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemOverabundance",
+          "level_interval": [
+            9,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemSkeletalWarriorWeaponSkill",
+      "level_interval": [
+        9,
+        14
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemLastGasp",
+          "level_interval": [
+            9,
+            14
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemFireInfusion",
+          "level_interval": [
+            9,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemSkeletalArsonist",
+      "level_interval": [
+        9,
+        14
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemScattershot",
+          "level_interval": [
+            9,
+            14
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemLastGasp",
+          "level_interval": [
+            9,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemFrostBomb",
+      "level_interval": [
+        9,
+        14
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemRagingSpirits",
+      "level_interval": [
+        9,
+        14
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemLastGasp",
+          "level_interval": [
+            9,
+            14
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+          "level_interval": [
+            9,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemUnearth",
+      "level_interval": [
+        15,
+        29
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+          "level_interval": [
+            15,
+            29
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemVolcano",
+      "level_interval": [
+        15,
+        29
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemArcaneSurge",
+          "level_interval": [
+            15,
+            29
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemOverabundance",
+          "level_interval": [
+            15,
+            29
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemSkeletalWarriorWeaponSkill",
+      "level_interval": [
+        15,
+        29
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemLastGasp",
+          "level_interval": [
+            15,
+            29
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemFireInfusion",
+          "level_interval": [
+            15,
+            29
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemSkeletalArsonist",
+      "level_interval": [
+        15,
+        29
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemScattershotTwo",
+          "level_interval": [
+            15,
+            29
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemLastGasp",
+          "level_interval": [
+            15,
+            29
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemPrimalArmamentTwo",
+          "level_interval": [
+            15,
+            29
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemFrostBomb",
+      "level_interval": [
+        15,
+        29
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemStripAway",
+          "level_interval": [
+            15,
+            29
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemRagingSpirits",
+      "level_interval": [
+        15,
+        29
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemLastGasp",
+          "level_interval": [
+            15,
+            29
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMinionMeleeSplash",
+          "level_interval": [
+            15,
+            29
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemPrimalArmamentTwo",
+          "level_interval": [
+            15,
+            29
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemElementalWeakness",
+      "level_interval": [
+        15,
+        29
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemSpellCascade",
+          "level_interval": [
+            15,
+            29
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemInspiration",
+          "level_interval": [
+            15,
+            29
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemRavenousSwarm",
+      "level_interval": [
+        15,
+        29
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+          "level_interval": [
+            15,
+            29
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+          "level_interval": [
+            15,
+            29
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemUnearth",
+      "level_interval": [
+        30,
+        39
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+          "level_interval": [
+            30,
+            39
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
+          "level_interval": [
+            30,
+            39
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemSkeletalWarriorWeaponSkill",
+      "level_interval": [
+        30,
+        39
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemLastGasp",
+          "level_interval": [
+            30,
+            39
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemSacrificialLamb",
+          "level_interval": [
+            30,
+            39
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemSkeletalArsonist",
+      "level_interval": [
+        30,
+        39
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemScattershotTwo",
+          "level_interval": [
+            30,
+            39
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemLastGasp",
+          "level_interval": [
+            30,
+            39
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
+          "level_interval": [
+            30,
+            39
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemFrostBomb",
+      "level_interval": [
+        30,
+        39
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemStripAway",
+          "level_interval": [
+            30,
+            39
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemArcaneSurge",
+          "level_interval": [
+            30,
+            39
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemRagingSpirits",
+      "level_interval": [
+        30,
+        39
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemLastGasp",
+          "level_interval": [
+            30,
+            39
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMinionMeleeSplash",
+          "level_interval": [
+            30,
+            39
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
+          "level_interval": [
+            30,
+            39
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemElementalWeakness",
+      "level_interval": [
+        30,
+        39
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemInspiration",
+          "level_interval": [
+            30,
+            39
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemSpellCascade",
+          "level_interval": [
+            30,
+            39
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemFocusedCurse",
+          "level_interval": [
+            30,
+            39
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemPainOffering",
+      "level_interval": [
+        30,
+        39
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemMeatShieldTwo",
+          "level_interval": [
+            30,
+            39
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemElementalArmy",
+          "level_interval": [
+            30,
+            39
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemRavenousSwarm",
+      "level_interval": [
+        30,
+        39
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+          "level_interval": [
+            30,
+            39
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
+          "level_interval": [
+            30,
+            39
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMartialTempo",
+          "level_interval": [
+            30,
+            39
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemUnearth",
+      "level_interval": [
+        40,
+        49
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+          "level_interval": [
+            40,
+            49
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+          "level_interval": [
+            40,
+            49
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemSkeletalWarriorWeaponSkill",
+      "level_interval": [
+        40,
+        49
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemSacrificialLamb",
+          "level_interval": [
+            40,
+            49
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemLastGasp",
+          "level_interval": [
+            40,
+            49
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMeatShieldTwo",
+          "level_interval": [
+            40,
+            49
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemFrostBomb",
+      "level_interval": [
+        40,
+        49
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemStripAway",
+          "level_interval": [
+            40,
+            49
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemArcaneSurge",
+          "level_interval": [
+            40,
+            49
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemRagingSpirits",
+      "level_interval": [
+        40,
+        49
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemLastGasp",
+          "level_interval": [
+            40,
+            49
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+          "level_interval": [
+            40,
+            49
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMinionMeleeSplash",
+          "level_interval": [
+            40,
+            49
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemElementalWeakness",
+      "level_interval": [
+        40,
+        49
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemSpellCascade",
+          "level_interval": [
+            40,
+            49
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemFocusedCurse",
+          "level_interval": [
+            40,
+            49
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemInspirationTwo",
+          "level_interval": [
+            40,
+            49
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemPainOffering",
+      "level_interval": [
+        40,
+        49
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemMeatShieldTwo",
+          "level_interval": [
+            40,
+            49
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemElementalArmy",
+          "level_interval": [
+            40,
+            49
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemDanseMacabre",
+          "level_interval": [
+            40,
+            49
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemWolfPack",
+      "level_interval": [
+        40,
+        49
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemLastGasp",
+          "level_interval": [
+            40,
+            49
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemLoyalty",
+          "level_interval": [
+            40,
+            49
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
+          "level_interval": [
+            40,
+            49
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
+      "level_interval": [
+        40,
+        49
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
+          "level_interval": [
+            40,
+            49
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemScattershotTwo",
+          "level_interval": [
+            40,
+            49
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemFireInfusion",
+          "level_interval": [
+            40,
+            49
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemChaosInfusion",
+          "level_interval": [
+            40,
+            49
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemRavenousSwarm",
+      "level_interval": [
+        40,
+        49
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+          "level_interval": [
+            40,
+            49
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+          "level_interval": [
+            40,
+            49
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
+          "level_interval": [
+            40,
+            49
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemUnearth",
+      "level_interval": [
+        50,
+        100
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+          "level_interval": [
+            50,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+          "level_interval": [
+            50,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemMuster",
+          "level_interval": [
+            50,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemSkeletalWarriorWeaponSkill",
+      "level_interval": [
+        50,
+        100
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemSacrificialLamb",
+          "level_interval": [
+            50,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemLastGasp",
+          "level_interval": [
+            50,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMeatShieldTwo",
+          "level_interval": [
+            50,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemFrostBomb",
+      "level_interval": [
+        50,
+        100
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemStripAway",
+          "level_interval": [
+            50,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemRagingSpirits",
+      "level_interval": [
+        50,
+        100
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemLastGasp",
+          "level_interval": [
+            50,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+          "level_interval": [
+            50,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMinionMeleeSplashTwo",
+          "level_interval": [
+            50,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemMuster",
+          "level_interval": [
+            50,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemElementalWeakness",
+      "level_interval": [
+        50,
+        100
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemSpellCascade",
+          "level_interval": [
+            50,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemFocusedCurse",
+          "level_interval": [
+            50,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemInspirationTwo",
+          "level_interval": [
+            50,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemArcaneSurge",
+          "level_interval": [
+            50,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemWolfPack",
+      "level_interval": [
+        50,
+        100
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemLastGasp",
+          "level_interval": [
+            50,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemLoyalty",
+          "level_interval": [
+            50,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemFeedingFrenzy",
+          "level_interval": [
+            50,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemRageThree",
+          "level_interval": [
+            50,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemPainOffering",
+      "level_interval": [
+        50,
+        100
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemMeatShieldTwo",
+          "level_interval": [
+            50,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemElementalArmy",
+          "level_interval": [
+            50,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemDanseMacabre",
+          "level_interval": [
+            50,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
+      "level_interval": [
+        50,
+        100
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemScattershotTwo",
+          "level_interval": [
+            50,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+          "level_interval": [
+            50,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemFireInfusion",
+          "level_interval": [
+            50,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemMuster",
+          "level_interval": [
+            50,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemSkeletalCleric",
+      "level_interval": [
+        50,
+        100
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemLastGasp",
+          "level_interval": [
+            50,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemArcaneTempoTwo",
+          "level_interval": [
+            50,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMeatShieldTwo",
+          "level_interval": [
+            50,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemRavenousSwarm",
+      "level_interval": [
+        50,
+        100
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo",
+          "level_interval": [
+            50,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+          "level_interval": [
+            50,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemRageThree",
+          "level_interval": [
+            50,
+            100
+          ]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMartialTempoTwo",
+          "level_interval": [
+            50,
+            100
+          ]
+        }
+      ]
+    }
+  ],
+  "inventory_slots": [
+    {
+      "inventory_id": "Belt1",
+      "slot_x": 0,
+      "slot_y": 0,
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "Rawhide Belt\r\n\r\n<b>{<m>{Stat Priority}}\r\n-------------------\r\n<s>{1. Pseudo +#% total Resistance\r\n2. # to maximum Life\r\n3. #% to Chaos Resistance\r\n4. # to Strength\r\n5. # to Armour\r\n6. # to maximum Mana}"
+    },
+    {
+      "inventory_id": "Helm1",
+      "slot_x": 0,
+      "slot_y": 0,
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "Twig Circlet\r\n\r\n<b>{<m>{Stat Priority}}\r\n-------------------\r\n<s>{1. # to Level of all Minion Skills\r\n2. Pseudo +#% total Resistance\r\n3. # to maximum Life\r\n4. # to maximum Energy Shield (local)\r\n5. #% increased Energy Shield (local)\r\n6. # to Intelligence}"
+    },
+    {
+      "inventory_id": "Amulet1",
+      "slot_x": 0,
+      "slot_y": 0,
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "Amber Amulet\r\n\r\n<b>{<m>{Stat Priority}}\r\n-------------------\r\n<s>{1. # to Level of all Minion Skills\r\n2. # to Spirit\r\n3. Pseudo +#% total Resistance\r\n4. # to maximum Life\r\n5. #% to Chaos Resistance\r\n6. Pseudo +# total Attributes}"
+    },
+    {
+      "inventory_id": "BodyArmour1",
+      "slot_x": 0,
+      "slot_y": 0,
+      "unique_name": "Enfolding Dawn",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "Pilgrim Vestments\r\n\r\n<b>{<m>{Stat Priority}}\r\n-------------------\r\n<s>{1. +100 to Spirit\r\n2. +(10-20)% to all Elemental Resistances\r\n3. (50-100)% increased Armour and Energy Shield (local)}"
+    },
+    {
+      "inventory_id": "Gloves1",
+      "slot_x": 0,
+      "slot_y": 0,
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "Torn Gloves\r\n\r\n<b>{<m>{Stat Priority}}\r\n-------------------\r\n<s>{1. Pseudo +#% total Resistance\r\n2. # to maximum Life\r\n3. #% increased Energy Shield (local)\r\n4. # to maximum Energy Shield (local)\r\n5. Pseudo +# total Attributes\r\n6. #% to Chaos Resistance}"
+    },
+    {
+      "inventory_id": "Weapon1",
+      "slot_x": 0,
+      "slot_y": 0,
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "Rattling Sceptre\r\n\r\n<b>{<m>{Stat Priority}}\r\n-------------------\r\n<s>{1. # to Level of all Minion Skills\r\n2. #% increased Spirit (local)\r\n3. Allies in your Presence deal #% increased Damage\r\n4. Allies in your Presence have #% increased Attack Speed\r\n5. Allies in your Presence deal # to # added Attack Lightning Damage}"
+    },
+    {
+      "inventory_id": "Ring1",
+      "slot_x": 0,
+      "slot_y": 0,
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "Sapphire Ring\r\n\r\n<b>{<m>{Stat Priority}}\r\n-------------------\r\n<s>{1. Pseudo +#% total Resistance\r\n2. # to maximum Life\r\n3. #% to Chaos Resistance\r\n4. Pseudo +# total Attributes}"
+    },
+    {
+      "inventory_id": "Ring2",
+      "slot_x": 0,
+      "slot_y": 0,
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "Ruby Ring\r\n\r\n<b>{<m>{Stat Priority}}\r\n-------------------\r\n<s>{1. Pseudo +#% total Resistance\r\n2. # to maximum Life\r\n3. #% to Chaos Resistance\r\n4. Pseudo +# total Attributes}"
+    },
+    {
+      "inventory_id": "Offhand1",
+      "slot_x": 0,
+      "slot_y": 0,
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "Emblem Crest Shield (Str/Int Base)\r\n\r\n<b>{<m>{Stat Priority}}\r\n-------------------\r\n<s>{1. # to maximum Life\r\n2. #% increased Block chance (local)\r\n3. Pseudo +#% total Resistance\r\n4. #% to Chaos Resistance}"
+    },
+    {
+      "inventory_id": "Boots1",
+      "slot_x": 0,
+      "slot_y": 0,
+      "unique_name": "Bones of Ullr",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<rgb(162, 207, 251)>{<b>{<m>{Lattice Sandals (Int Base)}}}\r\n\r\n<b>{<m>{Stat Priority}}\r\n-------------------\r\n<s>{1. (20-30)% increased Reservation Efficiency of Skills which create Undead Minions}"
+    },
+    {
+      "inventory_id": "Trinket1",
+      "slot_x": 2,
+      "slot_y": 0,
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "Staunching Charm"
+    },
+    {
+      "inventory_id": "Flask1",
+      "slot_x": 1,
+      "slot_y": 0,
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "Giant Mana Flask"
+    },
+    {
+      "inventory_id": "Flask1",
+      "slot_x": 0,
+      "slot_y": 0,
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "Grand Life Flask"
+    },
+    {
+      "inventory_id": "Trinket1",
+      "slot_x": 3,
+      "slot_y": 0,
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "Thawing Charm"
+    },
+    {
+      "inventory_id": "Weapon2",
+      "slot_x": 0,
+      "slot_y": 0,
+      "unique_name": "Trenchtimbre",
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "<rgb(200, 103, 110)>{<b>{<m>{Spiked Club (Str Base)}}}\r\n\r\n<b>{<m>{Stat Priority}}\r\n-------------------\r\n<s>{1. Adds (10-18) to (17-31) Physical Damage (local)\r\n2. (16-37)% increased Attack Speed (local)\r\n3. +(1-2) to Level of all Minion Skills\r\n4. Increases and Reductions to Minion Attack Speed also affect you}"
+    },
+    {
+      "inventory_id": "Offhand2",
+      "slot_x": 0,
+      "slot_y": 0,
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "Rattling Sceptre\r\n\r\n<b>{<m>{Stat Priority}}\r\n-------------------\r\n<s>{1. #% increased Spirit (local)\r\n2. Allies in your Presence deal #% increased Damage\r\n3. Allies in your Presence deal # to # added Attack Lightning Damage\r\n4. Allies in your Presence have #% increased Attack Speed\r\n5. # to Level of all Minion Skills}"
+    },
+    {
+      "inventory_id": "Trinket1",
+      "slot_x": 4,
+      "slot_y": 0,
+      "level_interval": [
+        1,
+        100
+      ],
+      "additional_text": "Antidote Charm"
+    }
+  ]
+}

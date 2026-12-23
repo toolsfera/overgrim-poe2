@@ -1,0 +1,41 @@
+# Publica os dados do jogo (renderer/public/ext-data) na branch `data`, de onde o app instalado baixa.
+# Só depois dos testes: o que chega em quem usa já passou por eles. Ver .claude/skills/atualizar-patch/ROTEIRO.md.
+name: Addon Data
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["renderer/public/ext-data/**"]
+
+concurrency: addon-data
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci
+        working-directory: ./renderer
+      - run: npx vitest run src/ext
+        working-directory: ./renderer
+      # A branch guarda só a última versão: um commit sem histórico, para não crescer.
+      - name: Publish
+        run: |
+          mkdir "$RUNNER_TEMP/data"
+          cd renderer/public/ext-data
+          find . -name '*.json' -print0 | xargs -0 cp --parents -t "$RUNNER_TEMP/data"
+          cd "$RUNNER_TEMP/data"
+          git init -q -b data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Dados de ${GITHUB_SHA::8}"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

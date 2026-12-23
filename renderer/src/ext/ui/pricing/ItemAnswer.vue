@@ -1,0 +1,132 @@
+<template>
+  <div class="ext-theme ext-answer" :data-tone="tone" :data-quiet="quiet">
+    <h3 class="ext-answer__head">
+      <ExtIcon :name="ICON[tone]" />
+      <span>{{ headline }}</span>
+    </h3>
+    <ul v-if="pills.length" class="ext-answer__pills">
+      <li
+        v-for="pill in pills"
+        :key="pill.id"
+        class="ext-answer__pill"
+        :data-level="pill.level"
+        :data-tooltip-title="`${pill.label} · ${pill.value}`"
+        :title="pill.title"
+      >
+        <span class="ext-answer__pill-label">{{ pill.label }}</span>
+        <span class="ext-answer__pill-value">{{ pill.value }}</span>
+      </li>
+    </ul>
+    <p v-if="uniqueNote" class="ext-answer__note">{{ uniqueNote }}</p>
+  </div>
+</template>
+
+<script setup lang="ts">
+import type { IconName } from "../icons/icons";
+import ExtIcon from "../components/ExtIcon.vue";
+import type { AnswerTone } from "../../core/crafting/item-answer";
+
+/** A resposta do Ctrl+E de relance: a frase, três selos e os avisos. */
+export interface AnswerPill {
+  id: string;
+  label: string;
+  value: string;
+  /** Bom, mais ou menos ou ruim: a cor do quadro. Ausente = sem avaliação. */
+  level?: "good" | "fair" | "bad";
+  /** Motivos, na dica do selo. */
+  title: string;
+}
+
+defineProps<{
+  tone: AnswerTone;
+  headline: string;
+  pills: AnswerPill[];
+  uniqueNote?: string;
+  /** A faixa do topo já diz o que fazer: aqui fica só o motivo. */
+  quiet?: boolean;
+}>();
+
+const ICON: Record<AnswerTone, IconName> = {
+  go: "check",
+  maybe: "contrast",
+  no: "close",
+};
+</script>
+
+<style scoped>
+.ext-answer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ext-space-2);
+  font-size: 0.875rem;
+}
+[data-tone="go"] {
+  --tone: var(--ext-verdict-run);
+}
+[data-tone="maybe"] {
+  --tone: var(--ext-verdict-caution);
+}
+[data-tone="no"] {
+  --tone: var(--ext-verdict-skip);
+}
+.ext-answer__head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ext-space-2);
+  margin: 0;
+  color: var(--tone);
+  font-family: var(--ext-font-display);
+  font-size: 1rem;
+  font-weight: normal;
+  line-height: 1.35;
+}
+[data-quiet="true"] .ext-answer__head {
+  color: var(--ext-ink);
+  font: 0.875rem/1.35 var(--ext-font-body);
+}
+.ext-answer__head > i {
+  margin-top: 0.2rem;
+  color: var(--tone);
+}
+.ext-answer__pills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ext-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ext-answer__pill {
+  --level: var(--ext-ink);
+  display: grid;
+  gap: 0.125rem;
+  padding: var(--ext-pad-chip);
+  border: 1px solid var(--ext-line);
+  border-radius: var(--ext-radius);
+  background: var(--ext-panel-raised);
+  line-height: 1.3;
+  cursor: help;
+}
+.ext-answer__pill[data-level="good"] {
+  --level: var(--ext-verdict-run);
+}
+.ext-answer__pill[data-level="fair"] {
+  --level: var(--ext-verdict-caution);
+}
+.ext-answer__pill[data-level="bad"] {
+  --level: var(--ext-verdict-skip);
+}
+.ext-answer__pill-label {
+  color: var(--ext-muted);
+  font-size: 0.75rem;
+}
+.ext-answer__pill-value {
+  color: var(--level);
+  font-size: 0.875rem;
+}
+.ext-answer__note {
+  margin: 0;
+  color: var(--ext-muted);
+  font-size: 0.8125rem;
+}
+</style>

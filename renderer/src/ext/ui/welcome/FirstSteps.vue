@@ -1,0 +1,224 @@
+<template>
+  <aside v-if="visible" ref="card" class="ext-theme ext-first" :style="place">
+    <header>
+      <h2>{{ t("first_steps.title") }}</h2>
+      <span>{{ t("first_steps.progress", [done]) }}</span>
+      <ExtButton
+        variant="ghost"
+        :label="t('first_steps.hide')"
+        @click="hideFirstSteps"
+      />
+    </header>
+    <ul>
+      <li
+        v-for="row in firstSteps"
+        :key="row.id"
+        :data-done="row.done || undefined"
+        :data-next="row.next || undefined"
+      >
+        <img :src="widgetImage(ART[row.id])" alt="" />
+        <div>
+          <b>{{ t(`first_steps.step.${row.id}.title`) }}</b>
+          <span
+            >{{ t(`first_steps.step.${row.id}.text`) }}
+            <kbd v-if="row.id === 'price'">{{ priceKey() }}</kbd></span
+          >
+        </div>
+        <ExtIcon v-if="row.done" name="check" />
+        <ExtButton
+          v-else-if="row.id === 'log'"
+          :label="t('first_steps.turn_on')"
+          @click="turnLogOn"
+        />
+        <ExtButton
+          v-else-if="OPENS[row.id]"
+          :label="t('first_steps.open')"
+          @click="openWidget?.(OPENS[row.id]!)"
+        />
+      </li>
+    </ul>
+  </aside>
+</template>
+
+<script lang="ts">
+export default { name: "ExtFirstSteps" };
+</script>
+
+<script setup lang="ts">
+import { computed, inject, onBeforeUnmount, ref, watch } from "vue";
+import { AppConfig, pushHostConfig, saveConfig } from "@/web/Config";
+import type { WidgetManager } from "@/web/overlay/interfaces";
+import type { FirstStep } from "../../core/onboarding/first-steps";
+import { ExtButton, ExtIcon } from "../components";
+import { stepReady } from "../build-checker/stage-step-store";
+import { useOpenWidget } from "../composables/use-open-widget";
+import { overlayOpenedByHotkey, stripBox } from "../dock/dock-store";
+import { useMenuStrip } from "../dock/use-menu-strip";
+import { widgetImage } from "../dock/widget-icons";
+import { onlyFixed } from "../hud/hud-mode";
+import { useExtI18n } from "../i18n";
+import { priceKey } from "../tour/price-key";
+import { tourStep } from "../tour/tour-store";
+import { firstSteps, firstStepsOn, hideFirstSteps } from "./first-steps-store";
+
+/**
+ * Depois do tour, ao lado do menu: o que falta ligar para o app ficar útil. Marca sozinho e some
+ * quando termina ou quando a pessoa dispensa.
+ */
+const { t } = useExtI18n();
+const openWidget = useOpenWidget();
+const wm = inject<WidgetManager>("wm")!;
+
+const ART: Record<FirstStep, string> = {
+  log: "ext-campaign-now",
+  price: "item-search",
+  build: "ext-build-checker",
+  filter: "ext-loot-filter",
+};
+const OPENS: Partial<Record<FirstStep, string>> = {
+  build: "ext-build-checker",
+  filter: "ext-loot-filter",
+};
+
+const done = computed(() => firstSteps.value.filter((row) => row.done).length);
+const visible = computed(
+  () =>
+    firstStepsOn.value &&
+    overlayOpenedByHotkey.value &&
+    tourStep.value === null &&
+    !onlyFixed.value &&
+    // O aviso da build usa o mesmo lugar e é mais urgente.
+    !stepReady.value &&
+    !wm.widgets.value.some(
+      (w) => w.wmZorder === "exclusive" && w.wmWants === "show",
+    ),
+);
+// Terminou: mostra tudo marcado enquanto o overlay está aberto e não volta mais.
+watch(overlayOpenedByHotkey, (open) => {
+  if (!open && firstStepsOn.value && done.value === firstSteps.value.length)
+    hideFirstSteps();
+});
+
+function turnLogOn() {
+  AppConfig().readClientLog = true;
+  saveConfig();
+  pushHostConfig();
+}
+
+const strip = useMenuStrip(visible);
+const place = computed(() => ({
+  left: `${strip.value.left}px`,
+  top: `${strip.value.top}px`,
+  width: `${strip.value.width}px`,
+}));
+
+/** O painel de abas começa abaixo do cartão, como faz com o menu. */
+const card = ref<HTMLElement | null>(null);
+let mine: typeof stripBox.value = null;
+function publish() {
+  const box = visible.value && card.value?.getBoundingClientRect();
+  if (box) stripBox.value = mine = box;
+  else {
+    if (stripBox.value === mine) stripBox.value = null;
+    mine = null;
+  }
+}
+const observer = new ResizeObserver(publish);
+watch(card, (el, old) => {
+  if (old) observer.unobserve(old);
+  if (el) observer.observe(el);
+  publish();
+});
+watch(strip, publish, { flush: "post" });
+onBeforeUnmount(() => {
+  observer.disconnect();
+  if (stripBox.value === mine) stripBox.value = null;
+});
+</script>
+
+<style scoped>
+.ext-first {
+  position: fixed;
+  z-index: 900;
+  box-sizing: border-box;
+  max-width: 62rem;
+  padding: var(--ext-space-3) var(--ext-space-4);
+  border: 1px solid var(--ext-bronze);
+  border-radius: var(--ext-radius);
+  background: var(--ext-panel-surface);
+  color: var(--ext-ink);
+  font-family: var(--ext-font-body);
+}
+.ext-first header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--ext-space-3);
+  margin-bottom: var(--ext-space-3);
+}
+.ext-first h2 {
+  margin: 0;
+  color: var(--ext-gold);
+  font: normal var(--ext-text-title) var(--ext-font-display);
+}
+.ext-first header .ext-button {
+  margin-left: auto;
+}
+.ext-first ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: var(--ext-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ext-first li {
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-3);
+  padding: var(--ext-pad-row);
+  border: 1px solid var(--ext-line);
+  border-radius: var(--ext-radius);
+  background: var(--ext-well);
+}
+.ext-first li > img {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+.ext-first li > div {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.4;
+}
+.ext-first b {
+  font-weight: 600;
+}
+.ext-first span {
+  color: var(--ext-muted);
+}
+.ext-first kbd {
+  padding: 0 var(--ext-space-1);
+  border: 1px solid var(--ext-field-line);
+  border-radius: var(--ext-radius);
+  background: var(--ext-field);
+  color: var(--ext-gold);
+  font-family: var(--ext-font-body);
+  white-space: nowrap;
+}
+.ext-first li[data-next] {
+  border-color: transparent;
+  background: color-mix(
+    in srgb,
+    var(--ext-verdict-caution) 16%,
+    var(--ext-panel)
+  );
+}
+.ext-first li[data-done] {
+  opacity: var(--ext-dim);
+}
+.ext-first li > .ext-icon {
+  flex: none;
+  color: var(--ext-verdict-run);
+  font-size: 1.25rem;
+}
+</style>

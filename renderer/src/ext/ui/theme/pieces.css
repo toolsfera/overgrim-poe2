@@ -1,0 +1,228 @@
+/*
+ * As opções de cada peça visual (ipc/ext/pieces.ts), pelo atributo que use-skin.ts põe no <html>.
+ * As cores saem da skin ativa: nenhuma opção fixa um tom.
+ */
+
+/* --- Botão principal: um por janela (ExtButton variant="primary") ------- */
+.ext-button--primary {
+  min-height: var(--ext-option);
+  padding-inline: var(--ext-space-4);
+  font-size: var(--ext-nav-text);
+}
+.ext-button--primary.ext-button--sm {
+  min-height: var(--ext-control);
+  padding-inline: var(--ext-space-3);
+  font-size: var(--ext-text-md);
+}
+[data-ext-button="forjado"] .ext-button--primary:not(:disabled) {
+  border-color: var(--ext-gold);
+  background: linear-gradient(
+    color-mix(in srgb, var(--ext-gold) 26%, var(--ext-panel)),
+    color-mix(in srgb, var(--ext-gold) 9%, var(--ext-bg))
+  );
+  box-shadow:
+    inset 0 0 0 2px var(--ext-bg),
+    inset 0 0 0 3px color-mix(in srgb, var(--ext-gold) 60%, var(--ext-bg));
+  color: color-mix(in srgb, var(--ext-gold) 72%, #fff);
+}
+[data-ext-button="forjado"] .ext-button--primary:hover:not(:disabled) {
+  background: linear-gradient(
+    color-mix(in srgb, var(--ext-gold) 40%, var(--ext-panel)),
+    color-mix(in srgb, var(--ext-gold) 16%, var(--ext-bg))
+  );
+  color: #fff;
+}
+[data-ext-button="ouro"] .ext-button--primary:not(:disabled),
+[data-ext-button="lamina"] .ext-button--primary:not(:disabled) {
+  border-color: color-mix(in srgb, var(--ext-gold) 60%, #fff);
+  background: linear-gradient(
+    color-mix(in srgb, var(--ext-gold) 82%, #fff),
+    color-mix(in srgb, var(--ext-gold) 82%, #000)
+  );
+  color: color-mix(in srgb, var(--ext-gold) 14%, #000);
+}
+[data-ext-button="lamina"] .ext-button--primary:not(:disabled) {
+  padding-inline: 1.625rem;
+  border-color: transparent;
+  clip-path: polygon(
+    0.75rem 0,
+    calc(100% - 0.75rem) 0,
+    100% 50%,
+    calc(100% - 0.75rem) 100%,
+    0.75rem 100%,
+    0 50%
+  );
+}
+[data-ext-button="ouro"] .ext-button--primary:hover:not(:disabled),
+[data-ext-button="lamina"] .ext-button--primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ext-gold) 75%, #fff);
+}
+[data-ext-button="brasa"] .ext-button--primary:not(:disabled) {
+  border-color: color-mix(in srgb, var(--ext-glow) 60%, #fff);
+  background: linear-gradient(
+    color-mix(in srgb, var(--ext-glow) 72%, #000),
+    color-mix(in srgb, var(--ext-glow) 38%, #000)
+  );
+  color: #fff;
+}
+[data-ext-button="brasa"] .ext-button--primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ext-glow) 78%, #000);
+}
+
+/* --- Linhas das tabelas (theme/table.css) ------------------------------- */
+[data-ext-rows="faixas"]
+  .ext-table:not(.ext-table--family)
+  > tbody
+  > tr:nth-child(even of :not(.ext-table__group, .ext-table__aside)):not(
+    :hover,
+    [data-on="true"]
+  )
+  > * {
+  background: color-mix(in srgb, var(--ext-ink) 3.5%, transparent);
+}
+[data-ext-rows="linhas"] .ext-table > tbody > tr:not(.ext-table__group) > * {
+  border-bottom: var(--ext-hairline);
+}
+[data-ext-rows="caixas"] .ext-table {
+  border-spacing: 0 var(--ext-space-1);
+}
+[data-ext-rows="caixas"] .ext-table > tbody > tr:not(.ext-table__group) > * {
+  border-block: var(--ext-hairline);
+}
+[data-ext-rows="caixas"]
+  .ext-table
+  > tbody
+  > tr:not(.ext-table__group):not(:hover):not([data-on="true"])
+  > * {
+  background: var(--ext-well);
+}
+[data-ext-rows="caixas"]
+  .ext-table
+  > tbody
+  > tr:not(.ext-table__group)
+  > :first-child {
+  border-left: var(--ext-hairline);
+}
+[data-ext-rows="caixas"]
+  .ext-table
+  > tbody
+  > tr:not(.ext-table__group)
+  > :last-child {
+  border-right: var(--ext-hairline);
+}
+
+/* Lista de linhas fora de tabela: a mesma escolha das tabelas. */
+.ext-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-ext-rows="faixas"] .ext-list > :nth-child(even) {
+  background: color-mix(in srgb, var(--ext-ink) 3.5%, transparent);
+}
+[data-ext-rows="linhas"] .ext-list > * {
+  border-bottom: var(--ext-hairline);
+}
+[data-ext-rows="caixas"] .ext-list {
+  display: grid;
+  gap: var(--ext-space-1);
+}
+[data-ext-rows="caixas"] .ext-list > * {
+  border: var(--ext-hairline);
+  border-radius: var(--ext-radius);
+  background: var(--ext-well);
+}
+
+/* --- Cantos -------------------------------------------------------------- */
+[data-ext-corners="arredondado"] {
+  --ext-radius: 6px;
+}
+
+/* --- Peças do Verificador (build-checker/GearView.vue) -------------------- */
+[data-ext-gear="lista"] .ext-gear__mods {
+  display: none;
+}
+[data-ext-gear="grade"] .ext-gear .ext-gear__list {
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--ext-space-2);
+}
+[data-ext-gear="grade"] .ext-gear .ext-gear__list > li {
+  display: grid;
+}
+[data-ext-gear="grade"] .ext-gear .ext-gear__pick {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  gap: 0;
+  padding: var(--ext-space-1) 0 0;
+  overflow: hidden;
+  text-align: center;
+}
+[data-ext-gear="grade"] .ext-gear__pick .ext-slot {
+  --ext-slot-size: 3.5rem !important;
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+}
+[data-ext-gear="grade"] .ext-gear .ext-gear__names {
+  align-self: start;
+  padding: 0 var(--ext-space-2) var(--ext-space-1);
+}
+[data-ext-gear="grade"] .ext-gear .ext-gear__state {
+  justify-self: stretch;
+  padding-bottom: var(--ext-space-2);
+}
+
+/* --- Cabeçalho das abas (theme/banner.css) ------------------------------- */
+[data-ext-banner="baixo"] .ext-theme .ext-banner {
+  min-height: 3.25rem;
+  padding-block: var(--ext-space-2);
+}
+/* O título e a explicação na mesma linha, com a arte à direita. */
+[data-ext-banner="baixo"] .ext-theme .ext-banner:has(> .ext-banner__row) {
+  flex-flow: row wrap;
+  align-items: baseline;
+  align-content: center;
+  justify-content: flex-start;
+  gap: 0 var(--ext-space-4);
+  padding-inline-end: 13rem;
+}
+[data-ext-banner="baixo"] .ext-theme .ext-banner:has(> .ext-banner__row) > * {
+  max-width: none;
+  margin: 0;
+}
+
+[data-ext-banner="baixo"] .ext-theme .ext-banner > .ext-banner__row {
+  display: contents;
+}
+[data-ext-banner="baixo"]
+  .ext-theme
+  .ext-banner__row
+  > :not(.ext-banner__title) {
+  order: 1;
+}
+
+/* --- Espaço entre as caixas e dentro delas ------------------------------- */
+[data-ext-gap="junto"] {
+  --ext-space-2: 0.375rem;
+  --ext-space-3: 0.5625rem;
+  --ext-space-4: 0.75rem;
+}
+[data-ext-gap="solto"] {
+  --ext-space-2: 0.625rem;
+  --ext-space-3: 1rem;
+  --ext-space-4: 1.375rem;
+}
+
+/* --- Arte dos itens (ExtSlot) -------------------------------------------- */
+[data-ext-frame="solta"] .ext-slot:not(.ext-slot--on, .ext-slot--danger) {
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+}
+
+/* --- Cor dos títulos ----------------------------------------------------- */
+/* Os títulos têm a cor no estilo de cada tela; a escolha passa por cima de todas. */
+[data-ext-titles="claro"] .ext-theme :is(h2, h3, h4, h5) {
+  color: var(--ext-ink) !important;
+}

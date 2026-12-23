@@ -1,0 +1,126 @@
+# Instalador Windows do addon (NSIS + portable).
+# - Manual (Actions > Addon Release > Run workflow): gera o .exe como artefato do run,
+#   sem publicar nada. Serve para testar o instalador.
+# - Tag v* (ex.: v0.1.0): cria uma release em rascunho com os .exe, os hashes e o atestado de
+#   origem; o electron-updater usa depois de publicada. A versão da tag tem de ser a de
+#   main/package.json.
+name: Addon Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  renderer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci
+        working-directory: ./renderer
+      # Retrato do mercado de únicos (poe.ninja) para o ranking. Se falhar, a
+      # release sai com o retrato que já está no repositório.
+      - name: Unique market snapshot
+        run: node src/ext/dev/market/fetch-unique-market.mjs
+        working-directory: ./renderer
+        continue-on-error: true
+        env:
+          NINJA_UA_CONTACT: ${{ vars.NINJA_UA_CONTACT }}
+      - run: npm run build
+        working-directory: ./renderer
+      - uses: actions/upload-artifact@v7
+        with:
+          name: renderer-dist
+          path: ./renderer/dist
+          retention-days: 1
+
+  windows:
+    needs: renderer
+    runs-on: windows-2025
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      # Opcional: com este segredo, os .exe vão para análise no VirusTotal e os links entram nas notas.
+      VT_KEY: ${{ secrets.VIRUSTOTAL_API_KEY }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v8
+        with:
+          name: renderer-dist
+          path: ./renderer/dist
+      - run: npm ci
+        working-directory: ./main
+      - run: npm run build
+        working-directory: ./main
+      - name: Check the tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: |
+          version="v$(node -p "require('./main/package.json').version")"
+          if [[ "$GITHUB_REF_NAME" != "$version" ]]; then
+            echo "::error::A tag é $GITHUB_REF_NAME, mas main/package.json diz $version."
+            exit 1
+          fi
+      - name: Package
+        working-directory: ./main
+        run: npx electron-builder --win -p never
+      - name: Checksums
+        working-directory: ./main/dist
+        shell: bash
+        run: sha256sum Redmark-PoE2-*.exe | tee SHA256SUMS.txt
+      # Prova que os arquivos saíram deste workflow. O GitHub só oferece em repositório público.
+      - name: Attest
+        if: ${{ !github.event.repository.private }}
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: ./main/dist/Redmark-PoE2-*.exe
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows-installer
+          path: |
+            ./main/dist/Redmark-PoE2-*.exe
+            ./main/dist/Redmark-PoE2-*.exe.blockmap
+            ./main/dist/latest.yml
+            ./main/dist/SHA256SUMS.txt
+          retention-days: 14
+      # Rascunho: alguém confere e publica. O app instalado se atualiza pelo latest.yml.
+      - name: Draft release
+        if: startsWith(github.ref, 'refs/tags/v')
+        working-directory: ./main/dist
+        shell: bash
+        run: |
+          {
+            echo "## Checksums (SHA-256)"
+            echo '```'
+            cat SHA256SUMS.txt
+            echo '```'
+            if [[ -n "$VT_KEY" ]]; then
+              echo "## VirusTotal"
+              while read -r hash file; do
+                echo "- [${file#\*}](https://www.virustotal.com/gui/file/$hash)"
+              done < SHA256SUMS.txt
+            fi
+          } > notes.md
+          gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "Redmark ${GITHUB_REF_NAME#v}" \
+            --notes-file notes.md Redmark-PoE2-*.exe Redmark-PoE2-*.exe.blockmap latest.yml SHA256SUMS.txt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+      - name: VirusTotal
+        if: startsWith(github.ref, 'refs/tags/v') && env.VT_KEY != ''
+        continue-on-error: true
+        working-directory: ./main/dist
+        shell: bash
+        run: |
+          for file in Redmark-PoE2-*.exe; do
+            url=$(curl -sf -H "x-apikey: $VT_KEY" https://www.virustotal.com/api/v3/files/upload_url | jq -r .data)
+            curl -sf -H "x-apikey: $VT_KEY" -F "file=@$file" "$url" > /dev/null && echo "enviado: $file"
+          done

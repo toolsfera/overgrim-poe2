@@ -1,0 +1,141 @@
+/* Peças comuns às telas de "Meus destaques". Importado com `scoped` em cada uma. */
+.hl {
+  display: grid;
+  gap: var(--ext-space-3);
+}
+.hl-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--ext-space-2) var(--ext-space-4);
+}
+.hl-head > div {
+  flex: 1 1 18rem;
+  max-width: 62ch;
+}
+.hl-title {
+  margin: 0;
+  color: var(--ext-gold);
+  font: 1rem var(--ext-font-display);
+}
+.hl-note {
+  margin: var(--ext-space-1) 0 0;
+  color: var(--ext-muted);
+  font-size: 0.9em;
+  line-height: 1.45;
+}
+.hl > .hl-note {
+  margin: 0;
+}
+.hl-count {
+  margin-inline-start: var(--ext-space-2);
+  color: var(--ext-muted);
+}
+.hl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  /* O editor de um item ocupa a linha toda; os vizinhos preenchem o buraco. */
+  grid-auto-flow: dense;
+  gap: var(--ext-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hl-item {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--ext-space-2);
+  height: 100%;
+  min-height: 2.75rem;
+  padding: var(--ext-space-1) var(--ext-space-2);
+  border: 1px solid var(--ext-line);
+  border-radius: var(--ext-radius);
+  background: var(--ext-panel-raised);
+}
+.hl-icon {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+}
+/* Lista salva: só o ícone e o rótulo. As ações aparecem no item sob o mouse. */
+.hl-item--quiet {
+  position: relative;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  border-color: transparent;
+  background: none;
+}
+/* Por cima do fim do nome, em vez de guardar lugar para botões escondidos. */
+.hl-item--quiet .hl-actions {
+  position: absolute;
+  right: var(--ext-space-1);
+}
+.hl-item--quiet:is(:hover, :focus-within),
+.hl-item--quiet:is(:hover, :focus-within) .hl-actions {
+  background: var(--ext-panel-raised);
+}
+.hl-item--quiet:not(:hover, :focus-within)
+  .hl-action:not(.hl-action--on, [aria-pressed="true"]) {
+  opacity: 0;
+}
+/* Sem ícone nos dados do jogo: o conteúdo ocupa o lugar dele. */
+.hl-item--plain {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.hl-item--quiet.hl-item--plain {
+  grid-template-columns: minmax(0, 1fr);
+}
+.hl-body {
+  display: grid;
+  justify-items: start;
+  gap: 0.125rem;
+  min-width: 0;
+}
+/* Nome que não cabe termina em "…"; o rótulo mostra o nome inteiro ao passar o mouse. */
+.hl-body > * {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hl-detail {
+  color: var(--ext-muted);
+  font-size: 0.85em;
+}
+.hl-detail i {
+  margin-inline-end: var(--ext-space-2);
+}
+.hl-actions {
+  display: flex;
+  gap: var(--ext-space-1);
+}
+.hl-action {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0;
+  border-radius: var(--ext-radius);
+  background: transparent;
+  color: var(--ext-muted);
+  cursor: pointer;
+}
+.hl-action--on,
+.hl-action[aria-pressed="true"] {
+  color: var(--ext-gold);
+}
+.hl-action:hover {
+  background: var(--ext-panel);
+  color: var(--ext-gold);
+}
+.hl-review {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ext-space-2);
+  padding: var(--ext-space-2) 0;
+  background: var(--ext-panel-surface);
+}

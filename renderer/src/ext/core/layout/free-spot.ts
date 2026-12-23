@@ -1,0 +1,116 @@
+/** Retângulo na tela, em px. */
+export interface Box {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
+
+export interface Size {
+  width: number;
+  height: number;
+}
+
+/** Onde a janela fica e até onde ela pode crescer sem cobrir outra. */
+export interface Spot {
+  left: number;
+  top: number;
+  maxWidth: number;
+  maxHeight: number;
+  /** Ocupa a largura toda, em vez de só não passar dela. */
+  fill?: boolean;
+}
+
+/** Vão entre janelas encaixadas. */
+export const GAP_PX = 6;
+/** Encostar ou passar um fio da outra não conta como cobrir. */
+const TOUCH_PX = 4;
+/** Um vão que não mostra nem isto da janela não serve: ela fica onde estava. */
+export const MIN_SHARE = 0.55;
+
+export function overlaps(a: Box, b: Box): boolean {
+  return (
+    Math.min(a.right, b.right) - Math.max(a.left, b.left) > TOUCH_PX &&
+    Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > TOUCH_PX
+  );
+}
+
+const clamp = (value: number, min: number, max: number) =>
+  Math.max(min, Math.min(value, max));
+
+/**
+ * O "ímã" entre janelas: o vão livre em que a janela mais aparece e, entre os que a mostram
+ * inteira, o mais perto de onde ela queria ficar. `null` quando ela não cobre nada onde está ou
+ * quando nenhum vão presta.
+ */
+export function freeSpot(
+  wanted: Box,
+  others: readonly Box[],
+  screen: Size,
+  /** Quanto da janela tem de caber; 1 para as que não encolhem. */
+  minShare = MIN_SHARE,
+): Spot | null {
+  const width = wanted.right - wanted.left;
+  const height = wanted.bottom - wanted.top;
+  const onScreen =
+    wanted.left >= -TOUCH_PX &&
+    wanted.top >= -TOUCH_PX &&
+    wanted.right <= screen.width + TOUCH_PX &&
+    wanted.bottom <= screen.height + TOUCH_PX;
+  if (onScreen && !others.some((o) => overlaps(wanted, o))) return null;
+
+  // Todo vão máximo começa numa borda (de janela ou da tela) e termina em outra.
+  const lines = (from: number[], to: number[], end: number) => ({
+    starts: [...new Set([0, ...from])].filter((v) => v >= 0 && v < end),
+    ends: [...new Set([end, ...to])].filter((v) => v > 0 && v <= end),
+  });
+  const x = lines(
+    others.map((o) => o.right + GAP_PX),
+    others.map((o) => o.left - GAP_PX),
+    screen.width,
+  );
+  const y = lines(
+    others.map((o) => o.bottom + GAP_PX),
+    others.map((o) => o.top - GAP_PX),
+    screen.height,
+  );
+
+  let best: { spot: Spot; share: number; distance: number } | null = null;
+  for (const left of x.starts)
+    for (const right of x.ends) {
+      const shownWidth = Math.min(width, right - left);
+      if (shownWidth < width * minShare) continue;
+      for (const top of y.starts)
+        for (const bottom of y.ends) {
+          const shownHeight = Math.min(height, bottom - top);
+          const share = (shownWidth * shownHeight) / (width * height);
+          if (shownHeight <= 0 || share < minShare) continue;
+          if (best && share < best.share - 0.01) continue;
+          const hole = { left, right, top, bottom };
+          if (others.some((o) => overlaps(hole, o))) continue;
+          const spotLeft = clamp(wanted.left, left, right - shownWidth);
+          const spotTop = clamp(wanted.top, top, bottom - shownHeight);
+          const distance = Math.hypot(
+            spotLeft - wanted.left,
+            spotTop - wanted.top,
+          );
+          if (
+            best &&
+            share <= best.share + 0.01 &&
+            distance >= best.distance - 0.5
+          )
+            continue;
+          best = {
+            share,
+            distance,
+            spot: {
+              left: spotLeft,
+              top: spotTop,
+              maxWidth: right - spotLeft,
+              maxHeight: bottom - spotTop,
+            },
+          };
+        }
+    }
+  return best?.spot ?? null;
+}

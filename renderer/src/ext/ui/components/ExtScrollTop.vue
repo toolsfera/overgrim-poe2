@@ -1,0 +1,125 @@
+<template>
+  <Transition name="ext-scrolltop">
+    <button
+      v-if="corner"
+      type="button"
+      class="ext-theme ext-scrolltop"
+      :style="corner"
+      :title="t('controls.scroll_top')"
+      :aria-label="t('controls.scroll_top')"
+      @click="toTop"
+    >
+      <ExtIcon name="arrow-up" />
+    </button>
+  </Transition>
+</template>
+
+<script setup lang="ts">
+import ExtIcon from "./ExtIcon.vue";
+import { onBeforeUnmount, onMounted, shallowRef } from "vue";
+import { useExtI18n } from "../i18n";
+
+/**
+ * Volta ao topo da tela que está rolando. Um só para o app inteiro: ele acha a área rolada (a última
+ * em que a roda girou ou em que o mouse está) e fica no canto de baixo dela.
+ */
+const { t } = useExtI18n();
+
+/** Listas pequenas, como sugestões de busca, não precisam. */
+const MIN_HEIGHT = 240;
+const MIN_SCROLL = 200;
+const SIZE = 32;
+const GAP = 12;
+
+const corner = shallowRef<{ left: string; top: string }>();
+let area: Element | undefined;
+const resized = new ResizeObserver(place);
+
+function scrolled(el: Element): boolean {
+  return (
+    !(el instanceof HTMLTextAreaElement) &&
+    el.clientHeight >= MIN_HEIGHT &&
+    el.scrollTop > MIN_SCROLL
+  );
+}
+
+function watchArea(next: Element) {
+  if (next === area) return;
+  if (area) resized.unobserve(area);
+  area = next;
+  resized.observe(next);
+}
+
+function place() {
+  if (!area?.isConnected || !scrolled(area)) {
+    corner.value = undefined;
+    return;
+  }
+  const rect = area.getBoundingClientRect();
+  // A barra de rolagem fica entre o conteúdo e a borda.
+  const right = rect.left + area.clientLeft + area.clientWidth;
+  const left = `${Math.round(right - SIZE - GAP)}px`;
+  const top = `${Math.round(rect.bottom - SIZE - GAP)}px`;
+  if (corner.value?.left !== left || corner.value.top !== top)
+    corner.value = { left, top };
+}
+
+function onScroll(e: Event) {
+  if (!(e.target instanceof Element) || e.target.clientHeight < MIN_HEIGHT)
+    return;
+  watchArea(e.target);
+  place();
+}
+
+/** Com duas telas roladas, vale a que está sob o mouse; também acompanha uma janela arrastada. */
+function onMove(e: PointerEvent) {
+  let el = e.target instanceof Element ? e.target : null;
+  while (el && !scrolled(el)) el = el.parentElement;
+  if (el) watchArea(el);
+  place();
+}
+
+function toTop() {
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  area?.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+}
+
+const passive = { capture: true, passive: true };
+onMounted(() => {
+  window.addEventListener("scroll", onScroll, passive);
+  window.addEventListener("pointermove", onMove, passive);
+});
+onBeforeUnmount(() => {
+  window.removeEventListener("scroll", onScroll, passive);
+  window.removeEventListener("pointermove", onMove, passive);
+  resized.disconnect();
+});
+</script>
+
+<style scoped>
+.ext-scrolltop {
+  position: fixed;
+  z-index: 1000;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid var(--ext-bronze);
+  border-radius: var(--ext-radius);
+  background: var(--ext-panel-raised);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 60%);
+  color: var(--ext-gold);
+}
+.ext-scrolltop:hover {
+  border-color: var(--ext-gold);
+  color: var(--ext-ink);
+}
+.ext-scrolltop-enter-active,
+.ext-scrolltop-leave-active {
+  transition: opacity 0.15s ease;
+}
+.ext-scrolltop-enter-from,
+.ext-scrolltop-leave-to {
+  opacity: 0;
+}
+</style>

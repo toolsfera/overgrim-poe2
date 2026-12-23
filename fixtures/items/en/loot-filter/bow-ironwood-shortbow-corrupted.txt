@@ -1,0 +1,14 @@
+Item Class: Bows
+Rarity: Normal
+Ironwood Shortbow
+--------
+Quality: +10% (augmented)
+Physical Damage: 20-45
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.20
+--------
+Requires: Level 20, 40 Dex
+--------
+Item Level: 25
+--------
+Corrupted

@@ -1,0 +1,758 @@
+{
+ "map_hildacampsite": {
+  "en": "Hilda's Campsite",
+  "pt": "Acampamento de Hilda"
+ },
+ "mapacademy": {
+  "en": "Epitaph",
+  "pt": "Academia"
+ },
+ "mapalpineridge": {
+  "en": "Alpine Ridge",
+  "pt": "Monte Alpino"
+ },
+ "mapamphitheatre": {
+  "en": "Amphitheatre",
+  "pt": "Anfiteatro"
+ },
+ "maparchives": {
+  "en": "Archives",
+  "pt": "Arquivo"
+ },
+ "maparidplains": {
+  "en": "Arid Plains",
+  "pt": "Planícies Áridas"
+ },
+ "maparroyo": {
+  "en": "Arroyo",
+  "pt": "Arroio"
+ },
+ "mapashlands": {
+  "en": "Ashlands",
+  "pt": "Terras Queimadas"
+ },
+ "mapasylum": {
+  "en": "Asylum",
+  "pt": "Asilo"
+ },
+ "mapaugury": {
+  "en": "Augury",
+  "pt": "Augúrio"
+ },
+ "mapazmerianranges": {
+  "en": "Azmerian Ranges",
+  "pt": "Cordilheiras Azmerianas"
+ },
+ "mapbackwash": {
+  "en": "Backwash",
+  "pt": "Retrofluxo"
+ },
+ "mapbastille": {
+  "en": "Bastille",
+  "pt": "Bastilha"
+ },
+ "mapbazaar": {
+  "en": "Bazaar",
+  "pt": "Bazar"
+ },
+ "mapbirdcolony": {
+  "en": "Colony",
+  "pt": "Colônia"
+ },
+ "mapbloodwood": {
+  "en": "Bloodwood",
+  "pt": "Bosque Sangrento"
+ },
+ "mapbloomingfield": {
+  "en": "Blooming Field",
+  "pt": "Campos Floridos"
+ },
+ "mapbluff": {
+  "en": "Bluff",
+  "pt": "Penhasco"
+ },
+ "mapburialbog": {
+  "en": "Burial Bog",
+  "pt": "Pântano Fúnebre"
+ },
+ "mapcabaret": {
+  "en": "Cabaret",
+  "pt": "Cabaré"
+ },
+ "mapcaldera": {
+  "en": "Caldera",
+  "pt": "Caldeira"
+ },
+ "mapcanyon": {
+  "en": "Canyon",
+  "pt": "Cânion"
+ },
+ "mapcatacombs": {
+  "en": "Catacombs",
+  "pt": "Catacumbas"
+ },
+ "mapcaverncity": {
+  "en": "Sacred Reservoir",
+  "pt": "Reservatório Sagrado"
+ },
+ "mapcenotes": {
+  "en": "Cenotes",
+  "pt": "Cenotal"
+ },
+ "mapchannel": {
+  "en": "Channel",
+  "pt": "Canal"
+ },
+ "mapchasm": {
+  "en": "Chasm",
+  "pt": "Precipício"
+ },
+ "mapchateau": {
+  "en": "Chateau",
+  "pt": "Paço"
+ },
+ "mapcircuit": {
+  "en": "Circuit",
+  "pt": "Circuito"
+ },
+ "mapcliffside": {
+  "en": "Cliffside",
+  "pt": "Encosta"
+ },
+ "mapcloister": {
+  "en": "Cloister",
+  "pt": "Claustro"
+ },
+ "mapcreek": {
+  "en": "Creek",
+  "pt": "Riacho"
+ },
+ "mapcrimsonshores": {
+  "en": "Crimson Shores",
+  "pt": "Praias Vermelhas"
+ },
+ "mapcrossing": {
+  "en": "Crossing",
+  "pt": "Cruzamento"
+ },
+ "mapcrypt": {
+  "en": "Crypt",
+  "pt": "Cripta"
+ },
+ "mapdecay": {
+  "en": "Decay",
+  "pt": "Podridão"
+ },
+ "mapdeforestation": {
+  "en": "Deforestation",
+  "pt": "Desmatamento"
+ },
+ "mapderelictmansion": {
+  "en": "Derelict Mansion",
+  "pt": "Mansão Abandonada"
+ },
+ "mapdeserted": {
+  "en": "Deserted",
+  "pt": "Desértico"
+ },
+ "mapdivineheights": {
+  "en": "Lofty Summit",
+  "pt": "Alturas Divinas"
+ },
+ "mapdocks": {
+  "en": "Docks",
+  "pt": "Docas"
+ },
+ "mapdomes": {
+  "en": "Domes",
+  "pt": "Domo"
+ },
+ "mapdomicile": {
+  "en": "Domicile",
+  "pt": "Domicílio"
+ },
+ "mapepitaph": {
+  "en": "Epitaph",
+  "pt": "Epitáfio"
+ },
+ "mapexcavation": {
+  "en": "Digsite",
+  "pt": "Escavação"
+ },
+ "mapfetid": {
+  "en": "Fetid",
+  "pt": "Fétido"
+ },
+ "mapflotsam": {
+  "en": "Flotsam",
+  "pt": "Destroços à Deriva"
+ },
+ "mapforge": {
+  "en": "Forge",
+  "pt": "Forja"
+ },
+ "mapfortress": {
+  "en": "Fortress",
+  "pt": "Fortaleza"
+ },
+ "mapfrozenfalls": {
+  "en": "Frozen Falls",
+  "pt": "Cataratas Congeladas"
+ },
+ "mapgeode": {
+  "en": "Geode",
+  "pt": "Geodo"
+ },
+ "mapghetto": {
+  "en": "Ghetto",
+  "pt": "Gueto"
+ },
+ "mapgreenhouse": {
+  "en": "Greenhouse",
+  "pt": "Estufa"
+ },
+ "mapgrimhaven": {
+  "en": "Grimhaven",
+  "pt": "Abrigo Macabro"
+ },
+ "mapheadland": {
+  "en": "Headland",
+  "pt": "Promontório"
+ },
+ "maphiddengrotto": {
+  "en": "Hidden Grotto",
+  "pt": "Gruta Oculta"
+ },
+ "maphideoutcanal_claimable": {
+  "en": "Canal Hideout",
+  "pt": "Refúgio do Canal"
+ },
+ "maphideoutestate_claimable": {
+  "en": "Estate Hideout",
+  "pt": "Refúgio Propriedade"
+ },
+ "maphideoutfarmlands_claimable": {
+  "en": "Farmlands Hideout",
+  "pt": "Refúgio dos Campos de Cultivo"
+ },
+ "maphideoutfelled_claimable": {
+  "en": "Felled Hideout",
+  "pt": "Refúgio Caído"
+ },
+ "maphideoutgardens_claimable": {
+  "en": "Gardens Hideout",
+  "pt": "Refúgio Jardins"
+ },
+ "maphideoutjungle_claimable": {
+  "en": "Jungle Hideout",
+  "pt": "Refúgio Selva"
+ },
+ "maphideoutlimestone_claimable": {
+  "en": "Limestone Hideout",
+  "pt": "Refúgio de Calcário"
+ },
+ "maphideoutprison_claimable": {
+  "en": "Prison Hideout",
+  "pt": "Refúgio da Prisão"
+ },
+ "maphideoutrooftop_claimable": {
+  "en": "Rooftop Hideout",
+  "pt": "Refúgio Terraço"
+ },
+ "maphideoutshoreline_claimable": {
+  "en": "Shoreline Hideout",
+  "pt": "Refúgio da Costa"
+ },
+ "maphideoutshrine_claimable": {
+  "en": "Shrine Hideout",
+  "pt": "Refúgio do Altar"
+ },
+ "maphive": {
+  "en": "Hive",
+  "pt": "Colmeia"
+ },
+ "mapicecave": {
+  "en": "Ice Cave",
+  "pt": "Caverna de Gelo"
+ },
+ "mapinferno": {
+  "en": "Inferno",
+  "pt": "Inferno"
+ },
+ "mapkarst": {
+  "en": "Karst",
+  "pt": "Carste"
+ },
+ "mapkingdomsedge": {
+  "en": "Deserted",
+  "pt": "Fronteira do Reino"
+ },
+ "mapleagueportal": {
+  "en": "The Realmgate",
+  "pt": "O Portal do Reino"
+ },
+ "maploftysummit": {
+  "en": "Lofty Summit",
+  "pt": "Cume Elevado"
+ },
+ "maplosttowers": {
+  "en": "Lost Towers",
+  "pt": "Torres Perdidas"
+ },
+ "mapmarooned": {
+  "en": "Sandspit",
+  "pt": "Ilhado"
+ },
+ "mapmarrow": {
+  "en": "Marrow",
+  "pt": "Medula"
+ },
+ "mapmausoleum": {
+  "en": "Mausoleum",
+  "pt": "Cripta Subterrânea"
+ },
+ "mapmesa": {
+  "en": "Mesa",
+  "pt": "Mesa"
+ },
+ "mapmezzanine": {
+  "en": "Mezzanine",
+  "pt": "Mezanino"
+ },
+ "mapmineshaft": {
+  "en": "Mineshaft",
+  "pt": "Poço de Mina"
+ },
+ "mapmire": {
+  "en": "Mire",
+  "pt": "Lamaçal"
+ },
+ "mapmonument": {
+  "en": "The Monument",
+  "pt": "O Monumento"
+ },
+ "mapmortuary": {
+  "en": "Mortuary",
+  "pt": "Mortuário"
+ },
+ "mapmothersoul_female": {
+  "en": "The Matriarch Halls",
+  "pt": "Os Salões Matriarcais"
+ },
+ "mapmothersoul_female_quest": {
+  "en": "The Matriarch Halls",
+  "pt": "Os Salões Matriarcais"
+ },
+ "mapmothersoul_male": {
+  "en": "The Patriarch Halls",
+  "pt": "Os Salões Patriarcais"
+ },
+ "mapmothersoul_male_quest": {
+  "en": "The Patriarch Halls",
+  "pt": "Os Salões Patriarcais"
+ },
+ "mapnecropolis": {
+  "en": "Necropolis",
+  "pt": "Necrópole"
+ },
+ "mapoasis": {
+  "en": "Oasis",
+  "pt": "Oásis"
+ },
+ "maporbalascrossing": {
+  "en": "Orbala's Crossing",
+  "pt": "Travessia de Orbala"
+ },
+ "mapornatechambers": {
+  "en": "Ornate Chambers",
+  "pt": "Câmaras Ornadas"
+ },
+ "mapoutlands": {
+  "en": "Outlands",
+  "pt": "Terras Distantes"
+ },
+ "mapovergrown": {
+  "en": "Overgrown",
+  "pt": "Vegetação Densa"
+ },
+ "mapoverlook": {
+  "en": "Vaal City",
+  "pt": "Mirante"
+ },
+ "mappenitentiary": {
+  "en": "Penitentiary",
+  "pt": "Penitenciária"
+ },
+ "mappit": {
+  "en": "Pit",
+  "pt": "Fosso"
+ },
+ "mapplantation": {
+  "en": "Plantation",
+  "pt": "Plantação"
+ },
+ "mapplaza": {
+  "en": "Plaza",
+  "pt": "Praça"
+ },
+ "mapport": {
+  "en": "Port",
+  "pt": "Porto"
+ },
+ "mapprecipice": {
+  "en": "Forge",
+  "pt": "Precipício"
+ },
+ "mapprecursortower": {
+  "en": "Precursor Tower",
+  "pt": "Torre Precursora"
+ },
+ "mapprecursortowerdesert": {
+  "en": "Precursor Tower",
+  "pt": "Torre Precursora"
+ },
+ "mapprecursortowerforest": {
+  "en": "Precursor Tower",
+  "pt": "Torre Precursora"
+ },
+ "mapprecursortowergrass": {
+  "en": "Precursor Tower",
+  "pt": "Torre Precursora"
+ },
+ "mapprecursortowermountain": {
+  "en": "Precursor Tower",
+  "pt": "Torre Precursora"
+ },
+ "mapprecursortowerswamp": {
+  "en": "Precursor Tower",
+  "pt": "Torre Precursora"
+ },
+ "mapravine": {
+  "en": "Ravine",
+  "pt": "Ravina"
+ },
+ "maprazedfields": {
+  "en": "Razed Fields",
+  "pt": "Campos Arrasados"
+ },
+ "mapreservoir": {
+  "en": "Reservoir",
+  "pt": "Reservatório"
+ },
+ "mapriverhold": {
+  "en": "Riverhold",
+  "pt": "Forte do Rio"
+ },
+ "mapriverside": {
+  "en": "Riverside",
+  "pt": "Ribeirão"
+ },
+ "maprockpools": {
+  "en": "Rockpools",
+  "pt": "Lagoas Rochosas"
+ },
+ "maprugosa": {
+  "en": "Rugosa",
+  "pt": "Rugosa"
+ },
+ "maprupture": {
+  "en": "Rupture",
+  "pt": "Colapso"
+ },
+ "maprustbowl": {
+  "en": "Rustbowl",
+  "pt": "Ferrabismo"
+ },
+ "mapsanctuary": {
+  "en": "Sanctuary",
+  "pt": "Santuário"
+ },
+ "mapsandspit": {
+  "en": "Sandspit",
+  "pt": "Fosso de Areia"
+ },
+ "mapsavanna": {
+  "en": "Savannah",
+  "pt": "Savana"
+ },
+ "mapseepage": {
+  "en": "Seepage",
+  "pt": "Infiltração"
+ },
+ "mapseptic": {
+  "en": "Septic",
+  "pt": "Séptico"
+ },
+ "mapsevenwaters": {
+  "en": "Confluence",
+  "pt": "Confluência"
+ },
+ "mapsinkhole": {
+  "en": "Sinkhole",
+  "pt": "Buraco"
+ },
+ "mapsinterrift": {
+  "en": "Sinter Rift",
+  "pt": "Fenda de Precipitação"
+ },
+ "mapslash": {
+  "en": "Slash",
+  "pt": "Roça"
+ },
+ "mapslick": {
+  "en": "Slick",
+  "pt": "Viscoso"
+ },
+ "mapsnowfall": {
+  "en": "Snowfall",
+  "pt": "Neve"
+ },
+ "mapspiderwoods": {
+  "en": "Spider Woods",
+  "pt": "Matas das Aranhas"
+ },
+ "mapspring_": {
+  "en": "Spring",
+  "pt": "Nascente"
+ },
+ "mapsteamingsprings": {
+  "en": "Steaming Springs",
+  "pt": "Fontes Vaporizantes"
+ },
+ "mapsteppe": {
+  "en": "Steppe",
+  "pt": "Estepe"
+ },
+ "mapstronghold": {
+  "en": "Stronghold",
+  "pt": "Fortaleza"
+ },
+ "mapsuburb": {
+  "en": "Necropolis",
+  "pt": "Subúrbio"
+ },
+ "mapsulphuriccaverns": {
+  "en": "Sulphuric Caverns",
+  "pt": "Cavernas Sulfúricas"
+ },
+ "mapsump": {
+  "en": "Sump",
+  "pt": "Brejo"
+ },
+ "mapsuntemple": {
+  "en": "Sun Temple",
+  "pt": "Templo do Sol"
+ },
+ "mapswamptower": {
+  "en": "Sinking Spire",
+  "pt": "Torre Submersa"
+ },
+ "mapswarm": {
+  "en": "Swarm",
+  "pt": "Enxame"
+ },
+ "mapterrace": {
+  "en": "Terrace",
+  "pt": "Esplanada"
+ },
+ "maptrail": {
+  "en": "Creek",
+  "pt": "Trilha"
+ },
+ "maptrenches": {
+  "en": "Trenches",
+  "pt": "Trincheiras"
+ },
+ "mapuberboss_coppercitadel": {
+  "en": "The Copper Citadel",
+  "pt": "A Cidadela de Cobre"
+ },
+ "mapuberboss_coppercitadel_quest": {
+  "en": "The Copper Citadel",
+  "pt": "A Cidadela de Cobre"
+ },
+ "mapuberboss_delirium": {
+  "en": "The Withered Willow",
+  "pt": "O Salgueiro Murcho"
+ },
+ "mapuberboss_divinity": {
+  "en": "The Origin Tower",
+  "pt": "A Torre da Origem"
+ },
+ "mapuberboss_fallenstar": {
+  "en": "Ruins of Kingsmarch",
+  "pt": "Ruínas de Kingsmarch"
+ },
+ "mapuberboss_ironcitadel": {
+  "en": "The Iron Citadel",
+  "pt": "A Cidadela de Ferro"
+ },
+ "mapuberboss_ironcitadel_quest": {
+  "en": "Western Enigma Chamber",
+  "pt": "Câmara Enigma Ocidental"
+ },
+ "mapuberboss_jadecitadel": {
+  "en": "The Jade Isles",
+  "pt": "As Ilhas Jade"
+ },
+ "mapuberboss_monolith": {
+  "en": "The Burning Monolith",
+  "pt": "O Monólito Ardente"
+ },
+ "mapuberboss_ritual": {
+  "en": "Caer Tarth",
+  "pt": "Caer Tarth"
+ },
+ "mapuberboss_stonecitadel": {
+  "en": "The Stone Citadel",
+  "pt": "A Cidadela de Pedra"
+ },
+ "mapuberboss_stonecitadel_quest": {
+  "en": "Eastern Enigma Chamber",
+  "pt": "Câmara Enigma Oriental"
+ },
+ "mapuniquecastaway": {
+  "en": "Castaway",
+  "pt": "Náufrago"
+ },
+ "mapuniquefreight_": {
+  "en": "Freight",
+  "pt": "Carregamento"
+ },
+ "mapuniqueinitialtower": {
+  "en": "Precursor Tower",
+  "pt": "Torre Precursora"
+ },
+ "mapuniquelake": {
+  "en": "The Fractured Lake",
+  "pt": "O Lago Rachado"
+ },
+ "mapuniquemegalith": {
+  "en": "The Ezomyte Megaliths",
+  "pt": "Os Megalitos Ezomytas"
+ },
+ "mapuniquemerchant01_chimeral": {
+  "en": "Merchant's Campsite",
+  "pt": "Acampamento Mercante"
+ },
+ "mapuniquemerchant01_oasis": {
+  "en": "Jado's Campsite",
+  "pt": "Acampamento de Jado"
+ },
+ "mapuniquemerchant01_sandswept": {
+  "en": "Merchant's Campsite",
+  "pt": "Acampamento Mercante"
+ },
+ "mapuniquemerchant02_crimson": {
+  "en": "Merchant's Campsite",
+  "pt": "Acampamento Mercante"
+ },
+ "mapuniquemerchant02_farmland": {
+  "en": "Merchant's Campsite",
+  "pt": "Acampamento Mercante"
+ },
+ "mapuniquemerchant03_beach": {
+  "en": "Moment of Zen",
+  "pt": "Momento Zen"
+ },
+ "mapuniquemerchant03_raft": {
+  "en": "Moment of Zen",
+  "pt": "Momento Zen"
+ },
+ "mapuniquemerchant03_tropical": {
+  "en": "Moment of Zen",
+  "pt": "Momento Zen"
+ },
+ "mapuniquemerchant04_pirateship": {
+  "en": "The Voyage",
+  "pt": "A Jornada"
+ },
+ "mapuniquemerchant05": {
+  "en": "Guidance on the Peaks",
+  "pt": "Orientação nos Picos"
+ },
+ "mapuniquemerchant06": {
+  "en": "Hushed Sanctuary",
+  "pt": "Santuário Silencioso"
+ },
+ "mapuniquereactor_01": {
+  "en": "Western Gateway",
+  "pt": "Portal Ocidental"
+ },
+ "mapuniquereactor_02": {
+  "en": "Ancient Gateway",
+  "pt": "Portal Antigo"
+ },
+ "mapuniquereactor_03": {
+  "en": "Eastern Gateway",
+  "pt": "Portal Oriental"
+ },
+ "mapuniquereactor_04": {
+  "en": "Site of the Chosen",
+  "pt": "Local dos Escolhidos"
+ },
+ "mapuniqueselenite": {
+  "en": "The Silent Cave",
+  "pt": "A Caverna Silenciosa"
+ },
+ "mapuniqueuntaintedparadise": {
+  "en": "Untainted Paradise",
+  "pt": "Paraíso Imaculado"
+ },
+ "mapuniquevault": {
+  "en": "Vaults of Kamasa",
+  "pt": "Cofres de Kamasa"
+ },
+ "mapuniquewildwood": {
+  "en": "The Viridian Wildwood",
+  "pt": "A Selva Viridiana"
+ },
+ "mapurbanpark": {
+  "en": "Riverhold",
+  "pt": "Parque Urbano"
+ },
+ "mapvaalcity": {
+  "en": "Vaal City",
+  "pt": "Cidade Vaal"
+ },
+ "mapvaalfactory": {
+  "en": "The Assembly",
+  "pt": "O Conclave"
+ },
+ "mapvaalfoundry": {
+  "en": "Molten Vault",
+  "pt": "Cofre Derretido"
+ },
+ "mapvaalvault": {
+  "en": "Sealed Vault",
+  "pt": "Cofre Selado"
+ },
+ "mapvaalvillage": {
+  "en": "Vaal Village",
+  "pt": "Aldeia Vaal"
+ },
+ "mapvoidreliquary": {
+  "en": "The Reliquary Vault",
+  "pt": "Cofre do Relicário"
+ },
+ "mapwaywardisle": {
+  "en": "Wayward Isle",
+  "pt": "Ilha Desgarrada"
+ },
+ "mapwetlands": {
+  "en": "Wetlands",
+  "pt": "Pantanal"
+ },
+ "mapwharf": {
+  "en": "Wharf",
+  "pt": "Cais"
+ },
+ "mapwillow": {
+  "en": "Willow",
+  "pt": "Salgueiro"
+ },
+ "mapwoodland": {
+  "en": "Woodland",
+  "pt": "Bosque"
+ }
+}

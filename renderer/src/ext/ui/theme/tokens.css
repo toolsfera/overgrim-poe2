@@ -1,0 +1,154 @@
+/*
+ * Tokens do addon (SPEC 3.7). Tudo fica em :root, um lugar só: a skin troca as cores por
+ * document.documentElement.style.setProperty (use-skin.ts) e qualquer janela, inclusive
+ * as do EE2, usa os mesmos nomes. Componente não cria token de cor, espaço ou fonte.
+ */
+:root {
+  /* --- Paleta da skin (sobrescrita por use-skin.ts) --- */
+  --ext-bg: #0f0c0a;
+  --ext-panel: #191411;
+  --ext-panel-raised: #241d17;
+  /* Divisórias decorativas. */
+  --ext-line: #3d3024;
+  /* Contorno de campos: 3:1 sobre o painel (WCAG 1.4.11). */
+  --ext-field-line: #7a644e;
+  --ext-bronze: #b88446;
+  --ext-gold: #ebb964;
+  --ext-ink: #efe5d6;
+  --ext-muted: #c4b9aa;
+  --ext-glow: #c93b2b;
+
+  /* Escala gray consumida pelo Tailwind (rgb tripla para suportar /<alpha>). */
+  --ext-gray-100: 245 239 230;
+  --ext-gray-200: 231 221 206;
+  --ext-gray-300: 216 203 185;
+  --ext-gray-400: 197 184 166;
+  --ext-gray-500: 183 168 150;
+  --ext-gray-600: 160 145 126;
+  --ext-gray-700: 70 58 46;
+  --ext-gray-800: 38 30 24;
+  --ext-gray-900: 21 16 13;
+
+  /* --- Significado: igual em todas as skins --- */
+  --ext-verdict-run: #89bd67;
+  --ext-verdict-caution: #e9af4c;
+  --ext-verdict-skip: #ff785e;
+  --ext-severity-1: #ceb282;
+  --ext-severity-2: #e9af4c;
+  --ext-severity-3: #ff785e;
+  /* Cores de raridade no estilo do jogo. */
+  --ext-rarity-normal: #c8c8c8;
+  --ext-rarity-magic: #a1a2ff;
+  --ext-rarity-rare: #ffff77;
+  --ext-rarity-unique: #df8547;
+  --ext-rarity-currency: #c1b598;
+  --ext-rarity-gem: #47c0b8;
+
+  /* --- Medidas e tipografia --- */
+  /* Versalete só em títulos e vereditos; frases e listas em Fontin normal. */
+  --ext-font-display: "FontinSmallCaps", "Fontin", Georgia, serif;
+  --ext-font-body: "Fontin", Georgia, serif;
+  --ext-text-xs: 0.75rem;
+  --ext-text-sm: 0.8125rem;
+  --ext-text-md: 0.875rem;
+  --ext-text-lg: 1rem;
+  --ext-text-title: 1.25rem;
+  --ext-space-1: 0.25rem;
+  --ext-space-2: 0.5rem;
+  --ext-space-3: 0.75rem;
+  --ext-space-4: 1rem;
+  /* Respiro de cada tipo de caixa: conteúdo, linha clicável ou número, e etiqueta. */
+  --ext-pad-box: var(--ext-space-3) var(--ext-space-4);
+  --ext-pad-row: var(--ext-space-2) var(--ext-space-3);
+  --ext-pad-chip: var(--ext-space-1) var(--ext-space-2);
+  /* Título de seção ou caixa, e nome em destaque. */
+  --ext-text-box: 1.125rem;
+  --ext-text-hero: 1.375rem;
+  --ext-radius: 2px;
+  /* Texto fora de foco (feito, bloqueado, fora do nível): recua sem ficar ilegível. */
+  --ext-dim: 0.7;
+  /*
+   * Tamanho dos controles: altura, respiro dos lados e letra. Cada nível é menor que o de
+   * cima, e só aqui se muda: aba de tela, opção (e etiqueta, e botão principal), botão e
+   * campo, pequeno.
+   */
+  --ext-nav: 2.25rem;
+  --ext-nav-pad: 0.875rem;
+  --ext-nav-text: 1rem;
+  --ext-option: 2rem;
+  --ext-option-pad: 0.75rem;
+  --ext-option-text: 0.875rem;
+  --ext-control: 1.75rem;
+  --ext-control-pad: 0.625rem;
+  --ext-control-text: 0.875rem;
+  --ext-control-sm: 1.5rem;
+  --ext-control-sm-pad: 0.5rem;
+  --ext-control-sm-text: 0.8125rem;
+
+  /* --- Superfícies, derivadas da paleta --- */
+  --ext-frame: 1px solid var(--ext-bronze);
+  --ext-hairline: 1px solid var(--ext-line);
+  /* Campo e encaixe: rebaixados, mais escuros que o painel. */
+  --ext-field: color-mix(in srgb, var(--ext-bg) 82%, #000);
+  --ext-well: color-mix(in srgb, var(--ext-bg) 55%, transparent);
+  --ext-well-shadow:
+    inset 0 1px 3px rgb(0 0 0 / 0.55), 0 1px 0 rgb(255 255 255 / 0.03);
+  --ext-hover: color-mix(in srgb, var(--ext-gold) 9%, transparent);
+  --ext-selected: color-mix(in srgb, var(--ext-gold) 16%, transparent);
+  --ext-shadow: 0 2px 10px rgb(0 0 0 / 0.7);
+
+  /*
+   * Textura do painel: um tile de 512 px mostrado em 256 px que se repete, sem esticar.
+   * A opacidade vem de Configurações → Skins.
+   */
+  --ext-texture-opacity: 14%;
+  --ext-texture-size: 256px;
+  --ext-skin-texture: url("/images/ext/skins/forja-wraeclast/panel-tile.webp");
+  --ext-texture-veil: color-mix(
+    in srgb,
+    var(--ext-panel) calc(100% - var(--ext-texture-opacity)),
+    transparent
+  );
+  --ext-panel-surface:
+    linear-gradient(var(--ext-texture-veil), var(--ext-texture-veil)),
+    var(--ext-skin-texture) 0 0 / var(--ext-texture-size) repeat,
+    var(--ext-panel);
+
+  /* --- Arte da skin --- */
+  --ext-skin-emblem: url("/images/ext/skins/forja-wraeclast/emblem.webp");
+  --ext-skin-frame-corner: url("/images/ext/skins/forja-wraeclast/frame-corner.webp");
+  --ext-skin-frame-crest: url("/images/ext/skins/forja-wraeclast/frame-crest.webp");
+  --ext-skin-frame-side: url("/images/ext/skins/forja-wraeclast/frame-side.webp");
+  --ext-skin-frame-foot: url("/images/ext/skins/forja-wraeclast/frame-foot.webp");
+
+  --ext-banner-augments: url("/images/ext/skins/forja-wraeclast/banners/augments.webp");
+  --ext-banner-bases: url("/images/ext/skins/forja-wraeclast/banners/bases.webp");
+  --ext-banner-build-checker: url("/images/ext/skins/forja-wraeclast/banners/build-checker.webp");
+  --ext-banner-campaign: url("/images/ext/skins/forja-wraeclast/banners/campaign.webp");
+  --ext-banner-currency-exchange: url("/images/ext/skins/forja-wraeclast/banners/currency-exchange.webp");
+  --ext-banner-endgame-castles: url("/images/ext/skins/forja-wraeclast/banners/endgame-castles.webp");
+  --ext-banner-essences: url("/images/ext/skins/forja-wraeclast/banners/essences.webp");
+  --ext-banner-game-search: url("/images/ext/skins/forja-wraeclast/banners/game-search.webp");
+  --ext-banner-gems: url("/images/ext/skins/forja-wraeclast/banners/gems.webp");
+  --ext-banner-item-quality: url("/images/ext/skins/forja-wraeclast/banners/item-quality.webp");
+  --ext-banner-lookup: url("/images/ext/skins/forja-wraeclast/banners/lookup.webp");
+  --ext-banner-loot-filter: url("/images/ext/skins/forja-wraeclast/banners/loot-filter.webp");
+  --ext-banner-lore: url("/images/ext/skins/forja-wraeclast/banners/lore.webp");
+  --ext-banner-map-session: url("/images/ext/skins/forja-wraeclast/banners/map-session.webp");
+  --ext-banner-mods-by-base: url("/images/ext/skins/forja-wraeclast/banners/mods-by-base.webp");
+  --ext-banner-omens: url("/images/ext/skins/forja-wraeclast/banners/omens.webp");
+  --ext-banner-unique-ranking: url("/images/ext/skins/forja-wraeclast/banners/unique-ranking.webp");
+  --ext-banner-upgrade: url("/images/ext/skins/forja-wraeclast/banners/upgrade.webp");
+}
+
+.ext-theme {
+  /*
+   * Onde o cabeçalho das tabelas prende ao rolar. A janela solta rola com o próprio
+   * respiro (space-3) em cima, que o cabeçalho cobre; no painel com abas quem rola é o
+   * corpo do painel, sem respiro, e o valor vira 0 (ExtDock.vue).
+   */
+  --ext-sticky-top: calc(-1 * var(--ext-space-3));
+  /* Texto base do addon: sem isto, um bloco fora de uma janela com cor herda preto. */
+  color: var(--ext-ink);
+  font-family: var(--ext-font-body);
+}

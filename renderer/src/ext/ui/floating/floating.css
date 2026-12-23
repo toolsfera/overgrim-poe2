@@ -1,0 +1,66 @@
+/* As janelinhas soltas do EE2 no visual do addon: estreitas, uma lista e poucos botões. */
+.ext-float {
+  display: grid;
+  gap: var(--ext-space-2);
+  width: 24rem;
+  max-width: 94vw;
+  max-height: 70vh;
+  padding: var(--ext-space-3);
+  overflow-y: auto;
+  background: var(--ext-panel-surface);
+  color: var(--ext-ink);
+  font: 0.9375rem var(--ext-font-body);
+}
+.ext-float header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ext-space-2);
+}
+.ext-float h2 {
+  margin: 0;
+  color: var(--ext-gold);
+  font: normal 1.0625rem var(--ext-font-display);
+}
+.ext-float p {
+  margin: 0;
+}
+.ext-float__muted,
+.ext-float small {
+  color: var(--ext-muted);
+  font-size: 0.8125rem;
+}
+.ext-float__list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ext-float__list > li {
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-1);
+}
+.ext-float__row {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--ext-space-2);
+  min-width: 0;
+  min-height: 2.5rem;
+  padding: var(--ext-space-1) var(--ext-space-2);
+  border: 1px solid transparent;
+  border-radius: var(--ext-radius);
+  text-align: start;
+}
+button.ext-float__row:hover {
+  border-color: var(--ext-bronze);
+  background: var(--ext-well);
+}
+.ext-float__name {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.3;
+}

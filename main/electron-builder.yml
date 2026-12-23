@@ -1,0 +1,61 @@
+# [ext] Identidade própria (build/ext-brand/brand.json): não instala por cima do EE2
+# nem divide userData/config com ele; o updater busca as releases deste repo.
+appId: "com.toolsfera.redmark.poe2"
+productName: "Redmark"
+copyright: "Copyright (c) 2026 Redmark contributors. Based on Exiled Exchange 2 and Awakened PoE Trade (MIT)."
+publish:
+  - provider: "github"
+    owner: "toolsfera"
+    repo: "redmark-poe2"
+npmRebuild: false
+toolsets:
+  appimage: 1.0.3
+artifactBuildCompleted: "build/apprun-patch.test.mjs"
+files:
+  - "package.json"
+  - from: "dist"
+    to: "."
+    filter: ["main.js", "vision.js", "pob-engine.js"] # [ext] pob-engine.js
+  - from: "../renderer/dist"
+    to: "."
+    # [ext] mapas de código só servem para depuração (~6 MB)
+    filter: ["**/*", "!**/*.map"]
+extraMetadata:
+  main: "main.js"
+  # [ext] nome do pacote empacotado; o productName define a pasta de userData.
+  name: "redmark-poe2"
+  productName: "Redmark"
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  # [ext] instalador com a arte do addon (gerada por build/ext-brand/generate.mjs).
+  artifactName: "Redmark-PoE2-Setup-${version}.${ext}"
+  installerIcon: "build/icons/icon.ico"
+  uninstallerIcon: "build/icons/icon.ico"
+  installerSidebar: "build/ext-brand/installer-sidebar.bmp"
+  uninstallerSidebar: "build/ext-brand/installer-sidebar.bmp"
+  installerHeader: "build/ext-brand/installer-header.bmp"
+portable:
+  # [ext]
+  artifactName: "Redmark-PoE2-Portable-${version}.${ext}"
+# [ext] só os idiomas que a interface oferece (o Electron traz ~55, ~46 MB)
+electronLanguages:
+  ["en-US", "pt-BR", "ru", "zh-TW", "ko", "ja", "de", "es", "fr", "th"]
+win:
+  icon: "build/icons/icon.ico" # [ext]
+  target:
+    - "nsis"
+    - "portable"
+linux:
+  target:
+    - "AppImage"
+mac:
+  target:
+    - target: "dmg"
+      arch:
+        - "universal"
+  identity: null
+  x64ArchFiles: "*"
+appImage:
+  executableArgs:
+    - "--sandbox"

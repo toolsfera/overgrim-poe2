@@ -1,0 +1,93 @@
+import { beforeAll, describe, expect, it } from "vitest";
+import { parseClipboard } from "@/parser";
+import { setupTests } from "@specs/vitest.setup";
+import { init } from "@/assets/data";
+import {
+  estimateRare,
+  parseRareEstimateWeights,
+} from "../../core/pricing/rare-estimate";
+import { readPublicFile } from "../../test-support/fixtures";
+import { hasModTiers, isEstimableRare, rareInputFromItem } from "./rare-input";
+
+const RING = `Item Class: Rings
+Rarity: Rare
+Rapture Spiral
+Ruby Ring
+--------
+Requirements:
+Level: 60
+--------
+Item Level: 75
+--------
+{ Implicit Modifier }
++25(20-30)% to Fire Resistance (implicit)
+--------
+{ Prefix Modifier "Virile" (Tier: 1) — Life }
++120(110-130) to maximum Life
+{ Suffix Modifier "of the Kaleidoscope" (Tier: 2) — Elemental, Resistance }
++35(31-35)% to all Elemental Resistances
+`;
+
+beforeAll(async () => {
+  setupTests();
+  await init("en");
+});
+
+describe("rareInputFromItem", () => {
+  it("lê tier, tags e afixo dos mods explícitos", () => {
+    const item = parseClipboard(RING)._unsafeUnwrap();
+    expect(isEstimableRare(item)).toBe(true);
+    expect(hasModTiers(item)).toBe(true);
+    const input = rareInputFromItem(item);
+    expect(input.canCraft).toBe(true);
+    expect(input.slot).toBe("ring");
+    expect(input.itemLevel).toBe(75);
+    expect(input.mods).toEqual([
+      {
+        generation: "prefix",
+        tier: 1,
+        tags: ["Life"],
+        label: "+120 to maximum Life",
+      },
+      {
+        generation: "suffix",
+        tier: 2,
+        tags: ["Elemental", "Resistance"],
+        label: "+35% to all Elemental Resistances",
+      },
+    ]);
+
+    const weights = parseRareEstimateWeights(
+      readPublicFile("ext-data/pricing/rare-estimate.json"),
+    )._unsafeUnwrap();
+    // 3×1 (vida T1) + 2×0,8 (res T2, peso do anel) + 4 afixos livres × 0,5
+    expect(estimateRare(input, weights)).toMatchObject({
+      score: 6.6,
+      verdict: "check",
+    });
+  });
+
+  it("mod 'reduced' mostra o valor como o jogo, sem sinal duplo", () => {
+    const boots = `Item Class: Boots
+Rarity: Rare
+Blight Pace
+Bladed Shoes
+--------
+Item Level: 80
+--------
+{ Suffix Modifier "of the Worthy" (Tier: 1) }
+35% reduced Attribute Requirements
+`;
+    const input = rareInputFromItem(parseClipboard(boots)._unsafeUnwrap());
+    expect(input.mods.map((m) => m.label)).toEqual([
+      "35% reduced Attribute Requirements",
+    ]);
+  });
+
+  it("sem cópia avançada não há tiers", () => {
+    const plain = RING.split("\n")
+      .filter((l) => !l.startsWith("{"))
+      .join("\n");
+    expect(hasModTiers(parseClipboard(plain)._unsafeUnwrap())).toBe(false);
+  });
+});

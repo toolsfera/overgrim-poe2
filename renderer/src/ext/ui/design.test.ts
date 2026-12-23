@@ -1,0 +1,158 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { PIECE_IDS, PIECES, readPieces } from "@ipc/ext/pieces";
+
+/**
+ * O padrão visual vale para tela nova sem ninguém precisar lembrar dele.
+ * Exceção entra na lista com o motivo.
+ */
+const files = import.meta.glob("./**/*.vue", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+}) as Record<string, string>;
+
+/** Tabelas próprias das janelas de preço e craft: o usuário prefere como são. */
+const OWN_TABLES = [
+  "./craft-log/CraftLogPanel.vue",
+  "./pricing/ChargedItemReview.vue",
+  "./pricing/ItemCompare.vue",
+  "./trade/TradeListings.vue",
+];
+
+/** Botões que marcam algo na própria linha, não uma escolha entre opções. */
+const OWN_PICKS = [
+  "./components/ExtTick.vue",
+  "./crafting/GuideSearch.vue",
+  "./loot-filter/HighlightList.vue",
+  "./loot-filter/SavedCuratedDrops.vue",
+  "./loot-filter/TierRow.vue",
+  "./pricing/ReplacePicker.vue",
+  "./pricing/SocketSimulator.vue",
+  "./settings/SettingsSkins.vue",
+  "./tools/CurrencyExchange.vue",
+  "./tools/EndgameCastles.vue",
+  "./uniques/UniqueRankingPanel.vue",
+];
+
+const offenders = (test: (code: string) => boolean, allowed: string[] = []) =>
+  Object.keys(files).filter((f) => !allowed.includes(f) && test(files[f]));
+
+describe("padrão visual", () => {
+  it("tabela usa ext-table", () => {
+    const own = (code: string) =>
+      [...code.matchAll(/<table\b[^>]*>/g)].some(
+        ([tag]) => !/class="[^"]*\bext-table\b/.test(tag),
+      );
+    expect(offenders(own, OWN_TABLES)).toEqual([]);
+  });
+
+  it("ícone vem do ExtIcon, não de fonte", () => {
+    expect(
+      offenders(
+        (code) => /class="[^"]*\bfa[srb]?\b/.test(code),
+        ["./components/ExtIcon.vue"],
+      ),
+    ).toEqual([]);
+  });
+
+  it("componente usado no template foi importado", () => {
+    // O Vue só avisa no console e a peça some da tela.
+    const missing = (code: string) => {
+      const start = code.indexOf("<script");
+      const end = code.lastIndexOf("</script>");
+      const script = code.slice(start, end);
+      const template = code.slice(0, start) + code.slice(end);
+      return [...template.matchAll(/<(Ext[A-Z]\w+)/g)].some(
+        ([, name]) =>
+          !script.includes(name) ||
+          // Sem `script setup`, importar não basta: precisa estar em `components`.
+          (/components: \{/.test(script) &&
+            !/<script setup/.test(script) &&
+            !script.split("components: {")[1].split("}")[0].includes(name)),
+      );
+    };
+    expect(offenders(missing)).toEqual([]);
+  });
+
+  it("parte que abre usa ExtFold", () => {
+    expect(
+      offenders(
+        (code) => /<details\b/.test(code),
+        [
+          "./components/ExtFold.vue",
+          // Linha de mod que abre os tiers, e a conta da janela de preço.
+          "./crafting/ModGroupRow.vue",
+          "./pricing/ChargedItemReview.vue",
+        ],
+      ),
+    ).toEqual([]);
+  });
+
+  it("escolha de opção usa ExtTabs, .ext-piece ou .ext-chip", () => {
+    const own = (code: string) =>
+      [...code.matchAll(/<button\b(?:"[^"]*"|[^>"])*>/g)].some(
+        ([tag]) =>
+          /aria-(pressed|checked)=/.test(tag) &&
+          !/class="[^"]*\bext-(piece|chip|tabs__tab)\b/.test(tag),
+      );
+    expect(offenders(own, OWN_PICKS)).toEqual([]);
+  });
+
+  it("caixa usa o respiro do padrão", () => {
+    // Fora as janelas sobre o jogo, que são mais apertadas de propósito.
+    const outside =
+      /^\.\/(pricing|trade|toast|tour|support|waystone|settings)\//;
+    const own = (code: string) =>
+      [...code.matchAll(/\{([^{}]*)\}/g)].some(
+        ([, rule]) =>
+          /border: 1px solid var\(--ext-line\)/.test(rule) &&
+          /background: var\(--ext-well\)/.test(rule) &&
+          /padding: var\(--ext-space-[234]\)/.test(rule),
+      );
+    expect(offenders(own).filter((f) => !outside.test(f))).toEqual([]);
+  });
+
+  it("cada nível de controle é menor que o de cima", () => {
+    const tokens = readFileSync("src/ext/ui/theme/tokens.css", "utf8");
+    const rem = (name: string) =>
+      Number(tokens.match(new RegExp(`--ext-${name}: ([\\d.]+)rem`))?.[1]);
+    const levels = ["nav", "option", "control", "control-sm"];
+    for (const part of ["", "-pad", "-text"]) {
+      const sizes = levels.map((level) => rem(level + part));
+      for (let i = 1; i < sizes.length; i++)
+        // A letra comum das opções já parece maior que o versalete dos botões.
+        if (part === "-text")
+          expect(sizes[i]).toBeLessThanOrEqual(sizes[i - 1]);
+        else expect(sizes[i]).toBeLessThan(sizes[i - 1]);
+    }
+    expect(rem("text-box")).toBeGreaterThan(rem("nav-text"));
+    expect(rem("text-title")).toBeGreaterThan(rem("text-box"));
+  });
+
+  it("lista suspensa usa ExtSelect", () => {
+    expect(
+      offenders(
+        (code) => /<select\b/.test(code),
+        ["./components/ExtSelect.vue", "./pricing/ChargedItemReview.vue"],
+      ),
+    ).toEqual([]);
+  });
+
+  it("toda opção de peça muda alguma coisa no tema", () => {
+    // Os ícones são lidos direto por ExtIcon; estas opções são o desenho base.
+    const base = ["discreto", "reto", "alto", "normal", "moldura", "dourado"];
+    const pieces = readFileSync("src/ext/ui/theme/pieces.css", "utf8");
+    for (const id of PIECE_IDS.filter((p) => p !== "icons"))
+      for (const option of PIECES[id])
+        if (!base.includes(option))
+          expect(pieces).toContain(`[data-ext-${id}="${option}"]`);
+  });
+
+  it("opção salva que não existe mais volta para a padrão", () => {
+    expect(readPieces({ button: "roxo", rows: "linhas" })).toEqual({
+      ...readPieces(null),
+      rows: "linhas",
+    });
+  });
+});
