@@ -27,4 +27,4 @@ export const GAME_DATA_URL = `${APP_REPO_URL.replace(
 export const UPSTREAM_NAME = "Exiled Exchange 2";
 export const UPSTREAM_URL = "https://github.com/Kvan7/exiled-exchange-2";
 /** A versão dele que o nosso código contém; muda só no merge. */
-export const UPSTREAM_VERSION = "1.0.101";
+export const UPSTREAM_VERSION = "1.0.104";

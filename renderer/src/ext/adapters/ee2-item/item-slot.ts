@@ -50,7 +50,6 @@ export function categorySlot(category?: string): string | undefined {
       return "quiver";
     case ItemCategory.Focus:
       return "focus";
-    case ItemCategory.Shield:
     case ItemCategory.Buckler:
     case ItemCategory.TowerShield:
     case ItemCategory.Targe:

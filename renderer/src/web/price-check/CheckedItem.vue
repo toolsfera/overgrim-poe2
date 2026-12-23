@@ -95,6 +95,13 @@
       </i18n-t>
     </div>
     <tip v-else-if="showTip" :selected="showTip" />
+
+    <item-check-links
+      v-if="showItemCheck"
+      class="mt-auto"
+      :item="item"
+      :native="false"
+    />
   </div>
 </template>
 
@@ -141,6 +148,7 @@ import { FilterPreset } from "./filters/interfaces";
 import { PriceCheckWidget } from "../overlay/interfaces";
 import { useLeagues } from "@/web/background/Leagues";
 import { randomTip, TIP_FREQUENCY_MAP } from "../help/tips";
+import ItemCheckLinks from "../item-check/ItemCheckLinks.vue";
 
 let _showSupportLinksCounter = 0;
 let _showTipCounter = 15;
@@ -158,6 +166,7 @@ export default defineComponent({
     FilterName,
     StackValue,
     Tip,
+    ItemCheckLinks,
     RareEstimate, // [ext]
     ItemBuildAi, // [ext]
     ItemTitle, // [ext]
@@ -425,6 +434,7 @@ export default defineComponent({
       makeTradeLink() {
         return `https://${getTradeEndpoint()}/trade2/search/poe2/${itemFilters.value.trade.league}?q=${JSON.stringify(createTradeRequest(itemFilters.value, itemStats.value, props.item))}`;
       },
+      showItemCheck: computed(() => widget.value.showItemCheck),
     };
   },
 });

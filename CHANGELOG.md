@@ -5,7 +5,7 @@ All notable changes to Redmark. The base app changes are in the
 
 ## Unreleased
 
-First public version, built on Exiled Exchange 2 1.0.101.
+First public version, built on Exiled Exchange 2 1.0.104.
 
 ### Name, safety and data
 - The app is now called Redmark. Settings from the test versions ("PoE2 Addon") are copied on first

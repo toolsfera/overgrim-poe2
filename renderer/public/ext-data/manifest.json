@@ -2,7 +2,7 @@
  "schema": 1,
  "game": "1.0.0c",
  "export": "1.0.0.5.3",
- "builtAt": "2026-12-23T19:37:39.949Z",
+ "builtAt": "2026-12-23T20:58:47.874Z",
  "changes": [
   {
    "pt": "69 únicos que faltavam entraram, e os outros foram conferidos com a 1.0",
@@ -95,8 +95,8 @@
    "size": 532386
   },
   "reference/item-icons.json": {
-   "sha256": "379445fe539614f0ea4ea5e4d252dc667c7eef0d6c418e1c318d1af87faf8a4a",
-   "size": 118157
+   "sha256": "e393d3db1d8c65683ffb2a70012fc7254f278d60b1c06c063f584db41d48e0c1",
+   "size": 121125
   },
   "reference/map-names.json": {
    "sha256": "5ca69dceb2323768c5070ddce05e21456642661cee35a7df84fb43e645da6801",

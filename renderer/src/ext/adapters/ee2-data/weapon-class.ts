@@ -16,7 +16,7 @@ export const FILTER_CLASS_BY_CATEGORY: Readonly<Record<string, string>> = {
   "Bow": "Bows",
   "Buckler": "Bucklers",
   "Charm": "Charms",
-  "Crest Shield": "Crest Shields",
+  "CrestShield": "Crest Shields",
   "Crossbow": "Crossbows",
   "Dagger": "Daggers",
   "ExpeditionLogbook": "Expedition Logbook",
@@ -39,6 +39,7 @@ export const FILTER_CLASS_BY_CATEGORY: Readonly<Record<string, string>> = {
   "Relic": "Relics", // (?)
   "Ring": "Rings",
   "Sceptre": "Sceptres",
+  "Shield": "Tower Shields",
   "Spear": "Spears",
   "Staff": "Staves",
   "Support Skill Gem": "Support Gems",
@@ -47,7 +48,6 @@ export const FILTER_CLASS_BY_CATEGORY: Readonly<Record<string, string>> = {
   "Talisman": "Talismans",
   "Targe": "Targes",
   "TowerAugment": "Tablet",
-  "Tower Shield": "Tower Shields",
   "TrapTool": "Traps",
   "Two Hand Axe": "Two Hand Axes", // (?)
   "Two Hand Mace": "Two Hand Maces",
@@ -64,10 +64,6 @@ export const FILTER_CLASS_BY_CATEGORY: Readonly<Record<string, string>> = {
 
 /** Categorias que o EE2 junta e o filtro separa: a classe sai do nome da base. */
 const FILTER_CLASS_BY_NAME: Readonly<Record<string, [RegExp, string][]>> = {
-  Shield: [
-    [/\bTower Shield$/, "Tower Shields"],
-    [/\bCrest Shield$/, "Crest Shields"],
-  ],
   Flask: [
     [/\bLife Flask$/, "Life Flasks"],
     [/\bMana Flask$/, "Mana Flasks"],
@@ -76,7 +72,7 @@ const FILTER_CLASS_BY_NAME: Readonly<Record<string, [RegExp, string][]>> = {
 
 /**
  * `Class` do filtro para uma categoria do EE2; best-effort se desconhecida. `baseType`
- * (em inglês) resolve as categorias que o EE2 não separa, como escudos e frascos.
+ * (em inglês) resolve as categorias que o EE2 não separa, como os frascos.
  */
 export function filterClassOfCategory(
   category: string,

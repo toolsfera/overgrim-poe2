@@ -208,7 +208,7 @@ export interface Config {
 }
 
 export const defaultConfig = (): Config => ({
-  configVersion: 36,
+  configVersion: 37,
   overlayKey: "Shift + Space",
   overlayBackground: "rgba(0, 0, 0, 0.5)", // [ext] era o cinza claro "rgba(129, 139, 149, 0.15)"
   overlayBackgroundClose: true,
@@ -749,6 +749,16 @@ function upgradeConfig(_config: Config): Config {
     itemCheck.filterBladeKey = null;
 
     config.configVersion = 36;
+  }
+
+  if (config.configVersion < 37) {
+    // NOTE: v0.16.8? || poe1.0.0 (pre-release)
+    const itemCheck = config.widgets.find(
+      (w) => w.wmType === "price-check",
+    ) as widget.PriceCheckWidget;
+    itemCheck.showItemCheck = false; // [ext] já estão na janela do item
+
+    config.configVersion = 37;
   }
 
   // [ext] Uma vez só: o item check (janela de qualidade do item) ganha Alt + D se não

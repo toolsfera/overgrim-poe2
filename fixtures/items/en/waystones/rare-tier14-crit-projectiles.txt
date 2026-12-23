@@ -3,6 +3,7 @@ Rarity: Rare
 Desolate Route
 Waystone (Tier 14)
 --------
+Monster Level: 78
 Revives Available: 2 (augmented)
 Pack Size: +34% (augmented)
 Rare Monsters: +28% (augmented)

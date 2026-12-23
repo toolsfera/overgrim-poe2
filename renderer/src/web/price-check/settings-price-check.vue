@@ -165,7 +165,10 @@
         }}</ui-radio>
       </div>
     </div>
-
+    <ui-checkbox class="mb-4" v-model="showItemCheck"
+      >{{ t(":show_item_check_links")
+      }}<unsaved-dot :obj="priceWidget" k="showItemCheck"
+    /></ui-checkbox>
     <ui-checkbox class="mb-4" v-model="defaultAllSelected"
       >{{ t(":default_all_selected")
       }}<unsaved-dot :obj="priceWidget" k="defaultAllSelected"
@@ -489,6 +492,10 @@ export default defineComponent({
       removeAugmentByName(name: string) {
         configWidget.value.savedAugments[name] = [];
       },
+      showItemCheck: configModelValue(
+        () => configWidget.value,
+        "showItemCheck",
+      ),
     };
   },
 });
