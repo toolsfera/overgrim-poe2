@@ -16,12 +16,21 @@ const gameCopies = (text: string) => () => {
   setTimeout(() => (board.text = text), 20);
 };
 
+const platform = process.platform;
+const runOn = (value: string) =>
+  Object.defineProperty(process, "platform", { value });
+
 beforeEach(() => {
+  // O app é de Windows; a CI roda em Linux, que limpa a área de outro jeito.
+  runOn("win32");
   vi.useFakeTimers();
   board.text = "";
   board.log = [];
 });
-afterEach(() => vi.useRealTimers());
+afterEach(() => {
+  runOn(platform);
+  vi.useRealTimers();
+});
 
 describe("ler o item com a área de transferência assíncrona", () => {
   it("limpa o item antigo antes de apertar as teclas", async () => {
