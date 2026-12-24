@@ -1058,6 +1058,11 @@ export const en = {
         empty: "Empty stash",
       },
       items: {
+        "overgrim": {
+          name: "Overgrim",
+          tagline:
+            "Cold engraved steel, crimson cloth, and the Hooded One's ember slit over neutral black.",
+        },
         "forja-wraeclast": {
           name: "Wraeclast Forge",
           tagline:

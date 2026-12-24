@@ -2,6 +2,7 @@
  * Contrato compartilhado de skins entre main e renderer (código puro, sem dependências).
  */
 export const SKIN_IDS = [
+  "overgrim",
   "forja-wraeclast",
   "templo-vaal",
   "fenda-abismo",

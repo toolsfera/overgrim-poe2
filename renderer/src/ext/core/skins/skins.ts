@@ -31,6 +31,32 @@ export interface SkinDefinition {
 
 export const SKINS: readonly SkinDefinition[] = [
   {
+    id: "overgrim",
+    palette: {
+      bg: "#0a0a0a",
+      panel: "#131313",
+      raised: "#1e1d1e",
+      line: "#3a3638",
+      fieldLine: "#746c6e",
+      accent: "#a82a35",
+      gold: "#f4f0ee",
+      ink: "#e4e1df",
+      muted: "#b9b5b4",
+      glow: "#e2242c",
+      gray: {
+        100: "#f3f1f0",
+        200: "#e2dfde",
+        300: "#d0cdcb",
+        400: "#bdb9b8",
+        500: "#aca8a6",
+        600: "#95908f",
+        700: "#3c393a",
+        800: "#201f20",
+        900: "#111011",
+      },
+    },
+  },
+  {
     id: "forja-wraeclast",
     palette: {
       bg: "#0f0c0a",

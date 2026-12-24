@@ -25,7 +25,7 @@ import {
 const PUBLIC_ROOT = resolve(process.cwd(), "public");
 
 describe("skins", () => {
-  it("contém exatamente as 9 skins do catálogo na ordem esperada", () => {
+  it("contém exatamente as skins do catálogo na ordem esperada", () => {
     expect(SKINS.map((s) => s.id)).toEqual([...SKIN_IDS]);
     expect(isSkinId(DEFAULT_SKIN_ID)).toBe(true);
     expect(isSkinId("nao-existe")).toBe(false);
@@ -53,7 +53,7 @@ describe("skins", () => {
     }
   });
 
-  it("todos os arquivos das 9 skins existem em renderer/public", () => {
+  it("todos os arquivos das skins existem em renderer/public", () => {
     const missing: string[] = [];
     for (const id of SKIN_IDS) {
       const urls = [
@@ -72,7 +72,7 @@ describe("skins", () => {
     expect(missing).toEqual([]);
   });
 
-  it("todas as 9 skins mantêm contraste WCAG legível", () => {
+  it("todas as skins mantêm contraste WCAG legível", () => {
     function relLum(hex: string): number {
       const h = hex.replace(/^#/, "");
       const [r, g, b] = [0, 2, 4].map((i) => {

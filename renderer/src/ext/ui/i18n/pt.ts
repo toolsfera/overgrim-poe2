@@ -1062,6 +1062,11 @@ export const pt: ExtMessages = {
         empty: "Baú vazio",
       },
       items: {
+        "overgrim": {
+          name: "Overgrim",
+          tagline:
+            "Aço frio gravado, pano carmesim e a fenda de brasa do Encapuzado sobre preto neutro.",
+        },
         "forja-wraeclast": {
           name: "Forja de Wraeclast",
           tagline:

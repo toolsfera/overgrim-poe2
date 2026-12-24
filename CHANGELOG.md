@@ -5,6 +5,8 @@ All notable changes to Overgrim. The base app changes are in the
 
 ## Unreleased
 
+- New skin **Overgrim**: cold steel, crimson cloth and an ember slit, the same look as the site.
+
 ## 0.1.0
 
 First public version, built on Exiled Exchange 2 1.0.104.
