@@ -1155,7 +1155,7 @@ export const en = {
       mod_tiers:
         "Show each modifier tier and how far the item level lets it go",
       side_views: "Open quality and before and after along with the price",
-      potential: "Show the potential of unfinished gear in Ctrl+E",
+      potential: "Show the potential of unfinished gear in Alt+D",
       travel:
         "Button to travel to the seller's hideout (Ctrl+D and Next upgrade)",
       travel_hint:
@@ -1936,7 +1936,7 @@ export const en = {
   craft_log: {
     name: "Before and after",
     hotkey_hint:
-      "Opens the comparison of the item under the cursor. Items you check with Ctrl+D and Ctrl+E count as steps too",
+      "Opens the comparison of the item under the cursor. Items you check with Ctrl+D and Alt+D count as steps too",
     the_hotkey: "the hotkey",
     not_craftable: "Orbs do not change this item",
     empty_title: "See what each orb changed",

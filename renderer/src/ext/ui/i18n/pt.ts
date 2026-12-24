@@ -1161,7 +1161,7 @@ export const pt: ExtMessages = {
       mod_tiers:
         "Mostrar o tier de cada mod e até onde o nível do item deixa chegar",
       side_views: "Abrir qualidade e antes e depois junto com o preço",
-      potential: "Mostrar o potencial de peças inacabadas no Ctrl+E",
+      potential: "Mostrar o potencial de peças inacabadas no Alt+D",
       travel:
         "Botão para viajar ao refúgio do vendedor (Ctrl+D e Próximo upgrade)",
       travel_hint:
@@ -1945,7 +1945,7 @@ export const pt: ExtMessages = {
   craft_log: {
     name: "Antes e depois",
     hotkey_hint:
-      "Abre a comparação do item sob o mouse. O que você olha com o Ctrl+D e o Ctrl+E também conta como passo",
+      "Abre a comparação do item sob o mouse. O que você olha com o Ctrl+D e o Alt+D também conta como passo",
     the_hotkey: "o atalho",
     not_craftable: "Este item não muda com orbes",
     empty_title: "Veja o que cada orbe mudou",
