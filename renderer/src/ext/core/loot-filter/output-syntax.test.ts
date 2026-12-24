@@ -65,7 +65,9 @@ function syntaxErrors(text: string): string[] {
         errors.push(at);
     }
     if (keyword === "CustomAlertSound") {
-      const m = /^CustomAlertSound "Overgrim\/([^"]+)" (\d+)$/.exec(line.trim());
+      const m = /^CustomAlertSound "Overgrim\/([^"]+)" (\d+)$/.exec(
+        line.trim(),
+      );
       if (!m || !CUSTOM_SOUND_FILES.includes(m[1]) || Number(m[2]) > 300)
         errors.push(at);
     }

@@ -182,7 +182,8 @@ function makeSounds() {
 }
 
 describe("sons próprios", () => {
-  const target = () => path.join(tmp, "My Games", "Path of Exile 2", "Overgrim");
+  const target = () =>
+    path.join(tmp, "My Games", "Path of Exile 2", "Overgrim");
 
   it("copia só ec-NN.mp3, top-*.mp3 e cat-*.mp3, e só o que mudou", async () => {
     makeSounds();
@@ -220,9 +221,9 @@ describe("sons próprios", () => {
   });
 
   it("reconhece o filtro que usa os sons", () => {
-    expect(usesCustomSounds('\tCustomAlertSound "Overgrim/ec-02.mp3" 300')).toBe(
-      true,
-    );
+    expect(
+      usesCustomSounds('\tCustomAlertSound "Overgrim/ec-02.mp3" 300'),
+    ).toBe(true);
     expect(usesCustomSounds("\tPlayAlertSound 2 300")).toBe(false);
   });
 });
