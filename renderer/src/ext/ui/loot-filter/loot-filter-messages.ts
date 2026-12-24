@@ -222,7 +222,7 @@ export const lootFilterEn = {
   save_help: "In game: Esc > Options > UI > Item Filter > {0}",
   reload_help:
     "To load it: Esc → Options, pick {0} in Item Filter and click ↻.",
-  custom_sounds: "Redmark epic sounds",
+  custom_sounds: "Overgrim epic sounds",
   custom_sounds_hint:
     "Replaces the game's alerts. The top items get one sound per category.",
   uniform_font: "Uniform font size (28, rarest items 36)",
@@ -488,7 +488,7 @@ export const lootFilterPt: typeof lootFilterEn = {
   save_help: "No jogo: Esc → Opções → Interface → Filtro de itens → {0}",
   reload_help:
     "Para carregar no jogo: Esc → Opções, em Filtro de itens escolha {0} e clique em ↻.",
-  custom_sounds: "Sons épicos do Redmark",
+  custom_sounds: "Sons épicos do Overgrim",
   custom_sounds_hint:
     "Troca os alertas do jogo. Os itens do topo ganham um som por categoria.",
   uniform_font: "Fonte uniforme (28, itens mais raros 36)",

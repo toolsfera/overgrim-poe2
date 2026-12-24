@@ -141,7 +141,7 @@ function personalBlock(
     section: block.section,
     action: "Show",
     commented: false,
-    headerRest: ` # Redmark: ${entry.purpose}`,
+    headerRest: ` # Overgrim: ${entry.purpose}`,
     lines: [
       line(`Class == "${entry.itemClass}"`),
       line(`BaseType == "${entry.baseType}"`),

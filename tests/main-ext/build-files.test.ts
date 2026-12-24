@@ -14,7 +14,7 @@ import { resolveBuildFolder } from "../../main/src/ext/build-files/build-files";
 import { addExtRoutes } from "../../main/src/ext/http/ext-routes";
 
 // Criada já na coleta: a tabela do it.each abaixo usa o caminho.
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "redmark-"));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "overgrim-"));
 let server: Server | undefined;
 
 /** Documentos/Path of Building (PoE2)/Builds com uma subpasta e arquivos de outros tipos. */

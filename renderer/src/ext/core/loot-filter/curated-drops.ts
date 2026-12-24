@@ -170,7 +170,7 @@ export function applyCuratedDrops(
       ...original,
       key: `ec-curation|${original.key}|${drop.baseType}`,
       action: "Show",
-      headerRest: " # Redmark: curated drop",
+      headerRest: " # Overgrim: curated drop",
       lines: [
         ...original.lines
           .filter((line) => !replaces.has(line.keyword))

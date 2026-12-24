@@ -7,7 +7,7 @@
 // - Ctrl+C fecha tudo.
 //
 // Feche a versão instalada antes: as duas usariam os mesmos atalhos.
-// As configurações do modo dev ficam em %APPDATA%\Redmark Dev.
+// As configurações do modo dev ficam em %APPDATA%\Overgrim Dev.
 import { spawn } from "node:child_process";
 import net from "node:net";
 import path from "node:path";

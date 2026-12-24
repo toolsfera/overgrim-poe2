@@ -41,7 +41,7 @@ export interface LootFilterWriteResponse {
 }
 
 /** Subpasta, ao lado do `.filter`, com os sons próprios do app (`CustomAlertSound`). */
-export const LOOT_FILTER_SOUND_FOLDER = "Redmark";
+export const LOOT_FILTER_SOUND_FOLDER = "Overgrim";
 
 /** Nomes aceitos de som próprio: `ec-01.mp3`…`ec-16.mp3`, `top-<categoria>.mp3` e `cat-<categoria>.mp3`. */
 export const LOOT_FILTER_SOUND_FILE = /^(?:ec-\d{2}|(?:top|cat)-[a-z]+)\.mp3$/;

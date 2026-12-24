@@ -101,7 +101,7 @@ describe("log em arquivo", () => {
   let day = new Date(2026, 11, 23, 23, 59);
   const files = (max?: number) => new LogFiles(dir, () => day, max);
   beforeEach(() => {
-    dir = fs.mkdtempSync(path.join(os.tmpdir(), "redmark-log-"));
+    dir = fs.mkdtempSync(path.join(os.tmpdir(), "overgrim-log-"));
     day = new Date(2026, 11, 23, 23, 59);
   });
   afterEach(() => fs.rmSync(dir, { recursive: true, force: true }));
@@ -184,13 +184,13 @@ describe("enviar", () => {
   });
 
   it("manda o rascunho no formato combinado e devolve o código", async () => {
-    const { feedback, fetch } = make(() => json(201, { code: "RM-4F7K" }));
+    const { feedback, fetch } = make(() => json(201, { code: "OG-4F7K" }));
     const result = await feedback.send(config, SCREEN, {
       ...DRAFT,
       canPublish: true,
       log: "conta Fulano#1234",
     });
-    expect(result).toEqual({ ok: true, code: "RM-4F7K" });
+    expect(result).toEqual({ ok: true, code: "OG-4F7K" });
     const [, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
     expect(init.redirect).toBe("error");
     expect(JSON.parse(init.body as string)).toMatchObject({
@@ -204,7 +204,7 @@ describe("enviar", () => {
   });
 
   it.each([
-    [() => json(200, { code: "RM-4F7K" }), { ok: true, code: "RM-4F7K" }],
+    [() => json(200, { code: "OG-4F7K" }), { ok: true, code: "OG-4F7K" }],
     [
       () => json(429, {}, { "Retry-After": "90" }),
       { ok: false, error: "busy", retryMinutes: 2 },

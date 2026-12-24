@@ -1,18 +1,18 @@
 <p align="center"><img src="../main/build/icons/128x128.png" width="96" alt=""></p>
 
-# Redmark — Path of Exile 2 Overlay by Toolsfera
+# Overgrim — Path of Exile 2 Overlay by Toolsfera
 
 Overlay de Path of Exile 2 para Windows que deixa você no jogo: price check, verificador de build,
 filtro de loot, guias de endgame e de campanha, tudo por cima do jogo, em português e inglês. É um fork
 do [Exiled Exchange 2](https://github.com/Kvan7/exiled-exchange-2) e mantém tudo o que o EE2 faz.
 
-[Site e manual](https://toolsfera.com/poe2/redmark) ·
-[Baixar](https://github.com/toolsfera/redmark-poe2/releases) ·
+[Site e manual](https://toolsfera.com/overgrim/poe2) ·
+[Baixar](https://github.com/toolsfera/overgrim-poe2/releases) ·
 [Read in English](./README.md)
 
 > Este produto não tem nenhuma relação com a Grinding Gear Games nem é endossado por ela.
 
-![Redmark com o menu e o verificador de build abertos](images/overlay-pt.webp)
+![Overgrim com o menu e o verificador de build abertos](images/overlay-pt.webp)
 
 ## O que ele traz além do Exiled Exchange 2
 
@@ -54,12 +54,12 @@ Na primeira vez, o app pergunta o idioma e a liga, e um tour mostra cada janela.
 ## Instalação
 
 Windows 10 ou 11, 64 bits. Baixe em
-[Releases](https://github.com/toolsfera/redmark-poe2/releases), a **única fonte oficial**:
+[Releases](https://github.com/toolsfera/overgrim-poe2/releases), a **única fonte oficial**:
 
 | Arquivo | Para quem |
 |---|---|
-| `Redmark-PoE2-Setup-x.y.z.exe` | A maioria. Instala e **se atualiza sozinho**. |
-| `Redmark-PoE2-Portable-x.y.z.exe` | Abre sem instalar. Avisa de versão nova, mas você baixa. |
+| `Overgrim-PoE2-Setup-x.y.z.exe` | A maioria. Instala e **se atualiza sozinho**. |
+| `Overgrim-PoE2-Portable-x.y.z.exe` | Abre sem instalar. Avisa de versão nova, mas você baixa. |
 
 Funciona ao lado do Exiled Exchange 2, com configurações próprias, mas feche um antes de abrir o outro:
 os dois usam os mesmos atalhos.
@@ -74,8 +74,8 @@ Cada release traz um `SHA256SUMS.txt` e um atestado que prova que o arquivo saiu
 pelo GitHub Actions:
 
 ```powershell
-Get-FileHash .\Redmark-PoE2-Setup-x.y.z.exe
-gh attestation verify .\Redmark-PoE2-Setup-x.y.z.exe --repo toolsfera/redmark-poe2
+Get-FileHash .\Overgrim-PoE2-Setup-x.y.z.exe
+gh attestation verify .\Overgrim-PoE2-Setup-x.y.z.exe --repo toolsfera/overgrim-poe2
 ```
 
 Mais em [assinatura e conferência](../CODE_SIGNING.md) (em inglês).

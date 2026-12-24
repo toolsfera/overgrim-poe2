@@ -1,9 +1,9 @@
 {
-  "name": "redmark-poe2",
-  "productName": "Redmark",
+  "name": "overgrim-poe2",
+  "productName": "Overgrim",
   "version": "0.1.0",
-  "description": "Redmark — Path of Exile 2 Overlay by Toolsfera",
-  "homepage": "https://toolsfera.com/poe2/redmark",
+  "description": "Overgrim — Path of Exile 2 Overlay by Toolsfera",
+  "homepage": "https://toolsfera.com/overgrim/poe2",
   "license": "GPL-3.0-or-later",
   "private": true,
   "scripts": {
@@ -21,7 +21,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/toolsfera/redmark-poe2.git"
+    "url": "https://github.com/toolsfera/overgrim-poe2.git"
   },
   "main": "dist/main.js",
   "dependencies": {

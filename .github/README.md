@@ -1,18 +1,18 @@
 <p align="center"><img src="../main/build/icons/128x128.png" width="96" alt=""></p>
 
-# Redmark — Path of Exile 2 Overlay by Toolsfera
+# Overgrim — Path of Exile 2 Overlay by Toolsfera
 
 A Path of Exile 2 overlay for Windows that keeps you in the game: price check, build checker, loot
 filter, endgame and campaign guides, all on top of the game, in English and Portuguese. It is a fork
 of [Exiled Exchange 2](https://github.com/Kvan7/exiled-exchange-2) and keeps everything EE2 does.
 
-[Website and manual](https://toolsfera.com/poe2/redmark) ·
-[Download](https://github.com/toolsfera/redmark-poe2/releases) ·
+[Website and manual](https://toolsfera.com/overgrim/poe2) ·
+[Download](https://github.com/toolsfera/overgrim-poe2/releases) ·
 [Leia em português](./README.pt-BR.md)
 
 > This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
 
-![Redmark with the menu and the build checker open](images/overlay-en.webp)
+![Overgrim with the menu and the build checker open](images/overlay-en.webp)
 
 ## What it adds to Exiled Exchange 2
 
@@ -54,12 +54,12 @@ The first launch asks for your language and league, and a tour shows each window
 ## Install
 
 Windows 10 or 11, 64-bit. Download from
-[Releases](https://github.com/toolsfera/redmark-poe2/releases), the **only official source**:
+[Releases](https://github.com/toolsfera/overgrim-poe2/releases), the **only official source**:
 
 | File | For whom |
 |---|---|
-| `Redmark-PoE2-Setup-x.y.z.exe` | Most people. Installs and **updates itself**. |
-| `Redmark-PoE2-Portable-x.y.z.exe` | Runs without installing. Tells you about new versions, but you download them. |
+| `Overgrim-PoE2-Setup-x.y.z.exe` | Most people. Installs and **updates itself**. |
+| `Overgrim-PoE2-Portable-x.y.z.exe` | Runs without installing. Tells you about new versions, but you download them. |
 
 It works next to Exiled Exchange 2, with its own settings, but close one before opening the other:
 they use the same hotkeys.
@@ -73,8 +73,8 @@ Each release has a `SHA256SUMS.txt` and a build attestation that proves the file
 code, built by GitHub Actions:
 
 ```powershell
-Get-FileHash .\Redmark-PoE2-Setup-x.y.z.exe
-gh attestation verify .\Redmark-PoE2-Setup-x.y.z.exe --repo toolsfera/redmark-poe2
+Get-FileHash .\Overgrim-PoE2-Setup-x.y.z.exe
+gh attestation verify .\Overgrim-PoE2-Setup-x.y.z.exe --repo toolsfera/overgrim-poe2
 ```
 
 More in [code signing and verification](../CODE_SIGNING.md).

@@ -2,17 +2,17 @@
 
 [In English](./PRIVACY.md)
 
-O Redmark não tem telemetria, conta nem servidor próprio. Não recebemos nada sobre você ou sobre como
+O Overgrim não tem telemetria, conta nem servidor próprio. Não recebemos nada sobre você ou sobre como
 usa o app.
 
 ## O que fica no seu computador
 
-- Configurações, buscas salvas e posição das janelas: `%APPDATA%\Redmark`. Desinstalar mantém essa
+- Configurações, buscas salvas e posição das janelas: `%APPDATA%\Overgrim`. Desinstalar mantém essa
   pasta; apague-a para limpar tudo.
 - O log do jogo (`Client.txt`), lido só se você ligar, para saber a sua área e o seu nível.
 - Os arquivos do Path of Building, lidos para analisar a build. O app nunca grava
   nessa pasta.
-- O log do próprio app: um arquivo por dia, por 3 dias, em `%APPDATA%\Redmark\apt-data\logs`. Ele nunca guarda o
+- O log do próprio app: um arquivo por dia, por 3 dias, em `%APPDATA%\Overgrim\apt-data\logs`. Ele nunca guarda o
   que você digita.
 - O filtro de loot, gravado na pasta do próprio jogo quando você salva.
 - A área de transferência, lida quando você aperta o atalho de item. O app só usa se for texto de item

@@ -124,7 +124,7 @@ function rareBlock(
     section: "1700",
     action: "Show",
     commented: false,
-    headerRest: " # Redmark: gear for my build",
+    headerRest: " # Overgrim: gear for my build",
     lines: [
       "Rarity Rare",
       `Class == ${quoted(classes)}`,
@@ -192,7 +192,7 @@ function unusedBlocks(
             marker: undefined,
             type: undefined,
             tier: undefined,
-            headerRest: " # Redmark: gear my build does not use",
+            headerRest: " # Overgrim: gear my build does not use",
             lines: [
               ...block.lines.filter(
                 (l) => !l.commented && l.keyword !== "Class",

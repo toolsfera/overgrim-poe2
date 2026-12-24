@@ -20,7 +20,7 @@ node dev.mjs   # or double-click dev.cmd on Windows
 It starts Vite, waits for it, then starts Electron. Changes in `renderer/` hot-reload;
 changes in `main/` or `ipc/` restart Electron. Ctrl+C stops everything. Close the
 installed app first, since both would grab the same hotkeys. In dev mode the app keeps
-its settings in its own folder (`%APPDATA%\Redmark Dev`), apart from the installed app.
+its settings in its own folder (`%APPDATA%\Overgrim Dev`), apart from the installed app.
 
 While it runs, Settings has a "Desenvolvedor" page with project warnings, versions and the
 commands to update the game data and run every check. It is not part of the installed app.

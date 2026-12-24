@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Redmark. The base app changes are in the
+All notable changes to Overgrim. The base app changes are in the
 [Exiled Exchange 2 releases](https://github.com/Kvan7/exiled-exchange-2/releases).
 
 ## Unreleased
@@ -19,7 +19,7 @@ que compara o seu Path of Building com um guia, filtro de loot, guias de endgame
 e um tour na primeira abertura.
 
 ### Name, safety and data
-- The app is now called Redmark. Settings from the test versions ("PoE2 Addon") are copied on first
+- The app is now called Overgrim. Settings from the test versions ("PoE2 Addon") are copied on first
   launch; the old folder is left alone.
 - The app's internal server only answers the app itself: websites open in a browser can no longer read
   settings or send commands to it.

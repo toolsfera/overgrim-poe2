@@ -15,7 +15,7 @@
       <input
         v-model.trim="outputFolder"
         class="block w-full rounded bg-gray-900 px-1 font-sans"
-        placeholder="...?/AppData/Roaming/Redmark/apt-data/csv-data"
+        placeholder="...?/AppData/Roaming/Overgrim/apt-data/csv-data"
       />
     </div>
     <profile-settings selected-profile="chaos" :profiles="profiles" />

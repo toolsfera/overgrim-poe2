@@ -144,7 +144,7 @@ function downloadFilter() {
   );
   const link = document.createElement("a");
   link.href = url;
-  link.download = "redmark-crafting-bases.filter";
+  link.download = "overgrim-crafting-bases.filter";
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

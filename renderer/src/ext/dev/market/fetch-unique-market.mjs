@@ -42,7 +42,7 @@ function arg(name, fallback) {
 
 function userAgent() {
   const contact = process.env.NINJA_UA_CONTACT?.trim();
-  return contact ? `redmark-snapshot/1 (${contact})` : "redmark-snapshot/1";
+  return contact ? `overgrim-snapshot/1 (${contact})` : "overgrim-snapshot/1";
 }
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));

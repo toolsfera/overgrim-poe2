@@ -1,12 +1,12 @@
 # [ext] Identidade própria (build/ext-brand/brand.json): não instala por cima do EE2
 # nem divide userData/config com ele; o updater busca as releases deste repo.
-appId: "com.toolsfera.redmark.poe2"
-productName: "Redmark"
-copyright: "Copyright (c) 2026 Redmark contributors. GPL-3.0-or-later. Based on Exiled Exchange 2 and Awakened PoE Trade (MIT)."
+appId: "com.toolsfera.overgrim.poe2"
+productName: "Overgrim"
+copyright: "Copyright (c) 2026 Overgrim contributors. GPL-3.0-or-later. Based on Exiled Exchange 2 and Awakened PoE Trade (MIT)."
 publish:
   - provider: "github"
     owner: "toolsfera"
-    repo: "redmark-poe2"
+    repo: "overgrim-poe2"
 npmRebuild: false
 toolsets:
   appimage: 1.0.3
@@ -28,13 +28,13 @@ extraFiles:
 extraMetadata:
   main: "main.js"
   # [ext] nome do pacote empacotado; o productName define a pasta de userData.
-  name: "redmark-poe2"
-  productName: "Redmark"
+  name: "overgrim-poe2"
+  productName: "Overgrim"
 nsis:
   oneClick: false
   allowToChangeInstallationDirectory: true
   # [ext] instalador com a arte do addon (gerada por build/ext-brand/generate.mjs).
-  artifactName: "Redmark-PoE2-Setup-${version}.${ext}"
+  artifactName: "Overgrim-PoE2-Setup-${version}.${ext}"
   installerIcon: "build/icons/icon.ico"
   uninstallerIcon: "build/icons/icon.ico"
   installerSidebar: "build/ext-brand/installer-sidebar.bmp"
@@ -42,7 +42,7 @@ nsis:
   installerHeader: "build/ext-brand/installer-header.bmp"
 portable:
   # [ext]
-  artifactName: "Redmark-PoE2-Portable-${version}.${ext}"
+  artifactName: "Overgrim-PoE2-Portable-${version}.${ext}"
 # [ext] só os idiomas que a interface oferece (o Electron traz ~55, ~46 MB)
 electronLanguages:
   ["en-US", "pt-BR", "ru", "zh-TW", "ko", "ja", "de", "es", "fr", "th"]

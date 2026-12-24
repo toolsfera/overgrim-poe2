@@ -129,7 +129,7 @@ export function protectMarketItems(
       const protectedBlock: FilterBlock = {
         ...original,
         key: `ec-market|${block.key}`,
-        headerRest: " # Redmark: always show",
+        headerRest: " # Overgrim: always show",
         lines: [
           ...block.lines
             .filter((l) => block.commented || !l.commented)

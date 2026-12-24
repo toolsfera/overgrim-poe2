@@ -81,8 +81,8 @@ export function releaseNotes(
 
 | File / Arquivo | |
 | --- | --- |
-| \`Redmark-PoE2-Setup-${version}.exe\` | Installs and updates itself. **Most people want this one.** / Instala e se atualiza sozinho. **É o da maioria.** |
-| \`Redmark-PoE2-Portable-${version}.exe\` | Runs without installing. / Abre sem instalar. |
+| \`Overgrim-PoE2-Setup-${version}.exe\` | Installs and updates itself. **Most people want this one.** / Instala e se atualiza sozinho. **É o da maioria.** |
+| \`Overgrim-PoE2-Portable-${version}.exe\` | Runs without installing. / Abre sem instalar. |
 
 Already installed? The app updates itself. The other files are for that update and for checking the download.
 Já tem instalado? O app se atualiza sozinho. Os outros arquivos servem para essa atualização e para conferir.`,

@@ -63,7 +63,7 @@ function sidebarHtml() {
   </style>
   <div class="frame"></div>
   <div class="emblem">${emblem("full")}</div>
-  <div class="name">Redmark</div><div class="sub">PATH OF EXILE 2</div><div class="rule"></div>`;
+  <div class="name">Overgrim</div><div class="sub">PATH OF EXILE 2</div><div class="rule"></div>`;
 }
 
 function headerHtml() {
@@ -76,7 +76,7 @@ function headerHtml() {
   .sub { position:absolute; left:59px; top:33px; color:${C.red}; font-size:8px; letter-spacing:1px; }
   </style>
   <div class="emblem">${emblem("small")}</div>
-  <div class="name">Redmark</div><div class="sub">PATH OF EXILE 2</div><div class="line"></div>`;
+  <div class="name">Overgrim</div><div class="sub">PATH OF EXILE 2</div><div class="line"></div>`;
 }
 
 /** PNG RGBA de um HTML numa área exata, com fundo transparente. */

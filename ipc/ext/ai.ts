@@ -11,7 +11,7 @@ export const AI_RUN_ROUTE = "/ext-api/ai/run";
  * Cabeçalho obrigatório nas rotas do addon. Um site aberto no navegador não consegue
  * enviá-lo para 127.0.0.1 sem um preflight de CORS, que o servidor nunca aprova.
  */
-export const EXT_CLIENT_HEADER = "x-redmark-client";
+export const EXT_CLIENT_HEADER = "x-overgrim-client";
 
 /** Tamanho máximo do pedido, em caracteres. */
 export const AI_MAX_PROMPT_CHARS = 64_000;

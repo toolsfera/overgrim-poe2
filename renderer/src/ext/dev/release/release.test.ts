@@ -36,12 +36,12 @@ describe("notas da release", () => {
     const notes = releaseNotes(
       closeOpenSection(CHANGELOG, "0.2.0"),
       "0.2.0",
-      `${HASH} *Redmark-PoE2-Setup-0.2.0.exe\n`,
+      `${HASH} *Overgrim-PoE2-Setup-0.2.0.exe\n`,
     );
     expect(notes).toMatch(/^Resumo da nova\.\n\n### Preço/);
     expect(notes).not.toContain("A primeira.");
-    expect(notes).toContain("Redmark-PoE2-Portable-0.2.0.exe");
-    expect(notes).toContain(`\`Redmark-PoE2-Setup-0.2.0.exe\`: \`${HASH}\``);
+    expect(notes).toContain("Overgrim-PoE2-Portable-0.2.0.exe");
+    expect(notes).toContain(`\`Overgrim-PoE2-Setup-0.2.0.exe\`: \`${HASH}\``);
     expect(notes).not.toContain("virustotal.com");
   });
 

@@ -127,7 +127,7 @@ async function fromNetworkOrCache(
     if (!fresh || !sha) {
       const res = await timedFetch(deps, COMMIT_URL, {
         "Accept": "application/vnd.github+json",
-        "User-Agent": "redmark",
+        "User-Agent": "overgrim",
       });
       const json = (await res.json()) as { sha?: unknown };
       if (typeof json.sha !== "string" || !/^[0-9a-f]{7,64}$/i.test(json.sha))
@@ -141,7 +141,7 @@ async function fromNetworkOrCache(
       return { text: cached, sha, origin: "cache", style };
     }
     const res = await timedFetch(deps, fileUrl(sha, style), {
-      "User-Agent": "redmark",
+      "User-Agent": "overgrim",
     });
     const text = await res.text();
     if (!looksLikeFilter(text)) throw new Error("invalid filter");

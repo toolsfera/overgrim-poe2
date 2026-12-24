@@ -1,6 +1,6 @@
 ---
 name: lancar-versao
-description: Prepara e monta uma versão nova do Redmark no GitHub, com instalador, portátil e notas. Use quando pedirem para lançar, publicar ou preparar uma versão ou release do app.
+description: Prepara e monta uma versão nova do Overgrim no GitHub, com instalador, portátil e notas. Use quando pedirem para lançar, publicar ou preparar uma versão ou release do app.
 ---
 
 O passo a passo é o de `DEVELOPING.md`, "How to release a version". Siga na ordem:

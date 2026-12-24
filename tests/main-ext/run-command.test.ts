@@ -67,7 +67,7 @@ describe("runCommand", () => {
 
   it("programa inexistente vira spawn-failed", async () => {
     const result = await runCommand({
-      command: "programa-que-nao-existe-redmark",
+      command: "programa-que-nao-existe-overgrim",
       args: [],
       input: "x",
       timeoutMs: 5000,

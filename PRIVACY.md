@@ -2,16 +2,16 @@
 
 [Em português](./PRIVACY.pt-BR.md)
 
-Redmark has no telemetry, no account and no server of its own. We receive nothing about you or how you
+Overgrim has no telemetry, no account and no server of its own. We receive nothing about you or how you
 use the app.
 
 ## What stays on your computer
 
-- Settings, saved searches and window layout: `%APPDATA%\Redmark`. Uninstalling keeps this folder;
+- Settings, saved searches and window layout: `%APPDATA%\Overgrim`. Uninstalling keeps this folder;
   delete it to erase everything.
 - The game log (`Client.txt`), read only if you turn it on, to know your area and level.
 - Path of Building files, read to analyse your build. The app never writes to that folder.
-- The app's own log: one file per day, for 3 days, in `%APPDATA%\Redmark\apt-data\logs`. It never records what
+- The app's own log: one file per day, for 3 days, in `%APPDATA%\Overgrim\apt-data\logs`. It never records what
   you type.
 - The loot filter, written to the game's own folder when you save it.
 - The clipboard, read when you press an item hotkey. The app uses it only if it is item text from the game.

@@ -1,9 +1,9 @@
 # AI policy
 
-This file replaces the one from Exiled Exchange 2, which does not accept AI-made code. Redmark does,
+This file replaces the one from Exiled Exchange 2, which does not accept AI-made code. Overgrim does,
 with the rules below.
 
-- **Code**: most of what Redmark adds was written with AI assistance (Claude Code), reviewed by the
+- **Code**: most of what Overgrim adds was written with AI assistance (Claude Code), reviewed by the
   maintainer and covered by tests.
 - **Art and sounds**: generated with AI models. See [NOTICE.md](./NOTICE.md).
 - **Contributions**: AI-assisted pull requests are welcome if you have read, understood and tested what

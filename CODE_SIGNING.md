@@ -10,14 +10,14 @@ below.
 1. **Hash.** Compare the result with `SHA256SUMS.txt` in the same release:
 
    ```powershell
-   Get-FileHash .\Redmark-PoE2-Setup-x.y.z.exe
+   Get-FileHash .\Overgrim-PoE2-Setup-x.y.z.exe
    ```
 
 2. **Origin.** Proves the file was built by this repository's workflow from a public commit. Needs the
    [GitHub CLI](https://cli.github.com):
 
    ```powershell
-   gh attestation verify .\Redmark-PoE2-Setup-x.y.z.exe --repo toolsfera/redmark-poe2
+   gh attestation verify .\Overgrim-PoE2-Setup-x.y.z.exe --repo toolsfera/overgrim-poe2
    ```
 
 ## How a release is made

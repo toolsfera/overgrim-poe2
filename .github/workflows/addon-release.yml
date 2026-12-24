@@ -1,4 +1,4 @@
-# Monta uma versão do Redmark: Actions > Addon Release > Run workflow.
+# Monta uma versão do Overgrim: Actions > Addon Release > Run workflow.
 #
 # Sai um rascunho de release com o instalador, o portátil, os hashes e as notas do CHANGELOG. Só quem
 # mantém o projeto vê. Conferiu? "Publish release": a tag nasce ali, e o app instalado se atualiza.
@@ -78,19 +78,19 @@ jobs:
       - name: Checksums
         working-directory: ./main/dist
         shell: bash
-        run: sha256sum Redmark-PoE2-*.exe | tee SHA256SUMS.txt
+        run: sha256sum Overgrim-PoE2-*.exe | tee SHA256SUMS.txt
       # Prova que os arquivos saíram deste workflow. O GitHub só oferece em repositório público.
       - name: Attest
         if: ${{ !github.event.repository.private }}
         uses: actions/attest-build-provenance@v4
         with:
-          subject-path: ./main/dist/Redmark-PoE2-*.exe
+          subject-path: ./main/dist/Overgrim-PoE2-*.exe
       - uses: actions/upload-artifact@v7
         with:
           name: windows-installer
           path: |
-            ./main/dist/Redmark-PoE2-*.exe
-            ./main/dist/Redmark-PoE2-*.exe.blockmap
+            ./main/dist/Overgrim-PoE2-*.exe
+            ./main/dist/Overgrim-PoE2-*.exe.blockmap
             ./main/dist/latest.yml
             ./main/dist/SHA256SUMS.txt
           retention-days: 14
@@ -103,8 +103,8 @@ jobs:
             gh release delete "v$version" --yes
           fi
           cd main/dist
-          gh release create "v$version" --draft --target "$GITHUB_SHA" --title "Redmark $version" \
-            --notes-file ../../notes.md Redmark-PoE2-*.exe Redmark-PoE2-*.exe.blockmap latest.yml SHA256SUMS.txt
+          gh release create "v$version" --draft --target "$GITHUB_SHA" --title "Overgrim $version" \
+            --notes-file ../../notes.md Overgrim-PoE2-*.exe Overgrim-PoE2-*.exe.blockmap latest.yml SHA256SUMS.txt
         env:
           GH_TOKEN: ${{ github.token }}
       - name: VirusTotal
@@ -113,7 +113,7 @@ jobs:
         working-directory: ./main/dist
         shell: bash
         run: |
-          for file in Redmark-PoE2-*.exe; do
+          for file in Overgrim-PoE2-*.exe; do
             url=$(curl -sf -H "x-apikey: $VT_KEY" https://www.virustotal.com/api/v3/files/upload_url | jq -r .data)
             curl -sf -H "x-apikey: $VT_KEY" -F "file=@$file" "$url" > /dev/null && echo "enviado: $file"
           done

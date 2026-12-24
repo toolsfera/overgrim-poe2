@@ -182,7 +182,7 @@ function makeSounds() {
 }
 
 describe("sons próprios", () => {
-  const target = () => path.join(tmp, "My Games", "Path of Exile 2", "Redmark");
+  const target = () => path.join(tmp, "My Games", "Path of Exile 2", "Overgrim");
 
   it("copia só ec-NN.mp3, top-*.mp3 e cat-*.mp3, e só o que mudou", async () => {
     makeSounds();
@@ -208,7 +208,7 @@ describe("sons próprios", () => {
     expect(await syncLootFilterSounds(tmp, [source])).toBe(1);
     expect(
       fs.readFileSync(
-        path.join(lootFilterFolder(tmp), "Redmark", "ec-01.mp3"),
+        path.join(lootFilterFolder(tmp), "Overgrim", "ec-01.mp3"),
         "utf8",
       ),
     ).toBe("BBBB");
@@ -220,7 +220,7 @@ describe("sons próprios", () => {
   });
 
   it("reconhece o filtro que usa os sons", () => {
-    expect(usesCustomSounds('\tCustomAlertSound "Redmark/ec-02.mp3" 300')).toBe(
+    expect(usesCustomSounds('\tCustomAlertSound "Overgrim/ec-02.mp3" 300')).toBe(
       true,
     );
     expect(usesCustomSounds("\tPlayAlertSound 2 300")).toBe(false);
@@ -289,7 +289,7 @@ describe("rotas HTTP", () => {
         body: JSON.stringify({ name: "abc", content }),
       }).then((r) => r.json());
     expect((await post(FILTER)).soundsCopied).toBeUndefined();
-    const withSound = `${FILTER}\tCustomAlertSound "Redmark/ec-01.mp3" 300\n`;
+    const withSound = `${FILTER}\tCustomAlertSound "Overgrim/ec-01.mp3" 300\n`;
     expect((await post(withSound)).soundsCopied).toBe(2);
     expect((await post(withSound)).soundsCopied).toBe(0);
   });

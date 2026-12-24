@@ -38,7 +38,7 @@ Todo código novo fica em pastas `ext/` **dentro** das árvores do upstream. Ass
 e os testes do upstream já enxergam o código, sem precisar mudar nenhuma configuração dele.
 
 ```
-redmark-poe2/
+overgrim-poe2/
 ├── main/src/ext/                     # Código novo do processo principal (arquivos, processos)
 │   ├── http/                         #   rotas /ext-api/ no servidor do EE2 + guarda de origem
 │   ├── ai-command/                   #   executa o comando de IA configurado (stdin/stdout, timeout, sem shell)
@@ -112,7 +112,7 @@ Lista completa do que tocamos fora de `ext/`. Cada um é marcado com `// [ext]` 
 | `renderer/src/web/background/Leagues.ts` | Liga padrão escolhida pelo nome (`ext/core/league/current-league.ts`), não pela posição na lista |
 | `renderer/src/web/overlay/OverlayWindow.vue` | Monta `ext/ui/lookup/ExtOverlayHooks.ts` (sem tela), que abre a "Procurar tudo" no atalho |
 | `renderer/src/web/overlay/widget-registry.ts` | Registra os widgets do build checker (`ext-build-checker`), do ranking de únicos (`ext-unique-ranking`), de essências (`ext-essences`), de presságios (`ext-omens`) de runas, núcleos e ídolos (`ext-augments`) o gerador de busca do jogo (`ext-game-search`) mods por base (`ext-mods-by-base`), bases (`ext-bases`), gemas (`ext-gems`), campanha (`ext-campaign`), campanha ao vivo (`ext-campaign-now`), história (`ext-lore`), a busca geral (`ext-lookup`) e o filtro de loot (`ext-loot-filter`); todos aparecem no menu de widgets |
-| `main/src/server.ts` | `addExtRoutes` (rotas `/ext-api/`) com a janela de login do trade (`openTradeLogin`), o motor do PoB (`PobEngine`) e exclusão desse prefixo do servidor de arquivos estáticos; cache do filtro de loot em `userData/apt-data/loot-filter`; pastas dos sons próprios do filtro (`ext-data/loot-filter/sounds`), copiados para `Redmark/` ao gravar |
+| `main/src/server.ts` | `addExtRoutes` (rotas `/ext-api/`) com a janela de login do trade (`openTradeLogin`), o motor do PoB (`PobEngine`) e exclusão desse prefixo do servidor de arquivos estáticos; cache do filtro de loot em `userData/apt-data/loot-filter`; pastas dos sons próprios do filtro (`ext-data/loot-filter/sounds`), copiados para `Overgrim/` ao gravar |
 | `main/src/server.ts`, `renderer/src/ext/ui/dock/ExtDock.vue` | Avisos do projeto (`AppNoticeStore`): escritos no painel do site, publicados na branch `status` por `project-status.yml` e lidos do GitHub, como os dados do jogo |
 | `main/src/RemoteLogger.ts`, `main/src/main.ts`, `renderer/src/main.ts`, `web/settings/about.vue` | Log em arquivo por dia, erro de tela no log e "Fale com a gente" (`main/src/ext/feedback`, `ui/feedback`). O endereço do site é `FEEDBACK_URL`, em `ipc/ext/feedback.ts`; com `null` o botão some. Para testar em dev: `FEEDBACK_DEV_URL` |
 | `renderer/vite.config.mts` | Proxy de `/ext-api` para o main no modo dev; plugins da aba Desenvolvedor (`ext/dev/devtools/vite-plugin.ts`) |
@@ -134,7 +134,7 @@ preserva chaves desconhecidas):
 Renderer e main conversam pelas rotas HTTP `/ext-api/` no servidor que o EE2 já tem, e não por
 eventos novos no WebSocket: pedido/resposta fica simples e `ipc/types.ts` não muda. As rotas podem
 executar programas (IA), então só atendem conexões desta máquina, com o cabeçalho
-`x-redmark-client` (um site no navegador precisaria de um preflight de CORS que nunca é
+`x-overgrim-client` (um site no navegador precisaria de um preflight de CORS que nunca é
 aprovado) e `Origin` do próprio app; o comando vem sempre da config salva, nunca da requisição.
 
 Widgets novos do addon usam `instances: "multi"`: o usuário os adiciona pelo menu de widgets do EE2
@@ -587,7 +587,7 @@ Pequenos, cada um compilando e com os testes passando. O título diz o que muda 
   (`installer-sidebar.bmp` 164×314, `installer-header.bmp` 150×57).
 - Instalador: workflow `Addon Release`, que monta e deixa um rascunho de release. Passo a passo em
   `DEVELOPING.md`; notas e versão em `renderer/src/ext/dev/release/release.mjs`.
-- Modo dev: pasta de dados própria, `%APPDATA%\Redmark Dev` (`main/src/ext/user-data.ts`).
+- Modo dev: pasta de dados própria, `%APPDATA%\Overgrim Dev` (`main/src/ext/user-data.ts`).
 
 ## Vitrine 1920×1080
 

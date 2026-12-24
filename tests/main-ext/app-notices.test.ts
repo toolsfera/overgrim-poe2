@@ -57,7 +57,7 @@ describe("contrato dos avisos", () => {
       `${APP_SITE_URL}.exemplo.com`,
       `${APP_REPO_URL}-falso`,
       "javascript:alert(1)",
-      "http://toolsfera.com/poe2/redmark",
+      "http://overgrim.com",
     ];
     for (const url of outside)
       expect(readAppNotices(file(notice({ url })))).toEqual([]);

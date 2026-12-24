@@ -83,7 +83,7 @@ function convertBlock(block: FilterBlock): FilterBlock {
 
 /**
  * Troca os sons do jogo (`PlayAlertSound N V`) pelos sons próprios do app
- * (`CustomAlertSound "Redmark/ec-NN.mp3" V`). No tier S (som 6) e no som 3,
+ * (`CustomAlertSound "Overgrim/ec-NN.mp3" V`). No tier S (som 6) e no som 3,
  * o arquivo depende da categoria do item.
  */
 export function applyCustomSounds(doc: FilterDocument): FilterDocument {

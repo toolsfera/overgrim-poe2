@@ -71,7 +71,7 @@ export function craftingBaseFilter(
     .sort();
   if (!bases.length) return "";
   return [
-    "# Redmark - crafting bases",
+    "# Overgrim - crafting bases",
     "Show",
     `  BaseType == ${bases.map((name) => `"${name}"`).join(" ")}`,
     `  ItemLevel >= ${itemLevel}`,

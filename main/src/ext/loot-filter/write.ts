@@ -98,7 +98,7 @@ async function sameFile(a: string, b: string): Promise<boolean> {
 }
 
 /**
- * Copia os sons próprios (`ec-NN.mp3`, `top-*.mp3`) para `Redmark/`, ao lado do
+ * Copia os sons próprios (`ec-NN.mp3`, `top-*.mp3`) para `Overgrim/`, ao lado do
  * `.filter`. Só copia o que falta ou mudou; devolve quantos copiou.
  */
 export async function syncLootFilterSounds(
