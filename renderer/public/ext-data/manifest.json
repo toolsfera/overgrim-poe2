@@ -1,18 +1,9 @@
 {
  "schema": 1,
- "game": "1.0.0c",
- "export": "1.0.0.5.3",
- "builtAt": "2026-12-23T20:58:47.874Z",
- "changes": [
-  {
-   "pt": "69 únicos que faltavam entraram, e os outros foram conferidos com a 1.0",
-   "en": "69 missing uniques were added, and the others were checked against 1.0"
-  },
-  {
-   "pt": "Duas gemas novas no guia",
-   "en": "Two new gems in the guide"
-  }
- ],
+ "game": "1.0.1",
+ "export": "1.0.1.2.2",
+ "builtAt": "2026-12-24T23:07:52.881Z",
+ "changes": [],
  "files": {
   "about/sources.json": {
    "sha256": "69f87cf7922ecfbd6be281e2b6116d19988a4f1ebcf63efd0907e5d41ac11476",
@@ -23,16 +14,16 @@
    "size": 1423
   },
   "crafting/augments.json": {
-   "sha256": "19606ae5ac44d2704def4082bf7a59bfc90cd62abd753e41df593af1416f952b",
-   "size": 119036
+   "sha256": "4393274cae4a9e7a02506d83cdd77e73bba51b3101ccf28a5bc292f6c5271708",
+   "size": 121174
   },
   "crafting/essences.json": {
    "sha256": "8de22ca1f147bb384e7ffd1800f5cb3e389b7d6a7d24b2873f30f1efaded7bc6",
    "size": 42858
   },
   "crafting/mod-tiers.json": {
-   "sha256": "3e5d0aefe7f1f0aed79a33f238e2a9b0e7207fede3d351c187cbd981540ee7ec",
-   "size": 655398
+   "sha256": "bf45405a19476af9d0be109b0c4a11cdee51b3480f22ca37ddc6ee6d7187aa86",
+   "size": 659392
   },
   "crafting/omens.json": {
    "sha256": "fe1f98dba199000751f8f596b1fc7b46eec349cf925889eec1450a8c057a6d00",
@@ -71,44 +62,44 @@
    "size": 11267
   },
   "reference/bases.json": {
-   "sha256": "b0bd201d772c601f9633320793f74c9c22c3d60bacd5cc85ed9e3dc57b6f6f01",
-   "size": 255662
+   "sha256": "b3057ffb53c7bdb6f096934358bf9239eb4f0c491be35117cbb6dcb1ee45b82c",
+   "size": 257207
   },
   "reference/crafting-bases.json": {
    "sha256": "25bc8f157c08ee9c21fd072526f8ea85a044fd3017eb0923e53867c83dfdb76f",
    "size": 4918
   },
   "reference/gem-descriptions.pt.json": {
-   "sha256": "cbbf186377c06fc0a53a5e415613d6c482e8db68c06ccf6cb10cbc9bacb0b23a",
-   "size": 271656
+   "sha256": "c47e3c5c3e1b7f46fd6277efa1f82303ee49515b3b0233c901dd60ae533790b9",
+   "size": 272910
   },
   "reference/gem-names.json": {
    "sha256": "1dd881af9e20cc020814477f676cb06f22eff17e1c24267846b3392350cb85b2",
    "size": 32038
   },
   "reference/gem-names.pt.json": {
-   "sha256": "dfa7fe0e28979bf4f2ea3bba5093f708c2ad97108d160d30b7a577114f22772a",
-   "size": 14833
+   "sha256": "549dd570d417eddede57267278a9b4e20eb468e906268d0e89927d5817180316",
+   "size": 14356
   },
   "reference/gems.json": {
-   "sha256": "9362c68b2903647b7eae1d8bce6ab8ac2cee6d79fff1f1310cb24a29f6e18d9a",
-   "size": 532386
+   "sha256": "010bdaacfb803fa9ca58bb6b5727fcdf8f58b673927a8ca1780fefc8da1e1207",
+   "size": 534221
   },
   "reference/item-icons.json": {
-   "sha256": "e393d3db1d8c65683ffb2a70012fc7254f278d60b1c06c063f584db41d48e0c1",
-   "size": 121125
+   "sha256": "2c1bbf3685c6f24b31579ed2e67e6acdbfcf0438a114c64f47fb353fc918e831",
+   "size": 121105
   },
   "reference/map-names.json": {
-   "sha256": "5ca69dceb2323768c5070ddce05e21456642661cee35a7df84fb43e645da6801",
-   "size": 13687
+   "sha256": "27401e303bae442db4de63c270c5236e8495f6401f9889858c1c52e3c799348e",
+   "size": 13673
   },
   "reference/passives.json": {
-   "sha256": "9a0abdeb399ae9b2ade9ab484fbedfd4b1b119cb75211b9a223e27d73cf94698",
-   "size": 324054
+   "sha256": "e421b2dd2356617f3d8a15534e0fd3460dd3d3612676ac4af84b45bfa5babbcb",
+   "size": 325240
   },
   "reference/unique-mods.json": {
-   "sha256": "5d9cb7d17274b11538d3b28b043558792587da6cfe0f1a577fdebd8eb994794f",
-   "size": 208421
+   "sha256": "27d36c3a5886babc3879c7a77e8fd483dd24365a7a421e027cb90781b773c442",
+   "size": 208502
   },
   "search/blocks.json": {
    "sha256": "d793a574c7e9f1d76439078d20d8d40a4bed99ce32d9f98e63efd7e24dab238c",
