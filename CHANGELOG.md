@@ -5,8 +5,6 @@ All notable changes to Overgrim. The base app changes are in the
 
 ## Unreleased
 
-- New skin **Overgrim**: cold steel, crimson cloth and an ember slit, the same look as the site.
-
 ## 0.1.0
 
 First public version, built on Exiled Exchange 2 1.0.104.
@@ -14,6 +12,7 @@ First public version, built on Exiled Exchange 2 1.0.104.
 - **Price check** that also says if the item fits your build and what to do with it.
 - **Build checker**: compares your Path of Building with a guide and says what to replace first.
 - **Loot filter**, **endgame** and **league** guides, game search, runes, gems, campaign and more.
+- **Skins** for the windows, including the new **Overgrim**: cold steel, crimson cloth and an ember slit.
 - English and Portuguese, with a tour on the first launch.
 
 **Em português:** primeira versão pública. Price check que diz se o item serve na sua build, verificador
