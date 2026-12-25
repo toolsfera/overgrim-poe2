@@ -1,0 +1,33 @@
+{
+  "title": {
+    "pt": "Primeira versão pública",
+    "en": "First public version"
+  },
+  "changes": [
+    {
+      "type": "added",
+      "pt": "Preço do item com a resposta: equipar, vender ou continuar o craft",
+      "en": "Item price with an answer: equip, sell or keep crafting"
+    },
+    {
+      "type": "added",
+      "pt": "Comparação do seu Path of Building com um guia, e o que trocar primeiro",
+      "en": "Your Path of Building against a guide, and what to replace first"
+    },
+    {
+      "type": "added",
+      "pt": "Filtro de loot ajustado à sua build",
+      "en": "Loot filter tuned to your build"
+    },
+    {
+      "type": "added",
+      "pt": "Guias de campanha, endgame, craft, gemas e bases",
+      "en": "Campaign, endgame, crafting, gem and base guides"
+    },
+    {
+      "type": "added",
+      "pt": "Skins para as janelas e tour na primeira abertura",
+      "en": "Window skins and a tour on the first launch"
+    }
+  ]
+}

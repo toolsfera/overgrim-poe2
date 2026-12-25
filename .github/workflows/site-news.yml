@@ -1,0 +1,53 @@
+# Conta ao site o que mudou, para a página de atualizações: quando uma versão do app é publicada e quando
+# saem dados novos do jogo. O envelope é assinado com NEWS_SECRET, o mesmo CHANGELOG_SECRET do site. Sem o
+# segredo nada é enviado. Rodar de novo não duplica: o site reconhece o checksum.
+name: Site News
+
+on:
+  release:
+    types: [published]
+  workflow_run:
+    workflows: ["Addon Data"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: "O que reenviar"
+        type: choice
+        options: [data, app]
+        default: data
+
+concurrency: site-news
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Send
+        run: |
+          if [[ "$EVENT" == release || "$KIND" == app ]]; then
+            version="$(node -p "require('./main/package.json').version")"
+            date="$(gh release view "v$version" --json publishedAt --jq .publishedAt)"
+            node renderer/src/ext/dev/release/news.mjs app "$date"
+          else
+            node renderer/src/ext/dev/release/news.mjs data
+          fi
+        env:
+          EVENT: ${{ github.event_name }}
+          KIND: ${{ inputs.kind }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NEWS_SECRET: ${{ secrets.NEWS_SECRET }}
+          # Opcional: outro endereço (variável do repositório).
+          NEWS_URL: ${{ vars.NEWS_URL }}

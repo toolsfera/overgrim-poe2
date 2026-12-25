@@ -9,6 +9,8 @@ O passo a passo é o de `DEVELOPING.md`, "How to release a version". Siga na ord
 2. Leia o que está em "Unreleased" no `CHANGELOG.md` e compare com os commits desde a última versão.
    Complete o que faltar, em inglês, do ponto de vista de quem joga. Comece com um resumo curto e uma
    linha em português.
+   Escreva o principal em `renderer/src/ext/dev/release/news/next.json`, em pt e en: até 8 linhas curtas, o que a
+   pessoa ganhou e não como foi feito. É o que aparece na página de atualizações do site.
 3. Sugira o número: o do meio sobe com novidade (0.2.0), o último só com correção (0.1.1).
 4. Rode o `prepare` e faça o commit.
 5. Peça a confirmação da pessoa antes do push e de rodar o Addon Release.

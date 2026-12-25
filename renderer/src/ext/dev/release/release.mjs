@@ -3,13 +3,14 @@
  * Prepara uma versão e escreve as notas dela. O passo a passo está em DEVELOPING.md.
  *
  *   node renderer/src/ext/dev/release/release.mjs prepare 0.2.0
- *     sobe a versão em main/package.json e fecha o "Unreleased" do CHANGELOG com ela
+ *     sobe a versão em main/package.json e fecha com ela o "Unreleased" do CHANGELOG e o news/next.json
  *   node renderer/src/ext/dev/release/release.mjs notes [arquivo com os hashes]
  *     as notas da versão atual, em Markdown (é o addon-release.yml que usa)
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { closeNews } from "./news.mjs";
 
 const REPO = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -110,6 +111,7 @@ function prepare(/** @type {string} */ version) {
   if (version !== now && !isNewer(version, now))
     throw new Error(`A versão atual é ${now}: a nova precisa ser maior.`);
   const changelog = closeOpenSection(read(CHANGELOG), version);
+  const nameNews = closeNews(version);
   for (const file of [PACKAGE, LOCK]) {
     const json = JSON.parse(read(file));
     json.version = version;
@@ -117,6 +119,7 @@ function prepare(/** @type {string} */ version) {
     fs.writeFileSync(file, `${JSON.stringify(json, null, 2)}\n`);
   }
   fs.writeFileSync(CHANGELOG, changelog);
+  nameNews();
   console.log(
     `Versão ${version} pronta. Confira o CHANGELOG, faça o commit e o push, e rode o Addon Release no GitHub.`,
   );
