@@ -1,6 +1,6 @@
 {
- "patch": "1.0.0c",
- "reviewedAt": "2026-12-23",
+ "patch": "1.0.1",
+ "reviewedAt": "2026-12-24",
  "sources": [
   "repoe",
   "poe2db",
@@ -872,8 +872,8 @@
      "pt": "Vença a batalha do *Vilarejo Sitiado*."
     },
     {
-     "en": "Beat *Rathmire*, *Lazarin* and *Morukoa* castles, in any order, and then the three warlords.",
-     "pt": "Vença os castelos *Rathmire*, *Lazarin* e *Morukoa*, em qualquer ordem, e depois os três senhores da guerra."
+     "en": "Beat *Rathmire*, *Lazarin* and *Morukoa* castles, in any order, and then the three warlords, who only come in tier 15 or higher maps.",
+     "pt": "Vença os castelos *Rathmire*, *Lazarin* e *Morukoa*, em qualquer ordem, e depois os três senhores da guerra, que só vêm em mapa de tier 15 ou mais."
     },
     {
      "en": "With the three keys, open the vault and free the prisoner.",

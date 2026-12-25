@@ -1,6 +1,6 @@
 {
   "note": "Fontes de onde o addon tira dados e regras. Revise a cada patch do jogo e atualize reviewedAt.",
-  "reviewedAt": "2026-12-23",
+  "reviewedAt": "2026-12-24",
   "sources": [
     {
       "id": "official",

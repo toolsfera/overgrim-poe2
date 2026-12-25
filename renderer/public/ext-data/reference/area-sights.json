@@ -1,7 +1,7 @@
 {
  "source": {
   "from": "poe2db (páginas de área); dados do jogo © Grinding Gear Games",
-  "generatedAt": "2026-12-22T16:47:02.958Z"
+  "generatedAt": "2026-12-24T23:17:31.681Z"
  },
  "areas": {
   "G1_town": {
@@ -637,10 +637,10 @@
      "kind": "rare",
      "name": {
       "en": "Rashida, the Punisher",
-      "pt": "Rashida, a Justiceira"
+      "pt": "Rashida, o Castigador"
      },
      "hint": {
-      "en": "massive creatures cower beneath her whip...",
+      "en": "massive creatures cower beneath his whip...",
       "pt": "Criaturas imensas se encolhem sob o seu chicote..."
      },
      "speakers": [
@@ -1492,7 +1492,7 @@
      },
      "hint": {
       "en": "locked away, undying, for his horrific crimes...",
-      "pt": "Trancafiado, imortal; por seus crimes horrendos..."
+      "pt": "Trancafiado para sempre por seus crimes horrendos..."
      },
      "reward": "G3_6_1:Blackjaw",
      "speakers": [
@@ -2285,7 +2285,7 @@
      },
      "lastWords": [
       "Ahhh! Okay, okay. Yama sees you. You are worthy.",
-      "Ahhh! Tá, tá. Yama te reconhece. Você tem valor."
+      "Ahhh! Tá, tá. Yama te vê. Você tem valor."
      ]
     },
     {
@@ -2304,7 +2304,7 @@
   "G4_5_2": {
    "name": {
     "en": "Solitary Confinement",
-    "pt": "Confinamento Solitário"
+    "pt": "Solitária"
    },
    "sights": [
     {
@@ -2627,7 +2627,7 @@
      },
      "hint": {
       "en": "left here for unknown years...",
-      "pt": "Deixado aqui por anos a fio..."
+      "pt": "Deixados aqui por anos a fio..."
      }
     },
     {
@@ -3086,7 +3086,7 @@
   "G5_13": {
    "name": {
     "en": "Cradle of the Nine",
-    "pt": "Cradle of the Nine"
+    "pt": "Berço dos Nove"
    },
    "sights": [
     {

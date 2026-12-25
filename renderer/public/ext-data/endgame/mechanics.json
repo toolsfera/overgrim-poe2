@@ -1,6 +1,6 @@
 {
- "patch": "1.0.0c",
- "reviewedAt": "2026-12-23",
+ "patch": "1.0.1",
+ "reviewedAt": "2026-12-24",
  "sources": [
   "repoe",
   "poe2db",
@@ -21,7 +21,7 @@
    "steps": [
     {
      "en": "In each area, kill the guards of the Supplies cache and loot it. Battles do not start without Supplies.",
-     "pt": "Em cada área, mate os guardas do baú de Supplies e pegue tudo. Sem Supplies a batalha não começa."
+     "pt": "Em cada área, mate os guardas do baú de Mantimentos e pegue tudo. Sem Mantimentos a batalha não começa."
     },
     {
      "en": "Talk to Varric in town to hire troops with gold and open the battle.",
@@ -42,8 +42,8 @@
    ],
    "care": [
     {
-     "en": "Troops that die leave your army. Winning with too many losses is expensive.",
-     "pt": "Tropa que morre sai do seu exército. Vencer gastando tropa demais sai caro."
+     "en": "Troops that die leave your army. Winning with too many losses is expensive. If the whole army dies, use the button to retry the battle with everyone.",
+     "pt": "Tropa que morre sai do seu exército. Vencer gastando tropa demais sai caro. Se o exército todo morrer, use o botão para repetir a batalha com todos."
     },
     {
      "en": "An item with a fractured modifier cannot take Forgemarks. Mark everything you want to change before reforging.",

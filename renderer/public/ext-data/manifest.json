@@ -1,21 +1,29 @@
 {
  "schema": 1,
- "game": "1.0.0c",
- "export": "1.0.0.5.3",
- "builtAt": "2026-12-23T20:58:47.874Z",
+ "game": "1.0.1",
+ "export": "1.0.1.2.2",
+ "builtAt": "2026-12-24T23:18:21.097Z",
  "changes": [
   {
-   "pt": "69 únicos que faltavam entraram, e os outros foram conferidos com a 1.0",
-   "en": "69 missing uniques were added, and the others were checked against 1.0"
+   "pt": "Anéis e amuletos: novos tiers de dano",
+   "en": "Rings and amulets: new damage tiers"
   },
   {
-   "pt": "Duas gemas novas no guia",
-   "en": "Two new gems in the guide"
+   "pt": "Novos itens: Ídolo do Morcego e amuletos enriquecidos",
+   "en": "New items: Bat Idol and enriched amulets"
+  },
+  {
+   "pt": "Gemas de armadilha e veneno revistas, com duas novas",
+   "en": "Trap and poison gems reviewed, with two new ones"
+  },
+  {
+   "pt": "Árvore de passivas atualizada",
+   "en": "Passive tree updated"
   }
  ],
  "files": {
   "about/sources.json": {
-   "sha256": "69f87cf7922ecfbd6be281e2b6116d19988a4f1ebcf63efd0907e5d41ac11476",
+   "sha256": "78e9de70ff064a1b464c3913dbcc35c9b09eb0191cc511ad6791216c37bee7be",
    "size": 5184
   },
   "build-checker/rules.json": {
@@ -23,16 +31,16 @@
    "size": 1423
   },
   "crafting/augments.json": {
-   "sha256": "19606ae5ac44d2704def4082bf7a59bfc90cd62abd753e41df593af1416f952b",
-   "size": 119036
+   "sha256": "b8a16441fde303b699cb527a59ad7f9d0219819d542340414f2b4f5366d66e3d",
+   "size": 119508
   },
   "crafting/essences.json": {
    "sha256": "8de22ca1f147bb384e7ffd1800f5cb3e389b7d6a7d24b2873f30f1efaded7bc6",
    "size": 42858
   },
   "crafting/mod-tiers.json": {
-   "sha256": "3e5d0aefe7f1f0aed79a33f238e2a9b0e7207fede3d351c187cbd981540ee7ec",
-   "size": 655398
+   "sha256": "8a50db6408c2f83826b56074bbbc54689dc63f3cbc2ef0ab654c4e7d3ae1862e",
+   "size": 658514
   },
   "crafting/omens.json": {
    "sha256": "fe1f98dba199000751f8f596b1fc7b46eec349cf925889eec1450a8c057a6d00",
@@ -43,12 +51,12 @@
    "size": 12685
   },
   "endgame/endgame.json": {
-   "sha256": "845cf3b5115d1c0f8dbe43876c8823f8615df169a80176e5004acce379749241",
-   "size": 32126
+   "sha256": "6725661acdd089c7876d2f192f959e531342263eccf9072a5c2d4fd46ac2186d",
+   "size": 32207
   },
   "endgame/mechanics.json": {
-   "sha256": "0ac7301f8c8452b6dc15efaaff2586aed60904c14afdf625035bfd997d101e68",
-   "size": 26948
+   "sha256": "9b0c5783b184857fd758841d62877f61f6f0f664b2798fd0682eb91704e22c34",
+   "size": 27102
   },
   "lore/lore.json": {
    "sha256": "a0c972a5a534022d457fd7b515bed7ce934ae44758ea24953bc3a53e6699b2ac",
@@ -63,52 +71,52 @@
    "size": 3676
   },
   "reference/area-sights.json": {
-   "sha256": "99324d759344583ff1ef9cd4eff549bc22eb79744b5cb4b4913720f5b948cdaa",
-   "size": 85919
+   "sha256": "1794582ad11e894bd39b1e5f172d12c9b3334797226b62b1cdcecae1ba0f0f64",
+   "size": 85900
   },
   "reference/areas.json": {
    "sha256": "576490a996d3e0fd3d3c4701af37847d8c7646d1fc13719e68880a3896ef05bb",
    "size": 11267
   },
   "reference/bases.json": {
-   "sha256": "b0bd201d772c601f9633320793f74c9c22c3d60bacd5cc85ed9e3dc57b6f6f01",
-   "size": 255662
+   "sha256": "533b43045a8cf7554d6da33848e45b7e49a3ea030d962a6e60e07154d583ead4",
+   "size": 257169
   },
   "reference/crafting-bases.json": {
    "sha256": "25bc8f157c08ee9c21fd072526f8ea85a044fd3017eb0923e53867c83dfdb76f",
    "size": 4918
   },
   "reference/gem-descriptions.pt.json": {
-   "sha256": "cbbf186377c06fc0a53a5e415613d6c482e8db68c06ccf6cb10cbc9bacb0b23a",
-   "size": 271656
+   "sha256": "c47e3c5c3e1b7f46fd6277efa1f82303ee49515b3b0233c901dd60ae533790b9",
+   "size": 272910
   },
   "reference/gem-names.json": {
    "sha256": "1dd881af9e20cc020814477f676cb06f22eff17e1c24267846b3392350cb85b2",
    "size": 32038
   },
   "reference/gem-names.pt.json": {
-   "sha256": "dfa7fe0e28979bf4f2ea3bba5093f708c2ad97108d160d30b7a577114f22772a",
-   "size": 14833
+   "sha256": "549dd570d417eddede57267278a9b4e20eb468e906268d0e89927d5817180316",
+   "size": 14356
   },
   "reference/gems.json": {
-   "sha256": "9362c68b2903647b7eae1d8bce6ab8ac2cee6d79fff1f1310cb24a29f6e18d9a",
-   "size": 532386
+   "sha256": "8905e7c5c5836bc014624be01a55622c06c2ddbe4024683b13bae8afd5419fc3",
+   "size": 534221
   },
   "reference/item-icons.json": {
-   "sha256": "e393d3db1d8c65683ffb2a70012fc7254f278d60b1c06c063f584db41d48e0c1",
-   "size": 121125
+   "sha256": "03e88acfc47168c4cb8d84604616ab7e708d8716e36e5e5950ea5373506c85f7",
+   "size": 121193
   },
   "reference/map-names.json": {
-   "sha256": "5ca69dceb2323768c5070ddce05e21456642661cee35a7df84fb43e645da6801",
-   "size": 13687
+   "sha256": "27401e303bae442db4de63c270c5236e8495f6401f9889858c1c52e3c799348e",
+   "size": 13673
   },
   "reference/passives.json": {
-   "sha256": "9a0abdeb399ae9b2ade9ab484fbedfd4b1b119cb75211b9a223e27d73cf94698",
-   "size": 324054
+   "sha256": "e421b2dd2356617f3d8a15534e0fd3460dd3d3612676ac4af84b45bfa5babbcb",
+   "size": 325240
   },
   "reference/unique-mods.json": {
-   "sha256": "5d9cb7d17274b11538d3b28b043558792587da6cfe0f1a577fdebd8eb994794f",
-   "size": 208421
+   "sha256": "1ec790de83a0a3df37a87ff4e19d9cb62cdbbf69c6444d47c06a3aafe7005e3c",
+   "size": 208502
   },
   "search/blocks.json": {
    "sha256": "d793a574c7e9f1d76439078d20d8d40a4bed99ce32d9f98e63efd7e24dab238c",

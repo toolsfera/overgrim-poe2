@@ -5,7 +5,7 @@
  },
  "mapacademy": {
   "en": "Epitaph",
-  "pt": "Academia"
+  "pt": "Epitáfio"
  },
  "mapalpineridge": {
   "en": "Alpine Ridge",
@@ -157,7 +157,7 @@
  },
  "mapdivineheights": {
   "en": "Lofty Summit",
-  "pt": "Alturas Divinas"
+  "pt": "Cume Elevado"
  },
  "mapdocks": {
   "en": "Docks",
@@ -285,7 +285,7 @@
  },
  "mapkingdomsedge": {
   "en": "Deserted",
-  "pt": "Fronteira do Reino"
+  "pt": "Desértico"
  },
  "mapleagueportal": {
   "en": "The Realmgate",
@@ -301,7 +301,7 @@
  },
  "mapmarooned": {
   "en": "Sandspit",
-  "pt": "Ilhado"
+  "pt": "Fosso de Areia"
  },
  "mapmarrow": {
   "en": "Marrow",
@@ -309,7 +309,7 @@
  },
  "mapmausoleum": {
   "en": "Mausoleum",
-  "pt": "Cripta Subterrânea"
+  "pt": "Mausoléu"
  },
  "mapmesa": {
   "en": "Mesa",
@@ -377,7 +377,7 @@
  },
  "mapoverlook": {
   "en": "Vaal City",
-  "pt": "Mirante"
+  "pt": "Cidade Vaal"
  },
  "mappenitentiary": {
   "en": "Penitentiary",
@@ -401,7 +401,7 @@
  },
  "mapprecipice": {
   "en": "Forge",
-  "pt": "Precipício"
+  "pt": "Forja"
  },
  "mapprecursortower": {
   "en": "Precursor Tower",
@@ -529,7 +529,7 @@
  },
  "mapsuburb": {
   "en": "Necropolis",
-  "pt": "Subúrbio"
+  "pt": "Necrópole"
  },
  "mapsulphuriccaverns": {
   "en": "Sulphuric Caverns",
@@ -557,7 +557,7 @@
  },
  "maptrail": {
   "en": "Creek",
-  "pt": "Trilha"
+  "pt": "Riacho"
  },
  "maptrenches": {
   "en": "Trenches",
@@ -709,7 +709,7 @@
  },
  "mapurbanpark": {
   "en": "Riverhold",
-  "pt": "Parque Urbano"
+  "pt": "Forte do Rio"
  },
  "mapvaalcity": {
   "en": "Vaal City",
