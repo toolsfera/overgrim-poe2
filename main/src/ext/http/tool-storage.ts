@@ -9,15 +9,15 @@ export class ToolStorage {
 
   async read(key: ToolStorageKey): Promise<{ value: unknown } | null> {
     await this.pending.get(key)?.catch(() => undefined);
+    const file = path.join(this.dir, `${key}.json`);
     try {
-      const contents = await readFile(
-        path.join(this.dir, `${key}.json`),
-        "utf8",
-      );
-      return { value: JSON.parse(contents) as unknown };
+      return { value: JSON.parse(await readFile(file, "utf8")) as unknown };
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
-      throw error;
+      if (!(error instanceof SyntaxError)) throw error;
+      // Estragado (o PC desligou no meio): sai da frente, senão nada mais seria salvo.
+      await rename(file, `${file}.broken`);
+      return null;
     }
   }
 

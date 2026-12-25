@@ -1,7 +1,7 @@
 import { effectScope, watch, type Ref } from "vue";
 import { useStorage } from "@vueuse/core";
-import { EXT_CLIENT_HEADER } from "@ipc/ext/ai";
-import { TOOL_STORAGE_ROUTE, type ToolStorageKey } from "@ipc/ext/tool-storage";
+import type { ToolStorageKey } from "@ipc/ext/tool-storage";
+import { readToolFile, toolFileWriter } from "./tool-file";
 
 const state = new Map<ToolStorageKey, Ref<unknown>>();
 const ready = new Map<ToolStorageKey, Promise<void>>();
@@ -35,39 +35,13 @@ export function useToolStorage<T>(
       return local;
     }
 
-    const url = `${TOOL_STORAGE_ROUTE}${key}`;
-    const headers = { [EXT_CLIENT_HEADER]: "1" };
+    const write = toolFileWriter(key);
     let hydrated = false;
     let applying = false;
     let dirty = false;
-    let latest: string | undefined;
-    let writing = false;
-
-    async function flush() {
-      if (writing) return;
-      writing = true;
-      try {
-        while (latest !== undefined) {
-          const body = latest;
-          latest = undefined;
-          const response = await fetch(url, {
-            method: "PUT",
-            headers: { ...headers, "content-type": "application/json" },
-            body,
-            keepalive: body.length <= 15_000,
-          });
-          if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        }
-      } catch (error) {
-        console.warn("Tool state kept in local storage", key, error);
-      } finally {
-        writing = false;
-      }
-    }
 
     function save() {
-      latest = JSON.stringify(local.value);
-      flush();
+      write(JSON.stringify(local.value));
     }
 
     watch(
@@ -82,18 +56,16 @@ export function useToolStorage<T>(
 
     const hasLocalState =
       JSON.stringify(local.value) !== JSON.stringify(defaultValue);
-    const load = fetch(url, { headers })
-      .then(async (response) => {
-        if (response.status === 404) {
+    const load = readToolFile(key)
+      .then((file) => {
+        if (!file) {
           dirty ||= hasLocalState;
           return;
         }
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const data = (await response.json()) as { value: T };
         if (!dirty) {
           applying = true;
           try {
-            local.value = data.value;
+            local.value = file.value as T;
           } finally {
             applying = false;
           }

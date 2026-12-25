@@ -126,7 +126,7 @@
 <script setup lang="ts">
 import ExtIcon from "../components/ExtIcon.vue";
 import { computed, ref } from "vue";
-import { useStorage } from "@vueuse/core";
+import { useToolStorage } from "../../adapters/host/tool-storage";
 import { ItemRarity, type ParsedItem } from "@/parser";
 import {
   chargedItemOf,
@@ -137,8 +137,8 @@ import { intlLocale, useExtI18n } from "../i18n";
 
 const props = defineProps<{ item: ParsedItem }>();
 const { t, locale } = useExtI18n();
-const references = useStorage<Record<string, ChargedItem>>(
-  "ext.charged-item-references",
+const references = useToolStorage<Record<string, ChargedItem>>(
+  "charged-items",
   {},
 );
 const review = computed(() => chargedItemOf(props.item));

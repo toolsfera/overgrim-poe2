@@ -19,6 +19,15 @@ export const TOOL_STORAGE_KEYS = [
   "lookup-recent",
   "price-pins",
   "first-steps",
+  "charged-items",
+  "campaign-taken",
+  "campaign-fights",
+  "campaign-furthest",
+  "endgame",
+  "lore-depth",
+  "app-notices",
+  "game-data",
+  "feedback-draft",
 ] as const;
 export type ToolStorageKey = (typeof TOOL_STORAGE_KEYS)[number];
 
