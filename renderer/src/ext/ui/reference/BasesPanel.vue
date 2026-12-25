@@ -5,6 +5,7 @@
       :title="t('reference.bases.name')"
       :intro="t('reference.bases.intro')"
     />
+    <GameDataStale />
 
     <p v-if="error" class="ext-bases__error">
       {{ t("reference.load_error", [error]) }}
@@ -368,6 +369,7 @@ import {
   localItemName,
   tierModText,
 } from "../../adapters/ee2-data/crafting-text";
+import GameDataStale from "../game-data/GameDataStale.vue";
 import { intlLocale, useExtI18n } from "../i18n";
 import GuideSearch from "../crafting/GuideSearch.vue";
 import { useItemClassName } from "../crafting/item-classes";
@@ -412,6 +414,7 @@ const PROFILE_STATS: Record<string, BaseStat> = {
 export default defineComponent({
   name: "ExtBasesPanel",
   components: {
+    GameDataStale,
     ExtIcon,
     BuyButton,
     CraftingBaseFilter,

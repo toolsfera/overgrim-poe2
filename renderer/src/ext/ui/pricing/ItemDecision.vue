@@ -5,6 +5,13 @@
       <strong>{{ action }}</strong>
       <span v-if="why">{{ why }}</span>
     </p>
+    <ExtBadge
+      v-if="staleGameData"
+      tone="warn"
+      icon="warning"
+      :label="t('game_data.stale_short', [staleGameData.data])"
+      :hint="t('game_data.stale', [staleGameData.game, staleGameData.data])"
+    />
     <ItemImpact :item="item" class="ext-decision__gain" />
     <button
       type="button"
@@ -19,10 +26,12 @@
 </template>
 
 <script setup lang="ts">
+import ExtBadge from "../components/ExtBadge.vue";
 import ExtIcon from "../components/ExtIcon.vue";
 import { computed } from "vue";
 import type { ParsedItem } from "@/parser";
 import { itemDecision } from "../../core/pricing/item-decision";
+import { staleGameData } from "../game-data/game-data-store";
 import { useExtI18n } from "../i18n";
 import { yieldsText } from "./destination-text";
 import ItemImpact from "./ItemImpact.vue";

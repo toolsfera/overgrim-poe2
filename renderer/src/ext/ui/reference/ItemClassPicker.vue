@@ -14,7 +14,7 @@ import {
   localBaseName,
   localUniqueName,
 } from "../../adapters/ee2-data/known-uniques";
-import { useItemClassName } from "../crafting/item-classes";
+import { CLASS_IDS, useItemClassName } from "../crafting/item-classes";
 import PiecePicker from "../crafting/PiecePicker.vue";
 import type { PieceOption } from "../../core/layout/fit-pieces";
 import { useExtI18n } from "../i18n";
@@ -132,7 +132,11 @@ function optionsOf(id: string): PieceOption[] {
   }));
 }
 const groups = computed(() =>
-  Object.entries(GROUPS)
+  [
+    ...Object.entries(GROUPS),
+    // Classe que o app não conhece aparece assim mesmo: melhor em inglês que sumida.
+    ["other", [...known.value].filter((c) => !CLASS_IDS.has(c))] as const,
+  ]
     .map(([id, classes]) => {
       const slots = classes
         .filter((c) => known.value.has(c))

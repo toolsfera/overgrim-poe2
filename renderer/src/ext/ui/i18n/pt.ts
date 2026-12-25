@@ -1395,6 +1395,7 @@ export const pt: ExtMessages = {
       one_hand: "Armas de uma mão",
       two_hand: "Armas de duas mãos",
       flasks: "Frascos e patuás",
+      other: "Outros",
     },
   },
   floating: floatingPt,

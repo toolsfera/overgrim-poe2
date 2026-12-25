@@ -5,6 +5,7 @@
       :title="t('crafting.mods.name')"
       :intro="t('crafting.mods.intro')"
     />
+    <GameDataStale />
 
     <p v-if="error" class="ext-mods__error">
       {{ t("crafting.mods.load_error", [error]) }}
@@ -144,6 +145,7 @@ import { guidePrioritiesFor } from "../../adapters/ee2-item/item-slot";
 import { selectedBuild } from "../build-checker/selected-build";
 import { useOpenWidget } from "../composables/use-open-widget";
 import { useExtI18n } from "../i18n";
+import GameDataStale from "../game-data/GameDataStale.vue";
 import ItemClassPicker from "../reference/ItemClassPicker.vue";
 import { showBases } from "../reference/bases-store";
 import type { WornPiece } from "../reference/use-worn-bases";
@@ -183,6 +185,7 @@ const THEME_ICONS: Record<ModTheme, IconName> = {
 export default defineComponent({
   name: "ExtModsByBasePanel",
   components: {
+    GameDataStale,
     ExtFold,
     ExtIcon,
     ExtBanner,

@@ -135,6 +135,18 @@ describe("busca dos avisos", () => {
     }
   });
 
+  it("traz a versão do jogo que saiu, e ignora a que não dá para ler", async () => {
+    for (const [game, read] of [
+      ["1.0.1", "1.0.1"],
+      ["<b>1</b>", null],
+      [undefined, null],
+    ]) {
+      const { notices } = store(() => Response.json({ ...file(), game }));
+      await notices.checkIfDue();
+      expect(notices.latestGame()).toBe(read);
+    }
+  });
+
   it("em dev não pergunta nada", async () => {
     const { notices, asked } = store(ok, null);
     await notices.checkIfDue();

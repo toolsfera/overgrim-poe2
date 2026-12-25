@@ -10,7 +10,7 @@
       <strong>{{ localize(notice.title, locale) }}</strong>
       <span>{{ localize(notice.text, locale) }}</span>
       <a
-        v-if="notice.url"
+        v-if="notice.url && notice.level === 'info'"
         class="ext-link"
         :href="notice.url"
         target="_blank"
@@ -18,6 +18,12 @@
         >{{ t("app_notices.more") }}</a
       >
     </div>
+    <ExtButton
+      v-if="notice.url && notice.level !== 'info'"
+      :variant="notice.level === 'urgent' ? 'primary' : 'default'"
+      :href="notice.url"
+      :label="t('app_notices.more')"
+    />
     <ExtButton
       variant="ghost"
       icon="close"

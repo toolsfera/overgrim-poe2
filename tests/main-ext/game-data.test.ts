@@ -168,6 +168,26 @@ describe("dados do jogo sem reinstalar", () => {
     expect(data.status().error).toBeTruthy();
   });
 
+  it("formato de uma versão mais nova do app: não baixa e pede para atualizar", async () => {
+    await bundle(OLD, DAY1);
+    const files = published(NEW);
+    const next = { ...JSON.parse(files["manifest.json"]), schema: 2 };
+    const asked: string[] = [];
+    const data = store(
+      { ...files, "manifest.json": JSON.stringify(next) },
+      asked,
+    );
+    await data.start();
+    await data.check();
+    expect(asked).toEqual(["manifest.json"]);
+    expect(data.status()).toMatchObject({
+      using: { builtAt: DAY1 },
+      ready: null,
+      needsApp: true,
+      error: null,
+    });
+  });
+
   it("dado mais velho não é baixado", async () => {
     await bundle(NEW, DAY2);
     const data = store(published(OLD, DAY1));

@@ -1386,6 +1386,7 @@ export const en = {
       one_hand: "One-handed weapons",
       two_hand: "Two-handed weapons",
       flasks: "Flasks and charms",
+      other: "Other",
     },
   },
   floating: floatingEn,

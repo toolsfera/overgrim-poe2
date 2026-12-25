@@ -15,6 +15,8 @@ export const OLD_APP_NAMES = ["Redmark", "PoE2 Addon"];
 
 export const APP_REPO_URL = "https://github.com/toolsfera/overgrim-poe2";
 export const APP_RELEASES_URL = `${APP_REPO_URL}/releases`;
+/** A página do site com o que mudou no app e nos dados do jogo. */
+export const APP_CHANGES_URL = `${APP_SITE_URL}/atualizacoes`;
 export const APP_ISSUES_URL = `${APP_REPO_URL}/issues`;
 
 /**

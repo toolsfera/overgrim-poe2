@@ -1,5 +1,6 @@
 <template>
   <ToolPanel :title="t('endgame.title')" banner="map-session">
+    <GameDataStale />
     <ExtNote
       v-if="error"
       tone="bad"
@@ -44,6 +45,7 @@ import type { IconName } from "../icons/icons";
 import { ExtNote, ExtTabs } from "../components";
 import { useExtI18n } from "../i18n";
 import { campaignLive } from "../reference/campaign-live";
+import GameDataStale from "../game-data/GameDataStale.vue";
 import ToolPanel from "../tools/ToolPanel.vue";
 import EndgameAscendancy from "./EndgameAscendancy.vue";
 import EndgameBosses from "./EndgameBosses.vue";

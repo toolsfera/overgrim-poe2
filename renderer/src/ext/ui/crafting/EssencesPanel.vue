@@ -5,6 +5,7 @@
       :title="t('crafting.essences.name')"
       :intro="t('crafting.essences.intro')"
     />
+    <GameDataStale />
     <GuideSearch
       v-if="allRows.length"
       v-model="query"
@@ -153,6 +154,7 @@ import {
 } from "../../adapters/ee2-data/crafting-text";
 import { useSlowFlag } from "../composables/use-slow-flag";
 import { useExtI18n } from "../i18n";
+import GameDataStale from "../game-data/GameDataStale.vue";
 import PriceCell from "../trade/PriceCell.vue";
 import GuideSearch from "./GuideSearch.vue";
 import SlotFilter from "./SlotFilter.vue";
@@ -185,7 +187,13 @@ function ensureLoaded() {
  */
 export default defineComponent({
   name: "ExtEssencesPanel",
-  components: { ExtBanner, GuideSearch, PriceCell, SlotFilter },
+  components: {
+    GameDataStale,
+    ExtBanner,
+    GuideSearch,
+    PriceCell,
+    SlotFilter,
+  },
   setup() {
     const { t } = useExtI18n();
     const slow = useSlowFlag(pending);

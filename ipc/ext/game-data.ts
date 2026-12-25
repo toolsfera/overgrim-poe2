@@ -40,9 +40,13 @@ export interface GameDataManifest extends GameDataVersion {
 export interface GameDataStatus {
   /** Versão do jogo instalado, pelo log; `null` se a pessoa não deixa ler ou não achou. */
   installed: string | null;
+  /** Versão que o projeto viu sair, para quem não deixa ler o log; `null` se não se sabe. */
+  latest: string | null;
   using: GameDataVersion;
   /** Já baixado e conferido, esperando recarregar. */
   ready: GameDataVersion | null;
+  /** Há dados novos, mas num formato que só uma versão mais nova do app sabe ler. */
+  needsApp: boolean;
   checkedAt: number | null;
   /** Por que a última procura não deu certo. */
   error: string | null;
@@ -60,6 +64,9 @@ function gameParts(version: string): number[] | null {
   const letter = match[4] ? match[4].charCodeAt(0) - 96 : 0;
   return [Number(match[1]), Number(match[2]), Number(match[3]), letter];
 }
+
+export const isGameVersion = (version: unknown): version is string =>
+  typeof version === "string" && GAME.test(version);
 
 /** Negativo se `a` é mais velha que `b`. Versão que não dá para ler não é nem mais nova nem mais velha. */
 export function compareGameVersions(a: string, b: string): number {
@@ -92,6 +99,12 @@ export function gameVersionFromExport(
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>
   !!v && typeof v === "object" && !Array.isArray(v);
+
+/** Um manifesto feito para uma versão do app depois desta. */
+export const isNewerFormat = (raw: unknown): boolean =>
+  isRecord(raw) &&
+  typeof raw.schema === "number" &&
+  raw.schema > GAME_DATA_SCHEMA;
 
 /** O manifesto validado; `null` se faltar algo, passar do limite ou for de outro formato. */
 export function readManifest(raw: unknown): GameDataManifest | null {

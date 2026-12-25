@@ -420,11 +420,17 @@ async function gameDataStatus(
     await store.apply();
   else if (method === "GET" && url.pathname === GAME_DATA_ROUTE) {
     // Sem esperar: a tela mostra o que já se sabe e pergunta de novo depois.
-    if (readAddonSettings(readExtKey(config)).autoGameData)
+    if (readAddonSettings(readExtKey(config)).autoGameData) {
       void store.checkIfDue();
+      void deps.appNotices?.checkIfDue();
+    }
   } else return null;
   const installed = await deps.installedGame?.read(readLogConfig(config));
-  return { installed: installed ?? null, ...store.status() };
+  return {
+    installed: installed ?? null,
+    latest: deps.appNotices?.latestGame() ?? null,
+    ...store.status(),
+  };
 }
 
 async function runAi(

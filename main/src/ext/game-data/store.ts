@@ -4,6 +4,7 @@ import path from "path";
 import {
   GAME_DATA_LIMITS,
   isGameDataFile,
+  isNewerFormat,
   MANIFEST_FILE,
   readManifest,
   type GameDataManifest,
@@ -42,6 +43,7 @@ export class GameDataStore {
   private ready: GameDataManifest | null = null;
   private checkedAt: number | null = null;
   private error: string | null = null;
+  private needsApp = false;
   private running: Promise<void> | null = null;
 
   constructor(private readonly options: GameDataStoreOptions) {}
@@ -67,10 +69,11 @@ export class GameDataStore {
     return path.join(this.folder("active"), file);
   }
 
-  status(): Omit<GameDataStatus, "installed"> {
+  status(): Omit<GameDataStatus, "installed" | "latest"> {
     return {
       using: version(this.active ?? this.bundled) ?? UNKNOWN,
       ready: version(this.ready),
+      needsApp: this.needsApp,
       checkedAt: this.checkedAt,
       error: this.error,
     };
@@ -115,7 +118,10 @@ export class GameDataStore {
   private async download(): Promise<void> {
     if (!this.options.baseUrl) return;
     const text = await this.get(MANIFEST_FILE, GAME_DATA_LIMITS.fileBytes);
-    const manifest = readManifest(JSON.parse(text));
+    const raw: unknown = JSON.parse(text);
+    this.needsApp = isNewerFormat(raw);
+    if (this.needsApp) return;
+    const manifest = readManifest(raw);
     if (!manifest) throw new Error("manifest-invalid");
     const current = this.ready ?? this.active ?? this.bundled;
     if (current && manifest.builtAt <= current.builtAt) return;

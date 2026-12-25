@@ -62,6 +62,7 @@
 
     <!-- Guia de bases. -->
     <ExtFrame v-else-if="scene === 'bases'" class="showcase__frame">
+      <GameDataNotice />
       <BasesPanel class="showcase__wide" />
     </ExtFrame>
 
@@ -279,6 +280,8 @@ import AugmentsPanel from "../../ui/crafting/AugmentsPanel.vue";
 import GameSearchPanel from "../../ui/search/GameSearchPanel.vue";
 import ExtFrame from "../../ui/components/ExtFrame.vue";
 import ModsByBasePanel from "../../ui/crafting/ModsByBasePanel.vue";
+import GameDataNotice from "../../ui/game-data/GameDataNotice.vue";
+import { setGameDataForPreview } from "../../ui/game-data/game-data-store";
 import BasesPanel from "../../ui/reference/BasesPanel.vue";
 import { basesState } from "../../ui/reference/bases-store";
 import GemsPanel from "../../ui/reference/GemsPanel.vue";
@@ -643,6 +646,26 @@ if (props.scene.endsWith("-search")) {
     },
   };
 }
+// `&patch=` em qualquer cena: o que a pessoa vê em cada etapa de um patch do jogo.
+const patchStage = new URLSearchParams(location.search).get("patch");
+if (patchStage)
+  onMounted(async () => {
+    const now = await (await fetch("/ext-data/manifest.json")).json();
+    const old = { ...now, game: "1.0.0c", builtAt: "2026-12-23", changes: [] };
+    const updated = patchStage === "updated";
+    setGameDataForPreview(
+      {
+        installed: null,
+        latest: now.game,
+        using: updated ? now : old,
+        ready: patchStage === "ready" ? now : null,
+        needsApp: patchStage === "app",
+        checkedAt: null,
+        error: null,
+      },
+      old.builtAt,
+    );
+  });
 if (props.scene === "bases") {
   // Arcos do mais forte para o mais fraco: mostra dano por tipo e DPS.
   basesState.itemClass = "Bow";

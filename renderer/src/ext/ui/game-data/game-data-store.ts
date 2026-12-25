@@ -1,6 +1,7 @@
 import { computed, reactive, ref, shallowRef, watch } from "vue";
 import type { GameDataStatus } from "@ipc/ext/game-data";
 import {
+  gameAhead,
   gameDataNotice,
   type GameDataNotice,
 } from "../../core/game-data/notice";
@@ -24,6 +25,15 @@ const seen = reactive(loadGameDataSeen());
 export const currentNotice = computed(() =>
   gameData.value ? gameDataNotice(gameData.value, seen) : null,
 );
+
+/**
+ * Os dados são de antes do último patch. Não some ao dispensar a faixa: quem gasta orbe por um tier
+ * precisa ver isso na tela em que decide.
+ */
+export const staleGameData = computed(() => {
+  const game = gameData.value && gameAhead(gameData.value);
+  return game ? { game, data: gameData.value!.using.game } : null;
+});
 
 let askedAt = 0;
 export async function refreshGameData(force = false): Promise<void> {
@@ -74,7 +84,7 @@ export function noticeTitle(
   t: (key: string, args: unknown[]) => string,
 ): string {
   return notice.kind === "behind"
-    ? t("game_data.behind.title", [notice.installed, notice.data.game])
+    ? t("game_data.behind.title", [notice.game, notice.data.game])
     : t(`game_data.${notice.kind}.title`, [notice.data.game]);
 }
 

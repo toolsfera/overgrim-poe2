@@ -1,7 +1,7 @@
 import { useExtI18n } from "../i18n";
 
 /** Classes de item com nome traduzido em `crafting.mods.classes`. */
-const CLASS_IDS = new Set([
+export const CLASS_IDS: ReadonlySet<string> = new Set([
   "Amulet",
   "Belt",
   "Body Armour",

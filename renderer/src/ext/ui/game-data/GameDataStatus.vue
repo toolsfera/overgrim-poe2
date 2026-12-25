@@ -7,7 +7,13 @@
       </div>
       <div>
         <dt>{{ t("game_data.status.installed") }}</dt>
-        <dd>{{ gameData.installed ?? t("game_data.status.unknown") }}</dd>
+        <dd>
+          {{
+            gameData.installed ??
+            gameData.latest ??
+            t("game_data.status.unknown")
+          }}
+        </dd>
       </div>
     </dl>
     <ExtButton
@@ -43,6 +49,7 @@ const result = computed(() => {
   const status = gameData.value;
   if (!status || gameDataBusy.value || status.checkedAt === null) return "";
   if (status.ready) return t("game_data.status.ready");
+  if (status.needsApp) return t("game_data.status.needs_app");
   return t(`game_data.status.${status.error ? "failed" : "latest"}`);
 });
 </script>

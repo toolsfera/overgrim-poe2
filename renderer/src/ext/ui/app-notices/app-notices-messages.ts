@@ -1,9 +1,9 @@
 export const appNoticesEn = {
-  more: "Read more",
+  more: "See",
   dismiss: "Dismiss",
 };
 
 export const appNoticesPt: typeof appNoticesEn = {
-  more: "Ler mais",
+  more: "Ver",
   dismiss: "Dispensar",
 };

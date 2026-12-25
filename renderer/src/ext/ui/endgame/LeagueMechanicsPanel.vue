@@ -1,5 +1,6 @@
 <template>
   <ToolPanel :title="t('league_mechanics.title')" banner="endgame-castles">
+    <GameDataStale />
     <ExtNote
       v-if="error"
       tone="bad"
@@ -107,6 +108,7 @@ import { loadMechanics } from "../../adapters/ext-data/load-crafting-data";
 import { ExtButton, ExtIcon, ExtNote } from "../components";
 import { useOpenWidget } from "../composables/use-open-widget";
 import { useExtI18n } from "../i18n";
+import GameDataStale from "../game-data/GameDataStale.vue";
 import ToolPanel from "../tools/ToolPanel.vue";
 import ArtPicker from "./ArtPicker.vue";
 import { endgameState as state } from "./endgame-store";

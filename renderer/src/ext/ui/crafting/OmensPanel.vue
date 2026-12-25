@@ -5,6 +5,7 @@
       :title="t('crafting.omens.name')"
       :intro="t('crafting.omens.intro')"
     />
+    <GameDataStale />
     <GuideSearch
       v-if="total"
       v-model="query"
@@ -136,6 +137,7 @@ import { itemIcon, localItemName } from "../../adapters/ee2-data/crafting-text";
 import { useSlowFlag } from "../composables/use-slow-flag";
 import { gameLocale } from "../game-names";
 import { useExtI18n } from "../i18n";
+import GameDataStale from "../game-data/GameDataStale.vue";
 import PriceCell from "../trade/PriceCell.vue";
 import GuideSearch from "./GuideSearch.vue";
 import { ExtBanner, ExtSortHeader } from "../components";
@@ -170,7 +172,13 @@ function ensureLoaded() {
  */
 export default defineComponent({
   name: "ExtOmensPanel",
-  components: { ExtBanner, ExtSortHeader, GuideSearch, PriceCell },
+  components: {
+    GameDataStale,
+    ExtBanner,
+    ExtSortHeader,
+    GuideSearch,
+    PriceCell,
+  },
   setup() {
     const { t } = useExtI18n();
     const slow = useSlowFlag(pending);

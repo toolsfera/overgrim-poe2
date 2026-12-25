@@ -5,6 +5,7 @@
       :title="t('reference.gems.name')"
       :intro="t('reference.gems.intro')"
     />
+    <GameDataStale />
 
     <p v-if="error" class="ext-gems__error">
       {{ t("reference.load_error", [error]) }}
@@ -171,6 +172,7 @@ import {
   localGemDescription,
   localGemName,
 } from "../../adapters/ee2-data/gem-text";
+import GameDataStale from "../game-data/GameDataStale.vue";
 import { useExtI18n } from "../i18n";
 import GuideSearch from "../crafting/GuideSearch.vue";
 import { useItemClassName } from "../crafting/item-classes";
@@ -194,6 +196,7 @@ const ATTRIBUTE_COLOR: Record<GemAttribute, string> = {
 export default defineComponent({
   name: "ExtGemsPanel",
   components: {
+    GameDataStale,
     ExtTabs,
     PriceCell,
     ExtBanner,

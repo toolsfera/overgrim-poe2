@@ -146,10 +146,11 @@ watchAppNotices(
 watchGameData(
   () => overlayOpenedByHotkey.value,
   (notice) => {
-    // Com o painel na tela, a faixa dele já diz.
-    if (tabs.value.length) return;
+    // Com o painel na tela, a faixa dele já diz. O que só informa não interrompe ninguém.
+    if (tabs.value.length || notice.kind === "updated") return;
     showToast({
-      severity: notice.kind === "behind" ? "warn" : "info",
+      severity:
+        notice.kind === "behind" || notice.kind === "app" ? "warn" : "info",
       summary: noticeTitle(notice, t),
       detail: t(`game_data.${notice.kind}.text`),
       life: 8000,

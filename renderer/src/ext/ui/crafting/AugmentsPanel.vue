@@ -5,6 +5,7 @@
       :title="t('crafting.augments.name')"
       :intro="t('crafting.augments.intro')"
     />
+    <GameDataStale />
     <GuideSearch
       v-if="total"
       v-model="query"
@@ -181,6 +182,7 @@ import {
 } from "../../adapters/ee2-data/crafting-text";
 import { useSlowFlag } from "../composables/use-slow-flag";
 import { useExtI18n } from "../i18n";
+import GameDataStale from "../game-data/GameDataStale.vue";
 import PriceCell from "../trade/PriceCell.vue";
 import GuideSearch from "./GuideSearch.vue";
 import SlotFilter from "./SlotFilter.vue";
@@ -224,6 +226,7 @@ function ensureLoaded() {
 export default defineComponent({
   name: "ExtAugmentsPanel",
   components: {
+    GameDataStale,
     ExtBanner,
     ExtSortHeader,
     GuideSearch,

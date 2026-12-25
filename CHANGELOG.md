@@ -29,6 +29,9 @@ e um tour na primeira abertura.
 - Releases come with checksums and a build attestation. New privacy page.
 - The app keeps its log in one file per day, for 3 days, with errors from the windows too and never what you
   type.
+- When a patch comes out before the app's data, the crafting, gem and endgame screens and the item decision say
+  so until the new data arrives. If the new data needs a newer app, it asks you to update instead of breaking.
+- What changed in the app and in the game data is on the site, one click from the panel.
 - Short notices from the project (a known problem, an important version) show up on the panel. They come
   from this repository and follow the same switch as new game data.
 

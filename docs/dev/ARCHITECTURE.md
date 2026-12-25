@@ -732,11 +732,14 @@ quando a tela recarrega ou o app abre. O servidor de arquivos pergunta a `resolv
 o app. Dado embutido mais novo sempre vence. Só `.json` passa (`isGameDataFile`).
 
 `installed-game.ts` lê do `Client.txt` a versão instalada (`User agent: PoE poe2_production/tags/1.0.0c`).
-`core/game-data/notice.ts` escolhe o aviso, e `ui/game-data/GameDataNotice.vue` o mostra no alto do painel. Em dev nada
+Sem o log, vale a versão que o
+`project-status.yml` publica junto dos avisos (`latest`). `core/game-data/notice.ts` escolhe o aviso, e `ui/game-data/GameDataNotice.vue` o mostra no alto do painel. Em dev nada
 é baixado: a interface vem do Vite, com os dados do repositório.
 
 `dev/game-data/patch.mjs` e a pasta `patch/` cuidam da atualização: passos, comparação, retrato do glossário e do Atlas
-(`snapshot.json`) e a ligação de cada texto com o que ele usa (`basis.json`).
+(`snapshot.json`) e a ligação de cada texto com o que ele usa (`basis.json`). `vocabulary.json` guarda os nomes fixos que
+o código espera nos dados: nome novo ou sumido falha o teste e barra a publicação. `pob-names.mjs` traduz os que só
+mudaram na fonte.
 
 ## Aba Desenvolvedor
 

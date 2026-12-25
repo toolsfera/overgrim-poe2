@@ -5,15 +5,10 @@
     :data-kind="notice.kind"
     role="status"
   >
-    <ExtIcon :name="notice.kind === 'behind' ? 'warning' : 'refresh'" />
+    <ExtIcon :name="icon" />
     <div class="ext-gdata__text">
       <strong>{{ title }}</strong>
       <span>{{ t(`game_data.${notice.kind}.text`) }}</span>
-      <ul v-if="notice.kind !== 'behind' && notice.data.changes.length">
-        <li v-for="change in notice.data.changes" :key="change.en">
-          {{ localize(change, locale) }}
-        </li>
-      </ul>
     </div>
     <ExtButton
       v-if="notice.kind === 'ready'"
@@ -22,12 +17,33 @@
       :label="t('game_data.use')"
       @click="useNewGameData"
     />
+    <template v-else-if="notice.kind === 'app'">
+      <ExtButton
+        v-if="appReady"
+        variant="primary"
+        icon="refresh"
+        :label="t('game_data.restart')"
+        @click="restartApp"
+      />
+      <ExtButton
+        v-else
+        variant="primary"
+        :href="APP_RELEASES_URL"
+        :label="t('game_data.download')"
+      />
+    </template>
     <ExtButton
       v-else-if="notice.kind === 'behind'"
       icon="refresh"
       :loading="gameDataBusy"
       :label="t('game_data.search')"
       @click="searchGameData"
+    />
+    <ExtButton
+      v-else
+      variant="ghost"
+      :href="APP_CHANGES_URL"
+      :label="t('game_data.changes')"
     />
     <ExtButton
       variant="ghost"
@@ -45,8 +61,10 @@ export default { name: "ExtGameDataNotice" };
 
 <script setup lang="ts">
 import { computed } from "vue";
+import { APP_CHANGES_URL, APP_RELEASES_URL } from "@ipc/ext/brand";
+import { Host } from "@/web/background/IPC";
 import { ExtButton, ExtIcon } from "../components";
-import { localize, useExtI18n } from "../i18n";
+import { useExtI18n } from "../i18n";
 import {
   currentNotice as notice,
   dismissNotice,
@@ -56,11 +74,29 @@ import {
   useNewGameData,
 } from "./game-data-store";
 
-/** Faixa no alto do painel: o jogo mudou de versão, ou há dados novos para usar. */
-const { t, locale } = useExtI18n();
+/**
+ * Faixa no alto do painel. O que pede ação tem cor e botão cheio; o que só informa fica discreto, com um
+ * link para quem quiser ler.
+ */
+const { t } = useExtI18n();
 const title = computed(() =>
   notice.value ? noticeTitle(notice.value, t) : "",
 );
+const icon = computed(() => {
+  if (notice.value?.kind === "updated") return "check";
+  return notice.value?.kind === "ready" ? "refresh" : "warning";
+});
+
+/** O instalado já baixou a versão nova: falta só reiniciar. */
+const appReady = computed(
+  () => Host.updateInfo.value.state === "update-downloaded",
+);
+function restartApp() {
+  Host.sendEvent({
+    name: "CLIENT->MAIN::user-action",
+    payload: { action: "update-and-restart" },
+  });
+}
 </script>
 
 <style scoped>
@@ -73,9 +109,21 @@ const title = computed(() =>
   padding: var(--ext-pad-row);
   border-radius: var(--ext-radius);
   background: color-mix(in srgb, var(--tone) 14%, var(--ext-panel));
+  color: var(--ext-ink);
 }
-.ext-gdata[data-kind="behind"] {
+.ext-gdata[data-kind="behind"],
+.ext-gdata[data-kind="app"] {
   --tone: var(--ext-verdict-caution);
+}
+/* Só informa: sem fundo nem cor de alerta. */
+.ext-gdata[data-kind="updated"] {
+  --tone: var(--ext-muted);
+  padding-block: 0;
+  background: none;
+}
+.ext-gdata[data-kind="updated"] strong {
+  color: var(--ext-muted);
+  font-weight: 400;
 }
 .ext-gdata > .ext-icon {
   flex: none;
@@ -95,11 +143,5 @@ const title = computed(() =>
 }
 .ext-gdata__text span {
   color: var(--ext-muted);
-}
-.ext-gdata__text ul {
-  flex-basis: 100%;
-  margin: var(--ext-space-1) 0 0;
-  padding: 0;
-  list-style: none;
 }
 </style>

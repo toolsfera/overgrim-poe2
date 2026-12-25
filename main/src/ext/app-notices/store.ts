@@ -2,6 +2,7 @@ import {
   APP_NOTICES_LIMITS,
   noticesFor,
   readAppNotices,
+  readLatestGame,
   type AppNotice,
 } from "../../../../ipc/ext/app-notices";
 import { PROJECT_URLS } from "../../../../ipc/ext/brand";
@@ -21,6 +22,7 @@ const TIMEOUT_MS = 15_000;
 /** Os avisos do projeto, na memória. Falha não muda nada: aviso que não chega não atrapalha ninguém. */
 export class AppNoticeStore {
   private notices: AppNotice[] = [];
+  private game: string | null = null;
   private checkedAt: number | null = null;
   private running: Promise<void> | null = null;
 
@@ -30,13 +32,19 @@ export class AppNoticeStore {
     return noticesFor(this.notices, this.options.version, this.now());
   }
 
+  /** A versão do jogo que o projeto viu sair. */
+  latestGame(): string | null {
+    return this.game;
+  }
+
   async checkIfDue(): Promise<void> {
     const { url } = this.options;
     if (!url) return;
     if (this.checkedAt !== null && this.now() - this.checkedAt < DUE_MS) return;
     this.running ??= this.download(url)
-      .then((notices) => {
+      .then(({ notices, game }) => {
         this.notices = notices;
+        this.game = game;
       })
       .catch(() => undefined)
       .finally(() => {
@@ -46,7 +54,9 @@ export class AppNoticeStore {
     await this.running;
   }
 
-  private async download(url: string): Promise<AppNotice[]> {
+  private async download(
+    url: string,
+  ): Promise<{ notices: AppNotice[]; game: string | null }> {
     const response = await this.options.fetch(url, {
       signal: AbortSignal.timeout(TIMEOUT_MS),
       redirect: "error",
@@ -57,9 +67,10 @@ export class AppNoticeStore {
       throw new Error("size");
     const body = await response.text();
     if (Buffer.byteLength(body) > bytes) throw new Error("size");
-    const notices = readAppNotices(JSON.parse(body), PROJECT_URLS);
+    const raw: unknown = JSON.parse(body);
+    const notices = readAppNotices(raw, PROJECT_URLS);
     if (!notices) throw new Error("format");
-    return notices;
+    return { notices, game: readLatestGame(raw) };
   }
 
   private now(): number {

@@ -95,6 +95,15 @@ export function readAppNotices(
     .flatMap((notice) => readNotice(notice, homes) ?? []);
 }
 
+/** A versão do jogo que o projeto viu sair, junto dos avisos; `null` se o arquivo não disser. */
+export function readLatestGame(raw: unknown): string | null {
+  if (!isRecord(raw) || raw.schema !== APP_NOTICES_SCHEMA) return null;
+  const { game } = raw;
+  return typeof game === "string" && /^\d+\.\d+\.\d+[a-z]?$/.test(game)
+    ? game
+    : null;
+}
+
 function compareVersions(a: string, b: string): number {
   // "0.2.0-beta.1" conta como 0.2.0.
   const [x, y] = [a, b].map((v) => v.split("-")[0].split(".").map(Number));
