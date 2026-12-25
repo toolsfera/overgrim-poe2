@@ -1327,6 +1327,14 @@ export const pt: ExtMessages = {
     based_on: "Baseado no",
     site: "Site e manual",
     title: "Sobre e fontes",
+    disk: {
+      total: "Espaço em disco: cerca de {0}",
+      program: "Programa",
+      updates: "Instalador da atualização",
+      cache: "Arquivos temporários",
+      saved: "Suas configurações e progresso",
+      note: "Os temporários se refazem sozinhos e deixam o app mais rápido.",
+    },
     disclaimer:
       "Este addon é um projeto independente de fãs. Não é da Grinding Gear Games e não é mantido nem endossado por ela.",
     data_rights:

@@ -36,6 +36,8 @@
         {{ info.actionText }}
       </button>
     </div>
+    <!-- [ext] quanto o app ocupa no computador -->
+    <DiskUsage />
     <div class="mt-auto py-8 text-center">
       <!-- [ext] o contato do mantenedor do EE2 vira o crédito ao upstream -->
       <p class="mb-2">
@@ -88,6 +90,7 @@ import {
   UPSTREAM_NAME,
   UPSTREAM_URL,
 } from "@ipc/ext/brand";
+import DiskUsage from "@/ext/ui/about/DiskUsage.vue";
 import FeedbackDialog from "@/ext/ui/feedback/FeedbackDialog.vue";
 import { FEEDBACK_ON } from "@/ext/ui/feedback/feedback-open";
 
@@ -115,7 +118,7 @@ function fmtTime(millis: number) {
 
 export default defineComponent({
   name: "settings.about",
-  components: { FeedbackDialog }, // [ext]
+  components: { DiskUsage, FeedbackDialog }, // [ext]
   inheritAttrs: false,
   setup() {
     const { t } = useI18n();

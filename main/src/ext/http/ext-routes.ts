@@ -69,6 +69,10 @@ import {
   GAME_DATA_ROUTE,
   type GameDataStatus,
 } from "../../../../ipc/ext/game-data";
+import {
+  DISK_USAGE_ROUTE,
+  type DiskUsage,
+} from "../../../../ipc/ext/disk-usage";
 import { APP_NOTICES_ROUTE } from "../../../../ipc/ext/app-notices";
 import {
   CLIENT_ERROR_ROUTE,
@@ -126,6 +130,8 @@ export interface ExtRoutesDeps {
   feedback?: Feedback;
   /** Avisos do dono do projeto. */
   appNotices?: AppNoticeStore;
+  /** Quanto o app ocupa no disco. */
+  diskUsage?: () => Promise<DiskUsage>;
   /** Manda um arquivo para a lixeira (no app, `shell.trashItem`). */
   trashItem?: (fullPath: string) => Promise<void>;
   /** Motor de cálculo do PoB instalado, num processo à parte. */
@@ -223,6 +229,14 @@ async function handle(
     if (readAddonSettings(config).autoGameData)
       await deps.appNotices.checkIfDue();
     sendJson(res, 200, deps.appNotices.current());
+    return;
+  }
+  if (
+    url.pathname === DISK_USAGE_ROUTE &&
+    req.method === "GET" &&
+    deps.diskUsage
+  ) {
+    sendJson(res, 200, await deps.diskUsage());
     return;
   }
   if (url.pathname === FEEDBACK_ROUTE && deps.feedback) {
