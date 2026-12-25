@@ -1,5 +1,6 @@
 # Todo dia: saiu patch do jogo? Se sim, refaz os dados, a IA revisa os textos (se houver chave) e um pull
-# request fica esperando alguém ler. Roteiro e configuração em .claude/skills/atualizar-patch/ROTEIRO.md.
+# request fica esperando alguém ler. Dado que o app não sabe ler vira título de alerta, e robô que falha
+# abre uma issue: os dois vão para o e-mail do dono. Roteiro e configuração em .claude/skills/atualizar-patch/ROTEIRO.md.
 name: Patch Watch
 
 on:
@@ -154,7 +155,13 @@ jobs:
         if: steps.apply.outputs.changed == 'true'
         run: |
           body="$RUNNER_TEMP/corpo.md"
+          title="Patch $GAME"
           {
+            if [[ -f "$RUNNER_TEMP/patch/quebra.md" ]]; then
+              echo "## ⚠️ Não junte ainda: o app não sabe ler estes dados"; echo
+              cat "$RUNNER_TEMP/patch/quebra.md"
+              echo; echo "Quem usa o app continua com os dados antigos e vê o aviso de que o jogo mudou."; echo
+            fi
             if [[ "$TESTS" == success ]]; then echo "Testes: passaram."
             else echo "**Testes: falharam.** Veja o log deste workflow antes de juntar."; fi
             echo
@@ -167,13 +174,35 @@ jobs:
           } | head -c 60000 > "$body"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [[ -f "$RUNNER_TEMP/patch/quebra.md" ]] && title="⚠️ Patch $GAME: o app precisa de ajuste"
           git switch -c "$BRANCH"
           git commit -q -m "Dados do patch $GAME"
           git push -q --force origin "$BRANCH"
-          gh pr create --title "Patch $GAME" --body-file "$body" --head "$BRANCH" ||
-            gh pr edit "$BRANCH" --body-file "$body"
+          gh pr create --title "$title" --body-file "$body" --head "$BRANCH" --assignee "$OWNER" ||
+            gh pr edit "$BRANCH" --title "$title" --body-file "$body"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OWNER: ${{ github.repository_owner }}
           GAME: ${{ needs.check.outputs.game }}
           BRANCH: patch/${{ needs.check.outputs.export }}
           TESTS: ${{ steps.tests.outcome }}
+
+  # Robô parado em silêncio é patch que ninguém vê. Uma issue só: se já há uma aberta, comenta nela.
+  alert:
+    needs: [check, update, propose]
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - run: |
+          title="O robô de patch falhou"
+          body="Os dados do jogo podem estar atrasados no app. Veja o que houve: $RUN"
+          open=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [[ -n "$open" ]]; then gh issue comment "$open" --body "$body"
+          else gh issue create --title "$title" --body "$body" --assignee "$OWNER"; fi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
