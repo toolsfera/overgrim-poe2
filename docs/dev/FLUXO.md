@@ -1,0 +1,120 @@
+# Fluxo de desenvolvimento
+
+Vale para pessoa e para qualquer IA, no app (`overgrim-poe2`) e no site (`overgrim-poe2-site`).
+
+**Regra de ouro:** entrar na `main` não lança versão. A `main` guarda o que está pronto; a versão é uma decisão à
+parte, do dono.
+
+```
+spec → branch → pull request → main → (quando o dono decidir) release/X.Y.Z → rascunho → teste → Publish
+```
+
+## O que cada ação publica
+
+| Ação | O que chega em quem usa |
+| --- | --- |
+| Commit ou push numa branch | Nada |
+| Juntar na `main` do app | Nada, salvo se mudou `renderer/public/ext-data`: esses dados vão para os apps instalados |
+| Juntar na `main` do site | Nada: a publicação do site é um passo separado |
+| Rodar **Addon Release** | Nada: cria um rascunho que só o dono vê |
+| Clicar em **Publish release** | A versão nova, para todos, a entrada na página de atualizações e a análise do VirusTotal |
+
+## 1. Spec
+
+- Mudança de uma frase, em até 3 arquivos: sem spec. O resto começa em `.specs/features/backlog/<nome>/spec.md`.
+- Ao começar, a pasta vai para `doing/`. Só vai para `done/` depois de juntada na `main` e conferida pelo dono.
+- Toda spec tem uma seção **Entrega**:
+
+```markdown
+## Entrega
+
+- **Branch:** feat/<nome>
+- **Versão:** novidade | correção | só dados | nenhuma
+- **Novidade para o jogador:** a linha que vai para o site, em pt e en, ou "nenhuma"
+- **Capturas do site:** quais imagens mudam, ou "nenhuma"
+- **Outro repositório:** o que o site ou o app precisa mudar junto, ou "nada"
+```
+
+## 2. Branch
+
+Sempre a partir da `main` atualizada. Nada de commit direto na `main`.
+
+| Nome | Para quê |
+| --- | --- |
+| `feat/<spec>` | Novidade |
+| `fix/<assunto>` | Correção |
+| `docs/<assunto>` | Documento, teste, arrumação |
+| `patch/<versão>` | Dados de um patch do jogo. É o robô que abre |
+| `release/X.Y.Z` | Fechar uma versão. Só isso entra nela |
+
+Mudança que precisa dos dois repositórios usa o mesmo nome de branch nos dois. Junte primeiro quem recebe (o site) e
+depois quem envia (o app).
+
+## 3. Enquanto desenvolve
+
+- Um commit por assunto. Sem link de sessão de IA na mensagem.
+- Mudou algo que o jogador percebe? Na mesma branch: uma linha em `## Unreleased` do `CHANGELOG.md` (inglês) e uma em
+  `renderer/src/ext/dev/release/news/next.json` (pt e en, curta).
+- **Nunca** mude a versão em `main/package.json` à mão. O teste falha.
+
+## 4. Juntar na `main`
+
+Abra um pull request. Ele entra quando:
+
+- [ ] os testes passaram (`AGENTS.md` de cada repositório);
+- [ ] a seção **Entrega** da spec foi cumprida;
+- [ ] o dono aprovou. Push e merge só com o ok dele.
+
+## 5. Lançar uma versão do app
+
+Só quando o dono pedir. O passo a passo é o da skill `lancar-versao`.
+
+| O que entrou | Número |
+| --- | --- |
+| Só correção | 0.1.0 → 0.1.**1** |
+| Alguma novidade | 0.1.0 → 0.**2**.0 |
+| Só dados do jogo | Sem versão: chegam sozinhos |
+| Dados num formato que o app antigo não lê | Versão nova, com o `GAME_DATA_SCHEMA` maior |
+
+1. Capturas em dia (passo 6).
+2. Branch `release/X.Y.Z` e `node renderer/src/ext/dev/release/release.mjs prepare X.Y.Z`. O comando recusa se faltar
+   texto no `CHANGELOG`, a novidade do site ou alguma captura.
+3. Pull request, merge e **Addon Release**: sai o rascunho.
+4. O dono instala, testa no jogo e clica em **Publish release**. A tag nasce aí, e a página de atualizações recebe a
+   entrada sozinha.
+5. O workflow **VirusTotal** analisa o instalador e o portátil e põe o resultado nas notas. Se algum antivírus acusar,
+   ele abre uma issue: espere a conferência do dono antes de divulgar. Nunca envie um rascunho, porque o que entra no
+   VirusTotal fica acessível a outras pessoas.
+
+Achou problema no rascunho? Corrija numa `fix/`, junte e rode o Addon Release de novo. Versão publicada nunca é
+refeita: sai o próximo número.
+
+## 6. Capturas do site
+
+O site mostra telas reais do app, então tela mudada é imagem velha.
+
+```
+node renderer/src/ext/dev/showcase/captures.mjs check
+```
+
+Compara cada imagem com os arquivos que a desenham, inclusive os dados do jogo, e lista as que envelheceram.
+
+1. Refaça as listadas, em português e inglês, pelo `docs/companion/CAPTURAS.md` do site.
+2. Troque os arquivos numa branch do site e confira a página e os marcadores do manual.
+3. `captures.mjs mark <imagem>...` registra que estão em dia. Também vale quando você abriu a tela e viu que ela
+   continua igual. Nunca marque sem olhar.
+
+Tela nova no site? Inclua a imagem em `renderer/src/ext/dev/showcase/site-captures.json`. Texto trocado só nos
+arquivos de idioma não é detectado: anote na **Entrega** da spec.
+
+## 7. Patch do jogo
+
+O robô refaz os dados e abre a branch `patch/...`. Siga `.claude/skills/atualizar-patch/ROTEIRO.md`.
+
+| O que mudou | Caminho |
+| --- | --- |
+| Só números | Revisar e juntar |
+| A fonte trocou nomes (título com ⚠️) | Traduzir em `pob-names.mjs`, numa `fix/`, e refazer os dados |
+| O jogo tem um tipo novo de coisa | Aviso pelo painel do site, spec e versão nova do app |
+
+Depois de juntar, rode o passo 6: tiers novos também envelhecem as imagens.

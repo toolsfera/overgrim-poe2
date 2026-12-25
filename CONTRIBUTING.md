@@ -22,6 +22,9 @@ the game's terms of use.
 
 ## Pull requests
 
+Work on a branch from `main` (`feat/...` or `fix/...`) and do not change the version number: releases are a separate step
+([docs/dev/FLUXO.md](./docs/dev/FLUXO.md), in Portuguese).
+
 1. Read [docs/dev/ARCHITECTURE.md](./docs/dev/ARCHITECTURE.md) (in Portuguese). Addon code lives in
    `renderer/src/ext`, `main/src/ext` and `ipc/ext`; files from Exiled Exchange 2 are only touched at
    points marked `// [ext]`. This keeps merging upstream updates easy.

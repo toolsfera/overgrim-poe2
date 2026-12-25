@@ -70,12 +70,16 @@ CSC_NAME="Certificate name in Keychain" npm run package
 
 # How to release a version
 
+The whole path, from the branch to the release, is in [docs/dev/FLUXO.md](./docs/dev/FLUXO.md) (in Portuguese). Merging
+into `main` never releases a version.
+
 While you work, write what changed under `## Unreleased` in `CHANGELOG.md`, from the player's point of view.
 Put the main points, in Portuguese and English, in `renderer/src/ext/dev/release/news/next.json` (same shape as
 the other files there: up to 8 short lines). The site's updates page shows them when the version is published.
 
 1. **Close the version**: `node renderer/src/ext/dev/release/release.mjs prepare 0.2.0`. It updates
-   `main/package.json` and gives that name to the open part of the changelog. Commit and push.
+   `main/package.json` and gives that name to the open part of the changelog. It stops if a site screenshot is out of date. Do it on a
+   `release/0.2.0` branch and merge it.
 2. **Build it**: on GitHub, Actions > Addon Release > Run workflow. In some minutes there is a draft in
    Releases with every file and the notes.
 3. **Check and publish**: install it from the draft, play a little, and click *Publish release*.

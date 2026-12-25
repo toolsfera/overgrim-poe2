@@ -4,12 +4,16 @@
  *
  *   node renderer/src/ext/dev/release/release.mjs prepare 0.2.0
  *     sobe a versão em main/package.json e fecha com ela o "Unreleased" do CHANGELOG e o news/next.json
+ *     para se alguma captura do site estiver velha (ver dev/showcase/captures.mjs)
+ *   node renderer/src/ext/dev/release/release.mjs check
+ *     a versão do package.json está fechada: no lock, no CHANGELOG e nas novidades do site
  *   node renderer/src/ext/dev/release/release.mjs notes [arquivo com os hashes]
  *     as notas da versão atual, em Markdown (é o addon-release.yml que usa)
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { staleCaptures } from "../showcase/captures.mjs";
 import { closeNews } from "./news.mjs";
 
 const REPO = path.resolve(
@@ -100,6 +104,24 @@ Já tem instalado? O app se atualiza sozinho. Os outros arquivos servem para ess
     .concat("\n");
 }
 
+/** O que falta para a versão do `package.json` estar fechada; lista vazia quando está tudo certo. */
+export function openEnds() {
+  const version = currentVersion();
+  const lock = JSON.parse(read(LOCK));
+  const news = path.join(path.dirname(fileURLToPath(import.meta.url)), "news");
+  return [
+    lock.version === version && lock.packages[""].version === version
+      ? ""
+      : `main/package-lock.json não está na ${version}`,
+    sectionOf(read(CHANGELOG), version)
+      ? ""
+      : `o CHANGELOG não tem a ${version}`,
+    fs.existsSync(path.join(news, `${version}.json`))
+      ? ""
+      : `falta news/${version}.json`,
+  ].filter(Boolean);
+}
+
 const read = (/** @type {string} */ file) => fs.readFileSync(file, "utf8");
 const currentVersion = () =>
   /** @type {string} */ (JSON.parse(read(PACKAGE)).version);
@@ -110,6 +132,11 @@ function prepare(/** @type {string} */ version) {
   const now = currentVersion();
   if (version !== now && !isNewer(version, now))
     throw new Error(`A versão atual é ${now}: a nova precisa ser maior.`);
+  const stale = staleCaptures();
+  if (stale.length)
+    throw new Error(
+      `As capturas do site mostram telas antigas: ${stale.join(", ")}. Refaça e rode captures.mjs mark.`,
+    );
   const changelog = closeOpenSection(read(CHANGELOG), version);
   const nameNews = closeNews(version);
   for (const file of [PACKAGE, LOCK]) {
@@ -128,15 +155,24 @@ function prepare(/** @type {string} */ version) {
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const [command, value] = process.argv.slice(2);
   if (command === "prepare") prepare(value);
-  else if (command === "notes")
+  else if (command === "check") {
+    const missing = openEnds();
+    if (missing.length)
+      throw new Error(
+        `Versão mudada à mão? Use o \`prepare\`. ${missing.join("; ")}.`,
+      );
+    console.log(`Versão ${currentVersion()} fechada.`);
+  } else if (command === "notes")
     process.stdout.write(
       releaseNotes(
         read(CHANGELOG),
         currentVersion(),
         value ? read(value) : "",
-        !!process.env.VT_KEY,
+        process.env.VT_LINKS === "true",
       ),
     );
   else
-    throw new Error("Use: prepare <versão> ou notes [arquivo com os hashes]");
+    throw new Error(
+      "Use: prepare <versão>, check ou notes [arquivo com os hashes]",
+    );
 }

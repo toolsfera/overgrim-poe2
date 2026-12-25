@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { closeOpenSection, releaseNotes, sectionOf } from "./release.mjs";
+import {
+  closeOpenSection,
+  openEnds,
+  releaseNotes,
+  sectionOf,
+} from "./release.mjs";
 
 const CHANGELOG = `# Changelog
 
@@ -28,6 +33,13 @@ describe("fechar uma versão", () => {
     expect(() => closeOpenSection(CHANGELOG, "0.1.0")).toThrow("já tem");
     const empty = closeOpenSection(CHANGELOG, "0.2.0");
     expect(() => closeOpenSection(empty, "0.3.0")).toThrow("Nada em");
+  });
+});
+
+describe("versão do projeto", () => {
+  // Falhou aqui? A versão foi mudada à mão. O caminho está em docs/dev/FLUXO.md.
+  it("está fechada em todos os lugares", () => {
+    expect(openEnds()).toEqual([]);
   });
 });
 
