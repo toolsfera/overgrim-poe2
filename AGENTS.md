@@ -9,5 +9,6 @@
 - **Tela nova:** `docs/dev/DESIGN.md`.
 - **`.specs/` e `docs/` são locais**, fora do git, com exceção de `docs/dev`. Nunca as adicione a um commit nem
   ligue um arquivo público a elas.
-- **Antes de entregar**, da pasta `renderer`: `npx vitest run`, `npx vitest run --root ../tests/main-ext`,
+- **Durante o trabalho**, só os testes do que mudou: `npx vitest run <pasta ou nome>` (`docs/dev/FLUXO.md`, passo 3).
+- **Ao fechar a implementação**, uma vez, da pasta `renderer`: `npx vitest run`, `npx vitest run --root ../tests/main-ext`,
   `npm run check-types`, `npx eslint src/ext --ext .ts,.vue`.

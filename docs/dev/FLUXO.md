@@ -57,11 +57,26 @@ depois quem envia (o app).
   `renderer/src/ext/dev/release/news/next.json` (pt e en, curta).
 - **Nunca** mude a versão em `main/package.json` à mão. O teste falha.
 
+### Testes
+
+**A cada mudança, só os testes do que você mexeu.** A suíte inteira roda uma vez, ao fechar a implementação, antes do pull
+request. Mudou só documento ou texto? Não precisa de teste.
+
+| Onde | Teste focado |
+| --- | --- |
+| App, em `renderer` | `npx vitest run <pasta ou nome>`, como `src/ext/core/game-data` |
+| App, processo principal | `npx vitest run --root ../tests/main-ext <nome do teste>` |
+| Site, em `front` | `npx vitest run <nome>`, como `projectTalk`, e `npx eslint <arquivos mudados>` |
+| Site, em `api` | `php vendor/bin/phpunit --no-progress tests/<Módulo>` |
+
+Se a suíte inteira falhar no fim, corrija com o teste focado e repita só o que falhou. O pull request roda tudo de novo
+no GitHub.
+
 ## 4. Juntar na `main`
 
 Abra um pull request. Ele entra quando:
 
-- [ ] os testes passaram (`AGENTS.md` de cada repositório);
+- [ ] a suíte inteira passou uma vez, com a implementação fechada (`AGENTS.md` de cada repositório);
 - [ ] a seção **Entrega** da spec foi cumprida;
 - [ ] o dono pediu. Push e merge só com o ok dele, que pode valer para o pedido inteiro.
 
