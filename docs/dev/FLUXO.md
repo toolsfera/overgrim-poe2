@@ -63,7 +63,15 @@ Abra um pull request. Ele entra quando:
 
 - [ ] os testes passaram (`AGENTS.md` de cada repositório);
 - [ ] a seção **Entrega** da spec foi cumprida;
-- [ ] o dono aprovou. Push e merge só com o ok dele.
+- [ ] o dono pediu. Push e merge só com o ok dele, que pode valer para o pedido inteiro.
+
+O GitHub recusa push direto na `main` dos dois repositórios, de qualquer conta. Quem junta é o agente, pelo pull request:
+
+```
+gh pr merge <número> --rebase --delete-branch
+```
+
+Pull request aberto pelo robô de patch não dispara os testes. Feche e reabra com a conta do dono, e eles rodam.
 
 ## 5. Lançar uma versão do app
 
