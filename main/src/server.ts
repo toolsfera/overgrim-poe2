@@ -13,6 +13,9 @@ import type { Logger } from "./RemoteLogger";
 // [ext] rotas HTTP do addon (/ext-api/)
 import { addExtRoutes } from "./ext/http/ext-routes";
 import { ToolStorage } from "./ext/http/tool-storage";
+import originalFs from "original-fs"; // [ext]
+import { measureDiskUsage } from "./ext/disk-usage/disk-usage"; // [ext]
+import { APP_UPDATER_FOLDER } from "../../ipc/ext/brand"; // [ext]
 import { appOrigins, isFromAppPage } from "./ext/http/request-guard"; // [ext]
 import { PobEngine } from "./ext/pob-engine/engine"; // [ext]
 import { CharacterImports } from "./ext/pob-engine/character-import"; // [ext]
@@ -229,6 +232,19 @@ export async function startServer(
       ],
       userDir: path.join(app.getPath("userData"), "apt-data", "pob-engine"),
     }),
+    diskUsage: () =>
+      measureDiskUsage(
+        {
+          program: app.isPackaged
+            ? path.dirname(app.getPath("exe"))
+            : undefined,
+          updates:
+            process.env.LOCALAPPDATA &&
+            path.join(process.env.LOCALAPPDATA, APP_UPDATER_FOLDER),
+          userData: app.getPath("userData"),
+        },
+        originalFs.promises,
+      ),
     trashItem: async (fullPath) => {
       await shell.trashItem(fullPath);
     },

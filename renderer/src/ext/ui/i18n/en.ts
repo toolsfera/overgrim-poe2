@@ -1317,6 +1317,14 @@ export const en = {
     based_on: "Based on",
     site: "Website and manual",
     title: "About and sources",
+    disk: {
+      total: "Disk space: about {0}",
+      program: "Program",
+      updates: "Update installer",
+      cache: "Temporary files",
+      saved: "Your settings and progress",
+      note: "Temporary files rebuild themselves and keep the app fast.",
+    },
     disclaimer:
       "This addon is an independent fan project. It is not made, maintained or endorsed by Grinding Gear Games.",
     data_rights:
