@@ -1,7 +1,7 @@
 /** Quanto a janela da história conta: o resumo ou tudo. Fica guardado entre uma sessão e outra. */
 export type LoreDepth = "quick" | "full";
 
-const STORAGE_KEY = "poe2-addon:lore-depth";
+const STORAGE_KEY = "overgrim:lore-depth";
 
 function defaultStorage(): Storage | undefined {
   return typeof localStorage === "undefined" ? undefined : localStorage;

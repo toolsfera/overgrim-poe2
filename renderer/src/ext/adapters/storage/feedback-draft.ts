@@ -1,6 +1,6 @@
 import { FEEDBACK_KINDS, type FeedbackDraft } from "@ipc/ext/feedback";
 
-const STORAGE_KEY = "poe2-addon:feedback-draft";
+const STORAGE_KEY = "overgrim:feedback-draft";
 
 /** O log não entra: é grande e envelhece; na hora de enviar vale o de agora. */
 export type SavedDraft = Omit<FeedbackDraft, "log" | "area">;

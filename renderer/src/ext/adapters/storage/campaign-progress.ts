@@ -1,7 +1,7 @@
 /** Recompensas da campanha marcadas como pegas, por personagem. */
 export type TakenRewards = Record<string, string[]>;
 
-const STORAGE_KEY = "poe2-addon:campaign-taken";
+const STORAGE_KEY = "overgrim:campaign-taken";
 
 /** O localStorage da janela do overlay; fora do navegador (testes do EE2) não há. */
 function defaultStorage(): Storage | undefined {

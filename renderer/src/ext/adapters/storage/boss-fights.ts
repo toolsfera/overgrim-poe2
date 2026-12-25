@@ -5,7 +5,7 @@
 export type FightMark = "likely" | "open";
 export type FightMarks = Record<string, Record<string, FightMark>>;
 
-const STORAGE_KEY = "poe2-addon:campaign-fights";
+const STORAGE_KEY = "overgrim:campaign-fights";
 
 function defaultStorage(): Storage | undefined {
   return typeof localStorage === "undefined" ? undefined : localStorage;

@@ -29,11 +29,11 @@ describe("recompensas pegas guardadas", () => {
   it("ignora o que não tem o formato certo", () => {
     expect(
       loadTakenRewards(
-        memoryStorage({ "poe2-addon:campaign-taken": '{"Ana":[1,"x"],"B":3}' }),
+        memoryStorage({ "overgrim:campaign-taken": '{"Ana":[1,"x"],"B":3}' }),
       ),
     ).toEqual({ Ana: ["x"] });
     expect(
-      loadTakenRewards(memoryStorage({ "poe2-addon:campaign-taken": "{" })),
+      loadTakenRewards(memoryStorage({ "overgrim:campaign-taken": "{" })),
     ).toEqual({});
     expect(loadTakenRewards(undefined)).toEqual({});
   });

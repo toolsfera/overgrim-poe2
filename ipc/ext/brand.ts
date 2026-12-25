@@ -7,11 +7,6 @@ export const APP_TITLE = "Overgrim — Path of Exile 2 Overlay by Toolsfera";
 export const APP_SITE_URL = "https://toolsfera.com/overgrim/poe2";
 /** Igual ao `appId` do electron-builder.yml: o Windows usa para identificar as notificações. */
 export const APP_ID = "com.toolsfera.overgrim.poe2";
-/**
- * Pastas de dados (`%APPDATA%`) de quando o app tinha outro nome, da mais nova para a mais antiga.
- * A primeira que existir é copiada na primeira abertura.
- */
-export const OLD_APP_NAMES = ["Redmark", "PoE2 Addon"];
 
 export const APP_REPO_URL = "https://github.com/toolsfera/overgrim-poe2";
 export const APP_RELEASES_URL = `${APP_REPO_URL}/releases`;

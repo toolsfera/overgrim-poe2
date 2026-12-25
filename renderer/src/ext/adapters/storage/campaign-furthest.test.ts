@@ -27,7 +27,7 @@ describe("área mais adiantada guardada", () => {
   });
 
   it("ignora o que não tem o formato certo", () => {
-    const key = "poe2-addon:campaign-furthest";
+    const key = "overgrim:campaign-furthest";
     expect(
       loadFurthestAreas(memoryStorage({ [key]: '{"Ana":1,"B":"g1_1"}' })),
     ).toEqual({ B: "g1_1" });
