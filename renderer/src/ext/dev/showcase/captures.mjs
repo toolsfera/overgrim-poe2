@@ -40,16 +40,27 @@ export function visiblePart(
 /** @returns {Captures} */
 export const readCaptures = () => JSON.parse(fs.readFileSync(FILE, "utf8"));
 
+/** @type {string[] | undefined} */
+let tracked;
+/** Uma chamada ao Git só: no Windows cada uma custa caro. */
+function trackedFiles() {
+  tracked ??= spawnSync("git", ["ls-files", "-z", "--", RENDERER], {
+    cwd: REPO,
+    encoding: "utf8",
+    maxBuffer: 64 * 1024 * 1024,
+  })
+    .stdout.split("\0")
+    .filter((file) => file && !/\.test\.ts$/.test(file));
+  return tracked;
+}
+
 /** Os arquivos versionados de cada caminho, em ordem; caminho que não existe mais é erro. */
 export function filesOf(/** @type {string[]} */ sources) {
   return sources.flatMap((source) => {
-    const git = spawnSync("git", ["ls-files", "--", RENDERER + source], {
-      cwd: REPO,
-      encoding: "utf8",
-    });
-    const files = git.stdout
-      .split("\n")
-      .filter((file) => file && !/\.test\.ts$/.test(file));
+    const at = RENDERER + source;
+    const files = trackedFiles().filter(
+      (file) => file === at || file.startsWith(`${at}/`),
+    );
     if (!files.length) throw new Error(`${source} não existe mais`);
     return files.sort();
   });
