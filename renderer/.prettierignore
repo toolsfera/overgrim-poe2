@@ -6,3 +6,6 @@ node_modules
 public
 # [ext] gerado: uma linha por termo, para o git mostrar o que mudou
 src/ext/dev/game-data/patch/snapshot.json
+# [ext] escritos pelos próprios comandos (patch.mjs vocabulary e captures.mjs mark)
+src/ext/dev/game-data/patch/vocabulary.json
+src/ext/dev/showcase/site-captures.json
