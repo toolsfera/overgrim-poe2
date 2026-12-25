@@ -2,8 +2,8 @@
 
 Vale para pessoa e para qualquer IA, no app (`overgrim-poe2`) e no site (`overgrim-poe2-site`).
 
-**Regra de ouro:** entrar na `main` não lança versão. A `main` guarda o que está pronto; a versão é uma decisão à
-parte, do dono.
+**Regra de ouro:** entrar na `main` não lança versão do app. A `main` guarda o que está pronto; a versão é uma decisão à
+parte, do dono. O site é diferente: entrou na `main`, vai ao ar.
 
 ```
 spec → branch → pull request → main → (quando o dono decidir) release/X.Y.Z → rascunho → teste → Publish
@@ -15,7 +15,7 @@ spec → branch → pull request → main → (quando o dono decidir) release/X.
 | --- | --- |
 | Commit ou push numa branch | Nada |
 | Juntar na `main` do app | Nada, salvo se mudou `renderer/public/ext-data`: esses dados vão para os apps instalados |
-| Juntar na `main` do site | Nada: a publicação do site é um passo separado |
+| Juntar na `main` do site | O site novo, sozinho, uns 5 minutos depois, se os testes passarem |
 | Rodar **Addon Release** | Nada: cria um rascunho que só o dono vê |
 | Clicar em **Publish release** | A versão nova, para todos, a entrada na página de atualizações e a análise do VirusTotal |
 
@@ -85,6 +85,9 @@ O GitHub recusa push direto na `main` dos dois repositórios, de qualquer conta.
 ```
 gh pr merge <número> --rebase --delete-branch
 ```
+
+No site, confira o workflow **Publicar site** depois de juntar. Deu errado no ar? **Actions → Publicar site → Run
+workflow → rollback** volta à versão anterior; em seguida, corrija na `main`, porque o próximo merge publica de novo.
 
 Pull request aberto pelo robô de patch não dispara os testes. Feche e reabra com a conta do dono, e eles rodam.
 
