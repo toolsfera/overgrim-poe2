@@ -1,15 +1,21 @@
+import {
+  profileStorage,
+  storageName,
+  type KeyStorage,
+} from "./profile-storage";
+
 /** Quanto a janela da história conta: o resumo ou tudo. Fica guardado entre uma sessão e outra. */
 export type LoreDepth = "quick" | "full";
 
-const STORAGE_KEY = "overgrim:lore-depth";
+const STORAGE_KEY = storageName("lore-depth");
 
-function defaultStorage(): Storage | undefined {
-  return typeof localStorage === "undefined" ? undefined : localStorage;
-}
-
-export function loadLoreDepth(storage = defaultStorage()): LoreDepth {
+export function loadLoreDepth(
+  storage: KeyStorage | undefined = profileStorage,
+): LoreDepth {
   try {
-    return storage?.getItem(STORAGE_KEY) === "full" ? "full" : "quick";
+    return JSON.parse(storage?.getItem(STORAGE_KEY) ?? "null") === "full"
+      ? "full"
+      : "quick";
   } catch {
     return "quick";
   }
@@ -17,11 +23,11 @@ export function loadLoreDepth(storage = defaultStorage()): LoreDepth {
 
 export function saveLoreDepth(
   depth: LoreDepth,
-  storage = defaultStorage(),
+  storage: KeyStorage | undefined = profileStorage,
 ): void {
   try {
-    storage?.setItem(STORAGE_KEY, depth);
+    storage?.setItem(STORAGE_KEY, JSON.stringify(depth));
   } catch {
-    // Sem espaço: a escolha vale só nesta sessão.
+    // A escolha vale só nesta sessão.
   }
 }

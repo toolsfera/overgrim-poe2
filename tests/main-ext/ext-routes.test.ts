@@ -1,4 +1,4 @@
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer, type Server } from "http";
 import type { AddressInfo } from "net";
 import { tmpdir } from "node:os";
@@ -178,6 +178,17 @@ describe("tool storage", () => {
     });
     expect(getRes.status).toBe(200);
     expect(await getRes.json()).toEqual({ value: payload });
+  });
+
+  it("arquivo estragado vira reserva e a chave volta a gravar", async () => {
+    tempDir = await mkdtemp(path.join(tmpdir(), "ext-tool-storage-"));
+    const file = path.join(tempDir, "endgame.json");
+    await writeFile(file, '{"Ana":');
+    const storage = new ToolStorage(tempDir);
+    expect(await storage.read("endgame")).toBeNull();
+    expect(await readFile(`${file}.broken`, "utf8")).toBe('{"Ana":');
+    await storage.write("endgame", "{}");
+    expect(await storage.read("endgame")).toEqual({ value: {} });
   });
 
   it("recusa JSON inválido com 400", async () => {

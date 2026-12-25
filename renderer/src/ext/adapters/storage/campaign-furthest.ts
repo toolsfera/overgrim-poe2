@@ -1,13 +1,17 @@
+import {
+  profileStorage,
+  storageName,
+  type KeyStorage,
+} from "./profile-storage";
+
 /** Área mais adiantada da campanha em que cada personagem já entrou (para a história sem spoiler). */
 export type FurthestAreas = Record<string, string>;
 
-const STORAGE_KEY = "overgrim:campaign-furthest";
+const STORAGE_KEY = storageName("campaign-furthest");
 
-function defaultStorage(): Storage | undefined {
-  return typeof localStorage === "undefined" ? undefined : localStorage;
-}
-
-export function loadFurthestAreas(storage = defaultStorage()): FurthestAreas {
+export function loadFurthestAreas(
+  storage: KeyStorage | undefined = profileStorage,
+): FurthestAreas {
   try {
     const raw = JSON.parse(storage?.getItem(STORAGE_KEY) ?? "{}") as unknown;
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
@@ -23,11 +27,11 @@ export function loadFurthestAreas(storage = defaultStorage()): FurthestAreas {
 
 export function saveFurthestAreas(
   furthest: FurthestAreas,
-  storage = defaultStorage(),
+  storage: KeyStorage | undefined = profileStorage,
 ): void {
   try {
     storage?.setItem(STORAGE_KEY, JSON.stringify(furthest));
   } catch {
-    // Cota cheia: segue só com a memória desta sessão.
+    // Segue só com a memória desta sessão.
   }
 }

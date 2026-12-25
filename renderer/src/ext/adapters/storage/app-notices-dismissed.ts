@@ -1,12 +1,16 @@
-const STORAGE_KEY = "overgrim:app-notices";
+import {
+  profileStorage,
+  storageName,
+  type KeyStorage,
+} from "./profile-storage";
+
+const STORAGE_KEY = storageName("app-notices");
 /** Avisos antigos não voltam: bastam os últimos. */
 const KEEP = 30;
 
-function defaultStorage(): Storage | undefined {
-  return typeof localStorage === "undefined" ? undefined : localStorage;
-}
-
-export function loadDismissedNotices(storage = defaultStorage()): string[] {
+export function loadDismissedNotices(
+  storage: KeyStorage | undefined = profileStorage,
+): string[] {
   try {
     const raw: unknown = JSON.parse(storage?.getItem(STORAGE_KEY) ?? "[]");
     return Array.isArray(raw)
@@ -19,11 +23,11 @@ export function loadDismissedNotices(storage = defaultStorage()): string[] {
 
 export function saveDismissedNotices(
   ids: string[],
-  storage = defaultStorage(),
+  storage: KeyStorage | undefined = profileStorage,
 ): void {
   try {
     storage?.setItem(STORAGE_KEY, JSON.stringify(ids.slice(-KEEP)));
   } catch {
-    // Cota cheia: segue só com a memória desta sessão.
+    // Segue só com a memória desta sessão.
   }
 }

@@ -1,14 +1,17 @@
 import type { GameDataSeen } from "../../core/game-data/notice";
+import {
+  profileStorage,
+  storageName,
+  type KeyStorage,
+} from "./profile-storage";
 
-const STORAGE_KEY = "overgrim:game-data";
+const STORAGE_KEY = storageName("game-data");
 /** Avisos antigos não voltam: bastam os últimos. */
 const KEEP = 20;
 
-function defaultStorage(): Storage | undefined {
-  return typeof localStorage === "undefined" ? undefined : localStorage;
-}
-
-export function loadGameDataSeen(storage = defaultStorage()): GameDataSeen {
+export function loadGameDataSeen(
+  storage: KeyStorage | undefined = profileStorage,
+): GameDataSeen {
   try {
     const raw = JSON.parse(
       storage?.getItem(STORAGE_KEY) ?? "{}",
@@ -26,7 +29,7 @@ export function loadGameDataSeen(storage = defaultStorage()): GameDataSeen {
 
 export function saveGameDataSeen(
   seen: GameDataSeen,
-  storage = defaultStorage(),
+  storage: KeyStorage | undefined = profileStorage,
 ): void {
   try {
     storage?.setItem(
@@ -34,6 +37,6 @@ export function saveGameDataSeen(
       JSON.stringify({ ...seen, dismissed: seen.dismissed.slice(-KEEP) }),
     );
   } catch {
-    // Cota cheia: segue só com a memória desta sessão.
+    // Segue só com a memória desta sessão.
   }
 }

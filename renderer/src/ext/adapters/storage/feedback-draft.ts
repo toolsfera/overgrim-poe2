@@ -1,6 +1,11 @@
 import { FEEDBACK_KINDS, type FeedbackDraft } from "@ipc/ext/feedback";
+import {
+  profileStorage,
+  storageName,
+  type KeyStorage,
+} from "./profile-storage";
 
-const STORAGE_KEY = "overgrim:feedback-draft";
+const STORAGE_KEY = storageName("feedback-draft");
 
 /** O log não entra: é grande e envelhece; na hora de enviar vale o de agora. */
 export type SavedDraft = Omit<FeedbackDraft, "log" | "area">;
@@ -16,12 +21,10 @@ export function newDraft(contact = ""): SavedDraft {
   };
 }
 
-function defaultStorage(): Storage | undefined {
-  return typeof localStorage === "undefined" ? undefined : localStorage;
-}
-
 /** O que a pessoa escreveu e não conseguiu enviar continua aqui. */
-export function loadDraft(storage = defaultStorage()): SavedDraft {
+export function loadDraft(
+  storage: KeyStorage | undefined = profileStorage,
+): SavedDraft {
   const fresh = newDraft();
   try {
     const raw = JSON.parse(storage?.getItem(STORAGE_KEY) ?? "{}") as Partial<
@@ -41,10 +44,13 @@ export function loadDraft(storage = defaultStorage()): SavedDraft {
   }
 }
 
-export function saveDraft(draft: SavedDraft, storage = defaultStorage()): void {
+export function saveDraft(
+  draft: SavedDraft,
+  storage: KeyStorage | undefined = profileStorage,
+): void {
   try {
     storage?.setItem(STORAGE_KEY, JSON.stringify(draft));
   } catch {
-    // Cota cheia: o texto continua na janela aberta.
+    // O texto continua na janela aberta.
   }
 }

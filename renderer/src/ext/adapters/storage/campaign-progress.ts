@@ -1,15 +1,18 @@
+import {
+  profileStorage,
+  storageName,
+  type KeyStorage,
+} from "./profile-storage";
+
 /** Recompensas da campanha marcadas como pegas, por personagem. */
 export type TakenRewards = Record<string, string[]>;
 
-const STORAGE_KEY = "overgrim:campaign-taken";
+const STORAGE_KEY = storageName("campaign-taken");
 
-/** O localStorage da janela do overlay; fora do navegador (testes do EE2) não há. */
-function defaultStorage(): Storage | undefined {
-  return typeof localStorage === "undefined" ? undefined : localStorage;
-}
-
-/** Lê o que está guardado no localStorage do overlay, ignorando o que não tiver o formato certo. */
-export function loadTakenRewards(storage = defaultStorage()): TakenRewards {
+/** Lê o que está guardado, ignorando o que não tiver o formato certo. */
+export function loadTakenRewards(
+  storage: KeyStorage | undefined = profileStorage,
+): TakenRewards {
   try {
     const raw = JSON.parse(storage?.getItem(STORAGE_KEY) ?? "{}") as unknown;
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
@@ -27,11 +30,11 @@ export function loadTakenRewards(storage = defaultStorage()): TakenRewards {
 
 export function saveTakenRewards(
   taken: TakenRewards,
-  storage = defaultStorage(),
+  storage: KeyStorage | undefined = profileStorage,
 ): void {
   try {
     storage?.setItem(STORAGE_KEY, JSON.stringify(taken));
   } catch {
-    // Cota cheia: segue só com a memória desta sessão.
+    // Segue só com a memória desta sessão.
   }
 }

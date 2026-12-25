@@ -58,7 +58,7 @@ overgrim-poe2/
 │   │   ├── ee2-config/               #   onde as configurações do addon ficam na config do EE2
 │   │   ├── ee2-data/                 #   consultas aos dados do EE2 (ex.: mods de waystone)
 │   │   ├── ext-data/                 #   carrega os JSONs de public/ext-data
-│   │   ├── storage/                  #   cache local (traduções)
+│   │   ├── storage/                  #   progresso em arquivo, lido antes das telas (profile-storage.ts)
 │   │   ├── poe-ninja/                #   preços rápidos, histórico, perfis públicos
 │   │   └── host/                     #   chamadas às rotas /ext-api/ do main (IA, arquivos)
 │   ├── ui/                           # Componentes Vue das features novas
@@ -445,7 +445,7 @@ geradores.
 ### Campanha ao vivo
 ```
 core/reference/campaign-progress.ts   (status no ato, conta de XP do EE2, bônus do log para recompensa)
-adapters/storage/campaign-progress.ts (recompensas pegas por personagem no localStorage do overlay)
+adapters/storage/campaign-progress.ts (recompensas pegas por personagem, em arquivo do perfil)
 ui/reference/campaign-live.ts         (estado vindo do log: área, nível da área, personagem, marcas)
 ui/reference/CampaignNowPanel.vue     (janela compacta: onde está, XP e o que falta no ato)
 ui/reference/WidgetCampaignNow.vue    (widget "ext-campaign-now")
@@ -463,7 +463,7 @@ EE2 (`readClientLog`); a janela explica e tem um botão para ligar.
 ```
 core/lore/lore.ts                       (parser do lore.json: atos, personagens, links e retratos da wiki)
 core/lore/unlock.ts                     (o que abre: ato e área mais adiantada na ordem da campanha)
-adapters/storage/campaign-furthest.ts   (área mais adiantada por personagem no localStorage)
+adapters/storage/campaign-furthest.ts   (área mais adiantada por personagem, em arquivo do perfil)
 ui/lore/LorePanel.vue                   (janela: um ato por aba, personagens e chefes já encontrados)
 ui/lore/WidgetLore.vue                  (widget "ext-lore")
 ```
@@ -719,7 +719,7 @@ Os textos ficam em `public/ext-data/endgame/{endgame,mechanics}.json`, escritos 
 `[[Origin Core]]` vira o item com ícone e nome do jogo, `*Caer Tarth*` vira destaque. `patch` e `reviewedAt` dizem
 quando foram conferidos: rever a cada liga. `core/endgame/endgame.test.ts` cobra que todo item, chefe e arte exista.
 
-O que a pessoa marca fica por personagem no `localStorage` (`adapters/storage/endgame-progress.ts`). O log só
+O que a pessoa marca fica por personagem, em arquivo do perfil (`adapters/storage/endgame-progress.ts`). O log só
 anota áreas visitadas (`visitEndgameZone`, chamado por `campaign-live.ts`), que viram "o log viu você lá", nunca
 "feito". Os pontos de ascendência vêm dos nós da build do PoB (`core/endgame/ascendancy.ts`); em `passives.json`,
 o terceiro número de cada nó é 1 para notável mais 2 para nó que não custa ponto.
