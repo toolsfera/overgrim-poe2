@@ -232,8 +232,8 @@ export async function startServer(
       ],
       userDir: path.join(app.getPath("userData"), "apt-data", "pob-engine"),
     }),
-    diskUsage: () =>
-      measureDiskUsage(
+    diskUsage: async () =>
+      await measureDiskUsage(
         {
           program: app.isPackaged
             ? path.dirname(app.getPath("exe"))
