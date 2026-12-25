@@ -86,6 +86,9 @@ npx prettier --check src/ext
 node src/ext/dev/game-data/patch.mjs scope
 ```
 
+Depois de juntar, veja se o site ficou com tela antiga: `node src/ext/dev/showcase/captures.mjs check`
+(`docs/dev/FLUXO.md`, passo 6).
+
 Editou um JSON depois do `finish`? Rode `patch.mjs manifest`. Acrescente uma linha no `CHANGELOG.md`.
 
 ## Como chega em quem usa

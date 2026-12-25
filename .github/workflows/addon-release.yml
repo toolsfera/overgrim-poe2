@@ -29,6 +29,9 @@ jobs:
             echo "::error::A $tag já foi publicada. Suba a versão: veja DEVELOPING.md."
             exit 1
           fi
+          node renderer/src/ext/dev/release/release.mjs check
+          # Rascunho de teste pode sair com captura velha; a versão de verdade passou pelo `prepare`.
+          node renderer/src/ext/dev/showcase/captures.mjs check || echo "::warning::O site mostra telas antigas."
         env:
           GH_TOKEN: ${{ github.token }}
       - run: npm ci
@@ -57,8 +60,8 @@ jobs:
       id-token: write
       attestations: write
     env:
-      # Opcional: com este segredo, os .exe vão para análise no VirusTotal e os links entram nas notas.
-      VT_KEY: ${{ secrets.VIRUSTOTAL_API_KEY }}
+      # Com o segredo guardado, as notas saem com o link da análise, que o virustotal.yml faz ao publicar.
+      VT_LINKS: ${{ secrets.VIRUSTOTAL_API_KEY != '' }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -107,13 +110,3 @@ jobs:
             --notes-file ../../notes.md Overgrim-PoE2-*.exe Overgrim-PoE2-*.exe.blockmap latest.yml SHA256SUMS.txt
         env:
           GH_TOKEN: ${{ github.token }}
-      - name: VirusTotal
-        if: env.VT_KEY != ''
-        continue-on-error: true
-        working-directory: ./main/dist
-        shell: bash
-        run: |
-          for file in Overgrim-PoE2-*.exe; do
-            url=$(curl -sf -H "x-apikey: $VT_KEY" https://www.virustotal.com/api/v3/files/upload_url | jq -r .data)
-            curl -sf -H "x-apikey: $VT_KEY" -F "file=@$file" "$url" > /dev/null && echo "enviado: $file"
-          done

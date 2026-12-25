@@ -1,0 +1,88 @@
+{
+  "shared": [
+    "src/ext/ui/theme",
+    "src/ext/ui/components",
+    "public/images/ext/skins/overgrim"
+  ],
+  "images": {
+    "telas/price": {
+      "sources": ["src/ext/ui/pricing", "src/web/price-check"],
+      "takenAt": "2026-12-25",
+      "print": "1701088659af6813"
+    },
+    "telas/build": {
+      "sources": ["src/ext/ui/build-checker", "src/ext/ui/dock"],
+      "takenAt": "2026-12-25",
+      "print": "495db3cff61ba6c6"
+    },
+    "telas/craft": {
+      "sources": [
+        "src/ext/ui/crafting",
+        "src/ext/ui/dock",
+        "public/ext-data/crafting/mod-tiers.json"
+      ],
+      "takenAt": "2026-12-25",
+      "print": "5c2c6367cab2302b"
+    },
+    "telas/search": {
+      "sources": ["src/ext/ui/search", "src/ext/ui/dock"],
+      "takenAt": "2026-12-25",
+      "print": "fce552708e1604f2"
+    },
+    "telas/campaign": {
+      "sources": [
+        "src/ext/ui/reference/CampaignPanel.vue",
+        "src/ext/ui/reference/CampaignOverview.vue",
+        "src/ext/ui/dock",
+        "public/ext-data/reference/areas.json",
+        "public/ext-data/reference/area-sights.json"
+      ],
+      "takenAt": "2026-12-25",
+      "print": "5d67104c90e89285"
+    },
+    "telas/loot": {
+      "sources": ["src/ext/ui/loot-filter", "src/ext/ui/dock"],
+      "takenAt": "2026-12-25",
+      "print": "d6754dbba1197502"
+    },
+    "telas/endgame": {
+      "sources": [
+        "src/ext/ui/endgame",
+        "src/ext/ui/dock",
+        "public/ext-data/endgame/endgame.json"
+      ],
+      "takenAt": "2026-12-25",
+      "print": "75c949dbd628a661"
+    },
+    "mods": {
+      "sources": [
+        "src/ext/ui/crafting",
+        "public/ext-data/crafting/mod-tiers.json"
+      ],
+      "takenAt": "2026-12-25",
+      "print": "0c9926f5337f6f49"
+    },
+    "game-search": {
+      "sources": ["src/ext/ui/search"],
+      "takenAt": "2026-12-25",
+      "print": "5ce2f4d6e69a59c2"
+    },
+    "campaign-now": {
+      "sources": [
+        "src/ext/ui/reference/CampaignNowPanel.vue",
+        "public/ext-data/reference/area-sights.json"
+      ],
+      "takenAt": "2026-12-25",
+      "print": "06a77994d92f7129"
+    },
+    "price-tiers": {
+      "sources": [
+        "src/ext/ui/pricing",
+        "src/web/price-check",
+        "public/ext-data/crafting/mod-tiers.json"
+      ],
+      "takenAt": "2026-12-25",
+      "print": "b0ad1eb5e4cd2610"
+    }
+  }
+}
