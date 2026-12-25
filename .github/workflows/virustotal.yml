@@ -1,0 +1,54 @@
+# Quando uma versão é publicada, manda o instalador e o portátil ao VirusTotal, espera a análise e põe o resultado nas
+# notas. Se algum antivírus acusar, abre uma issue no nome do dono. Não despublica nada: quem decide é o dono.
+# Só depois de publicar, porque todo arquivo enviado lá fica acessível a outras pessoas.
+name: VirusTotal
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Versão já publicada, como v0.1.0"
+        required: true
+
+concurrency: virustotal
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+      issues: write
+    env:
+      VT_KEY: ${{ secrets.VIRUSTOTAL_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - name: Check the release
+        run: |
+          [[ -n "$VT_KEY" ]] || { echo "::error::Falta o segredo VIRUSTOTAL_API_KEY."; exit 1; }
+          [[ "$(gh release view "$TAG" --json isDraft --jq .isDraft)" == false ]] ||
+            { echo "::error::$TAG ainda é rascunho: nada foi enviado."; exit 1; }
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Scan
+        run: |
+          gh release download "$TAG" --pattern '*.exe' --dir "$RUNNER_TEMP/exe"
+          gh release view "$TAG" --json body --jq .body > "$RUNNER_TEMP/notas.md"
+          node renderer/src/ext/dev/release/virustotal.mjs "$RUNNER_TEMP/exe" "$RUNNER_TEMP/notas.md" "$RUNNER_TEMP/saida"
+          gh release edit "$TAG" --notes-file "$RUNNER_TEMP/saida/notas.md"
+      - name: Warn the owner
+        run: |
+          alert="$RUNNER_TEMP/saida/alerta.md"
+          [[ -f "$alert" ]] || exit 0
+          cat "$alert" >> "$GITHUB_STEP_SUMMARY"
+          gh issue create --title "VirusTotal acusou a $TAG" --body-file "$alert" --assignee "$OWNER"
+        env:
+          OWNER: ${{ github.repository_owner }}
