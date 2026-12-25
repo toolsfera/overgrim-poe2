@@ -3,7 +3,7 @@ import type { EndgameMarks } from "../../core/endgame/progress";
 /** O que cada personagem já fez no fim de jogo. */
 export type EndgameProgress = Record<string, EndgameMarks>;
 
-const STORAGE_KEY = "poe2-addon:endgame";
+const STORAGE_KEY = "overgrim:endgame";
 
 function defaultStorage(): Storage | undefined {
   return typeof localStorage === "undefined" ? undefined : localStorage;

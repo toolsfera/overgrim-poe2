@@ -82,7 +82,7 @@ describe("localStorageTranslationCache", () => {
     localStorageTranslationCache(storage).set([["k", "v"]]);
     expect(localStorageTranslationCache(storage).get("k")).toBe("v");
 
-    storage.setItem("poe2-addon:translations", "{lixo");
+    storage.setItem("overgrim:translations", "{lixo");
     expect(localStorageTranslationCache(storage).get("k")).toBeUndefined();
   });
 });

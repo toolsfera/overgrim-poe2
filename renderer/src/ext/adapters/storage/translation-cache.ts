@@ -4,7 +4,7 @@ export interface TranslationCache {
   set(entries: Array<[key: string, value: string]>): void;
 }
 
-const STORAGE_KEY = "poe2-addon:translations";
+const STORAGE_KEY = "overgrim:translations";
 /** Acima disso as entradas mais antigas saem (a ordem de inserção é a idade). */
 const MAX_ENTRIES = 3000;
 

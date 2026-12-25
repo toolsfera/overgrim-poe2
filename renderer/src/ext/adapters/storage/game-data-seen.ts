@@ -1,6 +1,6 @@
 import type { GameDataSeen } from "../../core/game-data/notice";
 
-const STORAGE_KEY = "poe2-addon:game-data";
+const STORAGE_KEY = "overgrim:game-data";
 /** Avisos antigos não voltam: bastam os últimos. */
 const KEEP = 20;
 

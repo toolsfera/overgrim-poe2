@@ -103,7 +103,7 @@ describe("useToolStorage", () => {
   it("migra estado local não-padrão para o servidor quando GET retorna 404", async () => {
     const storage = createMemoryStorage();
     storage.setItem(
-      "poe2-addon:exchange-favorites",
+      "overgrim:exchange-favorites",
       JSON.stringify([["exalted", "divine"]]),
     );
     stubHttpWindow(storage);

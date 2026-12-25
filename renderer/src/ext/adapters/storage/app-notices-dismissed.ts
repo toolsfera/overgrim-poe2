@@ -1,4 +1,4 @@
-const STORAGE_KEY = "poe2-addon:app-notices";
+const STORAGE_KEY = "overgrim:app-notices";
 /** Avisos antigos não voltam: bastam os últimos. */
 const KEEP = 30;
 

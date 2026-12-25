@@ -29,7 +29,7 @@ export function useToolStorage<T>(
   if (existing) return existing as Ref<T>;
 
   const value = scope.run(() => {
-    const local = useStorage<T>(`poe2-addon:${key}`, defaultValue);
+    const local = useStorage<T>(`overgrim:${key}`, defaultValue);
     if (!canUseHostStorage()) {
       ready.set(key, Promise.resolve());
       return local;

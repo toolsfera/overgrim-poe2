@@ -19,9 +19,7 @@ First public version, built on Exiled Exchange 2 1.0.104.
 que compara o seu Path of Building com um guia, filtro de loot, guias de endgame, da liga e da campanha,
 e um tour na primeira abertura.
 
-### Name, safety and data
-- The app is now called Overgrim. Settings from the test versions ("PoE2 Addon") are copied on first
-  launch; the old folder is left alone.
+### Safety and data
 - The app's internal server only answers the app itself: websites open in a browser can no longer read
   settings or send commands to it.
 - Electron 45, Vue 3.5 and other libraries updated to versions without known vulnerabilities.

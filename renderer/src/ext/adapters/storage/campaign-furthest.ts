@@ -1,7 +1,7 @@
 /** Área mais adiantada da campanha em que cada personagem já entrou (para a história sem spoiler). */
 export type FurthestAreas = Record<string, string>;
 
-const STORAGE_KEY = "poe2-addon:campaign-furthest";
+const STORAGE_KEY = "overgrim:campaign-furthest";
 
 function defaultStorage(): Storage | undefined {
   return typeof localStorage === "undefined" ? undefined : localStorage;
