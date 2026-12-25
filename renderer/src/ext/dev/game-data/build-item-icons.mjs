@@ -66,14 +66,22 @@ for (const { icon } of rows) {
   if (art && !official.has(art)) official.set(art, icon);
 }
 
+/** O que o arquivo já tinha: base que o jogo renomeou some do RePoE, mas o EE2 ainda usa o nome antigo. */
+const previous = fs.existsSync(OUT)
+  ? JSON.parse(fs.readFileSync(OUT, "utf8")).icons
+  : {};
+
 /** @type {Record<string, Record<string, string>>} */
 const icons = { ITEM: {}, UNIQUE: {}, GEM: {} };
 const missing = [];
 const arts = new Set();
 for (const { namespace, refName, icon } of rows) {
   if (icon?.startsWith("https://") || !icons[namespace]) continue;
-  const art = (namespace === "UNIQUE" ? uniques : bases).get(refName);
+  const art =
+    (namespace === "UNIQUE" ? uniques : bases).get(refName) ??
+    previous[namespace]?.[refName];
   if (!art) missing.push(`${namespace} ${refName}`);
+  else if (art.startsWith("https://")) icons[namespace][refName] = art;
   else if (official.has(art))
     icons[namespace][refName] = official.get(art) ?? "";
   else {

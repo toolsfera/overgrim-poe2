@@ -6,6 +6,7 @@
  *   node src/ext/dev/game-data/patch.mjs check              saiu versão nova?
  *   node src/ext/dev/game-data/patch.mjs update [--slow]    refaz os dados e escreve .patch/relatorio.md
  *   node src/ext/dev/game-data/patch.mjs finish [--game 1.0.0d] [--change "pt | en"]... [--data-only]
+ *   node src/ext/dev/game-data/patch.mjs vocabulary         aceita os nomes novos, depois de o app saber lê-los
  *   node src/ext/dev/game-data/patch.mjs manifest           refaz o manifesto depois de editar um JSON
  *   node src/ext/dev/game-data/patch.mjs scope [--diff x]   só arquivo de dados foi mexido? (aqui, ou num diff
  *                                                           ainda não aplicado)
@@ -14,6 +15,7 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import {
+  BREAKS,
   committed,
   dataFiles,
   EXT_DATA,
@@ -41,6 +43,7 @@ import {
 } from "./patch/snapshot.mjs";
 import { latest, upstream } from "./patch/sources.mjs";
 import { runSteps } from "./patch/steps.mjs";
+import { formatBreaks, saveVocabulary } from "./patch/vocabulary.mjs";
 
 const [command, ...args] = process.argv.slice(2);
 const has = (/** @type {string} */ name) => args.includes(name);
@@ -118,6 +121,10 @@ async function update() {
     to.export !== from.export || files.length > 0 || review.length > 0;
   if (open) fs.writeFileSync(PENDING, JSON.stringify({ to, snapshot }));
   else fs.rmSync(PENDING, { force: true });
+  const breaks = formatBreaks();
+  if (breaks.length)
+    fs.writeFileSync(BREAKS, breaks.map((line) => `- ${line}\n`).join(""));
+  else fs.rmSync(BREAKS, { force: true });
   fs.writeFileSync(
     REPORT,
     writeReport({
@@ -126,6 +133,7 @@ async function update() {
       steps,
       files,
       review,
+      breaks,
       terms: diffEntries(label(before), label(snapshot)),
       news: news.items,
       newsError: news.error,
@@ -141,6 +149,9 @@ async function update() {
       failed.length
         ? `Falharam: ${failed.join(", ")}.`
         : "Nenhum passo falhou.",
+      ...(breaks.length
+        ? ["ATENÇÃO: o app não sabe ler parte dos dados novos.", ...breaks]
+        : []),
       `Relatório: ${path.relative(process.cwd(), REPORT)}`,
       open
         ? `Depois de rever: patch.mjs finish --game ${to.game}`
@@ -225,6 +236,12 @@ const COMMANDS = {
   update,
   finish,
   scope,
+  vocabulary: () => {
+    const breaks = formatBreaks();
+    saveVocabulary();
+    fs.rmSync(BREAKS, { force: true });
+    console.log(breaks.length ? breaks.join("\n") : "Nada mudou.");
+  },
   manifest: () => {
     const { game, export: exported } = writeManifest();
     console.log(`Manifesto refeito: ${game} (${exported}).`);

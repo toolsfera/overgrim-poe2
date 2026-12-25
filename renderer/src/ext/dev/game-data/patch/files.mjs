@@ -13,6 +13,8 @@ export const EXT_DATA = path.join(RENDERER, "public/ext-data");
 /** O relatório e o que ainda não foi fechado; fora do git. */
 export const WORK = path.join(RENDERER, ".patch");
 export const REPORT = path.join(WORK, "relatorio.md");
+/** Só existe quando os dados novos têm algo que o app não sabe ler. */
+export const BREAKS = path.join(WORK, "quebra.md");
 export const PENDING = path.join(WORK, "pendente.json");
 
 /** @returns {any} */

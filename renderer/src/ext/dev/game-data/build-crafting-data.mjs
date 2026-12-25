@@ -28,6 +28,7 @@ import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readAssignments, readLuaTable } from "./lua-table.mjs";
+import { augmentSlotsOf, baseTypeOf } from "./pob-names.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = resolve(HERE, "../../../../public/ext-data/crafting");
@@ -173,7 +174,7 @@ function buildAugments(runes) {
       limit: first.limit ?? null,
       limitId: first.limitId ?? null,
       bound: Boolean(first.isSocketBound),
-      slots: Object.entries(bySlot).map(([slot, effect]) => ({
+      slots: augmentSlotsOf(bySlot).map(([slot, effect]) => ({
         slot,
         lines: (effect.$list ?? []).map(cleanGameText),
         bonded: (effect.bonded?.$list ?? []).map(cleanGameText),
@@ -229,7 +230,7 @@ async function main() {
     for (const base of Object.values(readAssignments(source, 'itemBases["'))) {
       if (!base?.name || !base.tags) continue;
       bases[base.name] = {
-        type: base.type,
+        type: baseTypeOf(base).type,
         tags: Object.keys(base.tags).filter((t) => base.tags[t]),
       };
     }

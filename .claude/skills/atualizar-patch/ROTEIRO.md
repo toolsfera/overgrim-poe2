@@ -39,6 +39,9 @@ Passo que falha fica com o arquivo antigo e aparece no relatório. Os outros seg
 
 ### 3. Ler o relatório
 
+- **⚠️ O app não sabe ler estes dados:** a fonte trocou um nome que o código usa (na 1.0.1, "Shield" virou quatro
+  tipos). Não junte. Se o jogo não mudou, traduza o nome em `pob-names.mjs`, e o app já instalado continua servindo. Se
+  mudou, ensine o app, rode `patch.mjs vocabulary`, suba o `GAME_DATA_SCHEMA` e publique uma versão.
 - **Textos para rever:** cada um traz o motivo, com o antes e o agora.
 - **Glossário:** termo novo começado por `Contains` costuma ser mecânica nova.
 - **Dados do jogo:** o que entrou, saiu e mudou, com amostras do antes e do agora. **Confira as amostras.** Linha
@@ -72,7 +75,7 @@ node src/ext/dev/game-data/patch.mjs finish --game 1.0.0d \
 ```
 
 - `--game` é a versão como o jogo escreve. O `update` sugere uma, mas confira nas notas: a GGG às vezes pula letra.
-- Cada `--change` aparece para quem usa o app. Até quatro, do ponto de vista do jogador.
+- Cada `--change` aparece na página de atualizações do site. Até quatro, curtos, do ponto de vista do jogador.
 - `--data-only` quando ninguém reviu os textos: os dados entram e a data dos textos fica a antiga.
 
 ### 6. Conferir
@@ -89,10 +92,14 @@ Editou um JSON depois do `finish`? Rode `patch.mjs manifest`. Acrescente uma lin
 
 1. O commit entra na `main`.
 2. `addon-data.yml` roda os testes e publica `ext-data` na branch `data`.
-3. O app olha essa branch a cada 6 horas de uso, baixa só o que mudou, confere tudo e mostra a faixa no painel.
+3. `site-news.yml` manda o que mudou para a página de atualizações do site.
+4. O app olha essa branch a cada 6 horas de uso, baixa só o que mudou, confere tudo e mostra a faixa no painel.
 
 O app só baixa JSON. Mudou o **formato** de um deles? Suba `GAME_DATA_SCHEMA` em `ipc/ext/game-data.ts` e
-publique uma versão do app: as antigas passam a ignorar os dados novos em vez de quebrar.
+publique uma versão do app: as antigas ficam com os dados que têm e pedem para a pessoa atualizar.
+
+Enquanto os dados não chegam, o app avisa que o jogo está à frente, pela versão do log ou, sem ele, pela que o
+`project-status.yml` publica de hora em hora. As telas de craft, gemas e endgame mostram o aviso até os dados chegarem.
 
 O repositório precisa ser **público**. Num privado o app recebe 404 e segue com os dados que tem.
 
@@ -102,6 +109,8 @@ O repositório precisa ser **público**. Num privado o app recebe 404 e segue co
 
 - **Sem chave de IA:** o pull request traz só os dados, e os textos para rever ficam na lista.
 - **Com chave:** a IA segue este roteiro e corrige os textos.
+- **Título com ⚠️:** o app não sabe ler parte dos dados. Os testes do `Addon Data` também barram a publicação.
+- **Falhou:** abre a issue "O robô de patch falhou" no nome do dono.
 
 A IA roda num job sem permissão de gravar no repositório. Outro job, que não lê site nenhum, confere se só
 dados foram mexidos, repete os testes e abre o pull request. Ninguém aceita sozinho: alguém lê e junta.

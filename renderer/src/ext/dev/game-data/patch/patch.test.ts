@@ -9,7 +9,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it, vi } from "vitest";
 import { readManifest } from "@ipc/ext/game-data";
-import { readUnique } from "../build-reference-data.mjs";
+import { readBase, readUnique } from "../build-reference-data.mjs";
+import { augmentSlotsOf } from "../pob-names.mjs";
 import { hashFiles, nextManifest } from "./manifest.mjs";
 import { steamText } from "./news.mjs";
 import {
@@ -21,7 +22,8 @@ import {
 } from "./report.mjs";
 import { handWritten, readBasis, savedSnapshot } from "./snapshot.mjs";
 import { imageExists } from "./images.mjs";
-import { runStep, runSteps, STEPS } from "./steps.mjs";
+import { errorOf, runStep, runSteps, STEPS } from "./steps.mjs";
+import { formatBreaks, knownVocabulary } from "./vocabulary.mjs";
 
 const work = mkdtempSync(join(tmpdir(), "patch-"));
 afterAll(() => rmSync(work, { recursive: true, force: true }));
@@ -147,6 +149,7 @@ describe("comparação dos dados", () => {
       ],
       review: [{ ...handWritten()[0], reasons: ["**Troop** mudou"] }],
       terms: empty,
+      breaks: ["**tipo de base** novo: Buckler"],
       news: [],
       newsError: "",
       reading: [],
@@ -159,6 +162,8 @@ describe("comparação dos dados", () => {
       "Entrou (1): Arc",
       "- [ ] `mechanics/conquerors`",
       "**Troop** mudou",
+      "## ⚠️ O app não sabe ler estes dados",
+      "novo: Buckler",
     ])
       expect(report).toContain(part);
   });
@@ -170,6 +175,43 @@ describe("comparação dos dados", () => {
 });
 
 describe("fonte que mudou de formato", () => {
+  // Falhou aqui? As telas perderiam itens sem dar erro. Ensine o nome ao app, ou traduza em
+  // pob-names.mjs. Só depois rode: node src/ext/dev/game-data/patch.mjs vocabulary
+  it("o app sabe ler todos os nomes dos dados", () => {
+    expect(formatBreaks()).toEqual([]);
+  });
+  it("diz o nome que entrou e o que sumiu", () => {
+    const known = knownVocabulary();
+    const now = {
+      ...known,
+      "tipo de base": known["tipo de base"].map((type) =>
+        type === "Shield" ? "Buckler" : type,
+      ),
+    };
+    expect(formatBreaks(known, now)).toEqual([
+      "**tipo de base** (`reference/bases.json`) novo: Buckler; sumiu: Shield",
+    ]);
+  });
+  it("escudo e bordão ficam com os tipos que o app instalado conhece", () => {
+    const base = { name: "X", type: "Buckler", subType: "Evasion" };
+    expect(readBase(base)).toMatchObject({
+      type: "Shield",
+      subType: "Evasion",
+    });
+    expect(readBase({ name: "Y", type: "Quarterstaff" })).toMatchObject({
+      type: "Staff",
+      subType: "Warstaff",
+    });
+  });
+  it("o encaixe genérico de escudo vira os escudos que faltam", () => {
+    expect(augmentSlotsOf({ targe: 1, shield: 2, sceptre: 3 })).toEqual([
+      ["targe", 1],
+      ["buckler", 2],
+      ["crest shield", 2],
+      ["tower shield", 2],
+      ["sceptre", 3],
+    ]);
+  });
   it("o único fica só com as linhas da versão atual", () => {
     const unique = readUnique(
       [
@@ -201,6 +243,7 @@ describe("fonte que mudou de formato", () => {
       files: [file],
       review: [],
       terms: file.diff,
+      breaks: [],
       news: [],
       newsError: "",
       reading: [],
@@ -212,6 +255,21 @@ describe("fonte que mudou de formato", () => {
 });
 
 describe("passos", () => {
+  it("todo passo entrega o que o gerador dele exige", () => {
+    const sources = { pob: "pob", repoe: "repoe", pages: "pages" };
+    for (const step of STEPS) {
+      const code = readFileSync(`src/ext/dev/game-data/${step.script}`, "utf8");
+      const asked = [...code.matchAll(/"(?:falta|informe) (--[a-z]+)/g)];
+      for (const [, flag] of asked)
+        expect(step.args?.(sources) ?? [], step.id).toContain(flag);
+    }
+  });
+  it("o erro contado é a mensagem, não o fim da pilha", () => {
+    const stack = Array.from({ length: 9 }, (_, i) => `    at f${i} (x:1)`);
+    const output = ["file:///x.mjs:24", "Error: falta --cache", ...stack];
+    expect(errorOf(output.join("\n"))).toContain("Error: falta --cache");
+    expect(errorOf("git: sem rede")).toBe("git: sem rede");
+  });
   it("cada passo tem gerador e só escreve em ext-data", () => {
     for (const step of STEPS) {
       expect(readFileSync(`src/ext/dev/game-data/${step.script}`)).toBeTruthy();
@@ -235,7 +293,7 @@ describe("passos", () => {
     const step = { id: "ruim", script: "ruim.mjs", outputs: ["a/x.json"] };
     const result = await runStep(
       step,
-      { pob: "", repoe: "" },
+      { pob: "", repoe: "", pages: "" },
       { root, scripts: work },
     );
     expect(result.ok).toBe(false);

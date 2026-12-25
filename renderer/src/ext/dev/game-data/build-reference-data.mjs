@@ -20,6 +20,7 @@ import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readAssignments, readLuaTable } from "./lua-table.mjs";
+import { baseTypeOf } from "./pob-names.mjs";
 import {
   campaignReleaseAreas,
   campaignSources,
@@ -70,8 +71,7 @@ export function readBase(base) {
   const c = base.charm;
   return compact({
     name: base.name,
-    type: base.type,
-    subType: base.subType,
+    ...baseTypeOf(base),
     level: req.level ?? 1,
     str: req.str,
     dex: req.dex,

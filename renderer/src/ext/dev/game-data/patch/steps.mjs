@@ -12,7 +12,7 @@ import { EXT_DATA, RENDERER, SCRIPTS } from "./files.mjs";
 import { diffEntries, entriesOf } from "./report.mjs";
 
 /**
- * @typedef {{ pob: string, repoe: string }} Sources
+ * @typedef {{ pob: string, repoe: string, pages: string }} Sources
  * @typedef {{ id: string, script: string, args?: (s: Sources) => string[], outputs: string[], after?: string, slow?: boolean }} Step
  */
 
@@ -66,6 +66,7 @@ export const STEPS = [
     // Uns 5 minutos no poe2db; a campanha só muda em versão grande.
     id: "campanha",
     script: "build-area-sights.mjs",
+    args: ({ pages }) => ["--cache", pages],
     outputs: ["reference/area-sights.json"],
     slow: true,
   },
@@ -148,6 +149,13 @@ function restoreUnchanged(
       fs.writeFileSync(full, body);
 }
 
+/** A mensagem do erro. O Node a escreve antes da pilha, e só o fim da saída não diria o motivo. */
+export function errorOf(/** @type {string} */ output) {
+  const lines = output.trim().split("\n");
+  const at = lines.findIndex((line) => /^\w*Error\b/.test(line));
+  return (at < 0 ? lines.slice(-6) : lines.slice(at, at + 4)).join("\n");
+}
+
 /** Roda um passo; se ele falhar, os arquivos dele voltam ao que eram. */
 export async function runStep(
   /** @type {Step} */ step,
@@ -179,9 +187,7 @@ export async function runStep(
   return {
     id: step.id,
     ok: false,
-    error: broken
-      ? `${broken} saiu quebrado`
-      : result.output.trim().split("\n").slice(-6).join("\n"),
+    error: broken ? `${broken} saiu quebrado` : errorOf(result.output),
   };
 }
 
@@ -202,7 +208,10 @@ export async function runSteps({
     root,
   );
   try {
-    const sources = await sourcesIn(work);
+    const sources = {
+      ...(await sourcesIn(work)),
+      pages: path.join(work, "paginas"),
+    };
     /** @type {{ id: string, ok: boolean, error: string }[]} */
     const done = await Promise.all(
       steps
