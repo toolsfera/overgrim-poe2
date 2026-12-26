@@ -126,7 +126,11 @@ export function useWidgetDrag(
     document.addEventListener("mousemove", move);
     document.addEventListener("mouseup", end);
   }
-  onBeforeUnmount(() => stop?.());
+  onBeforeUnmount(() => {
+    stop?.();
+    // Fechou no meio do arrasto: sem isto, o ímã ficaria parado para todas as janelas.
+    if (dragging.value) magnet.endDrag(false);
+  });
 
   return { dragging, guides, start };
 }

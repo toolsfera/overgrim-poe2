@@ -26,6 +26,8 @@ export class OverlayWindow {
   private syncHudButton = () => {};
   private overlayKey: string = "Shift + Space";
   private isOverlayKeyUsed = false;
+  /** [ext] O overlay de agora foi aberto pela tecla dele: a página que recarrega precisa saber. */
+  private openedByKey = false;
   /** [ext] há um diálogo por cima das janelas do overlay. */
   private dialogOpen = false;
   private shouldShowOverlay = true;
@@ -74,7 +76,7 @@ export class OverlayWindow {
           payload: {
             game: this.poeWindow.isActive,
             overlay: this.isInteractable,
-            usingHotkey: false,
+            usingHotkey: this.openedByKey,
           },
         });
       }
@@ -364,6 +366,8 @@ export class OverlayWindow {
         usingHotkey: this.isOverlayKeyUsed,
       },
     });
+    this.openedByKey =
+      this.isInteractable && (this.openedByKey || this.isOverlayKeyUsed); // [ext]
     this.isOverlayKeyUsed = false;
     this.syncWindowVisibility();
     this.syncHudButton(); // [ext]
