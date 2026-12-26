@@ -69,8 +69,8 @@ O botão principal tem a altura do nível 2, com 1rem dos lados e letra de 1rem.
 - **Ficha de um assunto** (chefe, mecânica): `endgame/sheet.css`, com `StepList` de um lado e `ItemPrices` do outro.
   O próximo passo de uma lista leva o fundo âmbar; só um por tela.
 - **Urgência (Verificador):** a cor cobre o cartão. Vermelho em no máximo três peças (`urgentSlots`) e nas
-  defesas longe do alvo, barra âmbar no resto a trocar, e o que está bom recua com `--ext-dim`. Dourado cheio
-  só em "Buscar no mercado".
+  defesas longe do alvo, barra âmbar no resto a trocar, e o que está bom recua com `--ext-dim`. "Buscar no
+  mercado" é um botão comum, na linha do título.
 
 ## Regras
 

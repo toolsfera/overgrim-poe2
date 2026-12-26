@@ -1852,6 +1852,9 @@ export const pt: ExtMessages = {
     skills: "Habilidades",
     in_skill: "em {skill}",
     done: "Já fiz tudo",
+    snooze: "Lembrar em {n} horas",
+    snooze_hint:
+      "Some até lá, ou até a próxima etapa. As trocas continuam no Verificador de build, em Gemas.",
     skip: "Não vou usar isso",
     open_pob: "Abrir o PoB",
     open_guide: "Ver o guia",

@@ -10,7 +10,6 @@
       <!-- A busca só sai com o clique: cada uma conta no limite do site. -->
       <ExtButton
         v-if="category"
-        variant="primary"
         icon="buy"
         class="ext-piece-view__search"
         :label="t('build_checker.gear.search')"
@@ -530,12 +529,17 @@ function openWorkshop() {
 }
 .ext-piece-view__head {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: var(--ext-space-1) var(--ext-space-3);
 }
+/* O motivo quebra linha; o botão fica sempre na linha do título. */
 .ext-piece-view__head p {
+  flex: 1;
+  min-width: 0;
   font-size: 1rem;
+}
+.ext-piece-view__head h3 {
+  flex: none;
 }
 
 .ext-piece-view__versus {
@@ -665,22 +669,7 @@ function openWorkshop() {
 }
 /* O único dourado cheio da tela: é o que se faz depois de olhar a peça. */
 .ext-piece-view .ext-piece-view__search {
-  margin-inline-start: auto;
-  padding: var(--ext-space-2) var(--ext-space-4);
-  border-color: color-mix(in srgb, var(--ext-gold) 70%, #fff);
-  background: linear-gradient(
-    color-mix(in srgb, var(--ext-gold) 88%, #fff),
-    color-mix(in srgb, var(--ext-gold) 86%, #000)
-  );
-  color: var(--ext-bg);
-  font-size: 1.125rem;
-  text-shadow: none;
-}
-.ext-piece-view .ext-piece-view__search:hover {
-  filter: brightness(1.12);
-}
-.ext-piece-view .ext-piece-view__search :deep(*) {
-  color: inherit;
+  flex: none;
 }
 @container (min-width: 44rem) {
   .ext-piece-view__versus {

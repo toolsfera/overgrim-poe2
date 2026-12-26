@@ -1,122 +1,123 @@
 <template>
-  <Transition name="ext-step">
-    <aside
-      v-if="visible"
-      class="ext-theme ext-step"
-      :style="stripStyle"
-      role="status"
-    >
-      <ExtFrame class="ext-step__frame">
-        <div class="ext-step__inner">
-          <header class="ext-step__head">
-            <h3>
-              {{
-                currentStep
-                  ? t("build_step.title", range)
-                  : t("build_step.respec.title", { level: respecLevel })
-              }}
-            </h3>
-            <p>
-              {{
-                t(
-                  currentStep ? "build_step.level" : "build_step.respec.level",
-                  { level: stepLevel },
-                )
-              }}
-            </p>
-            <p v-if="currentStep?.stale">{{ t("build_step.stale") }}</p>
-            <template v-if="open">
-              <div class="ext-step__actions">
-                <ExtButton small icon="check" @click="finishStep">{{
-                  t("build_step.done")
-                }}</ExtButton>
-                <ExtButton
-                  small
-                  :disabled="openingPob"
-                  :hint="t('build_step.pob_hint')"
-                  :label="t('build_step.open_pob')"
-                  @click="openPob"
-                />
-                <a
-                  v-if="guideUrl"
-                  class="ext-link"
-                  :href="guideUrl"
-                  target="_blank"
-                  rel="noopener"
-                  >{{ t("build_step.open_guide") }}</a
-                >
-              </div>
-              <p v-if="pobFailed">{{ t("build_step.pob_failed") }}</p>
-            </template>
-            <p v-else>
-              {{ t("build_step.how_to_open", { key: overlayKey }) }}
-            </p>
-          </header>
+  <aside
+    v-if="stepReady"
+    v-show="visible"
+    class="ext-theme ext-appear ext-step"
+    :style="stripStyle"
+    role="status"
+  >
+    <ExtFrame class="ext-step__frame">
+      <div class="ext-step__inner">
+        <header class="ext-step__head">
+          <h3>
+            {{
+              currentStep
+                ? t("build_step.title", range)
+                : t("build_step.respec.title", { level: respecLevel })
+            }}
+          </h3>
+          <p>
+            {{
+              t(currentStep ? "build_step.level" : "build_step.respec.level", {
+                level: stepLevel,
+              })
+            }}
+          </p>
+          <p v-if="currentStep?.stale">{{ t("build_step.stale") }}</p>
+          <template v-if="open">
+            <div class="ext-step__actions">
+              <ExtButton small icon="check" @click="finishStep">{{
+                t("build_step.done")
+              }}</ExtButton>
+              <ExtButton
+                small
+                icon="clock"
+                :hint="t('build_step.snooze_hint')"
+                @click="snoozeStep"
+                >{{ t("build_step.snooze", { n: SNOOZE_HOURS }) }}</ExtButton
+              >
+              <ExtButton
+                small
+                :disabled="openingPob"
+                :hint="t('build_step.pob_hint')"
+                :label="t('build_step.open_pob')"
+                @click="openPob"
+              />
+              <a
+                v-if="guideUrl"
+                class="ext-link"
+                :href="guideUrl"
+                target="_blank"
+                rel="noopener"
+                >{{ t("build_step.open_guide") }}</a
+              >
+            </div>
+            <p v-if="pobFailed">{{ t("build_step.pob_failed") }}</p>
+          </template>
+          <p v-else>
+            {{ t("build_step.how_to_open", { key: overlayKey }) }}
+          </p>
+        </header>
 
-          <RespecNodes
-            v-if="currentRespec"
-            :respec="currentRespec"
-            :titled="!!currentStep"
-            :all="open"
-            :source="respecSource"
-          />
+        <RespecNodes
+          v-if="currentRespec"
+          :respec="currentRespec"
+          :titled="!!currentStep"
+          :all="open"
+          :source="respecSource"
+        />
 
-          <section v-if="main.length" class="ext-step__part">
-            <h4>{{ t("build_step.skills") }}</h4>
-            <ul class="ext-step__list">
-              <li v-for="change in main" :key="change.id">
-                <ExtIcon
-                  :name="change.kind === 'add' ? 'plus' : 'minus'"
-                  :data-kind="change.kind === 'add' ? 'add' : 'remove'"
-                />
-                <img
-                  v-if="icon(change.gem, false)"
-                  :src="icon(change.gem, false)"
-                  alt=""
-                />
-                <span class="ext-step__name"
-                  >{{ localGemName(gemToCut(change.gem)) }}
-                  <small v-if="englishGemName(gemToCut(change.gem))">{{
-                    englishGemName(gemToCut(change.gem))
-                  }}</small></span
-                >
-                <SkipButton v-if="open" @click="skipChange(change.id)" />
-              </li>
-            </ul>
-          </section>
+        <section v-if="main.length" class="ext-step__part">
+          <h4>{{ t("build_step.skills") }}</h4>
+          <ul class="ext-step__list">
+            <li v-for="change in main" :key="change.id">
+              <ExtIcon
+                :name="change.kind === 'add' ? 'plus' : 'minus'"
+                :data-kind="change.kind === 'add' ? 'add' : 'remove'"
+              />
+              <img
+                v-if="icon(change.gem, false)"
+                :src="icon(change.gem, false)"
+                alt=""
+              />
+              <span class="ext-step__name"
+                >{{ localGemName(gemToCut(change.gem)) }}
+                <small v-if="englishGemName(gemToCut(change.gem))">{{
+                  englishGemName(gemToCut(change.gem))
+                }}</small></span
+              >
+              <SkipButton v-if="open" @click="skipChange(change.id)" />
+            </li>
+          </ul>
+        </section>
 
-          <section
-            v-if="supports.length"
-            class="ext-step__part ext-step__part--supports"
-          >
-            <h4>
-              {{
-                t(
-                  "build_step.supports",
-                  { n: supports.length },
-                  supports.length,
-                )
-              }}
-            </h4>
-            <ul class="ext-step__list">
-              <li v-for="change in supports" :key="change.id">
-                <img
-                  v-if="icon(change.gem, true)"
-                  :src="icon(change.gem, true)"
-                  alt=""
-                />
-                <span class="ext-step__name"
-                  >{{ localGemName(gemToCut(change.gem)) }}
-                  <small>{{ supportNote(change) }}</small></span
-                >
-                <SkipButton v-if="open" @click="skipChange(change.id)" />
-              </li>
-            </ul>
-          </section>
-        </div>
-      </ExtFrame>
-    </aside>
-  </Transition>
+        <section
+          v-if="supports.length"
+          class="ext-step__part ext-step__part--supports"
+        >
+          <h4>
+            {{
+              t("build_step.supports", { n: supports.length }, supports.length)
+            }}
+          </h4>
+          <ul class="ext-step__list">
+            <li v-for="change in supports" :key="change.id">
+              <img
+                v-if="icon(change.gem, true)"
+                :src="icon(change.gem, true)"
+                alt=""
+              />
+              <span class="ext-step__name"
+                >{{ localGemName(gemToCut(change.gem)) }}
+                <small>{{ supportNote(change) }}</small></span
+              >
+              <SkipButton v-if="open" @click="skipChange(change.id)" />
+            </li>
+          </ul>
+        </section>
+      </div>
+    </ExtFrame>
+  </aside>
 </template>
 
 <script setup lang="ts">
@@ -127,6 +128,7 @@ import {
   inject,
   onBeforeUnmount,
   ref,
+  watch,
   watchEffect,
 } from "vue";
 import { AppConfig } from "@/web/Config";
@@ -139,6 +141,7 @@ import {
 } from "../../adapters/ee2-data/gem-text";
 import { gemToCut } from "../../core/reference/gems";
 import { pobApp } from "../../adapters/host/build-files-client";
+import { SNOOZE_HOURS } from "../../core/build-plan/stage-notice";
 import type { StepChange } from "../../core/build-plan/stage-step";
 import { ExtButton, ExtFrame, ExtIcon } from "../components";
 import { overlayOpenedByHotkey, stripBox } from "../dock/dock-store";
@@ -147,21 +150,26 @@ import { useExtI18n } from "../i18n";
 import RespecNodes from "./RespecNodes.vue";
 import { selectedBuild } from "./selected-build";
 import {
+  checkSnooze,
   currentRespec,
   currentStep,
   finishStep,
   skipChange,
+  snoozeStep,
   stepGuideLink,
   stepLevel,
   stepPushed,
   stepReady,
+  stepSnoozed,
   watchBuildSteps,
 } from "./stage-step-store";
 import { buildLinkUrl } from "./widget";
 
 /**
- * O que a etapa do guia pede e ainda falta: gemas e o respec da árvore. Aparece sozinho na primeira cidade depois de
- * subir para a etapa; com o overlay aberto na cidade, fica até o jogador resolver. É uma faixa
+ * O que a etapa do guia pede e ainda falta: gemas e o respec da árvore. Aparece sozinho uma vez, na primeira cidade
+ * depois de subir para a etapa; com o overlay aberto na cidade, fica até o jogador resolver ou pedir para lembrar
+ * depois. Nunca divide a tela com a janela do item. Fica montado e só liga e desliga, como os widgets, para abrir
+ * e sumir junto com eles. É uma faixa
  * deitada ao lado do menu, para não cobrir o meio da tela.
  */
 const { t } = useExtI18n();
@@ -169,16 +177,23 @@ watchBuildSteps();
 
 const open = overlayOpenedByHotkey;
 const wm = inject<WidgetManager | null>("wm", null);
-const settingsOpen = computed(
+/** Preço, qualidade do item ou configurações: foi o que a pessoa pediu para ver. */
+const busy = computed(
   () =>
-    open.value &&
     !!wm?.widgets.value.some(
-      (w) => w.wmType === "settings" && w.wmWants === "show",
+      (w) => w.wmZorder === "exclusive" && w.wmWants === "show",
     ),
 );
+// Quem abriu o overlay ou uma janela já viu o aviso: daqui em diante ele some junto com eles.
+watch([busy, open], ([isBusy, isOpen]) => {
+  if (isBusy || isOpen) stepPushed.value = false;
+  if (isOpen) checkSnooze();
+});
 const visible = computed(
   () =>
-    stepReady.value && !settingsOpen.value && (stepPushed.value || open.value),
+    stepReady.value &&
+    !busy.value &&
+    (stepPushed.value || (open.value && !stepSnoozed.value)),
 );
 const overlayKey = computed(() => AppConfig().overlayKey);
 /** A faixa ao lado do menu do overlay, da altura dele. */
@@ -354,14 +369,6 @@ async function openPob() {
   background: var(--ext-panel);
 }
 .ext-step li:not(:hover, :focus-within) .ext-step__skip {
-  opacity: 0;
-}
-.ext-step-enter-active,
-.ext-step-leave-active {
-  transition: opacity var(--ext-fade, 150ms) ease-out;
-}
-.ext-step-enter-from,
-.ext-step-leave-to {
   opacity: 0;
 }
 </style>
