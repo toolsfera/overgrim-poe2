@@ -23,53 +23,18 @@
 
 <script setup lang="ts">
 import ExtIcon from "../components/ExtIcon.vue";
-import { computed, shallowRef } from "vue";
-import type { ItemCategory, ParsedItem } from "@/parser";
-import { diagnosisItemOf } from "../../adapters/ee2-item/diagnosis-input";
-import { loadModTiers } from "../../adapters/ext-data/load-crafting-data";
-import type { ModTierData } from "../../core/crafting/mod-tiers";
-import { orbAdvice, type OrbAdvice } from "../../core/crafting/orb-advice";
-import { itemPotential } from "../../core/crafting/potential";
-import { useFitBuild } from "../build-checker/use-fit-build";
+import { computed } from "vue";
+import type { ParsedItem } from "@/parser";
 import { useExtI18n } from "../i18n";
-import { publishTo, useJointView } from "../pricing/joint-view";
-import { useItemComparison } from "../pricing/use-item-comparison";
+import { useJointView } from "../pricing/joint-view";
+import { useOrbAdvice } from "../pricing/use-orb-advice";
 
 /** Mais um orbe ou parar? A mesma conta do Ctrl+E, resumida em uma decisão. */
 const props = defineProps<{ item: ParsedItem }>();
 const { t } = useExtI18n();
 
-const tiers = shallowRef<ModTierData>();
-loadModTiers()
-  .then((result) => (tiers.value = result.unwrapOr(undefined)))
-  .catch(() => undefined);
-
-const { active, candidateMods, currentMods, swap } = useItemComparison(
-  () => props.item,
-);
-const { fitBuild } = useFitBuild(
-  () => props.item.category as ItemCategory | undefined,
-);
-
-const potential = computed(() =>
-  active.value && fitBuild.value && tiers.value
-    ? itemPotential({
-        item: diagnosisItemOf(props.item, tiers.value),
-        build: fitBuild.value,
-        tiers: tiers.value,
-        candidate: candidateMods.value,
-        current: currentMods.value,
-      })
-    : undefined,
-);
-const advice = computed<OrbAdvice | undefined>(() =>
-  active.value && fitBuild.value && tiers.value
-    ? orbAdvice(swap.value, potential.value)
-    : undefined,
-);
-
+const { advice, potential } = useOrbAdvice(() => props.item);
 const joint = useJointView();
-publishTo("orb", () => advice.value);
 
 const TONE = {
   "equip": "good",

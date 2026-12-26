@@ -4,6 +4,7 @@
     :class="{ 'ext-quality--embedded': embedded }"
   >
     <header
+      v-if="!inDecision || item.isUnidentified"
       class="ext-quality__header"
       :class="{ 'ext-banner ext-banner--compact': !embedded }"
     >
@@ -36,23 +37,28 @@
 
     <template v-if="!item.isUnidentified">
       <ItemPotential
-        v-if="potential && !embedded"
+        v-if="potential && !embedded && !compact"
         :potential="potential"
         :equipped="equippedName"
       />
       <!-- Os mods primeiro, uma linha cada: serve ou não, lugar no guia e nota do tier. -->
       <section
-        v-for="group in groups"
+        v-for="group in shownGroups"
         :key="group.id"
         class="ext-quality__group"
         :data-group="group.id"
       >
-        <h4 v-if="group.title" class="ext-quality__group-title">
+        <h4 v-if="group.title && !compact" class="ext-quality__group-title">
           {{ group.title }}
           <span class="ext-quality__count">{{ group.rows.length }}</span>
         </h4>
         <ul class="ext-quality__list">
-          <li v-for="row in group.rows" :key="row.key" class="ext-quality__row">
+          <li
+            v-for="row in group.rows"
+            :key="row.key"
+            class="ext-quality__row"
+            :title="compact ? rowHint(row) : undefined"
+          >
             <ExtIcon
               :class="{ 'ext-quality__ok': row.fits }"
               :name="
@@ -67,7 +73,7 @@
                 row.kind
               }}</span>
               <span
-                v-for="note in row.notes"
+                v-for="note in compact ? [] : row.notes"
                 :key="note.text"
                 class="ext-quality__note"
                 :title="note.title"
@@ -75,7 +81,7 @@
               >
             </span>
             <span
-              v-if="row.rank"
+              v-if="row.rank && !compact"
               class="ext-quality__rank"
               :title="t('quality.reason.priority', { rank: row.rank })"
               >{{ t("quality.guide_rank", { rank: row.rank }) }}</span
@@ -88,11 +94,27 @@
           </li>
         </ul>
       </section>
+      <button
+        v-if="compact && relevant.hidden"
+        type="button"
+        class="ext-button ext-button--sm ext-quality__more"
+        :aria-expanded="showAll"
+        @click="showAll = !showAll"
+      >
+        {{
+          showAll
+            ? t("compact.fewer_mods")
+            : t("compact.more_mods", { n: relevant.hidden }, relevant.hidden)
+        }}
+      </button>
       <p v-if="build && !rows.length" class="ext-quality__muted">
         {{ t("quality.no_mods") }}
       </p>
 
-      <div v-if="detailOptions.length" class="ext-quality__detail-controls">
+      <div
+        v-if="detailOptions.length && !compact"
+        class="ext-quality__detail-controls"
+      >
         <button
           v-for="detail in detailOptions"
           :id="`item-quality-${detail.id}`"
@@ -108,7 +130,7 @@
       </div>
 
       <section
-        v-if="detailOptions.length"
+        v-if="detailOptions.length && !compact"
         v-show="openDetail"
         id="item-quality-detail"
         class="ext-quality__detail"
@@ -191,13 +213,13 @@
       </section>
     </template>
 
-    <ItemBuildAi v-if="!embedded" :item="item" />
+    <ItemBuildAi v-if="!embedded && !compact" :item="item" />
   </section>
 </template>
 
 <script setup lang="ts">
 import ExtIcon from "../components/ExtIcon.vue";
-import { computed, onMounted, shallowRef } from "vue";
+import { computed, onMounted, shallowRef, watch } from "vue";
 import { ItemRarity, type ParsedItem } from "@/parser";
 import { AppConfig } from "@/web/Config";
 import { ModifierType } from "@/parser/modifiers";
@@ -225,6 +247,7 @@ import {
   type DiagnosisCatalog,
 } from "../../core/crafting/item-diagnosis";
 import { itemPotential } from "../../core/crafting/potential";
+import { relevantMods } from "../../core/pricing/relevant-mods";
 import type { Gem } from "../../core/reference/gems";
 import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
 import { uniqueForTrade } from "../../adapters/ee2-data/skill-base";
@@ -257,10 +280,9 @@ import ExtFilterTierBadge from "./FilterTierBadge.vue";
 import { useModTierRows, type ModTierRow } from "./mod-tier-rows";
 import ModTiers from "./ModTiers.vue";
 import { useBaseValue } from "./use-base-value";
-import { formatUniquePrice } from "../uniques/format";
-import { usePoeninja } from "@/web/background/Prices";
 import { publishTo } from "./joint-view";
 import { useItemComparison } from "./use-item-comparison";
+import { usePriceText } from "./use-price-text";
 
 const props = defineProps<{
   item: ParsedItem;
@@ -268,6 +290,8 @@ const props = defineProps<{
   embedded?: boolean;
   /** Há espaço de sobra: a comparação com o guia já abre. */
   openCompare?: boolean;
+  /** Só a resposta e os mods que importam. */
+  compact?: boolean;
 }>();
 
 const { t, locale } = useExtI18n();
@@ -507,6 +531,28 @@ const groups = computed(() => {
   ].filter((group) => group.rows.length);
 });
 
+/** Com o preço, a faixa do topo já traz a resposta. */
+const inDecision = computed(() => props.compact && props.embedded);
+const relevant = computed(() =>
+  relevantMods(groups.value, (row) => row.tiers[0]?.grade),
+);
+const showAll = shallowRef(false);
+watch(
+  () => props.item,
+  () => (showAll.value = false),
+);
+const shownGroups = computed(() =>
+  props.compact && !showAll.value ? relevant.value.groups : groups.value,
+);
+/** Numa linha só, o lugar no guia e o motivo vão para a dica. */
+const rowHint = (row: { rank?: number; notes: Note[] }) =>
+  [
+    row.rank && t("quality.reason.priority", { rank: row.rank }),
+    ...row.notes.map((note) => note.text),
+  ]
+    .filter(Boolean)
+    .join("\n") || undefined;
+
 const fit = computed<FitLevel | undefined>(() => {
   const total = modRows.value.length;
   if (!fitBuild.value || !total) return undefined;
@@ -620,19 +666,13 @@ const SWAP_LEVEL = {
   worse: "bad",
 } as const;
 const MARKET_LEVEL = { keep: "good", maybe: "fair", low: "bad" } as const;
-const ninja = usePoeninja();
+const divinesText = usePriceText();
 /** Preço que o Ctrl+D já achou para esta peça, no lugar da estimativa. */
-const priceText = computed(() => {
-  if (!price.value) return "";
-  const rate = ninja.xchgRate.value;
-  const rates: Record<string, number> =
-    rate && ninja.xchgRateCurrency.value?.id !== "chaos"
-      ? { exalted: rate }
-      : {};
-  return t("quality.answer.pill.market.seen", [
-    formatUniquePrice(price.value.divines, rates, t, locale.value),
-  ]);
-});
+const priceText = computed(() =>
+  price.value
+    ? t("quality.answer.pill.market.seen", [divinesText(price.value.divines)])
+    : "",
+);
 const pills = computed<AnswerPill[]>(() => {
   const levels = {
     build: fit.value && FIT_LEVEL[fit.value],
@@ -909,6 +949,9 @@ function reasonNote(reason: Exclude<FitReason, { kind: "priority" }>): Note {
 /* Sem tier conhecido, guarda o lugar da nota: os números do guia ficam em coluna. */
 .ext-quality__rank:last-child {
   margin-right: calc(5.5rem + var(--ext-space-2));
+}
+.ext-quality__more {
+  align-self: start;
 }
 .ext-quality__next {
   display: flex;

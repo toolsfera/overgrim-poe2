@@ -9,7 +9,10 @@ import {
 } from "../../adapters/ee2-item/mod-tier-input";
 import { loadModTiers } from "../../adapters/ext-data/load-crafting-data";
 import type { ModTierData, TierReport } from "../../core/crafting/mod-tiers";
+import { tierGrade, type TierGrade } from "../../core/pricing/tier-grade";
 import { formatNumber, useExtI18n } from "../i18n";
+
+export { tierGrade };
 
 export type TierStatus = "best" | "cap" | "reach" | "none";
 
@@ -43,15 +46,6 @@ export function tierStatus(report: TierReport): TierStatus {
     return "cap";
   }
   return "reach";
-}
-
-export type TierGrade = "weak" | "fair" | "good" | "top";
-
-/** Só o T1 é `top`; o resto divide a escada da base em três partes. */
-export function tierGrade(rank: number, total: number): TierGrade {
-  if (total <= 1 || rank <= 1) return "top";
-  const ratio = (total - Math.min(rank, total)) / (total - 1);
-  return ratio >= 0.66 ? "good" : ratio >= 0.33 ? "fair" : "weak";
 }
 
 /** Em PoE o número menor é o melhor; o tooltip diz isso com todas as letras. */

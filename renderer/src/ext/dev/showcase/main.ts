@@ -7,7 +7,10 @@ import * as Data from "@/assets/data";
 import "@/ext/ui/theme/index.css";
 import { installInputDebounce } from "@/ext/ui/input-debounce";
 import { installSkinWatcher } from "@/ext/ui/theme/use-skin";
-import { getAddonSettings } from "@/ext/adapters/ee2-config/addon-settings";
+import {
+  getAddonSettings,
+  setAddonSettings,
+} from "@/ext/adapters/ee2-config/addon-settings";
 import { SKIN_IDS } from "@ipc/ext/skins";
 import Showcase from "./Showcase.vue";
 
@@ -38,7 +41,11 @@ import Showcase from "./Showcase.vue";
   ].some((s) => scene.startsWith(s));
   await Data.init(localized ? lang : "en");
   const skin = SKIN_IDS.find((id) => id === params.get("skin"));
-  const { appearance } = getAddonSettings(AppConfig());
+  // `&compact` mostra as janelas do item no modo compacto.
+  const settings = getAddonSettings(AppConfig());
+  settings.priceCheck.compact = params.has("compact");
+  setAddonSettings(AppConfig(), settings);
+  const { appearance } = settings;
   installSkinWatcher(() => ({ ...appearance, skin: skin ?? appearance.skin }));
   installInputDebounce();
   createApp(Showcase, { scene }).use(i18nPlugin).mount("#app");

@@ -1,6 +1,11 @@
 <template>
-  <header class="ext-theme ext-decision" :data-tone="decision?.tone">
-    <ItemTitle :item="item" class="ext-decision__item" />
+  <header
+    class="ext-theme ext-decision"
+    :data-tone="decision?.tone"
+    :data-compact="compact"
+  >
+    <ItemTitle v-if="item.rarity" :item="item" class="ext-decision__item" />
+    <h3 v-else class="ext-decision__name">{{ item.info.name }}</h3>
     <p v-if="decision" class="ext-decision__text" role="status" :title="full">
       <strong>{{ action }}</strong>
       <span v-if="why">{{ why }}</span>
@@ -13,6 +18,7 @@
       :hint="t('game_data.stale', [staleGameData.game, staleGameData.data])"
     />
     <ItemImpact :item="item" class="ext-decision__gain" />
+    <CompactToggle class="ext-decision__toggle" />
     <button
       type="button"
       class="ext-decision__close"
@@ -34,12 +40,17 @@ import { itemDecision } from "../../core/pricing/item-decision";
 import { staleGameData } from "../game-data/game-data-store";
 import { useExtI18n } from "../i18n";
 import { yieldsText } from "./destination-text";
+import CompactToggle from "./CompactToggle.vue";
 import ItemImpact from "./ItemImpact.vue";
 import ItemTitle from "./ItemTitle.vue";
 import { useJointView } from "./joint-view";
 
 /** O item e o que fazer com ele, por cima das telas abertas juntas. */
-defineProps<{ item: ParsedItem }>();
+defineProps<{
+  item: ParsedItem;
+  /** Janela estreita: o nome em cima, a resposta embaixo. */
+  compact?: boolean;
+}>();
 const emit = defineEmits<{ (e: "close"): void }>();
 const { t } = useExtI18n();
 const joint = useJointView();
@@ -137,11 +148,41 @@ const full = computed(() => [action.value, why.value].join(": "));
 }
 /* A resposta ocupa o meio; os números e o fechar ficam sempre na ponta. */
 .ext-decision__gain,
-.ext-decision__close {
+.ext-decision__toggle {
   margin-inline-start: auto;
 }
-.ext-decision__gain + .ext-decision__close {
+.ext-decision__gain + .ext-decision__toggle {
   margin-inline-start: 0;
+}
+.ext-decision[data-compact="true"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: var(--ext-space-2) 0;
+  height: auto;
+  padding: var(--ext-space-2) var(--ext-space-2) var(--ext-space-3)
+    var(--ext-space-4);
+}
+[data-compact="true"] > .ext-decision__item.ext-item-title,
+[data-compact="true"] > .ext-decision__name {
+  grid-area: 1 / 1;
+  max-width: none;
+}
+.ext-decision__name {
+  align-self: center;
+  font: 1rem var(--ext-font-display);
+}
+[data-compact="true"] > .ext-decision__toggle {
+  grid-area: 1 / 2;
+}
+[data-compact="true"] > .ext-decision__close {
+  grid-area: 1 / 3;
+}
+[data-compact="true"] > :is(.ext-decision__text, .ext-decision__gain) {
+  grid-column: 1 / -1;
+  margin-inline-start: 0;
+}
+[data-compact="true"] > .ext-decision__gain {
+  --gain-align: start;
 }
 .ext-decision__close {
   display: grid;

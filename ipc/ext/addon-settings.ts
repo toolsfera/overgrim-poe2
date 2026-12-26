@@ -137,6 +137,8 @@ export interface PriceCheckSettings {
   travelToHideout: boolean;
   /** Reações com humor ("memes") na estimativa: quase perfeito, corrompido etc. */
   funReactions: boolean;
+  /** Ctrl+D e Alt+D numa janela estreita, só com a decisão, os mods que importam e o preço. */
+  compact: boolean;
 }
 
 export interface TradeSettings {
@@ -390,6 +392,7 @@ export function defaultAddonSettings(): AddonSettings {
       showSideViews: true,
       travelToHideout: false,
       funReactions: true,
+      compact: false,
     },
     trade: { userAgentContact: "" },
     guides: { savedSearches: {} },
@@ -483,6 +486,7 @@ export function readAddonSettings(raw: unknown): AddonSettings {
       showSideViews: bool(pc.showSideViews, d.priceCheck.showSideViews),
       travelToHideout: bool(pc.travelToHideout, d.priceCheck.travelToHideout),
       funReactions: bool(pc.funReactions, d.priceCheck.funReactions),
+      compact: bool(pc.compact, d.priceCheck.compact),
     },
     trade: {
       userAgentContact: str(trade.userAgentContact, d.trade.userAgentContact),

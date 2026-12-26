@@ -1160,6 +1160,8 @@ export const pt: ExtMessages = {
     },
     price_check: {
       title: "Preço",
+      compact:
+        "Modo compacto no Ctrl+D e no Alt+D: a decisão, os mods que importam e o preço",
       ninja: "Mostrar preço rápido e histórico do poe.ninja",
       rare_estimate: "Mostrar estimativa local para itens raros",
       unique_rank: "Mostrar a posição de itens únicos no ranking de mercado",
@@ -1950,6 +1952,16 @@ export const pt: ExtMessages = {
     cheap: "vale pouco",
     yields: "Rende {items}",
     search_anyway: "Ver mods e buscar preço",
+  },
+  compact: {
+    shrink: "Modo compacto",
+    expand: "Mostrar tudo",
+    more_mods: "Mais {n} mod | Mais {n} mods",
+    fewer_mods: "Só os mods que importam",
+    search: "Ver anúncios",
+    price_from: "no anúncio mais barato | no meio dos {n} mais baratos",
+    price_hint:
+      "Quanto pedem por peças parecidas no trade. Não é o preço de venda garantido.",
   },
   item_views: {
     price: "Preço",

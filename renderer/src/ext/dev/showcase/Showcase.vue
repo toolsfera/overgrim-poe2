@@ -165,7 +165,8 @@
       class="showcase__loose"
       style="width: 36rem"
     >
-      <ItemQuality :item="allySceptre" />
+      <ItemInfo v-if="scene.includes('window')" :item="allySceptre" />
+      <ItemQuality v-else :item="allySceptre" />
     </div>
     <WidgetBuildChecker
       v-else-if="scene === 'build-worn'"
@@ -333,6 +334,7 @@ import WidgetMenuView from "@/web/overlay/WidgetMenu.vue";
 import CurrencyExchange from "../../ui/tools/CurrencyExchange.vue";
 import BuildStepCard from "../../ui/build-checker/BuildStepCard.vue";
 import { overlayOpenedByHotkey } from "../../ui/dock/dock-store";
+import ItemInfo from "@/web/item-check/ItemInfo.vue";
 import PriceCheckWindow from "@/web/price-check/PriceCheckWindow.vue";
 import CraftLogPanel from "../../ui/craft-log/CraftLogPanel.vue";
 import WidgetCraftLog from "../../ui/craft-log/WidgetCraftLog.vue";
@@ -754,6 +756,7 @@ if (props.scene.startsWith("game-search")) {
 }
 if (
   props.scene === "sockets" ||
+  props.scene.startsWith("price-window") ||
   props.scene.startsWith("omens") ||
   props.scene.startsWith("augments")
 ) {

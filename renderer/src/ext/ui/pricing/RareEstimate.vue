@@ -21,7 +21,7 @@
           {{ t(`rare_estimate.verdict.${estimate.verdict}`) }}
         </span>
       </div>
-      <ul v-if="highlights.length" class="ext-rare__reasons">
+      <ul v-if="highlights.length && !compact" class="ext-rare__reasons">
         <li
           v-for="reason in highlights"
           :key="reason.label"
@@ -30,9 +30,14 @@
           {{ reason.label }}
         </li>
       </ul>
-      <FunReaction v-if="reaction" :reaction="reaction" />
-      <p v-if="openAffixes" class="ext-rare__muted">{{ openAffixes }}</p>
-      <p v-if="estimate.lowItemLevel && openAffixes" class="ext-rare__muted">
+      <FunReaction v-if="reaction && !compact" :reaction="reaction" />
+      <p v-if="openAffixes && !compact" class="ext-rare__muted">
+        {{ openAffixes }}
+      </p>
+      <p
+        v-if="estimate.lowItemLevel && openAffixes && !compact"
+        class="ext-rare__muted"
+      >
         {{
           t("rare_estimate.low_item_level", [
             item.itemLevel,
@@ -40,7 +45,9 @@
           ])
         }}
       </p>
-      <p v-if="combosText" class="ext-rare__muted">{{ combosText }}</p>
+      <p v-if="combosText && !compact" class="ext-rare__muted">
+        {{ combosText }}
+      </p>
       <ItemDestination v-if="destination" :destination="destination" />
     </template>
   </div>
@@ -70,7 +77,11 @@ import { itemDestination } from "../../core/pricing/item-destination";
 import { destinationInput } from "../../adapters/ee2-item/item-slot";
 
 /** Indicativo local para raros dentro do price check do EE2 (SPEC D14). */
-const props = defineProps<{ item: ParsedItem }>();
+const props = defineProps<{
+  item: ParsedItem;
+  /** Só o veredito: os mods já estão em cima. */
+  compact?: boolean;
+}>();
 
 const { t, locale } = useExtI18n();
 const num = (value: number) => formatNumber(value, locale.value);

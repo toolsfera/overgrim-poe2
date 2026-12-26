@@ -1,0 +1,13 @@
+{
+  "title": {
+    "pt": "Modo compacto",
+    "en": "Compact mode"
+  },
+  "changes": [
+    {
+      "type": "added",
+      "pt": "Modo compacto no Ctrl+D e no Alt+D: a decisão, os mods que importam e o preço",
+      "en": "Compact mode for Ctrl+D and Alt+D: the call, the mods that matter and the price"
+    }
+  ]
+}
