@@ -37,6 +37,11 @@ export const ee2Pt = {
     item_level: "Nv. item",
     gem_sockets: "Encaixes",
   },
+  "notepad": {
+    name: "Bloco de notas",
+    placeholder: "Escreva suas anotações aqui…",
+    width: "Largura:",
+  },
   "settings": {
     stash_scroll: "Trocar de aba do baú com a roda do mouse",
   },
