@@ -93,10 +93,10 @@
                 stroke: {
                   curve: 'smooth',
                   width: 1,
-                  colors: ['rgb(var(--ext-gray-500))'] /* [ext] cor da skin */,
+                  colors: [skinGray[500]] /* [ext] cor da skin */,
                 },
                 fill: {
-                  colors: ['rgb(var(--ext-gray-700))'] /* [ext] */,
+                  colors: [skinGray[700]] /* [ext] */,
                   type: 'solid',
                 },
                 tooltip: { enabled: false },
@@ -159,6 +159,8 @@ import { AppConfig } from "@/web/Config";
 import { PriceCheckWidget } from "@/web/overlay/interfaces";
 import UiItemImg from "@/web/ui/UiItemImg.vue";
 import CoreCurrencyImg from "@/web/ui/CoreCurrencyImg.vue";
+import { getSkin } from "@/ext/core/skins/skins"; // [ext]
+import { activeSkinId } from "@/ext/ui/theme/use-skin"; // [ext]
 
 const slowdown = artificialSlowdown(800);
 
@@ -255,6 +257,8 @@ export default defineComponent({
       }),
       slowdown,
       volumeSetting,
+      // [ext] a biblioteca do gráfico só lê cor em hexadecimal: com var() ela para no meio
+      skinGray: computed(() => getSkin(activeSkinId.value).palette.gray),
     };
   },
 });
