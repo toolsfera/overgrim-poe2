@@ -10,8 +10,8 @@
         "src/ext/ui/pricing",
         "src/web/price-check"
       ],
-      "takenAt": "2026-12-25",
-      "print": "2ff1c6431787a000"
+      "takenAt": "2026-12-26",
+      "print": "4996d2e6dc78bea3"
     },
     "telas/build": {
       "sources": [
@@ -95,8 +95,8 @@
         "src/web/price-check",
         "public/ext-data/crafting/mod-tiers.json"
       ],
-      "takenAt": "2026-12-25",
-      "print": "1d13ff0e26342a83"
+      "takenAt": "2026-12-26",
+      "print": "c3846cceb029ff49"
     }
   }
 }
