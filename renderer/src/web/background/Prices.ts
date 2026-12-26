@@ -172,14 +172,17 @@ export const usePoeninja = createGlobalState(() => {
         Date.now() - lastInterestTime > INTEREST_SPAN_MS)
     )
       return;
+    // [ext] cada célula de preço pede os dados: quem chega no meio espera a mesma carga, sem recomeçar
+    if (!force && isLoading.value) return;
     if (downloadController) downloadController.abort();
+    const controller = new AbortController();
+    downloadController = controller;
     try {
       isLoading.value = true;
-      downloadController = new AbortController();
 
       ITEM_DROP.value = JSON.parse(
         await fetchPriceData(Host.proxy, "data/item-drop.json", {
-          signal: downloadController.signal,
+          signal: controller.signal,
         }).then((r) => r.text()),
       );
 
@@ -198,14 +201,14 @@ export const usePoeninja = createGlobalState(() => {
 
       const ninjaSchema: NinjaSchema = JSON.parse(
         await fetchPriceData(Host.proxy, "data/namespaceMap.json", {
-          signal: downloadController.signal,
+          signal: controller.signal,
         }).then((r) => r.text()),
       );
       const response = await fetchPriceData(
         Host.proxy,
         `${selectedLeagueToUrl(true)}/overviewData.json`,
         {
-          signal: downloadController.signal,
+          signal: controller.signal,
         },
       );
       const jsonBlob = await response.text();
@@ -244,7 +247,8 @@ export const usePoeninja = createGlobalState(() => {
     } catch (e) {
       console.warn(e);
     } finally {
-      isLoading.value = false;
+      // [ext] a carga cancelada não pode dar por terminada a que veio depois dela
+      if (downloadController === controller) isLoading.value = false;
     }
   }
 
