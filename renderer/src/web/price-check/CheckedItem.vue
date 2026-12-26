@@ -2,6 +2,7 @@
   <div
     v-if="noUniqueSelection"
     class="layout-column ext-theme ext-price min-h-0 p-4"
+    :data-compact="compact"
   >
     <!-- [ext] Cabeçalho da avaliação com a mesma arte da qualidade do item. -->
     <header
@@ -20,21 +21,29 @@
         v-if="isChargedItem(item) && !item.isUnidentified"
         :item="item"
       />
-      <RareEstimate :item="item" />
+      <RareEstimate :item="item" :compact="compact" />
       <UniqueRank :item="item" />
-      <GemGuide :item="item" />
-      <ItemBuildAi :item="item" />
+      <template v-if="!compact">
+        <GemGuide :item="item" />
+        <ItemBuildAi :item="item" />
+      </template>
+      <CompactPrice
+        v-else-if="tradeAPI === 'trade'"
+        :item="item"
+        :searching="doSearch"
+        @search="doSearch = true"
+      />
     </div>
     <!-- [ext] aberta junto da build, a busca de peça barata começa recolhida -->
     <button
-      v-if="searchHidden"
+      v-if="searchHidden && !compact"
       type="button"
       class="ext-button self-start"
       @click="searchAnyway = true"
     >
       {{ t("ext.item_decision.search_anyway") }}
     </button>
-    <div v-show="!searchHidden" class="ext-price__filters">
+    <div v-show="!searchHidden && !compact" class="ext-price__filters">
       <filter-name :filters="itemFilters" :item="item" />
       <filters-block
         ref="filtersComponent"
@@ -62,7 +71,7 @@
       :item="item"
     />
     <div
-      v-if="!doSearch && !searchHidden"
+      v-if="!doSearch && !searchHidden && !(compact && tradeAPI === 'trade')"
       class="flex items-center justify-between"
     >
       <div class="flex w-40" @mouseenter="handleSearchMouseenter">
@@ -75,7 +84,10 @@
       </div>
     </div>
     <stack-value :filters="itemFilters" :item="item" />
-    <div v-if="showSupportLinks" class="mt-auto border border-dashed p-2">
+    <div
+      v-if="showSupportLinks && !compact"
+      class="mt-auto border border-dashed p-2"
+    >
       <!-- <div class="mb-1">
         {{ t("Support development on") }}
         <a
@@ -94,10 +106,10 @@
         >
       </i18n-t>
     </div>
-    <tip v-else-if="showTip" :selected="showTip" />
+    <tip v-else-if="showTip && !compact" :selected="showTip" />
 
     <item-check-links
-      v-if="showItemCheck"
+      v-if="showItemCheck && !compact"
       class="mt-auto"
       :item="item"
       :native="false"
@@ -134,6 +146,7 @@ import ItemBuildAi from "@/ext/ui/pricing/ItemBuildAi.vue";
 import ItemTitle from "@/ext/ui/pricing/ItemTitle.vue";
 import UniqueRank from "@/ext/ui/pricing/UniqueRank.vue";
 import GemGuide from "@/ext/ui/pricing/GemGuide.vue";
+import CompactPrice from "@/ext/ui/pricing/CompactPrice.vue";
 import ChargedItemReview from "@/ext/ui/pricing/ChargedItemReview.vue";
 import { useJointView } from "@/ext/ui/pricing/joint-view";
 import { isDisposal } from "@/ext/core/pricing/item-decision";
@@ -172,6 +185,7 @@ export default defineComponent({
     ItemTitle, // [ext]
     UniqueRank, // [ext]
     GemGuide, // [ext]
+    CompactPrice, // [ext]
     ChargedItemReview,
   },
   props: {
@@ -183,6 +197,8 @@ export default defineComponent({
       type: Boolean,
       required: true,
     },
+    /** [ext] sem filtros nem atalhos: só o valor e os anúncios */
+    compact: { type: Boolean, default: false },
   },
   setup(props, ctx) {
     const widget = computed(() => AppConfig<PriceCheckWidget>("price-check")!);
@@ -480,5 +496,8 @@ export default defineComponent({
 }
 .ext-price .ext-price__results {
   min-height: min(9rem, 25vh);
+}
+.ext-price[data-compact="true"] .ext-price__results {
+  max-height: 14rem;
 }
 </style>

@@ -37,6 +37,10 @@
 
     <ExtSection :title="t('settings.price_check.title')">
       <div class="ext-settings__switches">
+        <ExtSwitch v-model="addon.priceCheck.compact"
+          >{{ t("settings.price_check.compact")
+          }}<unsaved-dot :dirty="addonChanged('priceCheck', 'compact')"
+        /></ExtSwitch>
         <ExtSwitch v-model="addon.priceCheck.showNinjaPrice"
           >{{ t("settings.price_check.ninja")
           }}<unsaved-dot :dirty="addonChanged('priceCheck', 'showNinjaPrice')"

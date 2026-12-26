@@ -43,8 +43,15 @@ describe("readAddonSettings", () => {
       showSideViews: true,
       travelToHideout: false,
       funReactions: true,
+      compact: false,
     });
     expect(s.trade.userAgentContact).toBe("contato");
+  });
+
+  it("modo compacto fica ligado depois de salvo", () => {
+    expect(
+      readAddonSettings({ priceCheck: { compact: true } }).priceCheck.compact,
+    ).toBe(true);
   });
 
   it("modo zoeira pode ser desligado", () => {

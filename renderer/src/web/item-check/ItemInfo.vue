@@ -1,12 +1,17 @@
 <template>
   <div
-    class="flex shrink-0 flex-col border-4 border-gray-900 bg-gray-800 text-gray-200"
-    style="
-      width: min(36rem, calc(100vw - var(--game-panel, 0px)));
-      max-height: 90vh;
-      overflow-y: auto;
-    "
+    class="relative flex shrink-0 flex-col border-4 border-gray-900 bg-gray-800 text-gray-200"
+    :style="{
+      width: `min(${compact ? COMPACT_REM : 36}rem, calc(100vw - var(--game-panel, 0px)))`,
+      maxHeight: '90vh',
+      overflowY: 'auto',
+    }"
   >
+    <!-- [ext] -->
+    <CompactToggle
+      v-if="!isChargedItem(item)"
+      class="absolute right-1 top-1 z-10"
+    />
     <!-- [ext] O título e o veredito compartilham o cabeçalho ilustrado. -->
     <template v-if="isChargedItem(item) && !item.isUnidentified">
       <header
@@ -17,7 +22,7 @@
       </header>
       <ChargedItemReview :item="item" />
     </template>
-    <ItemQuality v-else :item="item">
+    <ItemQuality v-else :item="item" :compact="compact">
       <template #title>
         <ItemTitle
           v-if="item.rarity"
@@ -39,7 +44,7 @@
       <div>{{ t("item.total_dps") }}</div>
       <div class="text-right">{{ weaponDPS.total }}</div>
     </div>
-    <ItemCheckLinks :item="item" :native="true" />
+    <ItemCheckLinks v-if="!compact" :item="item" :native="true" />
   </div>
 </template>
 
@@ -50,6 +55,8 @@ import type { ParsedItem } from "@/parser";
 import ItemCheckLinks from "./ItemCheckLinks.vue";
 import ItemQuality from "@/ext/ui/pricing/ItemQuality.vue"; // [ext]
 import ItemTitle from "@/ext/ui/pricing/ItemTitle.vue"; // [ext]
+import CompactToggle from "@/ext/ui/pricing/CompactToggle.vue"; // [ext]
+import { COMPACT_REM, isCompact } from "@/ext/ui/pricing/compact-mode"; // [ext]
 import ChargedItemReview from "@/ext/ui/pricing/ChargedItemReview.vue";
 import { isChargedItem } from "@/ext/adapters/ee2-item/charged-item";
 
@@ -58,6 +65,8 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
+// [ext] Frascos, amuletos de carga e afins já são curtos.
+const compact = computed(() => isCompact() && !isChargedItem(props.item));
 
 const weaponDPS = computed(() => {
   const { item } = props;

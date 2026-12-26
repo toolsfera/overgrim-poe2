@@ -1154,6 +1154,8 @@ export const en = {
     },
     price_check: {
       title: "Price check",
+      compact:
+        "Compact mode for Ctrl+D and Alt+D: the call, the mods that matter and the price",
       ninja: "Show poe.ninja quick price and history",
       rare_estimate: "Show local estimate for rare items",
       unique_rank: "Show where unique items rank on the market",
@@ -1941,6 +1943,16 @@ export const en = {
     cheap: "is worth little",
     yields: "Gives {items}",
     search_anyway: "Show mods and search price",
+  },
+  compact: {
+    shrink: "Compact mode",
+    expand: "Show everything",
+    more_mods: "{n} more mod | {n} more mods",
+    fewer_mods: "Only the mods that matter",
+    search: "See listings",
+    price_from: "from the cheapest listing | midpoint of the {n} cheapest",
+    price_hint:
+      "What people ask for similar items on trade. Not a guaranteed sale price.",
   },
   item_views: {
     price: "Price",

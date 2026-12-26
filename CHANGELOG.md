@@ -5,6 +5,9 @@ All notable changes to Overgrim. The base app changes are in the
 
 ## Unreleased
 
+- **Compact mode** for Ctrl+D and Alt+D: a narrow window with the call, the mods that matter and the price. A
+  button in the corner goes back to the full window, and the choice is remembered. Off by default.
+
 ## 0.1.0
 
 First public version, built on Exiled Exchange 2 1.0.104.

@@ -30,47 +30,60 @@
       id="price-window"
       class="layout-column pointer-events-auto shrink-0 text-gray-200"
       :style="{
-        width: `min(${halfRem ?? WINDOW_WIDTH_REM}rem, calc(100vw - var(--game-panel, 0px)))`,
+        width: `min(${halfRem ?? windowRem}rem, calc(100vw - var(--game-panel, 0px)))`,
         order: halfOrder.price,
+        // [ext] o compacto só ocupa a altura que precisa
+        ...(compact
+          ? { height: 'auto', alignSelf: 'flex-start', maxHeight: '100%' }
+          : {}),
         paddingTop: showDecision ? DECISION_HEIGHT : undefined,
       }"
     >
+      <!-- [ext] no compacto, a faixa do item faz as vezes do título -->
       <AppTitleBar
+        v-if="!compact"
         :hide-close="showDecision"
         @close="closePriceCheck"
         @click="openLeagueSelection"
         :title="title"
       >
-        <ui-popover
-          v-if="stableOrbCost && xchgRateCurrency?.id"
-          trigger="click"
-          boundary="#price-window"
-        >
-          <template #target>
-            <button>
-              <i class="fas fa-exchange-alt" /> {{ stableOrbCost }}
-            </button>
-          </template>
-          <template #content>
-            <item-quick-price
-              class="text-base"
-              :price="{
-                min: stableOrbCost,
-                max: stableOrbCost,
-                currency: xchgRateCurrency.id,
-              }"
-              item-img="/images/divine.png"
-            />
-            <div v-for="i in 9" :key="i">
-              <div class="pl-1">
-                {{ i / 10 }} div ⇒ {{ Math.round((stableOrbCost * i) / 10) }}
-                {{ xchgRateCurrency.abbrev }}
+        <div class="flex items-center">
+          <!-- [ext] sem a faixa do item, o botão do compacto fica aqui -->
+          <compact-toggle
+            v-if="canCompact && !showDecision"
+            style="height: 1.5rem"
+          />
+          <ui-popover
+            v-if="stableOrbCost && xchgRateCurrency?.id"
+            trigger="click"
+            boundary="#price-window"
+          >
+            <template #target>
+              <button>
+                <i class="fas fa-exchange-alt" /> {{ stableOrbCost }}
+              </button>
+            </template>
+            <template #content>
+              <item-quick-price
+                class="text-base"
+                :price="{
+                  min: stableOrbCost,
+                  max: stableOrbCost,
+                  currency: xchgRateCurrency.id,
+                }"
+                item-img="/images/divine.png"
+              />
+              <div v-for="i in 9" :key="i">
+                <div class="pl-1">
+                  {{ i / 10 }} div ⇒ {{ Math.round((stableOrbCost * i) / 10) }}
+                  {{ xchgRateCurrency.abbrev }}
+                </div>
               </div>
-            </div>
-          </template>
-        </ui-popover>
-        <i v-else-if="xchgRateLoading()" class="fas fa-dna fa-spin px-2" />
-        <div v-else class="w-8" />
+            </template>
+          </ui-popover>
+          <i v-else-if="xchgRateLoading()" class="fas fa-dna fa-spin px-2" />
+          <div v-else class="w-8" />
+        </div>
       </AppTitleBar>
       <div class="layout-column min-h-0 grow bg-gray-800">
         <background-info />
@@ -109,6 +122,12 @@
             :item="item.value"
             @identify="handleIdentification($event)"
           />
+          <!-- [ext] só a decisão, os mods que importam e o preço -->
+          <item-compact
+            v-if="compact"
+            :item="item.value"
+            @close="closePriceCheck"
+          />
           <!-- [ext] sem espaço ao lado, o resto do item vira uma aba -->
           <item-view-tabs v-if="tabbed" v-model="itemTab" />
           <checked-item
@@ -116,6 +135,7 @@
             v-show="!tabbed || itemTab === 'price'"
             :item="item.value"
             :advanced-check="advancedCheck"
+            :compact="compact"
           />
           <item-side
             v-if="tabbed"
@@ -214,6 +234,9 @@ import { loadUltraLateItems } from "@/assets/data";
 import ReloadTradeData from "./fallback/ReloadTradeData.vue";
 import { PRICE_REM } from "@/ext/core/pricing/item-columns"; // [ext]
 import { PRICE_ONLY_TARGET } from "@/ext/adapters/host/price-only-hotkey"; // [ext]
+import { COMPACT_REM, isCompact } from "@/ext/ui/pricing/compact-mode"; // [ext]
+import CompactToggle from "@/ext/ui/pricing/CompactToggle.vue"; // [ext]
+import ItemCompact from "@/ext/ui/pricing/ItemCompact.vue"; // [ext]
 import ItemDecision from "@/ext/ui/pricing/ItemDecision.vue"; // [ext]
 import { createJointView, JOINT_VIEW } from "@/ext/ui/pricing/joint-view"; // [ext]
 import ItemSide from "@/ext/ui/pricing/ItemSide.vue"; // [ext]
@@ -291,6 +314,8 @@ export default defineComponent({
     ReloadTradeData,
     ItemSide,
     ItemDecision,
+    ItemCompact,
+    CompactToggle,
     ItemViewTabs,
     WrongLanguage, // [ext]
   },
@@ -330,9 +355,17 @@ export default defineComponent({
     const checkPosition = shallowRef({ x: 1, y: 1 });
     // [ext]
     const openAll = shallowRef(true);
+    const windowRem = computed(() =>
+      isCompact() ? COMPACT_REM : WINDOW_WIDTH_REM,
+    );
+    // A pedra-guia fica completa: ali o que importa é o perigo do mapa.
+    const canCompact = computed(
+      () => !!item.value?.isOk() && !isWaystone(item.value.value as ParsedItem),
+    );
+    const compact = computed(() => isCompact() && canCompact.value);
     const itemViews = useItemViews(
       () => (item.value?.isOk() ? (item.value.value as ParsedItem) : null),
-      () => advancedCheck.value && openAll.value,
+      () => advancedCheck.value && openAll.value && !compact.value,
     );
 
     MainProcess.onEvent("MAIN->CLIENT::item-text", (e) => {
@@ -345,7 +378,7 @@ export default defineComponent({
         // everything in CSS pixels
         // [ext] a mesma largura do template, senão a janela fecha com o mouse em cima
         const width = Math.min(
-          WINDOW_WIDTH_REM * AppConfig().fontSize,
+          windowRem.value * AppConfig().fontSize,
           window.innerWidth - wm.poePanelWidth.value,
         );
         const screenX =
@@ -473,7 +506,7 @@ export default defineComponent({
     provide(
       JOINT_VIEW,
       createJointView(
-        showDecision,
+        computed(() => showDecision.value || compact.value),
         computed(() => showDecision.value && itemViews.halfRem.value !== null),
       ),
     );
@@ -539,6 +572,9 @@ export default defineComponent({
     return {
       t,
       WINDOW_WIDTH_REM, // [ext]
+      windowRem, // [ext]
+      compact, // [ext]
+      canCompact, // [ext]
       halfRem: itemViews.halfRem, // [ext]
       halfOrder, // [ext]
       showDecision, // [ext]
