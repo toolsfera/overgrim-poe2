@@ -1843,6 +1843,9 @@ export const en = {
     skills: "Skills",
     in_skill: "in {skill}",
     done: "All done",
+    snooze: "Remind me in {n} hours",
+    snooze_hint:
+      "Gone until then, or until the next stage. The swaps stay in the Build checker, under Gems.",
     skip: "I will not use this",
     open_pob: "Open PoB",
     open_guide: "See the guide",

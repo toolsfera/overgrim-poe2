@@ -9,6 +9,13 @@ import {
 } from "../../core/build-checker/live-match";
 import { guideRespec, respecLevels } from "../../core/build-plan/guide-respec";
 import type { PassiveTree } from "../../core/build-plan/passive-tree";
+import {
+  isSnoozed,
+  shouldAnnounce,
+  snooze,
+  stageId,
+  type StageNoticeMemory,
+} from "../../core/build-plan/stage-notice";
 import { stageStep } from "../../core/build-plan/stage-step";
 import { useExtI18n } from "../i18n";
 import { campaignLive } from "../reference/campaign-live";
@@ -20,7 +27,7 @@ import {
   selectedPlan,
 } from "./selected-build";
 
-interface StepChoices {
+interface StepChoices extends StageNoticeMemory {
   /** Começo da etapa que o jogador já marcou como feita. */
   done: number;
   /** Mudanças que ele não vai fazer (`StepChange.id`). */
@@ -124,6 +131,20 @@ export const stepPushed = ref(false);
 export const stepReady = computed(
   () => !!(currentStep.value || currentRespec.value) && inTown.value,
 );
+const stage = computed(() =>
+  stageId(currentStep.value?.min, currentRespec.value?.atLevel),
+);
+/** Conferido ao abrir o overlay: ninguém fica olhando o aviso voltar. */
+const checkedAt = ref(Date.now());
+export const checkSnooze = () => (checkedAt.value = Date.now());
+export const stepSnoozed = computed(() =>
+  isSnoozed(choices.value, stage.value, checkedAt.value),
+);
+export function snoozeStep(): void {
+  stepPushed.value = false;
+  checkSnooze();
+  save({ snoozed: snooze(stage.value, checkedAt.value) });
+}
 
 /** Volta às escolhas de antes, mesmo que a build em uso já seja outra. */
 function undoable(what: "step" | "skip", change: () => void) {
@@ -184,23 +205,18 @@ export function watchBuildSteps(): void {
     { immediate: true },
   );
 
-  let announced = "";
   let timer: ReturnType<typeof setTimeout> | undefined;
   watch(
-    [
-      stepReady,
-      () => currentStep.value?.min,
-      () => currentRespec.value?.atLevel,
-    ],
-    ([ready, min, respec]) => {
+    [stepReady, key, stage],
+    ([ready]) => {
       awaitingBuildFile.value = ready;
       if (!ready) {
         stepPushed.value = false;
         return;
       }
-      const stage = `${key.value}|${min}|${respec}`;
-      if (announced === stage) return;
-      announced = stage;
+      checkSnooze();
+      if (!shouldAnnounce(choices.value, stage.value, checkedAt.value)) return;
+      save({ announced: stage.value });
       stepPushed.value = true;
       clearTimeout(timer);
       timer = setTimeout(() => (stepPushed.value = false), PUSH_MS);

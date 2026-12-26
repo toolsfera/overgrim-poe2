@@ -7,6 +7,9 @@ All notable changes to Overgrim. The base app changes are in the
 
 - **Compact mode** for Ctrl+D and Alt+D: a narrow window with the call, the mods that matter and the price. A
   button in the corner goes back to the full window, and the choice is remembered. Off by default.
+- The build stage notice no longer covers the item windows, shows up by itself only once per stage and can be put
+  off for 4 hours.
+- Build checker: the market search is a plain button next to the title of the piece.
 
 ## 0.1.0
 
