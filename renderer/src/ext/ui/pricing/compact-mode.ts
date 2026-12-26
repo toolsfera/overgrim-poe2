@@ -1,4 +1,4 @@
-import { AppConfig, saveConfig } from "@/web/Config";
+import { AppConfig } from "@/web/Config";
 import {
   getAddonSettings,
   setAddonSettings,
@@ -10,6 +10,10 @@ export const COMPACT_REM = 30;
 /** Só a decisão, os mods que importam e o preço, no Ctrl+D e no Alt+D. */
 export const isCompact = () => getAddonSettings(AppConfig()).priceCheck.compact;
 
+/**
+ * Só troca na memória: o overlay salva quando a janela do item fecha. Salvar aqui traz de volta a
+ * config com ela fechada, e no lugar aparece o overlay inteiro.
+ */
 export function toggleCompact(): void {
   const config = AppConfig();
   const settings = getAddonSettings(config);
@@ -20,6 +24,4 @@ export function toggleCompact(): void {
       compact: !settings.priceCheck.compact,
     },
   });
-  // Com a janela aberta, o salvamento comum espera ela fechar.
-  saveConfig({ fromSettings: true });
 }
