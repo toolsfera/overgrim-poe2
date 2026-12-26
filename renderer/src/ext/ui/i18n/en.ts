@@ -7,6 +7,7 @@ import { lootFilterEn } from "../loot-filter/loot-filter-messages";
 import { lootFilterBuildEn } from "../loot-filter/build-tab-messages";
 import { lootFilterTabsEn } from "../loot-filter/loot-filter-tabs-messages";
 import { endgameEn, leagueMechanicsEn } from "../endgame/endgame-messages";
+import { stashGuideEn } from "../stash-guide/stash-guide-messages";
 import { gameDataEn } from "../game-data/game-data-messages";
 import { appNoticesEn } from "../app-notices/app-notices-messages";
 import { feedbackEn } from "../feedback/feedback-messages";
@@ -28,6 +29,7 @@ export const en = {
   feedback: feedbackEn,
   endgame: endgameEn,
   league_mechanics: leagueMechanicsEn,
+  stash_guide: stashGuideEn,
   upgrade: upgradeEn,
   waystone: {
     verdict: { run: "Run", caution: "Careful", skip: "Skip" },
@@ -2128,6 +2130,7 @@ export const en = {
       "library": "Items saved in sessions",
       "stash-search": "Buttons that search your in-game stash",
       "ext-game-search": "Builds stash searches without writing regex",
+      "ext-stash-guide": "Which tab to buy and where everything goes",
       "ext-lookup": "Finds anything in the game and says what it is",
       "ext-campaign": "Areas and permanent bonuses by act",
       "ext-campaign-now": "Where you are and what is left to collect",

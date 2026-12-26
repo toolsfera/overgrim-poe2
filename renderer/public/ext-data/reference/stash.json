@@ -1,0 +1,645 @@
+{
+ "patch": "1.0.1",
+ "reviewedAt": "2026-12-25",
+ "sources": [
+  "maxroll",
+  "games.gg",
+  "outputlag"
+ ],
+ "tabs": [
+  {
+   "id": "currency",
+   "name": {
+    "en": "Currency",
+    "pt": "Monetária"
+   },
+   "points": 75,
+   "holds": {
+    "en": "Up to 5,000 of many currency types",
+    "pt": "Até 5.000 de muitos tipos de moeda"
+   },
+   "skip": {
+    "en": "you're still in the first acts",
+    "pt": "ainda está nos primeiros atos"
+   }
+  },
+  {
+   "id": "merchant",
+   "name": {
+    "en": "Merchant's",
+    "pt": "Comerciante"
+   },
+   "points": 40,
+   "holds": {
+    "en": "Items for sale, even while you're offline. Unlocks once you meet Ange in Act 4",
+    "pt": "Itens à venda, mesmo com você fora do jogo. Abre depois de encontrar Ange, no ato 4"
+   },
+   "skip": {
+    "en": "you don't trade",
+    "pt": "joga sem comércio"
+   }
+  },
+  {
+   "id": "quad",
+   "name": {
+    "en": "Premium Quad",
+    "pt": "Quádrupla"
+   },
+   "points": 150,
+   "holds": {
+    "en": "Four times the space of a regular tab",
+    "pt": "Quatro vezes o espaço de uma aba comum"
+   },
+   "skip": {
+    "en": "your four tabs still have room",
+    "pt": "ainda tem espaço nas quatro abas"
+   }
+  },
+  {
+   "id": "map",
+   "name": {
+    "en": "Map",
+    "pt": "Mapas"
+   },
+   "points": 150,
+   "holds": {
+    "en": "Waystones, sorted by tier",
+    "pt": "Pedras-guia separadas por tier"
+   },
+   "skip": {
+    "en": "you haven't reached the Atlas",
+    "pt": "não chegou ao Atlas"
+   }
+  },
+  {
+   "id": "fragment",
+   "name": {
+    "en": "Fragment",
+    "pt": "Fragmentos"
+   },
+   "points": 75,
+   "holds": {
+    "en": "Up to 5,000 of each: boss keys, tablets",
+    "pt": "Até 5.000 de cada: chaves de chefe, tábuas"
+   },
+   "skip": {
+    "en": "you only fight bosses now and then",
+    "pt": "enfrenta chefe só de vez em quando"
+   }
+  },
+  {
+   "id": "augment",
+   "name": {
+    "en": "Augment",
+    "pt": "Aprimoramento"
+   },
+   "points": 50,
+   "holds": {
+    "en": "Up to 5,000 of each rune and other augments",
+    "pt": "Até 5.000 de cada runa e item de encaixe"
+   },
+   "skip": {
+    "en": "you socket runes as soon as they drop",
+    "pt": "usa a runa assim que ela cai"
+   }
+  },
+  {
+   "id": "premium",
+   "name": {
+    "en": "Premium",
+    "pt": "Premium"
+   },
+   "points": 40,
+   "holds": {
+    "en": "Same as a regular tab, plus name, color and public listing",
+    "pt": "O mesmo que a comum, com nome, cor e venda pública"
+   },
+   "skip": {
+    "en": "you already sell with a Merchant's tab",
+    "pt": "já tem a Comerciante para vender"
+   }
+  },
+  {
+   "id": "extra",
+   "name": {
+    "en": "Extra",
+    "pt": "Comum extra"
+   },
+   "points": 30,
+   "holds": {
+    "en": "Anything",
+    "pt": "Qualquer item"
+   },
+   "skip": {
+    "en": "a special tab fixes the same problem",
+    "pt": "resolve o mesmo com uma aba especial"
+   }
+  },
+  {
+   "id": "gem",
+   "name": {
+    "en": "Gem",
+    "pt": "Gemas"
+   },
+   "points": 40,
+   "holds": {
+    "en": "Up to 500 gems",
+    "pt": "Até 500 gemas"
+   },
+   "skip": {
+    "en": "you play a single character",
+    "pt": "joga com um personagem só"
+   }
+  },
+  {
+   "id": "flask",
+   "name": {
+    "en": "Flask",
+    "pt": "Frascos"
+   },
+   "points": 40,
+   "holds": {
+    "en": "Up to 500 flasks",
+    "pt": "Até 500 frascos"
+   },
+   "skip": {
+    "en": "you play a single character",
+    "pt": "joga com um personagem só"
+   }
+  },
+  {
+   "id": "unique",
+   "name": {
+    "en": "Unique Collection",
+    "pt": "Coleção de Únicos"
+   },
+   "points": 140,
+   "holds": {
+    "en": "One of each unique",
+    "pt": "Um de cada item único"
+   },
+   "skip": {
+    "en": "you don't collect them",
+    "pt": "não coleciona"
+   }
+  },
+  {
+   "id": "essence",
+   "name": {
+    "en": "Essence",
+    "pt": "Essências"
+   },
+   "points": 40,
+   "holds": {
+    "en": "Items from that mechanic",
+    "pt": "Itens daquela mecânica"
+   },
+   "skip": {
+    "en": "you don't run that mechanic often",
+    "pt": "não repete essa mecânica"
+   },
+   "mechanic": true
+  },
+  {
+   "id": "breach",
+   "name": {
+    "en": "Breach",
+    "pt": "Fenda"
+   },
+   "points": 40,
+   "holds": {
+    "en": "Items from that mechanic",
+    "pt": "Itens daquela mecânica"
+   },
+   "skip": {
+    "en": "you don't run that mechanic often",
+    "pt": "não repete essa mecânica"
+   },
+   "mechanic": true
+  },
+  {
+   "id": "delirium",
+   "name": {
+    "en": "Delirium",
+    "pt": "Delirium"
+   },
+   "points": 40,
+   "holds": {
+    "en": "Items from that mechanic",
+    "pt": "Itens daquela mecânica"
+   },
+   "skip": {
+    "en": "you don't run that mechanic often",
+    "pt": "não repete essa mecânica"
+   },
+   "mechanic": true
+  },
+  {
+   "id": "ritual",
+   "name": {
+    "en": "Ritual",
+    "pt": "Ritual"
+   },
+   "points": 40,
+   "holds": {
+    "en": "Items from that mechanic",
+    "pt": "Itens daquela mecânica"
+   },
+   "skip": {
+    "en": "you don't run that mechanic often",
+    "pt": "não repete essa mecânica"
+   },
+   "mechanic": true
+  },
+  {
+   "id": "expedition",
+   "name": {
+    "en": "Expedition",
+    "pt": "Expedição"
+   },
+   "points": 40,
+   "holds": {
+    "en": "Items from that mechanic",
+    "pt": "Itens daquela mecânica"
+   },
+   "skip": {
+    "en": "you don't run that mechanic often",
+    "pt": "não repete essa mecânica"
+   },
+   "mechanic": true
+  },
+  {
+   "id": "abyss",
+   "name": {
+    "en": "Abyss",
+    "pt": "Abismo"
+   },
+   "points": 40,
+   "holds": {
+    "en": "Items from that mechanic",
+    "pt": "Itens daquela mecânica"
+   },
+   "skip": {
+    "en": "you don't run that mechanic often",
+    "pt": "não repete essa mecânica"
+   },
+   "mechanic": true
+  }
+ ],
+ "styles": [
+  {
+   "id": "campaign",
+   "name": {
+    "en": "Playing the campaign",
+    "pt": "Faço a campanha"
+   },
+   "buy": [
+    "currency"
+   ],
+   "skip": [
+    "map",
+    "fragment"
+   ],
+   "wait": {
+    "en": "None for now. The four free tabs are enough for the whole campaign.",
+    "pt": "Nenhuma, por enquanto. As quatro abas grátis dão conta da campanha inteira."
+   }
+  },
+  {
+   "id": "maps",
+   "name": {
+    "en": "Running maps every day",
+    "pt": "Faço mapas todo dia"
+   },
+   "buy": [
+    "currency",
+    "map"
+   ],
+   "skip": [
+    "flask"
+   ]
+  },
+  {
+   "id": "trade",
+   "name": {
+    "en": "Selling items",
+    "pt": "Vendo itens"
+   },
+   "buy": [
+    "currency",
+    "merchant"
+   ],
+   "skip": [
+    "unique"
+   ]
+  },
+  {
+   "id": "craft",
+   "name": {
+    "en": "Crafting",
+    "pt": "Faço craft"
+   },
+   "buy": [
+    "currency",
+    "augment"
+   ],
+   "skip": [
+    "unique"
+   ]
+  },
+  {
+   "id": "solo",
+   "name": {
+    "en": "Solo self-found",
+    "pt": "Jogo sem comércio"
+   },
+   "buy": [
+    "currency",
+    "quad"
+   ],
+   "skip": [
+    "merchant"
+   ]
+  }
+ ],
+ "layouts": [
+  {
+   "id": "free",
+   "name": {
+    "en": "Without spending anything",
+    "pt": "Sem gastar nada"
+   },
+   "tabs": [
+    {
+     "name": {
+      "en": "Tab 1",
+      "pt": "Aba 1"
+     },
+     "what": {
+      "en": "Currency, runes and essences",
+      "pt": "Moedas, runas e essências"
+     },
+     "affinity": {
+      "en": "Currency and essences",
+      "pt": "Moedas e essências"
+     }
+    },
+    {
+     "name": {
+      "en": "Tab 2",
+      "pt": "Aba 2"
+     },
+     "what": {
+      "en": "Gear and gems you'll use in the next few levels",
+      "pt": "Peças e gemas que você vai usar nos próximos níveis"
+     },
+     "affinity": {
+      "en": "Gems",
+      "pt": "Gemas"
+     }
+    },
+    {
+     "name": {
+      "en": "Tab 3",
+      "pt": "Aba 3"
+     },
+     "what": {
+      "en": "Waystones, tablets and boss keys",
+      "pt": "Pedras-guia, tábuas e chaves de chefe"
+     },
+     "affinity": {
+      "en": "Waystones",
+      "pt": "Pedras-guia"
+     }
+    },
+    {
+     "name": {
+      "en": "Tab 4",
+      "pt": "Aba 4"
+     },
+     "what": {
+      "en": "Anything you still need to look at. Full? Decide: use it, sell it or disenchant it",
+      "pt": "O que ainda precisa de uma olhada. Encheu? Decida: usar, vender ou desencantar"
+     }
+    }
+   ]
+  },
+  {
+   "id": "three",
+   "name": {
+    "en": "With three tabs",
+    "pt": "Com três abas"
+   },
+   "tabs": [
+    {
+     "name": {
+      "en": "Tab 1",
+      "pt": "Aba 1"
+     },
+     "what": {
+      "en": "Currency, runes and essences",
+      "pt": "Moedas, runas e essências"
+     },
+     "affinity": {
+      "en": "Currency and essences",
+      "pt": "Moedas e essências"
+     }
+    },
+    {
+     "name": {
+      "en": "Tab 2",
+      "pt": "Aba 2"
+     },
+     "what": {
+      "en": "Gear and gems you'll use in the next few levels",
+      "pt": "Peças e gemas que você vai usar nos próximos níveis"
+     },
+     "affinity": {
+      "en": "Gems",
+      "pt": "Gemas"
+     }
+    },
+    {
+     "name": {
+      "en": "Tab 3",
+      "pt": "Aba 3"
+     },
+     "what": {
+      "en": "Waystones, tablets and boss keys",
+      "pt": "Pedras-guia, tábuas e chaves de chefe"
+     },
+     "affinity": {
+      "en": "Waystones",
+      "pt": "Pedras-guia"
+     }
+    },
+    {
+     "name": {
+      "en": "Tab 4",
+      "pt": "Aba 4"
+     },
+     "what": {
+      "en": "Anything you still need to look at. Full? Decide: use it, sell it or disenchant it",
+      "pt": "O que ainda precisa de uma olhada. Encheu? Decida: usar, vender ou desencantar"
+     }
+    },
+    {
+     "tab": "currency",
+     "what": {
+      "en": "Currency leaves tab 1, which now holds your crafting bases",
+      "pt": "As moedas saem da aba 1, que passa a guardar bases para craft"
+     }
+    },
+    {
+     "tab": "merchant",
+     "what": {
+      "en": "Whatever you decided to sell gets a price and a home",
+      "pt": "O que você decidiu vender ganha preço e lugar"
+     }
+    },
+    {
+     "tab": "quad",
+     "what": {
+      "en": "Your dump tab: empty your bags after a map, sort it out later",
+      "pt": "A aba de despejo: solte tudo ao sair do mapa e separe depois"
+     }
+    }
+   ]
+  },
+  {
+   "id": "maps",
+   "name": {
+    "en": "Daily maps",
+    "pt": "Mapas todo dia"
+   },
+   "tabs": [
+    {
+     "name": {
+      "en": "Tab 1",
+      "pt": "Aba 1"
+     },
+     "what": {
+      "en": "Currency, runes and essences",
+      "pt": "Moedas, runas e essências"
+     },
+     "affinity": {
+      "en": "Currency and essences",
+      "pt": "Moedas e essências"
+     }
+    },
+    {
+     "name": {
+      "en": "Tab 2",
+      "pt": "Aba 2"
+     },
+     "what": {
+      "en": "Gear and gems you'll use in the next few levels",
+      "pt": "Peças e gemas que você vai usar nos próximos níveis"
+     },
+     "affinity": {
+      "en": "Gems",
+      "pt": "Gemas"
+     }
+    },
+    {
+     "name": {
+      "en": "Tab 3",
+      "pt": "Aba 3"
+     },
+     "what": {
+      "en": "Waystones, tablets and boss keys",
+      "pt": "Pedras-guia, tábuas e chaves de chefe"
+     },
+     "affinity": {
+      "en": "Waystones",
+      "pt": "Pedras-guia"
+     }
+    },
+    {
+     "name": {
+      "en": "Tab 4",
+      "pt": "Aba 4"
+     },
+     "what": {
+      "en": "Anything you still need to look at. Full? Decide: use it, sell it or disenchant it",
+      "pt": "O que ainda precisa de uma olhada. Encheu? Decida: usar, vender ou desencantar"
+     }
+    },
+    {
+     "tab": "currency",
+     "what": {
+      "en": "Currency leaves tab 1, which now holds your crafting bases",
+      "pt": "As moedas saem da aba 1, que passa a guardar bases para craft"
+     }
+    },
+    {
+     "tab": "merchant",
+     "what": {
+      "en": "Whatever you decided to sell gets a price and a home",
+      "pt": "O que você decidiu vender ganha preço e lugar"
+     }
+    },
+    {
+     "tab": "quad",
+     "what": {
+      "en": "Your dump tab: empty your bags after a map, sort it out later",
+      "pt": "A aba de despejo: solte tudo ao sair do mapa e separe depois"
+     }
+    },
+    {
+     "tab": "map",
+     "what": {
+      "en": "Waystones leave tab 3, already sorted by tier",
+      "pt": "As pedras-guia saem da aba 3, já separadas por tier"
+     }
+    },
+    {
+     "tab": "fragment",
+     "what": {
+      "en": "Tablets and boss keys",
+      "pt": "Tábuas e chaves de chefe"
+     }
+    },
+    {
+     "tab": "augment",
+     "what": {
+      "en": "Runes and everything else you socket",
+      "pt": "Runas e o resto que vai em encaixe"
+     }
+    }
+   ]
+  }
+ ],
+ "affinity": [
+  {
+   "en": "Open your stash and right-click the tab's name to open its settings.",
+   "pt": "Abra o baú e clique com o botão direito no nome da aba. Aparece *Configurações de Aba do Baú*."
+  },
+  {
+   "en": "Under affinities, tick what it should collect: currency, gems, essences, waystones.",
+   "pt": "Em *Afinidades*, marque o que ela deve receber: moedas, gemas, essências, pedras-guia."
+  },
+  {
+   "en": "Confirm in the bottom corner. A small mark shows up next to the tab's name.",
+   "pt": "Confirme no canto de baixo. A aba ganha uma marca ao lado do nome."
+  },
+  {
+   "en": "Go back to your inventory and *Ctrl + click* each item: it goes straight to its tab.",
+   "pt": "Volte para a mochila e use *Ctrl + clique* em cada item: ele vai direto para a aba dele."
+  }
+ ],
+ "affinityNotes": [
+  {
+   "en": "Two tabs can't share the same affinity.",
+   "pt": "Duas abas não podem ter a mesma afinidade."
+  },
+  {
+   "en": "To drop it in the tab you have open instead: *Ctrl + Shift + click*.",
+   "pt": "Para guardar na aba aberta, sem seguir a afinidade: *Ctrl + Shift + clique*."
+  },
+  {
+   "en": "Regular tabs can have an affinity too.",
+   "pt": "Aba comum também aceita afinidade."
+  }
+ ]
+}

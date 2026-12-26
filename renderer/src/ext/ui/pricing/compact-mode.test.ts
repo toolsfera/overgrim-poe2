@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Config } from "@/web/Config";
 
+import { isCompact, toggleCompact } from "./compact-mode";
+
 const { config, saveConfig } = vi.hoisted(() => ({
   config: { widgets: [{ wmType: "price-check", wmWants: "show" }] } as {
     widgets: object[];
@@ -12,8 +14,6 @@ vi.mock("@/web/Config", () => ({
   AppConfig: () => config as unknown as Config,
   saveConfig,
 }));
-
-import { isCompact, toggleCompact } from "./compact-mode";
 
 describe("modo compacto", () => {
   beforeEach(() => {

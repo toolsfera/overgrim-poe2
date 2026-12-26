@@ -10,6 +10,7 @@ const PROFILE_KEYS = [
   "campaign-fights",
   "campaign-furthest",
   "endgame",
+  "stash-tabs",
   "lore-depth",
   "app-notices",
   "game-data",

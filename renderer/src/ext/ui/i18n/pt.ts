@@ -8,6 +8,7 @@ import { lootFilterPt } from "../loot-filter/loot-filter-messages";
 import { lootFilterBuildPt } from "../loot-filter/build-tab-messages";
 import { lootFilterTabsPt } from "../loot-filter/loot-filter-tabs-messages";
 import { endgamePt, leagueMechanicsPt } from "../endgame/endgame-messages";
+import { stashGuidePt } from "../stash-guide/stash-guide-messages";
 import { gameDataPt } from "../game-data/game-data-messages";
 import { appNoticesPt } from "../app-notices/app-notices-messages";
 import { feedbackPt } from "../feedback/feedback-messages";
@@ -29,6 +30,7 @@ export const pt: ExtMessages = {
   feedback: feedbackPt,
   endgame: endgamePt,
   league_mechanics: leagueMechanicsPt,
+  stash_guide: stashGuidePt,
   upgrade: upgradePt,
   waystone: {
     verdict: { run: "Rodar", caution: "Cuidado", skip: "Pular" },
@@ -2136,6 +2138,7 @@ export const pt: ExtMessages = {
       "library": "Itens guardados em sessões",
       "stash-search": "Botões que buscam no baú do jogo",
       "ext-game-search": "Monta a busca do baú sem decorar regex",
+      "ext-stash-guide": "Qual aba comprar e onde guardar cada coisa",
       "ext-lookup": "Acha qualquer coisa do jogo e diz o que é",
       "ext-campaign": "Áreas e bônus permanentes por ato",
       "ext-campaign-now": "Onde você está e o que falta pegar",

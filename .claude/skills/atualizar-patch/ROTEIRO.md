@@ -57,6 +57,7 @@ Abra só os textos da lista e os que as notas citarem.
 | --- | --- |
 | Ficha de mecânica | `public/ext-data/endgame/mechanics.json` |
 | Chefe, objetivo, provação, dica | `public/ext-data/endgame/endgame.json` |
+| Aba do baú: preço, limite, aba nova na loja | `public/ext-data/reference/stash.json` (e o guia do baú no site) |
 | Tradução de presságio | `public/ext-data/crafting/omens.pt.json` (o teste diz quais) |
 | Fonte nova | `public/ext-data/about/sources.json` |
 

@@ -110,6 +110,11 @@ export const tourEn = {
       text: "Builds the search text for the stash and vendors: pick what you want and the game highlights only those pieces.",
       tip: "Save the ones you use the most and give each a key.",
     },
+    stash_guide: {
+      title: "Set up your stash",
+      text: "Which stash tab is worth buying next for the way you play, and layouts you can copy.",
+      tip: "Tick the tabs you own: the advice skips them.",
+    },
     stash: {
       title: "Search buttons",
       text: "A row of buttons for the stash: one click pastes the search into the game.",
@@ -294,6 +299,11 @@ export const tourPt: typeof tourEn = {
       title: "Busca do jogo",
       text: "Monta o texto da busca do baú e dos vendedores: marque o que procura e o jogo acende só essas peças.",
       tip: "Salve as que mais usa e dê uma tecla para cada.",
+    },
+    stash_guide: {
+      title: "Organizar o baú",
+      text: "Qual aba vale comprar agora, pelo seu jeito de jogar, e baús prontos para copiar.",
+      tip: "Marque as abas que você já tem: a sugestão pula essas.",
     },
     stash: {
       title: "Botões de busca",
