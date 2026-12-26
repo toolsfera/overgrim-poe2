@@ -15,6 +15,7 @@ import { parsePoe1Lore } from "../../core/lore/poe1";
 import { parseCampaign } from "../../core/reference/areas";
 import { parseMapNames } from "../../core/reference/map-names";
 import { parseEndgame, parseMechanics } from "../../core/endgame/endgame";
+import { parseStash } from "../../core/reference/stash";
 import { parsePassiveTree } from "../../core/build-plan/passive-tree";
 import { parseAreaSights } from "../../core/reference/area-sights";
 import { describe } from "./load-waystone-data";
@@ -75,6 +76,8 @@ export const loadUniqueMods = loader(
 );
 export const loadGems = loader("reference/gems.json", parseGems);
 export const loadCampaign = loader("reference/areas.json", parseCampaign);
+/** Guia do baú: preços da loja e organizações, escritos à mão (rever a cada patch). */
+export const loadStash = loader("reference/stash.json", parseStash);
 /** Nomes dos mapas do Atlas (build-map-names.mjs). */
 export const loadMapNames = loader("reference/map-names.json", parseMapNames);
 /** Gerado por src/ext/dev/game-data/build-area-sights.mjs. */

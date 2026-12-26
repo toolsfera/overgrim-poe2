@@ -72,6 +72,7 @@ export const SKIN_ICON_SLUGS = [
   "notepad",
   "omens",
   "settings",
+  "stash-guide",
   "stash-search",
   "timer",
   "unique-ranking",

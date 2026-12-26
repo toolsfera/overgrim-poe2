@@ -5,6 +5,8 @@ All notable changes to Overgrim. The base app changes are in the
 
 ## Unreleased
 
+- **Set up your stash**: a new window that says which stash tab to buy next for the way you play, skipping the ones
+  you own, with layouts to copy and the steps to set up affinity.
 - **Compact mode** for Ctrl+D and Alt+D: a narrow window with the call, the mods that matter and the price. A
   button in the corner goes back to the full window, and the choice is remembered. Off by default.
 - The build stage notice no longer covers the item windows, shows up by itself only once per stage and can be put

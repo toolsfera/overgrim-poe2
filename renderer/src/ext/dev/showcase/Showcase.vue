@@ -54,6 +54,9 @@
     <ExtFrame v-else-if="scene.startsWith('augments')" class="showcase__frame">
       <AugmentsPanel class="showcase__wide" />
     </ExtFrame>
+    <ExtFrame v-else-if="scene === 'stash'" class="showcase__frame">
+      <StashGuidePanel class="showcase__wide" />
+    </ExtFrame>
 
     <!-- Mods por base: base e nível de um item checado, com os mods dele marcados. -->
     <ExtFrame v-else-if="scene.startsWith('mods')" class="showcase__frame">
@@ -278,6 +281,7 @@ import UniqueRankingPanel from "../../ui/uniques/UniqueRankingPanel.vue";
 import EssencesPanel from "../../ui/crafting/EssencesPanel.vue";
 import OmensPanel from "../../ui/crafting/OmensPanel.vue";
 import AugmentsPanel from "../../ui/crafting/AugmentsPanel.vue";
+import StashGuidePanel from "../../ui/stash-guide/StashGuidePanel.vue";
 import GameSearchPanel from "../../ui/search/GameSearchPanel.vue";
 import ExtFrame from "../../ui/components/ExtFrame.vue";
 import ModsByBasePanel from "../../ui/crafting/ModsByBasePanel.vue";

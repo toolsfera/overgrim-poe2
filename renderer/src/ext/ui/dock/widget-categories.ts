@@ -32,6 +32,7 @@ const CATEGORY_OF: Record<string, WidgetCategory> = {
   "library": "market",
   "ext-lookup": "search",
   "ext-game-search": "search",
+  "ext-stash-guide": "search",
   "stash-search": "search",
   "ext-campaign": "campaign",
   "ext-campaign-now": "campaign",
@@ -50,6 +51,7 @@ const FOLLOWS: Record<string, string> = {
   "ext-augments": "ext-essences",
   "ext-omens": "ext-augments",
   "ext-league-mechanics": "ext-endgame",
+  "ext-stash-guide": "ext-game-search",
 };
 
 function keepSequences<T>(items: T[], typeOf: (item: T) => string): T[] {

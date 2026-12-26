@@ -37,6 +37,8 @@ export const WINDOW_TOPICS: Record<string, string> = {
     "baú stash botão destacar filtrar aba; stash button highlight tab",
   "ext-game-search":
     "busca baú vendedor regex pedra-guia waystone mapa filtrar destacar perigoso texto; search stash vendor regex waystone highlight",
+  "ext-stash-guide":
+    "organizar baú aba abas comprar loja pontos afinidade guardar bagunça cheio lotado quádrupla monetária comerciante; organize stash tab tabs buy shop points affinity full quad currency merchant",
   "ext-lookup":
     "o que é como funciona significa dúvida guia tudo termo pesquisar; what is how does it work meaning look up",
   "ext-campaign":

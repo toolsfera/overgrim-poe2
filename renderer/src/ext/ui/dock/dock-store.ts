@@ -28,6 +28,7 @@ export const DOCKABLE_TYPES: ReadonlySet<string> = new Set([
   "ext-campaign",
   "ext-gems",
   "ext-game-search",
+  "ext-stash-guide",
   "ext-unique-ranking",
 ]);
 
@@ -50,6 +51,7 @@ const DOCK_TAB_WIDTH: Record<string, number> = {
   "ext-lookup": 38,
   "ext-omens": 50,
   "ext-game-search": 50,
+  "ext-stash-guide": 50,
   "ext-campaign": 62,
   "ext-mods-by-base": 64,
   "ext-gems": 66,

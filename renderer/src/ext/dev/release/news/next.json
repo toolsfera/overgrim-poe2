@@ -1,13 +1,18 @@
 {
   "title": {
-    "pt": "Modo compacto",
-    "en": "Compact mode"
+    "pt": "Baú organizado e modo compacto",
+    "en": "A tidy stash and a compact mode"
   },
   "changes": [
     {
       "type": "added",
       "pt": "Modo compacto no Ctrl+D e no Alt+D: a decisão, os mods que importam e o preço",
       "en": "Compact mode for Ctrl+D and Alt+D: the call, the mods that matter and the price"
+    },
+    {
+      "type": "added",
+      "pt": "Organizar o baú: qual aba comprar agora, baús prontos para copiar e a afinidade",
+      "en": "Set up your stash: which tab to buy next, layouts to copy and affinity"
     }
   ]
 }

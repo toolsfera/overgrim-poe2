@@ -59,6 +59,7 @@ export const TOUR_STEPS: readonly TourStep[] = [
   { id: "uniques", chapter: "market", opens: "ext-unique-ranking" },
   { id: "lookup", chapter: "search", opens: "ext-lookup" },
   { id: "game_search", chapter: "search", opens: "ext-game-search" },
+  { id: "stash_guide", chapter: "search", opens: "ext-stash-guide" },
   {
     id: "stash",
     chapter: "search",

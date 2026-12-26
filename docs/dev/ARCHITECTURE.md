@@ -724,6 +724,9 @@ anota áreas visitadas (`visitEndgameZone`, chamado por `campaign-live.ts`), que
 "feito". Os pontos de ascendência vêm dos nós da build do PoB (`core/endgame/ascendancy.ts`); em `passives.json`,
 o terceiro número de cada nó é 1 para notável mais 2 para nó que não custa ponto.
 
+`ui/stash-guide/` é a janela `ext-stash-guide`, sobre `reference/stash.json` no mesmo formato de texto. As contas
+(próxima aba, pontos que faltam) ficam em `core/reference/stash.ts`; as abas marcadas são da conta inteira.
+
 ## Dados do jogo sem reinstalar
 
 `ext-data/manifest.json` traz a versão do jogo, a data e o hash de cada JSON. `main/src/ext/game-data/store.ts` compara o
