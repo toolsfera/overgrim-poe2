@@ -313,7 +313,8 @@ const why = computed(() => {
       have: matched,
       total: wanted.length,
     });
-  return row.value.better.length ? text("base") : text("good");
+  const level = props.hasGuide ? "" : "_level";
+  return text(`${row.value.better.length ? "base" : "good"}${level}`);
 });
 
 const STATS = ["dps", "armour", "evasion", "energyShield"] as const;

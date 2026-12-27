@@ -14,6 +14,7 @@
       :gems="gems"
       :guide-gems="analysis.guideGems"
       @pending="gemsPending = $event"
+      @low="gemsLow = $event"
     />
     <ImpactView
       v-show="tab === 'impact'"
@@ -36,6 +37,11 @@ export default { name: "ExtBuildCheckerReport" };
 import { computed } from "vue";
 import type { BuildAnalysis } from "../../core/build-checker/analyze-build";
 import { gearReport } from "../../core/build-checker/gear-report";
+import {
+  gearNote,
+  gemsNote,
+  type ReportNote,
+} from "../../core/build-checker/report-note";
 import type { BaseItem } from "../../core/reference/bases";
 import type { Gem } from "../../core/reference/gems";
 import { isKnownGem } from "../../adapters/ee2-data/gem-text";
@@ -81,22 +87,35 @@ const gear = computed(() =>
     : [],
 );
 const gemsPending = ref(0);
+const gemsLow = ref(0);
 const options = computed(() => {
   const gearPending = gear.value.filter((row) => row.gear !== "good").length;
   const option = (
     id: "gear" | "gems",
     art: "bases" | "gems",
-    count: number,
+    { key, n, count }: ReportNote,
   ) => ({
     value: id,
     art,
     count,
     label: t(`build_checker.${id}.tab`),
-    note: t(`build_checker.${id}.pending`, { n: count }, count),
+    note: t(`build_checker.${id}.${key}`, { n }, n),
   });
   return [
-    option("gear", "bases", gearPending),
-    option("gems", "gems", gemsPending.value),
+    option(
+      "gear",
+      "bases",
+      gearNote(gearPending, Boolean(props.analysis.slots)),
+    ),
+    option(
+      "gems",
+      "gems",
+      gemsNote(
+        gemsPending.value,
+        gemsLow.value,
+        Boolean(props.analysis.guideGems),
+      ),
+    ),
     {
       value: "impact",
       art: "impact" as const,
