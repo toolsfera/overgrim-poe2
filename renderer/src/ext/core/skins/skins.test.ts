@@ -40,8 +40,10 @@ describe("skins", () => {
 
   it("gera todas as CSS vars de cor, gray, moldura e 18 banners", () => {
     const vars = skinCssVars(getSkin("templo-vaal"));
-    expect(vars["--ext-bg"]).toBe("#0d090a");
-    expect(vars["--ext-gray-900"]).toBe("20 12 13");
+    expect(vars["--ext-bg"]).toBe(getSkin("templo-vaal").palette.bg);
+    expect(vars["--ext-gray-900"]).toBe(
+      hexToRgbTriplet(getSkin("templo-vaal").palette.gray["900"]),
+    );
     expect(vars["--ext-skin-emblem"]).toContain("/templo-vaal/emblem.webp");
     expect(vars["--ext-skin-frame-corner"]).toContain(
       "/templo-vaal/frame-corner.webp",
