@@ -1715,7 +1715,7 @@ export const pt: ExtMessages = {
       open: "{n} espaço livre | {n} espaços livres",
       beats: "Com estes mods, em tier médio, ela passa {name}:",
       short:
-        "Mesmo com os melhores mods para a build, em tier médio, não passa {name}.",
+        "Mesmo cheia de mods bons para a build, em tier médio, não deve passar {name}.",
       enough: "Pode ficar boa para a build com estes mods, em tier médio:",
       few: "Mesmo cheia, teria poucos mods úteis para a build.",
       current: "a sua peça atual",
@@ -2239,7 +2239,7 @@ export const pt: ExtMessages = {
       },
       "short": {
         title: "Pare de gastar",
-        why: "Mesmo com os melhores mods, não passaria a sua peça.",
+        why: "Mesmo cheia de mods bons para a build, em tier médio, não deve passar a sua peça.",
       },
       "full": {
         title: "Pare de gastar",

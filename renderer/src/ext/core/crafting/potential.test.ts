@@ -95,6 +95,29 @@ describe("itemPotential", () => {
     expect(result).toMatchObject({ level: "low", beats: false });
   });
 
+  it("o que não existe na base não esconde o ganho", () => {
+    // Foco com um guia de escudo: vida e bloqueio não saem nele, e a resistência triplica.
+    const wanted = [
+      "# to maximum Life",
+      "#% increased Block chance",
+      "Pseudo +#% total Resistance",
+      "#% to Chaos Resistance",
+    ].map((text, i) => parseStatPriority(i + 1, text));
+    const result = itemPotential({
+      ...input,
+      build: { ...build, priorities: wanted },
+      tiers: {
+        ...tiers,
+        mods: ["Fire", "Cold", "Lightning"].map((element) =>
+          tier("suffix", element, `+(16-20)% to ${element} Resistance`),
+        ),
+      },
+      item: belt({ mods: [mod("prefix", "#% increased Energy Shield")] }),
+      current: [{ text: "+17% to Fire Resistance" }],
+    });
+    expect(result).toMatchObject({ level: "high", beats: true });
+  });
+
   it("não sugere um mod que a peça já tem, mesmo sem saber o tier dele", () => {
     const life = { ...mod("prefix", "# to maximum Life"), group: undefined };
     const result = itemPotential({ ...input, item: belt({ mods: [life] }) });

@@ -1705,7 +1705,7 @@ export const en = {
       open: "{n} free slot | {n} free slots",
       beats: "With these mods, at an average tier, it beats {name}:",
       short:
-        "Even with the best mods for the build, at an average tier, it does not beat {name}.",
+        "Even full of good mods for the build, at an average tier, it is unlikely to beat {name}.",
       enough:
         "It can be good for the build with these mods, at an average tier:",
       few: "Even when full, few of its mods would help the build.",
@@ -2235,7 +2235,7 @@ export const en = {
       },
       "short": {
         title: "Stop spending",
-        why: "Even with the best mods it would not beat your item.",
+        why: "Even full of good mods for the build, at an average tier, it is unlikely to beat your item.",
       },
       "full": {
         title: "Stop spending",
