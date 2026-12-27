@@ -2,8 +2,11 @@
  * Tokens do addon (SPEC 3.7). Tudo fica em :root, um lugar só: a skin troca as cores por
  * document.documentElement.style.setProperty (use-skin.ts) e qualquer janela, inclusive
  * as do EE2, usa os mesmos nomes. Componente não cria token de cor, espaço ou fonte.
+ * A amostra de Configurações → Skins (SkinSample.vue) refaz todos nela mesma: os derivados (respiro das
+ * caixas, superfícies) só acompanham a paleta e o espaço do elemento em que são declarados.
  */
-:root {
+:root,
+.ext-sample {
   /* --- Paleta da skin (sobrescrita por use-skin.ts) --- */
   --ext-bg: #0f0c0a;
   --ext-panel: #191411;

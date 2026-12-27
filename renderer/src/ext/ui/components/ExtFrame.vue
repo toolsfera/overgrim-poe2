@@ -213,7 +213,7 @@
 import { computed, defineComponent, inject, ref } from "vue";
 import { skinFrameUrls } from "../../core/skins/skins";
 import { DOCKED_KEY } from "../dock/dock-store";
-import { activeOrnateFrames, activeSkinId } from "../theme/use-skin";
+import { useAppearance } from "../theme/use-skin";
 import { useFrameEdges } from "./use-frame-edges";
 
 const CORNERS = ["tl", "tr", "bl", "br"] as const;
@@ -234,7 +234,8 @@ export default defineComponent({
     // Ids dos gradientes únicos por moldura: várias janelas abertas ao mesmo tempo.
     next += 1;
     const docked = inject(DOCKED_KEY, ref(false));
-    const frameUrls = computed(() => skinFrameUrls(activeSkinId.value));
+    const appearance = useAppearance();
+    const frameUrls = computed(() => skinFrameUrls(appearance.value.skin));
     const frame = ref<HTMLElement | null>(null);
     const edges = useFrameEdges(frame);
     return {
@@ -243,7 +244,7 @@ export default defineComponent({
       CORNERS,
       uid: `ext-frame-${next}`,
       docked,
-      ornate: activeOrnateFrames,
+      ornate: computed(() => appearance.value.ornateFrames),
       frameUrls,
     };
   },

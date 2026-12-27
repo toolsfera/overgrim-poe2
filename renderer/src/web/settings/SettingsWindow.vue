@@ -189,7 +189,6 @@ import {
   getAddonSettings,
   setAddonSettings,
 } from "@/ext/adapters/ee2-config/addon-settings";
-import { clearSkinPreview } from "@/ext/ui/theme/use-skin";
 import { showToast } from "@/ext/ui/toast/toast-store"; // [ext]
 // [ext] alterações não salvas: pontinho nos campos e diálogo ao fechar
 import UnsavedDialog from "@/ext/ui/settings/unsaved/UnsavedDialog.vue";
@@ -276,7 +275,6 @@ export default defineComponent({
             shuffle(APP_PATRONS.filter((row) => row.style === i)),
           );
         } else {
-          clearSkinPreview(); // [ext]
           stopTracking(); // [ext]
           configClone.value = null;
           if (selectedWmId.value != null) {
@@ -367,7 +365,6 @@ export default defineComponent({
       updateConfig(configClone.value!);
       saveConfig({ fromSettings: true });
       pushHostConfig();
-      clearSkinPreview(); // [ext]
       // [ext] aviso de salvo; o que está na tela passa a ser o "original"
       showToast({ summary: t("ext.toast.settings_saved") });
       startTracking(configClone.value!);
@@ -400,7 +397,6 @@ export default defineComponent({
         appLanguage: getAddonSettings(original).appLanguage,
       }); // [ext]
       AppConfig().preferredTradeSite = original.preferredTradeSite;
-      clearSkinPreview(); // [ext]
       configClone.value = reactive(original);
       revision.value++;
       startTracking(configClone.value); // já, para não piscar pontinhos

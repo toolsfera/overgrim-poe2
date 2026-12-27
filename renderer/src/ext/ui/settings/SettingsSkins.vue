@@ -6,67 +6,6 @@
       :dirty="appearanceChanged('skin')"
     >
       <div
-        class="ext-skins__preview"
-        :style="{
-          '--preview-banner': `url('${skinBannerUrl(selectedSkin.id, 'item-quality')}')`,
-        }"
-      >
-        <div class="ext-skins__preview-head">
-          <img
-            class="ext-skins__preview-emblem"
-            :src="skinIconUrl(selectedSkin.id, 'bases')"
-            alt=""
-          />
-          <div class="ext-skins__preview-meta">
-            <span class="ext-skins__preview-kicker">{{
-              t("settings.skins.preview_title")
-            }}</span>
-            <h3 class="ext-skins__preview-name">
-              {{ t(`settings.skins.items.${selectedSkin.id}.name`) }}
-            </h3>
-            <p class="ext-skins__preview-tag">
-              {{ t(`settings.skins.items.${selectedSkin.id}.tagline`) }}
-            </p>
-            <div class="ext-skins__swatches" aria-hidden="true">
-              <span
-                v-for="color in swatchesOf(selectedSkin)"
-                :key="color"
-                class="ext-skins__swatch"
-                :style="{ backgroundColor: color }"
-              />
-            </div>
-          </div>
-        </div>
-
-        <div class="ext-skins__icons">
-          <ExtSlot
-            v-for="slug in PREVIEW_ICONS"
-            :key="slug"
-            size="2.5rem"
-            :image="skinIconUrl(selectedSkin.id, slug)"
-          />
-        </div>
-
-        <div class="ext-skins__memes-wrap">
-          <span class="ext-skins__memes-label">{{
-            t("settings.skins.memes_title")
-          }}</span>
-          <div class="ext-skins__memes">
-            <figure
-              v-for="slug in SKIN_MEME_SLUGS"
-              :key="slug"
-              class="ext-skins__meme"
-            >
-              <img :src="skinMemeUrl(selectedSkin.id, slug)" alt="" />
-              <figcaption>
-                {{ t(`settings.skins.memes.${memeKey(slug)}`) }}
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
-
-      <div
         class="ext-skins__grid"
         role="radiogroup"
         :aria-label="t('settings.skins.title')"
@@ -121,6 +60,69 @@
         </button>
       </div>
 
+      <SkinSample class="ext-skins__sample" :appearance="only('skin')">
+        <div
+          class="ext-skins__preview"
+          :style="{
+            '--preview-banner': `url('${skinBannerUrl(selectedSkin.id, 'item-quality')}')`,
+          }"
+        >
+          <div class="ext-skins__preview-head">
+            <img
+              class="ext-skins__preview-emblem"
+              :src="skinIconUrl(selectedSkin.id, 'bases')"
+              alt=""
+            />
+            <div class="ext-skins__preview-meta">
+              <span class="ext-skins__preview-kicker">{{
+                t("settings.skins.preview_title")
+              }}</span>
+              <h3 class="ext-skins__preview-name">
+                {{ t(`settings.skins.items.${selectedSkin.id}.name`) }}
+              </h3>
+              <p class="ext-skins__preview-tag">
+                {{ t(`settings.skins.items.${selectedSkin.id}.tagline`) }}
+              </p>
+              <div class="ext-skins__swatches" aria-hidden="true">
+                <span
+                  v-for="color in swatchesOf(selectedSkin)"
+                  :key="color"
+                  class="ext-skins__swatch"
+                  :style="{ backgroundColor: color }"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="ext-skins__icons">
+            <ExtSlot
+              v-for="slug in PREVIEW_ICONS"
+              :key="slug"
+              size="2.5rem"
+              :image="skinIconUrl(selectedSkin.id, slug)"
+            />
+          </div>
+
+          <div class="ext-skins__memes-wrap">
+            <span class="ext-skins__memes-label">{{
+              t("settings.skins.memes_title")
+            }}</span>
+            <div class="ext-skins__memes">
+              <figure
+                v-for="slug in SKIN_MEME_SLUGS"
+                :key="slug"
+                class="ext-skins__meme"
+              >
+                <img :src="skinMemeUrl(selectedSkin.id, slug)" alt="" />
+                <figcaption>
+                  {{ t(`settings.skins.memes.${memeKey(slug)}`) }}
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </SkinSample>
+
       <div class="ext-skins__option">
         <ExtSwitch v-model="addon.appearance.ornateFrames"
           >{{ t("settings.skins.ornate_frames")
@@ -129,6 +131,14 @@
         <p class="ext-skins__hint">
           {{ t("settings.skins.ornate_frames_hint") }}
         </p>
+        <SkinSample
+          class="ext-skins__sample"
+          :appearance="only('ornateFrames')"
+        >
+          <ExtFrame class="ext-skins__frame">
+            <p>{{ t("settings.skins.fade_sample") }}</p>
+          </ExtFrame>
+        </SkinSample>
 
         <div class="ext-skins__slider">
           <label for="ext-skins-tex-opacity">
@@ -147,6 +157,14 @@
           <p class="ext-skins__hint">
             {{ t("settings.skins.texture_opacity_hint") }}
           </p>
+          <SkinSample
+            class="ext-skins__sample"
+            :appearance="only('textureOpacity')"
+          >
+            <p class="ext-skins__texture">
+              {{ t("settings.skins.fade_sample") }}
+            </p>
+          </SkinSample>
         </div>
 
         <div class="ext-skins__slider">
@@ -165,11 +183,15 @@
           />
           <p class="ext-skins__hint">{{ t("settings.skins.fade_hint") }}</p>
           <!-- A chave nova a cada mudança refaz o fade: dá para ver o tempo antes de salvar. -->
-          <span
+          <SkinSample
             :key="addon.appearance.fadeMs"
-            class="ext-skins__fade ext-appear"
-            >{{ t("settings.skins.fade_sample") }}</span
+            class="ext-skins__sample"
+            :appearance="only('fadeMs')"
           >
+            <span class="ext-skins__fade ext-appear">{{
+              t("settings.skins.fade_sample")
+            }}</span>
+          </SkinSample>
         </div>
 
         <div class="ext-skins__slider">
@@ -189,11 +211,21 @@
           <p class="ext-skins__hint">
             {{ t("settings.skins.edge_padding_hint") }}
           </p>
+          <!-- Um monitor em miniatura, com o respiro na mesma proporção de uma tela de 1920 px. -->
+          <div
+            class="ext-skins__monitor"
+            :style="{
+              padding: `${(addon.appearance.edgePadding / 1920) * 100}%`,
+            }"
+            aria-hidden="true"
+          >
+            <span />
+          </div>
         </div>
       </div>
     </ExtSection>
 
-    <PiecesSection v-model="addon.appearance.pieces" :before="before?.pieces" />
+    <PiecesSection v-model="addon.appearance.pieces" :saved="saved" />
   </div>
 </template>
 
@@ -203,7 +235,7 @@ export default { name: "ext.settings.skins.name" };
 </script>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, reactive, watch } from "vue";
+import { computed, reactive, watch } from "vue";
 import {
   SKIN_MEME_SLUGS,
   type SkinIconSlug,
@@ -231,10 +263,10 @@ import {
   setAddonSettings,
 } from "../../adapters/ee2-config/addon-settings";
 import { useExtI18n } from "../i18n";
-import { clearSkinPreview, setSkinPreview } from "../theme/use-skin";
 import { originalOf } from "./unsaved/unsaved-store";
-import { ExtSection, ExtSlot, ExtSwitch } from "../components";
+import { ExtFrame, ExtSection, ExtSlot, ExtSwitch } from "../components";
 import PiecesSection from "./PiecesSection.vue";
+import SkinSample from "./SkinSample.vue";
 
 /** Amostra do pack de ícones na prévia da skin. */
 const PREVIEW_ICONS: SkinIconSlug[] = [
@@ -260,12 +292,9 @@ watch(
       props.config,
       readAddonSettings(JSON.parse(JSON.stringify(value))),
     );
-    setSkinPreview(JSON.parse(JSON.stringify(value.appearance)));
   },
   { deep: true },
 );
-
-onBeforeUnmount(() => clearSkinPreview());
 
 const fadeText = computed(() =>
   addon.appearance.fadeMs
@@ -293,6 +322,14 @@ const before = computed(() => {
   return original ? getAddonSettings(original).appearance : null;
 });
 
+const opened: AppearanceSettings = JSON.parse(JSON.stringify(addon.appearance));
+const saved = computed(() => before.value ?? opened);
+/** O app como está salvo, com só esta opção trocada: cada exemplo mostra uma mudança. */
+const only = (key: keyof AppearanceSettings): AppearanceSettings => ({
+  ...saved.value,
+  [key]: addon.appearance[key],
+});
+
 function appearanceChanged(key: keyof AppearanceSettings): boolean {
   if (!before.value) return false;
   return addon.appearance[key] !== before.value[key];
@@ -312,13 +349,38 @@ function appearanceChanged(key: keyof AppearanceSettings): boolean {
 .ext-skins {
   padding: var(--ext-space-2) var(--ext-space-4);
 }
+.ext-skins__sample {
+  margin-top: var(--ext-space-2);
+}
+.ext-skins__frame {
+  width: 100%;
+  min-height: 9rem;
+  display: grid;
+  place-items: center;
+}
+.ext-skins__texture {
+  min-height: 4rem;
+  margin: 0;
+}
+.ext-skins__monitor {
+  box-sizing: border-box;
+  display: grid;
+  width: 16rem;
+  aspect-ratio: 16 / 9;
+  border: 2px solid var(--ext-field-line);
+  border-radius: var(--ext-radius);
+  background: var(--ext-field);
+}
+.ext-skins__monitor > span {
+  border: 1px solid var(--ext-bronze);
+  background: var(--ext-panel);
+}
 .ext-skins__preview {
   position: relative;
   overflow: hidden;
   border: 1px solid var(--ext-bronze);
   border-radius: var(--ext-radius);
   background: var(--ext-bg);
-  margin-bottom: var(--ext-space-3);
 }
 .ext-skins__preview::before {
   content: "";
