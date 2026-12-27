@@ -1,6 +1,7 @@
 /**
- * Sites que guardam código do Path of Building 2, com o endereço do código puro. A lista é a
- * mesma do PoB2 (`src/Modules/BuildSiteTools.lua`). O main só libera estes caminhos no proxy.
+ * Sites que guardam código do Path of Building 2, com o endereço do código puro, como no PoB2
+ * (`src/Modules/BuildSiteTools.lua`). O main só libera estes caminhos no proxy. Site novo entra depois
+ * de testado com um link de verdade; a tela só cita os que têm guia ou personagem.
  */
 export interface BuildSite {
   id: string;
@@ -39,38 +40,6 @@ export const BUILD_SITES: readonly BuildSite[] = [
     host: "pobb.in",
     path: (id) => `/pob/${id}`,
     allowed: new RegExp(`^/pob/${ID}$`),
-  },
-  {
-    id: "poe2db",
-    label: "poe2db",
-    link: new RegExp(`^https?://poe2db\\.tw/(?:\\w{2}/)?pob/(${ID})`),
-    host: "poe2db.tw",
-    path: (id) => `/pob/${id}/raw`,
-    allowed: new RegExp(`^/pob/${ID}/raw$`),
-  },
-  {
-    id: "pob-codes",
-    label: "pob.codes",
-    link: new RegExp(`^https?://pob\\.codes/b/(${ID})`),
-    host: "api.pob.codes",
-    path: (id) => `/${id}/raw`,
-    allowed: new RegExp(`^/${ID}/raw$`),
-  },
-  {
-    id: "pastebin",
-    label: "Pastebin",
-    link: /^https?:\/\/pastebin\.com\/(?:raw\/)?(\w+)/,
-    host: "pastebin.com",
-    path: (id) => `/raw/${id}`,
-    allowed: /^\/raw\/\w+$/,
-  },
-  {
-    id: "rentry",
-    label: "Rentry",
-    link: new RegExp(`^https?://rentry\\.co/(${ID})`),
-    host: "rentry.co",
-    path: (id) => `/paste/${id}/raw`,
-    allowed: new RegExp(`^/paste/${ID}/raw$`),
   },
 ];
 

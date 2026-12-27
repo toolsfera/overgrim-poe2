@@ -55,6 +55,8 @@ ajuda para organizar o baú e um tour na primeira abertura.
   and for the piece you already wear it shows what you would lose without it.
 - Compact mode for Ctrl+D and Alt+D: a narrow window with the call, the mods that matter and the price. A
   button in the corner goes back to the full window, and the choice is remembered. Off by default.
+- Each part of the item window says what it answers: selling the item, the item for your build and the crafting
+  status. Without a build loaded, it says what you gain by loading one and takes you there.
 - Local estimate for rares, with free affixes, item level and where the item is worth taking.
 - Unique rank by market value.
 - Gems: tier, tags and shortcuts to the gems guide (the gem and the supports that fit it).

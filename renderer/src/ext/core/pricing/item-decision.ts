@@ -15,6 +15,7 @@ export type DecisionReason =
   | "even"
   | "worse"
   | "build"
+  | "maybe-sells"
   | "worn"
   | "none";
 
@@ -29,6 +30,8 @@ export interface ItemDecision {
 export interface DecisionInput {
   answer?: AnswerKey;
   swap?: SwapLevel;
+  /** Há uma build carregada: só com ela dá para dizer que um mod serve. */
+  hasBuild?: boolean;
   /** É uma das peças que o personagem já usa. */
   worn?: boolean;
   orb?: OrbAdvice;
@@ -71,7 +74,12 @@ export function itemDecision(input: DecisionInput): ItemDecision | undefined {
     };
   // Sem peça para comparar, o que serve à build não vai para o lixo.
   if (answer === "good_fit" || answer === "craft" || answer === "keep")
-    return { action: "keep", reason: "build", cheap: false, tone: "maybe" };
+    return {
+      action: "keep",
+      reason: input.hasBuild ? "build" : "maybe-sells",
+      cheap: false,
+      tone: "maybe",
+    };
   if (destination) return { action: destination, reason, cheap, tone: "no" };
   return answer === "discard"
     ? { action: "discard", reason, cheap: true, tone: "no" }

@@ -37,6 +37,7 @@ import ExtIcon from "../components/ExtIcon.vue";
 import { computed } from "vue";
 import type { ParsedItem } from "@/parser";
 import { itemDecision } from "../../core/pricing/item-decision";
+import { selectedBuild } from "../build-checker/selected-build";
 import { staleGameData } from "../game-data/game-data-store";
 import { useExtI18n } from "../i18n";
 import { yieldsText } from "./destination-text";
@@ -59,6 +60,7 @@ const decision = computed(() =>
   itemDecision({
     answer: joint?.answer.value?.key,
     swap: joint?.answer.value?.swap,
+    hasBuild: !!selectedBuild.value,
     worn: joint?.answer.value?.worn,
     orb: joint?.orb.value,
     destination: joint?.destination.value?.kind,

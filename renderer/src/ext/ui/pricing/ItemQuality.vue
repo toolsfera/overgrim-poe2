@@ -3,6 +3,7 @@
     class="ext-theme ext-quality"
     :class="{ 'ext-quality--embedded': embedded }"
   >
+    <BuildInvite v-if="invites && embedded" />
     <header
       v-if="!inDecision || item.isUnidentified"
       class="ext-quality__header"
@@ -23,6 +24,7 @@
       <!-- Junto do preço, os números já estão na faixa do topo. -->
       <ItemImpact v-if="!embedded" :item="item" class="ext-quality__gain" />
     </header>
+    <BuildInvite v-if="invites && !embedded" />
     <ReplacePicker
       v-if="places.length"
       class="ext-quality__replace"
@@ -271,6 +273,7 @@ import { formatNumber, useExtI18n } from "../i18n";
 import { useWorkshopSteps } from "../upgrade/workshop-steps";
 import ItemAnswer, { type AnswerPill } from "./ItemAnswer.vue";
 import ItemCompare from "./ItemCompare.vue";
+import BuildInvite from "./BuildInvite.vue";
 import BuildSyncNotice from "./BuildSyncNotice.vue";
 import ItemImpact from "./ItemImpact.vue";
 import ItemPotential from "./ItemPotential.vue";
@@ -323,6 +326,10 @@ const guideCoverage = computed(() => {
 });
 
 const build = selectedBuild;
+/** Junto do preço o convite abre a coluna; sozinha, a janela começa pelo nome do item. */
+const invites = computed(
+  () => !build.value && !props.compact && !props.item.isUnidentified,
+);
 const buildName = computed(() => {
   const c = build.value?.character;
   if (!c) return "";
