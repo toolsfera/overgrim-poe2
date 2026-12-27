@@ -650,6 +650,13 @@ Os nós vêm de `reference/passives.json` (`dev/game-data/build-passives.mjs`): 
 nomes e vizinhos, para achar o caminho que falta. O cartão fica na faixa ao lado do menu
 (`ui/dock/beside-menu.ts`); `stripBox` avisa o painel de abas para começar abaixo dela.
 
+## Nomes de item
+
+Os nomes vêm do EE2 (`public/data/<idioma>/items.ndjson`), e às vezes o jogo renomeia antes dele: aí o Ctrl+D
+diz "Item desconhecido". A cada patch, e depois de trazer dados novos do EE2, rode
+`node src/ext/dev/game-data/fix-item-names.mjs --cache <pasta vazia>` na pasta `renderer`. Ele acerta todos os
+idiomas pelos arquivos do jogo; com `--check`, só lista.
+
 ## Nomes de gema
 
 Use sempre `localGemName` (nome do jogo no idioma) e `englishGemName` (o dos guias, para mostrar ao
