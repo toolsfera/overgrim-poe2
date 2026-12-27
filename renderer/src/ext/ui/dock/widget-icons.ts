@@ -83,6 +83,8 @@ export function widgetImage(type: string): string | undefined {
  */
 export const DEFAULT_SAVED_TITLES: Record<string, string> = {
   "experience-tracker": "XP",
+  "notepad": "Notepad",
+  "image-strip": "Cheat sheets",
 };
 
 /**
