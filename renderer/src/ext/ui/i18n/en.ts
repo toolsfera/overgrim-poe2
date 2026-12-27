@@ -1005,6 +1005,10 @@ export const en = {
       badge: { plan: "Guide: {name}", template: "Template: {name}" },
     },
     start: {
+      pending: {
+        pob: "Your character is missing.",
+        plan: "A guide is missing.",
+      },
       tabs: { build: "Your build", extras: "Hotkeys and extras" },
       how: "How to use it",
       link: {

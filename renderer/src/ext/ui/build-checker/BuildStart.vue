@@ -2,11 +2,18 @@
   <div class="ext-bstart">
     <ExtTabs v-model="tab" nav :tabs="tabs" />
     <div v-if="tab === 'build'" class="ext-bstart__ways">
-      <section v-for="way in ways" :key="way.key">
+      <section
+        v-for="way in ways"
+        :key="way.key"
+        :data-pending="way.missing || undefined"
+      >
         <ExtIcon :name="way.icon" />
         <div>
           <h3>{{ t(`build_checker.start.${way.id}.title`) }}</h3>
           <p>{{ t(`build_checker.start.${way.id}.text`) }}</p>
+          <p v-if="way.missing" class="ext-bstart__error">
+            {{ t(`build_checker.start.pending.${way.id}`) }}
+          </p>
           <p v-if="!way.files.length" class="ext-bstart__none">
             {{ t(`build_checker.start.${way.id}.none`, { folder: pobFolder }) }}
           </p>
@@ -111,6 +118,7 @@ const props = defineProps<{
   /** Onde o PoB guarda as builds, para dizer onde salvar. */
   pobFolder: string | null;
   hasBuild: boolean;
+  hasGuide: boolean;
 }>();
 const emit = defineEmits<{
   (e: "update:modelValue", value: string): void;
@@ -136,6 +144,7 @@ const ways = computed(
         icon: "person",
         files: props.pobFiles,
         file: props.pobFile,
+        missing: !props.hasBuild,
       },
       {
         id: "plan",
@@ -143,6 +152,7 @@ const ways = computed(
         icon: "book",
         files: props.planFiles,
         file: props.planFile,
+        missing: !props.hasGuide,
       },
     ] as const,
 );

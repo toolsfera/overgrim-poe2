@@ -28,6 +28,8 @@
             icon="tune"
             :aria-expanded="editing"
             :label="t('build_checker.change_build')"
+            :data-pending="!hasGuide || undefined"
+            :hint="hasGuide ? undefined : t('build_checker.start.pending.plan')"
             @click="editing = !editing"
           />
         </section>
@@ -64,6 +66,7 @@
           :plan-file="config.planFile"
           :pob-folder="pobFolder"
           :has-build="!!analysis"
+          :has-guide="hasGuide"
           @load="loadCode"
           @choose="choose"
         >
@@ -860,7 +863,11 @@ export default defineComponent({
       else if (props.config.wmWants !== "show") stopPolling();
     });
 
+    /** Do arquivo ou colado: com ele e o personagem, não falta nada. */
+    const hasGuide = computed(() => !!selectedPlan.value);
+
     return {
+      hasGuide,
       t,
       openWidget,
       pobFiles,
