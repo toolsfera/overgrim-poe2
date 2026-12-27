@@ -146,10 +146,10 @@ type IpcOpenSettings = Event<"MAIN->OVERLAY::open-settings">;
 // [ext] com um diálogo aberto, Esc e a tecla do overlay fecham só ele
 type IpcDialogOpen = Event<"OVERLAY->MAIN::dialog-open", { open: boolean }>;
 type IpcCloseDialog = Event<"MAIN->OVERLAY::close-dialog">;
-// [ext] onde fica a janelinha dos botões que aparecem no jogo
+// [ext] onde fica cada janelinha dos botões que aparecem no jogo
 type IpcHudButton = Event<
   "OVERLAY->MAIN::hud-button",
-  { x: number; y: number; width: number; height: number }
+  { window: string; x: number; y: number; width: number; height: number }
 >;
 
 type IpcTrackArea = Event<

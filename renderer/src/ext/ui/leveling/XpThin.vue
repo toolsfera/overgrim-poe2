@@ -4,60 +4,50 @@
     :class="{ 'ext-xp-editing': xpEditing }"
     :data-tone="tone"
   >
-    <template v-if="ready">
-      <strong v-if="showExp" :title="`${headline}\n${t('xp.value_hint')}`">{{
-        expText
-      }}</strong>
-      <span class="ext-xp-thin__area">{{ t("xp.area", [area]) }}</span>
-      <!-- A mesma régua do painel: verdes rendem bem; o alto é a área atual. -->
-      <span
-        class="ext-xp-thin__ruler"
-        role="img"
-        :aria-label="rangeText"
-        :title="`${rangeText}\n${t('xp.gauge_hint')}`"
-      >
-        <i
-          v-for="cell in cells"
-          :key="cell.level"
-          :data-good="cell.good || undefined"
-          :data-here="cell.here || undefined"
+    <div class="ext-xp-thin__line">
+      <template v-if="ready">
+        <strong
+          v-if="showExp"
+          :title="`${headline}\n${rangeText}\n${t('xp.value_hint')}`"
+          >{{ t("xp.of_xp", [expText]) }}</strong
+        >
+        <span class="ext-xp-thin__area">{{ t("xp.area", [area]) }}</span>
+        <!-- Só quando a área não rende bem: aí vale saber para onde ir. -->
+        <span v-if="tone !== 'good'" class="ext-xp-thin__range">{{
+          rangeText
+        }}</span>
+      </template>
+      <span v-else class="ext-xp-thin__area">{{ headline }}</span>
+      <span class="ext-xp-thin__level" :title="t('xp.level_hint')">
+        {{ t("xp.level") }}
+        <LevelStepper
+          v-if="editable"
+          :level="level"
+          :known="known"
+          @level="emit('level', $event)"
         />
+        <GameLevel v-else :level="level" :known="known" />
       </span>
-      <span class="ext-xp-thin__range">{{ rangeText }}</span>
-    </template>
-    <span v-else class="ext-xp-thin__area">{{ headline }}</span>
-    <span
-      v-if="editable"
-      class="ext-xp-thin__level"
-      :title="t('xp.level_hint')"
-    >
-      {{ t("xp.level") }}
-      <LevelStepper
-        :level="level"
-        :known="known"
-        @level="emit('level', $event)"
-      />
-    </span>
-    <AreaSights :editable="!!editable" all-names />
-    <button
-      v-if="editable"
-      type="button"
-      class="ext-xp-thin__toggle"
-      :title="t('xp.full')"
-      :aria-label="t('xp.full')"
-      @click="emit('full')"
-    >
-      <ExtIcon name="expand" />
-    </button>
+      <AreaSights :editable="!!editable" all-names />
+      <button
+        v-if="editable"
+        type="button"
+        class="ext-xp-thin__toggle"
+        :title="t('xp.full')"
+        :aria-label="t('xp.full')"
+        @click="emit('full')"
+      >
+        <ExtIcon name="expand" />
+      </button>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed } from "vue";
 import ExtIcon from "../components/ExtIcon.vue";
-import { xpRuler } from "../../core/reference/xp-range";
 import AreaSights from "../area/AreaSights.vue";
 import { useExtI18n } from "../i18n";
+import GameLevel from "./GameLevel.vue";
 import LevelStepper from "./LevelStepper.vue";
 import { xpEditing } from "./xp-edit-store";
 import { useXpView } from "./xp-view";
@@ -76,24 +66,27 @@ const emit = defineEmits<{
 }>();
 const { t } = useExtI18n();
 const { ready, expText, rangeText, tone, headline } = useXpView(props);
-const cells = computed(() => xpRuler(props.level, props.area));
 </script>
 
 <style scoped>
 .ext-xp-thin {
   --tone: var(--ext-muted);
-  --ext-sight-icon: 1.375rem;
+  --ext-sight-icon: 1.25rem;
+  /* O vão entre o relógio e o globo de mana, em 16:9. A largura fixa prende a linha à esquerda dele. */
+  width: 38vw;
+}
+/* Do tamanho do que mostra: cresce para a direita. */
+.ext-xp-thin__line {
   position: relative;
   isolation: isolate;
   display: flex;
-  /* Do tamanho do que mostra, até o vão entre o relógio e o globo de mana, em 16:9. */
   width: fit-content;
-  max-width: 38vw;
-  height: 1.875rem;
+  max-width: 100%;
+  height: 1.5rem;
   box-sizing: border-box;
   align-items: center;
   gap: var(--ext-space-3);
-  padding: 0 2rem;
+  padding: 0 2rem 0 var(--ext-space-3);
   color: var(--ext-ink);
   font-size: 0.875rem;
   line-height: 1.2;
@@ -108,52 +101,26 @@ const cells = computed(() => xpRuler(props.level, props.area));
 .ext-xp-thin[data-tone="bad"] {
   --tone: var(--ext-verdict-skip);
 }
-/* O fundo se dissolve nas pontas, com um filete em cima: sem caixa cortada sobre o jogo. */
-.ext-xp-thin::before {
+/* O fundo se dissolve no fim, com um filete em cima: sem caixa cortada sobre o jogo. */
+.ext-xp-thin__line::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   border-top: 1px solid var(--ext-bronze);
   background: color-mix(in srgb, var(--ext-panel) 88%, transparent);
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 2.5rem,
-    #000 calc(100% - 2.5rem),
-    transparent
-  );
+  mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
   pointer-events: none;
 }
 .ext-xp-thin strong {
   color: var(--tone);
-  font: normal 1.125rem/1 var(--ext-font-display);
-}
-.ext-xp-thin__ruler {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 2px;
-  height: 0.875rem;
-}
-.ext-xp-thin__ruler > i {
-  width: 0.3125rem;
-  height: 0.3125rem;
-  background: var(--ext-field-line);
-}
-.ext-xp-thin__ruler > i[data-good] {
-  background: color-mix(in srgb, var(--ext-verdict-run) 75%, transparent);
-}
-.ext-xp-thin__ruler > i[data-here] {
-  height: 100%;
-  background: var(--tone);
-  outline: 1px solid var(--ext-ink);
+  font: normal 1rem/1 var(--ext-font-display);
 }
 .ext-xp-thin__range {
   flex: none;
   color: var(--ext-muted);
 }
-/* Com chefe e baús na linha, o espaço é deles; a faixa continua na régua e na dica. */
+/* Com chefe e baús na linha, o espaço é deles; as melhores áreas ficam na dica do ganho. */
 .ext-xp-thin:has(.ext-sight) .ext-xp-thin__range {
   display: none;
 }
@@ -172,7 +139,7 @@ const cells = computed(() => xpRuler(props.level, props.area));
 }
 /* Os botões cabem na altura da linha. */
 .ext-xp-thin__level :deep(:is(.ext-button, .ext-input)) {
-  height: 1.375rem;
+  height: 1.25rem;
   min-height: 0;
   padding-block: 0;
 }

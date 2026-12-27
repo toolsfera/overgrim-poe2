@@ -1,4 +1,5 @@
 import {
+  computed,
   nextTick,
   onBeforeUnmount,
   onMounted,
@@ -7,7 +8,7 @@ import {
   type Ref,
 } from "vue";
 import { Host } from "@/web/background/IPC";
-import { HUD_BUTTON_WINDOW } from "@ipc/ext/hud-button";
+import { hudButtonWindow } from "@ipc/ext/hud-button";
 
 /** Lado do botão do canto, em px da tela. */
 const CORNER_PX = 28;
@@ -21,6 +22,7 @@ const STYLE = `
   button[data-undo]::after { content: ""; position: absolute; right: 0; bottom: 0; left: 0; height: 2px;
     background: currentColor; transform-origin: left; animation: time 5s linear forwards; }
   @keyframes time { to { transform: scaleX(0); } }
+  button[data-over] { border-color: transparent !important; background: rgb(0 0 0 / 0.01) !important; }
   button:hover { opacity: 1; filter: brightness(1.4); }
   svg { width: 16px; height: 16px; fill: currentColor; }
 `;
@@ -37,6 +39,8 @@ export interface GameButton {
  * (`main/src/ext/windowing/hud-button.ts`); `body` é onde desenhá-los.
  */
 export function useGameButtons(
+  /** Nome do widget: cada um tem a sua janelinha. */
+  name: string,
   widget: Ref<HTMLElement | null>,
   live: () => boolean,
   /** O que mexe no lugar do widget ou no que ele mostra. */
@@ -44,6 +48,12 @@ export function useGameButtons(
   /** Só o do canto: o resto do widget está escondido. */
   onlyCorner: () => boolean,
   onClick: (act: string) => void,
+  /** Sem o botão do canto: só os `[data-tick]`. */
+  options: {
+    noCorner?: boolean;
+    /** O botão sob o mouse, ou nenhum. */
+    onHover?: (act: string | undefined) => void;
+  } = {},
 ) {
   const body = shallowRef<HTMLElement | null>(null);
   const buttons = shallowRef<GameButton[]>([]);
@@ -68,9 +78,10 @@ export function useGameButtons(
             return { act: el.dataset.tick!, left, top, width, height };
           },
         );
-    const all = [corner, ...ticks];
+    const all = options.noCorner ? ticks : [corner, ...ticks];
+    if (!all.length) return null;
     const left = Math.floor(Math.min(...all.map((b) => b.left)));
-    const top = Math.floor(corner.top);
+    const top = Math.floor(Math.min(...all.map((b) => b.top)));
     return {
       window: {
         x: window.screenX + left,
@@ -90,6 +101,7 @@ export function useGameButtons(
     };
   }
   function close() {
+    options.onHover?.(undefined);
     body.value = null;
     child?.close();
     child = null;
@@ -98,9 +110,12 @@ export function useGameButtons(
     const at = live() ? layout() : null;
     if (!at) return close();
     buttons.value = at.buttons;
-    Host.sendEvent({ name: "OVERLAY->MAIN::hud-button", payload: at.window });
+    Host.sendEvent({
+      name: "OVERLAY->MAIN::hud-button",
+      payload: { window: hudButtonWindow(name), ...at.window },
+    });
     if (child && !child.closed) return;
-    child = window.open("about:blank", HUD_BUTTON_WINDOW, "popup");
+    child = window.open("about:blank", hudButtonWindow(name), "popup");
     if (!child) return;
     const style = child.document.createElement("style");
     style.textContent = STYLE;
@@ -112,6 +127,16 @@ export function useGameButtons(
         ?.getAttribute("data-act");
       if (act) onClick(act);
     });
+    child.document.addEventListener("mouseover", (e) =>
+      options.onHover?.(
+        (e.target as Element | null)
+          ?.closest("button")
+          ?.getAttribute("data-act") ?? undefined,
+      ),
+    );
+    child.document.documentElement.addEventListener("mouseleave", () =>
+      options.onHover?.(undefined),
+    );
     body.value = child.document.body;
   }
 
@@ -131,5 +156,17 @@ export function useGameButtons(
     window.removeEventListener("pagehide", close);
     close();
   });
-  return { body, buttons, place };
+  /** A janelinha não tem as folhas de estilo daqui: as cores da skin vão no próprio botão. */
+  const colors = computed(() => {
+    if (!body.value || !widget.value) return undefined;
+    const skin = getComputedStyle(widget.value);
+    const of = (name: string) => skin.getPropertyValue(`--ext-${name}`);
+    return {
+      gold: of("gold"),
+      done: of("verdict-run"),
+      line: of("field-line"),
+      background: of("panel"),
+    };
+  });
+  return { body, buttons, colors, place };
 }

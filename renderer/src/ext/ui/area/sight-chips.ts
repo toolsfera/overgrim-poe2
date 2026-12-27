@@ -1,3 +1,4 @@
+import { shallowRef } from "vue";
 import type { useExtI18n } from "../i18n";
 import { gameName } from "../game-names";
 import { localize } from "../i18n";
@@ -18,7 +19,16 @@ export interface SightChip {
   /** Vale o nome escrito mesmo onde falta espaço. */
   main: boolean;
   title: string;
+  /** O mesmo da dica, em partes, para o cartão que abre com o mouse durante o jogo. */
+  kind: string;
+  /** Onde procurar, nas palavras do jogo. */
+  hint?: string;
+  gain?: string;
+  stateText: string;
 }
+
+/** Os lugares da área que estão na faixa agora. */
+export const shownChips = shallowRef<SightChip[]>([]);
 
 const MAIN: ReadonlySet<SightKind> = new Set([
   "boss",
@@ -42,7 +52,10 @@ export function sightChip(
     reward &&
     rewardText(reward.stats, reward.options, t("reference.campaign.now.or"))
       .text;
-  const stateKey = state === "likely" && reward ? "likely_reward" : state;
+  const stateText = t(
+    `area_card.state.${state === "likely" && reward ? "likely_reward" : state}`,
+  );
+  const kindText = t(`area_card.kinds.${kind}`);
   return {
     key,
     state,
@@ -50,12 +63,12 @@ export function sightChip(
     name,
     shortName: name.split(",")[0],
     main: MAIN.has(kind) || !!reward,
-    title: [
-      `${t(`area_card.kinds.${kind}`)}: ${name}`,
-      gain ?? hint,
-      t(`area_card.state.${stateKey}`),
-    ]
+    title: [`${kindText}: ${name}`, gain ?? hint, stateText]
       .filter(Boolean)
       .join("\n"),
+    kind: kindText,
+    hint: hint || undefined,
+    gain: gain || undefined,
+    stateText,
   };
 }
