@@ -114,7 +114,7 @@ const { ready, expText, rangeText, tone, headline } = useXpView(props);
 }
 .ext-xp-thin strong {
   color: var(--tone);
-  font: normal 1rem/1 var(--ext-font-display);
+  font-weight: normal;
 }
 .ext-xp-thin__range {
   flex: none;
