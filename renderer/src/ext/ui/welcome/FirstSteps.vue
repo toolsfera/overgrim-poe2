@@ -48,14 +48,17 @@ export default { name: "ExtFirstSteps" };
 import { computed, inject, onBeforeUnmount, ref, watch } from "vue";
 import { AppConfig, pushHostConfig, saveConfig } from "@/web/Config";
 import type { WidgetManager } from "@/web/overlay/interfaces";
-import type { FirstStep } from "../../core/onboarding/first-steps";
+import {
+  boxesOverlap,
+  type FirstStep,
+} from "../../core/onboarding/first-steps";
 import { ExtButton, ExtIcon } from "../components";
 import { stepReady } from "../build-checker/stage-step-store";
 import { useOpenWidget } from "../composables/use-open-widget";
 import { overlayOpenedByHotkey, stripBox } from "../dock/dock-store";
 import { useMenuStrip } from "../dock/use-menu-strip";
 import { widgetImage } from "../dock/widget-icons";
-import { onlyFixed } from "../hud/hud-mode";
+import { movingHud, onlyFixed } from "../hud/hud-mode";
 import { useExtI18n } from "../i18n";
 import { priceKey } from "../tour/price-key";
 import { tourStep } from "../tour/tour-store";
@@ -87,6 +90,7 @@ const visible = computed(
     overlayOpenedByHotkey.value &&
     tourStep.value === null &&
     !onlyFixed.value &&
+    !movingHud.value &&
     // O aviso da build usa o mesmo lugar e é mais urgente.
     !stepReady.value &&
     !wm.widgets.value.some(
@@ -106,32 +110,56 @@ function turnLogOn() {
 }
 
 const strip = useMenuStrip(visible);
+const overlapsWidget = ref(false);
 const place = computed(() => ({
-  left: `${strip.value.left}px`,
-  top: `${strip.value.top}px`,
-  width: `${strip.value.width}px`,
+  left: strip.value.left + "px",
+  top: strip.value.top + "px",
+  width: strip.value.width + "px",
+  visibility: overlapsWidget.value ? ("hidden" as const) : undefined,
 }));
 
-/** O painel de abas começa abaixo do cartão, como faz com o menu. */
+/** O painel de abas reserva espaço para o cartão. Uma janela solta tem prioridade no mesmo lugar. */
 const card = ref<HTMLElement | null>(null);
+let floatingWidgets: Element[] = [];
 let mine: typeof stripBox.value = null;
 function publish() {
-  const box = visible.value && card.value?.getBoundingClientRect();
-  if (box) stripBox.value = mine = box;
+  const box = card.value?.getBoundingClientRect();
+  overlapsWidget.value =
+    !!box &&
+    floatingWidgets.some(
+      (widget) =>
+        getComputedStyle(widget).visibility !== "hidden" &&
+        boxesOverlap(box, widget.getBoundingClientRect()),
+    );
+  if (box && !overlapsWidget.value) stripBox.value = mine = box;
   else {
     if (stripBox.value === mine) stripBox.value = null;
     mine = null;
   }
 }
-const observer = new ResizeObserver(publish);
-watch(card, (el, old) => {
-  if (old) observer.unobserve(old);
-  if (el) observer.observe(el);
-  publish();
-});
+const sizes = new ResizeObserver(publish);
+const positions = new MutationObserver(publish);
+watch(
+  () => [card.value, ...wm.widgets.value.map((w) => w.wmWants)],
+  () => {
+    sizes.disconnect();
+    positions.disconnect();
+    floatingWidgets = card.value
+      ? [...document.querySelectorAll("[data-wm-widget]")]
+      : [];
+    if (card.value) sizes.observe(card.value);
+    for (const widget of floatingWidgets) {
+      sizes.observe(widget);
+      positions.observe(widget, { attributeFilter: ["style", "class"] });
+    }
+    publish();
+  },
+  { flush: "post" },
+);
 watch(strip, publish, { flush: "post" });
 onBeforeUnmount(() => {
-  observer.disconnect();
+  sizes.disconnect();
+  positions.disconnect();
   if (stripBox.value === mine) stripBox.value = null;
 });
 </script>
