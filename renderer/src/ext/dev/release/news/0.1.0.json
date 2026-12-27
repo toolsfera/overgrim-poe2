@@ -16,6 +16,11 @@
     },
     {
       "type": "added",
+      "pt": "Sem build? Escolha um tipo (lacaios, raio, arco…) e veja o que procurar em cada peça",
+      "en": "No build yet? Pick a type (minions, lightning, bow…) and see what to look for on each piece"
+    },
+    {
+      "type": "added",
       "pt": "Filtro de loot ajustado à sua build",
       "en": "Loot filter tuned to your build"
     },

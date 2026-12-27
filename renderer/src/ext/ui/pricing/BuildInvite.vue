@@ -34,7 +34,6 @@ const openWidget = useOpenWidget();
   display: grid;
   justify-items: start;
   gap: var(--ext-space-2);
-  margin-bottom: var(--ext-space-4);
   padding: var(--ext-space-4);
   border: 1px solid var(--ext-bronze);
   border-radius: var(--ext-radius);

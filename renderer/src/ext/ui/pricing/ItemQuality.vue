@@ -3,7 +3,10 @@
     class="ext-theme ext-quality"
     :class="{ 'ext-quality--embedded': embedded }"
   >
-    <BuildInvite v-if="invites && embedded" />
+    <template v-if="invites && embedded">
+      <BuildInvite />
+      <BuildTemplatePicker v-if="!selectedPlan" />
+    </template>
     <header
       v-if="!inDecision || item.isUnidentified"
       class="ext-quality__header"
@@ -24,7 +27,10 @@
       <!-- Junto do preço, os números já estão na faixa do topo. -->
       <ItemImpact v-if="!embedded" :item="item" class="ext-quality__gain" />
     </header>
-    <BuildInvite v-if="invites && !embedded" />
+    <template v-if="invites && !embedded">
+      <BuildInvite />
+      <BuildTemplatePicker v-if="!selectedPlan" />
+    </template>
     <ReplacePicker
       v-if="places.length"
       class="ext-quality__replace"
@@ -43,6 +49,7 @@
         :potential="potential"
         :equipped="equippedName"
       />
+      <p v-if="guideNote" class="ext-quality__muted">{{ guideNote }}</p>
       <!-- Os mods primeiro, uma linha cada: serve ou não, lugar no guia e nota do tier. -->
       <section
         v-for="group in shownGroups"
@@ -85,8 +92,15 @@
             <span
               v-if="row.rank && !compact"
               class="ext-quality__rank"
-              :title="t('quality.reason.priority', { rank: row.rank })"
-              >{{ t("quality.guide_rank", { rank: row.rank }) }}</span
+              :title="rankHint(row.rank)"
+              >{{
+                t(
+                  modGuide?.kind === "template"
+                    ? "quality.template.rank"
+                    : "quality.guide_rank",
+                  { rank: row.rank },
+                )
+              }}</span
             >
             <ExtFilterTierBadge
               v-if="row.tiers.length"
@@ -230,9 +244,11 @@ import { ModifierType } from "@/parser/modifiers";
 import {
   buildFit,
   buildGemTags,
+  LOSS,
   type BuildForFit,
   type FitReason,
 } from "../../core/build-checker/build-fit";
+import { priorityFor } from "../../core/build-plan/slot-priorities";
 import { modInterest } from "../../core/build-checker/mod-interest";
 import {
   modPoints,
@@ -269,13 +285,15 @@ import {
   loadModTiers,
   loadOmens,
 } from "../../adapters/ext-data/load-crafting-data";
-import { selectedBuild } from "../build-checker/selected-build";
+import { useModGuide } from "../build-checker/mod-guide";
+import { selectedBuild, selectedPlan } from "../build-checker/selected-build";
 import ModValueText from "../crafting/ModValueText";
 import { formatNumber, useExtI18n } from "../i18n";
 import { useWorkshopSteps } from "../upgrade/workshop-steps";
 import ItemAnswer, { type AnswerPill } from "./ItemAnswer.vue";
 import ItemCompare from "./ItemCompare.vue";
 import BuildInvite from "./BuildInvite.vue";
+import BuildTemplatePicker from "./BuildTemplatePicker.vue";
 import BuildSyncNotice from "./BuildSyncNotice.vue";
 import ItemImpact from "./ItemImpact.vue";
 import ItemPotential from "./ItemPotential.vue";
@@ -328,6 +346,24 @@ const guideCoverage = computed(() => {
 });
 
 const build = selectedBuild;
+/** Sem build, quem diz o que serve é o guia escolhido ou um modelo; nunca "para a sua build". */
+const { guide: modGuide } = useModGuide(() => props.item.category);
+const guideNote = computed(() => {
+  const guide = modGuide.value;
+  if (!guide || !rows.value.length) return "";
+  if (!guide.priorities.length)
+    return t(`quality.${guide.kind}.no_piece`, { name: guide.name });
+  return props.compact
+    ? t(`quality.${guide.kind}.by`, { name: guide.name })
+    : "";
+});
+const rankHint = (rank: number) =>
+  t(
+    modGuide.value?.kind === "template"
+      ? "quality.template.rank_hint"
+      : "quality.reason.priority",
+    { rank },
+  );
 /** Junto do preço o convite abre a coluna; sozinha, a janela começa pelo nome do item. */
 const invites = computed(
   () => !build.value && !props.compact && !props.item.isUnidentified,
@@ -428,6 +464,17 @@ interface Note {
   title?: string;
 }
 
+function guideReasons(label: string, refs: string[]): FitReason[] {
+  const wanted = modGuide.value?.priorities ?? [];
+  if (LOSS.test(label)) return [];
+  return refs.flatMap((ref) => {
+    const priority = priorityFor(ref, wanted);
+    return priority
+      ? [{ kind: "priority", rank: priority.rank, text: priority.text }]
+      : [];
+  });
+}
+
 const rows = computed<Row[]>(() => {
   const lines = itemLines(props.item);
   return props.item.newMods
@@ -438,7 +485,7 @@ const rows = computed<Row[]>(() => {
       const kind = KIND[mod.info.type];
       const reasons = fitBuild.value
         ? (buildFit([{ label, refs }], fitBuild.value)[0]?.reasons ?? [])
-        : [];
+        : guideReasons(label, refs);
       return {
         key: index,
         label,
@@ -504,6 +551,25 @@ const groups = computed(() => {
     fits: false,
     rank: undefined as number | undefined,
   });
+  const guide = modGuide.value;
+  if (!fitBuild.value && guide?.priorities.length) {
+    const wanted = rows.value
+      .filter((row) => row.reasons.length)
+      .map((row) => ({ ...plain(row), fits: true, rank: guideRank(row) }))
+      .sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99));
+    return [
+      {
+        id: "useful",
+        title: t(`quality.${guide.kind}.by`, { name: guide.name }),
+        rows: wanted,
+      },
+      {
+        id: "useless",
+        title: t(`quality.${guide.kind}.others`),
+        rows: rows.value.filter((row) => !row.reasons.length).map(plain),
+      },
+    ].filter((group) => group.rows.length);
+  }
   if (!fitBuild.value)
     return [{ id: "all", title: "", rows: rows.value.map(plain) }];
 
@@ -555,10 +621,7 @@ const shownGroups = computed(() =>
 );
 /** Numa linha só, o lugar no guia e o motivo vão para a dica. */
 const rowHint = (row: { rank?: number; notes: Note[] }) =>
-  [
-    row.rank && t("quality.reason.priority", { rank: row.rank }),
-    ...row.notes.map((note) => note.text),
-  ]
+  [row.rank && rankHint(row.rank), ...row.notes.map((note) => note.text)]
     .filter(Boolean)
     .join("\n") || undefined;
 
@@ -589,8 +652,9 @@ const valued = computed(
     CRAFTABLE.has(props.item.rarity!) &&
     Boolean(itemSlot(props.item) ?? salvageClass(props.item.category)),
 );
-const usefulCount = computed(
-  () => modRows.value.filter((row) => row.reasons.length).length,
+/** Só da build: o que um guia ou modelo marca não muda o valor da peça. */
+const usefulCount = computed(() =>
+  fitBuild.value ? modRows.value.filter((row) => row.reasons.length).length : 0,
 );
 const RARE_AFFIXES = 3;
 /** Afixos livres para um raro (normal e mágico contam como raro depois do Regal). */

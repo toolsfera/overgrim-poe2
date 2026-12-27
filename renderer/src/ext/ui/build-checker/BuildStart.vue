@@ -66,9 +66,10 @@
         </ol>
       </ExtFold>
     </form>
-    <p v-if="tab === 'build' && !hasBuild">
-      {{ t("build_checker.start.without") }}
-    </p>
+    <template v-if="tab === 'build' && !hasBuild">
+      <BuildTemplateGuide v-if="!planFile" />
+      <p>{{ t("build_checker.start.without") }}</p>
+    </template>
     <slot v-if="tab === 'extras'" name="extras" />
   </div>
 </template>
@@ -89,6 +90,7 @@ import {
   ExtTabs,
 } from "../components";
 import { useExtI18n } from "../i18n";
+import BuildTemplateGuide from "./BuildTemplateGuide.vue";
 import GuidePageHelp from "./GuidePageHelp.vue";
 
 /**

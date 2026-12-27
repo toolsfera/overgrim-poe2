@@ -1,0 +1,633 @@
+{
+  "templates": [
+    {
+      "id": "minions",
+      "name": {
+        "pt": "Lacaios",
+        "en": "Minions"
+      },
+      "slots": {
+        "helmet": [
+          "# to Level of all Minion Skills",
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "body": [
+          "# to Spirit",
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "gloves": [
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "boots": [
+          "#% increased Movement Speed",
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "belt": [
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "ring": [
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "amulet": [
+          "# to Level of all Minion Skills",
+          "# to Spirit",
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "shield": [
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "focus": [
+          "# to maximum Energy Shield",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "weapon-caster": [
+          "# to Level of all Minion Skills",
+          "#% increased Spirit",
+          "Allies in your Presence deal #% increased Damage",
+          "Allies in your Presence have #% increased Attack Speed",
+          "Allies in your Presence have #% increased Cast Speed",
+          "Allies in your Presence have #% increased Critical Hit Chance",
+          "Allies in your Presence have #% increased Critical Damage Bonus",
+          "Minions have #% increased maximum Life",
+          "Allies in your Presence have #% to all Elemental Resistances"
+        ]
+      }
+    },
+    {
+      "id": "lightning",
+      "name": {
+        "pt": "Dano de raio",
+        "en": "Lightning damage"
+      },
+      "slots": {
+        "helmet": [
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "body": [
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "gloves": [
+          "Adds # to # Lightning damage to Attacks",
+          "#% increased Attack Speed",
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "boots": [
+          "#% increased Movement Speed",
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "belt": [
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "ring": [
+          "#% increased Lightning Damage",
+          "Adds # to # Lightning damage to Attacks",
+          "#% increased Cast Speed",
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "amulet": [
+          "# to Level of all Spell Skills",
+          "#% increased Spell Damage",
+          "#% increased Cast Speed",
+          "#% increased Critical Hit Chance",
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "shield": [
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "focus": [
+          "# to Level of all Spell Skills",
+          "#% more Spell Damage",
+          "#% increased Cast Speed",
+          "#% increased Critical Hit Chance for Spells",
+          "# to maximum Energy Shield",
+          "Pseudo +#% total Elemental Resistance"
+        ],
+        "quiver": [
+          "Adds # to # Lightning damage to Attacks",
+          "#% increased Damage with Bow Skills",
+          "#% increased Attack Speed"
+        ],
+        "weapon-caster": [
+          "# to Level of all Lightning Spell Skills",
+          "# to Level of all Spell Skills",
+          "Gain #% of Damage as Extra Lightning Damage",
+          "#% more Spell Damage",
+          "#% increased Cast Speed",
+          "#% increased Critical Hit Chance for Spells"
+        ],
+        "weapon-martial": [
+          "Adds # to # Lightning Damage",
+          "#% increased Elemental Damage with Attacks",
+          "#% increased Attack Speed",
+          "#% increased Critical Hit Chance"
+        ]
+      }
+    },
+    {
+      "id": "fire",
+      "name": {
+        "pt": "Dano de fogo",
+        "en": "Fire damage"
+      },
+      "slots": {
+        "helmet": [
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "body": [
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "gloves": [
+          "Adds # to # Fire damage to Attacks",
+          "#% increased Attack Speed",
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "boots": [
+          "#% increased Movement Speed",
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "belt": [
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "ring": [
+          "#% increased Fire Damage",
+          "Adds # to # Fire damage to Attacks",
+          "#% increased Cast Speed",
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "amulet": [
+          "# to Level of all Spell Skills",
+          "#% increased Spell Damage",
+          "#% increased Cast Speed",
+          "#% increased Critical Hit Chance",
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "shield": [
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "focus": [
+          "# to Level of all Spell Skills",
+          "#% more Spell Damage",
+          "#% increased Cast Speed",
+          "#% increased Critical Hit Chance for Spells",
+          "# to maximum Energy Shield",
+          "Pseudo +#% total Elemental Resistance"
+        ],
+        "quiver": [
+          "Adds # to # Fire damage to Attacks",
+          "#% increased Damage with Bow Skills",
+          "#% increased Attack Speed"
+        ],
+        "weapon-caster": [
+          "# to Level of all Fire Spell Skills",
+          "# to Level of all Spell Skills",
+          "Gain #% of Damage as Extra Fire Damage",
+          "#% more Spell Damage",
+          "#% increased Cast Speed",
+          "#% increased Critical Hit Chance for Spells"
+        ],
+        "weapon-martial": [
+          "Adds # to # Fire Damage",
+          "#% increased Elemental Damage with Attacks",
+          "#% increased Attack Speed",
+          "#% increased Critical Hit Chance"
+        ]
+      }
+    },
+    {
+      "id": "cold",
+      "name": {
+        "pt": "Dano de gelo",
+        "en": "Cold damage"
+      },
+      "slots": {
+        "helmet": [
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "body": [
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "gloves": [
+          "Adds # to # Cold damage to Attacks",
+          "#% increased Attack Speed",
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "boots": [
+          "#% increased Movement Speed",
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "belt": [
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "ring": [
+          "#% increased Cold Damage",
+          "Adds # to # Cold damage to Attacks",
+          "#% increased Cast Speed",
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "amulet": [
+          "# to Level of all Spell Skills",
+          "#% increased Spell Damage",
+          "#% increased Cast Speed",
+          "#% increased Critical Hit Chance",
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "shield": [
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "focus": [
+          "# to Level of all Spell Skills",
+          "#% more Spell Damage",
+          "#% increased Cast Speed",
+          "#% increased Critical Hit Chance for Spells",
+          "# to maximum Energy Shield",
+          "Pseudo +#% total Elemental Resistance"
+        ],
+        "quiver": [
+          "Adds # to # Cold damage to Attacks",
+          "#% increased Damage with Bow Skills",
+          "#% increased Attack Speed"
+        ],
+        "weapon-caster": [
+          "# to Level of all Cold Spell Skills",
+          "# to Level of all Spell Skills",
+          "Gain #% of Damage as Extra Cold Damage",
+          "#% more Spell Damage",
+          "#% increased Cast Speed",
+          "#% increased Critical Hit Chance for Spells"
+        ],
+        "weapon-martial": [
+          "Adds # to # Cold Damage",
+          "#% increased Elemental Damage with Attacks",
+          "#% increased Attack Speed",
+          "#% increased Critical Hit Chance"
+        ]
+      }
+    },
+    {
+      "id": "chaos",
+      "name": {
+        "pt": "Dano de caos",
+        "en": "Chaos damage"
+      },
+      "slots": {
+        "helmet": [
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "body": [
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "gloves": [
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "boots": [
+          "#% increased Movement Speed",
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "belt": [
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "ring": [
+          "#% increased Chaos Damage",
+          "#% increased Cast Speed",
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "amulet": [
+          "# to Level of all Spell Skills",
+          "#% increased Spell Damage",
+          "#% increased Cast Speed",
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "shield": [
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "focus": [
+          "# to Level of all Spell Skills",
+          "#% more Spell Damage",
+          "#% increased Cast Speed",
+          "# to maximum Energy Shield",
+          "Pseudo +#% total Elemental Resistance"
+        ],
+        "weapon-caster": [
+          "# to Level of all Chaos Spell Skills",
+          "# to Level of all Spell Skills",
+          "#% more Spell Damage",
+          "#% increased Cast Speed",
+          "#% increased Withered Magnitude",
+          "#% increased Decay inflicted"
+        ]
+      }
+    },
+    {
+      "id": "bow",
+      "name": {
+        "pt": "Arco e flecha",
+        "en": "Bow and arrow"
+      },
+      "slots": {
+        "helmet": [
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "body": [
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "gloves": [
+          "#% increased Attack Speed",
+          "Adds # to # Physical Damage to Attacks",
+          "Adds # to # Lightning damage to Attacks",
+          "Adds # to # Fire damage to Attacks",
+          "Adds # to # Cold damage to Attacks",
+          "#% increased Critical Hit Chance",
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "boots": [
+          "#% increased Movement Speed",
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "belt": [
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "ring": [
+          "Adds # to # Physical Damage to Attacks",
+          "Adds # to # Lightning damage to Attacks",
+          "Adds # to # Fire damage to Attacks",
+          "Adds # to # Cold damage to Attacks",
+          "# to Accuracy Rating",
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "amulet": [
+          "# to Level of all Projectile Skills",
+          "#% increased Critical Hit Chance",
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "shield": [
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "quiver": [
+          "#% increased Damage with Bow Skills",
+          "# to Level of all Projectile Skills",
+          "Bow Attacks have #% Surpassing chance to fire an additional Projectile",
+          "#% increased Attack Speed",
+          "#% increased Critical Hit Chance for Attacks",
+          "Adds # to # Physical Damage to Attacks",
+          "Adds # to # Lightning damage to Attacks",
+          "Adds # to # Fire damage to Attacks",
+          "Adds # to # Cold damage to Attacks"
+        ],
+        "weapon-martial": [
+          "#% increased Physical Damage",
+          "Adds # to # Physical Damage",
+          "Adds # to # Lightning Damage",
+          "Adds # to # Fire Damage",
+          "Adds # to # Cold Damage",
+          "Bow Attacks have #% Surpassing chance to fire an additional Projectile",
+          "# to Level of all Projectile Skills",
+          "#% increased Attack Speed",
+          "#% increased Critical Hit Chance"
+        ]
+      }
+    },
+    {
+      "id": "melee",
+      "name": {
+        "pt": "Corpo a corpo físico",
+        "en": "Physical melee"
+      },
+      "slots": {
+        "helmet": [
+          "# to Accuracy Rating",
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "body": [
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "gloves": [
+          "# to Level of all Melee Skills",
+          "Adds # to # Physical Damage to Attacks",
+          "#% increased Attack Speed",
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "boots": [
+          "#% increased Movement Speed",
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "belt": [
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "ring": [
+          "Adds # to # Physical Damage to Attacks",
+          "# to Accuracy Rating",
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "amulet": [
+          "# to Level of all Melee Skills",
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "shield": [
+          "#% increased Block chance",
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "weapon-martial": [
+          "#% increased Physical Damage",
+          "Adds # to # Physical Damage",
+          "# to Level of all Melee Skills",
+          "#% increased Attack Speed",
+          "#% increased Critical Hit Chance",
+          "# to Accuracy Rating"
+        ]
+      }
+    },
+    {
+      "id": "crit",
+      "name": {
+        "pt": "Crítico",
+        "en": "Critical hits"
+      },
+      "slots": {
+        "helmet": [
+          "#% increased Critical Hit Chance",
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "body": [
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "gloves": [
+          "#% increased Critical Hit Chance",
+          "#% increased Attack Speed",
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "boots": [
+          "#% increased Movement Speed",
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "belt": [
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "ring": [
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "amulet": [
+          "#% increased Critical Hit Chance",
+          "#% increased Critical Damage Bonus",
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "shield": [
+          "# to maximum Life",
+          "Pseudo +#% total Elemental Resistance",
+          "#% to Chaos Resistance"
+        ],
+        "focus": [
+          "#% increased Critical Hit Chance for Spells",
+          "#% increased Critical Spell Damage Bonus",
+          "#% increased Cast Speed",
+          "# to maximum Energy Shield",
+          "Pseudo +#% total Elemental Resistance"
+        ],
+        "quiver": [
+          "#% increased Critical Hit Chance for Attacks",
+          "#% increased Critical Damage Bonus for Attack Damage",
+          "#% increased Attack Speed"
+        ],
+        "weapon-caster": [
+          "#% increased Critical Hit Chance for Spells",
+          "#% increased Critical Spell Damage Bonus",
+          "# to Level of all Spell Skills",
+          "#% more Spell Damage",
+          "#% increased Cast Speed"
+        ],
+        "weapon-martial": [
+          "#% increased Critical Hit Chance",
+          "#% to Critical Damage Bonus",
+          "#% increased Attack Speed",
+          "#% increased Physical Damage"
+        ]
+      }
+    }
+  ]
+}
