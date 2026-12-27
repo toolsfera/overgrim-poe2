@@ -5,9 +5,7 @@
       <small>{{ chip.kind }}</small>
       <strong>{{ chip.name }}</strong>
       <p v-if="chip.gain" class="ext-scard__gain">{{ chip.gain }}</p>
-      <p v-if="chip.hint">
-        <span>{{ t("area_card.where") }}</span> {{ chip.hint }}
-      </p>
+      <p v-if="chip.hint" class="ext-scard__quote">“{{ chip.hint }}”</p>
       <small>{{ chip.stateText }}</small>
     </div>
   </aside>
@@ -19,7 +17,6 @@ export default { name: "ExtSightCard" };
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { useExtI18n } from "../i18n";
 import type { SightChip } from "./sight-chips";
 
 /** O que está sob o mouse na faixa: um chefe, baú ou lugar da área, ou o ganho de experiência. */
@@ -30,7 +27,6 @@ const props = defineProps<{
   >;
   at: DOMRect;
 }>();
-const { t } = useExtI18n();
 
 const WIDTH = 352;
 const GAP = 8;
@@ -76,10 +72,12 @@ const place = computed(() => ({
   font-size: 0.875rem;
   line-height: 1.4;
 }
-.ext-scard p > span,
 .ext-scard small {
   color: var(--ext-muted);
   font-size: 0.8125rem;
+}
+.ext-scard .ext-scard__quote {
+  font-style: italic;
 }
 .ext-scard .ext-scard__gain {
   color: var(--ext-verdict-run);

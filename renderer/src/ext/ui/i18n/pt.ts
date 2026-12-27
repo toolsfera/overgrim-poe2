@@ -2075,7 +2075,6 @@ export const pt: ExtMessages = {
     "unreadable": "Não deu para ler a resposta da IA. Tente de novo.",
   },
   area_card: {
-    where: "Onde:",
     toggle: "Marcar ou desmarcar",
     guide:
       "Abrir o ato {0} no guia da campanha, onde a IA busca novidades na web",

@@ -2068,7 +2068,6 @@ export const en = {
     "unreadable": "Could not read the AI answer. Try again.",
   },
   area_card: {
-    where: "Where:",
     toggle: "Mark or unmark",
     guide:
       "Open act {0} in the campaign guide, where the AI checks the web for changes",

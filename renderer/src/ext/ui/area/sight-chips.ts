@@ -21,7 +21,7 @@ export interface SightChip {
   title: string;
   /** O mesmo da dica, em partes, para o cartão que abre com o mouse durante o jogo. */
   kind: string;
-  /** Onde procurar, nas palavras do jogo. */
+  /** A frase do jogo sobre ele: uma pista, não o lugar. */
   hint?: string;
   gain?: string;
   stateText: string;
