@@ -115,6 +115,7 @@
         <div v-if="skill.damage > 0" class="ext-impact__sides">
           <ImpactSupports
             :skill="skill"
+            :skills="list"
             :slot="slot"
             :options="options.data"
             :loading="options.loading"

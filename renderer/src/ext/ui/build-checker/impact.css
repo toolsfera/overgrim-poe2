@@ -246,3 +246,10 @@
   break-inside: avoid;
   padding: 2px 0;
 }
+.ext-impact__caution {
+  margin: 0;
+  padding-inline-start: var(--ext-space-2);
+  border-inline-start: 2px solid var(--ext-verdict-caution);
+  color: var(--ext-verdict-caution);
+  font-size: 0.875rem;
+}

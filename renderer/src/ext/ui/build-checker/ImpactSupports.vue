@@ -77,6 +77,9 @@
       v-model="uncuttable"
       :label="t('build_checker.impact.uncuttable')"
     />
+    <p v-for="line in cautions" :key="line" class="ext-impact__caution">
+      {{ line }}
+    </p>
     <p v-if="!report" class="ext-impact__muted" role="status">
       <ExtIcon name="spinner" spin /> {{ t("build_checker.impact.measuring") }}
     </p>
@@ -94,7 +97,7 @@
             :tone="toneAt(at, row.gain)"
             :max="Math.max(0, report.better[0].gain)"
             :sub="englishGemName(row.name)"
-            :title="localGemDescription(row.name)"
+            :title="hintOf(row.name, row.gain)"
           >
             <template #art><img :src="artOf(row.name)" alt="" /></template>
             {{ localGemName(row.name) }}
@@ -167,6 +170,8 @@ import { computed, ref, watch } from "vue";
 import type { EngineOptions, EngineSkill } from "@ipc/ext/pob-engine";
 import {
   changes,
+  damageAdded,
+  gainCaution,
   supportReport,
   toneAt,
   usableTier,
@@ -188,13 +193,15 @@ import {
   ExtSwitch,
   ExtTabs,
 } from "../components";
-import { useExtI18n } from "../i18n";
+import { formatNumber, useExtI18n } from "../i18n";
 import BuyButton from "../trade/BuyButton.vue";
 import ImpactRow from "./ImpactRow.vue";
 
 /** Os reforços da habilidade: quanto cada um rende e quais renderiam mais no lugar de um deles. */
 const props = defineProps<{
   skill: EngineSkill;
+  /** Todas as da build: a mais forte diz se o ganho desta pesa. */
+  skills: readonly EngineSkill[];
   /** O que sai; 0 é pôr a mais. */
   slot: number;
   options: EngineOptions | null;
@@ -206,7 +213,8 @@ const props = defineProps<{
   guide: ReadonlySet<string>;
 }>();
 const emit = defineEmits<{ (e: "leave", slot: number): void }>();
-const { t } = useExtI18n();
+const { t, locale } = useExtI18n();
+const number = (value: number) => formatNumber(value, locale.value);
 
 const FIRST = 8;
 const TIERS = [1, 2, 3, 4, 5];
@@ -229,6 +237,34 @@ const usingMax = computed(() =>
 const leaving = computed(
   () => props.skill.supports.find((s) => s.slot === props.slot)?.name,
 );
+/** O que a porcentagem esconde: habilidade de pouco dano, ou um reforço que está ali para proteger. */
+const cautions = computed(() => {
+  const { stronger, guards } = gainCaution(
+    props.skill,
+    props.skills,
+    props.slot,
+  );
+  return [
+    stronger &&
+      t("build_checker.impact.weak_skill", {
+        damage: number(Math.round(props.skill.damage)),
+        name: localGemName(stronger.name),
+        top: number(Math.round(stronger.damage)),
+      }),
+    guards && t("build_checker.impact.guards", { name: localGemName(guards) }),
+  ].filter((line): line is string => !!line);
+});
+/** A dica da linha: o que a gema faz, o ganho em número e o cuidado a tomar. */
+function hintOf(name: string, gain: number): string {
+  const added = damageAdded(props.skill, gain);
+  return [
+    localGemDescription(name),
+    added > 0 && t("build_checker.impact.added", { n: number(added) }),
+    ...cautions.value,
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+}
 const report = computed(() =>
   props.options
     ? supportReport(props.options.options, props.gems, {
