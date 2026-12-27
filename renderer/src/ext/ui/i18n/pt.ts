@@ -936,6 +936,21 @@ export const pt: ExtMessages = {
         "read-failed": "Não consegui ler o log do jogo.",
       },
     },
+    following: {
+      template: "Você está seguindo o modelo {name}",
+      template_text:
+        "O Ctrl+D marca os mods dos itens por ele. Quando você carregar a sua build, vale ela.",
+      plan: "Você está seguindo o guia “{name}”",
+      plan_text:
+        "O Ctrl+D marca os mods dos itens por ele. Falta o seu personagem para comparar as peças.",
+      stop: "Parar de seguir",
+      short: {
+        build: "Sua build",
+        plan: "Seguindo o guia",
+        template: "Seguindo o modelo",
+      },
+      badge: { plan: "Guia: {name}", template: "Modelo: {name}" },
+    },
     start: {
       tabs: { build: "Sua build", extras: "Atalhos e extras" },
       how: "Como usar",

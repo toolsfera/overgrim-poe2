@@ -51,6 +51,7 @@
           {{ t("build_checker.live.character", liveChar) }}
         </p>
 
+        <FollowedGuide />
         <BuildStart
           v-if="!analysis || editing"
           v-model="code"
@@ -292,6 +293,7 @@ import { pobStatus, refreshPobStatus } from "./pob-app-store";
 import { extKey, useExtI18n } from "../i18n";
 import BuildCheckerReport from "./BuildCheckerReport.vue";
 import BuildStart from "./BuildStart.vue";
+import FollowedGuide from "./FollowedGuide.vue";
 import { buildLinkUrl, type BuildCheckerWidget } from "./widget";
 import {
   awaitingBuildFile,
@@ -343,6 +345,7 @@ export default defineComponent({
     ExtNote,
     ExtSelect,
     ExtWell,
+    FollowedGuide,
     PobActions,
     Widget,
   },

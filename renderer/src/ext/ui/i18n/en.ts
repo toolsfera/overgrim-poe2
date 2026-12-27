@@ -932,6 +932,21 @@ export const en = {
     },
     guide: "Guide (.build)",
     none: "None",
+    following: {
+      template: "You are following the {name} template",
+      template_text:
+        "Ctrl+D marks item mods by it. Once you load your own build, that one counts.",
+      plan: "You are following the guide “{name}”",
+      plan_text:
+        "Ctrl+D marks item mods by it. Your character is missing to compare the pieces.",
+      stop: "Stop following",
+      short: {
+        build: "Your build",
+        plan: "Following the guide",
+        template: "Following the template",
+      },
+      badge: { plan: "Guide: {name}", template: "Template: {name}" },
+    },
     start: {
       tabs: { build: "Your build", extras: "Hotkeys and extras" },
       how: "How to use it",

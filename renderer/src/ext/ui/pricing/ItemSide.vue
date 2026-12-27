@@ -10,6 +10,16 @@
             :busy="buildBusy"
             @refresh="buildRefreshTick++"
           />
+          <ExtBadge
+            v-else-if="guide"
+            tone="gold"
+            icon="check"
+            :label="
+              t(`build_checker.following.badge.${guide.kind}`, {
+                name: guide.name,
+              })
+            "
+          />
         </ColumnTitle>
         <ChargedItemReview
           v-if="isChargedItem(item) && !item.isUnidentified"
@@ -35,6 +45,9 @@ import MapCheck from "@/web/map-check/MapCheck.vue";
 import type { WidgetManager } from "@/web/overlay/interfaces";
 import { isChargedItem } from "../../adapters/ee2-item/charged-item";
 import { craftHistory, openCraftId } from "../craft-log/craft-log-store";
+import { ExtBadge } from "../components";
+import { useExtI18n } from "../i18n";
+import { useModGuide } from "../build-checker/mod-guide";
 import PobActions from "../build-checker/PobActions.vue";
 import {
   buildBusy,
@@ -52,6 +65,9 @@ import { isWaystone } from "./use-item-views";
  * gastar mais um orbe (embaixo). Nome, valor e atalhos ficam só na janela de preço.
  */
 defineProps<{ item: ParsedItem }>();
+const { t } = useExtI18n();
+/** Sem build, o guia ou modelo que marca os mods. */
+const { guide } = useModGuide(() => undefined);
 const wm = inject<WidgetManager>("wm")!;
 const maps = computed(
   () =>
