@@ -1,0 +1,9 @@
+{
+  "id": "defense-es",
+  "axis": "defense",
+  "name": {"en": "Energy Shield", "pt": "Energy Shield"},
+  "patch": "0.4",
+  "mods": [
+    {"statRef": "Players have #% less Recovery Rate of Life and Energy Shield", "decision": "warning", "severity": 3}
+  ]
+}

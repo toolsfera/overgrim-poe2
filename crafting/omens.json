@@ -1,0 +1,309 @@
+{
+ "source": {
+  "from": "RePoE PoE 2 (repoe-fork/poe2); dados do jogo © Grinding Gear Games",
+  "repoeCommit": "908e4d53521392bc923cf88644252f95dde95a56 2026-12-18T05:50:10+00:00",
+  "generatedAt": "2026-12-18T11:26:23.405Z"
+ },
+ "omens": [
+  {
+   "id": "Expedition2LogbookSpecial",
+   "name": "Aldur's Saga",
+   "dropLevel": 78,
+   "text": "While this item is active in your inventory your next Logbook adds special modifiers to revealed Grand Expedition areas"
+  },
+  {
+   "id": "Expedition2LogbookMedved",
+   "name": "Medved's Saga",
+   "dropLevel": 78,
+   "text": "While this item is active in your inventory your next Logbook guarantees a Medved encounter in the revealed Biome"
+  },
+  {
+   "id": "Expedition2LogbookOlroth",
+   "name": "Olroth's Saga",
+   "dropLevel": 78,
+   "text": "While this item is active in your inventory your next Logbook guarantees an Olroth encounter in the revealed Biome"
+  },
+  {
+   "id": "OmenOnAbyssRerollOptions",
+   "name": "Omen of Abyssal Echoes",
+   "dropLevel": 1,
+   "text": "While this item is active in your inventory the next time you reveal Desecrated modifiers you can reroll the options once"
+  },
+  {
+   "id": "OmenOnDeathPreventExpLoss",
+   "name": "Omen of Amelioration",
+   "dropLevel": 1,
+   "text": "While this item is active in your inventory prevent 75% of Experience loss when you die"
+  },
+  {
+   "id": "OmenShrineAdditionalEffect",
+   "name": "Omen of Answered Prayers",
+   "dropLevel": 1,
+   "text": "While this item is active in your inventory the next Shrine you click on will grant an additional Effect"
+  },
+  {
+   "id": "OmenSellVendorRandomise",
+   "name": "Omen of Bartering",
+   "dropLevel": 1,
+   "text": "While this item is active in your inventory your next sold item's Gold value will be incorrectly assessed by the Vendor"
+  },
+  {
+   "id": "OmenOnExaltConsumeQuality",
+   "name": "Omen of Catalysing Exaltation",
+   "dropLevel": 75,
+   "text": "While this item is active in your inventory your next Exalted Orb will consume all Catalyst Quality to increase the chance of the corresponding type of Modifier"
+  },
+  {
+   "id": "OmenOnChanceNotDestroy",
+   "name": "Omen of Chance",
+   "dropLevel": 75,
+   "text": "While this item is active in your inventory your next Orb of Chance will not destroy the Item"
+  },
+  {
+   "id": "OmenOnChaosMapMonsterEffectiveness",
+   "name": "Omen of Chaotic Effectiveness",
+   "dropLevel": 1,
+   "text": "While this item is active in your inventory your next Chaos Orb will replace all Modifiers on a Waystone with Modifiers that do not grant Monster Effectiveness"
+  },
+  {
+   "id": "OmenOnChaosMapMonsterRarity",
+   "name": "Omen of Chaotic Monsters",
+   "dropLevel": 1,
+   "text": "While this item is active in your inventory your next Chaos Orb will replace all Modifiers on a Waystone with Modifiers that do not grant Monster Rarity"
+  },
+  {
+   "id": "OmenOnChaosMapPackSize",
+   "name": "Omen of Chaotic Quantity",
+   "dropLevel": 1,
+   "text": "While this item is active in your inventory your next Chaos Orb will replace all Modifiers on a Waystone with Modifiers that do not grant Pack Size"
+  },
+  {
+   "id": "OmenOnChaosMapItemRarity",
+   "name": "Omen of Chaotic Rarity",
+   "dropLevel": 1,
+   "text": "While this item is active in your inventory your next Chaos Orb will replace all Modifiers on a Waystone with Modifiers that do not grant Item Rarity"
+  },
+  {
+   "id": "OmenOnVaalRemoveDoNothingOutcome",
+   "name": "Omen of Corruption",
+   "dropLevel": 1,
+   "text": "While this item is active in your inventory your next Vaal Orb will always result in change"
+  },
+  {
+   "id": "OmenOnAlchemyMaximumSuffixes",
+   "name": "Omen of Dextral Alchemy",
+   "dropLevel": 1,
+   "text": "While this item is active in your inventory your next Orb of Alchemy will result in the maximum number of suffix modifiers"
+  },
+  {
+   "id": "OmenOnAnnulRemoveSuffixes",
+   "name": "Omen of Dextral Annulment",
+   "dropLevel": 80,
+   "text": "While this item is active in your inventory your next Orb of Annulment will remove only suffix modifiers"
+  },
+  {
+   "id": "OmenOnRegalSuffix",
+   "name": "Omen of Dextral Coronation",
+   "dropLevel": 1,
+   "text": "While this item is active in your inventory your next Regal Orb will add only suffix modifiers"
+  },
+  {
+   "id": "OmenOnPerfectEssenceSuffix",
+   "name": "Omen of Dextral Crystallisation",
+   "dropLevel": 75,
+   "text": "While this item is active in your inventory your next Alloy, Perfect or Corrupted Essence will remove only Suffix modifiers"
+  },
+  {
+   "id": "OmenOnChaosSuffix",
+   "name": "Omen of Dextral Erasure",
+   "dropLevel": 80,
+   "text": "While this item is active in your inventory your next Chaos Orb will remove only suffix modifiers"
+  },
+  {
+   "id": "OmenOnExaltAddSuffixes",
+   "name": "Omen of Dextral Exaltation",
+   "dropLevel": 1,
+   "text": "While this item is active in your inventory your next Exalted Orb will add only suffix modifiers"
+  },
+  {
+   "id": "OmenOnAbyssAddSuffixes",
+   "name": "Omen of Dextral Necromancy",
+   "dropLevel": 1,
+   "text": "While this item is active in your inventory your next Desecration attempt will add only suffix modifiers"
+  },
+  {
+   "id": "OmenGambleNoGoldCost",
+   "name": "Omen of Gambling",
+   "dropLevel": 1,
+   "text": "While this item is active in your inventory your next Gamble purchase will have a 50% chance of costing no Gold and not consuming this Omen"
+  },
+  {
+   "id": "OmenOnAnnulRemoveTwoMods",
+   "name": "Omen of Greater Annulment",
+   "dropLevel": 75,
+   "text": "While this item is active in your inventory your next Orb of Annulment will remove two modifiers"
+  },
+  {
+   "id": "OmenOnExaltAddTwoMods",
+   "name": "Omen of Greater Exaltation",
+   "dropLevel": 1,
+   "text": "While this item is active in your inventory your next Exalted Orb will add two random modifiers"
+  },
+  {
+   "id": "OmenOnRegalAddExistingModType",
+   "name": "Omen of Homogenising Coronation",
+   "dropLevel": 75,
+   "text": "While this item is active in your inventory your next Regal Orb will add a Modifier of the same type as an existing Modifier on the Item"
+  },
+  {
+   "id": "OmenOnExaltAddExistingModType",
+   "name": "Omen of Homogenising Exaltation",
+   "dropLevel": 75,
+   "text": "While this item is active in your inventory your next Exalted Orb will add a Modifier of the same type as an existing Modifier on the Item"
+  },
+  {
+   "id": "OmenOnAnnulRemoveAbyssMod",
+   "name": "Omen of Light",
+   "dropLevel": 1,
+   "text": "While this item is active in your inventory your next Orb of Annulment will remove only Desecrated modifiers"
+  },
+  {
+   "id": "OmenOnAbyssVeilAllAndCorrupt",
+   "name": "Omen of Putrefaction",
+   "dropLevel": 1,
+   "text": "While this item is active in your inventory your next Desecration attempt will replace all modifiers on the item creating an item with up to 6 Unrevealed modifiers and Corrupting the item"
+  },
+  {
+   "id": "OmenRecombination",
+   "name": "Omen of Recombination",
+   "dropLevel": 75,
+   "text": ""
+  },
+  {
+   "id": "OmenOnLowLifeRecoverCharges",
+   "name": "Omen of Refreshment",
+   "dropLevel": 1,
+   "text": "While this item is active in your inventory fully recover your flask and charm charges when you reach Low Life"
+  },
+  {
+   "id": "OmenRogueExileSummonsPartyMember",
+   "name": "Omen of Reinforcements",
+   "dropLevel": 1,
+   "text": "While this item is active in your inventory the next Rogue Exile you encounter will summon an ally"
+  },
+  {
+   "id": "OmenOnLowLifeFullyHeal",
+   "name": "Omen of Resurgence",
+   "dropLevel": 1,
+   "text": "While this item is active in your inventory fully recover your Life, Mana and Energy Shield when you reach Low Life"
+  },
+  {
+   "id": "OmenOnDivineSanctify",
+   "name": "Omen of Sanctification",
+   "dropLevel": 80,
+   "text": "While this item is active in your inventory your next Divine Orb used on a Rare item will Sanctify it"
+  },
+  {
+   "id": "OmenStrongboxOpenableAgain",
+   "name": "Omen of Secret Compartments",
+   "dropLevel": 1,
+   "text": "While this item is active in your inventory the next Strongbox you click on will be reopenable"
+  },
+  {
+   "id": "OmenOnAlchemyMaximumPrefixes",
+   "name": "Omen of Sinistral Alchemy",
+   "dropLevel": 1,
+   "text": "While this item is active in your inventory your next Orb of Alchemy will result in the maximum number of prefix modifiers"
+  },
+  {
+   "id": "OmenOnAnnulRemovePrefixes",
+   "name": "Omen of Sinistral Annulment",
+   "dropLevel": 80,
+   "text": "While this item is active in your inventory your next Orb of Annulment will remove only prefix modifiers"
+  },
+  {
+   "id": "OmenOnRegalPrefix",
+   "name": "Omen of Sinistral Coronation",
+   "dropLevel": 1,
+   "text": "While this item is active in your inventory your next Regal Orb will add only prefix modifiers"
+  },
+  {
+   "id": "OmenOnPerfectEssencePrefix",
+   "name": "Omen of Sinistral Crystallisation",
+   "dropLevel": 75,
+   "text": "While this item is active in your inventory your next Alloy, Perfect or Corrupted Essence will remove only Prefix modifiers"
+  },
+  {
+   "id": "OmenOnChaosPrefix",
+   "name": "Omen of Sinistral Erasure",
+   "dropLevel": 80,
+   "text": "While this item is active in your inventory your next Chaos Orb will remove only prefix modifiers"
+  },
+  {
+   "id": "OmenOnExaltAddPrefixes",
+   "name": "Omen of Sinistral Exaltation",
+   "dropLevel": 1,
+   "text": "While this item is active in your inventory your next Exalted Orb will add only prefix modifiers"
+  },
+  {
+   "id": "OmenOnAbyssAddPrefixes",
+   "name": "Omen of Sinistral Necromancy",
+   "dropLevel": 1,
+   "text": "While this item is active in your inventory your next Desecration attempt will add only prefix modifiers"
+  },
+  {
+   "id": "OmenOnChanceAncientOrb",
+   "name": "Omen of the Ancients",
+   "dropLevel": 1,
+   "text": "While this item is active in your inventory your next Orb of Chance will upgrade the Item to a random Unique of the same Item Class"
+  },
+  {
+   "id": "OmenOnAbyssGuarenteeLichTypeMod3",
+   "name": "Omen of the Blackblooded",
+   "dropLevel": 1,
+   "text": "While this item is active in your inventory your next Weapon or Jewellery Desecration attempt will guarantee a random Kurgal modifier"
+  },
+  {
+   "id": "OmenOnDivineRerollImplicits",
+   "name": "Omen of the Blessed",
+   "dropLevel": 80,
+   "text": "While this item is active in your inventory your next Divine Orb will only reroll Implicit Modifiers"
+  },
+  {
+   "id": "OmenTormentedMonsterReleased",
+   "name": "Omen of the Hunt",
+   "dropLevel": 1,
+   "text": "While this item is active in your inventory the next Possessed monster you kill will Release and manifest all Azmeri Spirits"
+  },
+  {
+   "id": "OmenOnAbyssGuarenteeLichTypeMod2",
+   "name": "Omen of the Liege",
+   "dropLevel": 1,
+   "text": "While this item is active in your inventory your next Weapon or Jewellery Desecration attempt will guarantee a random Amanamu modifier"
+  },
+  {
+   "id": "OmenOnAbyssGuarenteeLichTypeMod1",
+   "name": "Omen of the Sovereign",
+   "dropLevel": 1,
+   "text": "While this item is active in your inventory your next Weapon or Jewellery Desecration attempt will guarantee a random Ulaman modifier"
+  },
+  {
+   "id": "OmenOnChaosLowestLevelMod",
+   "name": "Omen of Whittling",
+   "dropLevel": 75,
+   "text": "While this item is active in your inventory your next Chaos Orb will remove the lowest level modifier"
+  },
+  {
+   "id": "Expedition2LogbookUhtred",
+   "name": "Uhtred's Saga",
+   "dropLevel": 78,
+   "text": "While this item is active in your inventory your next Logbook guarantees an Uhtred encounter in the revealed Biome"
+  },
+  {
+   "id": "Expedition2LogbookVorana",
+   "name": "Vorana's Saga",
+   "dropLevel": 78,
+   "text": "While this item is active in your inventory your next Logbook guarantees a Vorana encounter in the revealed Biome"
+  }
+ ]
+}

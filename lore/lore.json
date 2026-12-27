@@ -1,0 +1,1063 @@
+{
+  "note": "Resumos com nossas palavras, conferidos na wiki da comunidade (poe2wiki.net) em 2026-12-19. Nada aqui é texto oficial. Retratos e capturas de tela: URL da wiki carregada em tempo de execução; arte e imagens © Grinding Gear Games.",
+  "intro": {
+    "pt": "Wraeclast, cerca de vinte anos depois da queda de Kitava no primeiro jogo. Uma corrupção antiga, ligada a uma criatura chamada a Besta, volta a se espalhar e transforma gente e bichos em monstros. Você é mais um exilado, condenado à morte, que acaba no meio dessa história.",
+    "en": "Wraeclast, about twenty years after Kitava fell in the first game. An old corruption tied to a creature called the Beast is spreading again, twisting people and animals into monsters. You are one more exile, condemned to die, who ends up in the middle of it."
+  },
+  "acts": [
+    {
+      "act": 1,
+      "title": {
+        "pt": "Ogham",
+        "en": "Ogham"
+      },
+      "summary": {
+        "pt": "Tudo começa nas terras de Ogham, onde o Conde Geonor manda executar você. Você escapa, vai parar perto do acampamento de Clearfell e descobre que a corrupção está de volta e tomou boa parte da região. No caminho aparece um estranho encapuzado, e o ato termina na mansão do conde, o \"Lobo Louco de Ogham\".",
+        "en": "It all starts in the lands of Ogham, where Count Geonor orders your execution. You escape, end up near the Clearfell Encampment and learn that the corruption is back and has taken much of the region. A hooded stranger crosses your path, and the act ends in the manor of the count, the \"Mad Wolf of Ogham\"."
+      },
+      "status": "reviewed",
+      "details": {
+        "pt": "Ogham fica em Phaaryl e é o lar mais antigo dos ezomytas. Clãs que brigavam entre si se uniram ali para resistir ao Império Eterno, e daí nasceu o posto de conde: uma voz acima dos clãs, dada ao melhor deles.\n\nTudo muda na noite em que Geonor entra em Grelwood com seus homens mais leais e volta escondendo algo vivo. É a Semente da Corrupção, roubada de um estranho encapuzado. A condessa, que veio do deserto de Vastiri, sussurra que o sangue do marido talvez não seja puro, e ele fica obcecado em provar o contrário. Gente comum é presa por qualquer motivo, cava embaixo da mansão até não aguentar mais e depois serve de alimento para a Semente.\n\nOs bichos enlouquecem, os mortos se levantam e o vilarejo é queimado ao resistir. No fim, a condessa abandona o conde e foge para o leste com a Semente, que já começou a crescer.",
+        "en": "Ogham lies in Phaaryl and is the oldest home of the Ezomytes. Feuding clans united there to resist the Eternal Empire, and that is how the title of Count was born: a voice above the clans, given to the best of them.\n\nEverything changes the night Geonor walks into the Grelwood with his most loyal men and returns hiding something alive. It is the Seed of Corruption, stolen from a hooded stranger. The Countess, who came from the Vastiri desert, whispers that her husband's blood may not be pure, and he becomes obsessed with proving otherwise. Common folk are arrested for anything, dig beneath the manor until they drop, and are then fed to the Seed.\n\nBeasts go mad, the dead rise, and the village burns for resisting. In the end the Countess abandons the Count and flees east with the Seed, which has begun to grow."
+      }
+    },
+    {
+      "act": 2,
+      "title": {
+        "pt": "O deserto de Vastiri",
+        "en": "The Vastiri desert"
+      },
+      "summary": {
+        "pt": "A trilha da corrupção leva para o leste. Você e o Encapuzado perseguem a Condessa, que fugiu com a Semente da Corrupção para o deserto de Vastiri. Lá vocês se juntam à caravana Ardura, dos Maraketh, enquanto os Faridun, rivais deles, ficam cada vez mais agitados. O ato termina a bordo do Couraçado.",
+        "en": "The trail of corruption leads east. You and the Hooded One chase the Countess, who fled with the Seed of Corruption into the Vastiri desert. There you join the Maraketh's Ardura Caravan while their rivals, the Faridun, grow restless. The act ends aboard the Dreadnought."
+      },
+      "status": "reviewed",
+      "details": {
+        "pt": "O rastro leva às planícies de Vastiri, terra dos Maraketh, um povo de caravanas e regras duras. Uma dessas regras criou o inimigo deles: bebês doentes ou fracos são deixados nas dunas. Muitos sobrevivem, recolhidos pelos Faridun, que cresceram do lado de fora olhando para dentro.\n\nA condessa prometeu aos Faridun o poder de tomar o que é deles e cumpriu: com a Besta recém-nascida, trouxe de volta dos mortos o maior herói deles, Jamanra. Ele construiu o Couraçado, uma caravana que virou máquina de guerra, e quer dar à Besta os corpos dos mortos mais honrados dos Maraketh, guardados em Deshar.\n\nPara atravessar a tempestade de Jamanra, você refaz os passos da heroína Orbala e reforja a Trombeta de Vastiri. As caravanas se unem pela primeira vez em gerações, e a fé de tanta gente em Asala começa a transformá-la em algo mais do que humano.",
+        "en": "The trail leads to the plains of Vastiri, home of the Maraketh, a people of caravans and harsh rules. One of those rules created their enemy: sick or weak babies are left in the dunes. Many survive, taken in by the Faridun, who grew up on the outside looking in.\n\nThe Countess promised the Faridun the power to take back what is theirs, and she delivered: with the newborn Beast she raised their greatest hero, Jamanra, from the dead. He built the Dreadnought, a caravan turned war machine, and wants to feed the Beast the honoured dead of the Maraketh, kept in Deshar.\n\nTo cross Jamanra's sandstorm you retrace the steps of the heroine Orbala and reforge the Horn of the Vastiri. The caravans unite for the first time in generations, and the faith of so many people in Asala begins to turn her into something more than human."
+      }
+    },
+    {
+      "act": 3,
+      "title": {
+        "pt": "Utzaal e os Vaal",
+        "en": "Utzaal and the Vaal"
+      },
+      "summary": {
+        "pt": "Nas selvas de Utzaal, a cidade Vaal que afundou, você procura alguém que entenda a Besta e saiba como pará-la. Com a exploradora Alva, você anda pelo presente e pelo passado da cidade, antes da queda. O ato termina num confronto com Doryani, o taumaturgo real dos Vaal.",
+        "en": "In the jungles of Utzaal, the drowned Vaal city, you look for someone who understands the Beast and how to stop it. With the explorer Alva you walk the city's present and its past, before the fall. The act ends in a showdown with Doryani, the Vaal royal thaumaturge."
+      },
+      "status": "reviewed",
+      "details": {
+        "pt": "Perdido o rastro da Besta, sobra perguntar a quem a estudou por séculos: os Vaal, o maior império que Wraeclast já teve. Utzaal é a última cidade deles ainda inteira, porque foi inundada no Cataclismo que destruiu o império e a água envenenada pela corrupção afastou os saqueadores.\n\nVocê se junta à expedição de Alva e Oswald, paga em parte pelos kalguuranos. Para esvaziar a cidade, é preciso religar as máquinas Vaal com um grande Núcleo d'Alma, um cristal feito com o sacrifício de pessoas. Embaixo do zigurate está o aparelho que os Vaal guardavam como último recurso: um portal no tempo.\n\nDo outro lado, você vê Utzaal viva, às vésperas do fim. A rainha Atziri vai tentar se unir à Besta para viver para sempre. Doryani, o maior estudioso dela, já sabe como isso termina e aceita vir com você ao presente.",
+        "en": "With the trail of the Beast lost, the only option is to ask those who studied it for centuries: the Vaal, the greatest empire Wraeclast ever had. Utzaal is their last intact city, because it was flooded in the Cataclysm that destroyed the empire, and the water, poisoned by Corruption, kept looters away.\n\nYou join the expedition of Alva and Oswald, partly paid for by the Kalguurans. To drain the city, the Vaal machines must be powered with a large Soul Core, a crystal made by sacrificing people. Beneath the ziggurat lies the device the Vaal kept as a last resort: a portal through time.\n\nOn the other side you see Utzaal alive, on the eve of its end. Queen Atziri will attempt to commune with the Beast to live forever. Doryani, its greatest scholar, already knows how that ends and agrees to come with you to the present."
+      }
+    },
+    {
+      "act": 4,
+      "title": {
+        "pt": "As ilhas Karui",
+        "en": "The Karui isles"
+      },
+      "summary": {
+        "pt": "De Kingsmarch, você navega pelo arquipélago Karui de Ngamakanui atrás das três partes de uma arma dos Precursores e de um jeito de montá-la para conter a Besta. No caminho passa pelas provas dos ancestrais e pelo Salão dos Mortos de Hinekora, até o confronto no Coração da Tribo.",
+        "en": "From Kingsmarch you sail the Karui archipelago of Ngamakanui after the three parts of a Precursor weapon and a way to put it together to hold back the Beast. Along the way you face the ancestral trials and Hinekora's Halls of the Dead, up to the showdown in the Heart of the Tribe."
+      },
+      "status": "reviewed",
+      "details": {
+        "pt": "Doryani conhece uma arma dos Precursores, um povo que sumiu antes dos Vaal, feita para combater a corrupção. Ele tinha um pedaço; os outros estão espalhados pelas ilhas Karui de Ngamakanui. A base é Kingsmarch, porto que os kalguuranos ergueram enquanto procuravam, há mais de vinte anos, uma relíquia do próprio povo.\n\nA capitã Makoru, uma Karui que fugiu de casa, leva você de ilha em ilha. Os Karui ainda vivem o luto de Tukohama, o deus da guerra deles, morto por um mortal no primeiro jogo. A Ordem do Crepúsculo aproveita essa dúvida e prega em Kingsmarch que a humanidade só será livre sem deuses.\n\nQuando as peças estão juntas, a febre sangrenta toma a tribo de Tavakai, e a busca pela arma termina numa guerra dentro da casa dos Karui.",
+        "en": "Doryani knows of a weapon of the Precursors, a people lost before the Vaal, made to fight Corruption. He had one piece; the others are scattered across the Karui islands of Ngamakanui. The base is Kingsmarch, a port the Kalguurans built while searching, for over twenty years, for a relic of their own people.\n\nCaptain Makoru, a Karui who ran away from home, takes you from island to island. The Karui still mourn Tukohama, their god of war, killed by a mortal in the first game. The Twilight Order feeds on that doubt and preaches in Kingsmarch that humanity will only be free without gods.\n\nOnce the pieces are together, Blood Fever takes Tavakai's tribe, and the search for the weapon ends in a war inside the Karui's own home."
+      }
+    },
+    {
+      "act": 5,
+      "title": {
+        "pt": "Oriath",
+        "en": "Oriath"
+      },
+      "summary": {
+        "pt": "A história chega a Oriath, ilha abandonada há vinte anos. Você sobe dos becos e esgotos de Theopolis até a sede luxuosa da Ordem do Crepúsculo, que está fechando o plano de criar a sua \"utopia\" usando a Besta. O ato termina na Praça do Salvador, diante de Lumerius.",
+        "en": "The story reaches Oriath, an island abandoned twenty years ago. You climb from the slums and sewers of Theopolis to the lavish seat of the Twilight Order, which is finishing its plan to build its \"utopia\" with the Beast. The act ends in the Square of the Saviour, facing Lumerius."
+      },
+      "status": "reviewed",
+      "details": {
+        "pt": "Oriath foi o coração dos Templários, os sacerdotes que exilaram o herói do primeiro jogo. Há vinte anos, a ilha foi arrasada pelos deuses Innocence e Kitava e abandonada. Os segredos que os Templários guardavam embaixo das ruas ficaram para trás, no meio das ruínas.\n\nA Ordem do Crepúsculo ficou. Ela diz que qualquer pessoa ambiciosa pode virar deus pela fé dos outros, e que isso condena o mundo a uma fila de tiranos. A resposta dela é a Utopia: usar a Besta para pôr os deuses para dormir de vez e refazer o mundo pelas mãos de um Salvador criado longe da corrupção.\n\nNove crianças foram preparadas para esse papel. Você sobe das favelas de Teópolis até a praça onde o escolhido vai cumprir o destino que deram a ele.",
+        "en": "Oriath was the heart of the Templar, the priests who exiled the hero of the first game. Twenty years ago the island was ravaged by the gods Innocence and Kitava and abandoned. The secrets the Templar kept beneath the streets were left behind among the ruins.\n\nThe Twilight Order stayed. It says any ambitious person can become a god through the faith of others, and that this dooms the world to a line of tyrants. Its answer is Utopia: use the Beast to put the gods to sleep for good and remake the world through a Saviour raised free from Corruption.\n\nNine children were prepared for that role. You climb from the slums of Theopolis to the square where the chosen one will meet the destiny they were given."
+      }
+    },
+    {
+      "act": 6,
+      "title": {
+        "pt": "Tudo o que Resta",
+        "en": "All That Remains"
+      },
+      "summary": {
+        "pt": "No último ato, a corrupção toma tudo. Você atravessa os pesadelos da Besta, que passam pelos sonhos de Asala, Doryani, Tavakai e Oriana, para acabar de vez com ela e com Oriana no Nexus do Pesadelo.",
+        "en": "In the final act, corruption takes everything. You cross the Beast's nightmares, which run through the dreams of Asala, Doryani, Tavakai and Oriana, to finish it and Oriana for good in the Nexus of Nightmare."
+      },
+      "status": "reviewed",
+      "details": {
+        "pt": "A Besta cresceu e a corrupção se espalha por tudo. O único caminho até ela passa pelos sonhos de quem ela prendeu, e cada sonho mostra o que essa pessoa mais deseja, levado longe demais.\n\nO de Asala é um povo unido que obedece ou morre. O de Doryani é uma tortura sem fim em busca da imortalidade. O de Tavakai é uma tribo que não se curva a ninguém e sai para a guerra. O de Oriana é o filho que ela criou para salvar o mundo.\n\nÉ a mesma ideia por trás de tudo nesta história: o poder dos deuses vem da fé, e a fé molda quem a recebe até não sobrar a pessoa que estava ali. No fundo de tudo está a Besta, criada para acabar com isso e transformada em arma por todos que chegaram perto dela.",
+        "en": "The Beast has grown and Corruption spreads over everything. The only way to it runs through the dreams of those it has trapped, and each dream shows what that person wants most, taken too far.\n\nAsala's is a united people that obeys or dies. Doryani's is endless torture in pursuit of immortality. Tavakai's is a tribe that bows to no one and sails for war. Oriana's is the son she raised to save the world.\n\nIt is the idea behind this whole story: the power of gods comes from faith, and faith shapes whoever receives it until nothing is left of the person who was there. At the bottom of it all is the Beast, made to end this and turned into a weapon by everyone who came near it."
+      }
+    }
+  ],
+  "characters": [
+    {
+      "id": "renly",
+      "name": "Renly",
+      "act": 1,
+      "kind": "npc",
+      "area": "G1_town",
+      "role": {
+        "pt": "Ferreiro de Clearfell",
+        "en": "Clearfell's blacksmith"
+      },
+      "summary": {
+        "pt": "O ferreiro do acampamento, que vende armas e armaduras de combate corpo a corpo. Para o Guerreiro, ele é o pai adotivo. Se você topar, ajuda ele a recuperar a forja.",
+        "en": "The camp's blacksmith, selling martial weapons and armour. To the Warrior he is an adoptive father. If you are up for it, you can help him get his forge back."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Renly",
+      "image": "https://www.poe2wiki.net/images/7/7a/Renly_portrait.png",
+      "status": "reviewed",
+      "details": {
+        "pt": "Renly criou como filho um menino Karui que achou na margem do rio: é o Guerreiro, uma das classes jogáveis. Fugiu do vilarejo quando se recusou a dar armas aos mercenários do conde e hoje segura Clearfell com um sorriso que ele mesmo diz ser fingido. Para ele, os ezomytas sempre souberam se reerguer das cinzas.",
+        "en": "Renly raised as his own a Karui boy he found on the riverbank: the Warrior, one of the playable classes. He fled the village after refusing to hand weapons to the Count's mercenaries, and now holds Clearfell together with a brave face he admits is false. To him, Ezomytes have always known how to rise from the ashes."
+      }
+    },
+    {
+      "id": "una",
+      "name": "Una",
+      "act": 1,
+      "kind": "npc",
+      "area": "G1_town",
+      "role": {
+        "pt": "Mística e musicista",
+        "en": "Mystic and musician"
+      },
+      "summary": {
+        "pt": "Vende armas mágicas e joias e desfaz itens raros em materiais. Pode ser chamada para ajudar no Grelwood e no Emaranhado Cruel, e tem um alaúde perdido que vale a pena procurar.",
+        "en": "She sells caster weapons and jewellery and breaks rare items down into materials. She can be called in to help in the Grelwood and the Grim Tangle, and she has a lost lute worth looking for."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Una",
+      "image": "https://www.poe2wiki.net/images/8/8a/Una_portrait.png",
+      "status": "reviewed",
+      "details": {
+        "pt": "Una guarda as canções do povo dela e enxerga coisas em sonhos. O pai foi preso por entregar a colheita com um dia de atraso, e o resto da família se espalhou na fuga. Ela conheceu o conde quando criança e lembra dele como um homem bom, o que torna a queda dele ainda mais difícil de engolir. O alaúde perdido foi feito pela mãe.",
+        "en": "Una keeps the songs of her people and sees things in dreams. Her father was arrested for bringing in the harvest one day late, and the rest of the family scattered as they fled. She met the Count as a child and remembers a kind man, which makes his fall even harder to accept. The lost lute was carved by her mother."
+      }
+    },
+    {
+      "id": "finn",
+      "name": "Finn",
+      "act": 1,
+      "kind": "npc",
+      "area": "G1_town",
+      "role": {
+        "pt": "Comerciante e caçador",
+        "en": "Trader and hunter"
+      },
+      "summary": {
+        "pt": "Vende itens às cegas: a raridade só aparece depois que você paga. Também dá conselhos sobre os altares de ritual dos Campos de Caça e de Freythorn.",
+        "en": "He sells items blind: the rarity only shows after you pay. He also gives advice on the ritual altars in the Hunting Grounds and Freythorn."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Finn",
+      "image": "https://www.poe2wiki.net/images/b/bb/Finn_portrait.png",
+      "status": "reviewed",
+      "details": {
+        "pt": "O pai de Finn nunca o reconheceu, e em Ogham quem não tem clã não é ninguém. Ele cresceu entre os sem-clã de Freythorn, foi o primeiro a notar gente como ele desaparecendo e convenceu Renly a fugir em vez de lutar. A piada constante esconde isso, e também o que ele sente por Una.",
+        "en": "Finn's father never acknowledged him, and in Ogham someone without a clan is nobody. He grew up among the clanless of Freythorn, was the first to notice people like him disappearing, and convinced Renly to flee instead of fight. The constant joking hides that, and also what he feels for Una."
+      }
+    },
+    {
+      "id": "hooded-one",
+      "name": "The Hooded One",
+      "namePt": "O Encapuzado",
+      "act": 1,
+      "kind": "npc",
+      "area": "G1_4",
+      "role": {
+        "pt": "Figura misteriosa",
+        "en": "A mysterious figure"
+      },
+      "summary": {
+        "pt": "Um estranho preso por magia no Grelwood, que parece saber muito sobre a corrupção. Depois de solto, segue você e aparece em todos os acampamentos, onde identifica itens e devolve pontos de passiva.",
+        "en": "A stranger bound by magic in the Grelwood who seems to know a lot about the corruption. Once freed he follows you to every town, where he identifies items and refunds passive points."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/The_Hooded_One",
+      "image": "https://www.poe2wiki.net/images/9/9f/The_Hooded_One_portrait.png",
+      "status": "reviewed",
+      "details": {
+        "pt": "Ele guardou a Semente da Corrupção escondida por vinte anos, mudando de lugar sempre que alguém chegava perto. Hoje acha que foi empurrado até Ogham de propósito, por alguém que gastou anos e uma fortuna na armadilha. O conde o prendeu à Árvore das Almas com Agnar, uma espada de runas antigas, e por isso só runas do Vale Vermelho conseguem soltá-lo.",
+        "en": "He kept the Seed of Corruption hidden for twenty years, moving whenever someone came close. He now believes he was pushed towards Ogham on purpose, by someone who spent years and a fortune on the trap. The Count bound him to the Tree of Souls with Agnar, a sword of ancient runes, which is why only runes from the Red Vale can free him."
+      }
+    },
+    {
+      "id": "bloated-miller",
+      "name": "The Bloated Miller",
+      "namePt": "O Moleiro Inchado",
+      "act": 1,
+      "kind": "boss",
+      "area": "G1_1",
+      "role": {
+        "pt": "Primeiro chefe",
+        "en": "First boss"
+      },
+      "summary": {
+        "pt": "O moleiro inchado da beira do rio, primeiro sinal de que algo apodreceu em Ogham. Curiosidade: vencer ele antes do nível 2 sempre sobe você de nível.",
+        "en": "The swollen miller by the river, the first sign that something has rotted in Ogham. Fun fact: beating him before level 2 always levels you up."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/The_Bloated_Miller",
+      "image": "https://www.poe2wiki.net/images/4/47/The_Bloated_Miller.jpg",
+      "status": "reviewed",
+      "details": {
+        "pt": "O moinho dele fica na margem onde a correnteza deixa você depois da fuga da forca. O corpo inchado mostra o que a água e o solo doentes de Ogham estão fazendo com quem vive ali.",
+        "en": "His mill stands on the bank where the current leaves you after escaping the gallows. His swollen body shows what the sick water and soil of Ogham are doing to those who live there."
+      }
+    },
+    {
+      "id": "beira",
+      "name": "Beira of the Rotten Pack",
+      "namePt": "Beira da Matilha Podre",
+      "act": 1,
+      "kind": "boss",
+      "area": "G1_2",
+      "role": {
+        "pt": "Líder da matilha podre",
+        "en": "Leader of the rotten pack"
+      },
+      "summary": {
+        "pt": "Lidera uma matilha de lobos corrompidos no local do ritual Frostblood, em Clearfell. Deixa cair a Cabeça do Lobo de Inverno, que dá resistência a frio permanente quando você a esmaga.",
+        "en": "She leads a pack of corrupted wolves at the Frostblood ritual site in Clearfell. She drops the Head of the Winter Wolf, which grants permanent cold resistance when you crush it."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Beira_of_the_Rotten_Pack",
+      "image": "https://www.poe2wiki.net/images/d/d4/Beira_of_the_Rotten_Pack.jpg",
+      "status": "reviewed",
+      "details": {
+        "pt": "Beira canta uma canção de ninar para os lobos enquanto luta: dormir no gelo, acordar na neve. O nome dela volta no fim do ato, nos versos que o conde recita já transformado em lobo, sobre uma matilha que não esquece.",
+        "en": "Beira sings a lullaby to her wolves as she fights: sleep in ice, wake in snow. Her name returns at the end of the act, in the verses the Count recites once he has become a wolf, about a pack that does not forget."
+      }
+    },
+    {
+      "id": "devourer",
+      "name": "The Devourer",
+      "namePt": "O Devorador",
+      "act": 1,
+      "kind": "boss",
+      "area": "G1_3",
+      "role": {
+        "pt": "Fera do Buraco de Lama",
+        "en": "Beast of the Mud Burrow"
+      },
+      "summary": {
+        "pt": "Uma criatura enorme que vive no ninho mais fundo do Buraco de Lama, cavando sob a lama. Derrotá-la é parte da primeira missão de Renly.",
+        "en": "A huge creature living in the deepest nest of the Mud Burrow, digging under the mud. Beating it is part of Renly's first quest."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/The_Devourer",
+      "image": "https://www.poe2wiki.net/images/2/25/The_Devourer.jpg",
+      "status": "reviewed",
+      "details": {
+        "pt": "Para Una, o Devorador é só mais uma vítima da doença que tomou a terra, um bicho grande e temido que deixou de ser o que era. Com ele morto, o acampamento pode sair para buscar comida, e a esperança volta um pouco a Clearfell.",
+        "en": "To Una, the Devourer is just another victim of the sickness that took the land, a great and feared creature that stopped being what it was. With it dead, the camp can go out for food, and a little hope returns to Clearfell."
+      }
+    },
+    {
+      "id": "king-in-the-mists",
+      "name": "The King in the Mists",
+      "namePt": "O Rei nas Brumas",
+      "act": 1,
+      "kind": "boss",
+      "area": "G1_12",
+      "role": {
+        "pt": "Senhor da névoa de Freythorn",
+        "en": "Lord of the Freythorn mists"
+      },
+      "summary": {
+        "pt": "Uma presença antiga escondida na névoa de Freythorn, ligada aos altares de ritual. Vale a luta: ele deixa um crânio que dá +30 de Espírito para sempre e uma gema de Espírito.",
+        "en": "An old presence hidden in the mists of Freythorn, tied to the ritual altars. Worth the fight: he drops a skull that grants +30 Spirit for good and a Spirit gem."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/The_King_in_the_Mists_(Freythorn)",
+      "image": "https://www.poe2wiki.net/images/3/3a/The_King_in_the_Mists.jpg",
+      "status": "reviewed",
+      "details": {
+        "pt": "Forasteiros chegaram a Freythorn vindos do fundo da mata, ergueram altares e começaram a sussurrar sobre a religião deles. Os sussurros continuaram à noite, sem ninguém por perto. O rei que eles chamavam era real, e quando Finn volta para ver os amigos encontra todos mortos ou loucos.",
+        "en": "Strangers came to Freythorn from the deep woods, raised altars and began whispering about their religion. The whispers went on at night, with nobody around. The king they were calling was real, and when Finn returns to see his friends he finds them all dead or insane."
+      }
+    },
+    {
+      "id": "executioner",
+      "name": "The Executioner",
+      "namePt": "O Carrasco",
+      "act": 1,
+      "kind": "boss",
+      "area": "G1_13_2",
+      "role": {
+        "pt": "Carrasco do conde",
+        "en": "The count's executioner"
+      },
+      "summary": {
+        "pt": "O carrasco que deveria ter acabado com você no começo da história. Agora ele espera na vila de Ogham, no caminho até a mansão.",
+        "en": "The executioner who should have finished you at the start of the story. Now he waits in Ogham Village, on the road to the manor."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/The_Executioner",
+      "image": "https://www.poe2wiki.net/images/8/8b/The_Executioner.jpg",
+      "status": "reviewed",
+      "details": {
+        "pt": "Foi ele quem quase enforcou você no começo do jogo. O conde aumentou tanto as penas que a forca virou rotina, e os corpos não iam para o cemitério: iam para a criatura escondida embaixo da mansão.",
+        "en": "He is the one who almost hanged you at the start of the game. The Count raised the penalties so much that the gallows became routine, and the bodies did not go to the graveyard: they went to the creature hidden beneath the manor."
+      }
+    },
+    {
+      "id": "geonor",
+      "name": "Count Geonor",
+      "namePt": "Conde Geonor",
+      "act": 1,
+      "kind": "boss",
+      "area": "G1_15",
+      "role": {
+        "pt": "O Lobo Louco de Ogham",
+        "en": "The Mad Wolf of Ogham"
+      },
+      "summary": {
+        "pt": "O senhor de Ogham, que condenou você à morte. A corrupção o transformou numa fera, e o ato termina na mansão dele.",
+        "en": "The lord of Ogham, who sentenced you to death. The corruption turned him into a beast, and the act ends in his manor."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Count_Geonor",
+      "image": "https://www.poe2wiki.net/images/3/3a/Count_Geonor.png",
+      "status": "reviewed",
+      "details": {
+        "pt": "O diário dele mostra um homem apavorado com a própria linhagem. A esposa mandou investigar se havia sangue dos Eternos na família, e a dúvida o corroeu. Ela prometeu um jeito de consertar os erros do passado, e ele acreditou. Leitis, uma nobre que fugiu de lá, conta que questionar o conde dava prisão, e elogiar demais também. Quando ele cai, a condessa o chama de fraco e vai embora.",
+        "en": "His journal shows a man terrified of his own lineage. His wife had it investigated whether there was Eternal blood in the family, and the doubt ate at him. She promised a way to right the wrongs of the past, and he believed her. Leitis, a noblewoman who escaped, says questioning the Count got you arrested, and so did flattering him too much. When he falls, the Countess calls him weak and leaves."
+      }
+    },
+    {
+      "id": "asala",
+      "name": "Asala",
+      "act": 2,
+      "kind": "npc",
+      "area": "G2_town",
+      "role": {
+        "pt": "Sekhema da tribo Ardura",
+        "en": "Sekhema of the Ardura tribe"
+      },
+      "summary": {
+        "pt": "A líder guerreira da caravana Ardura, dos Maraketh. Ela luta ao seu lado em momentos decisivos do ato, como nos Portões Halani e no Couraçado.",
+        "en": "The warrior leader of the Maraketh's Ardura Caravan. She fights at your side at key moments of the act, like the Halani Gates and the Dreadnought."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Sekhema_Asala",
+      "image": "https://www.poe2wiki.net/images/4/46/Asala_portrait.png",
+      "status": "reviewed",
+      "details": {
+        "pt": "Sekhema é o título de quem lidera, e Asala faz questão de dizer que não é rainha: está ali porque confiaram nela. O sonho dela é erguer uma nova Keth e devolver ao povo a glória antiga. Conforme as contadoras de histórias espalham suas vitórias, ela sente o corpo ficar mais forte. Em Wraeclast, é assim que nasce um deus.",
+        "en": "Sekhema is the title of the one who leads, and Asala insists she is no queen: she is there because people put their faith in her. Her dream is to build a new Keth and return her people to their old glory. As the tale-women spread her victories, she feels herself growing stronger. In Wraeclast, that is how a god is born."
+      }
+    },
+    {
+      "id": "zarka",
+      "name": "Zarka",
+      "act": 2,
+      "kind": "npc",
+      "area": "G2_town",
+      "role": {
+        "pt": "Mística da caravana",
+        "en": "The caravan's mystic"
+      },
+      "summary": {
+        "pt": "Viaja com a caravana e também aparece nos arredores de Vastiri e no Pântano das Areias. Vende armas mágicas e joias e desfaz itens raros em materiais.",
+        "en": "She travels with the caravan and also turns up in the Vastiri Outskirts and the Sandswept Marsh. She sells caster weapons and jewellery and breaks rare items down into materials."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Zarka",
+      "image": "https://www.poe2wiki.net/images/d/de/Zarka_portrait.png",
+      "status": "reviewed",
+      "details": {
+        "pt": "Zarka é a contadora de histórias da caravana, escolhida para guardar na cabeça a memória de trezentas e quatro gerações. Não pode lutar, porque as histórias valem demais. Desde menina ela quer uma prova de que são verdade, e por isso pede que você capture Amnaah, a última djinn da água de Keth.",
+        "en": "Zarka is the caravan's tale-woman, chosen to hold in her head the memory of three hundred and four generations. She may not fight, because the stories are worth too much. Since girlhood she has wanted proof that they are true, which is why she asks you to capture Amnaah, the last water djinn of Keth."
+      }
+    },
+    {
+      "id": "countess",
+      "name": "The Countess",
+      "namePt": "A Condessa",
+      "act": 2,
+      "kind": "npc",
+      "role": {
+        "pt": "Oriana, líder da Ordem do Crepúsculo",
+        "en": "Oriana, leader of the Twilight Order"
+      },
+      "summary": {
+        "pt": "Lidera a Ordem do Crepúsculo, um culto que promete uma \"utopia\" livre dos deuses de Wraeclast. Ela fugiu com a Semente da Corrupção, e é atrás dela que você cruza o deserto.",
+        "en": "She leads the Twilight Order, a cult promising a \"utopia\" free from the gods of Wraeclast. She fled with the Seed of Corruption, and she is the one you chase across the desert."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/The_Countess",
+      "image": "https://www.poe2wiki.net/images/a/a8/The_Countess_Act_1.png",
+      "status": "reviewed",
+      "details": {
+        "pt": "O nome dela é Oriana. Casou com o conde Geonor para usá-lo e, quando ele falhou, trocou-o por Jamanra, que a declarou rainha dos Faridun. Ela não se vê como vilã: acredita que os deuses são tiranos feitos pela fé dos outros e que só um mundo sem eles deixa de sofrer.",
+        "en": "Her name is Oriana. She married Count Geonor to use him and, when he failed, replaced him with Jamanra, who declared her queen of the Faridun. She does not see herself as a villain: she believes gods are tyrants made by the faith of others, and that only a world without them can stop suffering."
+      }
+    },
+    {
+      "id": "jamanra",
+      "name": "Jamanra, the Risen King",
+      "namePt": "Jamanra, o Rei Renascido",
+      "act": 2,
+      "kind": "boss",
+      "area": "G2_3",
+      "role": {
+        "pt": "O Rei Ressurgido",
+        "en": "The Risen King"
+      },
+      "summary": {
+        "pt": "Um rei que voltou dos mortos e barra o caminho nos Portões de Halani. Bate com raios e golpes físicos, e Asala entra na luta com você.",
+        "en": "A king returned from the dead who blocks the way at the Halani Gates. He hits with lightning and physical blows, and Asala joins the fight with you."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Jamanra,_the_Risen_King",
+      "image": "https://www.poe2wiki.net/images/0/06/Jamanra%2C_the_Risen_King.jpg",
+      "status": "reviewed",
+      "details": {
+        "pt": "Em vida, Jamanra tentou fazer as pazes com os Maraketh. As Sekhemas o humilharam e deixaram seu corpo apodrecer na areia. Os Faridun fizeram dele um símbolo, e a promessa de trazê-lo de volta os uniu pela primeira vez desde a morte dele. O rei que voltou, porém, só fala em guerra.",
+        "en": "In life, Jamanra tried to make peace with the Maraketh. The Sekhemas disgraced him and left his body to rot in the sand. The Faridun made him a symbol, and the promise of bringing him back united them for the first time since his death. The king who returned, though, speaks only of war."
+      }
+    },
+    {
+      "id": "jamanra-abomination",
+      "name": "Jamanra, the Abomination",
+      "namePt": "Jamanra, a Abominação",
+      "act": 2,
+      "kind": "boss",
+      "area": "G2_12",
+      "role": {
+        "pt": "A Abominação",
+        "en": "The Abomination"
+      },
+      "summary": {
+        "pt": "Jamanra volta, agora deformado pela corrupção, como chefe final do ato a bordo do Couraçado. Vencer ele fecha a missão da trilha da corrupção.",
+        "en": "Jamanra returns, now warped by corruption, as the act's final boss aboard the Dreadnought. Beating him closes the trail of corruption quest."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Jamanra,_the_Abomination",
+      "image": "https://www.poe2wiki.net/images/b/bd/JamanraAbomination.png",
+      "status": "reviewed",
+      "details": {
+        "pt": "Risu, uma Faridun que mudou de lado, viu a loucura dele crescer e passar para quem estava em volta. Para ela, a corrupção não inventou aquele ódio, só deu desculpa para ele. Com a derrota de Jamanra, Asala oferece perdão aos Faridun, e os dois povos passam a ser um só, sob uma nova deusa.",
+        "en": "Risu, a Faridun who changed sides, watched his madness grow and spread to those around him. To her, Corruption did not invent that hatred, it only excused it. With Jamanra defeated, Asala offers the Faridun amnesty, and the two peoples become one, under a new goddess."
+      }
+    },
+    {
+      "id": "sin",
+      "name": "Sin",
+      "act": 2,
+      "kind": "npc",
+      "area": "G2_12",
+      "role": {
+        "pt": "Quem é o Encapuzado",
+        "en": "Who the Hooded One is"
+      },
+      "summary": {
+        "pt": "Revelação do fim do ato 2: o Encapuzado é Sin, o Ladrão da Virtude, um deus que queria livrar Wraeclast da tirania dos deuses. Jogadores do primeiro jogo já o conhecem, e a busca dele tem ligação direta com a origem da Besta.",
+        "en": "End of act 2 reveal: the Hooded One is Sin, Thief of Virtue, a god who wanted to free Wraeclast from the tyranny of the gods. First-game players already know him, and his search is directly tied to the Beast's origin."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/The_Hooded_One",
+      "image": "https://www.poe2wiki.net/images/d/db/The_Hooded_One_Sin.png",
+      "status": "reviewed",
+      "details": {
+        "pt": "Sin nasceu mortal e virou deus contra a vontade, pelas mãos do irmão, Innocence. Viveu em Keth, amou a deusa Garukhan e viu a pessoa que ela era sumir atrás da imagem que o povo adorava. Para acabar com isso, plantou a Besta, que fez os deuses dormirem por dois mil anos. No caminho, traiu a própria filha e mandou matá-la, achando que era o único jeito de salvar a humanidade. A Besta acabou servindo a tiranos, e ele carrega essa culpa desde então.",
+        "en": "Sin was born mortal and made a god against his will by his brother, Innocence. He lived in Keth, loved the goddess Garukhan, and watched the person she was vanish behind the image her people adored. To end this he planted the Beast, which put the gods to sleep for two thousand years. Along the way he betrayed his own daughter and had her killed, thinking it was the only way to save humanity. The Beast ended up serving tyrants, and he has carried that guilt ever since."
+      }
+    },
+    {
+      "id": "alva",
+      "name": "Alva",
+      "act": 3,
+      "kind": "npc",
+      "area": "G3_town",
+      "role": {
+        "pt": "Exploradora do Zigurate",
+        "en": "Explorer of the Ziggurat"
+      },
+      "summary": {
+        "pt": "Exploradora que conhece as ruínas Vaal. Dá conselhos nos pontos importantes da selva e de Jiquani, e entra com você em Utzaal. Depois da campanha, é com ela que você troca de esconderijo.",
+        "en": "An explorer who knows the Vaal ruins. She gives advice at key spots in the jungle and in Jiquani's halls, and goes into Utzaal with you. After the campaign, she is the one who lets you switch hideouts."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Alva",
+      "image": "https://www.poe2wiki.net/images/9/99/Alva_portrait.png",
+      "status": "reviewed",
+      "details": {
+        "pt": "Alva Valai nasceu em Oriath e sonha em fundar uma sociedade de arqueólogos, os Reliquarianos. Tem fama de sortuda: passa por armadilhas que disparam para todo mundo menos para ela. Na luta contra as máquinas, é quem lê os escritos Vaal e lembra, de vez em quando, que cada tesouro pertenceu a alguém que morreu ali. Quem jogou o primeiro jogo já a conhece.",
+        "en": "Alva Valai was born in Oriath and dreams of founding an archaeological society, the Reliquarians. She is famously lucky: she walks past traps that go off for everyone but her. She is the one who reads the Vaal writings and remembers, now and then, that every treasure belonged to someone who died there. Players of the first game already know her."
+      }
+    },
+    {
+      "id": "queen-of-filth",
+      "name": "The Queen of Filth",
+      "namePt": "A Rainha da Imundície",
+      "act": 3,
+      "kind": "boss",
+      "area": "G3_11",
+      "role": {
+        "pt": "Rainha da imundície",
+        "en": "Queen of filth"
+      },
+      "summary": {
+        "pt": "Reina sobre poças fétidas no alto do Ápice da Imundície. Ela guarda o ídolo que abre a porta do Templo de Kopec, então não dá para pular.",
+        "en": "She rules over the stench pools atop the Apex of Filth. She holds the idol that opens the Temple of Kopec door, so she cannot be skipped."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/The_Queen_of_Filth",
+      "image": "https://www.poe2wiki.net/images/4/46/Queen_of_Filth.png",
+      "status": "reviewed",
+      "details": {
+        "pt": "Ela vive no alto do antigo templo principal de Aggorat com a prole que chama de família e trata quem chega como banquete. Antes de você, um grupo de caçadores de tesouro já tinha entrado e não voltou.",
+        "en": "She lives atop the old main temple of Aggorat with the brood she calls family, and treats visitors as a banquet. Before you, a group of treasure hunters had already gone in and never came back."
+      }
+    },
+    {
+      "id": "napuatzi",
+      "name": "Viper Napuatzi",
+      "namePt": "Víbora Napuatzi",
+      "act": 3,
+      "kind": "boss",
+      "area": "G3_14",
+      "role": {
+        "pt": "Guardiã do bloqueio de Utzaal",
+        "en": "Keeper of the Utzaal blockade"
+      },
+      "summary": {
+        "pt": "Uma guerreira que segura o bloqueio da Legião no passado de Utzaal. Para seguir na história é preciso passar por ela, e ela paga bem em gemas brutas.",
+        "en": "A warrior holding the Legion blockade in Utzaal's past. You have to get past her to move the story on, and she pays well in uncut gems."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Viper_Napuatzi",
+      "image": "https://www.poe2wiki.net/images/f/fe/Viper_Napuatzi.png",
+      "status": "reviewed",
+      "details": {
+        "pt": "Do ponto de vista dela, você é o invasor: apareceu do nada numa cidade prestes a morrer e derramou sangue Vaal. Napuatzi diz que seu protetor divino a deixa ver um pouco do futuro. Ela leva Alva até Doryani e fica para trás para segurar você.",
+        "en": "From her point of view, you are the invader: you appeared out of nowhere in a city about to die and spilled Vaal blood. Napuatzi says her patron lets her see a little of the future. She has Alva taken to Doryani and stays behind to hold you off."
+      }
+    },
+    {
+      "id": "doryani",
+      "name": "Doryani, Royal Thaumaturge",
+      "namePt": "Doryani, o Taumaturgo Real",
+      "act": 3,
+      "kind": "boss",
+      "area": "G3_17",
+      "role": {
+        "pt": "Taumaturgo real dos Vaal",
+        "en": "Royal thaumaturge of the Vaal"
+      },
+      "summary": {
+        "pt": "O maior estudioso dos Vaal em corrupção e na Besta, justamente quem você veio procurar. O encontro acontece no poço de testes das Câmaras Negras e fecha o ato.",
+        "en": "The Vaal's foremost scholar of corruption and the Beast, the very person you came looking for. You meet him in the testing pit of the Black Chambers, and it closes the act."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Doryani,_Royal_Thaumaturge",
+      "image": "https://www.poe2wiki.net/images/5/5b/Doryani%2C_Royal_Thaumaturge.jpg",
+      "status": "reviewed",
+      "details": {
+        "pt": "Só a rainha Atziri estava acima dele. Escritos da época falam de experiências cruéis demais para contar, e Alva avisa para nunca dar as costas a ele. Ainda assim, Doryani implorou que a rainha esperasse antes de se unir à Besta. Quando percebe que você descende do povo dele, entende que os Vaal sobreviveram de algum jeito e aceita tentar de novo no seu tempo.",
+        "en": "Only Queen Atziri stood above him. Writings of the time speak of experiments too cruel to describe, and Alva warns never to turn your back on him. Still, Doryani begged the queen to wait before communing with the Beast. When he realises you descend from his people, he understands the Vaal survived somehow, and agrees to try again in your time."
+      }
+    },
+    {
+      "id": "tavakai",
+      "name": "Tavakai",
+      "act": 4,
+      "kind": "npc",
+      "role": {
+        "pt": "Chefe guerreiro Karui",
+        "en": "Karui war chief"
+      },
+      "summary": {
+        "pt": "Um líder Karui que você conhece em Kingsmarch depois das névoas escuras, e que também recebe você no salão de Ngakanu quando Matiki é resgatado.",
+        "en": "A Karui leader you meet in Kingsmarch after the dark mists, who also receives you in the Ngakanu hall once Matiki is rescued."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Tavakai",
+      "image": "https://www.poe2wiki.net/images/5/5b/Tavakai_portrait.png",
+      "status": "reviewed",
+      "details": {
+        "pt": "Tavakai é o chefe da tribo de Tukohama. Ele convida Makoru a voltar para casa e jura que tudo o que faz é pelo povo Karui, mas não aceita mudar nem um costume. Para ele, tradição é como a maré: não enfraquece por ser previsível.",
+        "en": "Tavakai is chieftain of the Tukohama tribe. He invites Makoru to come home and swears that all he does is for the Karui people, but he will not change a single custom. To him, tradition is like the tide: it is no weaker for being predictable."
+      }
+    },
+    {
+      "id": "hinekora",
+      "name": "Hinekora",
+      "act": 4,
+      "kind": "npc",
+      "area": "G4_4_2",
+      "role": {
+        "pt": "Deusa Karui do Salão dos Mortos",
+        "en": "Karui goddess of the Halls of the Dead"
+      },
+      "summary": {
+        "pt": "Uma das grandes deusas dos Karui, senhora do Salão dos Mortos. Você chega até ela depois de vencer a Prova dos Ancestrais.",
+        "en": "One of the great Karui gods, ruler of the Halls of the Dead. You reach her after beating the Trial of the Ancestors."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Hinekora",
+      "image": "https://www.poe2wiki.net/images/f/fe/Hinekora_portrait.png",
+      "status": "reviewed",
+      "details": {
+        "pt": "Os Karui a chamam de Mãe da Morte. Ela fala por enigmas e reconhece cada classe pelo passado dela: cumprimenta você como quem já leu a história inteira. Famílias Karui viajam até ali para conversar com seus mortos.",
+        "en": "The Karui call her the Mother of Death. She speaks in riddles and knows each class by its past, greeting you like someone who has already read the whole story. Karui families travel there to speak with their dead."
+      }
+    },
+    {
+      "id": "tavakai-chieftain",
+      "name": "Tavakai, Tukohama Chieftain",
+      "namePt": "Tavakai, Caudilho de Tukohama",
+      "act": 4,
+      "kind": "boss",
+      "area": "G4_11_2",
+      "role": {
+        "pt": "O chefe da tribo",
+        "en": "The chieftain"
+      },
+      "summary": {
+        "pt": "O confronto final do ato, no Coração da Tribo. A luta muda de cara duas vezes, à medida que Tavakai cai e é consumido.",
+        "en": "The act's final showdown, in the Heart of the Tribe. The fight changes face twice as Tavakai falls and is consumed."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Tavakai,_the_Chieftain",
+      "image": "https://www.poe2wiki.net/images/6/67/Tavakai%2C_the_Chieftain.jpg",
+      "status": "reviewed",
+      "details": {
+        "pt": "A febre sangrenta já aparecia num aviso dele: cada Karui deveria lutar até sobrar um só, e o corpo do vencedor viraria o novo mundo. Tavakai se declara o verdadeiro Ngakuramakoi, nome dado a quem encarna o Caminho Karui. Durante a luta, promete curar a filha e culpa os forasteiros. No fim, os próprios ancestrais o rejeitam.",
+        "en": "The Blood Fever already showed in a proclamation of his: every Karui should fight until only one remained, and the winner's body would become the new world. Tavakai declares himself the true Ngakuramakoi, the name for those who embody the Karui Way. During the fight he promises to heal his daughter and blames the outsiders. In the end, his own ancestors reject him."
+      }
+    },
+    {
+      "id": "lumerius",
+      "name": "Lumerius, the Saviour",
+      "namePt": "Lumerius, o Salvador",
+      "act": 5,
+      "kind": "boss",
+      "area": "G5_16",
+      "role": {
+        "pt": "O Salvador",
+        "en": "The Saviour"
+      },
+      "summary": {
+        "pt": "O chefe final do ato, na Praça do Salvador, no coração do domínio da Ordem do Crepúsculo. Vencer ele encerra o cerco de Oriath.",
+        "en": "The act's final boss, in the Square of the Saviour at the heart of the Twilight Order's domain. Beating him ends the siege of Oriath."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Lumerius,_the_Saviour",
+      "image": "",
+      "status": "reviewed",
+      "details": {
+        "pt": "Lumerius foi uma das nove crianças criadas no Cradle of the Nine para virar o Salvador da Ordem. O diretor da escola o descreve como aluno exemplar e forte, com o ouvido aberto demais para a mãe. O pontífice Nero o proclama escolhido, e ele promete não falhar com ninguém. As outras oito crianças foram levadas a acreditar que também tinham chance.",
+        "en": "Lumerius was one of nine children raised in the Cradle of the Nine to become the Order's Saviour. The headmaster describes him as a model student and strong-willed, with his ear too open to his mother. Nero the Pontifex proclaims him chosen, and he promises to fail no one. The other eight children were led to believe they had a chance too."
+      }
+    },
+    {
+      "id": "oriana",
+      "name": "Oriana",
+      "act": 6,
+      "kind": "boss",
+      "area": "G6_5",
+      "role": {
+        "pt": "A Condessa, no fim",
+        "en": "The Countess, at the end"
+      },
+      "summary": {
+        "pt": "A líder da Ordem do Crepúsculo, enfrentada dentro do próprio sonho no meio dos pesadelos da Besta. Por trás das cenas, ela usou Geonor e Jamanra e os largou quando deixaram de servir.",
+        "en": "The leader of the Twilight Order, faced inside her own dream amid the Beast's nightmares. Behind the scenes she used Geonor and Jamanra and dropped them once they stopped being useful."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/The_Countess",
+      "image": "https://www.poe2wiki.net/images/c/c1/The_Countess_Act_2.png",
+      "status": "reviewed",
+      "details": {
+        "pt": "Lumerius era filho dela, criado desde o berço para esse sacrifício. No sonho, Oriana quer só mais um momento com ele criança. Ela herdou a Ordem de Elarus, que considerava fraco, e conta que perdeu alguém devoto, morto pelo próprio deus a quem dedicou a vida. Dali saiu a certeza de que nenhum deus merece existir, custe o que custar.",
+        "en": "Lumerius was her son, raised from the cradle for that sacrifice. In the dream, Oriana only wants one more moment with him as a child. She inherited the Order from Elarus, whom she thought weak, and tells of losing someone devout, killed by the very god he pledged his life to. From that came the certainty that no god deserves to exist, whatever the cost."
+      }
+    },
+    {
+      "id": "beast",
+      "name": "The Beast",
+      "namePt": "A Besta",
+      "act": 6,
+      "kind": "boss",
+      "area": "G6_6_2",
+      "role": {
+        "pt": "A origem da corrupção",
+        "en": "The source of the corruption"
+      },
+      "summary": {
+        "pt": "Uma criatura mais antiga que os próprios deuses, criada para se opor ao poder divino. É a fonte da corrupção e da taumaturgia, e a luta final da campanha acontece no Nexo do Pesadelo.",
+        "en": "A creature older than the gods themselves, made to oppose divine power. It is the source of corruption and thaumaturgy, and the campaign's final fight takes place in the Nexus of Nightmare."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/The_Beast",
+      "image": "https://www.poe2wiki.net/images/c/cd/TheBeast.png",
+      "status": "reviewed",
+      "details": {
+        "pt": "Quem a criou não queria um monstro: queria algo que só existisse, devorando a fé que alimenta os deuses. Mas uma criatura sem vontade própria é uma ferramenta, e cada tirano que a encontrou a usou à sua maneira. A primeira Besta destruiu os Vaal e o Império Eterno e morreu no primeiro jogo. Esta nasceu da mesma Semente.",
+        "en": "Its maker did not want a monster: it was meant to simply exist, devouring the faith that feeds the gods. But a creature with no will of its own is a tool, and every tyrant who found it used it their own way. The first Beast destroyed the Vaal and the Eternal Empire and died in the first game. This one was born from the same Seed."
+      }
+    }
+  ],
+  "places": [
+    {
+      "area": "G1_town",
+      "act": 1,
+      "text": {
+        "en": "It was only a logging site. It became Ogham's last shelter, with too many sick and wounded for its wooden walls. Finn calls it a tomb; by the end of the act, Renly calls it the seed of a new start.",
+        "pt": "Era só um acampamento de lenhadores. Virou o último abrigo de Ogham, com gente doente e ferida demais para as paredes de madeira. Finn o chama de túmulo; no fim do ato, Renly o chama de semente de um novo começo."
+      }
+    },
+    {
+      "area": "G1_4",
+      "act": 1,
+      "text": {
+        "en": "An ancient forest where, they say, the First Ones hunted to entertain the spirits. The curse has twisted its paths, and nobody finds the same trail twice. At its heart stands the Tree of Souls, which the Ezomytes used to attract spirits and the Eternals turned into a place of torture.",
+        "pt": "Uma floresta antiga onde, dizem, os Primevos caçavam para divertir os espíritos. A maldição embaralhou os caminhos, e ninguém acha a mesma trilha duas vezes. No meio dela está a Árvore das Almas, que os ezomytas usavam para chamar espíritos e os Eternos transformaram em lugar de tortura."
+      }
+    },
+    {
+      "area": "G1_5",
+      "act": 1,
+      "text": {
+        "en": "The field of the last Ezomyte battle against the Eternal Empire. They won, but lost whole generations. The ground is red with rust, and weapons and armour still move on their own.",
+        "pt": "O campo da última batalha dos ezomytas contra o Império Eterno. Eles venceram, mas perderam gerações inteiras. O chão é vermelho de ferrugem, e armas e armaduras ainda se mexem sozinhas."
+      }
+    },
+    {
+      "area": "G1_7",
+      "act": 1,
+      "text": {
+        "en": "The Eternals built their tombs on top of the Ezomyte graves to humiliate the conquered. Count Lachlann still wanders there, unaware that he is dead, looking for his wife Isabel and his two sons, taken hostage and killed centuries ago.",
+        "pt": "Os Eternos construíram seus túmulos em cima dos ezomytas para humilhar o povo conquistado. O conde Lachlann ainda anda por ali sem saber que morreu, procurando a esposa Isabel e os dois filhos, feitos reféns e mortos há séculos."
+      }
+    },
+    {
+      "area": "G1_8",
+      "act": 1,
+      "text": {
+        "en": "The resting place of Draven, the praetor who took Ogham for the Empire in a night raid, without warning. He wanted the graveyard to erase the Ezomytes from the land. He failed: Una says her people live on in songs, not in graves.",
+        "pt": "O descanso de Draven, o pretor que tomou Ogham para o Império numa invasão noturna, sem aviso. Ele queria que o cemitério apagasse os ezomytas da terra. Não conseguiu: Una diz que o povo dela vive nas canções, não nas covas."
+      }
+    },
+    {
+      "area": "G1_9",
+      "act": 1,
+      "text": {
+        "en": "Asinia was a servant of Draven's family. They say she poisoned his first wife to take her place, and he embraced the darkness he saw in her. It was she who hexed the graves so the dead could not rest.",
+        "pt": "Asinia era criada da família de Draven. Dizem que envenenou a primeira esposa dele para tomar o lugar, e ele gostou da escuridão que viu nela. Foi ela quem enfeitiçou as covas para que os mortos não descansassem."
+      }
+    },
+    {
+      "area": "G1_12",
+      "act": 1,
+      "text": {
+        "en": "Homes high in the trees where the clanless, thieves and outcasts of Ogham lived. It was the closest thing to a home Finn ever had.",
+        "pt": "Casas no alto das árvores onde viviam os sem-clã, ladrões e excluídos de Ogham. Era o mais perto de um lar que Finn teve."
+      }
+    },
+    {
+      "area": "G1_13_2",
+      "act": 1,
+      "text": {
+        "en": "When the soldiers ordered everyone rounded up, the people resisted, and the village was burned. Renly's forge is still there. Leitis lost everything here, including her husband Eamon.",
+        "pt": "Quando os soldados mandaram reunir todo mundo, o povo resistiu, e o vilarejo foi queimado. A forja de Renly ainda está lá. Leitis perdeu ali tudo o que tinha, inclusive o marido, Eamon."
+      }
+    },
+    {
+      "area": "G1_15",
+      "act": 1,
+      "text": {
+        "en": "Geonor had the floor torn up to dig, perhaps for proof of his own blood. Beneath a layer of ash they found twisted shapes of stone, remains of a disaster far older than Ogham. One by one, the nobles turned cruel.",
+        "pt": "Geonor mandou arrancar o piso para cavar, talvez atrás de uma prova do próprio sangue. Embaixo de uma camada de cinza acharam formas retorcidas de pedra, restos de um desastre muito mais antigo que Ogham. Os nobres foram ficando cruéis, um a um."
+      }
+    },
+    {
+      "area": "G2_town",
+      "act": 2,
+      "text": {
+        "en": "A town that travels. Ardura is the name of the akhara, the group of families led by Asala. Prisoners of war pull the carts: serving is the alternative to execution, and the Hooded One admits it bothers him.",
+        "pt": "Uma cidade que anda. O nome Ardura é o da akhara, o grupo de famílias liderado por Asala. Prisioneiros de guerra puxam os carros: servir é a alternativa a ser executado, e o Encapuzado admite que isso o incomoda."
+      }
+    },
+    {
+      "area": "G2_10_1",
+      "act": 2,
+      "text": {
+        "en": "The Faridun base. Those who feared the Beast were forced to mine for the Dreadnought and then sealed inside to die. It is where you find Risu.",
+        "pt": "A base dos Faridun. Quem teve medo da Besta foi obrigado a minerar para o Couraçado e depois trancado lá dentro para morrer. É onde você encontra Risu."
+      }
+    },
+    {
+      "area": "G2_3",
+      "act": 2,
+      "text": {
+        "en": "The way out of the desert, open for a thousand years and now shut by the Faridun, with the guards' bodies raised on spikes. This is where the king back from the dead first appears.",
+        "pt": "A saída do deserto, aberta havia mil anos e agora fechada pelos Faridun, com os corpos dos guardas espetados em estacas. É aqui que o rei que voltou dos mortos aparece pela primeira vez."
+      }
+    },
+    {
+      "area": "G2_4_1",
+      "act": 2,
+      "text": {
+        "en": "The Maraketh capital at its height, with hanging gardens and water flowing in patterns. Today it is sand. It was the birthplace of the Maraketh people, and gods once walked its streets.",
+        "pt": "A capital dos Maraketh no auge, com jardins suspensos e água correndo em desenhos. Foi onde o povo deles nasceu, e deuses já andaram por estas ruas. Hoje é areia."
+      }
+    },
+    {
+      "area": "G2_5_1",
+      "act": 2,
+      "text": {
+        "en": "A graveyard of mastodons, wise creatures that vanished when the world changed. To Asala it is a warning of what happens to a people that dwindles with each generation. The Lost Men who live there know nothing of the war.",
+        "pt": "Um cemitério de mastodontes, criaturas sábias que sumiram quando o mundo mudou. Para Asala, é um aviso do que acontece com um povo que diminui a cada geração. Os Homens Perdidos que vivem ali não sabem nada da guerra."
+      }
+    },
+    {
+      "area": "G2_6",
+      "act": 2,
+      "text": {
+        "en": "The Maraketh do not set foot here. An ancient pact forbids Asala from invoking the Rite of Flame; each side sends an emissary instead, and your opponent is a colossus.",
+        "pt": "Os Maraketh não pisam aqui. Um pacto antigo proíbe Asala de invocar o Ritual da Chama; cada lado manda um emissário no lugar, e o seu adversário é um colosso."
+      }
+    },
+    {
+      "area": "G2_8",
+      "act": 2,
+      "text": {
+        "en": "A city for the dead. The Maraketh bury their heroes atop the towers, close to the sky, and only travel there bearing a body. To keep them from Jamanra, you are the one who must destroy them, and Asala asks for silence.",
+        "pt": "Uma cidade para os mortos. Os Maraketh enterram seus heróis no alto das torres, perto do céu, e só vão até lá levando um corpo. Para que Jamanra não os use, é você quem precisa destruí-los, e Asala pede segredo."
+      }
+    },
+    {
+      "area": "G2_12",
+      "act": 2,
+      "text": {
+        "en": "It was meant to be the first great caravan of the Faridun, their chance at a better life. As the king went mad, it became the greatest war machine the Vastiri has ever known.",
+        "pt": "Era para ser a primeira grande caravana dos Faridun, a chance de uma vida melhor. Com a loucura do rei, virou a maior máquina de guerra que Vastiri já viu."
+      }
+    },
+    {
+      "area": "G3_town",
+      "act": 3,
+      "text": {
+        "en": "Treasure hunters camped on top of a temple. Oswald logs every new way to die in the jungle. Servi, the guide, charges plenty and is the reason anyone is still alive.",
+        "pt": "Caçadores de tesouro acampados em cima de um templo. Oswald anota no livro cada jeito novo de morrer na selva. Servi, a guia, cobra caro e é a razão de alguém ainda estar vivo."
+      }
+    },
+    {
+      "area": "G3_4",
+      "act": 3,
+      "text": {
+        "en": "The Orok tribe worships a three-headed snake and takes from it the poison it uses on everyone. The place was once a Vaal crypt.",
+        "pt": "A tribo Orok cultua uma serpente de três cabeças e tira dela o veneno que usa contra todo mundo. O lugar era uma cripta Vaal."
+      }
+    },
+    {
+      "area": "G3_6_1",
+      "act": 3,
+      "text": {
+        "en": "The workshop of Jiquani, the architect behind the Vaal machines. When labour ran short, the answer was to sacrifice citizens and use their souls as fuel. Alva says you can feel the crystal warm in your hand.",
+        "pt": "A oficina de Jiquani, o arquiteto que fez as máquinas Vaal. Quando faltou gente para trabalhar, a solução foi sacrificar cidadãos e usar as almas como combustível. Alva diz que dá para sentir o cristal quente na mão."
+      }
+    },
+    {
+      "area": "G3_2_2",
+      "act": 3,
+      "text": {
+        "en": "Canals that diverted the Matlan river to the city. The Vaal built in a way to flood everything: a failsafe, so their creations could never get out of control.",
+        "pt": "Canais que desviavam o rio Matlan para a cidade. Os Vaal incluíram um jeito de inundar tudo: uma trava de segurança, para que suas criações nunca fugissem do controle."
+      }
+    },
+    {
+      "area": "G3_7",
+      "act": 3,
+      "text": {
+        "en": "The territory of the Azak tribe, masters of beasts. Their witch-queen Ignagduk takes a child every blood moon and traps its spirit. Servi asks you to end it.",
+        "pt": "O território da tribo Azak, que domina feras. A rainha-bruxa Ignagduk rouba uma criança por lua de sangue e prende o espírito dela. Servi pede que você acabe com isso."
+      }
+    },
+    {
+      "area": "G3_9",
+      "act": 3,
+      "text": {
+        "en": "A vault of Kamasa, the monkey god of wealth. In the first tales he was wise and mischievous; as the empire grew rich, he became an extortionist. His cult ran the Vaal treasury.",
+        "pt": "Um cofre de Kamasa, o deus-macaco da riqueza. Nas primeiras histórias ele era sábio e travesso; conforme o império enriqueceu, virou um cobrador. O culto dele cuidava do tesouro Vaal."
+      }
+    },
+    {
+      "area": "G3_12",
+      "act": 3,
+      "text": {
+        "en": "The temple of the Sun God, in use for over a thousand years. An artificial sun still burns inside, and its priests remain trapped, unable to die, since the Cataclysm.",
+        "pt": "O templo do deus Sol, usado por mais de mil anos. Lá dentro ainda brilha um sol artificial, e os sacerdotes continuam presos, sem conseguir morrer, desde o Cataclismo."
+      }
+    },
+    {
+      "area": "G3_14",
+      "act": 3,
+      "text": {
+        "en": "The same city, two thousand years earlier: gold, crowds and an empire that believes itself eternal. Alva knows how many will escape to the mountains: three thousand, one hundred and twenty-six.",
+        "pt": "A mesma cidade, dois mil anos antes: ouro, multidões e um império que se acha eterno. Alva sabe quantos vão escapar para as montanhas: três mil, cento e vinte e seis."
+      }
+    },
+    {
+      "area": "G3_17",
+      "act": 3,
+      "text": {
+        "en": "Doryani's laboratories, where the Vaal mixed life, death and machine. The work was kept secret even from the queen.",
+        "pt": "Os laboratórios de Doryani, onde os Vaal misturavam vida, morte e máquina. O trabalho era escondido até da rainha."
+      }
+    },
+    {
+      "area": "G4_town",
+      "act": 4,
+      "text": {
+        "en": "It began as a supply lodge. A farmer came, then his family, and by the time the Kalguurans noticed there was a town. Their king, across the sea, only cares about Vaal relics.",
+        "pt": "Começou como uma cabana de suprimentos. Veio um lavrador, depois a família dele, e quando os kalguuranos notaram havia uma cidade. O rei deles, do outro lado do mar, só se interessa pelas relíquias Vaal."
+      }
+    },
+    {
+      "area": "G4_1_1",
+      "act": 4,
+      "text": {
+        "en": "A volcano with a warren of creatures that worship a false god below. Sailors swear he is bigger on every trip.",
+        "pt": "Um vulcão com um formigueiro de criaturas que adoram um falso deus lá embaixo. Os marinheiros juram que ele está maior a cada viagem."
+      }
+    },
+    {
+      "area": "G4_2_1",
+      "act": 4,
+      "text": {
+        "en": "Dozens of ships sank in this bay, drawn by visions in the mist. Karui totems imprison something there that takes any shape and tells only lies.",
+        "pt": "Dezenas de navios afundaram nesta baía, atraídos por visões na névoa. Totens Karui prendem ali algo que assume qualquer forma e só diz mentiras."
+      }
+    },
+    {
+      "area": "G4_3_1",
+      "act": 4,
+      "text": {
+        "en": "A perfect beach, canoes abandoned on the sand. Those who settle there disappear, and a song comes from the caverns.",
+        "pt": "Praia perfeita, canoas abandonadas na areia. Quem se muda para lá some, e das cavernas vem uma canção."
+      }
+    },
+    {
+      "area": "G4_4_1",
+      "act": 4,
+      "text": {
+        "en": "The door to the Karui afterlife. Navali advises those who arrive, and families come to speak with their ancestors.",
+        "pt": "A porta do além Karui. Navali aconselha quem chega, e as famílias vêm falar com os ancestrais."
+      }
+    },
+    {
+      "area": "G4_5_1",
+      "act": 4,
+      "text": {
+        "en": "A prison where the condemned were kept in half-sunken cages: the tide decided who lived. It is abandoned, but the chains can still be heard.",
+        "pt": "Uma prisão onde os condenados ficavam em jaulas meio submersas: a maré decidia quem vivia. Está abandonada, mas ainda se ouvem correntes."
+      }
+    },
+    {
+      "area": "G4_7",
+      "act": 4,
+      "text": {
+        "en": "Young Karui climb these cliffs to steal eggs and prove themselves adults. In recent years something huge has nested at the top, and almost nobody returns.",
+        "pt": "Jovens Karui sobem estes penhascos para roubar ovos e provar que são adultos. Nos últimos anos algo enorme fez ninho no topo, e quase ninguém volta."
+      }
+    },
+    {
+      "area": "G4_8a",
+      "act": 4,
+      "text": {
+        "en": "The Twilight Order's outpost among the Karui: smiles, golden bells and the promise of a world without gods.",
+        "pt": "O posto da Ordem do Crepúsculo entre os Karui: sorrisos, sinos dourados e a promessa de um mundo sem deuses."
+      }
+    },
+    {
+      "area": "G4_11_1a",
+      "act": 4,
+      "text": {
+        "en": "Makoru's home, which she left twenty years ago. The first time, you are politely received. The second time, Blood Fever has taken everyone.",
+        "pt": "A casa de Makoru, que ela deixou há vinte anos. Na primeira visita, recebem você com educação. Na segunda, a febre sangrenta já tomou todo mundo."
+      }
+    },
+    {
+      "area": "G5_town",
+      "act": 5,
+      "text": {
+        "en": "The hideaway of Cedrus and those hiding from the Order. It may not be much, but it is safe.",
+        "pt": "O esconderijo de Cedrus e de quem foge da Ordem. Não é grande coisa, mas é seguro."
+      }
+    },
+    {
+      "area": "G5_6",
+      "act": 5,
+      "text": {
+        "en": "The arena where Oriath cheered for death. The champion is still there: Thrax, a cyclops of Trarthus, waiting for a challenger.",
+        "pt": "A arena onde Oriath torcia pela morte. O campeão ainda está lá: Thrax, um ciclope de Trarthus, à espera de um desafiante."
+      }
+    },
+    {
+      "area": "G5_7",
+      "act": 5,
+      "text": {
+        "en": "The temple where the Templar displayed their heroes. Marble statues stare at a single point, and a hidden ladder leads down to what they did not show.",
+        "pt": "O templo onde os Templários exibiam seus heróis. Estátuas de mármore encaram um mesmo ponto, e uma escada escondida desce para o que eles não mostravam."
+      }
+    },
+    {
+      "area": "G5_11",
+      "act": 5,
+      "text": {
+        "en": "The home of Dominus, the High Templar who exiled the hero of the first game. A painter he hand-picked left a journal that begins with pride and promises never to fail him.",
+        "pt": "A casa de Dominus, o Sumo Templário que exilou o herói do primeiro jogo. Uma pintora escolhida por ele deixou um diário que começa orgulhoso e promete nunca falhar."
+      }
+    },
+    {
+      "area": "G5_13",
+      "act": 5,
+      "text": {
+        "en": "A school for nine children and a single destiny. The headmaster's records judge each as a candidate for Saviour, from brilliant Martia to rebellious Essie. Only one would be chosen.",
+        "pt": "Uma escola para nove crianças e um só destino. As fichas do diretor julgam cada uma como candidata a Salvador, da brilhante Martia à rebelde Essie. Só uma seria escolhida."
+      }
+    },
+    {
+      "area": "G5_14",
+      "act": 5,
+      "text": {
+        "en": "Nero the Pontifex preaches here against Sin and Innocence, whom he calls brothers of tyranny. The sermon invites all to turn from twilight to dawn.",
+        "pt": "O pontífice Nero prega aqui contra Sin e Innocence, que ele chama de irmãos da tirania. O sermão convida todos a deixar o crepúsculo e entrar no amanhecer."
+      }
+    },
+    {
+      "area": "G6_2",
+      "act": 6,
+      "text": {
+        "en": "A dream with Asala as goddess. Harmony for those who follow, the sands for those who doubt.",
+        "pt": "Um sonho em que Asala é a deusa de todos. Harmonia para quem segue, areia para quem duvida."
+      }
+    },
+    {
+      "area": "G6_3",
+      "act": 6,
+      "text": {
+        "en": "What Doryani calls progress, with nobody to say enough. The Prodigium is himself, remade.",
+        "pt": "O que Doryani chama de progresso, sem ninguém para dizer chega. O Prodígio é ele mesmo, refeito."
+      }
+    },
+    {
+      "area": "G6_4",
+      "act": 6,
+      "text": {
+        "en": "Tavakai as the supreme warrior, leading a people that will never again be slaves to anyone.",
+        "pt": "Tavakai como o guerreiro supremo, à frente de um povo que nunca mais será escravo de ninguém."
+      }
+    },
+    {
+      "area": "G6_5",
+      "act": 6,
+      "text": {
+        "en": "The memory of a son still small, kept by the mother who gave him up.",
+        "pt": "A memória do filho ainda pequeno, guardada pela mãe que o entregou."
+      }
+    },
+    {
+      "area": "G6_6_2",
+      "act": 6,
+      "text": {
+        "en": "The centre of the Beast, where the nightmares that feed the world's thaumaturgy come from.",
+        "pt": "O centro da Besta, de onde saem os pesadelos que alimentam a taumaturgia do mundo."
+      }
+    }
+  ]
+}

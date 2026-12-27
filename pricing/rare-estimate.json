@@ -1,0 +1,197 @@
+{
+  "patch": "0.4",
+  "status": "draft",
+  "description": "Indicativo local para itens raros (SPEC D14): não é preço. Pontos por tier do mod × peso da tag mais valiosa (pesos por tipo de peça por cima dos gerais), mais bônus de combinações e afixos livres (valem menos abaixo de openAffixMinItemLevel). Valores iniciais, a calibrar com itens e preços reais.",
+  "tierPoints": {
+    "1": 3,
+    "2": 2,
+    "3": 1
+  },
+  "defaultTagWeight": 0.2,
+  "tagWeights": {
+    "life": 1,
+    "energy shield": 0.9,
+    "defences": 0.7,
+    "resistance": 0.6,
+    "elemental": 0.5,
+    "chaos": 0.6,
+    "speed": 1.2,
+    "critical": 1,
+    "damage": 0.9,
+    "physical": 0.8,
+    "caster": 0.8,
+    "minion": 0.8,
+    "gem": 1.2,
+    "attribute": 0.3,
+    "mana": 0.3
+  },
+  "slotTagWeights": {
+    "boots": {
+      "speed": 1.6,
+      "life": 1,
+      "resistance": 0.7
+    },
+    "gloves": {
+      "speed": 1.1,
+      "damage": 1,
+      "critical": 0.8
+    },
+    "helmet": {
+      "life": 1,
+      "energy shield": 1,
+      "resistance": 0.7
+    },
+    "body": {
+      "life": 1.1,
+      "energy shield": 1.1,
+      "defences": 0.9,
+      "resistance": 0.7,
+      "speed": 0.3
+    },
+    "belt": {
+      "life": 1.1,
+      "resistance": 0.8
+    },
+    "ring": {
+      "resistance": 0.8,
+      "damage": 0.9,
+      "speed": 0.9,
+      "attribute": 0.4
+    },
+    "amulet": {
+      "gem": 1.5,
+      "critical": 1,
+      "life": 0.9
+    },
+    "shield": {
+      "defences": 0.9,
+      "life": 1,
+      "resistance": 0.7
+    },
+    "focus": {
+      "gem": 1.3,
+      "caster": 1,
+      "energy shield": 1
+    },
+    "quiver": {
+      "damage": 1,
+      "critical": 0.9,
+      "speed": 1,
+      "gem": 1.3
+    },
+    "weapon-martial": {
+      "physical": 1.3,
+      "damage": 1.1,
+      "speed": 1.2,
+      "critical": 1.1,
+      "gem": 1.4,
+      "life": 0.2,
+      "resistance": 0.1,
+      "defences": 0.1
+    },
+    "weapon-caster": {
+      "caster": 1.2,
+      "gem": 1.6,
+      "damage": 1,
+      "critical": 0.9,
+      "speed": 1,
+      "life": 0.2,
+      "resistance": 0.1,
+      "defences": 0.1
+    }
+  },
+  "openAffixPoints": 0.5,
+  "openAffixMinItemLevel": 75,
+  "lowItemLevelAffixFactor": 0.3,
+  "maxAffixesPerType": 3,
+  "combos": [
+    {
+      "id": "life-res",
+      "slots": [
+        "helmet",
+        "body",
+        "gloves",
+        "boots",
+        "belt",
+        "shield",
+        "ring",
+        "amulet"
+      ],
+      "tags": {
+        "life": 1,
+        "resistance": 2
+      },
+      "bonus": 2
+    },
+    {
+      "id": "es-res",
+      "slots": [
+        "helmet",
+        "body",
+        "gloves",
+        "boots",
+        "shield",
+        "focus",
+        "amulet"
+      ],
+      "tags": {
+        "energy shield": 1,
+        "resistance": 2
+      },
+      "bonus": 2
+    },
+    {
+      "id": "boots-speed-life-res",
+      "slots": [
+        "boots"
+      ],
+      "tags": {
+        "speed": 1,
+        "life": 1,
+        "resistance": 1
+      },
+      "bonus": 2
+    },
+    {
+      "id": "martial-phys-speed",
+      "slots": [
+        "weapon-martial"
+      ],
+      "tags": {
+        "physical": 1,
+        "speed": 1
+      },
+      "bonus": 2
+    },
+    {
+      "id": "caster-gem-damage",
+      "slots": [
+        "weapon-caster",
+        "focus"
+      ],
+      "tags": {
+        "gem": 1,
+        "caster": 1
+      },
+      "bonus": 2
+    },
+    {
+      "id": "double-crit",
+      "slots": [
+        "weapon-martial",
+        "weapon-caster",
+        "quiver",
+        "amulet"
+      ],
+      "tags": {
+        "critical": 2
+      },
+      "bonus": 1.5
+    }
+  ],
+  "comboMaxTier": 3,
+  "verdict": {
+    "checkAt": 4,
+    "promisingAt": 8
+  }
+}

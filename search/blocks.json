@@ -1,0 +1,41 @@
+{
+  "note": "Blocos do gerador de busca do jogo. Os textos saem dos dados do EE2 no idioma do jogo, por 'ref' (stat em inglês) ou 'label' (chave de CLIENT_STRINGS). maxLength: limite da caixa de busca do jogo; ajuste aqui se a GGG mudar.",
+  "maxLength": 250,
+  "waystone": {
+    "baseName": "Waystone (Tier #)",
+    "properties": [
+      { "id": "itemRarity", "label": "WAYSTONE_RARITY", "min": 50 },
+      { "id": "packSize", "label": "WAYSTONE_PACK_SIZE", "min": 20 },
+      { "id": "dropChance", "label": "WAYSTONE_DROP_CHANCE", "min": 50 },
+      { "id": "monsterRarity", "label": "WAYSTONE_MONSTER_RARITY", "min": 20 },
+      { "id": "effectiveness", "label": "WAYSTONE_EFFECTIVENESS", "min": 20 }
+    ],
+    "otherLabels": [
+      "WAYSTONE_TIER",
+      "WAYSTONE_REVIVES",
+      "WAYSTONE_MAGIC_MONSTERS",
+      "WAYSTONE_RARE_MONSTERS"
+    ]
+  },
+  "vendor": [
+    { "id": "movement", "ref": "#% increased Movement Speed", "min": 20 },
+    { "id": "life", "ref": "# to maximum Life", "min": 60 },
+    { "id": "mana", "ref": "# to maximum Mana", "min": 40 },
+    { "id": "es", "ref": "# to maximum Energy Shield", "min": 30 },
+    { "id": "fireRes", "ref": "#% to Fire Resistance", "min": 25 },
+    { "id": "coldRes", "ref": "#% to Cold Resistance", "min": 25 },
+    { "id": "lightningRes", "ref": "#% to Lightning Resistance", "min": 25 },
+    { "id": "chaosRes", "ref": "#% to Chaos Resistance", "min": 15 },
+    { "id": "allRes", "ref": "#% to all Elemental Resistances", "min": 10 },
+    { "id": "spirit", "ref": "# to Spirit", "min": 30 },
+    { "id": "spellLevels", "ref": "# to Level of all Spell Skills", "min": 1 },
+    { "id": "projectileLevels", "ref": "# to Level of all Projectile Skills", "min": 1 },
+    { "id": "meleeLevels", "ref": "# to Level of all Melee Skills", "min": 1 },
+    { "id": "minionLevels", "ref": "# to Level of all Minion Skills", "min": 1 },
+    { "id": "physical", "ref": "#% increased Physical Damage", "min": 100 },
+    { "id": "spellDamage", "ref": "#% increased Spell Damage", "min": 50 },
+    { "id": "attackSpeed", "ref": "#% increased Attack Speed", "min": 10 },
+    { "id": "castSpeed", "ref": "#% increased Cast Speed", "min": 15 },
+    { "id": "rarity", "ref": "#% increased Rarity of Items found", "min": 15 }
+  ]
+}

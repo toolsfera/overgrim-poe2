@@ -1,0 +1,201 @@
+{
+ "note": "Tradução à mão dos textos de omens.json. Cada entrada guarda o texto em inglês que traduz: se o patch mudar o texto, o app volta ao inglês até a tradução ser revista.",
+ "omens": {
+  "Expedition2LogbookSpecial": {
+   "en": "While this item is active in your inventory your next Logbook adds special modifiers to revealed Grand Expedition areas",
+   "pt": "O próximo Diário da Expedição adiciona modificadores especiais às áreas de Grande Expedição reveladas."
+  },
+  "Expedition2LogbookMedved": {
+   "en": "While this item is active in your inventory your next Logbook guarantees a Medved encounter in the revealed Biome",
+   "pt": "O próximo Diário da Expedição garante um encontro com Medved no bioma revelado."
+  },
+  "Expedition2LogbookOlroth": {
+   "en": "While this item is active in your inventory your next Logbook guarantees an Olroth encounter in the revealed Biome",
+   "pt": "O próximo Diário da Expedição garante um encontro com Olroth no bioma revelado."
+  },
+  "OmenOnAbyssRerollOptions": {
+   "en": "While this item is active in your inventory the next time you reveal Desecrated modifiers you can reroll the options once",
+   "pt": "Na próxima vez que revelar modificadores profanados, você pode sortear as opções de novo uma vez."
+  },
+  "OmenOnDeathPreventExpLoss": {
+   "en": "While this item is active in your inventory prevent 75% of Experience loss when you die",
+   "pt": "Evita 75% da perda de experiência quando você morre."
+  },
+  "OmenShrineAdditionalEffect": {
+   "en": "While this item is active in your inventory the next Shrine you click on will grant an additional Effect",
+   "pt": "O próximo altar em que você clicar concede um efeito adicional."
+  },
+  "OmenSellVendorRandomise": {
+   "en": "While this item is active in your inventory your next sold item's Gold value will be incorrectly assessed by the Vendor",
+   "pt": "O vendedor avalia errado o valor em ouro do próximo item que você vender."
+  },
+  "OmenOnExaltConsumeQuality": {
+   "en": "While this item is active in your inventory your next Exalted Orb will consume all Catalyst Quality to increase the chance of the corresponding type of Modifier",
+   "pt": "O próximo Orbe Exaltado consome toda a qualidade de catalisador para aumentar a chance do tipo de modificador correspondente."
+  },
+  "OmenOnChanceNotDestroy": {
+   "en": "While this item is active in your inventory your next Orb of Chance will not destroy the Item",
+   "pt": "O próximo Orbe da Chance não destrói o item."
+  },
+  "OmenOnChaosMapMonsterEffectiveness": {
+   "en": "While this item is active in your inventory your next Chaos Orb will replace all Modifiers on a Waystone with Modifiers that do not grant Monster Effectiveness",
+   "pt": "O próximo Orbe do Caos troca todos os modificadores de uma pedra-guia por modificadores que não dão efetividade de monstros."
+  },
+  "OmenOnChaosMapMonsterRarity": {
+   "en": "While this item is active in your inventory your next Chaos Orb will replace all Modifiers on a Waystone with Modifiers that do not grant Monster Rarity",
+   "pt": "O próximo Orbe do Caos troca todos os modificadores de uma pedra-guia por modificadores que não dão raridade de monstros."
+  },
+  "OmenOnChaosMapPackSize": {
+   "en": "While this item is active in your inventory your next Chaos Orb will replace all Modifiers on a Waystone with Modifiers that do not grant Pack Size",
+   "pt": "O próximo Orbe do Caos troca todos os modificadores de uma pedra-guia por modificadores que não dão tamanho de grupo."
+  },
+  "OmenOnChaosMapItemRarity": {
+   "en": "While this item is active in your inventory your next Chaos Orb will replace all Modifiers on a Waystone with Modifiers that do not grant Item Rarity",
+   "pt": "O próximo Orbe do Caos troca todos os modificadores de uma pedra-guia por modificadores que não dão raridade de itens."
+  },
+  "OmenOnVaalRemoveDoNothingOutcome": {
+   "en": "While this item is active in your inventory your next Vaal Orb will always result in change",
+   "pt": "O próximo Orbe Vaal sempre muda o item."
+  },
+  "OmenOnAlchemyMaximumSuffixes": {
+   "en": "While this item is active in your inventory your next Orb of Alchemy will result in the maximum number of suffix modifiers",
+   "pt": "O próximo Orbe da Alquimia gera o número máximo de sufixos."
+  },
+  "OmenOnAnnulRemoveSuffixes": {
+   "en": "While this item is active in your inventory your next Orb of Annulment will remove only suffix modifiers",
+   "pt": "O próximo Orbe da Anulação remove só sufixos."
+  },
+  "OmenOnRegalSuffix": {
+   "en": "While this item is active in your inventory your next Regal Orb will add only suffix modifiers",
+   "pt": "O próximo Orbe Real adiciona só sufixos."
+  },
+  "OmenOnPerfectEssenceSuffix": {
+   "en": "While this item is active in your inventory your next Alloy, Perfect or Corrupted Essence will remove only Suffix modifiers",
+   "pt": "A próxima liga, essência perfeita ou essência corrompida remove só sufixos."
+  },
+  "OmenOnChaosSuffix": {
+   "en": "While this item is active in your inventory your next Chaos Orb will remove only suffix modifiers",
+   "pt": "O próximo Orbe do Caos remove só sufixos."
+  },
+  "OmenOnExaltAddSuffixes": {
+   "en": "While this item is active in your inventory your next Exalted Orb will add only suffix modifiers",
+   "pt": "O próximo Orbe Exaltado adiciona só sufixos."
+  },
+  "OmenOnAbyssAddSuffixes": {
+   "en": "While this item is active in your inventory your next Desecration attempt will add only suffix modifiers",
+   "pt": "A próxima profanação adiciona só sufixos."
+  },
+  "OmenGambleNoGoldCost": {
+   "en": "While this item is active in your inventory your next Gamble purchase will have a 50% chance of costing no Gold and not consuming this Omen",
+   "pt": "A próxima compra na aposta tem 50% de chance de não custar ouro e não consumir este presságio."
+  },
+  "OmenOnAnnulRemoveTwoMods": {
+   "en": "While this item is active in your inventory your next Orb of Annulment will remove two modifiers",
+   "pt": "O próximo Orbe da Anulação remove dois modificadores."
+  },
+  "OmenOnExaltAddTwoMods": {
+   "en": "While this item is active in your inventory your next Exalted Orb will add two random modifiers",
+   "pt": "O próximo Orbe Exaltado adiciona dois modificadores aleatórios."
+  },
+  "OmenOnRegalAddExistingModType": {
+   "en": "While this item is active in your inventory your next Regal Orb will add a Modifier of the same type as an existing Modifier on the Item",
+   "pt": "O próximo Orbe Real adiciona um modificador do mesmo tipo de um que o item já tem."
+  },
+  "OmenOnExaltAddExistingModType": {
+   "en": "While this item is active in your inventory your next Exalted Orb will add a Modifier of the same type as an existing Modifier on the Item",
+   "pt": "O próximo Orbe Exaltado adiciona um modificador do mesmo tipo de um que o item já tem."
+  },
+  "OmenOnAnnulRemoveAbyssMod": {
+   "en": "While this item is active in your inventory your next Orb of Annulment will remove only Desecrated modifiers",
+   "pt": "O próximo Orbe da Anulação remove só modificadores profanados."
+  },
+  "OmenOnAbyssVeilAllAndCorrupt": {
+   "en": "While this item is active in your inventory your next Desecration attempt will replace all modifiers on the item creating an item with up to 6 Unrevealed modifiers and Corrupting the item",
+   "pt": "A próxima profanação troca todos os modificadores do item, deixando até 6 modificadores ocultos, e corrompe o item."
+  },
+  "OmenOnLowLifeRecoverCharges": {
+   "en": "While this item is active in your inventory fully recover your flask and charm charges when you reach Low Life",
+   "pt": "Recupera todas as cargas de frascos e patuás quando você fica com vida baixa."
+  },
+  "OmenRogueExileSummonsPartyMember": {
+   "en": "While this item is active in your inventory the next Rogue Exile you encounter will summon an ally",
+   "pt": "O próximo Exilado Renegado que você encontrar invoca um aliado."
+  },
+  "OmenOnLowLifeFullyHeal": {
+   "en": "While this item is active in your inventory fully recover your Life, Mana and Energy Shield when you reach Low Life",
+   "pt": "Recupera toda a vida, mana e escudo de energia quando você fica com vida baixa."
+  },
+  "OmenOnDivineSanctify": {
+   "en": "While this item is active in your inventory your next Divine Orb used on a Rare item will Sanctify it",
+   "pt": "O próximo Orbe Divino usado num item raro o santifica."
+  },
+  "OmenStrongboxOpenableAgain": {
+   "en": "While this item is active in your inventory the next Strongbox you click on will be reopenable",
+   "pt": "A próxima caixa-forte em que você clicar pode ser aberta de novo."
+  },
+  "OmenOnAlchemyMaximumPrefixes": {
+   "en": "While this item is active in your inventory your next Orb of Alchemy will result in the maximum number of prefix modifiers",
+   "pt": "O próximo Orbe da Alquimia gera o número máximo de prefixos."
+  },
+  "OmenOnAnnulRemovePrefixes": {
+   "en": "While this item is active in your inventory your next Orb of Annulment will remove only prefix modifiers",
+   "pt": "O próximo Orbe da Anulação remove só prefixos."
+  },
+  "OmenOnRegalPrefix": {
+   "en": "While this item is active in your inventory your next Regal Orb will add only prefix modifiers",
+   "pt": "O próximo Orbe Real adiciona só prefixos."
+  },
+  "OmenOnPerfectEssencePrefix": {
+   "en": "While this item is active in your inventory your next Alloy, Perfect or Corrupted Essence will remove only Prefix modifiers",
+   "pt": "A próxima liga, essência perfeita ou essência corrompida remove só prefixos."
+  },
+  "OmenOnChaosPrefix": {
+   "en": "While this item is active in your inventory your next Chaos Orb will remove only prefix modifiers",
+   "pt": "O próximo Orbe do Caos remove só prefixos."
+  },
+  "OmenOnExaltAddPrefixes": {
+   "en": "While this item is active in your inventory your next Exalted Orb will add only prefix modifiers",
+   "pt": "O próximo Orbe Exaltado adiciona só prefixos."
+  },
+  "OmenOnAbyssAddPrefixes": {
+   "en": "While this item is active in your inventory your next Desecration attempt will add only prefix modifiers",
+   "pt": "A próxima profanação adiciona só prefixos."
+  },
+  "OmenOnChanceAncientOrb": {
+   "en": "While this item is active in your inventory your next Orb of Chance will upgrade the Item to a random Unique of the same Item Class",
+   "pt": "O próximo Orbe da Chance transforma o item num único aleatório da mesma classe de item."
+  },
+  "OmenOnAbyssGuarenteeLichTypeMod3": {
+   "en": "While this item is active in your inventory your next Weapon or Jewellery Desecration attempt will guarantee a random Kurgal modifier",
+   "pt": "A próxima profanação em arma ou acessório garante um modificador aleatório de Kurgal."
+  },
+  "OmenOnDivineRerollImplicits": {
+   "en": "While this item is active in your inventory your next Divine Orb will only reroll Implicit Modifiers",
+   "pt": "O próximo Orbe Divino sorteia de novo só os modificadores implícitos."
+  },
+  "OmenTormentedMonsterReleased": {
+   "en": "While this item is active in your inventory the next Possessed monster you kill will Release and manifest all Azmeri Spirits",
+   "pt": "O próximo monstro possuído que você matar liberta e manifesta todos os Espíritos Azmeri."
+  },
+  "OmenOnAbyssGuarenteeLichTypeMod2": {
+   "en": "While this item is active in your inventory your next Weapon or Jewellery Desecration attempt will guarantee a random Amanamu modifier",
+   "pt": "A próxima profanação em arma ou acessório garante um modificador aleatório de Amanamu."
+  },
+  "OmenOnAbyssGuarenteeLichTypeMod1": {
+   "en": "While this item is active in your inventory your next Weapon or Jewellery Desecration attempt will guarantee a random Ulaman modifier",
+   "pt": "A próxima profanação em arma ou acessório garante um modificador aleatório de Ulaman."
+  },
+  "OmenOnChaosLowestLevelMod": {
+   "en": "While this item is active in your inventory your next Chaos Orb will remove the lowest level modifier",
+   "pt": "O próximo Orbe do Caos remove o modificador de menor nível."
+  },
+  "Expedition2LogbookUhtred": {
+   "en": "While this item is active in your inventory your next Logbook guarantees an Uhtred encounter in the revealed Biome",
+   "pt": "O próximo Diário da Expedição garante um encontro com Uhtred no bioma revelado."
+  },
+  "Expedition2LogbookVorana": {
+   "en": "While this item is active in your inventory your next Logbook guarantees a Vorana encounter in the revealed Biome",
+   "pt": "O próximo Diário da Expedição garante um encontro com Vorana no bioma revelado."
+  }
+ }
+}

@@ -1,0 +1,1152 @@
+{
+ "patch": "1.0.1",
+ "reviewedAt": "2026-12-24",
+ "sources": [
+  "repoe",
+  "poe2db",
+  "mythras"
+ ],
+ "objectives": [
+  {
+   "id": "refuge",
+   "group": "path",
+   "name": {
+    "en": "Legacy of the Precursors",
+    "pt": "Legado dos Precursores"
+   },
+   "do": {
+    "en": "Travel to the *Ziggurat Refuge* on the world map and talk to Doryani. He gives a Book of Specialisation and the first waystone.",
+    "pt": "Viaje pelo mapa-múndi ao *Refúgio Zigurate* e fale com Doryani. Ele dá um Livro de Especialização e a primeira pedra-guia."
+   },
+   "art": "tablet",
+   "gives": {
+    "en": "+2 Weapon Set points",
+    "pt": "+2 pontos de conjunto de armas"
+   },
+   "seen": [
+    "g_endgame_town"
+   ]
+  },
+  {
+   "id": "tower",
+   "group": "path",
+   "name": {
+    "en": "Precursor Towers",
+    "pt": "Torres Precursoras"
+   },
+   "do": {
+    "en": "Beat the boss of a *Precursor Tower* and activate the beacon at the end. It reveals a large area of the Atlas.",
+    "pt": "Vença o chefe de uma *Torre Precursora* e ative o farol no fim. Ela revela uma área grande do Atlas."
+   },
+   "art": "tower",
+   "items": [
+    "Irradiated Tablet"
+   ],
+   "seen": [
+    "mapprecursortower",
+    "maplosttowers"
+   ]
+  },
+  {
+   "id": "foe",
+   "group": "path",
+   "name": {
+    "en": "Powerful Foe",
+    "pt": "Inimigo Poderoso"
+   },
+   "do": {
+    "en": "Beat a *Powerful Map Boss*, marked on the Atlas. Only they drop waystones of a higher tier than the map.",
+    "pt": "Vença um *Chefe de Mapa Poderoso*, marcado no Atlas. Só ele larga pedra-guia de nível maior que a do mapa."
+   },
+   "art": "powerful",
+   "gives": {
+    "en": "Higher tier waystones",
+    "pt": "Pedra-guia de nível maior"
+   }
+  },
+  {
+   "id": "fortress",
+   "group": "path",
+   "name": {
+    "en": "Cataclysm's Wake",
+    "pt": "Despertar do Cataclismo"
+   },
+   "do": {
+    "en": "Complete the *Fortress* maps that have an icon. Most Atlas points come from here.",
+    "pt": "Complete os mapas da *Fortaleza* que têm ícone. É daqui que sai a maior parte dos pontos do Atlas."
+   },
+   "art": "citadel",
+   "gives": {
+    "en": "5 Atlas points per Crystalline Core",
+    "pt": "5 pontos do Atlas por Núcleo Cristalino"
+   },
+   "seen": [
+    "mapfortress"
+   ]
+  },
+  {
+   "id": "monolith",
+   "group": "path",
+   "name": {
+    "en": "The Burning Monolith",
+    "pt": "O Monólito Ardente"
+   },
+   "do": {
+    "en": "Collect the three fragments in the Fortress and beat *The Arbiter of Ash*.",
+    "pt": "Junte os três fragmentos na Fortaleza e vença *O Árbitro das Cinzas*."
+   },
+   "art": "arbiter-ash",
+   "gives": {
+    "en": "Atlas points",
+    "pt": "Pontos do Atlas"
+   },
+   "seen": [
+    "mapuberboss_monolith"
+   ],
+   "boss": "arbiter-ash"
+  },
+  {
+   "id": "origin",
+   "group": "path",
+   "name": {
+    "en": "The Origin Tower",
+    "pt": "A Torre da Origem"
+   },
+   "do": {
+    "en": "Build the Origin Core and beat *The Arbiter of Divinity*.",
+    "pt": "Monte o Núcleo de Origem e vença *O Árbitro da Divindade*."
+   },
+   "art": "arbiter-divinity",
+   "gives": {
+    "en": "Atlas points",
+    "pt": "Pontos do Atlas"
+   },
+   "seen": [
+    "mapuberboss_divinity"
+   ],
+   "boss": "arbiter-divinity"
+  },
+  {
+   "id": "boon-olroth",
+   "group": "permanent",
+   "name": {
+    "en": "Olroth's Boon",
+    "pt": "Dádiva de Olroth"
+   },
+   "do": {
+    "en": "Beat Olroth in a *Grand Expedition* and right-click the Boon to use it.",
+    "pt": "Vença Olroth numa *Grande Expedição* e clique com o botão direito na Dádiva para usar."
+   },
+   "art": "expedition",
+   "gives": {
+    "en": "+1 Weapon Set point",
+    "pt": "+1 ponto de conjunto de armas"
+   }
+  },
+  {
+   "id": "boon-vorana",
+   "group": "permanent",
+   "name": {
+    "en": "Vorana's Boon",
+    "pt": "Dádiva de Vorana"
+   },
+   "do": {
+    "en": "Beat Vorana in a *Grand Expedition* and right-click the Boon to use it.",
+    "pt": "Vença Vorana numa *Grande Expedição* e clique com o botão direito na Dádiva para usar."
+   },
+   "art": "expedition",
+   "gives": {
+    "en": "+5% to all Elemental Resistances",
+    "pt": "+5% a todas as resistências elementais"
+   }
+  },
+  {
+   "id": "boon-uhtred",
+   "group": "permanent",
+   "name": {
+    "en": "Uhtred's Boon",
+    "pt": "Dádiva de Uhtred"
+   },
+   "do": {
+    "en": "Beat Uhtred in a *Grand Expedition* and right-click the Boon to use it.",
+    "pt": "Vença Uhtred numa *Grande Expedição* e clique com o botão direito na Dádiva para usar."
+   },
+   "art": "expedition",
+   "gives": {
+    "en": "+10 to Spirit",
+    "pt": "+10 de espírito"
+   }
+  },
+  {
+   "id": "boon-medved",
+   "group": "permanent",
+   "name": {
+    "en": "Medved's Boon",
+    "pt": "Dádiva de Medved"
+   },
+   "do": {
+    "en": "Beat Medved in a *Grand Expedition* and right-click the Boon to use it.",
+    "pt": "Vença Medved numa *Grande Expedição* e clique com o botão direito na Dádiva para usar."
+   },
+   "art": "expedition",
+   "gives": {
+    "en": "5% increased maximum Life and Mana",
+    "pt": "+5% de vida e mana máximos"
+   }
+  },
+  {
+   "id": "flame",
+   "group": "leagues",
+   "name": {
+    "en": "Keepers of the Flame",
+    "pt": "Protetores da Chama"
+   },
+   "do": {
+    "en": "Talk to Ailith at the *Monastery of the Keepers*.",
+    "pt": "Fale com Ailith no *Monastério dos Protetores*."
+   },
+   "art": "breach",
+   "items": [
+    "Breach Tablet",
+    "Breachstone"
+   ],
+   "seen": [
+    "chayulaleague"
+   ],
+   "boss": "xesht",
+   "mechanic": "breach"
+  },
+  {
+   "id": "reflection",
+   "group": "leagues",
+   "name": {
+    "en": "Strange Reflection",
+    "pt": "Reflexo Estranho"
+   },
+   "do": {
+    "en": "Walk through a Delirium Mirror and follow the quest to the *Withered Willow*.",
+    "pt": "Atravesse um Espelho de Delírio e siga a missão até o *Salgueiro Murcho*."
+   },
+   "art": "delirium",
+   "items": [
+    "Delirium Tablet",
+    "Simulacrum Splinter"
+   ],
+   "seen": [
+    "mapuberboss_delirium"
+   ],
+   "boss": "raven",
+   "mechanic": "delirium"
+  },
+  {
+   "id": "maji",
+   "group": "leagues",
+   "name": {
+    "en": "Legacy of the Maji",
+    "pt": "Legado dos Maji"
+   },
+   "do": {
+    "en": "Talk to Aoife in *Caer Tarth*.",
+    "pt": "Fale com Aoife em *Caer Tarth*."
+   },
+   "art": "ritual",
+   "items": [
+    "An Audience with the King"
+   ],
+   "seen": [
+    "mapuberboss_ritual"
+   ],
+   "boss": "bodach",
+   "mechanic": "ritual"
+  },
+  {
+   "id": "grand-expedition",
+   "group": "leagues",
+   "name": {
+    "en": "The Grand Expedition",
+    "pt": "A Grande Expedição"
+   },
+   "do": {
+    "en": "Go back to the *Ziggurat Refuge* and use the logbooks to open islands in the ocean. The four Boons come from here.",
+    "pt": "Volte ao *Refúgio Zigurate* e use os diários para abrir ilhas no oceano. As quatro Dádivas saem daqui."
+   },
+   "art": "expedition",
+   "items": [
+    "The Triskelion Reforged"
+   ],
+   "seen": [
+    "mapuberboss_fallenstar"
+   ],
+   "boss": "aberration",
+   "mechanic": "expedition"
+  },
+  {
+   "id": "abyssal-power",
+   "group": "leagues",
+   "name": {
+    "en": "Abyssal Power",
+    "pt": "Poder Abissal"
+   },
+   "do": {
+    "en": "Talk to the Lurking Creature at the *Well of Souls*.",
+    "pt": "Fale com a Criatura à Espreita no *Poço das Almas*."
+   },
+   "art": "abyss",
+   "items": [
+    "Kulemak's Invitation"
+   ],
+   "seen": [
+    "abyss_pinnacle"
+   ],
+   "boss": "kulemak",
+   "mechanic": "abyss"
+  },
+  {
+   "id": "silas",
+   "group": "leagues",
+   "name": {
+    "en": "The Sovereign of Silas",
+    "pt": "O Soberano de Silas"
+   },
+   "do": {
+    "en": "Talk to Varric and claim *The Last Bastion*, east of the Refuge.",
+    "pt": "Fale com Varric e tome *O Último Bastião*, a leste do Refúgio."
+   },
+   "art": "conquerors",
+   "items": [
+    "Sovereign Iron",
+    "Undying Hide",
+    "Eternal Gold"
+   ],
+   "seen": [
+    "conquerors_castle_unclaimed"
+   ],
+   "boss": "sevira",
+   "mechanic": "conquerors"
+  },
+  {
+   "id": "doryani",
+   "group": "masters",
+   "name": {
+    "en": "Doryani's Science",
+    "pt": "Ciência de Doryani"
+   },
+   "do": {
+    "en": "Travel to the *Corrupted Nexus* and beat the boss guarding it.",
+    "pt": "Vá ao *Nexus Corrompido* e vença o chefe que o guarda."
+   },
+   "art": "nexus",
+   "gives": {
+    "en": "Quests and bonuses from an Atlas master",
+    "pt": "Missões e bônus de um mestre do Atlas"
+   }
+  },
+  {
+   "id": "jado",
+   "group": "masters",
+   "name": {
+    "en": "Jado's Spycraft",
+    "pt": "Espionagem de Jado"
+   },
+   "do": {
+    "en": "Investigate the *Sealed Vault*. It asks for a tier 6 waystone or higher, and dying ends the map.",
+    "pt": "Investigue o *Cofre Selado*. Pede pedra-guia de nível 6 ou mais, e morrer encerra o mapa."
+   },
+   "art": "strongbox",
+   "gives": {
+    "en": "Quests and bonuses from an Atlas master",
+    "pt": "Missões e bônus de um mestre do Atlas"
+   },
+   "seen": [
+    "mapvaalvault"
+   ]
+  },
+  {
+   "id": "hilda",
+   "group": "masters",
+   "name": {
+    "en": "Hilda's Hunting",
+    "pt": "Caça de Hilda"
+   },
+   "do": {
+    "en": "Reach *Hilda's Campsite* on the Atlas.",
+    "pt": "Chegue ao *Acampamento de Hilda*, no Atlas."
+   },
+   "art": "exile",
+   "gives": {
+    "en": "Quests and bonuses from an Atlas master",
+    "pt": "Missões e bônus de um mestre do Atlas"
+   },
+   "seen": [
+    "map_hildacampsite"
+   ]
+  }
+ ],
+ "bosses": [
+  {
+   "id": "arbiter-ash",
+   "name": {
+    "en": "The Arbiter of Ash",
+    "pt": "O Árbitro das Cinzas"
+   },
+   "arena": {
+    "en": "The Burning Monolith",
+    "pt": "O Monólito Ardente"
+   },
+   "areas": [
+    "mapuberboss_monolith"
+   ],
+   "steps": [
+    {
+     "en": "Complete a *Precursor Tower*. It reveals the Fortress on the Atlas.",
+     "pt": "Conclua uma *Torre Precursora*. Ela revela a Fortaleza no Atlas."
+    },
+    {
+     "en": "In the *Ancient Gateway*, pull the levers, reach the central platform and talk to Doryani.",
+     "pt": "No *Portal Antigo*, puxe as alavancas, chegue à plataforma central e fale com Doryani."
+    },
+    {
+     "en": "Beat the bosses of the *Western Gateway* and the *Eastern Gateway*.",
+     "pt": "Vença os chefes do *Portal Ocidental* e do *Portal Oriental*."
+    },
+    {
+     "en": "Beat Geonor in the *Western Enigma Chamber* and Doryani in the *Eastern Enigma Chamber*. Both ask for a tier 10 waystone or higher.",
+     "pt": "Vença Geonor na *Câmara Enigma Ocidental* e Doryani na *Câmara Enigma Oriental*. As duas pedem pedra-guia de nível 10 ou mais."
+    },
+    {
+     "en": "Go back to the Monolith with one fragment of each kind and open the door.",
+     "pt": "Volte ao Monólito com um fragmento de cada tipo e abra a porta."
+    }
+   ],
+   "keys": [
+    {
+     "item": "Ancient Crisis Fragment",
+     "count": 1
+    },
+    {
+     "item": "Faded Crisis Fragment",
+     "count": 1
+    },
+    {
+     "item": "Weathered Crisis Fragment",
+     "count": 1
+    }
+   ],
+   "repeat": {
+    "en": "Beat one citadel of each kind: *Iron* in Ezomyte cities, *Copper* in Faridun cities and *Stone* in Vaal cities. They all ask for a tier 15 waystone or higher.",
+    "pt": "Vença uma cidadela de cada tipo: *Ferro* em cidade ezomyta, *Cobre* em cidade faridun e *Pedra* em cidade vaal. Todas pedem pedra-guia de nível 15 ou mais."
+   },
+   "uniques": [
+    "Morior Invictus",
+    "Solus Ipse",
+    "Sine Aequo",
+    "Ab Aeterno",
+    "Sacred Flame",
+    "Prism of Belief"
+   ],
+   "level": 74,
+   "atlas": {
+    "en": "Atlas points on every kill",
+    "pt": "Pontos do Atlas a cada vitória"
+   }
+  },
+  {
+   "id": "arbiter-divinity",
+   "name": {
+    "en": "The Arbiter of Divinity",
+    "pt": "O Árbitro da Divindade"
+   },
+   "arena": {
+    "en": "The Origin Tower",
+    "pt": "A Torre da Origem"
+   },
+   "areas": [
+    "mapuberboss_divinity"
+   ],
+   "steps": [
+    {
+     "en": "Beat The Arbiter of Ash and explore the *Origin Tower*.",
+     "pt": "Vença O Árbitro das Cinzas e explore a *Torre da Origem*."
+    },
+    {
+     "en": "In *The Patriarch Halls*, beat Phyx and take the [[Origin Spark]]. It asks for a tier 15 waystone or higher.",
+     "pt": "Em *Os Salões Patriarcais*, vença Phyx e pegue a [[Origin Spark]]. Pede pedra-guia de nível 15 ou mais."
+    },
+    {
+     "en": "In *The Matriarch Halls*, beat Phya and take the [[Origin Cradle]]. It also asks for tier 15 or higher.",
+     "pt": "Em *Os Salões Matriarcais*, vença Phya e pegue o [[Origin Cradle]]. Também pede nível 15 ou mais."
+    },
+    {
+     "en": "Combine both inside the tower. They become the [[Origin Core]].",
+     "pt": "Junte os dois dentro da torre. Eles viram o [[Origin Core]]."
+    },
+    {
+     "en": "Bring the Core to the top of the tower.",
+     "pt": "Leve o Núcleo ao topo da torre."
+    }
+   ],
+   "keys": [
+    {
+     "item": "Origin Core",
+     "count": 1
+    }
+   ],
+   "repeat": {
+    "en": "Combine another [[Origin Spark]] and [[Origin Cradle]], from the Halls or bought.",
+    "pt": "Junte outra [[Origin Spark]] e outro [[Origin Cradle]], dos Salões ou comprados."
+   },
+   "uniques": [
+    "The Ordained",
+    "Decree of Acuity",
+    "Decree of Flight",
+    "Decree of Loyalty",
+    "Opportunity"
+   ],
+   "level": 79,
+   "atlas": {
+    "en": "Atlas points on every kill",
+    "pt": "Pontos do Atlas a cada vitória"
+   },
+   "note": {
+    "en": "Dying in either of the two Halls ends the map.",
+    "pt": "Morrer em qualquer um dos dois Salões encerra o mapa."
+   }
+  },
+  {
+   "id": "xesht",
+   "name": {
+    "en": "Xesht, We That Are One",
+    "pt": "Xesht, Somos Um"
+   },
+   "arena": {
+    "en": "Twisted Domain",
+    "pt": "Domínio Distorcido"
+   },
+   "areas": [
+    "breachdomain_01"
+   ],
+   "steps": [
+    {
+     "en": "Complete Breaches and collect [[Breach Splinter]].",
+     "pt": "Complete Fendas e junte [[Breach Splinter]]."
+    },
+    {
+     "en": "A full stack becomes a Wombgift. At the *Genesis Tree* it turns into a [[Breachstone]].",
+     "pt": "A pilha cheia vira uma Dádiva do Ventre. Na *Árvore de Gênese*, ela vira uma [[Breachstone]]."
+    },
+    {
+     "en": "Use the Breachstone to reveal a Breach domain on the Atlas.",
+     "pt": "Use a Pedra de Fenda para revelar um domínio da Fenda no Atlas."
+    },
+    {
+     "en": "In that domain's *Hive Fortress*, beat Tul and Esh and take the [[Breachlord Sac]]. It asks for a tier 6 waystone or higher.",
+     "pt": "Na *Fortaleza da Colmeia* desse domínio, vença Tul e Esh e pegue a [[Breachlord Sac]]. Pede pedra-guia de nível 6 ou mais."
+    },
+    {
+     "en": "Hand the Sac over at the *Monastery of the Keepers*.",
+     "pt": "Entregue a Bolsa no *Monastério dos Protetores*."
+    }
+   ],
+   "keys": [
+    {
+     "item": "Breachlord Sac",
+     "count": 1
+    }
+   ],
+   "repeat": {
+    "en": "Another Sac, from Tul and Esh or bought.",
+    "pt": "Outra Bolsa, de Tul e Esh ou comprada."
+   },
+   "uniques": [
+    "Hand of Wisdom and Action",
+    "Beyond Reach",
+    "Choir of the Storm",
+    "Controlled Metamorphosis",
+    "Skin of the Loyal",
+    "The Pandemonius",
+    "Xoph's Blood"
+   ],
+   "level": 79,
+   "mechanic": "breach",
+   "atlas": {
+    "en": "3 points for the mechanic's tree",
+    "pt": "3 pontos na árvore da mecânica"
+   }
+  },
+  {
+   "id": "raven",
+   "name": {
+    "en": "The Raven Trickster",
+    "pt": "O Corvo Trapaceiro"
+   },
+   "arena": {
+    "en": "The Withered Willow",
+    "pt": "O Salgueiro Murcho"
+   },
+   "areas": [
+    "mapuberboss_delirium"
+   ],
+   "steps": [
+    {
+     "en": "Walk through Delirium Mirrors and follow the *Strange Reflection* quest.",
+     "pt": "Atravesse Espelhos de Delírio e siga a missão *Reflexo Estranho*."
+    },
+    {
+     "en": "Beating map bosses can create a *Grand Mirror* on a nearby map. It duplicates the boss: beat both.",
+     "pt": "Vencer chefes de mapa pode criar um *Espelho Imponente* num mapa próximo. Ele duplica o chefe: vença os dois."
+    },
+    {
+     "en": "Fog spreads over nearby maps. Complete those maps until Deliriousness reaches 100%.",
+     "pt": "A névoa se espalha pelos mapas vizinhos. Complete esses mapas até chegar a 100% de delírio."
+    },
+    {
+     "en": "One of the remaining maps turns into a *Simulacrum*. Beat its 7 waves and take the [[Raven's Reflection]].",
+     "pt": "Um dos mapas que sobraram vira um *Simulacrum*. Vença as 7 levas e pegue a [[Raven's Reflection]]."
+    },
+    {
+     "en": "Use the Reflection on the mirror in the *Withered Willow*.",
+     "pt": "Use a Reflexão no espelho do *Salgueiro Murcho*."
+    }
+   ],
+   "keys": [
+    {
+     "item": "Raven's Reflection",
+     "count": 1
+    }
+   ],
+   "repeat": {
+    "en": "Another Reflection, from another Simulacrum or bought.",
+    "pt": "Outra Reflexão, de outro Simulacrum ou comprada."
+   },
+   "uniques": [
+    "Veilpiercer",
+    "Sadist's Mercy",
+    "The Auspex",
+    "Horror's Flight",
+    "The Raven's Flock",
+    "Split Personality"
+   ],
+   "level": 79,
+   "mechanic": "delirium",
+   "atlas": {
+    "en": "3 points for the mechanic's tree",
+    "pt": "3 pontos na árvore da mecânica"
+   }
+  },
+  {
+   "id": "bodach",
+   "name": {
+    "en": "The Bodach",
+    "pt": "O Bodach"
+   },
+   "arena": {
+    "en": "Caer Tarth",
+    "pt": "Caer Tarth"
+   },
+   "areas": [
+    "mapuberboss_ritual"
+   ],
+   "steps": [
+    {
+     "en": "Run Rituals. Leftover Tribute counts towards [[An Audience with the King]].",
+     "pt": "Faça Rituais. O Tributo que sobra conta para receber [[An Audience with the King]]."
+    },
+    {
+     "en": "The Audience reveals the *Crux of Nothingness* on the Atlas. Beat The King in the Mists and take the [[Head of the King]]. It asks for a tier 14 waystone or higher.",
+     "pt": "A Audiência revela o *Cerne do Nada* no Atlas. Vença O Rei nas Brumas e pegue a [[Head of the King]]. Pede pedra-guia de nível 14 ou mais."
+    },
+    {
+     "en": "Bring the Head to Aoife in *Caer Tarth*. The *Rite of the Nameless* begins.",
+     "pt": "Leve a Cabeça a Aoife, em *Caer Tarth*. Começa o *Rito dos Inominados*."
+    },
+    {
+     "en": "Complete every altar in the Rite's 5 maps. Each map gives one effigy piece.",
+     "pt": "Complete todos os altares dos 5 mapas do Rito. Cada mapa dá uma peça da efígie."
+    },
+    {
+     "en": "Attach the 5 pieces to the effigy in Caer Tarth.",
+     "pt": "Prenda as 5 peças na efígie de Caer Tarth."
+    }
+   ],
+   "keys": [
+    {
+     "item": "Call of the Shadows",
+     "count": 5
+    }
+   ],
+   "repeat": {
+    "en": "Collect 5 [[Call of the Shadows]], from the Rite's maps or bought.",
+    "pt": "Junte 5 [[Call of the Shadows]], dos mapas do Rito ou comprados."
+   },
+   "uniques": [
+    "Vestige of Darkness",
+    "Forgotten Warden",
+    "Sylvan's Effigy",
+    "Liminal Coil",
+    "Periphery"
+   ],
+   "level": 79,
+   "mechanic": "ritual",
+   "atlas": {
+    "en": "3 points for the mechanic's tree",
+    "pt": "3 pontos na árvore da mecânica"
+   }
+  },
+  {
+   "id": "aberration",
+   "name": {
+    "en": "The Aberration",
+    "pt": "A Aberração"
+   },
+   "arena": {
+    "en": "Ruins of Kingsmarch",
+    "pt": "Ruínas de Kingsmarch"
+   },
+   "areas": [
+    "mapuberboss_fallenstar"
+   ],
+   "steps": [
+    {
+     "en": "Follow *The Grand Expedition* quest. Logbooks open islands in the Atlas ocean.",
+     "pt": "Siga a missão *A Grande Expedição*. Os diários abrem ilhas no oceano do Atlas."
+    },
+    {
+     "en": "Beat Olroth and take the [[Shattered Triskelion]].",
+     "pt": "Vença Olroth e pegue a [[Shattered Triskelion]]."
+    },
+    {
+     "en": "Repair it at the *Verisium Anvil*. It becomes [[The Triskelion Reforged]].",
+     "pt": "Conserte a peça na *Bigorna de Verísio*. Ela vira [[The Triskelion Reforged]]."
+    },
+    {
+     "en": "In the *Ruins of Kingsmarch*, talk to Makoru to reach the *Fallen Star*.",
+     "pt": "Nas *Ruínas de Kingsmarch*, fale com Makoru para chegar à *Estrela Cadente*."
+    }
+   ],
+   "keys": [
+    {
+     "item": "The Triskelion Reforged",
+     "count": 1
+    }
+   ],
+   "repeat": {
+    "en": "Another Triskelion, from Olroth or bought.",
+    "pt": "Outra Triskelion, de Olroth ou comprada."
+   },
+   "uniques": [
+    "Eyes of the Runefather",
+    "The Unleashed",
+    "Twisted Empyrean"
+   ],
+   "level": 79,
+   "mechanic": "expedition",
+   "atlas": {
+    "en": "Points for the Expedition tree",
+    "pt": "Pontos na árvore de Expedição"
+   }
+  },
+  {
+   "id": "kulemak",
+   "name": {
+    "en": "Vessel of Kulemak",
+    "pt": "Receptáculo de Kulemak"
+   },
+   "arena": {
+    "en": "The Well of Souls",
+    "pt": "O Poço das Almas"
+   },
+   "areas": [
+    "abyss_pinnacle"
+   ],
+   "steps": [
+    {
+     "en": "Close Abysses. The last one in the area can open the *Abyssal Depths*.",
+     "pt": "Feche Abismos. O último da área pode abrir as *Profundezas Abissais*."
+    },
+    {
+     "en": "At high level, the Depths lead to bosses that drop [[Kulemak's Invitation]]. The *Abyssal Power* quest gives one too.",
+     "pt": "Em nível alto, as Profundezas levam a chefes que largam o [[Kulemak's Invitation]]. A missão *Poder Abissal* também dá um."
+    },
+    {
+     "en": "Use the invitation at the *Well of Souls*.",
+     "pt": "Use o convite no *Poço das Almas*."
+    }
+   ],
+   "keys": [
+    {
+     "item": "Kulemak's Invitation",
+     "count": 1
+    }
+   ],
+   "repeat": {
+    "en": "Another invitation, from Abyssal bosses or bought.",
+    "pt": "Outro convite, dos chefes abissais ou comprado."
+   },
+   "uniques": [
+    "Grip of Kulemak",
+    "The Master's Reach"
+   ],
+   "level": 79,
+   "mechanic": "abyss",
+   "atlas": {
+    "en": "3 points for the mechanic's tree",
+    "pt": "3 pontos na árvore da mecânica"
+   }
+  },
+  {
+   "id": "atziri",
+   "name": {
+    "en": "Atziri, the Red Queen",
+    "pt": "Atziri, a Rainha Vermelha"
+   },
+   "arena": {
+    "en": "Atziri's Temple",
+    "pt": "Templo de Atziri"
+   },
+   "areas": [],
+   "steps": [
+    {
+     "en": "Activate *Vaal Beacons* in maps and collect Energised Crystals.",
+     "pt": "Ative *Sinalizadores Vaal* nos mapas e junte Cristais Energizados."
+    },
+    {
+     "en": "At the *Vaal Ruins*, spend 6 crystals to power the terminal and build the temple's rooms.",
+     "pt": "Nas *Ruínas Vaal*, gaste 6 cristais para ligar o terminal e montar as salas do templo."
+    },
+    {
+     "en": "Path to the *Architect's Chamber* and beat Xipocado.",
+     "pt": "Abra caminho até a *Câmara do Arquiteto* e vença Xipocado."
+    },
+    {
+     "en": "Place the *Royal Access Chamber* at his terminal.",
+     "pt": "Coloque a *Câmara de Acesso Real* no terminal dele."
+    },
+    {
+     "en": "Connect the rooms to *Atziri's Chamber* and fight.",
+     "pt": "Ligue as salas até os *Aposentos de Atziri* e lute."
+    }
+   ],
+   "keys": [],
+   "repeat": {
+    "en": "There is no key: build the path in the temple again.",
+    "pt": "Não tem chave: monte o caminho no templo de novo."
+   },
+   "uniques": [
+    "Atziri's Step",
+    "Drillneck",
+    "Atziri's Splendour",
+    "Atziri's Rule",
+    "Atziri's Contempt",
+    "Flesh Crucible"
+   ],
+   "mechanic": "temple",
+   "atlas": {
+    "en": "3 points for the mechanic's tree",
+    "pt": "3 pontos na árvore da mecânica"
+   },
+   "note": {
+    "en": "Entering and leaving destabilises rooms, and beating the Architect or Atziri removes even more.",
+    "pt": "Entrar e sair desestabiliza salas, e vencer o Arquiteto ou Atziri derruba ainda mais."
+   }
+  },
+  {
+   "id": "sevira",
+   "name": {
+    "en": "Sevira, Sovereign of Silas",
+    "pt": "Sevira, Soberana de Silas"
+   },
+   "arena": {
+    "en": "The Sanguar Sanctuary",
+    "pt": "O Santuário Sanguar"
+   },
+   "areas": [
+    "conquerors_castle_vampire_arena"
+   ],
+   "steps": [
+    {
+     "en": "In *The Sovereign of Silas* quest, talk to Varric, claim *The Last Bastion* and pick a faction.",
+     "pt": "Na missão *O Soberano de Silas*, fale com Varric, tome *O Último Bastião* e escolha uma facção."
+    },
+    {
+     "en": "Win the *Besieged Village* battle.",
+     "pt": "Vença a batalha do *Vilarejo Sitiado*."
+    },
+    {
+     "en": "Beat *Rathmire*, *Lazarin* and *Morukoa* castles, in any order, and then the three warlords, who only come in tier 15 or higher maps.",
+     "pt": "Vença os castelos *Rathmire*, *Lazarin* e *Morukoa*, em qualquer ordem, e depois os três senhores da guerra, que só vêm em mapa de tier 15 ou mais."
+    },
+    {
+     "en": "With the three keys, open the vault and free the prisoner.",
+     "pt": "Com as três chaves, abra o cofre e solte o prisioneiro."
+    },
+    {
+     "en": "Collect Sevira's three Signets and hand them over at the *Sanguar Sanctuary*.",
+     "pt": "Junte os três Sinetes de Sevira e entregue-os no *Santuário Sanguar*."
+    }
+   ],
+   "keys": [],
+   "repeat": {
+    "en": "There is a repeatable version with another three Signets. Where they come from has not been published.",
+    "pt": "Existe versão repetível com outros três Sinetes. De onde eles saem ainda não foi publicado."
+   },
+   "uniques": [],
+   "level": 80,
+   "mechanic": "conquerors",
+   "note": {
+    "en": "Our sources have not published her uniques yet.",
+    "pt": "Os únicos dela ainda não foram publicados pelas fontes que usamos."
+   }
+  }
+ ],
+ "trials": [
+  {
+   "points": 2,
+   "ways": [
+    {
+     "trial": {
+      "en": "Trial of the Sekhemas",
+      "pt": "Provação das Sekhemas"
+     },
+     "key": "Djinn Barya",
+     "how": {
+      "en": "In act 2, open the seal in *Traitor's Passage* and beat Balbala. Her Barya leads to 1 floor.",
+      "pt": "No ato 2, abra o selo no *Estreito da Traidora* e vença Balbala. A Barya dela leva a 1 andar."
+     }
+    }
+   ]
+  },
+  {
+   "points": 4,
+   "ways": [
+    {
+     "trial": {
+      "en": "Trial of Chaos",
+      "pt": "Provação do Caos"
+     },
+     "key": "Inscribed Ultimatum",
+     "how": {
+      "en": "In act 3, beat Xyclucian, the Chimera, in the *Chimeral Wetlands*. Its Ultimatum has 4 trials.",
+      "pt": "No ato 3, vença Xyclucian, a Quimera, no *Pantanal Quimérico*. O Ultimato dela tem 4 provações."
+     }
+    },
+    {
+     "trial": {
+      "en": "Trial of the Sekhemas",
+      "pt": "Provação das Sekhemas"
+     },
+     "key": "Djinn Barya",
+     "how": {
+      "en": "A Barya with 2 floors.",
+      "pt": "Uma Barya de 2 andares."
+     }
+    }
+   ]
+  },
+  {
+   "points": 6,
+   "ways": [
+    {
+     "trial": {
+      "en": "Trial of the Sekhemas",
+      "pt": "Provação das Sekhemas"
+     },
+     "key": "Djinn Barya",
+     "how": {
+      "en": "A level 60 Barya or higher, with 3 floors. The boss is Ashar, the Sand Mother.",
+      "pt": "Uma Barya de nível 60 ou mais, com 3 andares. O chefe é Ashar, a Mãe da Areia."
+     }
+    },
+    {
+     "trial": {
+      "en": "Trial of Chaos",
+      "pt": "Provação do Caos"
+     },
+     "key": "Inscribed Ultimatum",
+     "how": {
+      "en": "An Ultimatum with 10 trials. Check the number on the item itself.",
+      "pt": "Um Ultimato de 10 provações. Confira o número no próprio item."
+     }
+    }
+   ]
+  },
+  {
+   "points": 8,
+   "ways": [
+    {
+     "trial": {
+      "en": "Trial of the Sekhemas",
+      "pt": "Provação das Sekhemas"
+     },
+     "key": "Djinn Barya",
+     "how": {
+      "en": "A level 75 Barya or higher, with 4 floors. The boss is Zarokh, the Temporal.",
+      "pt": "Uma Barya de nível 75 ou mais, com 4 andares. O chefe é Zarokh, o Temporal."
+     }
+    },
+    {
+     "trial": {
+      "en": "Trial of Chaos",
+      "pt": "Provação do Caos"
+     },
+     "key": "Inscribed Ultimatum",
+     "how": {
+      "en": "10 trials, the three Fates and the fight against The Trialmaster.",
+      "pt": "10 provações, os três Destinos e a luta contra O Mestre das Provações."
+     }
+    }
+   ]
+  }
+ ],
+ "tips": [
+  {
+   "id": "waystones",
+   "name": {
+    "en": "Waystones",
+    "pt": "Pedras-guia"
+   },
+   "points": [
+    {
+     "en": "Area level is 64 plus the tier: a tier 15 opens an area level 79 map.",
+     "pt": "O nível da área é 64 mais o da pedra: a de nível 15 abre área 79."
+    },
+    {
+     "en": "More modifiers give more items, but take revives away.",
+     "pt": "Mais modificadores dão mais itens, mas tiram renascimentos."
+    },
+    {
+     "en": "Three of the same tier become one of the next at the bench, up to 15.",
+     "pt": "Três do mesmo nível viram uma do seguinte na bancada, até o 15."
+    },
+    {
+     "en": "Tier 16 only comes from corrupting a tier 15 with a [[Vaal Orb]].",
+     "pt": "Nível 16 só sai corrompendo uma de nível 15 com [[Vaal Orb]]."
+    }
+   ],
+   "item": "Waystone (Tier 15)"
+  },
+  {
+   "id": "tablets",
+   "name": {
+    "en": "Tablets",
+    "pt": "Tábuas"
+   },
+   "points": [
+    {
+     "en": "They go in the Map Device with the waystone. Each one has 10 uses.",
+     "pt": "Vão no Dispositivo de Mapas junto com a pedra-guia. Cada uma tem 10 usos."
+    },
+    {
+     "en": "Tablets of the same kind stack: pick one mechanic and repeat it.",
+     "pt": "Tábuas do mesmo tipo somam: escolha uma mecânica e repita."
+    },
+    {
+     "en": "[[Irradiated Tablet]] only drops with the *Eons of Contamination* passive, and [[Overseer Tablet]] with *Eons of Domination*.",
+     "pt": "[[Irradiated Tablet]] só cai com a passiva *Eras de Contaminação*, e [[Overseer Tablet]], com *Eras de Dominação*."
+    }
+   ],
+   "art": "tablet"
+  },
+  {
+   "id": "powerful",
+   "name": {
+    "en": "Powerful Map Boss",
+    "pt": "Chefe de Mapa Poderoso"
+   },
+   "points": [
+    {
+     "en": "Do the maps with this icon first: that is how waystone tiers go up.",
+     "pt": "Faça primeiro os mapas com esse ícone: é o jeito de subir o nível das pedras-guia."
+    },
+    {
+     "en": "A *Deadly Map Boss* is harder and can drop a pinnacle boss key.",
+     "pt": "*Chefe Mortal de Mapa* é mais difícil e pode largar chave de chefe supremo."
+    }
+   ],
+   "art": "powerful"
+  },
+  {
+   "id": "cities",
+   "name": {
+    "en": "Cities and Citadels",
+    "pt": "Cidades e cidadelas"
+   },
+   "points": [
+    {
+     "en": "*Iron* is in Ezomyte cities, *Copper* in Faridun cities and *Stone* in Vaal cities.",
+     "pt": "*Ferro* fica em cidade ezomyta, *Cobre* em cidade faridun e *Pedra* em cidade vaal."
+    },
+    {
+     "en": "Every second map done in a city gives the nearest citadel a Fragment of Precursor Power.",
+     "pt": "A cada dois mapas feitos na cidade, a cidadela mais próxima ganha um Fragmento de Poder Precursor."
+    },
+    {
+     "en": "When the boss dies, each of those fragments improves a nearby map. Clear the city before the citadel.",
+     "pt": "Ao vencer o chefe, cada um desses fragmentos melhora um mapa por perto. Limpe a cidade antes da cidadela."
+    }
+   ],
+   "art": "citadel"
+  },
+  {
+   "id": "towers",
+   "name": {
+    "en": "Precursor Towers",
+    "pt": "Torres Precursoras"
+   },
+   "points": [
+    {
+     "en": "They reveal a large area around them and give a tablet. A good start in a new region.",
+     "pt": "Revelam uma área grande em volta e dão uma tábua. Bom começo em região nova."
+    },
+    {
+     "en": "With the *Spires of the Precursors* passive, the tower adds Ancient Modifiers to 3 nearby maps.",
+     "pt": "Com a passiva *Torres dos Precursores*, a torre põe Modificadores Antigos em 3 mapas próximos."
+    }
+   ],
+   "art": "tower"
+  },
+  {
+   "id": "nexus",
+   "name": {
+    "en": "Corrupted Nexus",
+    "pt": "Nexus Corrompido"
+   },
+   "points": [
+    {
+     "en": "Beating the Nexus boss cleanses the areas around it.",
+     "pt": "Vencer o chefe do Nexus purifica as áreas em volta."
+    },
+    {
+     "en": "With the *Healing the Land* passive, monsters in cleansed areas can drop [[Fracturing Orb]].",
+     "pt": "Com a passiva *Curando a Terra*, monstros das áreas purificadas podem largar [[Fracturing Orb]]."
+    }
+   ],
+   "art": "nexus"
+  }
+ ],
+ "oneTry": [
+  {
+   "en": "The Jade Isles",
+   "pt": "As Ilhas Jade"
+  },
+  {
+   "en": "Sacred Reservoir",
+   "pt": "Reservatório Sagrado"
+  },
+  {
+   "en": "Derelict Mansion",
+   "pt": "Mansão Abandonada"
+  },
+  {
+   "en": "Sealed Vault",
+   "pt": "Cofre Selado"
+  },
+  {
+   "en": "The Patriarch Halls",
+   "pt": "Os Salões Patriarcais"
+  },
+  {
+   "en": "The Matriarch Halls",
+   "pt": "Os Salões Matriarcais"
+  }
+ ]
+}

@@ -1,0 +1,303 @@
+{
+  "note": "Panorama do Path of Exile 1 para quem não jogou. Texto nosso, escrito a partir das falas do próprio jogo. Não diz no PoE 2 nada que ainda seja revelação.",
+  "intro": {
+    "en": "The second game takes place about twenty years after the first. You can start with it without worry, but much of what people mention along the way happened here. This page tells the whole first game, ending included.",
+    "pt": "O segundo jogo se passa cerca de vinte anos depois do primeiro. Dá para começar por ele sem medo, mas muita coisa que as pessoas comentam pelo caminho aconteceu aqui. Esta página conta o primeiro jogo inteiro, com o final."
+  },
+  "essentials": [
+    {
+      "en": "Gods used to be people. Whoever receives enough faith becomes a god and, in time, loses their humanity.",
+      "pt": "Deuses já foram gente. Quem recebe fé suficiente vira deus e, com o tempo, perde a humanidade."
+    },
+    {
+      "en": "The Beast was planted by the god Sin to put the gods to sleep. Corruption and the magic of gems come from it.",
+      "pt": "A Besta foi plantada pelo deus Sin para fazer os deuses dormirem. Dela vêm a corrupção e a magia das gemas."
+    },
+    {
+      "en": "Two empires tried to use the Beast and were destroyed: the Vaal and the Eternal Empire.",
+      "pt": "Dois impérios tentaram usar a Besta e foram destruídos: os Vaal e o Império Eterno."
+    },
+    {
+      "en": "The hero of the first game, an exile, killed the Beast. With that, the gods woke up.",
+      "pt": "O herói do primeiro jogo, um exilado, matou a Besta. Com isso, os deuses acordaram."
+    },
+    {
+      "en": "The city of Oriath was ravaged, and Kitava, god of hunger, was killed by a mortal.",
+      "pt": "A cidade de Oriath foi arrasada, e o deus da fome, Kitava, foi morto por um mortal."
+    }
+  ],
+  "chapters": [
+    {
+      "id": "gods",
+      "title": {
+        "en": "Before it all: the Beast",
+        "pt": "Antes de tudo: a Besta"
+      },
+      "summary": {
+        "en": "In Wraeclast, a person adored by many can become a god. Sin, one of them, saw where that led and planted the Beast beneath the mountain of Highgate to put them all to sleep, himself included.",
+        "pt": "Em Wraeclast, uma pessoa adorada por muita gente pode virar deus. Sin, um deles, viu no que isso dava e plantou a Besta sob a montanha de Highgate para fazer todos dormirem, inclusive ele."
+      },
+      "details": {
+        "en": "Rising to godhood costs your humanity. Tukohama taught fishermen to make war until he reached immortality over a mountain of heads. Arakaali became a spider made of her own desires. The Brine King was a beloved chieftain who turned monstrous trying to leave an heir.\n\nSin made the Beast without any ambition, so it would simply exist and watch over the gods' sleep. That was his mistake: an enormous power with no will of its own is there for anyone with will to spare. He sums it up himself: he made a creature to free humanity from tyrants, and handed it the perfect tool to tyrannise itself.",
+        "pt": "Subir a deus cobra a humanidade. Tukohama ensinou pescadores a guerrear até chegar à imortalidade por uma montanha de cabeças. Arakaali virou uma aranha feita dos próprios desejos. O Rei da Salmoura era um chefe querido que se tornou um monstro tentando deixar um herdeiro.\n\nSin fez a Besta sem ambição nenhuma, para que só existisse e guardasse o sono dos deuses. Foi o erro dele: uma força enorme sem vontade própria fica à disposição de quem tiver vontade de sobra. Ele resume assim: criou uma criatura para livrar a humanidade dos tiranos e entregou a ferramenta perfeita para ela tiranizar a si mesma."
+      }
+    },
+    {
+      "id": "vaal",
+      "title": {
+        "en": "The fall of the Vaal",
+        "pt": "A queda dos Vaal"
+      },
+      "summary": {
+        "en": "The greatest empire of its time learned to use Corruption. Queen Atziri wanted to live forever, tried to commune with the Beast with Doryani's help, and brought about the first Cataclysm.",
+        "pt": "O maior império da época aprendeu a usar a corrupção. A rainha Atziri quis viver para sempre, tentou se unir à Besta com a ajuda de Doryani e provocou o primeiro Cataclismo."
+      },
+      "details": {
+        "en": "The Vaal were the first to use Virtue Gems, the same ones you socket today. Almost nothing was left of them but ruins, sacrificial altars and a few survivors who fled to the mountains. Their descendants are the Azmeri, who centuries later came down and founded the Eternal Empire.",
+        "pt": "Os Vaal foram os primeiros a usar as Gemas Virtuosas, as mesmas que você encaixa hoje. Quase nada sobrou deles além de ruínas, altares de sacrifício e alguns sobreviventes que fugiram para as montanhas. Os descendentes deles são os azmeri, que séculos depois desceram de lá e fundaram o Império Eterno."
+      },
+      "link": {
+        "en": "This is the city and the age that act 3 visits.",
+        "pt": "É essa cidade e essa época que o ato 3 visita."
+      }
+    },
+    {
+      "id": "empire",
+      "title": {
+        "en": "The Eternal Empire and the Purity Rebellion",
+        "pt": "O Império Eterno e a Rebelião da Pureza"
+      },
+      "summary": {
+        "en": "Emperor Chitus filled his court with people who had gems implanted in their bodies, the work of the thaumaturge Malachai. Voll led a rebellion and overthrew Chitus, but Malachai convinced him he could destroy the Beast. The second Cataclysm came, and the Empire ended overnight.",
+        "pt": "O imperador Chitus encheu a corte de gente com gemas implantadas no corpo, obra do taumaturgo Malachai. Voll liderou uma rebelião e derrubou Chitus, mas Malachai o convenceu de que podia destruir a Besta. Veio o segundo Cataclismo, e o Império acabou numa noite."
+      },
+      "details": {
+        "en": "The Purity Rebellion gathered peoples the Empire had enslaved. Rigwald's Ezomytes, King Kaom's Karui, the Maraketh and the Templar fought on the same side. Rigwald accepted the help of the Greatwolf to face monsters and paid with his own human form.\n\nMalachai built the Rapture, a machine fuelled by the woman who loved him, Lady Dialla, the Gemling Queen. He said it would burn the Beast. Dialla did not want to die, the machine failed, and Malachai entered the Beast and made it his new heart. The Gemlings left in Sarn became the Undying.",
+        "pt": "A Rebelião da Pureza juntou povos que o Império escravizava. Os ezomytas de Rigwald, os Karui do rei Kaom, os Maraketh e os Templários lutaram do mesmo lado. Rigwald aceitou a ajuda do Grande Lobo para enfrentar monstros e pagou com a própria forma humana.\n\nMalachai construiu o Arrebatamento, uma máquina alimentada pela mulher que o amava, Lady Dialla, a Rainha Gemante. Ele dizia que ela queimaria a Besta. Dialla não quis morrer, a máquina falhou, e Malachai entrou na Besta e fez dela seu novo coração. Os gemantes que sobraram em Sarn viraram os Perpétuos."
+      },
+      "link": {
+        "en": "The Greatwolf and the war against the Eternals still weigh on Ogham, in act 1.",
+        "pt": "O Grande Lobo e a guerra contra os Eternos ainda pesam em Ogham, no ato 1."
+      }
+    },
+    {
+      "id": "exile",
+      "title": {
+        "en": "Exile (acts 1 to 4)",
+        "pt": "O exílio (atos 1 a 4)"
+      },
+      "summary": {
+        "en": "You are thrown onto a beach in Wraeclast by order of Dominus, High Templar of Oriath. You cross the continent, discover that he and Piety are after the Beast's power, kill them both, enter the mountain and destroy Malachai. The Beast dies with him.",
+        "pt": "Você é jogado numa praia de Wraeclast por ordem de Dominus, o Sumo Templário de Oriath. Atravessa o continente, descobre que ele e Piety buscam o poder da Besta, mata os dois, entra na montanha e destrói Malachai. A Besta morre junto."
+      },
+      "details": {
+        "en": "At Lioneye's Watch, the other exiles are just trying to survive another night: in Wraeclast, nobody stays dead for long. Further inland, the Azmeri live in the forest without remembering that their ancestors founded an empire. In the ruins of Sarn, Dominus's Blackguards capture people for Piety's experiments.\n\nThe one who opens the way to Malachai is Dialla herself. Centuries later she returns to the Rapture and gives up what she had left so you can get in. With the Beast dead, everyone expects the end of Corruption. What ends is the sleep of the gods.",
+        "pt": "Na Vigília de Lioneye, os outros exilados tentam só passar da próxima noite: em Wraeclast, ninguém fica morto por muito tempo. Mais para dentro, os azmeri vivem na mata sem lembrar que seus antepassados fundaram um império. Nas ruínas de Sarn, a Guarda Negra de Dominus captura gente para as experiências de Piety.\n\nQuem abre o caminho até Malachai é a própria Dialla. Séculos depois, ela volta ao Arrebatamento e entrega o que lhe restava para que você consiga entrar. Com a Besta morta, todos esperam o fim da corrupção. O que acaba é o sono dos deuses."
+      }
+    },
+    {
+      "id": "oriath",
+      "title": {
+        "en": "The fall of Oriath (act 5)",
+        "pt": "A queda de Oriath (ato 5)"
+      },
+      "summary": {
+        "en": "Back in Oriath, amid a slave revolt, you face Innocence, the god of the Templar. Without him there is a void of power, and Kitava, god of hunger, fills it. The city becomes a feast, and you flee.",
+        "pt": "De volta a Oriath, no meio de uma revolta de escravos, você enfrenta Innocence, o deus dos Templários. Sem ele, sobra um vazio de poder, e quem ocupa é Kitava, o deus da fome. A cidade vira um banquete, e você foge."
+      },
+      "details": {
+        "en": "The enslaved Karui rebel, led by Utula, who speaks of freedom. It was a lie: he served Kitava and was only waiting for the Templar to fall so he could prepare the king's feast.\n\nThis is where Sin introduces himself. He would not kill his brother Innocence: he bound the god inside Bannon, a decent Templar soldier, so that one's goodness would hold the other's fury. Bannon concludes that a god is only as good as the people who worship him.",
+        "pt": "Os Karui escravizados se rebelam guiados por Utula, que fala em liberdade. Era mentira: ele servia a Kitava e esperava só a queda dos Templários para preparar o banquete do rei.\n\nÉ aqui que Sin se apresenta. Ele não quis matar o irmão Innocence: prendeu o deus dentro de Bannon, um soldado templário decente, para que a bondade de um segurasse a fúria do outro. Bannon conclui que um deus é tão bom quanto as pessoas que o adoram."
+      },
+      "link": {
+        "en": "Twenty years later, the island is abandoned.",
+        "pt": "Vinte anos depois, a ilha está abandonada."
+      }
+    },
+    {
+      "id": "godslayer",
+      "title": {
+        "en": "Hunting the gods (acts 6 to 10)",
+        "pt": "A caça aos deuses (atos 6 a 10)"
+      },
+      "summary": {
+        "en": "With Sin as your guide, you retrace your path through Wraeclast, killing the gods that woke and growing stronger from their essence. In the end, with the Dark Ember taken from the Beast's corpse, you return to Oriath and kill Kitava.",
+        "pt": "Com Sin de guia, você refaz o caminho por Wraeclast matando os deuses que acordaram e ficando mais forte com a essência deles. No fim, com a Brasa Negra tirada do corpo da Besta, volta a Oriath e mata Kitava."
+      },
+      "details": {
+        "en": "The first target is Tukohama, the Karui father of war. Then come Abberath, Ryslatha, the Brine King, Arakaali, the sisters Lunaris and Solaris and others. Sin tells the origin of each, and almost all are sad: admired people who did not know when to stop.\n\nThe Dark Ember is what remained of the seed that made the Beast. To get it, Sin uses the souls of three of Malachai's disciples: Shavronne, Maligaro and Doedre. The hero leaves the story known as a godslayer, and the world learns that gods can die.",
+        "pt": "O primeiro alvo é Tukohama, o pai da guerra dos Karui. Depois vêm Abberath, Ryslatha, o Rei da Salmoura, Arakaali, as irmãs Lunaris e Solaris e outros. Sin conta a origem de cada um, e quase todas são tristes: gente admirada que não soube parar.\n\nA Brasa Negra é o que restou da semente que gerou a Besta. Para consegui-la, Sin usa as almas de três discípulos de Malachai: Shavronne, Maligaro e Doedre. O herói sai da história com fama de teocida, e o mundo aprende que deuses podem morrer."
+      },
+      "link": {
+        "en": "The Karui of act 4 still feel the death of Tukohama.",
+        "pt": "Os Karui do ato 4 ainda sentem a morte de Tukohama."
+      }
+    },
+    {
+      "id": "atlas",
+      "title": {
+        "en": "After the end: the Atlas",
+        "pt": "Depois do fim: o Atlas"
+      },
+      "summary": {
+        "en": "Zana searches for her father, who vanished inside an atlas of parallel worlds. The Elder lives there, feeding on memories and on children. It is defeated, but the heroes who sealed it away go mad, and you have to stop them too.",
+        "pt": "Zana procura o pai, que sumiu dentro de um mapa de mundos paralelos. Lá dentro vive o Ancião, que se alimenta de memórias e de crianças. Ele é vencido, mas os heróis que o prenderam enlouquecem, e você precisa detê-los também."
+      },
+      "details": {
+        "en": "Zana's father worked for a High Templar, Venarius, who wanted a weapon. When he understood what he had found, he locked it all away and himself with it. The years in the Atlas made him the Shaper, a being that moulds worlds and barely remembers his daughter.\n\nThe exiles Zana gathered sealed the Elder with the Cosmic Arcana. Their leader, Sirus, was left behind and lost everything that made him human. The silence left by the Elder drew the attention of more distant things, such as the Maven, who pits beings against each other to amuse herself.",
+        "pt": "O pai de Zana trabalhava para um Sumo Templário, Venarius, que queria uma arma. Quando entendeu o que tinha achado, trancou tudo e se trancou junto. Os anos no Atlas fizeram dele o Criador, um ser que molda mundos e mal lembra da filha.\n\nOs exilados que Zana reuniu selaram o Ancião com a Arcana Cósmica. O líder deles, Sirus, ficou para trás e voltou vazio de tudo que era humano. O silêncio deixado pelo Ancião chamou a atenção de coisas mais distantes, como a Maven, que põe seres para lutar entre si porque está entediada."
+      },
+      "link": {
+        "en": "The Atlas is also the endgame of PoE 2, with other dangers.",
+        "pt": "O Atlas também é o final de jogo do PoE 2, com outros perigos."
+      }
+    }
+  ],
+  "people": [
+    {
+      "id": "sin",
+      "name": "Sin",
+      "role": {
+        "en": "The Thief of Virtue",
+        "pt": "O Ladrão da Virtude"
+      },
+      "summary": {
+        "en": "The god who made the Beast to free people from gods. He helps the exile repair the damage.",
+        "pt": "Deus que criou a Besta para livrar as pessoas dos deuses. Ajuda o exilado a consertar o estrago."
+      },
+      "details": {
+        "en": "Wry and weary, he says he has not forgotten his own humanity and wishes the world would forget all gods, himself included. After Kitava, he drops out of sight.",
+        "pt": "Irônico e cansado, diz que não esqueceu da própria humanidade e gostaria que o mundo esquecesse todos os deuses, inclusive ele. Depois de Kitava, some de vista."
+      }
+    },
+    {
+      "id": "innocence",
+      "name": "Innocence",
+      "role": {
+        "en": "God of the Templar",
+        "pt": "Deus dos Templários"
+      },
+      "summary": {
+        "en": "Sin's brother. In the name of purity, his followers burned, exiled and enslaved.",
+        "pt": "Irmão de Sin. Em nome da pureza, os seguidores dele queimaram, exilaram e escravizaram."
+      },
+      "details": {
+        "en": "He gave the first High Templar the Sign of Purity, a weapon forged in his own blood. It is what lets you stand against Kitava the first time.",
+        "pt": "Deu ao primeiro Sumo Templário o Sinal da Pureza, uma arma feita com o próprio sangue. É com ela que você consegue ferir Kitava da primeira vez."
+      }
+    },
+    {
+      "id": "kitava",
+      "name": "Kitava",
+      "role": {
+        "en": "The god of hunger",
+        "pt": "O deus da fome"
+      },
+      "summary": {
+        "en": "The great villain of the last acts. He grows with every person he devours.",
+        "pt": "O grande vilão dos últimos atos. Cresce a cada pessoa que devora."
+      },
+      "details": {
+        "en": "In Karui tales he was the Tormented One, held in the darkest pit of Hinekora's realm. Vilenta warns that defeating him means squeezing the very heart of human nature: everyone hungers for something.",
+        "pt": "Nas histórias Karui, era o Atormentado, preso no lugar mais escuro do reino de Hinekora. Vilenta avisa que derrotá-lo é apertar o coração da natureza humana: todo mundo tem fome de alguma coisa."
+      }
+    },
+    {
+      "id": "dominus",
+      "name": "Dominus",
+      "role": {
+        "en": "High Templar of Oriath",
+        "pt": "Sumo Templário de Oriath"
+      },
+      "summary": {
+        "en": "He exiled the hero. He preached purity while studying the Empire's forbidden magic.",
+        "pt": "Foi quem exilou o herói. Pregava pureza e estudava a magia proibida do Império."
+      },
+      "details": {
+        "en": "He paid scholars like Eramir to dig through documents on thaumaturgy and treated exiles as refuse. He dies atop the Sceptre of God, in Sarn.",
+        "pt": "Pagava estudiosos como Eramir para vasculhar documentos sobre taumaturgia e usava os exilados como descarte. Morre no alto do Cetro de Deus, em Sarn."
+      }
+    },
+    {
+      "id": "piety",
+      "name": "Piety",
+      "role": {
+        "en": "Dominus's thaumaturge",
+        "pt": "A taumaturga de Dominus"
+      },
+      "summary": {
+        "en": "She experiments on living people to recreate Malachai's Gemlings.",
+        "pt": "Faz experiências em pessoas vivas para recriar os gemantes de Malachai."
+      },
+      "details": {
+        "en": "The poet Grigor survived her, disfigured, and tells of feeling an immense presence during the torture: the Beast. That is how the hero learned what she was after.",
+        "pt": "O poeta Grigor sobreviveu a ela, desfigurado, e conta que durante as torturas sentiu uma presença imensa: a Besta. Foi assim que o herói soube o que ela buscava."
+      }
+    },
+    {
+      "id": "malachai",
+      "name": "Malachai",
+      "role": {
+        "en": "The Empire's thaumaturge",
+        "pt": "O taumaturgo do Império"
+      },
+      "summary": {
+        "en": "The genius who ended the Eternal Empire and lived for centuries inside the Beast.",
+        "pt": "O gênio que acabou com o Império Eterno e viveu séculos dentro da Besta."
+      },
+      "details": {
+        "en": "His journal says the first gem opened his mind and brought dreams that never stopped. He believed the Nightmare was a teacher.",
+        "pt": "O diário dele diz que a primeira gema abriu sua mente e trouxe sonhos que nunca mais pararam. Ele acreditava que o Pesadelo era um professor."
+      }
+    },
+    {
+      "id": "dialla",
+      "name": "Lady Dialla",
+      "role": {
+        "en": "The Gemling Queen",
+        "pt": "A Rainha Gemante"
+      },
+      "summary": {
+        "en": "She loved Malachai, refused to die for him, and spent centuries alone with the guilt.",
+        "pt": "Amou Malachai, recusou-se a morrer por ele e passou séculos sozinha com a culpa."
+      },
+      "details": {
+        "en": "She speaks in riddles and calls the hero Not-a-Cockroach. She gives up what still kept her whole so that Malachai can be stopped.",
+        "pt": "Fala em enigmas e chama o herói de Não-uma-Barata. Abre mão do que ainda a mantinha viva para que Malachai seja detido."
+      }
+    },
+    {
+      "id": "atziri",
+      "name": "Atziri",
+      "role": {
+        "en": "Last queen of the Vaal",
+        "pt": "A última rainha dos Vaal"
+      },
+      "summary": {
+        "en": "Adored and feared, she traded her whole empire for a chance to live forever.",
+        "pt": "Adorada e temida, trocou o império inteiro pela chance de viver para sempre."
+      },
+      "details": {
+        "en": "Alva describes her as the most beautiful and most dangerous woman of her era. The sacrifices she ordered are behind many of the ruins both games explore.",
+        "pt": "Alva a descreve como a mulher mais bonita e mais perigosa da época. Os sacrifícios que ela ordenou estão por trás de boa parte das ruínas que os dois jogos exploram."
+      }
+    },
+    {
+      "id": "zana",
+      "name": "Zana",
+      "namePt": "Zana, Mestra Cartógrafa",
+      "role": {
+        "en": "Cartographer of the Atlas",
+        "pt": "A cartógrafa do Atlas"
+      },
+      "summary": {
+        "en": "She opened the Atlas to find her father and ended up responsible for everyone lost there.",
+        "pt": "Abriu o Atlas para achar o pai e acabou responsável por todos que se perderam lá."
+      },
+      "details": {
+        "en": "She gets to see her father remember her one last time. She still loses the friends she took into the Atlas: Baran, Veritania, Drox, Al-Hezmin and Sirus.",
+        "pt": "Ela consegue ver o pai lembrar dela uma última vez. Ainda perde os amigos que levou para o Atlas: Baran, Veritania, Drox, Al-Hezmin e Sirus."
+      }
+    }
+  ]
+}

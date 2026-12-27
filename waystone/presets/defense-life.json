@@ -1,0 +1,11 @@
+{
+  "id": "defense-life",
+  "axis": "defense",
+  "name": {"en": "Life", "pt": "Vida"},
+  "patch": "0.4",
+  "mods": [
+    {"statRef": "Players have #% less Recovery Rate of Life and Energy Shield", "decision": "warning", "severity": 3},
+    {"statRef": "Monsters have #% chance to inflict Bleeding on Hit", "decision": "warning", "severity": 1},
+    {"statRef": "Monsters have #% chance to Poison on Hit", "decision": "warning", "severity": 1}
+  ]
+}

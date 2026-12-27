@@ -1,0 +1,12 @@
+{
+  "id": "damage-minion",
+  "axis": "damage",
+  "name": {"en": "Minions", "pt": "Minions"},
+  "patch": "0.4",
+  "mods": [
+    {"statRef": "Monsters have #% increased Area of Effect", "decision": "warning", "severity": 1, "note": {"en": "Area hits kill groups of minions.", "pt": "Golpes em área matam grupos de minions."}},
+    {"statRef": "Monsters fire # additional Projectiles", "decision": "warning", "severity": 1, "note": {"en": "More projectiles hit more minions.", "pt": "Mais projéteis atingem mais minions."}},
+    {"statRef": "Monsters are Armoured", "decision": "warning", "severity": 1, "note": {"en": "Only if minions deal mostly physical damage.", "pt": "Só se os minions causam dano principalmente físico."}},
+    {"statRef": "#% less effect of Curses on Monsters", "decision": "warning", "severity": 1, "note": {"en": "Only if the build relies on curses.", "pt": "Só se a build depende de curses."}}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "damage-attack",
+  "axis": "damage",
+  "name": {"en": "Physical attacks / crit", "pt": "Ataque físico / crit"},
+  "patch": "0.4",
+  "mods": [
+    {"statRef": "Monsters are Evasive", "decision": "warning", "severity": 2},
+    {"statRef": "Monsters are Armoured", "decision": "warning", "severity": 2},
+    {"statRef": "Monsters take #% reduced Extra Damage from Critical Hits", "decision": "warning", "severity": 2},
+    {"statRef": "Players are periodically Cursed with Enfeeble", "decision": "warning", "severity": 1}
+  ]
+}

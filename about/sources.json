@@ -1,0 +1,109 @@
+{
+  "note": "Fontes de onde o addon tira dados e regras. Revise a cada patch do jogo e atualize reviewedAt.",
+  "reviewedAt": "2026-12-24",
+  "sources": [
+    {
+      "id": "official",
+      "name": "Path of Exile 2 (site oficial)",
+      "url": "https://pathofexile2.com",
+      "feeds": {
+        "en": "Patch notes and announcements. The final word when other sources disagree.",
+        "pt": "Notas de patch e anúncios. A palavra final quando outra fonte discorda."
+      }
+    },
+    {
+      "id": "ee2",
+      "name": "Exiled Exchange 2",
+      "url": "https://github.com/Kvan7/exiled-exchange-2",
+      "license": "MIT",
+      "feeds": {
+        "en": "Base of the app: item reading, item and stat data in the game language, price check and prices through its own cache.",
+        "pt": "Base do app: leitura de itens, dados de itens e stats no idioma do jogo, price check e preços pelo cache dele."
+      }
+    },
+    {
+      "id": "pob2",
+      "name": "Path of Building Community (PoE 2)",
+      "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2",
+      "license": "MIT",
+      "feeds": {
+        "en": "Essences, runes, soul cores and idols, modifier tiers with levels, item bases, unique modifiers, gems with descriptions and permanent quest rewards.",
+        "pt": "Essências, runas, núcleos de alma e ídolos, tiers de modificadores com níveis, bases de item, mods dos únicos, gemas com descrição e recompensas permanentes de missão."
+      }
+    },
+    {
+      "id": "repoe",
+      "name": "RePoE (PoE 2)",
+      "url": "https://github.com/repoe-fork/poe2",
+      "feeds": {
+        "en": "Omens, campaign areas (act, area level, town, waypoint) and the item icons EE2 does not have, exported from the game files. Also the passive tree nodes, the gem names and the game's own glossary of league mechanics, in English and Portuguese.",
+        "pt": "Presságios, áreas da campanha (ato, nível da área, cidade, ponto de teleporte) e os ícones de item que faltam no EE2, exportados dos arquivos do jogo. Também os nós da árvore de passivas, os nomes das gemas e o glossário do jogo sobre as mecânicas da liga, em inglês e português."
+      }
+    },
+    {
+      "id": "poe2db",
+      "name": "PoE2DB",
+      "url": "https://poe2db.tw/pt/",
+      "feeds": {
+        "en": "What the game marks on the world map of each campaign area: bosses, chests, rare monsters and their names. Also the endgame quests, bosses and the waystone each place asks for.",
+        "pt": "O que o jogo marca no mapa-múndi em cada área da campanha: chefes, baús, monstros raros e os nomes deles. Também as missões e os chefes do fim de jogo, com a pedra-guia que cada lugar pede."
+      }
+    },
+    {
+      "id": "ninja",
+      "name": "poe.ninja",
+      "url": "https://poe.ninja/poe2/economy",
+      "feeds": {
+        "en": "Prices and listing counts used by the unique ranking and the guides.",
+        "pt": "Preços e número de anúncios do ranking de únicos e dos guias."
+      }
+    },
+    {
+      "id": "maxroll",
+      "name": "Maxroll",
+      "url": "https://maxroll.gg/poe2",
+      "feeds": {
+        "en": "Build guides exported as .build.json, read by the build checker.",
+        "pt": "Guias de build exportados em .build.json, lidos pelo build checker."
+      }
+    },
+    {
+      "id": "mythras",
+      "name": "Gamertag Mythras",
+      "url": "https://gamertagmythras.com/blog/path-of-exile-2/path-of-exile-2-pinnacle-bosses",
+      "feeds": {
+        "en": "Order of the steps to each pinnacle boss, the league mechanic and the ascendancy trials, retold in our own words and checked against the game's data.",
+        "pt": "Ordem dos passos até cada chefe supremo, a mecânica da liga e as provações de ascendência, recontada com nossas palavras e conferida nos dados do jogo."
+      }
+    },
+    {
+      "id": "poe2re",
+      "name": "poe2.re",
+      "url": "https://poe2.re",
+      "feeds": {
+        "en": "Reference used to confirm the in-game search syntax (no code copied).",
+        "pt": "Referência usada para conferir a sintaxe da busca do jogo (nenhum código copiado)."
+      }
+    },
+    {
+      "id": "neversink",
+      "name": "NeverSink Filter for PoE2",
+      "url": "https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/releases/tag/1.0.1a",
+      "license": "MIT",
+      "feeds": {
+        "en": "Preferred and alternative normal and magic crafting bases at item level 82+, from Regular's endgame crafting sections.",
+        "pt": "Bases normais e mágicas preferidas e alternativas de nível de item 82+, das seções de crafting de endgame do Regular."
+      }
+    },
+    {
+      "id": "poe2wiki",
+      "name": "Path of Exile 2 Wiki",
+      "url": "https://www.poe2wiki.net",
+      "license": "CC BY-NC-SA",
+      "feeds": {
+        "en": "Story window: act and character summaries written in our own words, with a link to each page. Portraits load from the wiki (art © Grinding Gear Games).",
+        "pt": "Janela de história: resumos dos atos e personagens com nossas palavras, com link para cada página. Retratos carregados da wiki (arte © Grinding Gear Games)."
+      }
+    }
+  ]
+}

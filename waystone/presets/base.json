@@ -1,0 +1,24 @@
+{
+  "id": "base",
+  "axis": "base",
+  "name": {"en": "Any build", "pt": "Qualquer build"},
+  "patch": "0.4",
+  "mods": [
+    {"statRef": "Players and their Minions deal no damage for 3 out of every 10 seconds", "decision": "warning", "severity": 2},
+    {"statRef": "#% maximum Player Resistances", "decision": "warning", "severity": 2},
+    {"statRef": "Monster Damage Penetrates #% Elemental Resistances", "decision": "warning", "severity": 1},
+    {"statRef": "Players are Marked for Death for # seconds\nafter killing a Rare or Unique monster", "decision": "warning", "severity": 1},
+    {"statRef": "Players are periodically Cursed with Elemental Weakness", "decision": "warning", "severity": 1},
+    {"statRef": "Players are periodically Cursed with Temporal Chains", "decision": "warning", "severity": 1},
+    {"statRef": "Players gain #% reduced Flask Charges", "decision": "warning", "severity": 1},
+    {"statRef": "Monsters have #% increased Critical Hit Chance", "decision": "warning", "severity": 1},
+    {"statRef": "Monsters have #% Critical Damage Bonus", "decision": "warning", "severity": 1},
+    {"statRef": "Monsters have #% increased Attack, Cast and Movement Speed", "decision": "warning", "severity": 1},
+    {"statRef": "Monsters deal #% of Damage as Extra Fire", "decision": "warning", "severity": 1},
+    {"statRef": "Monsters deal #% of Damage as Extra Cold", "decision": "warning", "severity": 1},
+    {"statRef": "Monsters deal #% of Damage as Extra Lightning", "decision": "warning", "severity": 1},
+    {"statRef": "Monsters deal #% of Damage as Extra Chaos", "decision": "warning", "severity": 1},
+    {"statRef": "#% increased Monster Damage", "decision": "warning", "severity": 1},
+    {"statRef": "#% more Monster Life", "decision": "warning", "severity": 1}
+  ]
+}
