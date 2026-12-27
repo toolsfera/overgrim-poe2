@@ -71,7 +71,7 @@
         :aria-expanded="open"
         @click="open = !open"
       >
-        <ExtIcon :name="open ? 'chevron-up' : 'chevron-down'" />
+        <ExtIcon name="chevron-down" class="ext-chevron" />
       </button>
     </div>
 

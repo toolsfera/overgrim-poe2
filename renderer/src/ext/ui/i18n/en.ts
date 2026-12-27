@@ -873,12 +873,14 @@ export const en = {
           "This address opens a page on {site}, and the build is not in it.",
         find: "On that page, look for the Path of Building button or the one that exports the build.",
         code: "If it copies a link or a code, paste it here.",
-        file: "If it downloads a .build file, import it in the game's Build Planner and pick it in the In-game guide (.build) tab.",
+        file: "If it downloads a .build file, import it in the game's Build Planner and pick it under “I have an in-game guide (.build)”.",
       },
       unknown:
         "I did not recognise this. Paste a link from Maxroll (poe2/pob) or poe.ninja (poe2/pob), a Path of Building code, or the contents of a .build file.",
     },
     link: {
+      title: "Guide link",
+      text: "Save the address of the guide page to open it from here.",
       add: "Add link",
       open: "Open link",
       edit: "Edit link",
@@ -903,6 +905,8 @@ export const en = {
       failed: "Could not open or close Path of Building: {detail}",
     },
     trash: {
+      title: "Delete the Path of Building build",
+      text: "Sends the file {file} to the Windows Recycle Bin.",
       tooltip: "Move this file to the Recycle Bin",
       confirm: "Move {file} to the Recycle Bin? You can restore it from there.",
       confirm_button: "Move to Recycle Bin",
@@ -929,20 +933,20 @@ export const en = {
     guide: "Guide (.build)",
     none: "None",
     start: {
+      tabs: { build: "Your build", extras: "Hotkeys and extras" },
       title: "Which build do you follow?",
-      link: {
-        title: "Link or code",
-        text: "Paste the link Maxroll or poe.ninja makes when you export the build, or a Path of Building code. The address of a guide or character page does not work.",
-        paste: "Paste the link or code here",
-      },
+      paste: "Paste the build link here",
+      accepts:
+        "Paste the link Maxroll or poe.ninja makes when you export the build, or a Path of Building code. The address of a guide or character page does not work.",
+      pick: "Pick a file",
       pob: {
-        title: "Path of Building",
-        text: "Pick the character you saved in Path of Building. It is the most complete way: it compares with the guide and measures each swap.",
+        title: "I use Path of Building",
+        text: "Compares your character with the guide and measures each swap.",
         none: "No saved build yet. Save it in Path of Building (Ctrl+S) and it shows up here: {folder}",
       },
       plan: {
-        title: "In-game guide (.build)",
-        text: "Pick the guide you imported in the game's Build Planner. The app tells you when your level calls for new gems or passives.",
+        title: "I have an in-game guide (.build)",
+        text: "Tells you when your level calls for new gems or a respec.",
         none: "No guide yet. Import one in the game's Build Planner and it shows up here.",
       },
       without:

@@ -40,6 +40,7 @@
         }}</span>
         <template v-if="!group.available">{{ group.lockedLabel }}</template>
       </span>
+      <ExtIcon name="chevron-down" class="ext-chevron" />
     </summary>
     <ol class="ext-mods-row__tiers">
       <li
@@ -92,7 +93,7 @@ const { t } = useExtI18n();
 <style scoped>
 .ext-mods-row > summary {
   display: grid;
-  grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+  grid-template-columns: 3.25rem minmax(0, 1fr) auto auto;
   align-items: baseline;
   gap: var(--ext-space-2);
   padding: var(--ext-space-1) var(--ext-space-2);

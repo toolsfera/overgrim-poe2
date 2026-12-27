@@ -855,6 +855,17 @@ button.ext-slot:hover:not(:disabled),
   border-radius: 50%;
 }
 
+/* A flecha de tudo que abre e fecha: para baixo fechado, para cima aberto. O tempo é o de Skins. */
+.ext-chevron {
+  flex: none;
+  font-size: 0.8em;
+  transition: transform var(--ext-fade, 150ms) ease-out;
+}
+[aria-expanded="true"] > .ext-chevron,
+details[open] > summary > .ext-chevron {
+  transform: rotate(180deg);
+}
+
 /* Parte que abre com um clique (ExtFold). */
 .ext-fold > summary {
   display: flex;
@@ -871,12 +882,6 @@ button.ext-slot:hover:not(:disabled),
 }
 .ext-fold > summary:hover {
   color: var(--ext-ink);
-}
-.ext-fold__arrow {
-  transition: transform 120ms;
-}
-.ext-fold[open] > summary > .ext-fold__arrow {
-  transform: rotate(90deg);
 }
 .ext-fold__body {
   display: grid;

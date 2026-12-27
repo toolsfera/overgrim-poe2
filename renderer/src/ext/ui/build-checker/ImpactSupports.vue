@@ -121,7 +121,7 @@
           v-if="all ? report.better.length > FIRST : hidden > 0"
           small
           variant="ghost"
-          :icon="all ? 'chevron-up' : 'chevron-down'"
+          :aria-expanded="all"
           :label="
             all
               ? t('build_checker.impact.less')

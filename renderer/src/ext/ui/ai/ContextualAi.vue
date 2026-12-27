@@ -2,10 +2,6 @@
   <section v-if="enabled" class="ext-context-ai" :data-open="open">
     <ExtButton icon="chat" :aria-expanded="open" @click="open = !open">
       <span>{{ t("context_ai.title") }}</span>
-      <ExtIcon
-        :name="open ? 'chevron-up' : 'chevron-down'"
-        class="ext-context-ai__chevron"
-      />
     </ExtButton>
 
     <div v-if="open" class="ext-context-ai__panel">
@@ -214,10 +210,6 @@ async function ask(question: string) {
 
 <style scoped>
 /* Sem margem própria: quem põe o botão na tela é que dá o espaço em volta. */
-.ext-context-ai__chevron {
-  font-size: 0.75em;
-  color: var(--ext-muted);
-}
 .ext-context-ai__panel {
   display: grid;
   gap: var(--ext-space-2);

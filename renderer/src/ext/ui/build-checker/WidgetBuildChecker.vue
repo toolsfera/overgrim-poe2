@@ -57,11 +57,16 @@
           :busy="busy"
           :guide-site="guideSite"
           :code-error="codeError"
-          :used="usedSources"
+          :pob-files="pobFiles"
+          :plan-files="planFiles"
+          :pob-file="config.pobFile"
+          :plan-file="config.planFile"
+          :pob-folder="pobFolder"
           :has-build="!!analysis"
           @load="loadCode"
+          @choose="choose"
         >
-          <template v-if="pastedXml || pastedPlan" #link>
+          <template v-if="pastedXml || pastedPlan" #pasted>
             <p class="ext-bc__pasted">
               <span>{{ t("build_checker.pasted_active") }}</span>
               <ExtButton
@@ -70,76 +75,16 @@
               />
             </p>
           </template>
-          <template #pob>
-            <span v-if="pobFiles.length" class="ext-bc__file">
-              <ExtSelect
-                :model-value="config.pobFile ?? ''"
-                :aria-label="t('build_checker.start.pob.title')"
-                @change="choose('pobFile', $event)"
-              >
-                <option value="">{{ t("build_checker.pob_none") }}</option>
-                <option v-for="f in pobFiles" :key="f.file" :value="f.file">
-                  {{ f.file }}
-                </option>
-              </ExtSelect>
-              <ExtButton
-                v-if="config.pobFile"
-                :disabled="busy"
-                @click.prevent="trashAsk = config.pobFile"
-                icon="trash"
-                icon-only
-                :label="t('build_checker.trash.tooltip')"
-              />
-            </span>
-            <p v-else class="ext-bc__none">
-              {{ t("build_checker.start.pob.none", { folder: pobFolder }) }}
-            </p>
-            <p
-              v-if="trashAsk && trashAsk === config.pobFile"
-              class="ext-bc__pasted"
-              role="alert"
-            >
-              <span>{{
-                t("build_checker.trash.confirm", { file: trashAsk })
-              }}</span>
-              <span class="ext-bc__actions">
-                <ExtButton
-                  @click="trashPob"
-                  :label="t('build_checker.trash.confirm_button')"
-                />
-                <ExtButton
-                  @click="trashAsk = null"
-                  :label="t('build_checker.trash.cancel')"
-                />
-              </span>
-            </p>
-            <div v-if="analysis" class="ext-bc__swap">
-              <ExtNote :text="t('build_checker.worn.how')" />
+          <template #extras>
+            <ExtWell :title="t('build_checker.worn.title')">
+              <p>{{ t("build_checker.worn.how") }}</p>
               <ExtHotkeyLink
                 :hotkey="wornHotkey"
                 widget-type="ext-build-checker"
               />
-            </div>
-          </template>
-          <template #plan>
-            <p v-if="!planFiles.length" class="ext-bc__none">
-              {{ t("build_checker.start.plan.none") }}
-            </p>
-            <div v-if="planFiles.length" class="ext-bc__guide">
-              <ExtField
-                :label="t('build_checker.guide')"
-                class="ext-bc__guide-field"
-              >
-                <ExtSelect
-                  :model-value="config.planFile ?? ''"
-                  @change="choose('planFile', $event)"
-                >
-                  <option value="">{{ t("build_checker.none") }}</option>
-                  <option v-for="f in planFiles" :key="f.file" :value="f.file">
-                    {{ f.file }}
-                  </option>
-                </ExtSelect>
-              </ExtField>
+            </ExtWell>
+            <ExtWell :title="t('build_checker.link.title')">
+              <p>{{ t("build_checker.link.text") }}</p>
               <div class="ext-bc__actions">
                 <ExtButton
                   v-if="buildUrl"
@@ -159,39 +104,70 @@
                   "
                 />
               </div>
-            </div>
-            <form
-              v-if="editingLink"
-              class="ext-bc__link-form"
-              novalidate
-              @submit.prevent="saveBuildLink"
-            >
-              <ExtField
-                :label="t('build_checker.link.label')"
-                class="ext-bc__guide-field"
+              <form
+                v-if="editingLink"
+                class="ext-bc__link-form"
+                novalidate
+                @submit.prevent="saveBuildLink"
               >
-                <ExtInput
-                  v-model.trim="linkDraft"
-                  type="url"
-                  :aria-invalid="linkError || undefined"
-                  @input="linkError = false"
-                />
-              </ExtField>
-              <div class="ext-bc__actions">
-                <ExtButton
-                  type="submit"
-                  :label="t('build_checker.link.save')"
-                />
-                <ExtButton
-                  v-if="buildUrl"
-                  @click="removeBuildLink"
-                  :label="t('build_checker.remove')"
-                />
-              </div>
-              <p v-if="linkError" role="alert" class="ext-bc__error">
-                {{ t("build_checker.link.invalid") }}
+                <ExtField
+                  :label="t('build_checker.link.label')"
+                  class="ext-bc__guide-field"
+                >
+                  <ExtInput
+                    v-model.trim="linkDraft"
+                    type="url"
+                    :aria-invalid="linkError || undefined"
+                    @input="linkError = false"
+                  />
+                </ExtField>
+                <div class="ext-bc__actions">
+                  <ExtButton
+                    type="submit"
+                    :label="t('build_checker.link.save')"
+                  />
+                  <ExtButton
+                    v-if="buildUrl"
+                    @click="removeBuildLink"
+                    :label="t('build_checker.remove')"
+                  />
+                </div>
+                <p v-if="linkError" role="alert" class="ext-bc__error">
+                  {{ t("build_checker.link.invalid") }}
+                </p>
+              </form>
+            </ExtWell>
+            <ExtWell
+              v-if="config.pobFile"
+              :title="t('build_checker.trash.title')"
+            >
+              <p>
+                {{ t("build_checker.trash.text", { file: config.pobFile }) }}
               </p>
-            </form>
+              <ExtButton
+                v-if="trashAsk !== config.pobFile"
+                :disabled="busy"
+                icon="trash"
+                :label="t('build_checker.trash.tooltip')"
+                class="ext-bc__trash"
+                @click="trashAsk = config.pobFile"
+              />
+              <p v-else class="ext-bc__pasted" role="alert">
+                <span>{{
+                  t("build_checker.trash.confirm", { file: trashAsk })
+                }}</span>
+                <span class="ext-bc__actions">
+                  <ExtButton
+                    @click="trashPob"
+                    :label="t('build_checker.trash.confirm_button')"
+                  />
+                  <ExtButton
+                    @click="trashAsk = null"
+                    :label="t('build_checker.trash.cancel')"
+                  />
+                </span>
+              </p>
+            </ExtWell>
           </template>
         </BuildStart>
 
@@ -750,12 +726,6 @@ export default defineComponent({
       return await usePobCode(downloaded.value);
     }
 
-    const usedSources = computed(() => [
-      ...(pastedXml.value || pastedPlan.value ? (["link"] as const) : []),
-      ...(props.config.pobFile ? (["pob"] as const) : []),
-      ...(props.config.planFile ? (["plan"] as const) : []),
-    ]);
-
     /** O motivo fica junto do campo e some quando a pessoa muda o texto. */
     const codeError = ref("");
     watch(code, () => {
@@ -893,7 +863,6 @@ export default defineComponent({
       pobFiles,
       planFiles,
       pobFolder,
-      usedSources,
       buildUrl,
       linkDraft,
       editingLink,
@@ -939,6 +908,10 @@ export default defineComponent({
 </script>
 
 <style scoped>
+.ext-bc__trash {
+  align-self: flex-start;
+  justify-self: start;
+}
 .ext-bc {
   width: 30rem;
   max-height: 75vh;
