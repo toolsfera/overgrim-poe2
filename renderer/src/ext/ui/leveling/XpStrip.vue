@@ -46,14 +46,13 @@
       <div class="ext-xp__row ext-xp__facts">
         <span class="ext-xp__level" :title="t('xp.level_hint')">
           {{ t("xp.level") }}
-          <!-- Com o overlay fechado não há mouse: mostra só o número. -->
           <LevelStepper
             v-if="editable"
             :level="level"
             :known="known"
             @level="emit('level', $event)"
           />
-          <strong v-else>{{ known ? level : "?" }}</strong>
+          <GameLevel v-else :level="level" :known="known" />
         </span>
         <span v-if="ready" class="ext-xp__key ext-xp__key--here">{{
           t("xp.area", [area])
@@ -70,6 +69,7 @@
 import ExtIcon from "../components/ExtIcon.vue";
 import { computed } from "vue";
 import { xpRuler } from "../../core/reference/xp-range";
+import GameLevel from "./GameLevel.vue";
 import LevelStepper from "./LevelStepper.vue";
 import { widgetImage } from "../dock/widget-icons";
 import AreaSights from "../area/AreaSights.vue";

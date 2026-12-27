@@ -7,31 +7,46 @@
     keep-size
   >
     <!-- [ext] visual e conselho do addon; a conta é a mesma (core/reference/campaign-progress) -->
-    <XpThin
-      v-if="config.thin"
+    <div ref="strip" class="ext-theme">
+      <XpThin
+        v-if="config.thin"
+        :level="playerLevel"
+        :known="levelKnown"
+        :area="area"
+        :show-exp="config.showExp"
+        :editable="overlayOpen"
+        @level="setLevel"
+        @full="swapView"
+      />
+      <XpStrip
+        v-else
+        :level="playerLevel"
+        :known="levelKnown"
+        :area="area"
+        :show-exp="config.showExp"
+        :editable="overlayOpen"
+        @level="setLevel"
+        @thin="swapView"
+      />
+    </div>
+    <XpGameButtons
+      :config="config"
+      :strip="strip"
       :level="playerLevel"
-      :known="levelKnown"
-      :area="area"
-      :show-exp="config.showExp"
-      :editable="overlayOpen"
       @level="setLevel"
-      @full="swapView"
-    />
-    <XpStrip
-      v-else
-      :level="playerLevel"
-      :known="levelKnown"
-      :area="area"
-      :show-exp="config.showExp"
-      :editable="overlayOpen"
-      @level="setLevel"
-      @thin="swapView"
     />
   </Widget>
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, inject, onMounted, PropType } from "vue";
+import {
+  computed,
+  defineComponent,
+  inject,
+  onMounted,
+  PropType,
+  shallowRef,
+} from "vue";
 
 import Widget from "../overlay/Widget.vue";
 import { WidgetManager, WidgetSpec } from "../overlay/interfaces";
@@ -39,6 +54,7 @@ import { XpWidget } from "./widget";
 import { useClientLog } from "../client-log/client-log";
 import XpStrip from "@/ext/ui/leveling/XpStrip.vue"; // [ext]
 import XpThin from "@/ext/ui/leveling/XpThin.vue"; // [ext]
+import XpGameButtons from "@/ext/ui/leveling/XpGameButtons.vue"; // [ext]
 import {
   levelKnown,
   markLevelTyped,
@@ -71,7 +87,7 @@ export default defineComponent({
       };
     },
   } satisfies WidgetSpec,
-  components: { Widget, XpStrip, XpThin },
+  components: { Widget, XpGameButtons, XpStrip, XpThin },
   props: {
     config: {
       type: Object as PropType<XpWidget>,
@@ -96,6 +112,7 @@ export default defineComponent({
     }
 
     return {
+      strip: shallowRef<HTMLElement | null>(null), // [ext]
       swapView,
       overlayOpen: inject<WidgetManager>("wm")!.active, // [ext]
       playerLevel,

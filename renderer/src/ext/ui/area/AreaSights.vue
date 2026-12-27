@@ -28,7 +28,7 @@
 
 <script setup lang="ts">
 import ExtIcon from "../components/ExtIcon.vue";
-import { computed, shallowRef } from "vue";
+import { computed, shallowRef, watchEffect } from "vue";
 import { loadCampaign } from "../../adapters/ext-data/load-crafting-data";
 import { findArea, type CampaignData } from "../../core/reference/areas";
 import { sightAreaId, sightRows } from "../../core/reference/area-sights";
@@ -36,7 +36,7 @@ import { useOpenWidget } from "../composables/use-open-widget";
 import { useExtI18n } from "../i18n";
 import { campaignLive, sightState } from "../reference/campaign-live";
 import { campaignState } from "../reference/campaign-store";
-import { sightChip } from "./sight-chips";
+import { shownChips, sightChip } from "./sight-chips";
 import SightChipButton from "./SightChipButton.vue";
 import { areaSights, loadSights } from "./sights-store";
 
@@ -87,6 +87,8 @@ const chips = computed(() => {
     sightState,
   ).map((row) => sightChip(row, t, locale.value));
 });
+/** O cartão que abre com o mouse durante o jogo lê daqui. */
+watchEffect(() => (shownChips.value = chips.value));
 </script>
 
 <style scoped>

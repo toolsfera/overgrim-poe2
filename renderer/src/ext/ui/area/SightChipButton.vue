@@ -6,6 +6,9 @@
     :data-state="chip.state"
     :title="chip.title"
     :aria-label="chip.title"
+    :data-tick="
+      editable ? undefined : JSON.stringify([chip.key, chip.state !== 'done'])
+    "
     @click="editable && setMarked(chip.key, chip.state !== 'done')"
   >
     <span class="ext-sight__icon">
@@ -24,7 +27,10 @@ import ExtIcon from "../components/ExtIcon.vue";
 import { setMarked } from "../reference/campaign-live";
 import type { SightChip } from "./sight-chips";
 
-/** Um chefe, baú ou outro lugar da área; um clique marca ou desmarca. */
+/**
+ * Um chefe, baú ou outro lugar da área; um clique marca ou desmarca. Com o overlay fechado o clique vem
+ * da janelinha de botões (`data-tick`, leveling/XpGameButtons.vue).
+ */
 defineProps<{ chip: SightChip; label?: string; editable: boolean }>();
 </script>
 
