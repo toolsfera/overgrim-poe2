@@ -1,10 +1,9 @@
 # Fixtures de `.build.json`
 
-Arquivos reais do build planner do PoE2, separados pelo site de origem. Usados só em testes.
+Só para testes. O formato é o do Build Planner do jogo, e o conteúdo é nosso.
 
-| Arquivo | Origem | Autor |
-|---------|--------|-------|
-| `maxroll/minion-army-lich.build.json` | https://maxroll.gg/poe2/planner/56dw80q4 | helmbreaker (Maxroll) |
+| Arquivo                        | Origem                                                                                         |
+| ------------------------------ | ---------------------------------------------------------------------------------------------- |
+| `synthetic-minions.build.json` | **Sintético**, escrito à mão, com a mesma estrutura dos arquivos que os sites de guia exportam |
 
-O conteúdo dos guias pertence aos autores e aos sites. Antes do release público, confirmar se a redistribuição
-é permitida ou trocar por fixtures sintéticos com a mesma estrutura.
+Guia real não entra aqui: o texto é do autor e do site.

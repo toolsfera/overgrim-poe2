@@ -57,6 +57,7 @@
           v-model="code"
           :busy="busy"
           :pob-files="pobFiles"
+          :guide-site="guideSite"
           :plan-files="planFiles"
           :pob-file="config.pobFile"
           :plan-file="config.planFile"
@@ -112,11 +113,12 @@
               :placeholder="t('build_checker.paste_code')"
             />
             <ExtButton
-              :disabled="!code || busy"
+              :disabled="!code || !!guideSite || busy"
               type="submit"
               :label="t('build_checker.load_code')"
             />
           </form>
+          <GuidePageHelp v-if="guideSite" :site="guideSite" />
           <p v-if="pastedXml || pastedPlan" class="ext-bc__pasted">
             <span>{{ t("build_checker.pasted_active") }}</span>
             <ExtButton
@@ -325,6 +327,7 @@ import { pobStatus, refreshPobStatus } from "./pob-app-store";
 import { extKey, useExtI18n } from "../i18n";
 import BuildCheckerReport from "./BuildCheckerReport.vue";
 import BuildStart from "./BuildStart.vue";
+import GuidePageHelp from "./GuidePageHelp.vue";
 import { buildLinkUrl, type BuildCheckerWidget } from "./widget";
 import {
   awaitingBuildFile,
@@ -367,6 +370,7 @@ export default defineComponent({
   components: {
     BuildCheckerReport,
     BuildStart,
+    GuidePageHelp,
     ContextualAi,
     ExtButton,
     ExtField,
@@ -764,15 +768,18 @@ export default defineComponent({
       return await usePobCode(downloaded.value);
     }
 
+    /** Página de guia não traz a build: a ajuda aparece ao colar, sem esperar o clique. */
+    const guideSite = computed(() => {
+      const source = detectBuildSource(code.value);
+      return source.kind === "guide-page" ? source.site : null;
+    });
+
     /** Um campo só: link de build, código do PoB, XML ou o `.build` do jogo. */
     async function loadCode() {
       const source = detectBuildSource(code.value);
       errors.value = [];
       switch (source.kind) {
         case "guide-page":
-          errors.value = [
-            t("build_checker.source.guide_page", { site: source.site }),
-          ];
           return;
         case "unknown":
           errors.value = [t("build_checker.source.unknown")];
@@ -915,6 +922,7 @@ export default defineComponent({
       analysis,
       aiContext,
       errors,
+      guideSite,
       busy,
       slow,
       code,

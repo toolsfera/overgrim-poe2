@@ -4,7 +4,7 @@ import { extractSlotRecommendation, parseStatPriority } from "./stat-priority";
 
 describe("extractSlotRecommendation", () => {
   const plan = parseBuildPlan(
-    readFixture("build-plans/maxroll/minion-army-lich.build.json"),
+    readFixture("build-plans/synthetic-minions.build.json"),
   )._unsafeUnwrap();
   const noteOf = (inventoryId: string) =>
     plan.slots.find((s) => s.inventoryId === inventoryId)!.noteText!;

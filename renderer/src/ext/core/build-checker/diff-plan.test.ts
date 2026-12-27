@@ -6,7 +6,7 @@ import { diffAgainstPlan } from "./diff-plan";
 import type { CharacterSnapshot } from "./types";
 
 const plan = parseBuildPlan(
-  readFixture("build-plans/maxroll/minion-army-lich.build.json"),
+  readFixture("build-plans/synthetic-minions.build.json"),
 )._unsafeUnwrap();
 
 describe("diffAgainstPlan", () => {

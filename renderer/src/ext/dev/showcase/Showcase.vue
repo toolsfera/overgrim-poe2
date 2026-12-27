@@ -309,7 +309,7 @@ import {
 } from "../../core/build-checker/analyze-build";
 import { loadBuildCheckerRules } from "../../adapters/ext-data/load-build-checker-rules";
 import pobXml from "../../../../../fixtures/pob/synthetic-witch-lvl68.xml?raw";
-import planJson from "../../../../../fixtures/build-plans/maxroll/minion-army-lich.build.json?raw";
+import planJson from "../../../../../fixtures/build-plans/synthetic-minions.build.json?raw";
 import AppTitlebar from "@/web/ui/AppTitlebar.vue";
 import CheckedItem from "@/web/price-check/CheckedItem.vue";
 import { AppConfig } from "@/web/Config";

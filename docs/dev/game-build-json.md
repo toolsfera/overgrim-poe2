@@ -6,8 +6,8 @@ Sites de guias (Maxroll e outros) exportam nesse formato e o jogador coloca o ar
 > **Extensão e pasta reais:** o jogo salva e lê esses arquivos como `.build` (JSON puro, sem BOM) em
 > `Documents/My Games/Path of Exile 2/BuildPlanner/`. O addon aceita `.build` e `.build.json`.
 
-> Documentado a partir de um arquivo real exportado pelo Maxroll
-> (`fixtures/build-plans/maxroll/minion-army-lich.build.json`). Como o jogo consome o arquivo,
+> Documentado a partir de um arquivo real exportado pelo Maxroll.
+> O exemplo dos testes é nosso (`fixtures/build-plans/synthetic-minions.build.json`). Como o jogo consome o arquivo,
 > a **estrutura** deve ser a mesma em qualquer site; o que tende a variar é o **conteúdo dos textos livres**
 > (`description`, `additional_text`). Confirmar com arquivos de outros sites assim que possível.
 
