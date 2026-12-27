@@ -41,10 +41,10 @@ export function gameDataNotice(
   const notices: (GameDataNotice | null)[] = [
     ready && { kind: "ready", key: `ready:${ready.builtAt}`, data: ready },
     needsApp ? { kind: "app", key: `app:${using.game}`, data: using } : null,
+    game ? { kind: "behind", key: `behind:${game}`, data: using, game } : null,
     seen.builtAt && using.builtAt > seen.builtAt
       ? { kind: "updated", key: `updated:${using.builtAt}`, data: using }
       : null,
-    game ? { kind: "behind", key: `behind:${game}`, data: using, game } : null,
   ];
   return (
     notices.find((notice) => notice && !seen.dismissed.includes(notice.key)) ??

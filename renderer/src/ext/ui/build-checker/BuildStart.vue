@@ -1,60 +1,42 @@
 <template>
-  <div class="ext-bstart">
-    <form class="ext-bstart__main" @submit.prevent="emit('load')">
-      <h3>{{ t("build_checker.start.title") }}</h3>
-      <div>
-        <ExtInput
-          :model-value="modelValue"
-          :placeholder="t('build_checker.start.paste')"
-          :aria-label="t('build_checker.start.paste')"
-          @update:model-value="emit('update:modelValue', String($event).trim())"
-        />
-        <ExtButton
-          type="submit"
-          variant="primary"
-          :loading="busy"
-          :disabled="!modelValue || !!guideSite"
-          :label="t('build_checker.load_code')"
-        />
-      </div>
-      <GuidePageHelp v-if="guideSite" :site="guideSite" />
-      <p v-else-if="codeError" class="ext-bstart__error" role="alert">
-        {{ codeError }}
-      </p>
-      <p v-else>{{ t("build_checker.start.accepts") }}</p>
-    </form>
-    <div class="ext-bstart__ways">
-      <section v-for="way in ways" :key="way.key">
-        <ExtIcon :name="way.icon" />
-        <div>
-          <b>{{ t(`build_checker.start.${way.id}.title`) }}</b>
-          <p>{{ t(`build_checker.start.${way.id}.text`) }}</p>
-          <p v-if="!way.files.length" class="ext-bstart__none">
-            {{ t(`build_checker.start.${way.id}.none`, { folder: pobFolder }) }}
-          </p>
-          <ExtSelect
-            v-else
-            :model-value="way.file ?? ''"
-            :aria-label="t(`build_checker.start.${way.id}.title`)"
-            @change="emit('choose', way.key, $event)"
-          >
-            <option value="">{{ t("build_checker.start.pick") }}</option>
-            <option v-for="f in way.files" :key="f.file" :value="f.file">
-              {{ f.file }}
-            </option>
-          </ExtSelect>
-        </div>
-      </section>
+  <section class="ext-bstart">
+    <h3>{{ t("build_checker.start.title") }}</h3>
+    <ExtTabs
+      v-model="tab"
+      nav
+      :tabs="tabs"
+      :label="t('build_checker.start.title')"
+    />
+    <div class="ext-bstart__body" role="tabpanel">
+      <p>{{ t(`build_checker.start.${tab}.text`) }}</p>
+      <template v-if="tab === 'link'">
+        <form @submit.prevent="emit('load')">
+          <ExtInput
+            :model-value="modelValue"
+            :placeholder="t('build_checker.start.link.paste')"
+            :aria-label="t('build_checker.start.link.paste')"
+            @update:model-value="
+              emit('update:modelValue', String($event).trim())
+            "
+          />
+          <ExtButton
+            type="submit"
+            variant="primary"
+            :loading="busy"
+            :disabled="!modelValue || !!guideSite"
+            :label="t('build_checker.load_code')"
+          />
+        </form>
+        <GuidePageHelp v-if="guideSite" :site="guideSite" />
+        <p v-else-if="codeError" class="ext-bstart__error" role="alert">
+          {{ codeError }}
+        </p>
+        <slot name="link" />
+      </template>
+      <slot v-else :name="tab" />
     </div>
-    <footer>
-      <p>{{ t("build_checker.start.without") }}</p>
-      <ExtButton
-        icon="tune"
-        :label="t('build_checker.start.more')"
-        @click="emit('more')"
-      />
-    </footer>
-  </div>
+    <p v-if="!hasBuild">{{ t("build_checker.start.without") }}</p>
+  </section>
 </template>
 
 <script lang="ts">
@@ -62,13 +44,14 @@ export default { name: "ExtBuildStart" };
 </script>
 
 <script setup lang="ts">
-import { computed } from "vue";
-import type { BuildFileEntry } from "@ipc/ext/build-files";
-import { ExtButton, ExtIcon, ExtInput, ExtSelect } from "../components";
+import { computed, ref } from "vue";
+import { ExtButton, ExtInput, ExtTabs } from "../components";
 import { useExtI18n } from "../i18n";
 import GuidePageHelp from "./GuidePageHelp.vue";
 
-/** O Verificador sem build: colar o link é o caminho principal; os arquivos vêm depois. */
+type Source = "link" | "pob" | "plan";
+
+/** De onde vem a build: três caminhos, um por aba, sempre à vista. A marca diz quais já estão em uso. */
 const props = defineProps<{
   modelValue: string;
   /** O site, quando o que foi colado é a página de um guia ou personagem. */
@@ -76,52 +59,41 @@ const props = defineProps<{
   /** Por que o que foi colado não carregou. */
   codeError: string;
   busy: boolean;
-  pobFiles: readonly BuildFileEntry[];
-  planFiles: readonly BuildFileEntry[];
-  pobFile: string | null;
-  planFile: string | null;
-  /** Onde o PoB guarda as builds, para dizer onde salvar. */
-  pobFolder: string | null;
+  /** Caminhos com algo escolhido. */
+  used: readonly Source[];
+  hasBuild: boolean;
 }>();
 const emit = defineEmits<{
   (e: "update:modelValue", value: string): void;
-  (e: "choose", key: "pobFile" | "planFile", event: Event): void;
-  (e: "load" | "more"): void;
+  (e: "load"): void;
 }>();
 const { t } = useExtI18n();
 
-const ways = computed(
-  () =>
-    [
-      {
-        id: "pob",
-        key: "pobFile",
-        icon: "person",
-        files: props.pobFiles,
-        file: props.pobFile,
-      },
-      {
-        id: "plan",
-        key: "planFile",
-        icon: "book",
-        files: props.planFiles,
-        file: props.planFile,
-      },
-    ] as const,
+const tab = ref<Source>(props.used.includes("pob") ? "pob" : "link");
+const tabs = computed(() =>
+  (["link", "pob", "plan"] as const).map((value) => ({
+    value,
+    label: t(`build_checker.start.${value}.title`),
+    icon: props.used.includes(value) ? ("check" as const) : undefined,
+  })),
 );
 </script>
 
 <style scoped>
 .ext-bstart {
   display: grid;
-  gap: var(--ext-space-4);
+  gap: var(--ext-space-3);
   margin: var(--ext-space-4) 0;
 }
 .ext-bstart p {
   margin: 0;
   color: var(--ext-muted);
 }
-.ext-bstart__main {
+.ext-bstart h3 {
+  margin: 0;
+  font: normal var(--ext-text-title) var(--ext-font-display);
+}
+.ext-bstart__body {
   display: grid;
   gap: var(--ext-space-3);
   padding: var(--ext-space-4);
@@ -129,57 +101,18 @@ const ways = computed(
   border-radius: var(--ext-radius);
   background: var(--ext-well);
 }
-.ext-bstart__main h3 {
-  margin: 0;
-  font: normal var(--ext-text-title) var(--ext-font-display);
+.ext-bstart__body > p {
+  color: var(--ext-ink);
 }
-.ext-bstart__main > div {
+.ext-bstart form {
   display: flex;
   align-items: center;
   gap: var(--ext-space-2);
 }
-.ext-bstart__main > div > :first-child {
+.ext-bstart form > :first-child {
   flex: 1;
-}
-.ext-bstart__ways {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-  gap: var(--ext-space-3);
-}
-.ext-bstart__ways section {
-  display: flex;
-  gap: var(--ext-space-3);
-  padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
-}
-.ext-bstart__ways section > .ext-icon {
-  color: var(--ext-gold);
-  font-size: 1.5rem;
-}
-.ext-bstart__ways section > div {
-  display: grid;
-  flex: 1;
-  gap: var(--ext-space-2);
-  align-content: start;
-  min-width: 0;
-}
-.ext-bstart b {
-  font-weight: 600;
-}
-.ext-bstart .ext-bstart__none {
-  color: var(--ext-ink);
-  overflow-wrap: anywhere;
 }
 .ext-bstart .ext-bstart__error {
   color: var(--ext-verdict-skip);
-}
-.ext-bstart footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ext-space-3);
 }
 </style>

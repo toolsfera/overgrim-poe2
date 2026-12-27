@@ -11,7 +11,11 @@ import type {
 import { findPobExe, type PobAppOptions } from "../pob-app/pob-app";
 
 const TIMEOUT_MS = 20_000;
-const IDLE_MS = 3 * 60_000;
+/**
+ * Aberto, o motor ocupa uns 650 MB e responde em 0,2 s; abrir de novo leva uns 4 s. Meio minuto cobre quem
+ * consulta uma peça atrás da outra e devolve a memória ao jogo logo depois.
+ */
+const IDLE_MS = 30_000;
 
 /** O que o motor usa do processo; nos testes, um processo falso. */
 export type EngineChild = Pick<

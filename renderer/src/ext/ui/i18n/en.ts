@@ -873,7 +873,7 @@ export const en = {
           "This address opens a page on {site}, and the build is not in it.",
         find: "On that page, look for the Path of Building button or the one that exports the build.",
         code: "If it copies a link or a code, paste it here.",
-        file: "If it downloads a .build file, import it in the game's Build Planner and pick it in the guide field (.build).",
+        file: "If it downloads a .build file, import it in the game's Build Planner and pick it in the In-game guide (.build) tab.",
       },
       unknown:
         "I did not recognise this. Paste a link from Maxroll (poe2/pob) or poe.ninja (poe2/pob), a Path of Building code, or the contents of a .build file.",
@@ -887,10 +887,7 @@ export const en = {
       invalid: "Paste a full link starting with https:// or http://.",
     },
     name: "Build checker",
-    character: "Path of Building file (optional)",
     pob_none: "None: don't use a PoB file",
-    pob_optional:
-      "Only used if you pick it. Shows gems, items and defences; make sure it is the character you are playing.",
     no_build:
       "No build being analysed. Pick a PoB file or paste a code to see gems, items and defences.",
     pasted_active: "Using the pasted build.",
@@ -933,35 +930,31 @@ export const en = {
     none: "None",
     start: {
       title: "Which build do you follow?",
-      paste: "Paste the build link here",
-      accepts:
-        "Paste the link Maxroll or poe.ninja makes when you export the build, or a Path of Building code. The address of a guide or character page does not work.",
-      pick: "Pick a file",
+      link: {
+        title: "Link or code",
+        text: "Paste the link Maxroll or poe.ninja makes when you export the build, or a Path of Building code. The address of a guide or character page does not work.",
+        paste: "Paste the link or code here",
+      },
       pob: {
-        title: "I use Path of Building",
-        text: "Compares your character with the guide and measures each swap.",
+        title: "Path of Building",
+        text: "Pick the character you saved in Path of Building. It is the most complete way: it compares with the guide and measures each swap.",
         none: "No saved build yet. Save it in Path of Building (Ctrl+S) and it shows up here: {folder}",
       },
       plan: {
-        title: "I have an in-game guide (.build)",
-        text: "Tells you when your level calls for new gems or a respec.",
+        title: "In-game guide (.build)",
+        text: "Pick the guide you imported in the game's Build Planner. The app tells you when your level calls for new gems or passives.",
         none: "No guide yet. Import one in the game's Build Planner and it shows up here.",
       },
       without:
         "No build yet? Prices, campaign, guides and the loot filter work without one.",
-      more: "All options",
-      less: "Fewer options",
     },
     change_build: "Change build",
-    paste_code: "Paste a build link, PoB code or .build",
     load_code: "Load",
     refresh_hint: "Read the build saved in PoB again",
     refresh: "Refresh",
     summary: "{cls}, level {level}",
     guide_name: "Guide: {0}",
     no_findings: "Nothing to fix by the current rules.",
-    no_pob_builds:
-      "No build saved in {folder}. Save the build in Path of Building (Ctrl+S) and click Refresh, or paste its code below.",
     loading: "Loading…",
     errors: {
       "folder-not-found":

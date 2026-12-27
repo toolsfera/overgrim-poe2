@@ -1,5 +1,8 @@
 <template>
-  <header class="ext-theme ext-coltitle">
+  <header
+    class="ext-theme ext-coltitle"
+    :class="{ 'ext-coltitle--inset': inset }"
+  >
     <div>
       <h3>{{ t(`item_views.columns.${id}.title`) }}</h3>
       <p>{{ t(`item_views.columns.${id}.hint`) }}</p>
@@ -15,8 +18,12 @@ export default { name: "ExtColumnTitle" };
 <script setup lang="ts">
 import { useExtI18n } from "../i18n";
 
-/** O alto de cada parte da janela do item: o nome dela e a pergunta que ela responde. */
-defineProps<{ id: "sell" | "build" | "craft" }>();
+/** O alto de cada parte da janela do item: a mesma faixa nas três, com o nome e a pergunta que ela responde. */
+defineProps<{
+  id: "sell" | "build" | "craft";
+  /** Dentro de um quadro com recuo: a faixa volta a encostar nas bordas dele. */
+  inset?: boolean;
+}>();
 const { t } = useExtI18n();
 </script>
 
@@ -27,9 +34,15 @@ const { t } = useExtI18n();
   align-items: center;
   justify-content: space-between;
   gap: var(--ext-space-2) var(--ext-space-3);
-  margin-bottom: var(--ext-space-3);
-  background: none;
+  box-sizing: border-box;
+  min-height: 3.75rem;
+  padding: var(--ext-space-2) var(--ext-space-3);
+  background: var(--ext-panel-raised);
   font-family: var(--ext-font-body);
+}
+.ext-coltitle--inset {
+  margin: calc(var(--ext-space-3) * -1) calc(var(--ext-space-3) * -1)
+    var(--ext-space-3);
 }
 .ext-coltitle h3 {
   margin: 0;
