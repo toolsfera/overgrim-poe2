@@ -33,6 +33,8 @@
       :config="config"
       :strip="strip"
       :level="playerLevel"
+      :known="levelKnown"
+      :area="area"
       @level="setLevel"
     />
   </Widget>

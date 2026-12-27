@@ -28,6 +28,16 @@ export function useXpView(props: XpProps) {
   const lost = computed(() =>
     exp.value >= 100 ? 0 : Math.max(1, Math.round(100 - exp.value)),
   );
+  /** O que o número quer dizer, com os níveis da pessoa. */
+  const explain = computed(() =>
+    lost.value
+      ? t("xp.explain_lost", {
+          lost: lost.value,
+          level: props.level,
+          area: props.area,
+        })
+      : t("xp.explain_full"),
+  );
   const advice = computed(() => xpAdvice(props.level, props.area));
   const rangeText = computed(() => {
     const { low, high } = goodXpAreas(props.level);
@@ -43,5 +53,5 @@ export function useXpView(props: XpProps) {
     if (!props.area) return t("xp.need_area");
     return t(`xp.advice.${advice.value}`);
   });
-  return { ready, expText, lost, rangeText, tone, headline };
+  return { ready, expText, explain, rangeText, tone, headline };
 }

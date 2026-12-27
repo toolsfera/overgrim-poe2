@@ -1923,7 +1923,11 @@ export const en = {
     back: "Keep editing",
   },
   xp: {
-    lost: "−{0}% XP",
+    of_xp: "{0} XP",
+    gain: "Experience gain",
+    explain_lost:
+      "The game cuts {lost}% of the experience because you are level {level} and the area is {area}.",
+    explain_full: "You get all the experience the monsters here give.",
     value_hint: "How much of the normal experience you get in this area",
     gauge_hint:
       "One square per area level. Green ones give 90% or more; the tall one is the area you are in",

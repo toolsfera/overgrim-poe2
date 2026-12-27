@@ -1930,7 +1930,11 @@ export const pt: ExtMessages = {
     back: "Continuar editando",
   },
   xp: {
-    lost: "−{0}% de XP",
+    of_xp: "{0} XP",
+    gain: "Ganho de experiência",
+    explain_lost:
+      "O jogo corta {lost}% da experiência porque você está no nível {level} e a área é {area}.",
+    explain_full: "Você ganha toda a experiência que os monstros daqui dão.",
     value_hint: "Quanto você ganha da experiência normal nesta área",
     gauge_hint:
       "Um quadrado por nível de área. Verdes rendem 90% ou mais; o mais alto é a área em que você está",

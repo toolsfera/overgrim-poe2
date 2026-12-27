@@ -7,10 +7,16 @@
       type="button"
       :data-act="button.act"
       data-over
-      :style="{ color: colors?.gold, ...button.style }"
+      :style="{
+        color: colors?.gold,
+        cursor: isXp(button.act) ? 'default' : undefined,
+        ...button.style,
+      }"
       :title="isLevel(button.act) ? t('xp.level_hint') : undefined"
       :aria-label="
-        t(isLevel(button.act) ? 'xp.level_hint' : 'area_card.toggle')
+        isXp(button.act)
+          ? explain
+          : t(isLevel(button.act) ? 'xp.level_hint' : 'area_card.toggle')
       "
     />
   </Teleport>
@@ -29,11 +35,13 @@ import { Host } from "@/web/background/IPC";
 import type { Anchor, Widget, WidgetManager } from "@/web/overlay/interfaces";
 import { shownChips } from "../area/sight-chips";
 import SightCard from "../area/SightCard.vue";
+import { widgetImage } from "../dock/widget-icons";
 import { useGameButtons } from "../hud/game-button";
 import { gameWidgetsHidden } from "../hud/game-widgets";
 import { isOffGame } from "../hud/hud-mode";
 import { useExtI18n } from "../i18n";
 import { campaignLive, setMarked } from "../reference/campaign-live";
+import { useXpView } from "./xp-view";
 
 /** Com o overlay fechado, o nível e os lugares da área continuam clicáveis na faixa de experiência. */
 const props = defineProps<{
@@ -41,13 +49,17 @@ const props = defineProps<{
   /** A faixa na tela. */
   strip: HTMLElement | null;
   level: number;
+  known: boolean;
+  area: number;
 }>();
 const emit = defineEmits<{ (e: "level", value: number): void }>();
-/** `["level", 1]` sobe um nível; o resto é `[lugar, feito]`. */
-type Act = ["level", number] | [string, boolean];
+/** `["level", 1]` sobe um nível; `["xp", 0]` só explica o número; o resto é `[lugar, feito]`. */
+type Act = ["level" | "xp", number] | [string, boolean];
 const isLevel = (act: string) => (JSON.parse(act) as Act)[0] === "level";
+const isXp = (act: string) => (JSON.parse(act) as Act)[0] === "xp";
 const wm = inject<WidgetManager>("wm")!;
 const { t } = useExtI18n();
+const { expText, explain, headline, rangeText, tone } = useXpView(props);
 
 const inGame = computed(
   () =>
@@ -70,6 +82,7 @@ const { body, buttons, colors } = useGameButtons(
     props.config.anchor,
     props.config.thin,
     props.level,
+    props.area,
     wm.size.value,
     campaignLive.zone,
     campaignLive.taken,
@@ -77,6 +90,7 @@ const { body, buttons, colors } = useGameButtons(
   ],
   () => false,
   (act) => {
+    if (isXp(act)) return;
     const [key, value] = JSON.parse(act) as Act;
     if (typeof value === "number") emit("level", props.level + value);
     else setMarked(key, value);
@@ -86,7 +100,23 @@ const { body, buttons, colors } = useGameButtons(
 const hovered = computed(() => {
   if (!over.value || !props.strip) return undefined;
   const [key] = JSON.parse(over.value) as Act;
-  const chip = shownChips.value.find((item) => item.key === key);
+  const chip =
+    key === "xp"
+      ? {
+          icon: widgetImage("experience-tracker") ?? "",
+          kind: t("xp.gain"),
+          name: t("xp.of_xp", [expText.value]),
+          // Em verde só quando é boa notícia.
+          gain: tone.value === "good" ? headline.value : undefined,
+          stateText: [
+            tone.value === "good" ? "" : `${headline.value}.`,
+            explain.value,
+            `${rangeText.value}.`,
+          ]
+            .filter(Boolean)
+            .join(" "),
+        }
+      : shownChips.value.find((item) => item.key === key);
   const el = [...props.strip.querySelectorAll<HTMLElement>("[data-tick]")].find(
     (item) => (JSON.parse(item.dataset.tick!) as Act)[0] === key,
   );
