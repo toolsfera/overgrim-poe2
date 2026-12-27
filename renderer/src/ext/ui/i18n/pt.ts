@@ -879,7 +879,7 @@ export const pt: ExtMessages = {
         file: "Se ele baixar um arquivo .build, importe no Build Planner do jogo e escolha no campo do guia (.build).",
       },
       unknown:
-        "Não reconheci isto. Cole um link do Maxroll (poe2/pob), pobb.in, poe.ninja, poe2db, pob.codes, Pastebin ou Rentry, um código do PoB, ou o conteúdo de um arquivo .build.",
+        "Não reconheci isto. Cole um link do Maxroll (poe2/pob) ou do poe.ninja (poe2/pob), um código do Path of Building, ou o conteúdo de um arquivo .build.",
     },
     link: {
       add: "Adicionar link",
@@ -939,7 +939,7 @@ export const pt: ExtMessages = {
       title: "Qual build você segue?",
       paste: "Cole aqui o link da build",
       accepts:
-        "Cole o link que o site cria ao exportar a build (Maxroll, pobb.in, poe.ninja, poe2db, pob.codes, Pastebin ou Rentry) ou o código do Path of Building. O endereço da página de um guia ou personagem não serve.",
+        "Cole o link que o Maxroll ou o poe.ninja cria ao exportar a build, ou o código do Path of Building. O endereço da página de um guia ou personagem não serve.",
       pick: "Escolher arquivo",
       pob: {
         title: "Uso o Path of Building",
@@ -1687,6 +1687,13 @@ export const pt: ExtMessages = {
       },
     },
     build_title: "Para a sua build",
+    invite: {
+      title: "Carregue a sua build",
+      text: "Com ela, o app diz quais mods servem ao seu personagem, qual peça trocar e quanto muda no dano e na vida. Sem ela, só dá para mostrar a força de cada mod.",
+      only_guide:
+        "O guia “{name}” já está escolhido. Falta o seu personagem, do Path of Building.",
+      open: "Carregar build",
+    },
     no_build:
       "Escolha uma build no Verificador de build para ver o que este item cobre nela.",
     unidentified: "Item não identificado: identifique para ver os mods.",
@@ -1955,13 +1962,14 @@ export const pt: ExtMessages = {
       "gold": "Venda por ouro",
     },
     reason: {
-      worn: "Você já usa esta peça",
-      empty: "O espaço está vazio na sua build",
-      better: "Supera a sua peça",
-      potential: "Ainda pode passar a sua peça",
-      even: "Só empata com a sua peça",
-      worse: "Não supera a sua peça",
-      build: "Tem mods úteis para a build",
+      "worn": "Você já usa esta peça",
+      "empty": "O espaço está vazio na sua build",
+      "better": "Supera a sua peça",
+      "potential": "Ainda pode passar a sua peça",
+      "even": "Só empata com a sua peça",
+      "worse": "Não supera a sua peça",
+      "build": "Tem mods úteis para a build",
+      "maybe-sells": "Pode valer algo: confira o preço",
     },
     cheap: "vale pouco",
     yields: "Rende {items}",
@@ -1980,7 +1988,17 @@ export const pt: ExtMessages = {
   item_views: {
     price: "Preço",
     side: "Build e craft",
-    build: "Para a sua build",
+    columns: {
+      sell: { title: "Venda do item", hint: "Quanto vale no mercado" },
+      build: {
+        title: "Item para a build",
+        hint: "O que serve no seu personagem",
+      },
+      craft: {
+        title: "Status durante o craft",
+        hint: "O que cada orbe mudou no item",
+      },
+    },
   },
   craft_log: {
     name: "Antes e depois",

@@ -130,6 +130,12 @@
           />
           <!-- [ext] sem espaço ao lado, o resto do item vira uma aba -->
           <item-view-tabs v-if="tabbed" v-model="itemTab" />
+          <column-title
+            v-if="halfRem && !compact"
+            id="sell"
+            class="px-4 pt-3"
+            style="margin-bottom: 0"
+          />
           <checked-item
             v-if="isLeagueSelected"
             v-show="!tabbed || itemTab === 'price'"
@@ -236,6 +242,7 @@ import { PRICE_REM } from "@/ext/core/pricing/item-columns"; // [ext]
 import { PRICE_ONLY_TARGET } from "@/ext/adapters/host/price-only-hotkey"; // [ext]
 import { COMPACT_REM, isCompact } from "@/ext/ui/pricing/compact-mode"; // [ext]
 import CompactToggle from "@/ext/ui/pricing/CompactToggle.vue"; // [ext]
+import ColumnTitle from "@/ext/ui/pricing/ColumnTitle.vue"; // [ext]
 import ItemCompact from "@/ext/ui/pricing/ItemCompact.vue"; // [ext]
 import ItemDecision from "@/ext/ui/pricing/ItemDecision.vue"; // [ext]
 import { createJointView, JOINT_VIEW } from "@/ext/ui/pricing/joint-view"; // [ext]
@@ -312,6 +319,7 @@ export default defineComponent({
     UiErrorBox,
     UiPopover,
     ReloadTradeData,
+    ColumnTitle,
     ItemSide,
     ItemDecision,
     ItemCompact,

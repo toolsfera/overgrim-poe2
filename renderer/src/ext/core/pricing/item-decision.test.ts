@@ -57,3 +57,9 @@ it("a peça que já está no personagem não vai para a venda nem para o lixo", 
   });
   expect(action({ ...worn, orb: "go", destination: "trade" })).toBe("craft");
 });
+
+it("sem build carregada, não diz que os mods servem a ela", () => {
+  const keep = { answer: "keep" } as const;
+  expect(itemDecision(keep)?.reason).toBe("maybe-sells");
+  expect(itemDecision({ ...keep, hasBuild: true })?.reason).toBe("build");
+});

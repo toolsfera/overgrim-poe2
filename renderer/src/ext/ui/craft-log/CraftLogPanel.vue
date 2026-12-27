@@ -3,15 +3,14 @@
     class="ext-theme ext-craftlog"
     :class="{ 'ext-craftlog--embedded': embedded }"
   >
-    <header v-if="embedded" class="ext-craftlog__title">
-      <h3>{{ t("craft_log.name") }}</h3>
+    <ColumnTitle v-if="embedded" id="craft">
       <ExtTabs
         v-if="steps.length > 1"
         :model-value="pinned === null ? view : null"
         :tabs="viewTabs"
         @update:model-value="showView"
       />
-    </header>
+    </ColumnTitle>
     <ExtBanner v-else compact art="upgrade" :title="t('craft_log.name')" />
 
     <ExtNote v-if="simpleCopy" tone="warn" :text="t('craft_log.simple_copy')" />
@@ -193,6 +192,7 @@ import {
   openCraftId,
   simpleCopy,
 } from "./craft-log-store";
+import ColumnTitle from "../pricing/ColumnTitle.vue";
 import OrbAdvice from "./OrbAdvice.vue";
 
 /** `embedded`: ao lado do preço, já no item checado, sem banner nem lista de itens. */
@@ -358,17 +358,6 @@ const timeline = computed(() =>
   padding: 0;
   overflow: visible;
   background: none;
-}
-.ext-craftlog__title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ext-space-2);
-}
-.ext-craftlog__title h3 {
-  color: var(--ext-gold);
-  font: 1rem var(--ext-font-display);
 }
 .ext-craftlog__empty ol {
   margin: var(--ext-space-2) 0 0;

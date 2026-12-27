@@ -876,7 +876,7 @@ export const en = {
         file: "If it downloads a .build file, import it in the game's Build Planner and pick it in the guide field (.build).",
       },
       unknown:
-        "I did not recognise this. Paste a link from Maxroll (poe2/pob), pobb.in, poe.ninja, poe2db, pob.codes, Pastebin or Rentry, a PoB code, or the contents of a .build file.",
+        "I did not recognise this. Paste a link from Maxroll (poe2/pob) or poe.ninja (poe2/pob), a Path of Building code, or the contents of a .build file.",
     },
     link: {
       add: "Add link",
@@ -935,7 +935,7 @@ export const en = {
       title: "Which build do you follow?",
       paste: "Paste the build link here",
       accepts:
-        "Paste the link the site makes when you export the build (Maxroll, pobb.in, poe.ninja, poe2db, pob.codes, Pastebin or Rentry) or a Path of Building code. The address of a guide or character page does not work.",
+        "Paste the link Maxroll or poe.ninja makes when you export the build, or a Path of Building code. The address of a guide or character page does not work.",
       pick: "Pick a file",
       pob: {
         title: "I use Path of Building",
@@ -1677,6 +1677,13 @@ export const en = {
       },
     },
     build_title: "For your build",
+    invite: {
+      title: "Load your build",
+      text: "With it, the app tells you which mods suit your character, which piece to replace and how much your damage and life change. Without it, it can only show how strong each mod is.",
+      only_guide:
+        "The guide “{name}” is already picked. Your character, from Path of Building, is missing.",
+      open: "Load build",
+    },
     no_build:
       "Pick a build in the Build checker to see what this item covers in it.",
     unidentified: "Unidentified item: identify it to see the mods.",
@@ -1946,13 +1953,14 @@ export const en = {
       "gold": "Sell it for gold",
     },
     reason: {
-      worn: "You already wear this piece",
-      empty: "The slot is empty in your build",
-      better: "It beats your item",
-      potential: "It can still beat your item",
-      even: "It only ties with your item",
-      worse: "It does not beat your item",
-      build: "It has useful mods for the build",
+      "worn": "You already wear this piece",
+      "empty": "The slot is empty in your build",
+      "better": "It beats your item",
+      "potential": "It can still beat your item",
+      "even": "It only ties with your item",
+      "worse": "It does not beat your item",
+      "build": "It has useful mods for the build",
+      "maybe-sells": "It may be worth something: check the price",
     },
     cheap: "is worth little",
     yields: "Gives {items}",
@@ -1971,7 +1979,20 @@ export const en = {
   item_views: {
     price: "Price",
     side: "Build and craft",
-    build: "For your build",
+    columns: {
+      sell: {
+        title: "Selling this item",
+        hint: "What it is worth on the market",
+      },
+      build: {
+        title: "Item for your build",
+        hint: "What suits your character",
+      },
+      craft: {
+        title: "Crafting status",
+        hint: "What each orb changed on the item",
+      },
+    },
   },
   craft_log: {
     name: "Before and after",

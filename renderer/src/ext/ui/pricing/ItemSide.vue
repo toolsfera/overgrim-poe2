@@ -3,10 +3,14 @@
     <MapCheck v-if="isWaystone(item) && maps" :item="item" :config="maps" />
     <template v-else>
       <section class="ext-side__cell ext-side__cell--build">
-        <header class="ext-side__head">
-          <h3 class="ext-side__title">{{ t("item_views.build") }}</h3>
-          <PobActions small :busy="buildBusy" @refresh="buildRefreshTick++" />
-        </header>
+        <ColumnTitle id="build">
+          <PobActions
+            v-if="selectedBuild"
+            small
+            :busy="buildBusy"
+            @refresh="buildRefreshTick++"
+          />
+        </ColumnTitle>
         <ChargedItemReview
           v-if="isChargedItem(item) && !item.isUnidentified"
           :item="item"
@@ -32,10 +36,14 @@ import type { WidgetManager } from "@/web/overlay/interfaces";
 import { isChargedItem } from "../../adapters/ee2-item/charged-item";
 import { craftHistory, openCraftId } from "../craft-log/craft-log-store";
 import PobActions from "../build-checker/PobActions.vue";
-import { buildBusy, buildRefreshTick } from "../build-checker/selected-build";
+import {
+  buildBusy,
+  buildRefreshTick,
+  selectedBuild,
+} from "../build-checker/selected-build";
 import CraftLogPanel from "../craft-log/CraftLogPanel.vue";
-import { useExtI18n } from "../i18n";
 import ChargedItemReview from "./ChargedItemReview.vue";
+import ColumnTitle from "./ColumnTitle.vue";
 import ItemQuality from "./ItemQuality.vue";
 import { isWaystone } from "./use-item-views";
 
@@ -44,7 +52,6 @@ import { isWaystone } from "./use-item-views";
  * gastar mais um orbe (embaixo). Nome, valor e atalhos ficam só na janela de preço.
  */
 defineProps<{ item: ParsedItem }>();
-const { t } = useExtI18n();
 const wm = inject<WidgetManager>("wm")!;
 const maps = computed(
   () =>
@@ -87,16 +94,5 @@ const hasSteps = computed(
 }
 .ext-side__cell--half {
   flex-basis: 50%;
-}
-.ext-side__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ext-space-3);
-  margin-bottom: var(--ext-space-3);
-}
-.ext-side__title {
-  color: var(--ext-gold);
-  font: 1rem var(--ext-font-display);
 }
 </style>
