@@ -106,6 +106,18 @@ export function guideUniqueFor(
   return where.map((slot) => slots?.[slot]?.uniqueName).find(Boolean);
 }
 
+/** Todas as bases do guia nos lugares desta peça; arma pode ir nas duas mãos. */
+export function guideBasesFor(
+  category: string | undefined,
+  slots: SlotRecommendations | undefined,
+): string[] {
+  const kind = categorySlot(category) ?? "";
+  const where: EquipmentSlot[] = kind.startsWith("weapon")
+    ? ["weapon1", "weapon2"]
+    : (EQUIPPED_IN[kind] ?? []);
+  return where.flatMap((slot) => slots?.[slot]?.baseType ?? []);
+}
+
 /** A base que o guia recomenda para este lugar, se houver. */
 export function guideBaseFor(
   category: string | undefined,

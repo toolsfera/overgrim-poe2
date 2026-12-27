@@ -1714,6 +1714,8 @@ export const en = {
     },
     answer: {
       label: { build: "Build", swap: "Swap", market: "Market" },
+      other_piece:
+        "Careful with spending here: the guide uses {type} in this slot, and this is another kind of piece. It is fine for now.",
       headline: {
         work: "Not better yet, but crafting could take it past your current piece.",
         work_named: "Not better yet, but crafting could take it past {name}.",
@@ -2241,6 +2243,7 @@ export const en = {
         title: "Stop spending",
         why: "Orbs cannot improve it further, and it does not beat your item.",
       },
+      "other_piece": "The guide uses {type} here. Spend little on this piece.",
       "odds": ". Of {total} possible mod types, {useful} help the build.",
     },
     unknown_action: "Change",

@@ -7,6 +7,7 @@ import { orbAdvice, type OrbAdvice } from "../../core/crafting/orb-advice";
 import { itemPotential } from "../../core/crafting/potential";
 import { useFitBuild } from "../build-checker/use-fit-build";
 import { publishTo } from "./joint-view";
+import { useGuidePiece } from "./use-guide-piece";
 import { useItemComparison } from "./use-item-comparison";
 
 /** Mais um orbe ou parar? Também conta para a decisão da faixa do topo. */
@@ -21,6 +22,8 @@ export function useOrbAdvice(item: () => ParsedItem) {
     () => item().category as ItemCategory | undefined,
   );
 
+  const otherPiece = useGuidePiece(item, () => tiers.value);
+
   const potential = computed(() =>
     active.value && fitBuild.value && tiers.value
       ? itemPotential({
@@ -34,10 +37,10 @@ export function useOrbAdvice(item: () => ParsedItem) {
   );
   const advice = computed<OrbAdvice | undefined>(() =>
     active.value && fitBuild.value && tiers.value
-      ? orbAdvice(swap.value, potential.value)
+      ? orbAdvice(swap.value, potential.value, !!otherPiece.value)
       : undefined,
   );
   publishTo("orb", () => advice.value);
 
-  return { advice, potential };
+  return { advice, potential, otherPiece };
 }

@@ -8,7 +8,13 @@
     <h4>
       <ExtIcon :name="ICON[tone]" />{{ t(`craft_log.advice.${advice}.title`) }}
     </h4>
-    <p>{{ t(`craft_log.advice.${advice}.why`) }}</p>
+    <p>
+      {{
+        otherPiece && (advice === "risky" || advice === "equip-more")
+          ? t("craft_log.advice.other_piece", { type: otherPiece })
+          : t(`craft_log.advice.${advice}.why`)
+      }}
+    </p>
     <p v-if="potential && advice !== 'short' && advice !== 'equip'">
       {{ t("quality.potential.open", { n: potential.open }, potential.open)
       }}{{
@@ -33,7 +39,7 @@ import { useOrbAdvice } from "../pricing/use-orb-advice";
 const props = defineProps<{ item: ParsedItem }>();
 const { t } = useExtI18n();
 
-const { advice, potential } = useOrbAdvice(() => props.item);
+const { advice, potential, otherPiece } = useOrbAdvice(() => props.item);
 const joint = useJointView();
 
 const TONE = {

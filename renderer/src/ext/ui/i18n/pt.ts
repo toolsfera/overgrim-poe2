@@ -1723,6 +1723,8 @@ export const pt: ExtMessages = {
     },
     answer: {
       label: { build: "Build", swap: "Troca", market: "Mercado" },
+      other_piece:
+        "Cuidado ao investir: neste lugar o guia usa {type}, e esta peça é de outro tipo. Ela serve por enquanto.",
       headline: {
         work: "Ainda não é melhor, mas craftada pode passar a sua peça.",
         work_named: "Ainda não é melhor, mas craftada pode passar {name}.",
@@ -2245,6 +2247,7 @@ export const pt: ExtMessages = {
         title: "Pare de gastar",
         why: "Não dá mais para melhorar com orbes, e ela não passa a sua peça.",
       },
+      "other_piece": "O guia usa {type} aqui. Gaste pouco nesta peça.",
       "odds": ". Dos {total} tipos de mod possíveis, {useful} ajudam a build.",
     },
     unknown_action: "Mudança",

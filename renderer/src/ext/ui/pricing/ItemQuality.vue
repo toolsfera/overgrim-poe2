@@ -22,7 +22,7 @@
         :tone="shownAnswer.tone"
         :headline="shownAnswer.headline"
         :pills="embedded ? [] : pills"
-        :unique-note="uniqueNote"
+        :unique-note="uniqueNote || otherPieceNote"
       />
       <!-- Junto do preço, os números já estão na faixa do topo. -->
       <ItemImpact v-if="!embedded" :item="item" class="ext-quality__gain" />
@@ -285,6 +285,7 @@ import {
   loadModTiers,
   loadOmens,
 } from "../../adapters/ext-data/load-crafting-data";
+import { useGuidePiece } from "./use-guide-piece";
 import { useModGuide } from "../build-checker/mod-guide";
 import { selectedBuild, selectedPlan } from "../build-checker/selected-build";
 import ModValueText from "../crafting/ModValueText";
@@ -401,6 +402,15 @@ const guideBase = computed(() =>
 );
 const guideUnique = computed(() =>
   guideUniqueFor(props.item.category, build.value?.slots),
+);
+const otherPiece = useGuidePiece(
+  () => props.item,
+  () => catalog.value.tiers,
+);
+const otherPieceNote = computed(() =>
+  otherPiece.value
+    ? t("quality.answer.other_piece", { type: otherPiece.value })
+    : "",
 );
 const uniqueNote = computed(() => {
   const target = guideUnique.value;
