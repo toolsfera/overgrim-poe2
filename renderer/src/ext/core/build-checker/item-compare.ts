@@ -40,7 +40,7 @@ export const DEFAULT_PRIORITIES: readonly StatPriority[] = [
   "# to Spirit",
 ].map((text, i) => parseStatPriority(i + 1, text));
 
-/** Margem (fração do peso total) para a troca não ser "empate". */
+/** Margem (fração do peso do que dá para comparar) para a troca não ser "empate". */
 const EVEN_MARGIN = 0.15;
 
 /** "+(10-20)% to X" vira 15; "Adds 2 to 5 X" vira 3,5; senão o primeiro número. */
@@ -102,9 +102,10 @@ export function compareItems(
   let losses = 0;
   list.forEach((priority, index) => {
     const weight = list.length - index;
-    weights += weight;
     const row = rows.find((r) => r.priority === priority);
+    // Nenhuma das duas tem: não diz nada, e pode nem existir nesta base (bloqueio num foco).
     if (!row || (!row.current && !row.candidate)) return;
+    weights += weight;
     const top = Math.max(Math.abs(row.current), Math.abs(row.candidate));
     const relative = (row.candidate - row.current) / top;
     score += weight * relative;
