@@ -239,3 +239,38 @@ export function supportReport(
   report.same.sort((a, b) => a.name.localeCompare(b.name));
   return report;
 }
+
+/** Abaixo disto do dano da mais forte, a porcentagem alta engana. */
+const WEAK_SHARE = 1 / 3;
+
+export interface GainCaution {
+  /** A mais forte da build, quando esta habilidade faz pouco dano perto dela. */
+  stronger?: EngineSkill;
+  /** O reforço que sai baixa o dano: está ali por outro motivo. */
+  guards?: string;
+}
+
+/** O que a porcentagem de uma troca de reforço não conta sozinha. */
+export function gainCaution(
+  skill: EngineSkill,
+  skills: readonly EngineSkill[],
+  /** O encaixe que sai; 0 é pôr a mais. */
+  slot: number,
+): GainCaution {
+  const top = skills.reduce((a, b) => (b.damage > a.damage ? b : a), skill);
+  const leaving = skill.supports.find((s) => s.slot === slot);
+  return {
+    stronger:
+      skill.damage > 0 && skill.damage < top.damage * WEAK_SHARE
+        ? top
+        : undefined,
+    guards:
+      leaving && leaving.gain < 0 && changes(leaving.gain)
+        ? leaving.name
+        : undefined,
+  };
+}
+
+/** Quanto de dano, em número, a porcentagem representa. */
+export const damageAdded = (skill: EngineSkill, gain: number): number =>
+  Math.round((skill.damage * gain) / 100);

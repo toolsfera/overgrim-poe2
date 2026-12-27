@@ -4,6 +4,8 @@ import type { EngineSkill } from "@ipc/ext/pob-engine";
 import { parseModTierData, type TierMod } from "../crafting/mod-tiers";
 import { parseGems, type Gem } from "../reference/gems";
 import {
+  damageAdded,
+  gainCaution,
   middleValue,
   modProbes,
   modReport,
@@ -189,5 +191,39 @@ describe("habilidades e reforços", () => {
     });
     expect(report.better.map((r) => r.name)).toEqual(["Meat Shield II"]);
     expect([report.above, report.worse]).toEqual([0, 0]);
+  });
+});
+
+describe("o que a porcentagem não conta", () => {
+  const skill = (
+    index: number,
+    damage: number,
+    supports: EngineSkill["supports"] = [],
+  ): EngineSkill => ({
+    index,
+    name: `Skill ${index}`,
+    damage,
+    owner: "minion",
+    supports,
+  });
+  // Da build do dono: guerreiros com Bucha de Canhão, ao lado dos Espíritos Furiosos.
+  const guards = [{ slot: 3, name: "Meat Shield II", gain: -43 }];
+  const warriors = skill(1, 56.26, guards);
+  const spirits = skill(3, 483.2);
+
+  it("avisa da habilidade fraca e do reforço que protege", () => {
+    const caution = gainCaution(warriors, [warriors, spirits], 3);
+    expect(caution.stronger?.index).toBe(3);
+    expect(caution.guards).toBe("Meat Shield II");
+    expect(damageAdded(warriors, 221)).toBe(124);
+  });
+
+  it("não avisa à toa", () => {
+    expect(gainCaution(spirits, [warriors, spirits], 0)).toEqual({
+      stronger: undefined,
+      guards: undefined,
+    });
+    // Pondo a mais, ninguém sai.
+    expect(gainCaution(warriors, [warriors], 0).guards).toBeUndefined();
   });
 });

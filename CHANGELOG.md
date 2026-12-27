@@ -42,6 +42,8 @@ ajuda para organizar o baú e um tour na primeira abertura.
 - Without a guide, the build checker no longer says your gems are "like the guide", and gems below your level count as pending.
 - Comparing items: a guide mod that neither item has, or that the base cannot roll, no longer makes a real gain look like a tie.
 - Crafting a piece the guide does not use in that slot (a focus where it wants a shield) now comes with a warning before you spend.
+- What helps: the hover shows how much damage a support really adds, and warns when the skill deals little damage or the
+  support you take out is there to protect.
 - Arrange windows: a window that misses the free space by a little narrows to fit instead of covering the others.
 - The About page shows about how much disk space the app uses, and on what.
 - The app keeps its log in one file per day, for 3 days, with errors from the windows too and never what you

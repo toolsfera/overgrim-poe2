@@ -167,6 +167,11 @@ export const checkerEn = {
     leaves: "Out",
     swap: "In place of {name}",
     swap_extra: "Adding one more",
+    weak_skill:
+      "This skill deals little damage: {damage}, against {top} from {name}. A high percentage here still adds little to the build.",
+    guards:
+      "{name} lowers damage on purpose: it is there for something else, like protecting. Check what you lose before taking it out.",
+    added: "That is +{n} damage per second.",
     swap_hint: "Damage change against the build as it is now",
     in_guide: "in the guide",
     no_damage: "does not change damage",
@@ -378,6 +383,11 @@ export const checkerPt: typeof checkerEn = {
     leaves: "Sai",
     swap: "No lugar de {name}",
     swap_extra: "Pondo um a mais",
+    weak_skill:
+      "Esta habilidade faz pouco dano: {damage}, contra {top} de {name}. Uma porcentagem alta aqui ainda soma pouco na build.",
+    guards:
+      "{name} baixa o dano, então está aí por outro motivo, como proteger. Veja o que você perde antes de tirar.",
+    added: "São +{n} de dano por segundo.",
     swap_hint: "Mudança no dano contra a build de agora",
     in_guide: "no guia",
     no_damage: "não muda o dano",
