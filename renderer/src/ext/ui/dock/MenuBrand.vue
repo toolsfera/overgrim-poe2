@@ -27,6 +27,17 @@
         >{{ t("game_data.changes") }}</a
       >
     </div>
+    <!-- O que o app segue agora, à vista em qualquer tela. -->
+    <button
+      v-if="vertical && followed"
+      type="button"
+      class="ext-brand__data ext-brand__follow"
+      :title="followed.name"
+      @click="openWidget?.('ext-build-checker')"
+    >
+      {{ t(`build_checker.following.short.${followed.kind}`) }}
+      <span>{{ followed.name }}</span>
+    </button>
   </div>
 </template>
 
@@ -39,6 +50,9 @@ import {
   gameData,
   staleGameData,
 } from "../game-data/game-data-store";
+import { useModGuide } from "../build-checker/mod-guide";
+import { selectedBuild } from "../build-checker/selected-build";
+import { useOpenWidget } from "../composables/use-open-widget";
 import { useExtI18n } from "../i18n";
 
 defineProps<{ vertical?: boolean }>();
@@ -46,6 +60,19 @@ const { t } = useExtI18n();
 const data = computed(() => gameData.value?.using.game);
 /** Os dados trocaram desde a última vez: o link chama atenção até a pessoa abrir. */
 const fresh = computed(() => currentNotice.value?.kind === "updated");
+const openWidget = useOpenWidget();
+const { guide } = useModGuide(() => undefined);
+const followed = computed(() => {
+  const character = selectedBuild.value?.character;
+  if (!character) return guide.value;
+  return {
+    kind: "build",
+    name: t("build_checker.summary", {
+      cls: character.ascendancy ?? character.className ?? "?",
+      level: character.level,
+    }),
+  };
+});
 </script>
 
 <style scoped>
@@ -82,6 +109,13 @@ const fresh = computed(() => currentNotice.value?.kind === "updated");
 }
 .ext-brand__data span {
   color: var(--ext-ink);
+}
+.ext-brand__follow > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ext-brand__follow:hover > span {
+  color: var(--ext-gold);
 }
 .ext-brand__data .ext-brand__old {
   color: var(--ext-verdict-caution);
