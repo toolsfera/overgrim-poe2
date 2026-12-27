@@ -566,7 +566,7 @@ function openWorkshop() {
 }
 .ext-piece-view__item > div {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--ext-space-4);
 }
 .ext-piece-view__item > div > span:not(.ext-slot) {
@@ -655,7 +655,7 @@ function openWorkshop() {
 }
 .ext-piece-view__options li {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--ext-space-2);
 }
 .ext-piece-view__options li > span:nth-child(2) {
