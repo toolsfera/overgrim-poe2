@@ -8,13 +8,15 @@
  *   node renderer/src/ext/dev/release/release.mjs check
  *     a versão do package.json está fechada: no lock, no CHANGELOG e nas novidades do site
  *   node renderer/src/ext/dev/release/release.mjs notes [arquivo com os hashes]
- *     as notas da versão atual, em Markdown (é o addon-release.yml que usa)
+ *     as notas da versão atual, em português e inglês, tiradas de news/ (é o addon-release.yml que usa)
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+// @ts-expect-error a extensão .ts é do Node, não do TypeScript daqui
+import * as brand from "../../../../../ipc/ext/brand.ts";
 import { staleCaptures } from "../showcase/captures.mjs";
-import { closeNews } from "./news.mjs";
+import { closeNews, readNews } from "./news.mjs";
 
 const REPO = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -24,8 +26,10 @@ const CHANGELOG = path.join(REPO, "CHANGELOG.md");
 const PACKAGE = path.join(REPO, "main/package.json");
 const LOCK = path.join(REPO, "main/package-lock.json");
 const OPEN = "Unreleased";
-/** Acima disto, a lista completa vai recolhida e as notas mostram só o resumo. */
-const LONG = 40;
+const NEWS = path.join(path.dirname(fileURLToPath(import.meta.url)), "news");
+/** Imagem, e não emoji: o Windows mostra a bandeira em emoji como duas letras. */
+const flag = (/** @type {"pt" | "en"} */ lang) =>
+  `<img src="${brand.APP_REPO_URL}/raw/main/.github/images/flag-${lang}.png" width="22" alt="">`;
 
 const VERSION = /^\d+\.\d+\.\d+$/;
 const isNewer = (/** @type {string} */ a, /** @type {string} */ b) => {
@@ -58,19 +62,22 @@ export function closeOpenSection(
   return changelog.replace(/^## Unreleased$/m, `## ${OPEN}\n\n## ${version}`);
 }
 
-/** As notas da release: o que mudou, qual arquivo baixar e como conferir. */
+/**
+ * As notas da release: o que mudou e qual arquivo baixar, primeiro em português e depois em inglês, e como conferir.
+ * Sem um dos idiomas, `readNews` recusa.
+ */
 export function releaseNotes(
-  /** @type {string} */ changelog,
+  /** @type {any} */ json,
   /** @type {string} */ version,
   /** @type {string} */ hashes = "",
   virusTotal = false,
 ) {
-  const text = sectionOf(changelog, version) || sectionOf(changelog, OPEN);
-  if (!text) throw new Error(`O CHANGELOG não diz o que mudou na ${version}.`);
-  const at = text.search(/^### /m);
-  const summary = (at < 0 ? text : text.slice(0, at)).trim();
-  const list = at < 0 ? "" : text.slice(at).trim();
-  const long = !!summary && list.split("\n").length > LONG;
+  const { title, changes } = readNews(json);
+  const setup = `\`Overgrim-PoE2-Setup-${version}.exe\``;
+  const portable = `\`Overgrim-PoE2-Portable-${version}.exe\``;
+  const changelog = `${brand.APP_REPO_URL}/blob/v${version}/CHANGELOG.md`;
+  const list = (/** @type {string[]} */ items) =>
+    items.map((item) => `- ${item}`).join("\n");
   const files = hashes
     .trim()
     .split("\n")
@@ -78,26 +85,33 @@ export function releaseNotes(
     .filter((match) => match !== null)
     .map(([, hash, file]) => ({ hash, file }));
   return [
-    summary,
-    long
-      ? `<details><summary>Everything in this version</summary>\n\n${list}\n\n</details>`
-      : list,
-    `## Download / Baixar
-
-| File / Arquivo | |
-| --- | --- |
-| \`Overgrim-PoE2-Setup-${version}.exe\` | Installs and updates itself. **Most people want this one.** / Instala e se atualiza sozinho. **É o da maioria.** |
-| \`Overgrim-PoE2-Portable-${version}.exe\` | Runs without installing. / Abre sem instalar. |
-
-Already installed? The app updates itself. The other files are for that update and for checking the download.
-Já tem instalado? O app se atualiza sozinho. Os outros arquivos servem para essa atualização e para conferir.`,
+    `## ${flag("pt")} Português`,
+    `**${title.pt}**`,
+    list(changes.map(({ pt }) => pt)),
+    "**Baixar**",
+    list([
+      `${setup}: instala e se atualiza sozinho. **É o da maioria.**`,
+      `${portable}: abre sem instalar.`,
+      "Já tem instalado? O app se atualiza sozinho.",
+      `[Lista completa do que mudou](${changelog}), em inglês.`,
+    ]),
+    `## ${flag("en")} English`,
+    `**${title.en}**`,
+    list(changes.map(({ en }) => en)),
+    "**Download**",
+    list([
+      `${setup}: installs and updates itself. **Most people want this one.**`,
+      `${portable}: runs without installing.`,
+      "Already installed? The app updates itself.",
+      `[Everything that changed](${changelog}).`,
+    ]),
     files.length &&
-      `<details><summary>SHA-256${virusTotal ? " + VirusTotal" : ""}</summary>\n\n${files
-        .map(
+      `## Conferir / Verify: SHA-256${virusTotal ? " + VirusTotal" : ""}\n\n${list(
+        files.map(
           ({ hash, file }) =>
-            `- \`${file}\`: \`${hash}\`${virusTotal ? ` ([VirusTotal](https://www.virustotal.com/gui/file/${hash}))` : ""}`,
-        )
-        .join("\n")}\n\n</details>`,
+            `\`${file}\`: \`${hash}\`${virusTotal ? ` ([VirusTotal](https://www.virustotal.com/gui/file/${hash}))` : ""}`,
+        ),
+      )}`,
   ]
     .filter(Boolean)
     .join("\n\n")
@@ -108,7 +122,6 @@ Já tem instalado? O app se atualiza sozinho. Os outros arquivos servem para ess
 export function openEnds() {
   const version = currentVersion();
   const lock = JSON.parse(read(LOCK));
-  const news = path.join(path.dirname(fileURLToPath(import.meta.url)), "news");
   return [
     lock.version === version && lock.packages[""].version === version
       ? ""
@@ -116,7 +129,7 @@ export function openEnds() {
     sectionOf(read(CHANGELOG), version)
       ? ""
       : `o CHANGELOG não tem a ${version}`,
-    fs.existsSync(path.join(news, `${version}.json`))
+    fs.existsSync(path.join(NEWS, `${version}.json`))
       ? ""
       : `falta news/${version}.json`,
   ].filter(Boolean);
@@ -165,7 +178,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   } else if (command === "notes")
     process.stdout.write(
       releaseNotes(
-        read(CHANGELOG),
+        JSON.parse(read(path.join(NEWS, `${currentVersion()}.json`))),
         currentVersion(),
         value ? read(value) : "",
         process.env.VT_LINKS === "true",
