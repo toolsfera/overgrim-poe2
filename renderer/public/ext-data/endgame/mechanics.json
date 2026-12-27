@@ -46,15 +46,19 @@
      "pt": "Tropa que morre sai do seu exército. Vencer gastando tropa demais sai caro. Se o exército todo morrer, use o botão para repetir a batalha com todos."
     },
     {
-     "en": "An item with a fractured modifier cannot take Forgemarks. Mark everything you want to change before reforging.",
-     "pt": "Item com modificador rompido não recebe Marca da Forja. Marque tudo o que quer trocar antes de reforjar."
+     "en": "A Forgemark erases the modifier you pick and puts a random one in its place. Never mark a good modifier, like movement speed: mark the ones you want to lose.",
+     "pt": "A Marca da Forja apaga o modificador escolhido e põe outro, aleatório, no lugar. Nunca marque um mod bom, como velocidade de movimento: marque os que você quer perder."
+    },
+    {
+     "en": "Reforging leaves the item fractured, and a fractured item cannot take Forgemarks. Mark everything you want to change before reforging.",
+     "pt": "Depois de reforjar, o item fica com modificador rompido e não recebe mais Marca da Forja. Marque tudo o que quer trocar antes."
     }
    ],
    "rewards": [
     {
      "note": {
-      "en": "For weapons and quivers",
-      "pt": "Para arma e aljava"
+      "en": "Weapons and quivers: erases a modifier and gives a random one",
+      "pt": "Arma e aljava: apaga um mod e dá outro, aleatório"
      },
      "items": [
       "Crimson Iron",
@@ -64,8 +68,8 @@
     },
     {
      "note": {
-      "en": "For armour and belts",
-      "pt": "Para armadura e cinto"
+      "en": "Armour and belts: erases a modifier and gives a random one",
+      "pt": "Armadura e cinto: apaga um mod e dá outro, aleatório"
      },
      "items": [
       "Scarlet Hide",
@@ -75,8 +79,8 @@
     },
     {
      "note": {
-      "en": "For amulets and rings",
-      "pt": "Para amuleto e anel"
+      "en": "Amulets and rings: erases a modifier and gives a random one",
+      "pt": "Amuleto e anel: apaga um mod e dá outro, aleatório"
      },
      "items": [
       "Vermilion Gold",
@@ -86,8 +90,8 @@
     },
     {
      "note": {
-      "en": "For jewels",
-      "pt": "Para joia"
+      "en": "Jewels: erases a modifier and gives a random one",
+      "pt": "Joia: apaga um mod e dá outro, aleatório"
      },
      "items": [
       "Raw Bloodstone"
@@ -95,8 +99,19 @@
     },
     {
      "note": {
-      "en": "Bloodmarks: one per item, become an exclusive modifier",
-      "pt": "Marcas de Sangue: uma por item, viram um modificador exclusivo"
+      "en": "Keep the modifier and raise its tier by 1 (acts 1 and 2, items up to level 35)",
+      "pt": "Mantêm o mod e sobem 1 tier dele (atos 1 e 2, item até o nível 35)"
+     },
+     "items": [
+      "Sanguar Resin",
+      "Sanguar Thread",
+      "Sanguar Oil"
+     ]
+    },
+    {
+     "note": {
+      "en": "Bloodmarks: erase a suffix and give an exclusive modifier, one per item",
+      "pt": "Marcas de Sangue: apagam um sufixo e dão um mod exclusivo, uma por item"
      },
      "items": [
       "Bloodvial of Komaki",
@@ -119,16 +134,20 @@
        "pt": "No ato 1, a missão no *Mausoléu do Pretor* libera a Bancada de Reforja de Varric."
       },
       {
-       "en": "Apply one mark to each modifier you want to replace, with no limit, and reforge.",
-       "pt": "Aplique uma marca em cada modificador que quer trocar, sem limite, e reforje."
+       "en": "Apply one mark to each modifier you want to *lose*, with no limit, and reforge.",
+       "pt": "Aplique uma marca em cada modificador que quer *perder*, sem limite, e reforje."
       },
       {
-       "en": "Each mark becomes a new fractured modifier, which never leaves the item.",
-       "pt": "Cada marca vira um modificador rompido novo, que não sai mais do item."
+       "en": "Each mark becomes another modifier, drawn from the ones that can appear on that item. It comes fractured: it never leaves the item.",
+       "pt": "Cada marca vira outro modificador, sorteado entre os que podem sair naquele item. Ele vem rompido: não sai mais do item."
       },
       {
-       "en": "Greater marks give modifiers of level 35 or higher, and perfect ones, 50 or higher.",
-       "pt": "A marca maior dá modificador de nível 35 ou mais, e a perfeita, de 50 ou mais."
+       "en": "The common mark can give a modifier of any level. The greater one gives level 35 or higher, and the perfect one, 50 or higher.",
+       "pt": "A marca comum pode dar modificador de qualquer nível. A maior dá de nível 35 ou mais, e a perfeita, de 50 ou mais."
+      },
+      {
+       "en": "Want to *improve* the same modifier? Only the three items that keep it, in the rewards list, and only in acts 1 and 2.",
+       "pt": "Quer *melhorar* o mesmo modificador? Só os três itens que mantêm o mod, na lista do que ela dá, e só nos atos 1 e 2."
       }
      ]
     },

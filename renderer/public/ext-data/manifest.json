@@ -2,7 +2,7 @@
  "schema": 1,
  "game": "1.0.1",
  "export": "1.0.1.2.2",
- "builtAt": "2026-12-27T20:20:22.598Z",
+ "builtAt": "2026-12-27T22:33:59.848Z",
  "changes": [
   {
    "pt": "Anéis e amuletos: novos tiers de dano",
@@ -63,8 +63,8 @@
    "size": 32207
   },
   "endgame/mechanics.json": {
-   "sha256": "9b0c5783b184857fd758841d62877f61f6f0f664b2798fd0682eb91704e22c34",
-   "size": 27102
+   "sha256": "609d4b621de5d4fe9bc1eea26e2883b7f0dadd1fa18e5d43d6b40c508715a136",
+   "size": 28611
   },
   "lore/lore.json": {
    "sha256": "a0c972a5a534022d457fd7b515bed7ce934ae44758ea24953bc3a53e6699b2ac",
