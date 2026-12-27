@@ -14,11 +14,34 @@ function isPobExe(name: string): boolean {
   return lower.startsWith("path of building") && lower.endsWith(".exe");
 }
 
+/** O do PoE2, e não o PoB do primeiro jogo: "PoE2" no nome do arquivo ou da pasta. */
+function isPoe2Exe(dir: string, name: string): boolean {
+  return isPobExe(name) && /poe ?2/i.test(`${path.basename(dir)} ${name}`);
+}
+
+type Match = (dir: string, entries: Dirent[]) => string | null;
+
+const buildsBesideExe: Match = (dir, entries) => {
+  const hasExe = entries.some((e) => e.isFile() && isPobExe(e.name));
+  const builds = entries.find(
+    (e) => e.isDirectory() && e.name.toLowerCase() === "builds",
+  );
+  return hasExe && builds ? path.join(dir, builds.name) : null;
+};
+
+const poe2Exe: Match = (dir, entries) => {
+  const exe = entries.find((e) => e.isFile() && isPoe2Exe(dir, e.name));
+  return exe ? path.join(dir, exe.name) : null;
+};
+
 /** Pasta `Builds` ao lado de um executável do PoB, procurando nas pastas comuns do usuário. */
-async function searchPortablePob(roots: string[]): Promise<string | null> {
+async function searchPortablePob(
+  roots: string[],
+  match: Match,
+): Promise<string | null> {
   const budget = { dirs: 0 };
   for (const root of roots) {
-    const found = await searchDir(root, 0, budget);
+    const found = await searchDir(root, 0, budget, match);
     if (found) return found;
   }
   return null;
@@ -28,6 +51,7 @@ async function searchDir(
   dir: string,
   depth: number,
   budget: { dirs: number },
+  match: Match,
 ): Promise<string | null> {
   if (budget.dirs++ >= MAX_DIRS) return null;
   let entries: Dirent[];
@@ -37,11 +61,8 @@ async function searchDir(
     return null;
   }
 
-  const hasExe = entries.some((e) => e.isFile() && isPobExe(e.name));
-  const builds = entries.find(
-    (e) => e.isDirectory() && e.name.toLowerCase() === "builds",
-  );
-  if (hasExe && builds) return path.join(dir, builds.name);
+  const hit = match(dir, entries);
+  if (hit) return hit;
 
   if (depth >= MAX_DEPTH) return null;
   for (const entry of entries) {
@@ -52,6 +73,7 @@ async function searchDir(
       path.join(dir, entry.name),
       depth + 1,
       budget,
+      match,
     );
     if (found) return found;
   }
@@ -61,6 +83,46 @@ async function searchDir(
 async function isDirectory(folder: string): Promise<boolean> {
   try {
     return (await fs.stat(folder)).isDirectory();
+  } catch {
+    return false;
+  }
+}
+
+function commonRoots(documentsDir: string): string[] {
+  const home = os.homedir();
+  return [
+    path.join(home, "Desktop"),
+    documentsDir,
+    path.join(home, "Downloads"),
+    process.env.APPDATA,
+    process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, "Programs"),
+  ].filter((r): r is string => Boolean(r));
+}
+
+let cachedExe: { exe: string | null; at: number } | null = null;
+/** Quem acabou de extrair o PoB clica em "Já instalei" logo em seguida. */
+const EXE_RETRY_AFTER_MS = 10_000;
+
+/** O PoB do PoE2 fora da pasta do instalador: portátil, ou instalado em outro lugar. */
+export async function searchPobExe(
+  roots: string[] = [
+    ...commonRoots(path.join(os.homedir(), "Documents")),
+    ...[process.env.ProgramFiles, process.env["ProgramFiles(x86)"]].filter(
+      (r): r is string => Boolean(r),
+    ),
+  ],
+): Promise<string | null> {
+  if (cachedExe?.exe && (await isFile(cachedExe.exe))) return cachedExe.exe;
+  if (cachedExe && Date.now() - cachedExe.at < EXE_RETRY_AFTER_MS)
+    return cachedExe.exe;
+  const exe = await searchPortablePob(roots, poe2Exe);
+  cachedExe = { exe, at: Date.now() };
+  return exe;
+}
+
+async function isFile(file: string): Promise<boolean> {
+  try {
+    return (await fs.stat(file)).isFile();
   } catch {
     return false;
   }
@@ -85,16 +147,10 @@ export async function detectPobBuildsFolder(
   if (cached?.folder === standard && Date.now() - cached.at < RETRY_AFTER_MS)
     return standard;
 
-  const home = os.homedir();
-  const roots = [
-    path.join(home, "Desktop"),
-    documentsDir,
-    path.join(home, "Downloads"),
-    process.env.APPDATA,
-    process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, "Programs"),
-  ].filter((r): r is string => Boolean(r));
-
-  const found = await searchPortablePob(roots);
+  const found = await searchPortablePob(
+    commonRoots(documentsDir),
+    buildsBesideExe,
+  );
   cached = { folder: found ?? standard, at: Date.now() };
   return cached.folder;
 }

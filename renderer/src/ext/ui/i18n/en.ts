@@ -951,14 +951,25 @@ export const en = {
       "No build being analysed. Pick a PoB file or paste a code to see gems, items and defences.",
     pasted_active: "Using the pasted build.",
     remove: "Remove",
+    pob_install: {
+      missing: "Path of Building was not found on this computer. It is free:",
+      steps: {
+        1: "Open the official page and, under Assets, download the file ending in PoE2-Setup.exe.",
+        2: "Open the downloaded file and follow it to the end.",
+        3: "In Path of Building, go to Import/Export, import your character and save with Ctrl+S.",
+        4: "Come back here and pick its file.",
+      },
+      download: "Official page",
+      done: "I installed it",
+      not_yet:
+        "Still not found. If you use the portable version, set its builds folder in Settings → Addon.",
+    },
     pob_app: {
       open: "Open PoB",
       close: "Close PoB",
       open_hint: "Open Path of Building ({exe})",
       close_hint:
         "Close Path of Building. It still asks first if there are unsaved changes.",
-      not_found:
-        "Path of Building (PoE2) is not installed. Install it from the official site or set the builds folder of a portable copy.",
       failed: "Could not open or close Path of Building: {detail}",
     },
     trash: {
@@ -997,6 +1008,7 @@ export const en = {
       plan_text:
         "Ctrl+D marks item mods by it. Your character is missing to compare the pieces.",
       stop: "Stop following",
+      dismiss: "Dismiss (the guide still applies)",
       short: {
         build: "Your build",
         plan: "Following the guide",
@@ -2278,6 +2290,7 @@ export const en = {
     },
   },
   pins: {
+    no_images: "Click the pencil to choose an image.",
     title: "Pinned to the game",
     intro: "What stays on screen with the overlay closed.",
     open: "Choose what stays pinned",

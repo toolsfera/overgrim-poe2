@@ -956,14 +956,25 @@ export const pt: ExtMessages = {
       "Nenhuma build em análise. Escolha um arquivo do PoB ou cole um código para ver gemas, itens e defesas.",
     pasted_active: "Usando a build colada.",
     remove: "Remover",
+    pob_install: {
+      missing: "Não encontrei o Path of Building neste computador. É gratuito:",
+      steps: {
+        1: "Abra a página oficial e, em Assets, baixe o arquivo que termina em PoE2-Setup.exe.",
+        2: "Abra o arquivo baixado e siga até o fim.",
+        3: "No Path of Building, entre em Import/Export, importe o seu personagem e salve com Ctrl+S.",
+        4: "Volte aqui e escolha o arquivo dele.",
+      },
+      download: "Página oficial",
+      done: "Já instalei",
+      not_yet:
+        "Ainda não encontrei. Se você usa a versão portátil, diga a pasta de builds dela em Configurações → Addon.",
+    },
     pob_app: {
       open: "Abrir PoB",
       close: "Fechar PoB",
       open_hint: "Abrir o Path of Building ({exe})",
       close_hint:
         "Fechar o Path of Building. Se houver alteração não salva, ele pergunta antes.",
-      not_found:
-        "Não encontrei o Path of Building (PoE2) instalado. Instale pelo site oficial ou configure a pasta de builds de uma versão portátil.",
       failed: "Não consegui abrir ou fechar o Path of Building: {detail}",
     },
     trash: {
@@ -1001,6 +1012,7 @@ export const pt: ExtMessages = {
       plan_text:
         "O Ctrl+D marca os mods dos itens por ele. Falta o seu personagem para comparar as peças.",
       stop: "Parar de seguir",
+      dismiss: "Dispensar (o guia continua valendo)",
       short: {
         build: "Sua build",
         plan: "Seguindo o guia",
@@ -2282,6 +2294,7 @@ export const pt: ExtMessages = {
     },
   },
   pins: {
+    no_images: "Clique no lápis para escolher uma imagem.",
     title: "Fixos no jogo",
     intro: "O que continua na tela com o overlay fechado.",
     open: "Escolher o que fica fixo",

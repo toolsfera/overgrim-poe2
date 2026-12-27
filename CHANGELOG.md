@@ -33,7 +33,11 @@ ajuda para organizar o baú e um tour na primeira abertura.
 - **Pinned**: one place in the menu to choose what stays on screen while you play: gem swaps, area and experience,
   campaign, notes and reference images.
 - Yseld is now recognized in the Portuguese game log, which calls her by another name.
-- Calmer colors in nine of the ten skins.
+- Calmer colors in nine of the ten skins. New installs start with **Overgrim**.
+- The menu keeps its size when windows open, and starts without the English stash searches and the old cheat sheet.
+- The build checker opens Path of Building from the character box, finds it in more folders, and explains how to install
+  it when it is missing. The note about the guide you follow can be dismissed.
+- Notes, timer and image strip follow the skin like every other window.
 - The About page shows about how much disk space the app uses, and on what.
 - The app keeps its log in one file per day, for 3 days, with errors from the windows too and never what you
   type.

@@ -16,7 +16,7 @@ export const SKIN_IDS = [
 
 export type SkinId = (typeof SKIN_IDS)[number];
 
-export const DEFAULT_SKIN_ID: SkinId = "forja-wraeclast";
+export const DEFAULT_SKIN_ID: SkinId = "overgrim";
 
 export const SKIN_BANNER_SLUGS = [
   "augments",

@@ -16,28 +16,44 @@ export function useShrinkWrap(
   content: () => unknown,
 ): { multiline: Ref<boolean> } {
   const multiline = ref(false);
-  function fit() {
+  let run = 0;
+  /**
+   * Mede sempre como se coubesse numa linha: o que está ao lado muda de forma com a resposta e
+   * mudaria a conta. Tudo antes de o navegador pintar.
+   */
+  async function fit() {
+    const mine = ++run;
+    multiline.value = false;
+    await nextTick();
     const node = list.value;
-    if (!node?.offsetWidth) return;
+    if (mine !== run || !node?.offsetWidth) return;
     node.style.width = "";
     const items = Array.from(node.children) as HTMLElement[];
+    if (!items.length) return;
+    const bottom = items[0].offsetTop + items[0].offsetHeight;
+    if (items.some((item) => item.offsetTop >= bottom)) {
+      multiline.value = true;
+      await nextTick();
+      if (mine !== run) return;
+    }
     const start = node.getBoundingClientRect().left;
     const end = Math.max(
       ...items.map((item) => item.getBoundingClientRect().right),
     );
-    if (items.length) node.style.width = `${Math.ceil(end - start)}px`;
-    const bottom = items[0]?.offsetTop + items[0]?.offsetHeight;
-    multiline.value = items.some((item) => item.offsetTop >= bottom);
+    node.style.width = `${Math.ceil(end - start)}px`;
   }
-  const observer = new ResizeObserver(fit);
+  const refit = () => {
+    fit().catch(() => undefined);
+  };
+  const observer = new ResizeObserver(refit);
   onMounted(() => {
     if (list.value) observer.observe(list.value);
-    window.addEventListener("resize", fit);
+    window.addEventListener("resize", refit);
   });
   onBeforeUnmount(() => {
     observer.disconnect();
-    window.removeEventListener("resize", fit);
+    window.removeEventListener("resize", refit);
   });
-  watch(content, () => nextTick(fit).catch(() => undefined));
+  watch(content, refit, { flush: "post" });
   return { multiline };
 }

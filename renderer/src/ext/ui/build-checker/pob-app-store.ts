@@ -1,6 +1,10 @@
 import { shallowRef } from "vue";
 import { pobApp } from "../../adapters/host/build-files-client";
 
+/** Página oficial, com o instalador e a versão portátil. */
+export const POB_DOWNLOAD =
+  "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases/latest";
+
 /** O PoB instalado: onde está e se está aberto. `null` fora do Windows, sem botão. */
 export const pobStatus = shallowRef<{
   exe: string | null;

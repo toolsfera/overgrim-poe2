@@ -10,6 +10,11 @@ export const floatingEn = {
     empty:
       "Type a name to see the price. Click to keep the item here: the list stays visible while you play.",
   },
+  note: {
+    name: "Notes",
+    placeholder: "Write your notes here…",
+  },
+  timer: { start: "Start", pause: "Pause", reset: "Reset" },
   stash: {
     untitled: "Stash searches",
     title: "Title of this window",
@@ -53,6 +58,11 @@ export const floatingPt: typeof floatingEn = {
     empty:
       "Digite um nome para ver o preço. Clique para guardar o item aqui: a lista continua à vista enquanto você joga.",
   },
+  note: {
+    name: "Bloco de notas",
+    placeholder: "Escreva suas anotações aqui…",
+  },
+  timer: { start: "Iniciar", pause: "Pausar", reset: "Zerar" },
   stash: {
     untitled: "Buscas do baú",
     title: "Título desta janela",

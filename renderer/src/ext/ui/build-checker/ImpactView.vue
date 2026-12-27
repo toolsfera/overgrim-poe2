@@ -140,6 +140,7 @@ export default { name: "ExtImpactView" };
 </script>
 
 <script setup lang="ts">
+import { POB_DOWNLOAD } from "./pob-app-store";
 import { computed, shallowRef, toRef } from "vue";
 import type { EngineSkill } from "@ipc/ext/pob-engine";
 import type { BuildAnalysis } from "../../core/build-checker/analyze-build";
@@ -173,8 +174,6 @@ const props = defineProps<{
   /** Este lado do relatório está à vista: fora dele o motor não é chamado. */
   active: boolean;
 }>();
-const POB_DOWNLOAD =
-  "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases";
 const { t, locale } = useExtI18n();
 const gainText = useGainText();
 const number = (value: number) =>

@@ -7,7 +7,11 @@
           style="--ext-banner: var(--ext-banner-build-checker)"
         >
           <h2 class="ext-bc__title">{{ t("build_checker.name") }}</h2>
-          <PobActions :busy="busy" @refresh="refreshLists" />
+          <PobActions
+            :busy="busy"
+            :no-open="!analysis || editing"
+            @refresh="refreshLists"
+          />
         </header>
 
         <!-- Com a build escolhida, uma linha diz qual é; o formulário só abre para trocar. -->

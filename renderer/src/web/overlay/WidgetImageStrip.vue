@@ -4,69 +4,74 @@
     v-slot="{ isEditing, isMoving }"
     move-handles="top-bottom"
   >
-    <div class="widget-default-style p-1" style="min-width: 5rem">
-      <div v-if="!isEditing" class="m-1 text-center leading-4 text-gray-100">
-        {{ config.wmTitle || "Untitled" }}
-      </div>
-      <input
-        v-else
-        class="mb-1 w-full rounded bg-gray-700 p-1 leading-4 text-gray-100"
-        :placeholder="t('widget.title')"
-        v-model="config.wmTitle"
-      />
-      <DndContainer
-        tag="div"
-        class="flex gap-x-1"
-        v-model="config.images"
-        item-key="id"
-        handle="[data-qa=drag-handle]"
-        :animation="200"
-        :force-fallback="true"
-      >
-        <template #item="{ element: img }">
-          <div :class="$style.card">
-            <FullscreenImage
-              :src="img.url"
-              :disabled="isEditing || isMoving"
-              class="overflow-hidden rounded"
-            />
-            <button
-              v-if="isEditing"
-              @click="remove(img.id)"
-              class="absolute right-0 top-0 flex rounded-bl bg-gray-800 px-2 py-1 leading-none text-red-500"
-              :title="t('ext.tooltips.image_remove')"
-            >
-              <i class="fas fa-times"></i>
-            </button>
-            <button
-              v-if="isEditing"
-              data-qa="drag-handle"
-              class="absolute flex h-8 w-8 cursor-move items-center justify-center rounded bg-gray-900 leading-none text-gray-400"
-              style="top: calc(50% - 1rem); left: calc(50% - 1rem)"
-              :title="t('ext.tooltips.drag_reorder')"
-            >
-              <i class="fas fa-arrows-alt"></i>
-            </button>
-          </div>
-        </template>
-        <template #footer v-if="isEditing">
-          <div :class="$style.card" class="flex items-center justify-center">
-            <input
-              type="file"
-              id="file"
-              class="hidden"
-              accept="image/*"
-              @input="handleFile"
-            />
-            <label
-              class="cursor-pointer rounded px-2 py-1 text-gray-400 hover:bg-gray-700"
-              for="file"
-              ><i class="fas fa-file-import"></i> {{ t("choose_file") }}</label
-            >
-          </div>
-        </template>
-      </DndContainer>
-    </div>
+    <!-- [ext] no visual do addon -->
+    <ExtFrame corners-only>
+      <section class="ext-theme ext-float ext-images">
+        <header>
+          <h2 v-if="!isEditing">{{ title }}</h2>
+          <ExtInput
+            v-else
+            v-model="config.wmTitle"
+            :placeholder="t('widget.title')"
+            :aria-label="t('widget.title')"
+          />
+        </header>
+        <!-- [ext] vazia, diz onde se põe a imagem -->
+        <p v-if="!config.images.length && !isEditing" class="ext-float__muted">
+          {{ t("ext.pins.no_images") }}
+        </p>
+        <DndContainer
+          tag="div"
+          class="flex gap-x-1"
+          v-model="config.images"
+          item-key="id"
+          handle="[data-qa=drag-handle]"
+          :animation="200"
+          :force-fallback="true"
+        >
+          <template #item="{ element: img }">
+            <div :class="$style.card">
+              <FullscreenImage
+                :src="img.url"
+                :disabled="isEditing || isMoving"
+                class="overflow-hidden rounded"
+              />
+              <ExtButton
+                v-if="isEditing"
+                icon-only
+                small
+                icon="trash"
+                :class="$style.remove"
+                :label="t('ext.tooltips.image_remove')"
+                @click="remove(img.id)"
+              />
+              <button
+                v-if="isEditing"
+                data-qa="drag-handle"
+                :class="$style.drag"
+                :title="t('ext.tooltips.drag_reorder')"
+              >
+                <ExtIcon name="move" />
+              </button>
+            </div>
+          </template>
+          <template #footer v-if="isEditing">
+            <div :class="[$style.card, $style.pick]">
+              <input
+                type="file"
+                id="file"
+                class="hidden"
+                accept="image/*"
+                @input="handleFile"
+              />
+              <label class="ext-button" for="file"
+                ><ExtIcon name="upload" />{{ t("choose_file") }}</label
+              >
+            </div>
+          </template>
+        </DndContainer>
+      </section>
+    </ExtFrame>
   </Widget>
 </template>
 
@@ -78,36 +83,20 @@ export default {
     type: "image-strip",
     instances: "multi",
     trNameKey: "image_strip.name",
-    defaultInstances: (): ImageStripWidget[] => {
-      return [
-        {
-          wmId: 0,
-          wmType: "image-strip",
-          wmTitle: "Cheat sheets",
-          wmWants: "hide",
-          wmZorder: null,
-          wmFlags: ["invisible-on-blur"],
-          anchor: {
-            pos: "tc",
-            x: 50,
-            y: 10,
-          },
-          images: [{ id: 1, url: "syndicate.jpg" }],
-        },
-      ];
-    },
   } satisfies WidgetSpec,
 };
 </script>
 
 <script setup lang="ts">
-import { inject, nextTick } from "vue";
+import { computed, inject, nextTick } from "vue";
 import { useI18n } from "vue-i18n";
 import { Host } from "@/web/background/IPC";
 import { WidgetManager } from "./interfaces";
 
 import DndContainer from "vuedraggable";
 import Widget from "./Widget.vue";
+import { ExtButton, ExtFrame, ExtIcon, ExtInput } from "@/ext/ui/components"; // [ext]
+import { isDefaultTitle } from "@/ext/ui/dock/widget-icons"; // [ext]
 import FullscreenImage from "@/web/ui/FullscreenImage.vue";
 
 const props = defineProps<{
@@ -118,6 +107,14 @@ const { t } = useI18n();
 
 const wm = inject<WidgetManager>("wm")!;
 
+/** [ext] */
+const title = computed(() => {
+  const own = props.config.wmTitle;
+  return own && !isDefaultTitle(props.config.wmType, own)
+    ? own
+    : t("image_strip.name");
+});
+
 if (props.config.wmFlags[0] === "uninitialized") {
   props.config.wmFlags = ["invisible-on-blur"];
   props.config.anchor = {
@@ -125,12 +122,7 @@ if (props.config.wmFlags[0] === "uninitialized") {
     x: Math.random() * (60 - 40) + 40,
     y: Math.random() * (15 - 5) + 5,
   };
-  props.config.images = [
-    {
-      id: 1,
-      url: "syndicate.jpg",
-    },
-  ];
+  props.config.images = []; // [ext] a imagem de fábrica era uma tabela do PoE1
   nextTick(() => {
     wm.show(props.config.wmId);
   });
@@ -154,13 +146,47 @@ function remove(id: number) {
 }
 </script>
 
-<style lang="postcss" module>
+<style src="@/ext/ui/floating/floating.css"></style>
+<style module>
 .card {
+  position: relative;
   width: 12rem;
   height: 6.5rem;
-  @apply p-1;
-  @apply bg-gray-800;
-  @apply rounded;
-  position: relative;
+  padding: var(--ext-space-1);
+  border: 1px solid var(--ext-line);
+  border-radius: var(--ext-radius);
+  background: var(--ext-well);
+}
+.pick {
+  display: grid;
+  place-items: center;
+}
+.remove {
+  position: absolute;
+  top: var(--ext-space-1);
+  right: var(--ext-space-1);
+}
+.drag {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin: auto;
+  border: 1px solid var(--ext-bronze);
+  border-radius: var(--ext-radius);
+  background: var(--ext-panel);
+  color: var(--ext-ink);
+  cursor: move;
+}
+</style>
+<style scoped>
+.ext-images {
+  width: auto;
+  min-width: 14rem;
+}
+.ext-images header > .ext-inputbox {
+  flex: 1;
 }
 </style>

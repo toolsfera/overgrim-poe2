@@ -4,51 +4,17 @@
     move-handles="corners"
     v-slot="{ isMoving, isEditing }"
   >
-    <div
-      class="relative overflow-y-auto rounded bg-gray-900 p-2 text-gray-100"
-      :class="{
-        'w-64': config.notepadSize <= WidgetWidth.Small,
-        'w-[512px]': config.notepadSize === WidgetWidth.Medium,
-        'w-[768px]': config.notepadSize >= WidgetWidth.Large,
-      }"
-    >
-      <div v-if="!isEditing" class="m-1 truncate text-center">
-        {{ config.wmTitle || "Untitled" }}
-      </div>
-      <input
-        v-else
-        class="mb-1 w-full rounded bg-gray-700 p-1"
-        v-model="config.wmTitle"
+    <!-- [ext] no visual do addon -->
+    <ExtFrame corners-only>
+      <NotepadPanel
+        :config="config"
+        :editing="isEditing"
+        :moving="isMoving"
+        @title="config.wmTitle = $event"
+        @body="config.notepadBody = $event"
+        @size="config.notepadSize = $event"
       />
-      <textarea
-        v-model="config.notepadBody"
-        :disabled="isMoving"
-        :placeholder="t(':placeholder')"
-        :class="$style.notepadArea"
-      />
-      <div
-        v-if="!isMoving && isEditing"
-        class="absolute bottom-3 right-3 flex items-center gap-1 rounded bg-gray-700 p-1"
-      >
-        <span class="leading-none text-gray-400">{{ t(":width") }}</span>
-        <button
-          :class="$style.widthButton"
-          @click="config.notepadSize--"
-          :disabled="config.notepadSize === WidgetWidth.Small"
-          :title="t('ext.tooltips.notepad_narrower')"
-        >
-          <i class="fas fa-minus"></i>
-        </button>
-        <button
-          :class="$style.widthButton"
-          @click="config.notepadSize++"
-          :disabled="config.notepadSize === WidgetWidth.Large"
-          :title="t('ext.tooltips.notepad_wider')"
-        >
-          <i class="fas fa-plus"></i>
-        </button>
-      </div>
-    </div>
+    </ExtFrame>
   </widget>
 </template>
 
@@ -60,7 +26,8 @@ import {
   WidgetSpec,
   NotepadWidget,
 } from "@/web/overlay/interfaces";
-import { useI18nNs } from "@/web/i18n";
+import ExtFrame from "@/ext/ui/components/ExtFrame.vue"; // [ext]
+import NotepadPanel from "@/ext/ui/floating/NotepadPanel.vue"; // [ext]
 
 enum WidgetWidth {
   Small = 0,
@@ -74,7 +41,7 @@ export default defineComponent({
     instances: "multi",
     trNameKey: "notepad.name",
   } satisfies WidgetSpec,
-  components: { Widget },
+  components: { Widget, ExtFrame, NotepadPanel },
   props: {
     config: {
       type: Object as PropType<NotepadWidget>,
@@ -98,49 +65,7 @@ export default defineComponent({
       wm.show(config.wmId);
     }
 
-    const { t } = useI18nNs("notepad");
-    return {
-      t,
-      WidgetWidth,
-    };
+    return {};
   },
 });
 </script>
-
-<style lang="postcss" module>
-.notepadArea {
-  @apply bg-gray-800 text-white;
-  @apply max-h-[33vh] min-h-36 w-full p-2;
-  @apply rounded border border-transparent;
-  @apply box-border block;
-  @apply resize-none whitespace-pre-wrap break-words font-mono;
-  @apply outline-none;
-
-  /* TODO: swap to tw-class on updating tailwind v4 */
-  field-sizing: content;
-
-  &:focus {
-    @apply border-white/30;
-  }
-
-  &:placeholder {
-    @apply text-gray-500;
-  }
-}
-
-.widthButton {
-  @apply bg-gray-900 text-gray-400;
-  @apply h-6 w-6;
-  @apply rounded border border-transparent;
-  @apply transition-all duration-150;
-  @apply cursor-pointer;
-
-  &:hover:enabled {
-    @apply bg-gray-600 text-white;
-  }
-
-  &:disabled {
-    @apply cursor-not-allowed text-gray-600 opacity-50;
-  }
-}
-</style>
