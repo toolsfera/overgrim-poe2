@@ -971,8 +971,27 @@ export const pt: ExtMessages = {
         },
         none: "Nenhum guia ainda. Importe um no Build Planner do jogo e ele aparece aqui.",
       },
-      without:
-        "Ainda não tem build? Preço, campanha, guias e filtro de loot funcionam sem ela.",
+      template: {
+        title: "Ainda não tem build? Escolha um tipo",
+        text: "Veja o que procurar em cada peça para esse jeito de jogar. É só uma referência: a sua build, quando carregada, vale mais.",
+        where:
+          "A mesma escolha vale no Ctrl+D, que marca esses mods nos itens.",
+        slot: {
+          "weapon-caster": "Varinha, cajado ou cetro",
+          "weapon-martial": "Arma de ataque",
+          "focus": "Foco",
+          "shield": "Escudo",
+          "quiver": "Aljava",
+          "helmet": "Capacete",
+          "body": "Armadura",
+          "gloves": "Luvas",
+          "boots": "Botas",
+          "amulet": "Amuleto",
+          "ring": "Anéis",
+          "belt": "Cinto",
+        },
+      },
+      without: "Preço, campanha, guias e filtro de loot funcionam sem build.",
     },
     change_build: "Trocar build",
     load_code: "Carregar",
@@ -1019,6 +1038,26 @@ export const pt: ExtMessages = {
   },
   settings: {
     name: "Addon",
+    /** Títulos das páginas que vieram do EE2. */
+    page: {
+      language: "Idioma e site",
+      game_files: "Arquivos do jogo",
+      overlay: "Overlay",
+      experimental: "Funções em teste",
+      league: "Liga e conta",
+      search: "Busca",
+      listings: "Anúncios",
+      log: "Leitura do jogo",
+      windows: "Janelas",
+      open_item: "Abrir o item num site",
+      find_item: "Achar no baú",
+      open_coe: "Abrir a base no Craft of Exile",
+      open_filterblade: "Abrir no FilterBlade",
+      open_filterblade_hint:
+        "Abre com o filtro inicial que você escolheu no FilterBlade.",
+      previous: "Dica anterior",
+      next: "Próxima dica",
+    },
     pieces: {
       title: "Peças",
       intro:
@@ -1706,8 +1745,23 @@ export const pt: ExtMessages = {
       title: "Carregue a sua build",
       text: "Com ela, o app diz quais mods servem ao seu personagem, qual peça trocar e quanto muda no dano e na vida. Sem ela, só dá para mostrar a força de cada mod.",
       only_guide:
-        "O guia “{name}” já está escolhido. Falta o seu personagem, do Path of Building.",
+        "O guia “{name}” já está escolhido e marca os mods abaixo. Falta o seu personagem, do Path of Building.",
       open: "Carregar build",
+    },
+    plan: {
+      by: "Pelo guia “{name}”",
+      others: "O guia não pede",
+      no_piece: "O guia “{name}” não diz o que procurar nesta peça.",
+    },
+    template: {
+      title: "Ou veja por um tipo de build",
+      none: "Nenhum",
+      hint: "É só uma referência: mostra os mods que costumam servir a quem joga assim. A sua build, quando carregada, vale mais.",
+      by: "Pelo modelo {name}",
+      others: "Fora do modelo",
+      no_piece: "O modelo {name} não tem sugestão para esta peça.",
+      rank: "Modelo {rank}",
+      rank_hint: "Prioridade {rank} do modelo (1 = a mais importante)",
     },
     no_build:
       "Escolha uma build no Verificador de build para ver o que este item cobre nela.",

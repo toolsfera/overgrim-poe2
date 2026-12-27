@@ -967,8 +967,28 @@ export const en = {
         },
         none: "No guide yet. Import one in the game's Build Planner and it shows up here.",
       },
+      template: {
+        title: "No build yet? Pick a type",
+        text: "See what to look for on each piece for that playstyle. It's just a reference: your own build, once loaded, counts more.",
+        where:
+          "The same choice applies to Ctrl+D, which marks these mods on items.",
+        slot: {
+          "weapon-caster": "Wand, staff or sceptre",
+          "weapon-martial": "Attack weapon",
+          "focus": "Focus",
+          "shield": "Shield",
+          "quiver": "Quiver",
+          "helmet": "Helmet",
+          "body": "Body armour",
+          "gloves": "Gloves",
+          "boots": "Boots",
+          "amulet": "Amulet",
+          "ring": "Rings",
+          "belt": "Belt",
+        },
+      },
       without:
-        "No build yet? Prices, campaign, guides and the loot filter work without one.",
+        "Prices, campaign, guides and the loot filter work without a build.",
     },
     change_build: "Change build",
     load_code: "Load",
@@ -1015,6 +1035,26 @@ export const en = {
   },
   settings: {
     name: "Addon",
+    /** Títulos das páginas que vieram do EE2. */
+    page: {
+      language: "Language and site",
+      game_files: "Game files",
+      overlay: "Overlay",
+      experimental: "Experimental features",
+      league: "League and account",
+      search: "Search",
+      listings: "Listings",
+      log: "Reading the game",
+      windows: "Windows",
+      open_item: "Open the item on a site",
+      find_item: "Find in stash",
+      open_coe: "Open the base on Craft of Exile",
+      open_filterblade: "Open on FilterBlade",
+      open_filterblade_hint:
+        "Opens with the startup filter you picked on FilterBlade.",
+      previous: "Previous tip",
+      next: "Next tip",
+    },
     pieces: {
       title: "Pieces",
       intro:
@@ -1696,8 +1736,24 @@ export const en = {
       title: "Load your build",
       text: "With it, the app tells you which mods suit your character, which piece to replace and how much your damage and life change. Without it, it can only show how strong each mod is.",
       only_guide:
-        "The guide “{name}” is already picked. Your character, from Path of Building, is missing.",
+        "The guide “{name}” is already picked and marks the mods below. Your character, from Path of Building, is missing.",
       open: "Load build",
+    },
+    plan: {
+      by: "By the guide “{name}”",
+      others: "Not in the guide",
+      no_piece:
+        "The guide “{name}” doesn't say what to look for on this piece.",
+    },
+    template: {
+      title: "Or check by build type",
+      none: "None",
+      hint: "Just a reference: it shows the mods that usually suit this playstyle. Your own build, once loaded, counts more.",
+      by: "By the {name} template",
+      others: "Not in the template",
+      no_piece: "The {name} template has no suggestion for this piece.",
+      rank: "Template #{rank}",
+      rank_hint: "Priority {rank} in the template (1 = most important)",
     },
     no_build:
       "Pick a build in the Build checker to see what this item covers in it.",

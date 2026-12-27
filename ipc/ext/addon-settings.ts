@@ -115,6 +115,8 @@ export interface BuildCheckerSettings {
   pobFolder: string;
   /** Pasta dos `.build.json` do jogo. Vazio = pasta padrão em Documentos. */
   gameBuildPlansFolder: string;
+  /** Modelo de build que serve de guia enquanto não há build nem guia escolhido. Vazio = nenhum. */
+  template: string;
 }
 
 export interface PriceCheckSettings {
@@ -382,7 +384,7 @@ export function defaultAddonSettings(): AddonSettings {
       timeoutSeconds: 120,
       translateNotes: false,
     },
-    buildChecker: { pobFolder: "", gameBuildPlansFolder: "" },
+    buildChecker: { pobFolder: "", gameBuildPlansFolder: "", template: "" },
     priceCheck: {
       showNinjaPrice: true,
       showRareEstimate: true,
@@ -473,6 +475,7 @@ export function readAddonSettings(raw: unknown): AddonSettings {
         bc.gameBuildPlansFolder,
         d.buildChecker.gameBuildPlansFolder,
       ),
+      template: str(bc.template, d.buildChecker.template),
     },
     priceCheck: {
       showNinjaPrice: bool(pc.showNinjaPrice, d.priceCheck.showNinjaPrice),

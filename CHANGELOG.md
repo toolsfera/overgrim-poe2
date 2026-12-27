@@ -26,6 +26,7 @@ ajuda para organizar o baú e um tour na primeira abertura.
 - Electron 45, Vue 3.5 and other libraries updated to versions without known vulnerabilities.
 - Waystones from the current game version are read again: the game added a Monster Level line to them.
 - Releases come with checksums and a build attestation. New privacy page.
+- Every settings page uses the same boxes, switches and fields, all of them in Portuguese too.
 - The About page shows about how much disk space the app uses, and on what.
 - The app keeps its log in one file per day, for 3 days, with errors from the windows too and never what you
   type.
@@ -57,6 +58,8 @@ ajuda para organizar o baú e um tour na primeira abertura.
   button in the corner goes back to the full window, and the choice is remembered. Off by default.
 - Each part of the item window says what it answers: selling the item, the item for your build and the crafting
   status. Without a build loaded, it says what you gain by loading one and takes you there.
+- No build yet? Pick a type (minions, lightning, fire, cold, chaos, bow, melee or crit) in the item window or in the
+  Build checker and see which mods to look for on each piece. A chosen guide counts first, and your own build above all.
 - Local estimate for rares, with free affixes, item level and where the item is worth taking.
 - Unique rank by market value.
 - Gems: tier, tags and shortcuts to the gems guide (the gem and the supports that fit it).
