@@ -32,13 +32,13 @@ export function lootFilterFolder(documentsDir: string): string {
   return path.join(documentsDir, "My Games", "Path of Exile 2");
 }
 
-const BLOCKED_CODES = new Set(["ENOENT", "EPERM", "EACCES"]);
+const BLOCKED_CODES = new Set(["ENOENT", "EPERM", "EACCES", "EBADF"]);
 
 /**
  * Grava o filtro na pasta do PoE2 em Documentos; devolve o caminho completo.
  *
  * Com o "Acesso controlado a pastas" do Windows ligado, gravar em Documentos falha com
- * ENOENT/EPERM mesmo com a pasta existindo. Nesse caso o erro é `blocked`, para a tela
+ * ENOENT, EPERM ou EBADF mesmo com a pasta existindo. Nesse caso o erro é `blocked`, para a tela
  * explicar como liberar o app (o addon não mexe nessa proteção).
  */
 export async function writeLootFilter(
