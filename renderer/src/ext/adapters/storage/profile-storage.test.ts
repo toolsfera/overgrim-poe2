@@ -54,6 +54,13 @@ it("sem arquivo, aproveita o que estava no localStorage e já grava", async () =
   await vi.waitFor(() => expect(files.endgame).toBe('{"Ana":{}}'));
 });
 
+it("valor antigo em texto puro vira JSON antes de ir para o arquivo", async () => {
+  local.set("overgrim:lore-depth", "full");
+  const storage = await openProfileStorage();
+  expect(storage.getItem("overgrim:lore-depth")).toBe('"full"');
+  await vi.waitFor(() => expect(files["lore-depth"]).toBe('"full"'));
+});
+
 it("arquivo que não deu para ler nunca é sobrescrito", async () => {
   files.endgame = '{"Ana":{"done":["x"]}}';
   failing = ["endgame"];

@@ -26,6 +26,17 @@ const SETTINGS_WINDOW_KEYS: ProfileKey[] = ["feedback-draft"];
 
 export const storageName = (key: ToolStorageKey) => `overgrim:${key}`;
 
+/** Versões antigas gravavam alguns valores como texto puro (`full`), que o arquivo recusa. */
+function asJson(stored: string | null | undefined): string | null {
+  if (!stored) return null;
+  try {
+    JSON.parse(stored);
+    return stored;
+  } catch {
+    return JSON.stringify(stored);
+  }
+}
+
 const browserStorage = (): KeyStorage | undefined =>
   typeof localStorage === "undefined" ? undefined : localStorage;
 
@@ -44,7 +55,7 @@ export async function openProfileStorage(
       const write = writable.includes(key) ? toolFileWriter(key) : () => {};
       try {
         const file = await readToolFile(key);
-        const local = file ? null : browserStorage()?.getItem(name);
+        const local = file ? null : asJson(browserStorage()?.getItem(name));
         if (file) values.set(name, JSON.stringify(file.value));
         if (local) {
           values.set(name, local);
