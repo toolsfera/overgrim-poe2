@@ -106,7 +106,6 @@ export const lootFilterEn = {
   },
   curation: {
     busy: "Reviewing filter drops…",
-    enable_ai: "Enable AI in Settings to generate highlights.",
     no_candidates: "There are no further eligible drops in this filter.",
     title: "Drops picked by AI",
     intro:
@@ -142,7 +141,6 @@ export const lootFilterEn = {
       "Analyze your character in Build Checker to get personalized targets.",
     ai_run: "Prioritize with AI",
     ai_busy: "Ranking with AI…",
-    ai_settings: "Enable AI in Settings to get explanations for the shortlist.",
     ai_no_matches: "AI returned no valid choices for this shortlist.",
     no_build_candidates:
       "No compatible equipment bases were found for this character.",
@@ -216,6 +214,7 @@ export const lootFilterEn = {
     "The chosen style could not be downloaded; the default one is in use.",
   file_name: "File name",
   file_name_rule: "Up to 40 characters: letters, numbers, space, _ and -.",
+  open_ai_setting: "Edit “{0}”",
   save: "Save to game",
   saving: "Saving...",
   saved: "Saved at {0}",
@@ -371,7 +370,6 @@ export const lootFilterPt: typeof lootFilterEn = {
   },
   curation: {
     busy: "Analisando os drops do filtro…",
-    enable_ai: "Ative a IA nas Configurações para gerar destaques.",
     no_candidates: "Não há outros drops elegíveis neste filtro.",
     title: "Drops escolhidos pela IA",
     intro:
@@ -407,7 +405,6 @@ export const lootFilterPt: typeof lootFilterEn = {
       "Analise seu personagem no Verificador de Build para receber sugestões.",
     ai_run: "Priorizar com IA",
     ai_busy: "Priorizando com IA…",
-    ai_settings: "Ative a IA nas Configurações para explicar as sugestões.",
     ai_no_matches: "A IA não retornou escolhas válidas para esta lista.",
     no_build_candidates:
       "Nenhuma base compatível foi encontrada para este personagem.",
@@ -482,6 +479,7 @@ export const lootFilterPt: typeof lootFilterEn = {
     "Não foi possível baixar o estilo escolhido; o padrão está em uso.",
   file_name: "Nome do arquivo",
   file_name_rule: "Até 40 caracteres: letras, números, espaço, _ e -.",
+  open_ai_setting: "Editar “{0}”",
   save: "Salvar no jogo",
   saving: "Salvando...",
   saved: "Salvo em {0}",

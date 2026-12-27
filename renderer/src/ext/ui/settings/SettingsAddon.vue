@@ -148,7 +148,7 @@
     </ExtSection>
 
     <ExtSection :title="t('settings.ai.title')" :intro="t('settings.ai.intro')">
-      <ExtSwitch v-model="addon.ai.enabled"
+      <ExtSwitch id="ext-ai-enabled" v-model="addon.ai.enabled"
         >{{ t("settings.ai.enabled")
         }}<unsaved-dot :dirty="addonChanged('ai', 'enabled')"
       /></ExtSwitch>
@@ -182,6 +182,7 @@
         :dirty="addonChanged('ai', 'command')"
       >
         <ExtInput
+          id="ext-ai-command"
           v-model.trim="addon.ai.command"
           :disabled="!addon.ai.enabled"
         />
@@ -192,6 +193,7 @@
         :dirty="addonChanged('ai', 'args')"
       >
         <ExtInput
+          id="ext-ai-args"
           :model-value="argsText"
           :disabled="!addon.ai.enabled"
           @change="
@@ -204,6 +206,7 @@
         :dirty="addonChanged('ai', 'timeoutSeconds')"
       >
         <ExtInput
+          id="ext-ai-timeout"
           :model-value="addon.ai.timeoutSeconds"
           @change="setTimeoutSeconds($event)"
           class="ext-settings__number"
@@ -279,7 +282,7 @@ export default { name: "ext.settings.name" };
 </script>
 
 <script setup lang="ts">
-import { computed, reactive, ref, watch } from "vue";
+import { computed, nextTick, reactive, ref, watch } from "vue";
 import isDeepEqual from "fast-deep-equal";
 import { getSavedConfig, type Config } from "@/web/Config";
 import type { ItemCheckWidget } from "@/web/item-check/widget";
@@ -318,6 +321,7 @@ import { runAi } from "../../adapters/host/ai-client";
 import { loadWaystoneData } from "../../adapters/ext-data/load-waystone-data";
 import AboutAddon from "../about/AboutAddon.vue";
 import { aiErrorMessage } from "../ai/ai-feedback";
+import type { AiSetting } from "../ai/ai-settings-target";
 import { useExtI18n } from "../i18n";
 import WaystoneOverridesEditor from "../waystone/WaystoneOverridesEditor.vue";
 import WaystonePresetPicker from "../waystone/WaystonePresetPicker.vue";
@@ -334,7 +338,22 @@ import {
  * Página "Addon" na janela de configurações do EE2. Recebe a cópia da config que
  * a janela edita: o EE2 só salva ao clicar em Salvar, e Cancelar descarta tudo.
  */
-const props = defineProps<{ config: Config }>();
+const props = defineProps<{ config: Config; aiTarget?: AiSetting }>();
+
+watch(
+  () => props.aiTarget,
+  async (target) => {
+    if (!target) return;
+    await nextTick();
+    const field = document.getElementById("ext-ai-" + target);
+    if (!field) return;
+    const control =
+      field instanceof HTMLInputElement ? field : field.querySelector("input");
+    field.scrollIntoView({ block: "nearest" });
+    control?.focus({ preventScroll: true });
+  },
+  { immediate: true, flush: "post" },
+);
 
 const { t } = useExtI18n();
 

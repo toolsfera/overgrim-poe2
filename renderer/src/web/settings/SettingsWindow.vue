@@ -96,6 +96,7 @@
               :is="selectedComponent"
               :config="configClone"
               :configWidget="configWidget"
+              v-bind="addonTarget"
             />
           </div>
           <div
@@ -182,6 +183,10 @@ import SettingsLibrary from "../library/settings-library.vue";
 // [ext] página de configurações do addon e nome no título
 import { APP_NAME, UPSTREAM_NAME } from "@ipc/ext/brand";
 import SettingsAddon from "@/ext/ui/settings/SettingsAddon.vue";
+import {
+  aiSettingFromFlag,
+  type AiSetting,
+} from "@/ext/ui/ai/ai-settings-target"; // [ext]
 import SettingsSkins from "@/ext/ui/settings/SettingsSkins.vue";
 import { devPages } from "@/ext/ui/settings/dev-page";
 import WelcomeScreen from "@/ext/ui/welcome/WelcomeScreen.vue";
@@ -253,6 +258,12 @@ export default defineComponent({
     });
 
     const selectedComponent = shallowRef<Component>(SettingsHotkeys);
+    const aiTarget = shallowRef<AiSetting>(); // [ext]
+    const addonTarget = computed(() =>
+      selectedComponent.value === SettingsAddon
+        ? { aiTarget: aiTarget.value }
+        : {},
+    );
 
     const podiumVisible = shallowRef(false);
     const patrons = shallowRef<Array<typeof APP_PATRONS>>([]);
@@ -276,6 +287,7 @@ export default defineComponent({
           );
         } else {
           stopTracking(); // [ext]
+          aiTarget.value = undefined; // [ext]
           configClone.value = null;
           if (selectedWmId.value != null) {
             selectedWmId.value = null;
@@ -294,6 +306,16 @@ export default defineComponent({
     watch(
       () => props.config.wmFlags,
       (wmFlags) => {
+        // [ext] Um aviso de IA abre o campo correspondente no Addon.
+        for (const flag of wmFlags) {
+          const target = aiSettingFromFlag(flag);
+          if (!target) continue;
+          selectedWmId.value = null;
+          selectedComponent.value = SettingsAddon;
+          aiTarget.value = target;
+          wm.setFlag(props.config.wmId, flag, false);
+          return;
+        }
         const flagStr = wmFlags.find((flag) =>
           flag.startsWith("settings::widget="),
         );
@@ -351,6 +373,7 @@ export default defineComponent({
           group.map((component) => ({
             name: t(component.name!),
             select() {
+              aiTarget.value = undefined; // [ext]
               selectedComponent.value = component;
             },
             isSelected: selectedComponent.value === component,
@@ -460,6 +483,7 @@ export default defineComponent({
       selectedComponent,
       configClone,
       configWidget,
+      addonTarget, // [ext]
       patrons,
       patronsString: computed(() => {
         return [true, false].map((firstHalf) => {

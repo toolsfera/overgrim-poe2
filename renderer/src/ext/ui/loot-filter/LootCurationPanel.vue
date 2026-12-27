@@ -6,7 +6,7 @@
         <p class="hl-note">{{ t("loot_filter.curation.intro") }}</p>
       </div>
       <ExtButton
-        :disabled="busy || !enabled || !eligible.length"
+        :disabled="busy || !!aiUnavailable || !eligible.length"
         @click="generate"
         :label="
           t(
@@ -19,9 +19,11 @@
         "
       />
     </header>
-    <p v-if="!enabled" class="hl-note">
-      {{ t("loot_filter.curation.enable_ai") }}
-    </p>
+    <AiSettingsNotice
+      v-if="aiUnavailable || aiError"
+      :unavailable="aiUnavailable"
+      :error="aiError"
+    />
     <p v-else-if="!eligible.length" class="hl-note">
       {{ t("loot_filter.curation.no_candidates") }}
     </p>
@@ -110,7 +112,7 @@ import { useLeagues } from "@/web/background/Leagues";
 import { usePoeninja } from "@/web/background/Prices";
 import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
 import { localizedBaseName } from "../../adapters/ee2-data/weapon-class";
-import { runAi } from "../../adapters/host/ai-client";
+import { runAi, type AiClientError } from "../../adapters/host/ai-client";
 import {
   CURATION_BATCH_SIZE,
   curateDropsPrompt,
@@ -118,7 +120,7 @@ import {
   dropStyle,
   readDropCuration,
 } from "../../core/loot-filter/curated-drops";
-import { aiErrorMessage } from "../ai/ai-feedback";
+import AiSettingsNotice from "../ai/AiSettingsNotice.vue";
 import { selectedBuild } from "../build-checker/selected-build";
 import { useExtI18n } from "../i18n";
 import ItemLabel from "./ItemLabel.vue";
@@ -132,7 +134,11 @@ import { ExtButton, ExtCheckbox, ExtIcon } from "../components";
 const { t, locale } = useExtI18n();
 const prices = usePoeninja();
 const league = useLeagues().selectedId;
-const enabled = computed(() => getAddonSettings(getSavedConfig()).ai.enabled);
+const ai = computed(() => getAddonSettings(getSavedConfig()).ai);
+const aiUnavailable = computed(() => {
+  if (!ai.value.enabled) return "disabled";
+  if (!ai.value.command.trim()) return "not-configured";
+});
 const saved = computed(() => overrides.value.curatedDrops ?? []);
 const savedNames = computed(
   () => new Set(saved.value.map((drop) => drop.baseType)),
@@ -166,6 +172,8 @@ const selectedChoices = computed(() =>
 );
 const busy = ref(false);
 const status = ref("");
+const aiError = ref<AiClientError | null>(null);
+watch(ai, () => (aiError.value = null));
 const scope = computed(() =>
   JSON.stringify([
     league.value,
@@ -186,6 +194,7 @@ watch(
     suggestions.value = [];
     selectedNames.value = [];
     status.value = "";
+    aiError.value = null;
     busy.value = false;
   },
   { flush: "sync" },
@@ -211,10 +220,11 @@ function apply() {
 }
 
 async function generate() {
-  if (!enabled.value || busy.value || !eligible.value.length) return;
+  if (aiUnavailable.value || busy.value || !eligible.value.length) return;
   const token = ++revision;
   busy.value = true;
   status.value = "";
+  aiError.value = null;
   const character = selectedBuild.value;
   const ranked = eligible.value
     .map((drop) => ({
@@ -270,7 +280,7 @@ async function generate() {
     );
     if (token !== revision) return;
     if (response.isErr()) {
-      status.value = aiErrorMessage(response.error, t);
+      aiError.value = response.error;
       return;
     }
     const next = readDropCuration(
