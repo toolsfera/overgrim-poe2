@@ -5,14 +5,6 @@ All notable changes to Overgrim. The base app changes are in the
 
 ## Unreleased
 
-- **Set up your stash**: a new window that says which stash tab to buy next for the way you play, skipping the ones
-  you own, with layouts to copy and the steps to set up affinity.
-- **Compact mode** for Ctrl+D and Alt+D: a narrow window with the call, the mods that matter and the price. A
-  button in the corner goes back to the full window, and the choice is remembered. Off by default.
-- The build stage notice no longer covers the item windows, shows up by itself only once per stage and can be put
-  off for 4 hours.
-- Build checker: the market search is a plain button next to the title of the piece.
-
 ## 0.1.0
 
 First public version, built on Exiled Exchange 2 1.0.104.
@@ -20,12 +12,13 @@ First public version, built on Exiled Exchange 2 1.0.104.
 - **Price check** that also says if the item fits your build and what to do with it.
 - **Build checker**: compares your Path of Building with a guide and says what to replace first.
 - **Loot filter**, **endgame** and **league** guides, game search, runes, gems, campaign and more.
+- **Set up your stash**: which stash tab to buy next for the way you play, with layouts to copy.
 - **Skins** for the windows, including the new **Overgrim**: cold steel, crimson cloth and an ember slit.
 - English and Portuguese, with a tour on the first launch.
 
 **Em português:** primeira versão pública. Price check que diz se o item serve na sua build, verificador
 que compara o seu Path of Building com um guia, filtro de loot, guias de endgame, da liga e da campanha,
-e um tour na primeira abertura.
+ajuda para organizar o baú e um tour na primeira abertura.
 
 ### Safety and data
 - The app's internal server only answers the app itself: websites open in a browser can no longer read
@@ -60,6 +53,8 @@ e um tour na primeira abertura.
 - The strip also shows how much the item changes your damage and effective life, measured by the Path of
   Building you have installed against the piece it would replace. Pieces swapped with the hotkey count,
   and for the piece you already wear it shows what you would lose without it.
+- Compact mode for Ctrl+D and Alt+D: a narrow window with the call, the mods that matter and the price. A
+  button in the corner goes back to the full window, and the choice is remembered. Off by default.
 - Local estimate for rares, with free affixes, item level and where the item is worth taking.
 - Unique rank by market value.
 - Gems: tier, tags and shortcuts to the gems guide (the gem and the supports that fit it).
@@ -84,7 +79,7 @@ e um tour na primeira abertura.
 ### Build and campaign
 - Build checker, one piece at a time: pick it on the left and see what you wear, what the guide wears, the
   mods that are missing and the ones it already has, alternatives for now (bases you can wear, uniques that
-  fit, improving yours) and one click to search the market.
+  fit, improving yours) and a button next to its title to search the market.
 - Gems in the build checker as a list of swaps, take this out and put that in, in order of importance, with
   one single notice for gems below your level.
 - "What helps" in the build checker: the Path of Building you have installed measures, for each skill, what
@@ -138,7 +133,8 @@ e um tour na primeira abertura.
   a short message says so right away, and in town the notice lists what to refund, what to take
   instead and which nodes to take first when there is no path yet. It also works with only a guide
   selected, without a Path of Building file.
-- The notice is a wide strip next to the overlay menu instead of a tall card over the game.
+- The notice is a wide strip next to the overlay menu instead of a tall card over the game. It never covers the
+  item windows, shows up by itself only once per stage and can be put off for 4 hours.
 - Gem names always match the game: 351 names that were missing or different in Portuguese were fixed
   ("Spectre" is now "Espectro"), nothing is cut short, and the English name used by most guides is
   shown next to the translated one.
@@ -290,6 +286,8 @@ e um tour na primeira abertura.
   without waiting for the next area.
 - Unique ranking with modifiers, essences, omens, runes, soul cores and idols, item bases, gems,
   campaign areas and quest rewards, mods by base. All searchable, with saved searches.
+- Set up your stash: says which stash tab to buy next for the way you play, skipping the ones you own, with
+  layouts to copy and the steps to set up affinity.
 - One search box for every guide, with its own hotkey.
 
 ### Story
