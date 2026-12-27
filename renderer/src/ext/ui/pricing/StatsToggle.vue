@@ -9,10 +9,7 @@
   >
     <ExtIcon name="tune" />
     <span>{{ label }}</span>
-    <ExtIcon
-      :name="collapsed ? 'chevron-down' : 'chevron-up'"
-      class="ext-stats-toggle__chevron"
-    />
+    <ExtIcon name="chevron-down" class="ext-chevron" />
   </button>
 </template>
 
@@ -67,8 +64,7 @@ const label = computed(() => {
   border-color: var(--ext-gold);
   color: var(--ext-gold);
 }
-.ext-stats-toggle > .ext-icon,
-.ext-stats-toggle__chevron {
+.ext-stats-toggle > .ext-icon {
   color: var(--ext-muted);
   font-size: 0.8em;
 }

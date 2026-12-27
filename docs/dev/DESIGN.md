@@ -57,6 +57,8 @@ O botão principal tem a altura do nível 2, com 1rem dos lados e letra de 1rem.
   (`leveling/WidgetXpTracker.vue`, `build-checker/WidgetGemSteps.vue`). Só mostra, porque o mouse passa
   direto para o jogo. O botão do canto (`hud/HudSwitch.vue`) isola esses widgets para arrumar a tela.
 - **Abrir mais:** `ExtFold`, nunca `<details>` direto.
+- **Tudo que abre e fecha tem a flecha:** para baixo fechado, para cima aberto, girando no clique. `ExtButton` e `ExtFold` já
+  fazem isso com `aria-expanded`. Em botão próprio: `<ExtIcon name="chevron-down" class="ext-chevron" />` dentro dele.
 - **Lista fora de tabela:** `.ext-list` (segue a opção "Linhas das tabelas").
 - **Caixa:** borda `--ext-line`, fundo `--ext-well` e um respiro pronto: `--ext-pad-box` (conteúdo),
   `--ext-pad-row` (linha ou número) ou `--ext-pad-chip`. Destaque é a borda inteira, nunca só um lado.

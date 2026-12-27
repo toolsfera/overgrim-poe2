@@ -72,7 +72,7 @@
         v-if="view.behind.length > LIMIT"
         small
         variant="ghost"
-        :icon="all ? 'chevron-up' : 'chevron-down'"
+        :aria-expanded="all"
         :label="
           t(
             all

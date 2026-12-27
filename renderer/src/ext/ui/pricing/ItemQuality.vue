@@ -108,6 +108,7 @@
             ? t("compact.fewer_mods")
             : t("compact.more_mods", { n: relevant.hidden }, relevant.hidden)
         }}
+        <ExtIcon name="chevron-down" class="ext-chevron" />
       </button>
       <p v-if="build && !rows.length" class="ext-quality__muted">
         {{ t("quality.no_mods") }}
@@ -128,6 +129,7 @@
           @click="selectedDetail = openDetail === detail.id ? null : detail.id"
         >
           {{ detail.label }}
+          <ExtIcon name="chevron-down" class="ext-chevron" />
         </button>
       </div>
 

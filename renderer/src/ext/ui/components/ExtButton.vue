@@ -22,13 +22,22 @@
     <slot
       ><template v-if="!iconOnly">{{ label }}</template></slot
     >
+    <ExtIcon
+      v-if="folds && !iconOnly"
+      name="chevron-down"
+      class="ext-chevron"
+    />
   </component>
 </template>
 
 <script setup lang="ts">
+import { computed, useAttrs } from "vue";
 import type { IconName } from "../icons/icons";
 import ExtIcon from "./ExtIcon.vue";
-/** Botão do addon. Com `href` vira link externo; só com ícone, `label` é a dica e o nome. */
+/**
+ * Botão do addon. Com `href` vira link externo; só com ícone, `label` é a dica e o nome. Com `aria-expanded`,
+ * abre e fecha algo: ganha a flecha, que gira.
+ */
 withDefaults(
   defineProps<{
     label?: string;
@@ -52,4 +61,6 @@ withDefaults(
     href: undefined,
   },
 );
+const attrs = useAttrs();
+const folds = computed(() => attrs["aria-expanded"] !== undefined);
 </script>

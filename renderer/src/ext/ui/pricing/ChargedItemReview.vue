@@ -110,7 +110,10 @@
         v-if="reference"
         :open="comparison.verdict === 'different_effect'"
       >
-        <summary>{{ t("charged_item.reference_mods") }}</summary>
+        <summary>
+          {{ t("charged_item.reference_mods") }}
+          <ExtIcon name="chevron-down" class="ext-chevron" />
+        </summary>
         <ul>
           <li v-for="line in reference.properties" :key="line">{{ line }}</li>
           <li v-for="(mod, index) in reference.mods" :key="index">
@@ -282,6 +285,11 @@ function clearReference() {
   font-variant-numeric: tabular-nums;
 }
 .charged-review summary {
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-2);
+  width: fit-content;
+  list-style: none;
   cursor: pointer;
 }
 </style>

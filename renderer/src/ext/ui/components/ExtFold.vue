@@ -1,9 +1,9 @@
 <template>
   <details class="ext-fold">
     <summary>
-      <ExtIcon name="chevron-right" class="ext-fold__arrow" />
       <ExtIcon v-if="icon" :name="icon" />
       <span>{{ label }}</span>
+      <ExtIcon name="chevron-down" class="ext-chevron" />
     </summary>
     <div class="ext-fold__body"><slot /></div>
   </details>

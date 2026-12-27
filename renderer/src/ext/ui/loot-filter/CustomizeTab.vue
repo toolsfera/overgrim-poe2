@@ -29,9 +29,7 @@
         "
         @click="toggle(section.code)"
       >
-        <ExtIcon
-          :name="isOpen(section.code) ? 'chevron-down' : 'chevron-right'"
-        />
+        <ExtIcon name="chevron-down" class="ext-chevron" />
         <span class="ext-lf-sec__art" aria-hidden="true">
           <img v-for="src in section.art" :key="src" :src="src" alt="" />
         </span>

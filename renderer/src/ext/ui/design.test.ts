@@ -139,6 +139,19 @@ describe("padrão visual", () => {
     ).toEqual([]);
   });
 
+  it("tudo que abre e fecha tem a flecha que gira", () => {
+    const still = (code: string) =>
+      [
+        ...code.matchAll(/<button\b[^>]*aria-expanded[\s\S]*?<\/button>/g),
+        ...code.matchAll(/<summary>[\s\S]*?<\/summary>/g),
+      ].some(([tag]) => !tag.includes("ext-chevron"));
+    // O balão da IA é só um ícone e abre um painel solto.
+    expect(offenders(still, ["./ai/WindowAdvisor.vue"])).toEqual([]);
+    // Nos botões do app a flecha vem sozinha: outra ficaria repetida.
+    const twice = (code: string) => /chevron-(?:up|right)/.test(code);
+    expect(offenders(twice)).toEqual([]);
+  });
+
   it("toda opção de peça muda alguma coisa no tema", () => {
     // Os ícones são lidos direto por ExtIcon; estas opções são o desenho base.
     const base = ["discreto", "reto", "alto", "normal", "moldura", "dourado"];
