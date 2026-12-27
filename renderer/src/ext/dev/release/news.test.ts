@@ -1,7 +1,15 @@
 import { createHash, createHmac } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { appNews, dataNews, NEWS_LIMITS, readNews, seal } from "./news.mjs";
+import {
+  appNews,
+  dataNews,
+  missingNews,
+  NEWS_LIMITS,
+  previewNews,
+  readNews,
+  seal,
+} from "./news.mjs";
 
 const text = (value: string) => ({ pt: value, en: value });
 const change = { type: "added", ...text("Skin nova") };
@@ -46,6 +54,41 @@ describe("o que o site conta", () => {
       changes: [{ type: "changed", pt: "Tiers novos" }],
     });
     expect(dataNews({ ...manifest, changes: [] })).toBeNull();
+  });
+});
+
+describe("prévia da próxima versão", () => {
+  const next = { title: text("Baú"), changes: [{ ...change, ...text("Baú") }] };
+  const at = { version: "0.1.0", date: "2026-12-26T10:00:00Z" };
+  it("junta a versão que nunca saiu com o que veio depois", () => {
+    expect(previewNews({ ...at, released: false }, file, next)).toMatchObject({
+      id: "app-next",
+      preview: true,
+      title: text("Skins"),
+      changes: [{ pt: "Skin nova" }, { pt: "Baú" }],
+    });
+  });
+  it("depois de publicada, conta só o que veio depois", () => {
+    const released = { ...at, released: true };
+    expect(previewNews(released, file, next)?.changes).toHaveLength(1);
+    expect(previewNews(released, file, null)).toBeNull();
+  });
+  it("cobra a novidade quando o jogador vê a mudança", () => {
+    const screen = "renderer/src/ext/ui/dock/Dock.vue";
+    const told = "renderer/src/ext/dev/release/news/next.json";
+    expect(missingNews([screen], "Aba nova")).toBe(true);
+    expect(missingNews([screen, told], "Aba nova")).toBe(false);
+    expect(missingNews([screen], "Arruma\n\nNovidade: nenhuma")).toBe(false);
+    expect(
+      missingNews(
+        [
+          "docs/dev/FLUXO.md",
+          told.replace("news/next.json", "news.mjs"),
+          "renderer/src/a.test.ts",
+        ],
+        "",
+      ),
+    ).toBe(false);
   });
 });
 

@@ -14,7 +14,7 @@ spec → branch → pull request → main → (quando o dono decidir) release/X.
 | Ação | O que chega em quem usa |
 | --- | --- |
 | Commit ou push numa branch | Nada |
-| Juntar na `main` do app | Nada, salvo se mudou `renderer/public/ext-data`: esses dados vão para os apps instalados |
+| Juntar na `main` do app | Nada no app instalado, salvo se mudou `renderer/public/ext-data`. A página de atualizações do site mostra a prévia |
 | Juntar na `main` do site | O site novo, sozinho, uns 5 minutos depois, se os testes passarem |
 | Rodar **Addon Release** | Nada: cria um rascunho que só o dono vê |
 | Clicar em **Publish release** | A versão nova, para todos, a entrada na página de atualizações e a análise do VirusTotal |
@@ -55,6 +55,9 @@ depois quem envia (o app).
 - Um commit por assunto. Sem link de sessão de IA na mensagem.
 - Mudou algo que o jogador percebe? Na mesma branch: uma linha em `## Unreleased` do `CHANGELOG.md` (inglês) e uma em
   `renderer/src/ext/dev/release/news/next.json` (pt e en, curta).
+- O merge manda essa novidade para a página de atualizações do site, em **Na próxima versão**: sem download e sem aviso. Ela
+  vira versão de verdade quando o dono clica em **Publish release**. Sem a linha em `next.json`, o CI recusa o pull
+  request. Mudança que o jogador não percebe leva `Novidade: nenhuma` numa linha do commit.
 - **Nunca** mude a versão em `main/package.json` à mão. O teste falha.
 
 ### Testes

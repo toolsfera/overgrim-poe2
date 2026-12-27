@@ -9,7 +9,7 @@ O caminho completo, da spec à publicação, está em `docs/dev/FLUXO.md`. Para 
 2. Leia o que está em "Unreleased" no `CHANGELOG.md` e compare com os commits desde a última versão.
    Complete o que faltar, em inglês, do ponto de vista de quem joga. Comece com um resumo curto e uma
    linha em português.
-   Escreva o principal em `renderer/src/ext/dev/release/news/next.json`, em pt e en: até 8 linhas curtas, o que a
+   Escreva o principal em `renderer/src/ext/dev/release/news/next.json`, em pt e en: até 20 linhas curtas, o que a
    pessoa ganhou e não como foi feito. É o que aparece na página de atualizações do site.
 3. Sugira o número: o do meio sobe com novidade (0.2.0), o último só com correção (0.1.1).
 4. Rode `node renderer/src/ext/dev/showcase/captures.mjs check`. Com imagem velha, refaça as capturas do site antes
