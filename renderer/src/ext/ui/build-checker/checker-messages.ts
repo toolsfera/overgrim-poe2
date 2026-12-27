@@ -14,6 +14,7 @@ export const checkerEn = {
   gear: {
     tab: "Equipment",
     pending: "All set | {n} piece to improve | {n} pieces to improve",
+    fine: "Nothing outdated for your level",
     no_guide:
       'Pick the guide (.build) in "Change build" to see which mods and uniques are missing.',
     state: {
@@ -33,6 +34,9 @@ export const checkerEn = {
         "Keep it: it has {have} of the {total} mods the guide looks for.",
       base: "The mods are fine, but you can already wear a stronger base.",
       good: "Keep it as it is.",
+      base_level: "You can already wear a stronger base.",
+      good_level:
+        "The base is right for your level. Pick a guide to check the mods.",
     },
     mine: "I'm wearing",
     guide: "The guide wears",
@@ -73,6 +77,9 @@ export const checkerEn = {
   gems: {
     tab: "Gems",
     pending: "All set | {n} skill to adjust | {n} skills to adjust",
+    low: "- | {n} gem to level up | {n} gems to level up",
+    compare: "Pick a guide to compare",
+    yours: "Your skills",
     no_guide:
       'Pick the guide (.build) in "Change build" to see which skills and supports are missing.',
     levels_title:
@@ -217,6 +224,7 @@ export const checkerPt: typeof checkerEn = {
   gear: {
     tab: "Equipamento",
     pending: "Tudo certo | {n} peça para melhorar | {n} peças para melhorar",
+    fine: "Nada velho para o seu nível",
     no_guide:
       'Escolha o guia (.build) em "Trocar build" para ver os mods e as únicas que faltam.',
     state: {
@@ -236,6 +244,9 @@ export const checkerPt: typeof checkerEn = {
         "Pode deixar: ela tem {have} dos {total} mods que o guia procura.",
       base: "Os mods estão bons, mas você já pode usar uma base mais forte.",
       good: "Pode deixar como está.",
+      base_level: "Você já pode usar uma base mais forte.",
+      good_level:
+        "A base está boa para o seu nível. Escolha um guia para conferir os mods.",
     },
     mine: "Estou usando",
     guide: "O guia usa",
@@ -277,6 +288,9 @@ export const checkerPt: typeof checkerEn = {
     tab: "Gemas",
     pending:
       "Tudo certo | {n} habilidade para ajustar | {n} habilidades para ajustar",
+    low: "- | {n} gema para subir de nível | {n} gemas para subir de nível",
+    compare: "Escolha um guia para comparar",
+    yours: "Suas habilidades",
     no_guide:
       'Escolha o guia (.build) em "Trocar build" para ver as habilidades e reforços que faltam.',
     levels_title:

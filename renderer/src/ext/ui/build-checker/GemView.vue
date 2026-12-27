@@ -131,7 +131,15 @@
     </template>
 
     <template v-for="group in rest" :key="group.id">
-      <h3>{{ t(`build_checker.gems.${group.id}`) }}</h3>
+      <h3>
+        {{
+          t(
+            group.id === "good" && !guideGems
+              ? "build_checker.gems.yours"
+              : `build_checker.gems.${group.id}`,
+          )
+        }}
+      </h3>
       <p v-if="group.id === 'outside_title'" class="ext-gemv__muted">
         {{ t("build_checker.gems.outside_hint") }}
       </p>
@@ -178,7 +186,7 @@ const props = defineProps<{
   /** Gemas do guia na etapa do nível; sem guia, nada é comparado. */
   guideGems?: PlannedGem[];
 }>();
-const emit = defineEmits<{ (e: "pending", count: number): void }>();
+const emit = defineEmits<{ (e: "pending" | "low", count: number): void }>();
 
 const { t } = useExtI18n();
 const openWidget = useOpenWidget();
@@ -187,6 +195,12 @@ const { uncut, lowGems, lowExpected, todo, rest } = useGemPlan(props);
 watch(
   () => todo.value.length,
   (count) => emit("pending", count),
+  { immediate: true },
+);
+
+watch(
+  () => lowGems.value.length,
+  (count) => emit("low", count),
   { immediate: true },
 );
 
