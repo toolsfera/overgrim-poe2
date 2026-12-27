@@ -17,10 +17,10 @@
         {{ t("quality.unidentified") }}
       </p>
       <ItemAnswer
-        v-else-if="answer"
+        v-else-if="shownAnswer"
         :quiet="embedded"
-        :tone="answer.tone"
-        :headline="headline"
+        :tone="shownAnswer.tone"
+        :headline="shownAnswer.headline"
         :pills="embedded ? [] : pills"
         :unique-note="uniqueNote"
       />
@@ -566,7 +566,13 @@ const groups = computed(() => {
       {
         id: "useless",
         title: t(`quality.${guide.kind}.others`),
-        rows: rows.value.filter((row) => !row.reasons.length).map(plain),
+        rows: modRows.value.filter((row) => !row.reasons.length).map(plain),
+      },
+      // A habilidade que a base concede não é um mod: fica à parte, sem "não serve".
+      {
+        id: "base",
+        title: t("quality.from_base"),
+        rows: rows.value.filter((row) => row.fromBase).map(plain),
       },
     ].filter((group) => group.rows.length);
   }
@@ -628,10 +634,12 @@ const rowHint = (row: { rank?: number; notes: Note[] }) =>
 const fit = computed<FitLevel | undefined>(() => {
   const total = modRows.value.length;
   if (!fitBuild.value || !total) return undefined;
-  const useful = usefulCount.value;
+  return fitLevel(usefulCount.value, total);
+});
+function fitLevel(useful: number, total: number): FitLevel {
   if (useful >= 3 || (useful >= 2 && useful * 2 >= total)) return "good";
   return useful ? "some" : "none";
-});
+}
 
 const CRAFTABLE = new Set<ItemRarity>([
   ItemRarity.Normal,
@@ -730,6 +738,46 @@ const headline = computed(() => {
   if (key === "sell" && !swap.value)
     return t("quality.answer.headline.sell_without_swap");
   return t(`quality.answer.headline.${key}`);
+});
+/**
+ * Ao lado do preço esta coluna só responde se a peça serve: vender ou descartar é assunto da faixa do topo
+ * e da coluna de venda. Sem build, a conta é a do guia ou modelo.
+ */
+const shownAnswer = computed(() => {
+  if (!props.embedded)
+    return (
+      answer.value && { tone: answer.value.tone, headline: headline.value }
+    );
+  if (worn.value) return { tone: "go" as const, headline: headline.value };
+  if (swap.value) {
+    const { key, tone } = itemAnswer({
+      swap: swap.value,
+      potential: answerInput.value.potential,
+    });
+    const name = equippedName.value;
+    const named = name && (key === "no_swap" || key === "work");
+    return {
+      tone,
+      headline: t(`quality.answer.headline.${key}${named ? "_named" : ""}`, {
+        name: name ?? "",
+      }),
+    };
+  }
+  const guide = modGuide.value;
+  const total = modRows.value.length;
+  if (!total || (!fitBuild.value && !guide?.priorities.length))
+    return undefined;
+  const useful = modRows.value.filter((row) => row.reasons.length).length;
+  const level = fitLevel(useful, total);
+  const side = fitBuild.value ? "verdict." : `${guide?.kind}.fit_`;
+  return {
+    tone: ({ good: "go", some: "maybe", none: "no" } as const)[level],
+    headline: t(`quality.${side}${level}`, {
+      useful: num(useful),
+      total: num(total),
+      name: guide?.name ?? "",
+    }),
+  };
 });
 const FIT_LEVEL = { good: "good", some: "fair", none: "bad" } as const;
 const SWAP_LEVEL = {

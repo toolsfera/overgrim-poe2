@@ -141,8 +141,10 @@ export default defineComponent({
     const {
       body: buttonHost,
       buttons,
+      colors,
       place: placeButtons,
     } = useGameButtons(
+      GEM_STEPS_TYPE,
       root,
       () => Host.isElectron && inGame.value,
       () => [props.config.anchor, wm.size.value],
@@ -156,18 +158,6 @@ export default defineComponent({
     /** Marcada há pouco: o botão desfaz. */
     const waits = (act: string) =>
       act !== "corner" && isSwapPending(JSON.parse(act) as SwapMark);
-    /** A janelinha não tem as folhas de estilo daqui: as cores da skin vão no próprio botão. */
-    const colors = computed(() => {
-      if (!buttonHost.value || !root.value) return undefined;
-      const skin = getComputedStyle(root.value);
-      const of = (name: string) => skin.getPropertyValue(`--ext-${name}`);
-      return {
-        gold: of("gold"),
-        done: of("verdict-run"),
-        line: of("field-line"),
-        background: of("panel"),
-      };
-    });
     /** Quadradinhos vazios: o visto só aparece com o mouse em cima. */
     function buttonStyle(corner: boolean) {
       const c = colors.value;

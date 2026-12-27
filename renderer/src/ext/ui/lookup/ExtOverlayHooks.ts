@@ -7,6 +7,7 @@ import { LOOKUP_EVENT_TARGET } from "../../adapters/host/lookup-hotkey";
 import { WORN_ITEM_TARGET } from "../../adapters/host/worn-item-hotkey";
 import { XP_EDIT_TARGET } from "../../adapters/host/xp-edit-hotkey";
 import { noteItemPlace } from "../build-checker/item-place-store";
+import { usePathStageNotice } from "../build-checker/use-path-stage-notice";
 import { captureWornItem } from "../build-checker/worn-gear-store";
 import { useExtI18n } from "../i18n";
 import { captureCraftItem } from "../craft-log/craft-log-store";
@@ -29,6 +30,7 @@ export default defineComponent({
     const openWidget = useOpenWidget();
     const { t } = useExtI18n();
     useLeaveOverlay(() => (xpEditing.value = false));
+    usePathStageNotice();
     const controller = MainProcess.onEvent(
       "MAIN->CLIENT::widget-action",
       (e) => {

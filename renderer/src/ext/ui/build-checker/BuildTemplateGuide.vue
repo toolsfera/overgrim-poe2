@@ -9,7 +9,19 @@
       @update:model-value="pick(String($event))"
     />
     <template v-if="slots.length">
-      <ul>
+      <ExtTabs v-model="part" nav :tabs="parts" />
+      <BuildPathGems
+        v-if="path && part === 'gems'"
+        :path="path"
+        :live-stage="liveStage"
+      />
+      <BuildPathPassives
+        v-else-if="path && part === 'passives'"
+        :id="templateId"
+        :key="templateId"
+        :path="path"
+      />
+      <ul v-if="!path || part === 'gear'">
         <li v-for="slot in slots" :key="slot.id">
           <b>{{ t(`build_checker.start.template.slot.${slot.id}`) }}</b>
           <ol>
@@ -17,7 +29,9 @@
           </ol>
         </li>
       </ul>
-      <p>{{ t("build_checker.start.template.where") }}</p>
+      <p v-if="!path || part === 'gear'">
+        {{ t("build_checker.start.template.where") }}
+      </p>
     </template>
   </section>
 </template>
@@ -27,18 +41,33 @@ export default { name: "ExtBuildTemplateGuide" };
 </script>
 
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, ref } from "vue";
 import { saveConfig } from "@/web/Config";
 import { ExtTabs } from "../components";
 import { useExtI18n } from "../i18n";
 import { plainPriority, usePriorityLabel } from "../pricing/priority-label";
+import BuildPathGems from "./BuildPathGems.vue";
+import BuildPathPassives from "./BuildPathPassives.vue";
+import { useBuildPath } from "./build-path-store";
 import { useModGuide } from "./mod-guide";
 
-/** Para quem ainda não tem build: o que procurar em cada peça, pelo tipo escolhido. Vale também no Ctrl+D. */
+/**
+ * Para quem ainda não tem build: o caminho do tipo escolhido, com as gemas por nível, o que procurar em cada
+ * peça (vale também no Ctrl+D) e as passivas.
+ */
 const { t } = useExtI18n();
 const priorityLabel = usePriorityLabel();
 const { options, templateId, template, pickTemplate } = useModGuide(
   () => undefined,
+);
+
+const { path, liveStage } = useBuildPath();
+const part = ref<"gems" | "gear" | "passives">("gems");
+const parts = computed(() =>
+  (path.value ? (["gems", "gear", "passives"] as const) : []).map((value) => ({
+    value,
+    label: t(`build_path.parts.${value}`),
+  })),
 );
 
 function pick(id: string) {

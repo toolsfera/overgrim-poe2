@@ -851,6 +851,63 @@ export const pt: ExtMessages = {
     language_note:
       "Os textos seguem o idioma dos dados do jogo configurado no app. Se o jogo estiver em outro idioma, a busca não encontra nada.",
   },
+  build_path: {
+    parts: {
+      gems: "Gemas por nível",
+      gear: "O que procurar nas peças",
+      passives: "Passivas e ascendência",
+    },
+    stages: "Etapas por nível",
+    range: "Nível {0} a {1}",
+    range_last: "Nível {0} em diante",
+    here: "Você está aqui",
+    no_level:
+      "Escolha a etapa do seu nível. Com a leitura do log ligada, o app escolhe sozinho.",
+    why: {
+      main: "Habilidade principal",
+      damage: "Mais dano",
+      boost: "Fortalece as outras",
+      control: "Segura os inimigos",
+      defence: "Ajuda a sobreviver",
+      curse: "Maldição",
+      expose: "Baixa a resistência do inimigo",
+      combo: "Usada junto com a principal",
+      boss: "Para chefes",
+      movement: "Para se mover",
+    },
+    gain_hint: "Somou {n}% de dano na nossa medição, contando os de cima",
+    next: "No nível {0}",
+    enter: "Entram: {0}",
+    leave: "Saem: {0}",
+    add_supports: "Suportes novos na principal: {0}",
+    measured:
+      "A ordem dos suportes foi medida no Path of Building, num personagem simples e sem passivas. No seu, os números mudam. Troque o que não encontrar.",
+    notice: "Nível {level}: nova etapa de {name}",
+    notice_detail: "Veja no Verificador de build quais gemas trocar.",
+    passives: {
+      intro:
+        "Não é uma árvore pronta. Procure o texto abaixo na árvore do jogo: os pontos que combinam acendem, e você escolhe o caminho.",
+      search: "Escreva na busca da árvore:",
+      copy: "Copiar",
+      copied: "Copiado",
+      notables: "Notáveis perto do começo",
+      points: "a {0} pontos do começo da classe",
+      none: "Nenhum notável deste tipo perto do começo desta classe.",
+      ascendancies: "Ascendências que combinam",
+    },
+    classes: {
+      Ranger: "Patrulheira (Ranger)",
+      Huntress: "Caçadora (Huntress)",
+      Warrior: "Guerreiro (Warrior)",
+      Duelist: "Duelista (Duelist)",
+      Mercenary: "Mercenário (Mercenary)",
+      Druid: "Druida (Druid)",
+      Witch: "Bruxa (Witch)",
+      Sorceress: "Feiticeira (Sorceress)",
+      Shadow: "Sombra (Shadow)",
+      Monk: "Monge (Monk)",
+    },
+  },
   build_checker: {
     worn: {
       name: "Estou usando esta peça",
@@ -1761,14 +1818,22 @@ export const pt: ExtMessages = {
       text: "Com ela, o app diz quais mods servem ao seu personagem, qual peça trocar e quanto muda no dano e na vida. Sem ela, só dá para mostrar a força de cada mod.",
       only_guide:
         "O guia “{name}” já está escolhido e marca os mods abaixo. Falta o seu personagem, do Path of Building.",
+      with_template:
+        "Com ela, o app compara as peças e mede quanto muda no dano e na vida. Por enquanto, vale o modelo.",
       open: "Carregar build",
     },
     plan: {
+      fit_good: "Boa para o guia: {useful} de {total} mods servem",
+      fit_some: "Serve em parte para o guia: {useful} de {total} mods",
+      fit_none: "Nenhum mod desta peça está no guia",
       by: "Pelo guia “{name}”",
       others: "O guia não pede",
       no_piece: "O guia “{name}” não diz o que procurar nesta peça.",
     },
     template: {
+      fit_good: "Boa para {name}: {useful} de {total} mods servem",
+      fit_some: "Serve em parte para {name}: {useful} de {total} mods",
+      fit_none: "Nenhum mod desta peça serve para {name}",
       title: "Ou veja por um tipo de build",
       none: "Nenhum",
       hint: "É só uma referência: mostra os mods que costumam servir a quem joga assim. A sua build, quando carregada, vale mais.",
@@ -1865,6 +1930,7 @@ export const pt: ExtMessages = {
     back: "Continuar editando",
   },
   xp: {
+    of_xp: "{0} de XP",
     value_hint: "Quanto você ganha da experiência normal nesta área",
     gauge_hint:
       "Um quadrado por nível de área. Verdes rendem 90% ou mais; o mais alto é a área em que você está",
@@ -2001,6 +2067,8 @@ export const pt: ExtMessages = {
     "unreadable": "Não deu para ler a resposta da IA. Tente de novo.",
   },
   area_card: {
+    where: "Onde:",
+    toggle: "Marcar ou desmarcar",
     guide:
       "Abrir o ato {0} no guia da campanha, onde a IA busca novidades na web",
     deaths: "{n} morte | {n} mortes",

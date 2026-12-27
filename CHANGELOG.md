@@ -28,6 +28,9 @@ ajuda para organizar o baú e um tour na primeira abertura.
 - Releases come with checksums and a build attestation. New privacy page.
 - Skins: every option has its own example right below it. Trying one only changes the example; the app changes when you save.
 - Every settings page uses the same boxes, switches and fields, all of them in Portuguese too.
+- The strip with experience and area takes clicks while you play: mark bosses and chests and fix your level. Hover a
+  mark to see its full name, the reward and where to look.
+- Calmer colors in nine of the ten skins.
 - The About page shows about how much disk space the app uses, and on what.
 - The app keeps its log in one file per day, for 3 days, with errors from the windows too and never what you
   type.
@@ -61,6 +64,10 @@ ajuda para organizar o baú e um tour na primeira abertura.
   status. Without a build loaded, it says what you gain by loading one and takes you there.
 - No build yet? Pick a type (minions, lightning, fire, cold, chaos, bow, melee or crit) in the item window or in the
   Build checker and see which mods to look for on each piece. A chosen guide counts first, and your own build above all.
+- That type also comes with a path by level: main skill, helpers and supports in the order they gave most when
+  measured in Path of Building, notables near your class start, the word to search in the in-game tree and two
+  ascendancies that fit. The app tells you when you reach the next stage and always shows what it is following.
+- The build column only says whether the piece suits the build; selling or discarding stays in the other parts.
 - Local estimate for rares, with free affixes, item level and where the item is worth taking.
 - Unique rank by market value.
 - Gems: tier, tags and shortcuts to the gems guide (the gem and the supports that fit it).
