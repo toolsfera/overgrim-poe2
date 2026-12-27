@@ -210,6 +210,9 @@
       <XpStrip :level="30" known :area="41" show-exp />
       <XpStrip :level="1" :known="false" :area="40" show-exp />
       <XpStrip :level="80" known :area="79" :show-exp="false" />
+      <XpThin :level="42" known :area="46" show-exp />
+      <XpThin :level="42" known :area="42" show-exp :editable="false" />
+      <XpThin :level="1" :known="false" :area="0" show-exp :editable="false" />
     </div>
 
     <!-- Janela de configurações: moldura no estilo do EE2, página do addon real. -->
