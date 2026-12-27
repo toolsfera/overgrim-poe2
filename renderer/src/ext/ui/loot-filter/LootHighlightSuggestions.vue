@@ -31,11 +31,15 @@
             )
           "
         />
-        <span v-if="!aiEnabled" class="hl-detail">{{
-          t("loot_filter.suggestions.ai_settings")
-        }}</span>
       </div>
-      <p v-if="aiError" class="hl-note" role="status">{{ aiError }}</p>
+      <AiSettingsNotice
+        v-if="build && (aiUnavailable || aiError)"
+        :unavailable="aiUnavailable"
+        :error="aiError"
+      />
+      <p v-if="aiNoMatches" class="hl-note" role="status">
+        {{ t("loot_filter.suggestions.ai_no_matches") }}
+      </p>
       <p v-else-if="build && !buildRows.length" class="hl-note">
         {{ t("loot_filter.suggestions.no_build_candidates") }}
       </p>
@@ -145,7 +149,7 @@ import {
   loadBases,
   loadCommunityCraftingBases,
 } from "../../adapters/ext-data/load-crafting-data";
-import { runAi } from "../../adapters/host/ai-client";
+import { runAi, type AiClientError } from "../../adapters/host/ai-client";
 import {
   buildSuggestionsPrompt,
   highlightVariants,
@@ -155,7 +159,7 @@ import { personalHighlightVisuals } from "../../core/loot-filter/personal-highli
 import type { PersonalHighlight } from "../../core/loot-filter/types";
 import type { BaseItem } from "../../core/reference/bases";
 import type { CommunityCraftingBases } from "../../core/reference/crafting-bases";
-import { aiErrorMessage } from "../ai/ai-feedback";
+import AiSettingsNotice from "../ai/AiSettingsNotice.vue";
 import { selectedBuild } from "../build-checker/selected-build";
 import { useExtI18n } from "../i18n";
 import type { BaseChoice } from "./base-catalog";
@@ -224,15 +228,22 @@ const candidateData = computed(() => {
   return baseData.value.filter((base) => names.has(base.name));
 });
 const aiReasons = ref(new Map<string, string>());
-const aiEnabled = computed(() => getAddonSettings(getSavedConfig()).ai.enabled);
+const ai = computed(() => getAddonSettings(getSavedConfig()).ai);
+const aiUnavailable = computed(() => {
+  if (!ai.value.enabled) return "disabled";
+  if (!ai.value.command.trim()) return "not-configured";
+});
 const canAskAi = computed(
-  () => aiEnabled.value && !!build.value && candidateData.value.length > 0,
+  () => !aiUnavailable.value && !!build.value && candidateData.value.length > 0,
 );
-const aiError = ref("");
+const aiError = ref<AiClientError | null>(null);
+const aiNoMatches = ref(false);
+watch(ai, () => (aiError.value = null));
 const busy = ref(false);
 watch(build, () => {
   aiReasons.value = new Map();
-  aiError.value = "";
+  aiError.value = null;
+  aiNoMatches.value = false;
 });
 const buildRows = computed(() => {
   const ordered = [
@@ -318,7 +329,8 @@ async function askAi() {
   if (!current || !canAskAi.value || busy.value) return;
   const data = candidateData.value;
   busy.value = true;
-  aiError.value = "";
+  aiError.value = null;
+  aiNoMatches.value = false;
   try {
     const response = await runAi(
       buildSuggestionsPrompt(
@@ -330,15 +342,14 @@ async function askAi() {
     );
     if (current !== build.value) return;
     if (response.isErr()) {
-      aiError.value = aiErrorMessage(response.error, t);
+      aiError.value = response.error;
       return;
     }
     aiReasons.value = readHighlightSuggestions(
       response.value,
       new Set(data.map((base) => base.name)),
     );
-    if (!aiReasons.value.size)
-      aiError.value = t("loot_filter.suggestions.ai_no_matches");
+    aiNoMatches.value = !aiReasons.value.size;
   } finally {
     busy.value = false;
   }
