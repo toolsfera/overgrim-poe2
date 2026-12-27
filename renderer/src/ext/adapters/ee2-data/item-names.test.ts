@@ -22,3 +22,19 @@ it.each([
   );
   expect(item._unsafeUnwrap().info).toMatchObject({ refName, tradeTag });
 });
+
+const focus = (name: string) =>
+  parseClipboard(
+    `Classe do Item: Focos\nRaridade: Normal\n${name}\n--------\nQualidade: +13% (augmented)\nEscudo de Energia: 47 (augmented)\n--------\nRequer: Nível 45, 64 Int\n--------\nNível do Item: 50\n`,
+  );
+
+/** Copiado do jogo: com o "de Qualidade" sobrando no nome, todo item normal com qualidade era desconhecido. */
+it.each([
+  "Foco Rúnico de Qualidade Superior",
+  "Foco Rúnico Superior",
+  "Foco Rúnico",
+])("reconhece a base de %s", (name) => {
+  const item = focus(name)._unsafeUnwrap();
+  expect(item.info.refName).toBe("Runed Focus");
+  expect(item.quality).toBe(13);
+});
