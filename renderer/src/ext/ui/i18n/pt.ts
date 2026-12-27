@@ -1009,6 +1009,10 @@ export const pt: ExtMessages = {
       badge: { plan: "Guia: {name}", template: "Modelo: {name}" },
     },
     start: {
+      pending: {
+        pob: "Falta escolher o seu personagem.",
+        plan: "Falta escolher um guia.",
+      },
       tabs: { build: "Sua build", extras: "Atalhos e extras" },
       how: "Como usar",
       link: {

@@ -899,3 +899,20 @@ details[open] > summary > .ext-chevron {
   align-items: flex-start;
   gap: var(--ext-space-2);
 }
+
+/* Pendência: um ponto vermelho no canto, como o de uma notificação, até a pessoa resolver. */
+[data-pending] {
+  position: relative;
+}
+[data-pending]::after {
+  content: "";
+  position: absolute;
+  top: -0.3125rem;
+  right: -0.3125rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  box-sizing: border-box;
+  border: 2px solid var(--ext-panel);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ext-verdict-skip) 30%, #e01212);
+}
