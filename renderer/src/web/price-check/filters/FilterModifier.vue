@@ -173,6 +173,7 @@ import ModifierAnointment from "./FilterModifierAnointment.vue";
 import FilterModifierItemHasEmpty from "./FilterModifierItemHasEmpty.vue";
 import FilterModifierTiers from "./FilterModifierTiers.vue";
 import { AppConfig } from "@/web/Config";
+import { rootFontPx } from "@/ext/ui/layout/screen-scale"; // [ext]
 import {
   ItemCategory,
   itemIsModifiable,
@@ -385,7 +386,7 @@ export default defineComponent({
       showInputs: computed(
         () => props.filter.roll != null && !props.filter.oils,
       ),
-      fontSize: computed(() => AppConfig().fontSize),
+      fontSize: computed(() => rootFontPx(AppConfig().fontSize)),
       isDisabled: computed(() => props.filter.disabled),
       shortText: computed(() => {
         if (

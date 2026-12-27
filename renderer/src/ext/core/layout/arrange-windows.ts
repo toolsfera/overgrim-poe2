@@ -1,7 +1,7 @@
 import {
   freeSpot,
   GAP_PX,
-  MIN_SHARE,
+  NARROW,
   overlaps,
   type Box,
   type Size,
@@ -78,12 +78,7 @@ export function arrangeWindows(
     for (const i of order) {
       const one = windows[i];
       if (!one.free)
-        spots[i] = freeSpot(
-          one.wanted,
-          busy,
-          screen,
-          shrinks(one) ? MIN_SHARE : 1,
-        );
+        spots[i] = freeSpot(one.wanted, busy, screen, shrinks(one));
       busy.push(occupied(one, spots[i]));
     }
     return spots;
@@ -269,7 +264,8 @@ export function stackByWidth(
   let top = area.top;
   for (const i of order) {
     const { wanted } = windows[i];
-    const w = width(wanted);
+    // Faltando pouco para caber, ela estreita em vez de ficar por cima das outras.
+    const w = width(wanted) * NARROW;
     const h = height(wanted) * (tall(i) ? kept : 1);
     let spot: Spot | null = {
       left: area.left,
@@ -282,10 +278,10 @@ export function stackByWidth(
       const corner = {
         left: area.left,
         top: area.top,
-        right: area.left + w,
+        right: area.left + width(wanted),
         bottom: area.top + height(wanted),
       };
-      spot = freeSpot(corner, busy, screen, tall(i) ? MIN_SHARE : 1);
+      spot = freeSpot(corner, busy, screen, tall(i));
       if (!spot) return fallback();
     } else top += h + GAP_PX;
     spots[i] = spot;

@@ -19,7 +19,7 @@ export interface Strip {
 /** Folga até o menu, em px. */
 const GAP = 4;
 /** Faixa mais estreita que isto não serve: vai para baixo do menu. */
-const MIN_WIDTH = 480;
+const MIN_WIDTH = 380;
 const MIN_HEIGHT = 200;
 
 /**

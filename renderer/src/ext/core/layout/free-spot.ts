@@ -27,6 +27,8 @@ export const GAP_PX = 6;
 const TOUCH_PX = 4;
 /** Um vão que não mostra nem isto da janela não serve: ela fica onde estava. */
 export const MIN_SHARE = 0.55;
+/** A janela que não rola pode estreitar até isto; a altura dela tem de caber inteira. */
+export const NARROW = 0.85;
 
 export function overlaps(a: Box, b: Box): boolean {
   return (
@@ -47,9 +49,10 @@ export function freeSpot(
   wanted: Box,
   others: readonly Box[],
   screen: Size,
-  /** Quanto da janela tem de caber; 1 para as que não encolhem. */
-  minShare = MIN_SHARE,
+  /** A janela tem rolagem própria: pode perder altura também. */
+  scrolls = true,
 ): Spot | null {
+  const minShare = scrolls ? MIN_SHARE : NARROW;
   const width = wanted.right - wanted.left;
   const height = wanted.bottom - wanted.top;
   const onScreen =
@@ -85,6 +88,7 @@ export function freeSpot(
           const shownHeight = Math.min(height, bottom - top);
           const share = (shownWidth * shownHeight) / (width * height);
           if (shownHeight <= 0 || share < minShare) continue;
+          if (!scrolls && shownHeight < height) continue;
           if (best && share < best.share - 0.01) continue;
           const hole = { left, right, top, bottom };
           if (others.some((o) => overlaps(hole, o))) continue;

@@ -181,8 +181,8 @@ export default defineComponent({
         wmFlags: ["invisible-on-blur", "menu::skip"],
         anchor: {
           pos: "tl",
-          x: 5,
-          y: 5,
+          x: 0, // [ext] no canto, como "Organizar janelas" deixa
+          y: 0,
         },
         // [ext] A janela aberta continua no menu, acesa: sem isto ele encolhe a cada clique.
         alwaysShow: true,

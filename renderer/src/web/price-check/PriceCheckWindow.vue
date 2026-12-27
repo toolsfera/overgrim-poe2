@@ -220,6 +220,7 @@ import { MainProcess, Host } from "@/web/background/IPC";
 import { usePoeninja } from "../background/Prices";
 import { useLeagues } from "@/web/background/Leagues";
 import { AppConfig } from "@/web/Config";
+import { rootFontPx } from "@/ext/ui/layout/screen-scale"; // [ext]
 import { ItemCategory, ItemRarity, parseClipboard, ParsedItem } from "@/parser";
 import RelatedItems from "./related-items/RelatedItems.vue";
 import RateLimiterState from "./trade/RateLimiterState.vue";
@@ -382,7 +383,7 @@ export default defineComponent({
         // everything in CSS pixels
         // [ext] a mesma largura do template, senão a janela fecha com o mouse em cima
         const width = Math.min(
-          windowRem.value * AppConfig().fontSize,
+          windowRem.value * rootFontPx(AppConfig().fontSize),
           window.innerWidth - wm.poePanelWidth.value,
         );
         const screenX =
@@ -396,7 +397,7 @@ export default defineComponent({
           name: "OVERLAY->MAIN::track-area",
           payload: {
             holdKey: props.config.hotkeyHold,
-            closeThreshold: 2.5 * AppConfig().fontSize,
+            closeThreshold: 2.5 * rootFontPx(AppConfig().fontSize),
             from: e.position,
             area: {
               x: screenX,
