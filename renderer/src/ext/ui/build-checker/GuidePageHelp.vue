@@ -1,8 +1,8 @@
 <template>
   <section class="ext-gph" role="status">
-    <b>{{ t("build_checker.source.guide_page.title") }}</b>
+    <b>{{ t("build_checker.source.guide_page.title", { site }) }}</b>
     <ol>
-      <li>{{ t("build_checker.source.guide_page.find", { site }) }}</li>
+      <li>{{ t("build_checker.source.guide_page.find") }}</li>
       <li>{{ t("build_checker.source.guide_page.code") }}</li>
       <li>{{ t("build_checker.source.guide_page.file") }}</li>
     </ol>
@@ -16,7 +16,7 @@ export default { name: "ExtGuidePageHelp" };
 <script setup lang="ts">
 import { useExtI18n } from "../i18n";
 
-/** Colou o endereço da página do guia: a build não vem nele, e isto diz como consegui-la. */
+/** Colou o endereço de um guia ou personagem: a build não vem nele, e isto diz como consegui-la. */
 defineProps<{ site: string }>();
 const { t } = useExtI18n();
 </script>

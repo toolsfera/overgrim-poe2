@@ -864,9 +864,14 @@ export const en = {
     source: {
       download_failed:
         "Could not download the build from this link ({detail}).",
+      bad_code:
+        "This Path of Building code is incomplete or is not a build. Copy it again.",
+      not_found:
+        "This link no longer has a build, or only part of it was copied. Copy it again on the site.",
       guide_page: {
-        title: "This link is the guide page, and the build is not in it.",
-        find: "On the {site} page, look for the button that exports the build.",
+        title:
+          "This address opens a page on {site}, and the build is not in it.",
+        find: "On that page, look for the Path of Building button or the one that exports the build.",
         code: "If it copies a link or a code, paste it here.",
         file: "If it downloads a .build file, import it in the game's Build Planner and pick it in the guide field (.build).",
       },
@@ -930,7 +935,7 @@ export const en = {
       title: "Which build do you follow?",
       paste: "Paste the build link here",
       accepts:
-        "Paste the link the site makes when you export the build (Maxroll, pobb.in, poe.ninja, poe2db, pob.codes, Pastebin or Rentry) or a Path of Building code. The address of the guide page does not work.",
+        "Paste the link the site makes when you export the build (Maxroll, pobb.in, poe.ninja, poe2db, pob.codes, Pastebin or Rentry) or a Path of Building code. The address of a guide or character page does not work.",
       pick: "Pick a file",
       pob: {
         title: "I use Path of Building",
