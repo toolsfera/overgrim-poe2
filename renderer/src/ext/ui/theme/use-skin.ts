@@ -1,4 +1,11 @@
-import { computed, shallowRef, watch } from "vue";
+import {
+  computed,
+  inject,
+  shallowRef,
+  watch,
+  type ComputedRef,
+  type InjectionKey,
+} from "vue";
 import {
   defaultAddonSettings,
   type AppearanceSettings,
@@ -12,8 +19,6 @@ const DEFAULT_APPEARANCE = defaultAddonSettings().appearance;
 const appearanceSource = shallowRef<() => AppearanceSettings>(
   () => DEFAULT_APPEARANCE,
 );
-/** Enquanto se mexe em Configurações → Skins, vale o que está na tela, sem salvar. */
-const preview = shallowRef<AppearanceSettings | null>(null);
 
 function saved(): AppearanceSettings {
   try {
@@ -23,22 +28,17 @@ function saved(): AppearanceSettings {
   }
 }
 
-const active = computed(() => preview.value ?? saved());
+/** O que está salvo. O que se mexe em Configurações → Skins aparece só na amostra (SkinSample.vue). */
+const active = computed(saved);
 
-export const savedSkinId = computed<SkinId>(() => saved().skin);
 export const activeSkinId = computed<SkinId>(() => active.value.skin);
-export const activeOrnateFrames = computed(() => active.value.ornateFrames);
-export const activeTextureOpacity = computed(() => active.value.textureOpacity);
 /** A opção de cada peça visual (ipc/ext/pieces.ts). */
 export const activePieces = computed(() => active.value.pieces);
 
-export function setSkinPreview(appearance: AppearanceSettings): void {
-  preview.value = appearance;
-}
-
-export function clearSkinPreview(): void {
-  preview.value = null;
-}
+/** A aparência de uma amostra, para o que é lido em código (ícones e moldura) e não no CSS. */
+export const SAMPLE_KEY: InjectionKey<ComputedRef<AppearanceSettings>> =
+  Symbol("ext-skin-sample");
+export const useAppearance = () => inject(SAMPLE_KEY, active);
 
 export function applySkinToDocument(
   skinId: SkinId,

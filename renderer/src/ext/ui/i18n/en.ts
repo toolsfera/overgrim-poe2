@@ -1058,7 +1058,7 @@ export const en = {
     pieces: {
       title: "Pieces",
       intro:
-        "Each choice applies to every addon screen and shows right away. Click Save to keep it.",
+        "Each choice only changes the example below it. Once saved, it applies to every screen of the app.",
       icons: "Icons",
       button: "Main button",
       rows: "Table rows",
@@ -1097,7 +1097,7 @@ export const en = {
       name: "Skins",
       title: "Appearance & Skins",
       intro:
-        "Choose the addon visual theme: swaps color palette, 18 banners, icons, ornate frames, and all 6 themed memes. Preview updates instantly; click Save to keep.",
+        "Choose the addon visual theme: swaps color palette, 18 banners, icons, ornate frames, and all 6 themed memes. The example changes right away; the app only changes when you save.",
       ornate_frames: "Use painted ornate frames on floating windows",
       ornate_frames_hint:
         "Displays corner plates, crest, side strips, and footer from the active skin. When off, falls back to the light SVG frame.",
@@ -1112,7 +1112,7 @@ export const en = {
         "Space between the windows and the edge of the monitor, on all four sides. The distance between windows does not change.",
       texture_opacity_hint:
         "0% keeps a completely flat background; low values (10–20%) add texture without hurting readability.",
-      preview_title: "Live preview",
+      preview_title: "Example",
       memes_title: "Themed memes in this skin",
       active_badge: "Active",
       memes: {

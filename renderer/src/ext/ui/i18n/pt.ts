@@ -1061,7 +1061,7 @@ export const pt: ExtMessages = {
     pieces: {
       title: "Peças",
       intro:
-        "Cada escolha vale para todas as telas do addon e aparece na hora. Clique em Salvar para manter.",
+        "Cada escolha muda só o exemplo embaixo dela. Ao salvar, vale para todas as telas do app.",
       icons: "Ícones",
       button: "Botão principal",
       rows: "Linhas das tabelas",
@@ -1100,7 +1100,7 @@ export const pt: ExtMessages = {
       name: "Skins",
       title: "Aparência e Skins",
       intro:
-        "Escolha o tema visual do addon: troca paleta de cores, 18 banners, ícones, molduras ornamentais e os 6 memes temáticos. A prévia é instantânea; clique em Salvar para manter.",
+        "Escolha o tema visual do addon: troca paleta de cores, 18 banners, ícones, molduras ornamentais e os 6 memes temáticos. O exemplo muda na hora; o app só muda ao salvar.",
       ornate_frames: "Usar molduras ornamentais pintadas nas janelas soltas",
       ornate_frames_hint:
         "Exibe cantos, brasão, laterais e rodapé da skin selecionada. Desligado, usa o contorno SVG leve.",
@@ -1115,7 +1115,7 @@ export const pt: ExtMessages = {
         "Espaço entre as janelas e a borda do monitor, em cima, embaixo e nas laterais. A distância entre uma janela e outra não muda.",
       texture_opacity_hint:
         "0% deixa o fundo totalmente liso; valores baixos (10–20%) dão textura sem prejudicar a leitura.",
-      preview_title: "Prévia ao vivo",
+      preview_title: "Exemplo",
       memes_title: "Memes temáticos desta skin",
       active_badge: "Ativa",
       memes: {
