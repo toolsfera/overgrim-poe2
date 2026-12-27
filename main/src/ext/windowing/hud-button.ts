@@ -49,7 +49,9 @@ export function watchHudButton(overlay: BrowserWindow, inGame: () => boolean) {
     button.showInactive();
     button.setAlwaysOnTop(true, "screen-saver");
   };
-  const sync = () => { [...windows.keys()].forEach(syncOne); };
+  const sync = () => {
+    [...windows.keys()].forEach(syncOne);
+  };
   const place = (at: Rectangle & { window: string }) => {
     bounds.set(at.window, {
       x: Math.round(at.x),

@@ -2277,6 +2277,23 @@ export const en = {
       sell: "How do I filter the stash for good items?",
     },
   },
+  pins: {
+    title: "Pinned to the game",
+    intro: "What stays on screen with the overlay closed.",
+    open: "Choose what stays pinned",
+    close: "Close the list",
+    area: "Area and experience",
+    place:
+      "To change where they sit, use the move button at the bottom corner.",
+    about: {
+      "ext-gem-steps": "Your next gem swaps. Needs your build and a guide.",
+      "experience-tracker":
+        "The area, its bosses and chests, and how much XP you gain.",
+      "ext-campaign-now": "What is left to pick up where you are.",
+      "notepad": "Your notes, read-only while you play.",
+      "image-strip": "Your reference images.",
+    },
+  },
   hud: {
     only_fixed: "Show only what stays on the game",
     move: "Move the windows",
@@ -2287,7 +2304,8 @@ export const en = {
     show_in_game: "Show while playing",
     move_undo: "Undo",
     back: "Back to the windows",
-    empty: "Nothing pinned to the screen yet",
+    empty:
+      "Nothing pinned yet. Go back to the windows and use the pin in the menu",
   },
   widget_menu: {
     add: "Add widget",
@@ -2343,6 +2361,7 @@ export const en = {
       campaign: "Campaign",
       endgame: "Endgame",
       tools: "Tools",
+      pinned: "Pinned",
     },
   },
   dock: {

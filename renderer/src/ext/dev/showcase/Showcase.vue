@@ -634,31 +634,40 @@ if (props.scene === "xp-edge") {
 if (props.scene.startsWith("menu") || props.scene.includes("-menu")) {
   const OPEN = ["ext-build-checker", "ext-bases", "stash-search"];
   const SKIP = ["menu", "delve-grid", "price-check", "item-check"];
+  const shown = ref(
+    registry.widgets
+      .map(({ widget }) => widget)
+      .filter((w) => !SKIP.includes(w.type) && w.type !== "ext-crafting-bench")
+      .slice(0, 30)
+      .map((w, i) => ({
+        wmId: i + 10,
+        wmType: w.type,
+        wmTitle: DEFAULT_SAVED_ICONS[w.type]
+          ? `{icon=${DEFAULT_SAVED_ICONS[w.type]}}`
+          : "",
+        wmWants: OPEN.includes(w.type) ? "show" : "hide",
+        wmFlags: ["ext-gem-steps", "experience-tracker"].includes(w.type)
+          ? []
+          : ["invisible-on-blur"],
+        anchor: { pos: "tl", x: 0, y: 0 },
+      })),
+  );
+  const change = (wmId: number, wmWants: "show" | "hide") => {
+    shown.value.find((w) => w.wmId === wmId)!.wmWants = wmWants;
+  };
   provide("wm", {
-    widgets: ref(
-      registry.widgets
-        .map(({ widget }) => widget)
-        .filter(
-          (w) => !SKIP.includes(w.type) && w.type !== "ext-crafting-bench",
-        )
-        .slice(0, 30)
-        .map((w, i) => ({
-          wmId: i + 10,
-          wmType: w.type,
-          wmTitle: DEFAULT_SAVED_ICONS[w.type]
-            ? `{icon=${DEFAULT_SAVED_ICONS[w.type]}}`
-            : "",
-          wmWants: OPEN.includes(w.type) ? "show" : "hide",
-          wmFlags: [],
-          anchor: { pos: "tl", x: 0, y: 0 },
-        })),
-    ),
+    widgets: shown,
     size: ref({ width: 1920, height: 1080 }),
     poePanelWidth: ref(600),
     active: ref(true),
     create: () => undefined,
-    show: () => undefined,
-    hide: () => undefined,
+    show: (wmId: number) => change(wmId, "show"),
+    hide: (wmId: number) => change(wmId, "hide"),
+    setFlag(wmId: number, flag: string, on: boolean) {
+      const widget = shown.value.find((w) => w.wmId === wmId)!;
+      widget.wmFlags = widget.wmFlags.filter((f) => f !== flag);
+      if (on) widget.wmFlags.push(flag);
+    },
     bringToTop: () => undefined,
   });
 }

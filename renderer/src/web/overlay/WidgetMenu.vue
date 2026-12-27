@@ -37,7 +37,7 @@
                     :image="widget.image"
                     :icon="widget.glyph"
                     :mark="widget.copy"
-                    :active="widget.wmWants === 'show'"
+                    :active="widget.on"
                     :danger="confirmId === widget.wmId"
                     :label="widget.name"
                     :data-tour="widget.wmType"
@@ -69,6 +69,16 @@
                     />
                   </button>
                 </div>
+                <!-- [ext] Escolher o que fica na tela durante o jogo. -->
+                <ExtSlot
+                  v-if="group.category === 'pinned'"
+                  button
+                  :icon="pinning ? 'close' : 'pushpin'"
+                  :active="pinning"
+                  :label="t(pinning ? 'ext.pins.close' : 'ext.pins.open')"
+                  data-tour="pins"
+                  @click="pinning = !pinning"
+                />
               </div>
             </ExtWell>
             <ExtSlot
@@ -93,21 +103,22 @@
     </ExtFrame>
     <!-- [ext] O que o menu abre fica por cima das janelas: crescendo, ele empurraria todas. -->
     <div
-      v-if="adding || isEditing"
+      v-if="adding || pinning || isEditing"
       class="ext-theme ext-menu__pop"
       :data-up="popUp || undefined"
       :data-end="popEnd || undefined"
       :style="{ '--pop-room': `${popRoom}px` }"
     >
       <WidgetCatalog v-if="adding" :entries="catalog" @pick="createOfType" />
+      <PinnedPicker v-if="pinning" :name-of="nameOf" />
       <div v-if="isEditing" class="ext-menu__foot">
         <ui-toggle v-model="config.alwaysShow">{{
           t(":always_show")
         }}</ui-toggle>
       </div>
     </div>
-    <Teleport v-if="adding" to="#overlay-window">
-      <div class="ext-menu-shade" @click="adding = false" />
+    <Teleport v-if="adding || pinning" to="#overlay-window">
+      <div class="ext-menu-shade" @click="closePop" />
     </Teleport>
   </widget>
 </template>
@@ -147,6 +158,9 @@ import { useShrinkWrap } from "@/ext/ui/dock/use-shrink-wrap"; // [ext]
 import MenuExtras from "@/ext/ui/dock/MenuExtras.vue"; // [ext]
 import MenuBrand from "@/ext/ui/dock/MenuBrand.vue"; // [ext]
 import { groupByCategory } from "@/ext/ui/dock/widget-categories"; // [ext]
+import { widgetCategory } from "@/ext/ui/dock/widget-categories"; // [ext]
+import PinnedPicker from "@/ext/ui/hud/PinnedPicker.vue"; // [ext]
+import { isPinKind, isPinned, pinWidget } from "@/ext/ui/hud/pinned-widgets"; // [ext]
 import WidgetCatalog from "@/ext/ui/dock/WidgetCatalog.vue"; // [ext]
 import { ExtFrame, ExtSlot, ExtWell } from "@/ext/ui/components"; // [ext]
 
@@ -180,6 +194,7 @@ export default defineComponent({
     Widget,
     UiToggle,
     WidgetCatalog,
+    PinnedPicker,
     ExtFrame,
     ExtSlot,
     ExtWell,
@@ -199,7 +214,9 @@ export default defineComponent({
         .filter(
           (widget) =>
             !widget.wmFlags.includes("menu::skip") &&
-            (props.config.alwaysShow || widget.wmWants === "hide"),
+            (props.config.alwaysShow ||
+              widget.wmWants === "hide" ||
+              isPinKind(widget)), // [ext] os fixos ficam sempre no menu,
         )
         .map((widget) => {
           const regexMatch = widget.wmTitle.match(
@@ -240,6 +257,11 @@ export default defineComponent({
                 ? sameType.findIndex((w) => w.wmId === widget.wmId) + 1
                 : undefined,
             wmWants: widget.wmWants,
+            // [ext] Nos fixos, aceso é estar à vista durante o jogo.
+            pinned: isPinKind(widget),
+            on: isPinKind(widget)
+              ? isPinned(widget)
+              : widget.wmWants === "show",
             title:
               savedTitle ||
               (!icon ? (typeName ?? `#${widget.wmId}`) : undefined),
@@ -275,14 +297,24 @@ export default defineComponent({
       popEnd.value = menu.left > window.innerWidth - menu.right;
       popRoom.value = Math.max(menu.top, below) - POP_GAP_PX;
     }
-    watch(adding, placePop, { flush: "sync" });
-    onMounted(placePop);
-    useLeaveOverlay(() => (adding.value = false)); // [ext]
-    // [ext] Esc fecha só o catálogo
-    useDialog(
-      () => adding.value,
-      () => (adding.value = false),
+    /** [ext] A lista do que fica fixo no jogo; abre no lugar do catálogo. */
+    const pinning = ref(false);
+    watch(
+      [adding, pinning],
+      ([add, pin], [added]) => {
+        if (add && pin) (added ? adding : pinning).value = false;
+        placePop();
+      },
+      { flush: "sync" },
     );
+    onMounted(placePop);
+    function closePop() {
+      adding.value = false;
+      pinning.value = false;
+    }
+    useLeaveOverlay(closePop); // [ext]
+    // [ext] Esc fecha só o catálogo
+    useDialog(() => adding.value || pinning.value, closePop);
     // [ext] Remover em dois cliques no "x" do ícone.
     const confirmId = ref<number | null>(null);
     // [ext] Tipos que dá para criar; o que já está no menu aparece marcado no catálogo.
@@ -303,6 +335,15 @@ export default defineComponent({
       multiline,
       widgets,
       adding,
+      pinning,
+      closePop,
+      /** [ext] O título que a pessoa deu, ou o nome do tipo. */
+      nameOf(type: string, widget?: IWidget) {
+        const spec = registry.widgets.find((w) => w.widget.type === type);
+        const typeName = t(spec?.widget.trNameKey ?? type);
+        const own = widget?.wmTitle.replace(/^\{icon=[^}]+\}\s*/, "");
+        return own && own !== DEFAULT_SAVED_TITLES[type] ? own : typeName;
+      },
       popUp,
       popEnd,
       popRoom,
@@ -319,7 +360,11 @@ export default defineComponent({
         offerUndo("widget", () => (AppConfig().widgets = before));
       },
       widgetGroups: computed(() =>
-        groupByCategory(widgets.value, (w) => w.wmType),
+        groupByCategory(
+          widgets.value,
+          (w) => w.wmType,
+          (w) => (w.pinned ? "pinned" : widgetCategory(w.wmType)),
+        ),
       ),
       catalog,
       removeLabel: (widget: { wmId: number; name: string }) =>
@@ -333,8 +378,10 @@ export default defineComponent({
         else wm.create(type);
         adding.value = false;
       },
-      toggle(widget: Pick<IWidget, "wmId" | "wmWants">) {
-        if (widget.wmWants === "hide") {
+      toggle(widget: Pick<IWidget, "wmId"> & { on: boolean; pinned: boolean }) {
+        if (widget.pinned && !widget.on) {
+          pinWidget(wm, widget.wmId); // [ext]
+        } else if (!widget.on) {
           wm.show(widget.wmId);
         } else {
           wm.hide(widget.wmId);

@@ -11,7 +11,7 @@
         "src/web/price-check"
       ],
       "takenAt": "2026-12-27",
-      "print": "9627d32fba36df04"
+      "print": "f3589b236b99d6c5"
     },
     "telas/build": {
       "sources": [
@@ -19,7 +19,7 @@
         "src/ext/ui/dock"
       ],
       "takenAt": "2026-12-27",
-      "print": "6ae4e53b0ec8f1fb"
+      "print": "6f51d8b7b8c3bfb0"
     },
     "telas/craft": {
       "sources": [
@@ -27,7 +27,7 @@
         "src/ext/ui/dock"
       ],
       "takenAt": "2026-12-27",
-      "print": "56a855e87c33fe4c"
+      "print": "f7d340c1c65fe2b0"
     },
     "telas/search": {
       "sources": [
@@ -35,7 +35,7 @@
         "src/ext/ui/dock"
       ],
       "takenAt": "2026-12-27",
-      "print": "eabf6ab208a3b09c"
+      "print": "3c2a81b6e36c5de6"
     },
     "telas/campaign": {
       "sources": [
@@ -46,7 +46,7 @@
         "public/ext-data/reference/area-sights.json"
       ],
       "takenAt": "2026-12-27",
-      "print": "470f29dfb2ee2d99"
+      "print": "7920b1984ab6adba"
     },
     "telas/loot": {
       "sources": [
@@ -54,7 +54,7 @@
         "src/ext/ui/dock"
       ],
       "takenAt": "2026-12-27",
-      "print": "f05e1d41f0976873"
+      "print": "61777d88e0d897ec"
     },
     "telas/endgame": {
       "sources": [
@@ -63,7 +63,7 @@
         "public/ext-data/endgame/endgame.json"
       ],
       "takenAt": "2026-12-27",
-      "print": "5da9157eb05d25f0"
+      "print": "b65109de48d7dcea"
     },
     "mods": {
       "sources": [
@@ -71,14 +71,14 @@
         "public/ext-data/crafting/mod-tiers.json"
       ],
       "takenAt": "2026-12-27",
-      "print": "3088635eab9ef079"
+      "print": "b133fc7c004c4609"
     },
     "game-search": {
       "sources": [
         "src/ext/ui/search"
       ],
       "takenAt": "2026-12-27",
-      "print": "32a1b9febb858f6c"
+      "print": "5a98a7d6a72c0fca"
     },
     "campaign-now": {
       "sources": [
@@ -86,7 +86,7 @@
         "public/ext-data/reference/area-sights.json"
       ],
       "takenAt": "2026-12-27",
-      "print": "4171ec7355c31768"
+      "print": "83991f00b7689644"
     },
     "price-tiers": {
       "sources": [
@@ -95,7 +95,7 @@
         "public/ext-data/crafting/mod-tiers.json"
       ],
       "takenAt": "2026-12-27",
-      "print": "e86fd2a2bc56e989"
+      "print": "b26e52493cdc9e80"
     }
   }
 }
