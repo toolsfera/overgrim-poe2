@@ -46,7 +46,7 @@ ajuda para organizar o baú e um tour na primeira abertura.
   support you take out is there to protect.
 - League mechanics: Forgemarks are explained better. They erase the modifier you mark and give a random one; three items keep
   it and raise its tier, in acts 1 and 2 only.
-- Items the game renamed are recognized again in every language besides English, such as Sanguar Resin, Thread and Oil.
+- Items the game renamed are recognized and priced again, such as Sanguar Resin, Thread and Oil.
 - Arrange windows: a window that misses the free space by a little narrows to fit instead of covering the others.
 - The About page shows about how much disk space the app uses, and on what.
 - The app keeps its log in one file per day, for 3 days, with errors from the windows too and never what you
