@@ -19,7 +19,7 @@
         "src/ext/ui/dock"
       ],
       "takenAt": "2026-12-27",
-      "print": "6f51d8b7b8c3bfb0"
+      "print": "db9e65961a66aecb"
     },
     "telas/craft": {
       "sources": [
@@ -27,7 +27,7 @@
         "src/ext/ui/dock"
       ],
       "takenAt": "2026-12-27",
-      "print": "f7d340c1c65fe2b0"
+      "print": "a49e9a174cc6bbb4"
     },
     "telas/search": {
       "sources": [
@@ -35,7 +35,7 @@
         "src/ext/ui/dock"
       ],
       "takenAt": "2026-12-27",
-      "print": "3c2a81b6e36c5de6"
+      "print": "f52a149a71c516cf"
     },
     "telas/campaign": {
       "sources": [
@@ -46,7 +46,7 @@
         "public/ext-data/reference/area-sights.json"
       ],
       "takenAt": "2026-12-27",
-      "print": "7920b1984ab6adba"
+      "print": "9d9d28cb761199fb"
     },
     "telas/loot": {
       "sources": [
@@ -54,7 +54,7 @@
         "src/ext/ui/dock"
       ],
       "takenAt": "2026-12-27",
-      "print": "61777d88e0d897ec"
+      "print": "cb7f3cffe972704e"
     },
     "telas/endgame": {
       "sources": [
@@ -63,7 +63,7 @@
         "public/ext-data/endgame/endgame.json"
       ],
       "takenAt": "2026-12-27",
-      "print": "b65109de48d7dcea"
+      "print": "04d6a9b24be5fb1b"
     },
     "mods": {
       "sources": [
