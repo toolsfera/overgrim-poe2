@@ -63,7 +63,7 @@ describe("readAddonSettings", () => {
 
   it("aparência valida skin conhecida e faz fallback para o padrão", () => {
     expect(readAddonSettings(undefined).appearance).toEqual({
-      skin: "forja-wraeclast",
+      skin: "overgrim",
       ornateFrames: true,
       textureOpacity: 14,
       fadeMs: 150,
@@ -95,7 +95,7 @@ describe("readAddonSettings", () => {
         },
       }).appearance,
     ).toEqual({
-      skin: "forja-wraeclast",
+      skin: "overgrim",
       ornateFrames: true,
       textureOpacity: 40,
       fadeMs: 150,

@@ -19,6 +19,7 @@ export const TOOL_STORAGE_KEYS = [
   "lookup-recent",
   "price-pins",
   "first-steps",
+  "followed-notice",
   "charged-items",
   "campaign-taken",
   "campaign-fights",

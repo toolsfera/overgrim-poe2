@@ -6,26 +6,34 @@
     :inline-edit="false"
     :hideable="false"
   >
-    <div :class="$style.wrapper">
-      <div :class="$style.timer">
-        <span>{{ formatted.h }}:{{ formatted.m }}:</span
-        ><span>{{ formatted.s }}</span>
+    <!-- [ext] no visual do addon; no jogo fica só o tempo -->
+    <ExtFrame corners-only>
+      <div class="ext-theme ext-timer" :data-paused="!isRunning || undefined">
+        <span>{{ formatted.h }}:{{ formatted.m }}:{{ formatted.s }}</span>
+        <template v-if="overlayOpen && !isMoving">
+          <ExtButton
+            icon-only
+            :icon="isRunning ? 'pause' : 'play'"
+            :label="
+              t(
+                isRunning
+                  ? 'ext.floating.timer.pause'
+                  : 'ext.floating.timer.start',
+              )
+            "
+            @click="isRunning ? stop() : start()"
+          />
+          <ExtButton
+            icon-only
+            variant="ghost"
+            icon="undo"
+            :label="t('ext.floating.timer.reset')"
+            @click="reset"
+          />
+        </template>
+        <small v-else-if="!isRunning">{{ t("stopwatch.paused") }}</small>
       </div>
-      <div v-if="!isRunning" :class="$style.paused">
-        {{ t("stopwatch.paused") }}
-      </div>
-      <div v-if="!isMoving" :class="$style.controls">
-        <button v-if="!isRunning" @click="start" :class="$style.button">
-          <i class="fas fa-play"></i>
-        </button>
-        <button v-else @click="stop" :class="$style.button">
-          <i class="fas fa-pause"></i>
-        </button>
-        <button @click="reset" :class="$style.button">
-          <i class="fas fa-redo"></i>
-        </button>
-      </div>
-    </div>
+    </ExtFrame>
   </widget>
 </template>
 
@@ -40,6 +48,7 @@ import {
 } from "vue";
 import { useI18n } from "vue-i18n";
 import Widget from "../overlay/Widget.vue";
+import { ExtButton, ExtFrame } from "@/ext/ui/components"; // [ext]
 import { MainProcess } from "@/web/background/IPC";
 import { Duration } from "luxon";
 import {
@@ -54,7 +63,7 @@ export default defineComponent({
     instances: "multi",
     trNameKey: "stopwatch.name",
   } satisfies WidgetSpec,
-  components: { Widget },
+  components: { Widget, ExtButton, ExtFrame },
   props: {
     config: {
       type: Object as PropType<StopwatchWidget>,
@@ -150,6 +159,7 @@ export default defineComponent({
       t,
       formatted,
       isRunning,
+      overlayOpen: wm.active, // [ext]
       start,
       stop,
       reset,
@@ -158,52 +168,24 @@ export default defineComponent({
 });
 </script>
 
-<style lang="postcss" module>
-.timer {
-  font-size: 2rem;
-  line-height: 1;
-  @apply font-mono;
-  text-shadow: 0 1px 3px rgb(0, 0, 0);
-}
-
-.button {
-  background: rgba(29, 29, 29, 0.863);
-  @apply rounded;
-  line-height: 1;
-  width: 2rem;
-  height: 2rem;
-  @apply mx-1;
-}
-
-.controls {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+<style scoped>
+.ext-timer {
   display: flex;
-  justify-content: center;
   align-items: center;
+  gap: var(--ext-space-2);
+  padding: var(--ext-space-2) var(--ext-space-3);
+  background: var(--ext-panel-surface);
+  color: var(--ext-ink);
 }
-
-.wrapper {
-  @apply px-2 py-1;
-  @apply rounded text-white;
-  @apply bg-gray-300/30;
-
-  &:not(:hover) {
-    .controls {
-      display: none;
-    }
-  }
+.ext-timer > span {
+  color: var(--ext-gold);
+  font: normal 2rem/1 var(--ext-font-display);
+  font-variant-numeric: tabular-nums;
 }
-
-.paused {
-  position: absolute;
-  top: 0;
-  right: 0;
-  line-height: 1;
-  @apply rounded px-2 shadow;
-  @apply bg-orange-700 text-white;
+.ext-timer[data-paused] > span {
+  color: var(--ext-muted);
+}
+.ext-timer > small {
+  color: var(--ext-verdict-caution);
 }
 </style>

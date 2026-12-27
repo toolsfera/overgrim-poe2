@@ -2,6 +2,7 @@ import { execFile, spawn } from "child_process";
 import type { Dirent } from "fs";
 import fs from "fs/promises";
 import path from "path";
+import { searchPobExe } from "../build-files/detect-pob";
 import type { PobAppResponse } from "../../../../ipc/ext/pob-app";
 
 /** Nome da pasta do instalador oficial (dentro de %APPDATA% ou %LOCALAPPDATA%\Programs). */
@@ -28,13 +29,15 @@ async function exeIn(dir: string): Promise<string | null> {
 }
 
 /**
- * Executável do PoB para PoE2: o instalado (o mais comum) e, depois, o de uma versão
- * portátil ao lado da pasta de builds configurada.
+ * Executável do PoB para PoE2: o instalado (o mais comum), o de uma versão portátil ao lado da
+ * pasta de builds configurada e, por último, uma busca curta nas pastas comuns.
  */
 export async function findPobExe(opts: {
   appData?: string;
   localAppData?: string;
   pobFolder?: string;
+  /** Trocada nos testes, para não ler o disco de verdade. */
+  search?: () => Promise<string | null>;
 }): Promise<string | null> {
   const dirs = [
     opts.appData && path.join(opts.appData, INSTALL_DIR),
@@ -45,7 +48,7 @@ export async function findPobExe(opts: {
     const exe = await exeIn(dir);
     if (exe) return exe;
   }
-  return null;
+  return await (opts.search ?? searchPobExe)();
 }
 
 /** Saída CSV do `tasklist` filtrado pelo nome: tem linha com o nome se está aberto. */
@@ -81,6 +84,7 @@ export interface PobAppOptions {
   appData?: string;
   localAppData?: string;
   pobFolder?: string;
+  search?: () => Promise<string | null>;
 }
 
 export async function pobAppStatus(

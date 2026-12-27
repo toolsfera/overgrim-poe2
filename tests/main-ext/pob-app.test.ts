@@ -2,6 +2,7 @@ import fs from "fs";
 import os from "os";
 import path from "path";
 import { afterAll, describe, expect, it } from "vitest";
+import { searchPobExe } from "../../main/src/ext/build-files/detect-pob";
 import {
   findPobExe,
   tasklistHasImage,
@@ -40,7 +41,19 @@ describe("findPobExe", () => {
   });
 
   it("devolve null quando não acha", async () => {
-    expect(await findPobExe({ appData: path.join(tmp, "vazio") })).toBeNull();
+    expect(
+      await findPobExe({
+        appData: path.join(tmp, "vazio"),
+        search: async () => null,
+      }),
+    ).toBeNull();
+  });
+
+  it("procura o portátil nas pastas comuns, sem confundir com o PoB do PoE1", async () => {
+    const root = path.join(tmp, "area");
+    touch("area", "Jogos", "PoB", "Path of Building.exe");
+    const exe = touch("area", "Jogos", "PoE2", "Path of Building-PoE2.exe");
+    expect(await searchPobExe([root])).toBe(exe);
   });
 });
 

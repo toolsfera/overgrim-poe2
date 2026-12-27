@@ -78,14 +78,18 @@ export function widgetImage(type: string): string | undefined {
 }
 
 /**
- * Título que o EE2 grava ao criar o widget. Igual a este, é só o padrão: o menu mostra
+ * Títulos que o EE2 grava ao criar o widget. Igual a um destes, é só o padrão: o menu mostra
  * a arte do tipo no lugar do texto. Outro título foi escolha do usuário e fica.
  */
-export const DEFAULT_SAVED_TITLES: Record<string, string> = {
-  "experience-tracker": "XP",
-  "notepad": "Notepad",
-  "image-strip": "Cheat sheets",
+export const DEFAULT_SAVED_TITLES: Record<string, readonly string[]> = {
+  "experience-tracker": ["XP"],
+  "notepad": ["Notepad"],
+  "image-strip": ["Cheat sheets"],
+  "stash-search": ["Map rolling", "Dump sorting"],
 };
+
+export const isDefaultTitle = (type: string, title: string): boolean =>
+  !!DEFAULT_SAVED_TITLES[type]?.includes(title);
 
 /**
  * Ícone que o EE2 grava no título ao criar o widget (`{icon=fa-cog}`). Igual a este, ele é

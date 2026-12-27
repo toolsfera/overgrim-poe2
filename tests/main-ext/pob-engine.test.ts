@@ -5,7 +5,7 @@ import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import os from "node:os";
 import path from "node:path";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { EXT_CLIENT_HEADER } from "../../ipc/ext/ai";
 import {
   BUILD_FILE_READ_ROUTE,
@@ -226,8 +226,16 @@ describe("personagem que o PoB baixou", () => {
 
 describe.skipIf(process.platform !== "win32")("importar sem salvar", () => {
   it("a build muda de data e de conteúdo assim que o PoB baixa o personagem", async () => {
-    const saved = [process.env.APPDATA, process.env.LOCALAPPDATA];
-    process.env.APPDATA = process.env.LOCALAPPDATA = tmp;
+    // Um computador sem PoB: nenhuma das pastas onde se procura é a de verdade.
+    for (const name of [
+      "APPDATA",
+      "LOCALAPPDATA",
+      "USERPROFILE",
+      "HOME",
+      "ProgramFiles",
+      "ProgramFiles(x86)",
+    ])
+      vi.stubEnv(name, tmp);
     const pob = path.join(tmp, "Path of Building Community (PoE2)");
     const builds = path.join(tmp, "Path of Building (PoE2)", "Builds");
     fs.mkdirSync(pob, { recursive: true });
@@ -275,7 +283,7 @@ describe.skipIf(process.platform !== "win32")("importar sem salvar", () => {
       await get(read);
       expect(ops(children[0])).toEqual(["import"]);
     } finally {
-      [process.env.APPDATA, process.env.LOCALAPPDATA] = saved;
+      vi.unstubAllEnvs();
       await new Promise((r) => server.close(r));
     }
   });
@@ -328,8 +336,16 @@ describe("pergunta que vem da tela", () => {
   });
 
   it("a rota recusa pedido sem build e avisa quando não há PoB", async () => {
-    const saved = [process.env.APPDATA, process.env.LOCALAPPDATA];
-    process.env.APPDATA = process.env.LOCALAPPDATA = tmp;
+    // Um computador sem PoB: nenhuma das pastas onde se procura é a de verdade.
+    for (const name of [
+      "APPDATA",
+      "LOCALAPPDATA",
+      "USERPROFILE",
+      "HOME",
+      "ProgramFiles",
+      "ProgramFiles(x86)",
+    ])
+      vi.stubEnv(name, tmp);
     const server: Server = createServer();
     addExtRoutes(server, {
       loadConfig: async () => null,
@@ -355,7 +371,7 @@ describe("pergunta que vem da tela", () => {
         error: process.platform === "win32" ? "not-found" : "unsupported",
       });
     } finally {
-      [process.env.APPDATA, process.env.LOCALAPPDATA] = saved;
+      vi.unstubAllEnvs();
       await new Promise((r) => server.close(r));
     }
   });

@@ -1,16 +1,6 @@
 <template>
   <span class="ext-pob">
-    <ExtButton
-      v-if="pobStatus"
-      :small="small"
-      :disabled="toggling || !pobStatus.exe"
-      :hint="hint"
-      :icon="pobStatus.running ? 'close' : 'external'"
-      :label="
-        t(`build_checker.pob_app.${pobStatus.running ? 'close' : 'open'}`)
-      "
-      @click="toggle"
-    />
+    <PobOpenButton v-if="!noOpen" :small="small" />
     <ExtButton
       :small="small"
       :loading="busy"
@@ -23,39 +13,19 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from "vue";
 import { ExtButton } from "../components";
 import { useExtI18n } from "../i18n";
-import { showToast } from "../toast/toast-store";
-import { pobStatus, refreshPobStatus, togglePobApp } from "./pob-app-store";
+import PobOpenButton from "./PobOpenButton.vue";
 
 /** Abrir o PoB para importar o personagem e ler de novo a build que ele salvou. */
-defineProps<{ small?: boolean; busy?: boolean }>();
+defineProps<{
+  small?: boolean;
+  busy?: boolean;
+  /** O botão de abrir já está na caixa do personagem. */
+  noOpen?: boolean;
+}>();
 const emit = defineEmits<{ (e: "refresh"): void }>();
 const { t } = useExtI18n();
-
-const toggling = ref(false);
-const hint = computed(() => {
-  const status = pobStatus.value;
-  if (!status?.exe) return t("build_checker.pob_app.not_found");
-  return status.running
-    ? t("build_checker.pob_app.close_hint")
-    : t("build_checker.pob_app.open_hint", { exe: status.exe });
-});
-onMounted(() => {
-  refreshPobStatus().catch(() => undefined);
-});
-
-async function toggle() {
-  toggling.value = true;
-  const detail = await togglePobApp();
-  toggling.value = false;
-  if (detail)
-    showToast({
-      severity: "error",
-      summary: t("build_checker.pob_app.failed", { detail }),
-    });
-}
 </script>
 
 <style scoped>

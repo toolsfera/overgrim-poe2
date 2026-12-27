@@ -1,5 +1,9 @@
 <template>
-  <section v-if="guide" class="ext-followed" role="status">
+  <section
+    v-if="guide && dismissed !== mark"
+    class="ext-followed"
+    role="status"
+  >
     <ExtIcon name="check" />
     <div>
       <strong>{{
@@ -13,6 +17,14 @@
       :label="t('build_checker.following.stop')"
       @click="stop"
     />
+    <ExtButton
+      small
+      variant="ghost"
+      icon="close"
+      :hint="t('build_checker.following.dismiss')"
+      :aria-label="t('build_checker.following.dismiss')"
+      @click="dismissed = mark"
+    />
   </section>
 </template>
 
@@ -21,7 +33,9 @@ export default { name: "ExtFollowedGuide" };
 </script>
 
 <script setup lang="ts">
+import { computed } from "vue";
 import { saveConfig } from "@/web/Config";
+import { useToolStorage } from "../../adapters/host/tool-storage";
 import { ExtButton, ExtIcon } from "../components";
 import { useExtI18n } from "../i18n";
 import { useModGuide } from "./mod-guide";
@@ -29,6 +43,11 @@ import { useModGuide } from "./mod-guide";
 /** Sem build carregada, diz no alto do Verificador qual guia ou modelo está valendo no app. */
 const { t } = useExtI18n();
 const { guide, pickTemplate } = useModGuide(() => undefined);
+/** Dispensado para este guia; ao trocar de guia ou modelo, avisa de novo. */
+const dismissed = useToolStorage<string>("followed-notice", "");
+const mark = computed(() =>
+  guide.value ? `${guide.value.kind}:${guide.value.name}` : "",
+);
 function stop() {
   pickTemplate("");
   saveConfig();

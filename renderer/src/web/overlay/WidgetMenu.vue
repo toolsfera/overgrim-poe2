@@ -150,7 +150,7 @@ import Widget from "./Widget.vue";
 import { useI18nNs } from "@/web/i18n";
 import {
   DEFAULT_SAVED_ICONS,
-  DEFAULT_SAVED_TITLES,
+  isDefaultTitle,
   WIDGET_TYPE_ICONS,
   widgetImage,
 } from "@/ext/ui/dock/widget-icons"; // [ext]
@@ -184,7 +184,8 @@ export default defineComponent({
           x: 5,
           y: 5,
         },
-        alwaysShow: false,
+        // [ext] A janela aberta continua no menu, acesa: sem isto ele encolhe a cada clique.
+        alwaysShow: true,
       };
     },
   } satisfies WidgetSpec,
@@ -228,9 +229,9 @@ export default defineComponent({
           )?.widget.trNameKey;
           const typeName = trNameKey ? t(trNameKey) : undefined;
           // [ext] O título padrão do tipo ("XP") não é escolha do usuário: vale a arte.
-          const rawTitle = regexMatch?.groups!.title;
-          const savedTitle =
-            rawTitle === DEFAULT_SAVED_TITLES[widget.wmType] ? "" : rawTitle;
+          const rawTitle = regexMatch?.groups!.title ?? "";
+          const byDefault = isDefaultTitle(widget.wmType, rawTitle);
+          const savedTitle = byDefault ? "" : rawTitle;
           // [ext] Sem título salvo, widgets com ícone conhecido mostram só o ícone
           // (nome no tooltip) para a barra não vazar da tela com muitos widgets.
           const savedIcon = regexMatch?.groups!.icon;
@@ -249,7 +250,13 @@ export default defineComponent({
             wmId: widget.wmId,
             wmType: widget.wmType,
             // [ext] Nome para leitores de tela e o botão de remover.
-            name: savedTitle || typeName || `#${widget.wmId}`,
+            // Duas buscas prontas têm o mesmo ícone: a dica diz qual é qual.
+            name:
+              savedTitle ||
+              (byDefault && sameType.length > 1
+                ? `${typeName}: ${rawTitle}`
+                : typeName) ||
+              `#${widget.wmId}`,
             // [ext] Só os tipos que se pode criar de novo saem do menu.
             removable: spec?.instances === "multi",
             copy:
@@ -342,7 +349,7 @@ export default defineComponent({
         const spec = registry.widgets.find((w) => w.widget.type === type);
         const typeName = t(spec?.widget.trNameKey ?? type);
         const own = widget?.wmTitle.replace(/^\{icon=[^}]+\}\s*/, "");
-        return own && own !== DEFAULT_SAVED_TITLES[type] ? own : typeName;
+        return own && !isDefaultTitle(type, own) ? own : typeName;
       },
       popUp,
       popEnd,

@@ -11,10 +11,14 @@
         <div>
           <h3>{{ t(`build_checker.start.${way.id}.title`) }}</h3>
           <p>{{ t(`build_checker.start.${way.id}.text`) }}</p>
-          <p v-if="way.missing" class="ext-bstart__error">
+          <p
+            v-if="way.missing && !(way.id === 'pob' && noPob)"
+            class="ext-bstart__error"
+          >
             {{ t(`build_checker.start.pending.${way.id}`) }}
           </p>
-          <p v-if="!way.files.length" class="ext-bstart__none">
+          <PobInstallGuide v-if="way.id === 'pob' && noPob" />
+          <p v-else-if="!way.files.length" class="ext-bstart__none">
             {{ t(`build_checker.start.${way.id}.none`, { folder: pobFolder }) }}
           </p>
           <ExtSelect
@@ -28,7 +32,11 @@
               {{ f.file }}
             </option>
           </ExtSelect>
-          <ExtFold :label="t('build_checker.start.how')">
+          <PobOpenButton v-if="way.id === 'pob'" />
+          <ExtFold
+            v-if="!(way.id === 'pob' && noPob)"
+            :label="t('build_checker.start.how')"
+          >
             <ol>
               <li v-for="n in 3" :key="n">
                 {{ t(`build_checker.start.${way.id}.steps.${n}`) }}
@@ -99,6 +107,9 @@ import {
 import { useExtI18n } from "../i18n";
 import BuildTemplateGuide from "./BuildTemplateGuide.vue";
 import GuidePageHelp from "./GuidePageHelp.vue";
+import { pobStatus } from "./pob-app-store";
+import PobInstallGuide from "./PobInstallGuide.vue";
+import PobOpenButton from "./PobOpenButton.vue";
 
 /**
  * De onde vem a build, tudo numa tela: primeiro o personagem e o guia; o link, embaixo, vale no lugar do arquivo. O que é
@@ -133,6 +144,11 @@ const tabs = computed(() =>
     value,
     label: t(`build_checker.start.tabs.${value}`),
   })),
+);
+
+/** Com build salva, o PoB existe em algum lugar: só não foi achado, e a lista ainda serve. */
+const noPob = computed(
+  () => !!pobStatus.value && !pobStatus.value.exe && !props.pobFiles.length,
 );
 
 const ways = computed(
@@ -213,7 +229,11 @@ const ways = computed(
   align-content: start;
   min-width: 0;
 }
-.ext-bstart ol {
+.ext-bstart__ways section > div > .ext-button {
+  justify-self: start;
+}
+.ext-bstart ol,
+.ext-bstart :deep(ol) {
   display: grid;
   gap: var(--ext-space-1);
   margin: 0;
