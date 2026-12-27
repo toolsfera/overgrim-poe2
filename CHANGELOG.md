@@ -29,7 +29,10 @@ ajuda para organizar o baú e um tour na primeira abertura.
 - Skins: every option has its own example right below it. Trying one only changes the example; the app changes when you save.
 - Every settings page uses the same boxes, switches and fields, all of them in Portuguese too.
 - The strip with experience and area takes clicks while you play: mark bosses and chests and fix your level. Hover a
-  mark to see its full name, the reward and where to look.
+  mark to see its full name, the reward and what the game says about it.
+- **Pinned**: one place in the menu to choose what stays on screen while you play: gem swaps, area and experience,
+  campaign, notes and reference images.
+- Yseld is now recognized in the Portuguese game log, which calls her by another name.
 - Calmer colors in nine of the ten skins.
 - The About page shows about how much disk space the app uses, and on what.
 - The app keeps its log in one file per day, for 3 days, with errors from the windows too and never what you

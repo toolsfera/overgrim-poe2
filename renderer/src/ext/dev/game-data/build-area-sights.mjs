@@ -147,7 +147,10 @@ const SPEAKERS = {
     "Rashida, the Beast Driver",
     "Rashida, o Condutor de Feras",
   ],
-  "Yseld, the Burning Sister": ["Yseld, the Raging Pyre"],
+  "Yseld, the Burning Sister": [
+    "Yseld, the Raging Pyre",
+    "Yseld, a Pira Ardente",
+  ],
 };
 /** @typedef {{ text?: string, npcs?: { name: string }[] }} Speech */
 /** @type {Map<string, Set<string>>} */

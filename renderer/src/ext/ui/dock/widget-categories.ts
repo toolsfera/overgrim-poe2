@@ -7,6 +7,7 @@ export const WIDGET_CATEGORIES = [
   "campaign",
   "endgame",
   "tools",
+  "pinned",
 ] as const;
 export type WidgetCategory = (typeof WIDGET_CATEGORIES)[number];
 
@@ -21,8 +22,8 @@ const CATEGORY_OF: Record<string, WidgetCategory> = {
   "ext-loot-filter": "tools",
   "ext-gems": "build",
   "ext-bases": "build",
-  "ext-gem-steps": "build",
-  "experience-tracker": "build",
+  "ext-gem-steps": "pinned",
+  "experience-tracker": "pinned",
   "ext-mods-by-base": "build",
   "ext-essences": "crafting",
   "ext-omens": "crafting",
@@ -47,7 +48,6 @@ export function widgetCategory(wmType: string): WidgetCategory {
 /** Janelas que se leem em sequência: a da esquerda fica sempre logo depois da outra. */
 const FOLLOWS: Record<string, string> = {
   "ext-mods-by-base": "ext-bases",
-  "ext-gem-steps": "ext-gems",
   "ext-augments": "ext-essences",
   "ext-omens": "ext-augments",
   "ext-league-mechanics": "ext-endgame",
@@ -70,11 +70,13 @@ function keepSequences<T>(items: T[], typeOf: (item: T) => string): T[] {
 export function groupByCategory<T>(
   items: readonly T[],
   typeOf: (item: T) => string,
+  categoryOf: (item: T) => WidgetCategory = (item) =>
+    widgetCategory(typeOf(item)),
 ): Array<{ category: WidgetCategory; items: T[] }> {
   return WIDGET_CATEGORIES.map((category) => ({
     category,
     items: keepSequences(
-      items.filter((item) => widgetCategory(typeOf(item)) === category),
+      items.filter((item) => categoryOf(item) === category),
       typeOf,
     ),
   })).filter((group) => group.items.length > 0);

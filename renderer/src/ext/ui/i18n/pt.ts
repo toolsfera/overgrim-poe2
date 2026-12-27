@@ -2281,6 +2281,24 @@ export const pt: ExtMessages = {
       sell: "Como filtrar o baú para achar itens bons?",
     },
   },
+  pins: {
+    title: "Fixos no jogo",
+    intro: "O que continua na tela com o overlay fechado.",
+    open: "Escolher o que fica fixo",
+    close: "Fechar a lista",
+    area: "Área e experiência",
+    place:
+      "Para mudar o lugar, use o botão de mover no canto de baixo da tela.",
+    about: {
+      "ext-gem-steps":
+        "As próximas trocas de gemas. Precisa da sua build e de um guia.",
+      "experience-tracker":
+        "A área, os chefes e baús dela e quanto você ganha de XP.",
+      "ext-campaign-now": "O que falta pegar no lugar em que você está.",
+      "notepad": "Suas anotações, só para ler durante o jogo.",
+      "image-strip": "Suas imagens de referência.",
+    },
+  },
   hud: {
     only_fixed: "Mostrar só o que fica fixo no jogo",
     move: "Mover as janelas",
@@ -2291,7 +2309,7 @@ export const pt: ExtMessages = {
     show_in_game: "Mostrar no jogo",
     move_undo: "Desfazer",
     back: "Voltar às janelas",
-    empty: "Nada fixo na tela ainda",
+    empty: "Nada fixo ainda. Volte às janelas e use o alfinete do menu",
   },
   widget_menu: {
     add: "Adicionar widget",
@@ -2346,6 +2364,7 @@ export const pt: ExtMessages = {
       campaign: "Campanha",
       endgame: "Fim de jogo",
       tools: "Ferramentas",
+      pinned: "Fixos",
     },
   },
   dock: {

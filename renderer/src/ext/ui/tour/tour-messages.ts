@@ -158,7 +158,7 @@ export const tourEn = {
     fixed: {
       title: "Always in sight",
       text: "Some windows stay on screen while you play: how much experience the area gives, what is left in it and your next gem swaps. These are samples.",
-      tip: "The eye in the corner hides the list during the game and keeps its place.",
+      tip: "In the menu, the pin under Pinned chooses what stays on screen.",
     },
     hud: {
       title: "Arrange your screen",
@@ -348,7 +348,7 @@ export const tourPt: typeof tourEn = {
     fixed: {
       title: "Sempre à vista",
       text: "Algumas janelas continuam na tela enquanto você joga: quanto a área rende de experiência, o que falta nela e as próximas trocas de gemas. Estas são de exemplo.",
-      tip: "O olho no canto esconde a lista durante o jogo, sem tirar ela do lugar.",
+      tip: "Em Fixos, no menu, o alfinete escolhe o que fica na tela.",
     },
     hud: {
       title: "Arrume a sua tela",
