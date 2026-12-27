@@ -44,32 +44,40 @@ describe("versão do projeto", () => {
 });
 
 describe("notas da release", () => {
-  it("trazem só a versão pedida, qual arquivo baixar e o hash", () => {
-    const notes = releaseNotes(
-      closeOpenSection(CHANGELOG, "0.2.0"),
-      "0.2.0",
-      `${HASH} *Overgrim-PoE2-Setup-0.2.0.exe\n`,
-    );
-    expect(notes).toMatch(/^Resumo da nova\.\n\n### Preço/);
-    expect(notes).not.toContain("A primeira.");
-    expect(notes).toContain("Overgrim-PoE2-Portable-0.2.0.exe");
-    expect(notes).toContain(`\`Overgrim-PoE2-Setup-0.2.0.exe\`: \`${HASH}\``);
+  const NEWS = {
+    title: { pt: "Baú novo", en: "New stash" },
+    changes: [
+      { type: "added", pt: "Ganhou isto", en: "Got this" },
+      { type: "fixed", pt: "Corrigiu aquilo", en: "Fixed that" },
+    ],
+  };
+
+  it("trazem tudo em português e depois em inglês, em lista", () => {
+    const notes = releaseNotes(NEWS, "0.2.0");
+    const [, pt, en] = notes.split(/^## /m);
+    expect(pt).toMatch(/flag-pt\.png.* Português/);
+    expect(pt).toContain("- Ganhou isto\n- Corrigiu aquilo");
+    expect(pt).toContain("- `Overgrim-PoE2-Setup-0.2.0.exe`: instala");
+    expect(en).toMatch(/flag-en\.png.* English/);
+    expect(en).toContain("- Got this\n- Fixed that");
+    expect(en).toContain("- `Overgrim-PoE2-Portable-0.2.0.exe`: runs");
+    expect(notes).not.toContain("SHA-256");
+  });
+
+  it("trazem o hash, e o link da análise só quando ela vai existir", () => {
+    const hashes = `${HASH} *Overgrim-PoE2-Setup-0.2.0.exe\n`;
+    const notes = releaseNotes(NEWS, "0.2.0", hashes);
+    expect(notes).toContain(`- \`Overgrim-PoE2-Setup-0.2.0.exe\`: \`${HASH}\``);
     expect(notes).not.toContain("virustotal.com");
-  });
-
-  it("lista comprida fica recolhida embaixo do resumo", () => {
-    const list = Array.from({ length: 60 }, (_, i) => `- Item ${i}`).join("\n");
-    const notes = releaseNotes(
-      `## 0.2.0\n\nResumo.\n\n### Tudo\n${list}\n`,
-      "0.2.0",
-      `${HASH} *a.exe`,
-      true,
+    expect(releaseNotes(NEWS, "0.2.0", hashes, true)).toContain(
+      `[VirusTotal](https://www.virustotal.com/gui/file/${HASH})`,
     );
-    expect(notes).toMatch(/^Resumo\.\n\n<details>/);
-    expect(notes).toContain(`virustotal.com/gui/file/${HASH}`);
   });
 
-  it("sem a versão fechada, um rascunho de teste usa o que está em aberto", () => {
-    expect(releaseNotes(CHANGELOG, "0.2.0")).toContain("Mudou isto.");
+  it("recusam versão contada num idioma só", () => {
+    const changes = [{ type: "added", pt: "Só em português", en: "" }];
+    expect(() => releaseNotes({ ...NEWS, changes }, "0.2.0")).toThrow(
+      "pt e en",
+    );
   });
 });

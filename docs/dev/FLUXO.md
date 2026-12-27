@@ -108,7 +108,8 @@ Só quando o dono pedir. O passo a passo é o da skill `lancar-versao`.
 1. Capturas em dia (passo 6).
 2. Branch `release/X.Y.Z` e `node renderer/src/ext/dev/release/release.mjs prepare X.Y.Z`. O comando recusa se faltar
    texto no `CHANGELOG`, a novidade do site ou alguma captura.
-3. Pull request, merge e **Addon Release**: sai o rascunho.
+3. Pull request, merge e **Addon Release**: sai o rascunho. A descrição vem de `news/X.Y.Z.json`: português, depois
+   inglês, tudo em lista. Não a edite à mão no GitHub.
 4. O dono instala, testa no jogo e clica em **Publish release**. A tag nasce aí, e a página de atualizações recebe a
    entrada sozinha.
 5. O workflow **VirusTotal** analisa o instalador e o portátil e põe o resultado nas notas. Se algum antivírus acusar,
