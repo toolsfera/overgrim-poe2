@@ -1,6 +1,7 @@
 import { computed, inject, ref } from "vue";
 import { ItemCategory, ItemRarity, type ParsedItem } from "@/parser";
 import { AppConfig } from "@/web/Config";
+import { rootFontPx } from "../layout/screen-scale";
 import type { WidgetManager } from "@/web/overlay/interfaces";
 import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
 import { snapshotOf } from "../../adapters/ee2-item/snapshot-input";
@@ -36,7 +37,8 @@ export function useItemViews(
   });
   const width = computed(() =>
     halfWidth(
-      (wm.size.value.width - wm.poePanelWidth.value) / AppConfig().fontSize,
+      (wm.size.value.width - wm.poePanelWidth.value) /
+        rootFontPx(AppConfig().fontSize),
     ),
   );
   return {

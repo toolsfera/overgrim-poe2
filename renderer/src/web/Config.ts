@@ -1,4 +1,4 @@
-import { reactive as deepReactive, shallowRef, toRaw } from "vue";
+import { reactive as deepReactive, shallowRef, toRaw, watch } from "vue";
 import isDeepEqual from "fast-deep-equal";
 import { Host } from "@/web/background/IPC";
 import { HostConfig, ShortcutAction } from "@ipc/types";
@@ -19,6 +19,7 @@ import { buildSearchShortcuts } from "@/ext/adapters/host/build-search-hotkey";
 import { hideWidgetsShortcuts } from "@/ext/adapters/host/hide-widgets-hotkey";
 import { xpEditShortcuts } from "@/ext/adapters/host/xp-edit-hotkey";
 import { getAddonSettings } from "@/ext/adapters/ee2-config/addon-settings"; // [ext]
+import { rootFontPx } from "@/ext/ui/layout/screen-scale"; // [ext]
 import { appLanguage } from "@/ext/adapters/ee2-config/app-language"; // [ext]
 
 const _config = shallowRef<Config | null>(null);
@@ -37,8 +38,15 @@ export function AppConfig(type?: string) {
 
 export function updateConfig(updates: Config) {
   _config.value = deepReactive(JSON.parse(JSON.stringify(updates)));
-  document.documentElement.style.fontSize = `${_config.value!.fontSize}px`;
+  applyFontSize(); // [ext]
 }
+
+// [ext] em tela baixa, a letra encolhe para o menu e o painel caberem
+function applyFontSize() {
+  if (_config.value)
+    document.documentElement.style.fontSize = `${rootFontPx(_config.value.fontSize)}px`;
+}
+watch(() => rootFontPx(1), applyFontSize);
 
 export function getSavedConfig(): Config | null {
   return _savedConfig.value;

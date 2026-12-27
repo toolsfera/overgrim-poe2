@@ -185,3 +185,35 @@ describe("topBand", () => {
     expect(topBand([wall], screen, [])).toBeNull();
   });
 });
+
+describe("janela um pouco mais larga que o espaço livre", () => {
+  // A tela do dono: o bloco de notas tinha 742 px e sobravam 738 ao lado do painel.
+  const around = [
+    { ...box(0, 0, 1256, 402), covers: true },
+    box(0, 408, 1792, 936),
+    { ...box(1798, 0, 738, 706), covers: true },
+  ];
+  const inner = { width: 2536, height: 1416 };
+  const notes = win(46, 410, 742, 298);
+
+  it("estreita e vai para o espaço livre, em vez de ficar por cima", () => {
+    const { spots } = stackByWidth([notes], around, inner);
+    const placed = occupied(notes, spots[0]);
+    expect(clean([placed], around)).toBe(true);
+    expect(placed).toEqual(box(1798, 712, 738, 298));
+    const later = arrangeWindows(
+      [{ ...notes, wanted: box(1798, 712, 742, 298) }],
+      around,
+      inner,
+    );
+    expect(
+      occupied({ ...notes, wanted: box(1798, 712, 742, 298) }, later[0]).left,
+    ).toBe(1798);
+  });
+
+  it("faltando muito, não esmaga a janela", () => {
+    const wide = win(46, 410, 1100, 298);
+    const { spots } = stackByWidth([wide], around, inner);
+    expect(spots[0]?.maxWidth ?? 1100).toBeGreaterThanOrEqual(1100 * 0.85);
+  });
+});
