@@ -13,6 +13,11 @@
       "type": "added",
       "pt": "Organizar o baú: qual aba comprar agora, baús prontos para copiar e a afinidade",
       "en": "Set up your stash: which tab to buy next, layouts to copy and affinity"
+    },
+    {
+      "type": "changed",
+      "pt": "O aviso da etapa da build aparece uma vez por etapa e pode ser adiado por 4 horas",
+      "en": "The build stage notice shows up once per stage and can be put off for 4 hours"
     }
   ]
 }

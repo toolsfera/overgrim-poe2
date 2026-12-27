@@ -1,9 +1,12 @@
-# Conta ao site o que mudou, para a página de atualizações: quando uma versão do app é publicada e quando
-# saem dados novos do jogo. O envelope é assinado com NEWS_SECRET, o mesmo CHANGELOG_SECRET do site. Sem o
+# Conta ao site o que mudou, para a página de atualizações: a cada merge com novidade (a prévia da próxima
+# versão, sem download e sem aviso), quando uma versão do app é publicada e quando saem dados novos do jogo. O envelope é assinado com NEWS_SECRET, o mesmo CHANGELOG_SECRET do site. Sem o
 # segredo nada é enviado. Rodar de novo não duplica: o site reconhece o checksum.
 name: Site News
 
 on:
+  push:
+    branches: [main]
+    paths: ["renderer/src/ext/dev/release/news/**"]
   release:
     types: [published]
   workflow_run:
@@ -14,7 +17,7 @@ on:
       kind:
         description: "O que reenviar"
         type: choice
-        options: [data, app]
+        options: [data, app, preview]
         default: data
 
 concurrency: site-news
@@ -40,6 +43,12 @@ jobs:
             version="$(node -p "require('./main/package.json').version")"
             date="$(gh release view "v$version" --json publishedAt --jq .publishedAt)"
             node renderer/src/ext/dev/release/news.mjs app "$date"
+          elif [[ "$EVENT" == push || "$KIND" == preview ]]; then
+            version="$(node -p "require('./main/package.json').version")"
+            # O rascunho não aparece para este token: sem resposta, a versão ainda não saiu.
+            released=""
+            if [[ "$(gh release view "v$version" --json isDraft --jq .isDraft 2>/dev/null)" == false ]]; then released=--released; fi
+            node renderer/src/ext/dev/release/news.mjs preview "$(git show -s --format=%cI HEAD)" $released
           else
             node renderer/src/ext/dev/release/news.mjs data
           fi

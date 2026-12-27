@@ -4,8 +4,12 @@
  *
  *   node renderer/src/ext/dev/release/news.mjs app <data da publicação> [--dry]
  *   node renderer/src/ext/dev/release/news.mjs data [--dry]
+ *   node renderer/src/ext/dev/release/news.mjs preview <data> [--released] [--dry]
+ *   node renderer/src/ext/dev/release/news.mjs check <ramo base>
  *
- * `app` lê `news/<versão>.json`; `data` lê as mudanças do `manifest.json`. O que sai é um envelope:
+ * `app` lê `news/<versão>.json`; `data` lê as mudanças do `manifest.json`; `preview` conta o que já está na
+ * `main` e ainda não saiu (ADR 0069 do site). `check` roda no pull request e recusa mudança que o jogador vê sem
+ * novidade escrita. O que sai é um envelope:
  *
  *   { schema, sentAt, checksum, signature, payload }
  *
@@ -13,6 +17,7 @@
  * hash, e reenviar não duplica. O checksum não prova quem mandou; isso é a `signature`, com o segredo que
  * só o GitHub e o site têm. O contrato está na ADR 0065 do site.
  */
+import { execFileSync } from "node:child_process";
 import { createHash, createHmac } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -24,11 +29,11 @@ import { currentManifest } from "../game-data/patch/manifest.mjs";
 
 /** @typedef {{ pt: string, en: string }} Text */
 /** @typedef {{ type: string } & Text} Change */
-/** @typedef {{ id: string, kind: "app" | "data", version: string, publishedAt: string, title: Text | null, changes: Change[] }} News */
+/** @typedef {{ id: string, kind: "app" | "data", version: string, publishedAt: string, title: Text | null, changes: Change[], preview?: true }} News */
 
 export const NEWS_SCHEMA = 1;
 /** Os mesmos limites do site: errar aqui é mais fácil de ver que lá. */
-export const NEWS_LIMITS = { changes: 8, title: 80, text: 140 };
+export const NEWS_LIMITS = { changes: 20, title: 80, text: 140 };
 const TYPES = ["added", "changed", "fixed", "removed"];
 const FOLDER = path.join(path.dirname(fileURLToPath(import.meta.url)), "news");
 const NEXT = path.join(FOLDER, "next.json");
@@ -103,6 +108,55 @@ export function dataNews(
   };
 }
 
+/**
+ * O que já está na `main` e ainda não saiu, numa entrada só. Versão que nunca foi publicada entra junto:
+ * para quem lê, ela também é novidade. `null` quando não há nada a contar.
+ * @returns {News | null}
+ */
+export function previewNews(
+  /** @type {{ version: string, released: boolean, date: string }} */ {
+    version,
+    released,
+    date,
+  },
+  /** @type {any} */ current,
+  /** @type {any} */ next,
+) {
+  const files = [
+    ...(released || !current ? [] : [current]),
+    ...(next ? [next] : []),
+  ];
+  if (!files.length) return null;
+  return {
+    id: "app-next",
+    kind: "app",
+    version,
+    publishedAt: seconds(date),
+    title: files[0].title,
+    changes: files
+      .flatMap((file) => readNews(file).changes)
+      .slice(0, NEWS_LIMITS.changes),
+    preview: true,
+  };
+}
+
+/** O que o jogador vê muda nestes caminhos; teste e ferramenta de desenvolvimento, não. */
+const VISIBLE = /^(renderer\/src|main\/src|ipc)\//;
+const HIDDEN = /\.test\.ts$|^renderer\/src\/ext\/dev\//;
+const NOTHING_NEW = /^Novidade: nenhuma\s*$/im;
+
+/** O pull request muda o que o jogador vê e não conta em `news/`. */
+export function missingNews(
+  /** @type {readonly string[]} */ files,
+  /** @type {string} */ messages,
+) {
+  const told = files.some((file) =>
+    file.startsWith("renderer/src/ext/dev/release/news/"),
+  );
+  if (told || NOTHING_NEW.test(messages)) return false;
+  return files.some((file) => VISIBLE.test(file) && !HIDDEN.test(file));
+}
+
 export function seal(
   /** @type {News} */ news,
   /** @type {string} */ secret,
@@ -127,21 +181,41 @@ export function closeNews(/** @type {string} */ version) {
   return () => fs.renameSync(NEXT, path.join(FOLDER, `${version}.json`));
 }
 
+/** Recusa o pull request que esqueceu a novidade. */
+function check(/** @type {string} */ base) {
+  const git = (/** @type {string[]} */ ...args) =>
+    execFileSync("git", args, { cwd: REPO, encoding: "utf8" });
+  const files = git("diff", "--name-only", `${base}...HEAD`);
+  const messages = git("log", "--format=%B", `${base}..HEAD`);
+  if (missingNews(files.split("\n").filter(Boolean), messages))
+    throw new Error(
+      "Falta contar a novidade em renderer/src/ext/dev/release/news/next.json (pt e en). " +
+        'Se o jogador não percebe a mudança, escreva "Novidade: nenhuma" numa linha do commit.',
+    );
+  console.log("Novidades em dia.");
+}
+
+const readJson = (/** @type {string} */ file) =>
+  fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null;
+
 async function main() {
   const [kind, ...rest] = process.argv.slice(2);
   const dry = rest.includes("--dry");
   const date = rest.find((arg) => !arg.startsWith("--"));
   /** @type {News | null} */
   let news;
+  const { version } = readJson(path.join(REPO, "main/package.json"));
+  const current = readJson(path.join(FOLDER, `${version}.json`));
+  if (kind === "check") return check(date ?? "origin/main");
   if (kind === "data") news = dataNews(currentManifest());
-  else if (kind === "app") {
-    if (!date) throw new Error("Diga quando a versão foi publicada.");
-    const { version } = JSON.parse(
-      fs.readFileSync(path.join(REPO, "main/package.json"), "utf8"),
-    );
-    const file = path.join(FOLDER, `${version}.json`);
-    news = appNews(version, date, JSON.parse(fs.readFileSync(file, "utf8")));
-  } else throw new Error("Use: app <data> ou data");
+  else if (kind === "app" || kind === "preview") {
+    if (!date) throw new Error("Diga a data.");
+    const released = rest.includes("--released");
+    news =
+      kind === "app"
+        ? appNews(version, date, current)
+        : previewNews({ version, released, date }, current, readJson(NEXT));
+  } else throw new Error("Use: app, data, preview ou check");
 
   if (!news) return console.log("Nenhuma mudança escrita: nada a contar.");
   if (dry) return console.log(JSON.stringify(news, null, 2));

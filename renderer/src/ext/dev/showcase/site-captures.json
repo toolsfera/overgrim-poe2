@@ -10,33 +10,32 @@
         "src/ext/ui/pricing",
         "src/web/price-check"
       ],
-      "takenAt": "2026-12-26",
-      "print": "4996d2e6dc78bea3"
+      "takenAt": "2026-12-27",
+      "print": "47d3804d82173b7a"
     },
     "telas/build": {
       "sources": [
         "src/ext/ui/build-checker",
         "src/ext/ui/dock"
       ],
-      "takenAt": "2026-12-25",
-      "print": "495db3cff61ba6c6"
+      "takenAt": "2026-12-27",
+      "print": "02555990eb920fcc"
     },
     "telas/craft": {
       "sources": [
-        "src/ext/ui/crafting",
-        "src/ext/ui/dock",
-        "public/ext-data/crafting/mod-tiers.json"
+        "src/ext/ui/upgrade",
+        "src/ext/ui/dock"
       ],
-      "takenAt": "2026-12-25",
-      "print": "45632be7694d7756"
+      "takenAt": "2026-12-27",
+      "print": "11107b9a95ac7a8c"
     },
     "telas/search": {
       "sources": [
         "src/ext/ui/search",
         "src/ext/ui/dock"
       ],
-      "takenAt": "2026-12-25",
-      "print": "fce552708e1604f2"
+      "takenAt": "2026-12-27",
+      "print": "7c9d36046473d39f"
     },
     "telas/campaign": {
       "sources": [
@@ -46,16 +45,16 @@
         "public/ext-data/reference/areas.json",
         "public/ext-data/reference/area-sights.json"
       ],
-      "takenAt": "2026-12-25",
-      "print": "dcd16c1622aeb2cb"
+      "takenAt": "2026-12-27",
+      "print": "0a936312df36c178"
     },
     "telas/loot": {
       "sources": [
         "src/ext/ui/loot-filter",
         "src/ext/ui/dock"
       ],
-      "takenAt": "2026-12-25",
-      "print": "d6754dbba1197502"
+      "takenAt": "2026-12-27",
+      "print": "b0ca58f23271f20f"
     },
     "telas/endgame": {
       "sources": [
@@ -63,31 +62,31 @@
         "src/ext/ui/dock",
         "public/ext-data/endgame/endgame.json"
       ],
-      "takenAt": "2026-12-25",
-      "print": "2bc62d8477ae392a"
+      "takenAt": "2026-12-27",
+      "print": "45feda3a4997187d"
     },
     "mods": {
       "sources": [
         "src/ext/ui/crafting",
         "public/ext-data/crafting/mod-tiers.json"
       ],
-      "takenAt": "2026-12-25",
-      "print": "e736a5921ae3b7b8"
+      "takenAt": "2026-12-27",
+      "print": "ff3a8bfc25419d93"
     },
     "game-search": {
       "sources": [
         "src/ext/ui/search"
       ],
-      "takenAt": "2026-12-25",
-      "print": "5ce2f4d6e69a59c2"
+      "takenAt": "2026-12-27",
+      "print": "c40433a8edaf7d8f"
     },
     "campaign-now": {
       "sources": [
         "src/ext/ui/reference/CampaignNowPanel.vue",
         "public/ext-data/reference/area-sights.json"
       ],
-      "takenAt": "2026-12-25",
-      "print": "d9017b4adbac2e93"
+      "takenAt": "2026-12-27",
+      "print": "f33a75dc6d5930ed"
     },
     "price-tiers": {
       "sources": [
@@ -95,8 +94,8 @@
         "src/web/price-check",
         "public/ext-data/crafting/mod-tiers.json"
       ],
-      "takenAt": "2026-12-26",
-      "print": "c3846cceb029ff49"
+      "takenAt": "2026-12-27",
+      "print": "9a6c14248473fc4c"
     }
   }
 }

@@ -36,9 +36,14 @@ jobs:
         working-directory: ./main
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v6
         with:
           node-version: 24
+      # O que o jogador vê precisa estar contado antes do merge: vira a prévia na página de atualizações.
+      - if: github.event_name == 'pull_request'
+        run: node ../renderer/src/ext/dev/release/news.mjs check "origin/$GITHUB_BASE_REF"
       - run: npm ci
       - run: npx eslint src/ext src/server.ts src/proxy.ts src/AppTray.ts src/windowing/OverlayWindow.ts
       - run: npm run build
