@@ -39,6 +39,8 @@
         paddingTop: showDecision ? DECISION_HEIGHT : undefined,
       }"
     >
+      <!-- [ext] a mesma faixa das partes ao lado, na mesma altura -->
+      <column-title v-if="halfRem && !compact && item?.isOk()" id="sell" />
       <!-- [ext] no compacto, a faixa do item faz as vezes do título -->
       <AppTitleBar
         v-if="!compact"
@@ -130,12 +132,6 @@
           />
           <!-- [ext] sem espaço ao lado, o resto do item vira uma aba -->
           <item-view-tabs v-if="tabbed" v-model="itemTab" />
-          <column-title
-            v-if="halfRem && !compact"
-            id="sell"
-            class="px-4 pt-3"
-            style="margin-bottom: 0"
-          />
           <checked-item
             v-if="isLeagueSelected"
             v-show="!tabbed || itemTab === 'price'"

@@ -1,6 +1,6 @@
 <template>
   <section
-    v-if="notice"
+    v-if="notice && notice.kind !== 'updated'"
     class="ext-gdata"
     :data-kind="notice.kind"
     role="status"
@@ -40,12 +40,6 @@
       @click="searchGameData"
     />
     <ExtButton
-      v-else
-      variant="ghost"
-      :href="APP_CHANGES_URL"
-      :label="t('game_data.changes')"
-    />
-    <ExtButton
       variant="ghost"
       icon="close"
       icon-only
@@ -61,7 +55,7 @@ export default { name: "ExtGameDataNotice" };
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { APP_CHANGES_URL, APP_RELEASES_URL } from "@ipc/ext/brand";
+import { APP_RELEASES_URL } from "@ipc/ext/brand";
 import { Host } from "@/web/background/IPC";
 import { ExtButton, ExtIcon } from "../components";
 import { useExtI18n } from "../i18n";
@@ -75,15 +69,14 @@ import {
 } from "./game-data-store";
 
 /**
- * Faixa no alto do painel. O que pede ação tem cor e botão cheio; o que só informa fica discreto, com um
- * link para quem quiser ler.
+ * Faixa no alto do painel, só para o que pede ação. Os dados em uso e o que mudou neles ficam embaixo do
+ * logo, no menu (`MenuBrand.vue`).
  */
 const { t } = useExtI18n();
 const title = computed(() =>
   notice.value ? noticeTitle(notice.value, t) : "",
 );
 const icon = computed(() => {
-  if (notice.value?.kind === "updated") return "check";
   return notice.value?.kind === "ready" ? "refresh" : "warning";
 });
 
@@ -114,16 +107,6 @@ function restartApp() {
 .ext-gdata[data-kind="behind"],
 .ext-gdata[data-kind="app"] {
   --tone: var(--ext-verdict-caution);
-}
-/* Só informa: sem fundo nem cor de alerta. */
-.ext-gdata[data-kind="updated"] {
-  --tone: var(--ext-muted);
-  padding-block: 0;
-  background: none;
-}
-.ext-gdata[data-kind="updated"] strong {
-  color: var(--ext-muted);
-  font-weight: 400;
 }
 .ext-gdata > .ext-icon {
   flex: none;

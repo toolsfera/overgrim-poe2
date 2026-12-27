@@ -3,7 +3,7 @@
     <MapCheck v-if="isWaystone(item) && maps" :item="item" :config="maps" />
     <template v-else>
       <section class="ext-side__cell ext-side__cell--build">
-        <ColumnTitle id="build">
+        <ColumnTitle id="build" inset>
           <PobActions
             v-if="selectedBuild"
             small

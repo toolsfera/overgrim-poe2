@@ -876,7 +876,7 @@ export const pt: ExtMessages = {
           "Este endereço abre uma página do {site}, e a build não vem nele.",
         find: "Nessa página, procure o botão do Path of Building ou o de exportar a build.",
         code: "Se ele copiar um link ou um código, cole aqui.",
-        file: "Se ele baixar um arquivo .build, importe no Build Planner do jogo e escolha no campo do guia (.build).",
+        file: "Se ele baixar um arquivo .build, importe no Build Planner do jogo e escolha na aba Guia do jogo (.build).",
       },
       unknown:
         "Não reconheci isto. Cole um link do Maxroll (poe2/pob) ou do poe.ninja (poe2/pob), um código do Path of Building, ou o conteúdo de um arquivo .build.",
@@ -890,12 +890,9 @@ export const pt: ExtMessages = {
       invalid: "Cole um link completo que comece com https:// ou http://.",
     },
     name: "Verificador de build",
-    character: "Arquivo do Path of Building (opcional)",
     guide: "Guia (.build)",
     none: "Nenhum",
     pob_none: "Nenhum: não usar arquivo do PoB",
-    pob_optional:
-      "Só é usado se você escolher. Serve para ver gemas, itens e defesas; confira se é o mesmo personagem que você está jogando.",
     no_build:
       "Nenhuma build em análise. Escolha um arquivo do PoB ou cole um código para ver gemas, itens e defesas.",
     pasted_active: "Usando a build colada.",
@@ -937,35 +934,31 @@ export const pt: ExtMessages = {
     },
     start: {
       title: "Qual build você segue?",
-      paste: "Cole aqui o link da build",
-      accepts:
-        "Cole o link que o Maxroll ou o poe.ninja cria ao exportar a build, ou o código do Path of Building. O endereço da página de um guia ou personagem não serve.",
-      pick: "Escolher arquivo",
+      link: {
+        title: "Link ou código",
+        text: "Cole o link que o Maxroll ou o poe.ninja cria ao exportar a build, ou o código do Path of Building. O endereço da página de um guia ou personagem não serve.",
+        paste: "Cole aqui o link ou o código",
+      },
       pob: {
-        title: "Uso o Path of Building",
-        text: "Compara o seu personagem com o guia e mede cada troca.",
+        title: "Path of Building",
+        text: "Escolha o personagem que você salvou no Path of Building. É o jeito mais completo: compara com o guia e mede cada troca.",
         none: "Nenhuma build salva ainda. Salve no Path of Building (Ctrl+S) e ela aparece aqui: {folder}",
       },
       plan: {
-        title: "Tenho um guia do jogo (.build)",
-        text: "Avisa quando o seu nível pede gemas novas ou um respec.",
+        title: "Guia do jogo (.build)",
+        text: "Escolha o guia que você importou no Build Planner do jogo. O app avisa quando o seu nível pede gemas novas ou troca de passivas.",
         none: "Nenhum guia ainda. Importe um no Build Planner do jogo e ele aparece aqui.",
       },
       without:
         "Ainda não tem build? Preço, campanha, guias e filtro de loot funcionam sem ela.",
-      more: "Todas as opções",
-      less: "Menos opções",
     },
     change_build: "Trocar build",
-    paste_code: "Cole um link de build, código do PoB ou .build",
     load_code: "Carregar",
     refresh_hint: "Ler de novo a build salva no PoB",
     refresh: "Atualizar",
     summary: "{cls}, nível {level}",
     guide_name: "Guia: {0}",
     no_findings: "Nada a corrigir pelas regras atuais.",
-    no_pob_builds:
-      "Nenhuma build salva em {folder}. Salve a build no Path of Building (Ctrl+S) e clique em Atualizar, ou cole o código abaixo.",
     loading: "Carregando…",
     errors: {
       "folder-not-found":

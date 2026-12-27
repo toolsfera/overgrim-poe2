@@ -1,5 +1,5 @@
 <template>
-  <!-- Quem é o app: o ícone, igual em todas as skins, e o nome. -->
+  <!-- Quem é o app: o ícone, igual em todas as skins, o nome e a versão dos dados do jogo. -->
   <div class="ext-brand" :class="{ 'ext-brand--tall': vertical }">
     <img class="ext-brand__logo" src="/images/ext/app-icon.webp" alt="" />
     <div>
@@ -7,13 +7,45 @@
       <span>Path of Exile 2</span>
       <span v-if="vertical">Overlay by Toolsfera</span>
     </div>
+    <div v-if="vertical && data" class="ext-brand__data">
+      <span
+        :class="{ 'ext-brand__old': staleGameData }"
+        :title="
+          staleGameData
+            ? t('game_data.stale', [staleGameData.game, staleGameData.data])
+            : undefined
+        "
+        >{{ t("game_data.stale_short", [data]) }}</span
+      >
+      <a
+        class="ext-link"
+        :class="{ 'ext-brand__new': fresh }"
+        :href="APP_CHANGES_URL"
+        target="_blank"
+        rel="noopener"
+        @click="fresh && dismissNotice()"
+        >{{ t("game_data.changes") }}</a
+      >
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { APP_NAME } from "@ipc/ext/brand";
+import { computed } from "vue";
+import { APP_CHANGES_URL, APP_NAME } from "@ipc/ext/brand";
+import {
+  currentNotice,
+  dismissNotice,
+  gameData,
+  staleGameData,
+} from "../game-data/game-data-store";
+import { useExtI18n } from "../i18n";
 
 defineProps<{ vertical?: boolean }>();
+const { t } = useExtI18n();
+const data = computed(() => gameData.value?.using.game);
+/** Os dados trocaram desde a última vez: o link chama atenção até a pessoa abrir. */
+const fresh = computed(() => currentNotice.value?.kind === "updated");
 </script>
 
 <style scoped>
@@ -41,6 +73,21 @@ defineProps<{ vertical?: boolean }>();
 .ext-brand--tall .ext-brand__logo {
   width: 4rem;
   height: 4rem;
+}
+.ext-brand__data {
+  width: 100%;
+  margin-top: var(--ext-space-1);
+  padding-top: var(--ext-space-2);
+  border-top: 1px solid var(--ext-line);
+}
+.ext-brand__data span {
+  color: var(--ext-ink);
+}
+.ext-brand__data .ext-brand__old {
+  color: var(--ext-verdict-caution);
+}
+.ext-brand__new {
+  font-weight: 600;
 }
 .ext-brand__name,
 .ext-brand span {
