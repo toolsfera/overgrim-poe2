@@ -307,5 +307,7 @@ ajuda para organizar o baú e um tour na primeira abertura.
 - The addon language (English or Portuguese) is now separate from the game language, which is read from the game's own
   settings. Item, gem and area names follow the game; explanations follow the addon.
 - Own identity and installer next to Exiled Exchange 2 (separate settings).
+- Talk to us: send a bug, a suggestion or praise from the menu or the About page, without an account. The window
+  shows everything that goes, nothing leaves before you click Send, and you get a code for your report.
 - Addon settings page with theme, about page with every data source.
 - Portuguese and English interface.

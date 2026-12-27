@@ -7,10 +7,11 @@ export const FEEDBACK_ROUTE = "/ext-api/feedback";
 export const CLIENT_ERROR_ROUTE = "/ext-api/client-error";
 
 /**
- * Para onde vai. `null` = o site ainda não recebe: o botão só aparece no modo dev. Ponha o endereço
+ * Para onde vai. `null` desliga o envio, e o botão só aparece no modo dev. Ponha o endereço
  * final, sem redirecionamento: um POST redirecionado perde o conteúdo.
  */
-export const FEEDBACK_URL: string | null = null;
+export const FEEDBACK_URL: string | null =
+  "https://toolsfera.com/overgrim/poe2/api/project/feedback";
 
 export const FEEDBACK_KINDS = ["bug", "idea", "praise"] as const;
 export type FeedbackKind = (typeof FEEDBACK_KINDS)[number];
