@@ -5,6 +5,10 @@ All notable changes to Overgrim. The base app changes are in the
 
 ## Unreleased
 
+- Explain Windows folder blocks when saving the loot filter, with a way to copy it manually.
+- Open the matching AI setting directly from loot-filter warnings.
+- Keep the First Steps checklist clear of floating widgets.
+
 ## 0.1.0
 
 First public version, built on Exiled Exchange 2 1.0.104.

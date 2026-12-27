@@ -1,0 +1,23 @@
+{
+  "title": {
+    "pt": "Correções no filtro e nos Primeiros Passos",
+    "en": "Loot filter and First Steps fixes"
+  },
+  "changes": [
+    {
+      "type": "fixed",
+      "pt": "O filtro explica quando o Windows bloqueia a gravação e permite copiar o conteúdo.",
+      "en": "The loot filter explains Windows folder blocks and lets you copy the filter."
+    },
+    {
+      "type": "fixed",
+      "pt": "Avisos de IA no filtro abrem a opção que precisa de ajuste.",
+      "en": "AI warnings in the loot filter open the matching setting."
+    },
+    {
+      "type": "fixed",
+      "pt": "Primeiros Passos libera espaço para as janelas do overlay.",
+      "en": "First Steps stays clear of floating overlay widgets."
+    }
+  ]
+}
