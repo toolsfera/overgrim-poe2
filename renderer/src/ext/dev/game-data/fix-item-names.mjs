@@ -1,7 +1,8 @@
 // @ts-check
 /**
- * Acerta os nomes de item que o jogo mudou e os dados do EE2 ainda não. Com o nome velho, o
- * Ctrl+D diz "Item desconhecido". A fonte são os arquivos do jogo publicados pelo RePoE.
+ * Acerta o que o jogo renomeou e os dados do EE2 ainda não: o nome do item em cada idioma (com o
+ * velho, o Ctrl+D diz "Item desconhecido") e o código dele no trade (com o velho, a busca de preço
+ * falha). As fontes são os arquivos do jogo publicados pelo RePoE e a lista do próprio site.
  *
  *   node src/ext/dev/game-data/fix-item-names.mjs --cache <pasta>            corrige
  *   node src/ext/dev/game-data/fix-item-names.mjs --cache <pasta> --check    só lista
@@ -17,8 +18,10 @@ const DATA = path.resolve(
   "../../../../public/data",
 );
 const SOURCE = "https://repoe-fork.github.io/poe2";
+const TRADE = "https://www.pathofexile.com/api/trade2/data/static";
 /** Pasta do EE2 → pasta do RePoE. */
 const LANGUAGES = {
+  "en": "",
   "pt": "Portuguese",
   "de": "German",
   "es": "Spanish",
@@ -49,7 +52,27 @@ async function bases(/** @type {string} */ folder) {
   return JSON.parse(fs.readFileSync(file, "utf8"));
 }
 
+/** Nome em inglês → código, dos itens que o site troca por quantidade. */
+async function tradeCodes() {
+  const file = path.join(String(cache), "trade-static.json");
+  if (!fs.existsSync(file)) {
+    const response = await fetch(TRADE, {
+      headers: { "User-Agent": "Mozilla/5.0" },
+    });
+    if (!response.ok) throw new Error(`${TRADE}: HTTP ${response.status}`);
+    fs.writeFileSync(file, await response.text());
+  }
+  /** @type {{ result: { entries: { id: string, text?: string }[] }[] }} */
+  const { result } = JSON.parse(fs.readFileSync(file, "utf8"));
+  const entries = result.flatMap((group) => group.entries);
+  return {
+    known: new Set(entries.map(({ id }) => id)),
+    byName: new Map(entries.map(({ id, text }) => [text, id])),
+  };
+}
+
 const english = await bases("");
+const codes = await tradeCodes();
 for (const [lang, folder] of Object.entries(LANGUAGES)) {
   const local = await bases(folder);
   /** @type {Map<string, Set<string>>} */
@@ -68,7 +91,15 @@ for (const [lang, folder] of Object.entries(LANGUAGES)) {
     .split("\n")
     .map((line) => {
       if (!line) return line;
-      const { namespace, refName, name } = JSON.parse(line);
+      const { namespace, refName, name, tradeTag } = JSON.parse(line);
+      const code = codes.byName.get(refName);
+      if (tradeTag && code && !codes.known.has(tradeTag)) {
+        changed.add(`${tradeTag} → ${code}`);
+        line = line.replace(
+          `"tradeTag": ${JSON.stringify(tradeTag)}`,
+          `"tradeTag": ${JSON.stringify(code)}`,
+        );
+      }
       const now = namespace === "ITEM" ? names.get(refName) : undefined;
       // Um nome em inglês com dois na tradução: não dá para saber qual é o desta linha.
       if (now?.size !== 1 || now.has(name)) return line;

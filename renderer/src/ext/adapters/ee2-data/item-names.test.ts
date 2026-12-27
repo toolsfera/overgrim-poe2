@@ -8,14 +8,17 @@ beforeAll(async () => {
   await init("pt");
 });
 
-/** O jogo renomeou os três na 1.0.1; com o nome velho, o Ctrl+D dizia "Item desconhecido". */
+/**
+ * O jogo renomeou os três na 1.0.1. Com o nome velho, o Ctrl+D dizia "Item desconhecido"; com o
+ * código velho, o site de trade recusava a busca.
+ */
 it.each([
-  ["Resina Sanguar", "Sanguar Resin"],
-  ["Segmento Sanguar", "Sanguar Thread"],
-  ["Óleo Sanguar", "Sanguar Oil"],
-])("reconhece %s", (name, ref) => {
+  ["Resina Sanguar", "Sanguar Resin", "sanguar-resin"],
+  ["Segmento Sanguar", "Sanguar Thread", "sanguar-thread"],
+  ["Óleo Sanguar", "Sanguar Oil", "sanguar-oil"],
+])("reconhece %s", (name, refName, tradeTag) => {
   const item = parseClipboard(
     `Classe do Item: Moedas Empilháveis\nRaridade: Moeda\n${name}\n--------\nTamanho da Pilha: 3/20\nNível de Item Máximo: 35\n--------\nAplica uma Atualização de Marca da Forja a um modificador de sua escolha\n--------\nClique com o botão direito neste item.\nShift + clique para desempilhar.\n`,
   );
-  expect(item._unsafeUnwrap().info.refName).toBe(ref);
+  expect(item._unsafeUnwrap().info).toMatchObject({ refName, tradeTag });
 });
