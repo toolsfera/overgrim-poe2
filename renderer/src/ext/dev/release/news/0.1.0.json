@@ -38,6 +38,11 @@
       "type": "added",
       "pt": "Skins para as janelas e tour na primeira abertura",
       "en": "Window skins and a tour on the first launch"
+    },
+    {
+      "type": "added",
+      "pt": "Fale com a gente: mande um bug, uma sugestão ou um elogio pelo app, sem criar conta",
+      "en": "Talk to us: send a bug, a suggestion or praise from the app, no account needed"
     }
   ]
 }
