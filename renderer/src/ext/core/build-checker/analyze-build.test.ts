@@ -7,7 +7,7 @@ const rules = parseFundamentalsRules(
   readPublicFile("ext-data/build-checker/rules.json"),
 )._unsafeUnwrap();
 const xml = readFixture("pob/synthetic-witch-lvl68.xml");
-const planJson = readFixture("build-plans/maxroll/minion-army-lich.build.json");
+const planJson = readFixture("build-plans/synthetic-minions.build.json");
 
 describe("analyzeBuild", () => {
   it("junta fundamentos e diff do guia, por prioridade", () => {

@@ -864,8 +864,12 @@ export const en = {
     source: {
       download_failed:
         "Could not download the build from this link ({detail}).",
-      guide_page:
-        "This is the guide page on {site}. Use its copy PoB button (or the Build Planner export) and paste here what it copies.",
+      guide_page: {
+        title: "This link is the guide page, and the build is not in it.",
+        find: "On the {site} page, look for the button that exports the build.",
+        code: "If it copies a link or a code, paste it here.",
+        file: "If it downloads a .build file, import it in the game's Build Planner and pick it in the guide field (.build).",
+      },
       unknown:
         "I did not recognise this. Paste a link from Maxroll (poe2/pob), pobb.in, poe.ninja, poe2db, pob.codes, Pastebin or Rentry, a PoB code, or the contents of a .build file.",
     },
@@ -926,7 +930,7 @@ export const en = {
       title: "Which build do you follow?",
       paste: "Paste the build link here",
       accepts:
-        "Works with Maxroll, pobb.in, poe.ninja, poe2db, pob.codes, Pastebin and Rentry, or a Path of Building code.",
+        "Paste the link the site makes when you export the build (Maxroll, pobb.in, poe.ninja, poe2db, pob.codes, Pastebin or Rentry) or a Path of Building code. The address of the guide page does not work.",
       pick: "Pick a file",
       pob: {
         title: "I use Path of Building",

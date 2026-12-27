@@ -13,11 +13,12 @@
           type="submit"
           variant="primary"
           :loading="busy"
-          :disabled="!modelValue"
+          :disabled="!modelValue || !!guideSite"
           :label="t('build_checker.load_code')"
         />
       </div>
-      <p>{{ t("build_checker.start.accepts") }}</p>
+      <GuidePageHelp v-if="guideSite" :site="guideSite" />
+      <p v-else>{{ t("build_checker.start.accepts") }}</p>
     </form>
     <div class="ext-bstart__ways">
       <section v-for="way in ways" :key="way.key">
@@ -62,10 +63,13 @@ import { computed } from "vue";
 import type { BuildFileEntry } from "@ipc/ext/build-files";
 import { ExtButton, ExtIcon, ExtInput, ExtSelect } from "../components";
 import { useExtI18n } from "../i18n";
+import GuidePageHelp from "./GuidePageHelp.vue";
 
 /** O Verificador sem build: colar o link é o caminho principal; os arquivos vêm depois. */
 const props = defineProps<{
   modelValue: string;
+  /** O site, quando o que foi colado é a página de um guia. */
+  guideSite: string | null;
   busy: boolean;
   pobFiles: readonly BuildFileEntry[];
   planFiles: readonly BuildFileEntry[];

@@ -2,24 +2,22 @@ import { readFixture } from "../../test-support/fixtures";
 import { gemIdFromMetadataPath, parseBuildPlan } from "./parse-build-plan";
 import { slotRecommendations } from "./slot-priorities";
 
-const MAXROLL_LICH = "build-plans/maxroll/minion-army-lich.build.json";
+const MINIONS = "build-plans/synthetic-minions.build.json";
 
 describe("parseBuildPlan", () => {
-  describe("arquivo real do Maxroll", () => {
-    const plan = parseBuildPlan(readFixture(MAXROLL_LICH))._unsafeUnwrap();
+  describe("guia completo", () => {
+    const plan = parseBuildPlan(readFixture(MINIONS))._unsafeUnwrap();
 
     it("lê os dados gerais do guia", () => {
-      expect(plan.name).toBe(
-        "Minion Army Lich Leveling and Endgame - Campaign",
-      );
-      expect(plan.author).toBe("helmbreaker");
-      expect(plan.link).toBe("https://maxroll.gg/poe2/planner/56dw80q4");
+      expect(plan.name).toBe("Guia de exemplo: lacaios");
+      expect(plan.author).toBe("Overgrim");
+      expect(plan.link).toBe("https://example.com/guia-de-exemplo");
       expect(plan.ascendancyId).toBe("Witch3");
       expect(plan.descriptionText).toContain("<rgb(27, 162, 155)>{Unearth}");
     });
 
     it("mantém as passivas na ordem de alocação, com a faixa de nível", () => {
-      expect(plan.passives).toHaveLength(106);
+      expect(plan.passives).toHaveLength(7);
       expect(plan.passives[0]).toMatchObject({
         nodeId: "spells18",
         levels: { min: 1, max: 100 },
@@ -38,7 +36,7 @@ describe("parseBuildPlan", () => {
       expect(all.every((g) => !g.gemId.includes("/"))).toBe(true);
       expect(
         plan.gems.filter((g) => g.gemId === "SkillGemUnearth"),
-      ).toHaveLength(6);
+      ).toHaveLength(3);
     });
 
     it("lê os supports de cada gema", () => {
@@ -71,7 +69,7 @@ describe("parseBuildPlan", () => {
   });
 
   it("preserva a única do peito mesmo em um guia sem notas para o slot", () => {
-    const plan = parseBuildPlan(readFixture(MAXROLL_LICH))._unsafeUnwrap();
+    const plan = parseBuildPlan(readFixture(MINIONS))._unsafeUnwrap();
     const body = plan.slots.find(
       (slot) => slot.uniqueName === "Enfolding Dawn",
     )!;

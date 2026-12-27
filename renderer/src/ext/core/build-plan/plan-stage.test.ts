@@ -3,7 +3,7 @@ import { parseBuildPlan } from "./parse-build-plan";
 import { planStageForLevel, upcomingRespecs } from "./plan-stage";
 
 const plan = parseBuildPlan(
-  readFixture("build-plans/maxroll/minion-army-lich.build.json"),
+  readFixture("build-plans/synthetic-minions.build.json"),
 )._unsafeUnwrap();
 
 describe("planStageForLevel", () => {

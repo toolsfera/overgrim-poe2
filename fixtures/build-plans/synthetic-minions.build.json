@@ -1,0 +1,196 @@
+{
+  "name": "Guia de exemplo: lacaios",
+  "author": "Overgrim",
+  "link": "https://example.com/guia-de-exemplo",
+  "description": "<s>{Escrito para os testes. Começa com <rgb(27, 162, 155)>{Unearth} e troca de gemas no nível 9.}",
+  "ascendancy": "Witch3",
+  "passives": [
+    {
+      "id": "spells18",
+      "level_interval": [1, 100],
+      "additional_text": "<b>{Passo 1}"
+    },
+    {
+      "id": "slowed_enemies6",
+      "level_interval": [1, 44],
+      "additional_text": "<b>{Passo 2}"
+    },
+    {
+      "id": "slowed_enemies8",
+      "level_interval": [1, 44],
+      "additional_text": "<b>{Passo 3}"
+    },
+    {
+      "id": "slowed_enemies10",
+      "level_interval": [1, 44],
+      "additional_text": "<b>{Passo 4}"
+    },
+    {
+      "id": "minion_reservation2___",
+      "level_interval": [45, 100],
+      "additional_text": "<b>{Passo 5}"
+    },
+    {
+      "id": "minion_reservation8",
+      "level_interval": [45, 100],
+      "additional_text": "<b>{Passo 6}"
+    },
+    {
+      "id": "energy_shield38",
+      "level_interval": [45, 100],
+      "additional_text": "<b>{Passo 7}"
+    }
+  ],
+  "skills": [
+    {
+      "id": "Metadata/Items/Gem/SkillGemUnearth",
+      "level_interval": [1, 8]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemVolcano",
+      "level_interval": [1, 8],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemOverabundance",
+          "level_interval": [1, 8]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemFireInfusion",
+          "level_interval": [1, 8]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemUnearth",
+      "level_interval": [9, 14]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemVolcano",
+      "level_interval": [9, 14],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemArcaneSurge",
+          "level_interval": [9, 14]
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemOverabundance",
+          "level_interval": [9, 14]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemRagingSpirits",
+      "level_interval": [9, 14],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemLastGasp",
+          "level_interval": [9, 14]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemUnearth",
+      "level_interval": [15, 100],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemBrutalityTwo",
+          "level_interval": [15, 100]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemPainOffering",
+      "level_interval": [15, 100],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemMeatShieldTwo",
+          "level_interval": [15, 100]
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
+      "level_interval": [40, 100],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemMuster",
+          "level_interval": [40, 100]
+        }
+      ]
+    }
+  ],
+  "inventory_slots": [
+    {
+      "inventory_id": "Helm1",
+      "slot_x": 0,
+      "slot_y": 0,
+      "level_interval": [1, 100],
+      "additional_text": "Twig Circlet\r\n\r\n<b>{<m>{Stat Priority}}\r\n-------------------\r\n<s>{1. # to Level of all Minion Skills\r\n2. Pseudo +#% total Resistance\r\n3. # to maximum Life\r\n4. # to maximum Energy Shield (local)\r\n5. #% increased Energy Shield (local)\r\n6. # to Intelligence}"
+    },
+    {
+      "inventory_id": "BodyArmour1",
+      "slot_x": 0,
+      "slot_y": 0,
+      "unique_name": "Enfolding Dawn",
+      "level_interval": [1, 100],
+      "additional_text": "Pilgrim Vestments\r\n\r\n<b>{<m>{Stat Priority}}\r\n-------------------\r\n<s>{1. # to Spirit\r\n2. # to maximum Life}"
+    },
+    {
+      "inventory_id": "Boots1",
+      "slot_x": 0,
+      "slot_y": 0,
+      "unique_name": "Bones of Ullr",
+      "level_interval": [1, 100],
+      "additional_text": "<rgb(162, 207, 251)>{<b>{<m>{Lattice Sandals (Int Base)}}}\r\n\r\n<b>{<m>{Stat Priority}}\r\n-------------------\r\n<s>{1. (20-30)% increased Movement Speed}"
+    },
+    {
+      "inventory_id": "Ring1",
+      "slot_x": 0,
+      "slot_y": 0,
+      "level_interval": [1, 100],
+      "additional_text": "Ruby Ring\r\n\r\n<b>{<m>{Stat Priority}}\r\n-------------------\r\n<s>{1. #% to Fire Resistance\r\n2. # to maximum Life}"
+    },
+    {
+      "inventory_id": "Weapon2",
+      "slot_x": 0,
+      "slot_y": 0,
+      "level_interval": [1, 100],
+      "additional_text": "Rattling Sceptre\r\n\r\n<b>{<m>{Stat Priority}}\r\n-------------------\r\n<s>{1. # to Spirit}"
+    },
+    {
+      "inventory_id": "Offhand2",
+      "slot_x": 0,
+      "slot_y": 0,
+      "level_interval": [1, 100],
+      "additional_text": "Emblem Crest Shield (Str/Int Base)\r\n\r\n<b>{<m>{Stat Priority}}\r\n-------------------\r\n<s>{1. # to maximum Life}"
+    },
+    {
+      "inventory_id": "Flask1",
+      "slot_x": 0,
+      "slot_y": 0,
+      "level_interval": [1, 100],
+      "additional_text": "Grand Life Flask"
+    },
+    {
+      "inventory_id": "Trinket1",
+      "slot_x": 2,
+      "slot_y": 0,
+      "level_interval": [1, 100],
+      "additional_text": "Staunching Charm"
+    },
+    {
+      "inventory_id": "Trinket1",
+      "slot_x": 3,
+      "slot_y": 0,
+      "level_interval": [1, 100],
+      "additional_text": "Thawing Charm"
+    },
+    {
+      "inventory_id": "Trinket1",
+      "slot_x": 4,
+      "slot_y": 0,
+      "level_interval": [1, 100],
+      "additional_text": "Antidote Charm"
+    }
+  ]
+}

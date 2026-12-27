@@ -65,7 +65,7 @@ import {
 } from "../core/build-checker/analyze-build";
 import { loadBuildCheckerRules } from "../adapters/ext-data/load-build-checker-rules";
 import pobXml from "../../../../fixtures/pob/synthetic-witch-lvl68.xml?raw";
-import planJson from "../../../../fixtures/build-plans/maxroll/minion-army-lich.build.json?raw";
+import planJson from "../../../../fixtures/build-plans/synthetic-minions.build.json?raw";
 
 const buildAnalysis = ref<BuildAnalysis | null>(null);
 const buildError = ref("…");

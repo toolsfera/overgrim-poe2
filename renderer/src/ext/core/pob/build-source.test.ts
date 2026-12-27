@@ -5,8 +5,8 @@ import { detectBuildSource } from "./build-source";
 describe("detectBuildSource", () => {
   it.each([
     [
-      "https://maxroll.gg/poe2/pob/56dw80q4",
-      "maxroll.gg/poe2/api/pob/56dw80q4",
+      "https://maxroll.gg/poe2/pob/abcd1234",
+      "maxroll.gg/poe2/api/pob/abcd1234",
     ],
     ["https://pobb.in/Ab-_12", "pobb.in/pob/Ab-_12"],
     ["https://poe.ninja/poe2/pob/1a2b", "poe.ninja/poe2/pob/raw/1a2b"],
