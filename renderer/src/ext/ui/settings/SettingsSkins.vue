@@ -34,12 +34,6 @@
             <span class="ext-skins__card-name">
               {{ t(`settings.skins.items.${skin.id}.name`) }}
             </span>
-            <span
-              v-if="addon.appearance.skin === skin.id"
-              class="ext-skins__badge"
-            >
-              {{ t("settings.skins.active_badge") }}
-            </span>
             <img
               class="ext-skins__card-meme"
               :src="skinMemeUrl(skin.id, 'perfect')"
@@ -49,6 +43,12 @@
           <span class="ext-skins__card-tag">
             {{ t(`settings.skins.items.${skin.id}.tagline`) }}
           </span>
+          <ExtIcon
+            v-if="addon.appearance.skin === skin.id"
+            name="check"
+            class="ext-skins__badge"
+            :title="t('settings.skins.active_badge')"
+          />
           <span class="ext-skins__swatches" aria-hidden="true">
             <span
               v-for="color in swatchesOf(skin)"
@@ -264,7 +264,13 @@ import {
 } from "../../adapters/ee2-config/addon-settings";
 import { useExtI18n } from "../i18n";
 import { originalOf } from "./unsaved/unsaved-store";
-import { ExtFrame, ExtSection, ExtSlot, ExtSwitch } from "../components";
+import {
+  ExtFrame,
+  ExtIcon,
+  ExtSection,
+  ExtSlot,
+  ExtSwitch,
+} from "../components";
 import PiecesSection from "./PiecesSection.vue";
 import SkinSample from "./SkinSample.vue";
 
@@ -541,15 +547,13 @@ function appearanceChanged(key: keyof AppearanceSettings): boolean {
   color: var(--ext-gold);
   line-height: 1.15;
 }
+/* No canto de baixo, na linha das cores: o nome fica com a largura toda. */
 .ext-skins__badge {
-  flex: none;
-  padding: 0 0.3rem;
-  font-size: var(--ext-text-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  background: var(--ext-gold);
-  color: var(--ext-bg);
-  border-radius: 2px;
+  position: absolute;
+  right: var(--ext-space-2);
+  bottom: var(--ext-space-2);
+  color: var(--ext-gold);
+  font-size: 1rem;
 }
 .ext-skins__card-tag {
   font-size: var(--ext-text-xs);
