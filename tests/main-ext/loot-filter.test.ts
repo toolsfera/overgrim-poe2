@@ -152,7 +152,7 @@ describe("gravação do filtro", () => {
   });
 
   // Acesso controlado a pastas: a pasta existe, mas o Windows nega o arquivo (Node vê ENOENT).
-  it.each(["ENOENT", "EPERM", "EACCES"])(
+  it.each(["ENOENT", "EPERM", "EACCES", "EBADF"])(
     "%s com a pasta existindo vira `blocked`",
     async (code) => {
       const denied = () =>
