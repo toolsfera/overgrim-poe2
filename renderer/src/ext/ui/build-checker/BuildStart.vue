@@ -18,6 +18,9 @@
         />
       </div>
       <GuidePageHelp v-if="guideSite" :site="guideSite" />
+      <p v-else-if="codeError" class="ext-bstart__error" role="alert">
+        {{ codeError }}
+      </p>
       <p v-else>{{ t("build_checker.start.accepts") }}</p>
     </form>
     <div class="ext-bstart__ways">
@@ -68,8 +71,10 @@ import GuidePageHelp from "./GuidePageHelp.vue";
 /** O Verificador sem build: colar o link é o caminho principal; os arquivos vêm depois. */
 const props = defineProps<{
   modelValue: string;
-  /** O site, quando o que foi colado é a página de um guia. */
+  /** O site, quando o que foi colado é a página de um guia ou personagem. */
   guideSite: string | null;
+  /** Por que o que foi colado não carregou. */
+  codeError: string;
   busy: boolean;
   pobFiles: readonly BuildFileEntry[];
   planFiles: readonly BuildFileEntry[];
@@ -166,6 +171,9 @@ const ways = computed(
 .ext-bstart .ext-bstart__none {
   color: var(--ext-ink);
   overflow-wrap: anywhere;
+}
+.ext-bstart .ext-bstart__error {
+  color: var(--ext-verdict-skip);
 }
 .ext-bstart footer {
   display: flex;

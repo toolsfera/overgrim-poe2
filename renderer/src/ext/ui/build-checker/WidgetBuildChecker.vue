@@ -58,6 +58,7 @@
           :busy="busy"
           :pob-files="pobFiles"
           :guide-site="guideSite"
+          :code-error="codeError"
           :plan-files="planFiles"
           :pob-file="config.pobFile"
           :plan-file="config.planFile"
@@ -119,6 +120,9 @@
             />
           </form>
           <GuidePageHelp v-if="guideSite" :site="guideSite" />
+          <p v-else-if="codeError" class="ext-bc__error" role="alert">
+            {{ codeError }}
+          </p>
           <p v-if="pastedXml || pastedPlan" class="ext-bc__pasted">
             <span>{{ t("build_checker.pasted_active") }}</span>
             <ExtButton
@@ -744,9 +748,7 @@ export default defineComponent({
     async function usePobCode(text: string): Promise<boolean> {
       const decoded = await decodePobCode(text);
       if (decoded.isErr()) {
-        errors.value = [
-          t("build_checker.errors.parse", { detail: decoded.error }),
-        ];
+        errors.value = [t("build_checker.source.bad_code")];
         return false;
       }
       pastedXml.value = decoded.value;
@@ -759,14 +761,22 @@ export default defineComponent({
       busy.value = false;
       if (downloaded.isErr()) {
         errors.value = [
-          t("build_checker.source.download_failed", {
-            detail: downloaded.error,
-          }),
+          /^HTTP 4(?:00|04|10)$/.test(downloaded.error)
+            ? t("build_checker.source.not_found")
+            : t("build_checker.source.download_failed", {
+                detail: downloaded.error,
+              }),
         ];
         return false;
       }
       return await usePobCode(downloaded.value);
     }
+
+    /** O motivo fica junto do campo e some quando a pessoa muda o texto. */
+    const codeError = ref("");
+    watch(code, () => {
+      codeError.value = "";
+    });
 
     /** Página de guia não traz a build: a ajuda aparece ao colar, sem esperar o clique. */
     const guideSite = computed(() => {
@@ -778,11 +788,12 @@ export default defineComponent({
     async function loadCode() {
       const source = detectBuildSource(code.value);
       errors.value = [];
+      codeError.value = "";
       switch (source.kind) {
         case "guide-page":
           return;
         case "unknown":
-          errors.value = [t("build_checker.source.unknown")];
+          codeError.value = t("build_checker.source.unknown");
           return;
         case "plan":
           pastedPlan.value = source.json;
@@ -792,11 +803,17 @@ export default defineComponent({
           props.config.pobLink = null;
           break;
         case "code":
-          if (!(await usePobCode(source.code))) return;
+          if (!(await usePobCode(source.code))) {
+            [codeError.value, errors.value] = [errors.value.join(" "), []];
+            return;
+          }
           props.config.pobLink = null;
           break;
         case "link":
-          if (!(await loadLink(source.url))) return;
+          if (!(await loadLink(source.url))) {
+            [codeError.value, errors.value] = [errors.value.join(" "), []];
+            return;
+          }
           props.config.pobLink = source.url;
           break;
       }
@@ -923,6 +940,7 @@ export default defineComponent({
       aiContext,
       errors,
       guideSite,
+      codeError,
       busy,
       slow,
       code,

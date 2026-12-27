@@ -867,9 +867,14 @@ export const pt: ExtMessages = {
     },
     source: {
       download_failed: "Não consegui baixar a build deste link ({detail}).",
+      bad_code:
+        "Este código do Path of Building está incompleto ou não é uma build. Copie de novo.",
+      not_found:
+        "Este link não tem mais uma build, ou foi copiado pela metade. Copie de novo no site.",
       guide_page: {
-        title: "Este link é da página do guia, e a build não vem nele.",
-        find: "Na página do {site}, procure o botão que exporta a build.",
+        title:
+          "Este endereço abre uma página do {site}, e a build não vem nele.",
+        find: "Nessa página, procure o botão do Path of Building ou o de exportar a build.",
         code: "Se ele copiar um link ou um código, cole aqui.",
         file: "Se ele baixar um arquivo .build, importe no Build Planner do jogo e escolha no campo do guia (.build).",
       },
@@ -934,7 +939,7 @@ export const pt: ExtMessages = {
       title: "Qual build você segue?",
       paste: "Cole aqui o link da build",
       accepts:
-        "Cole o link que o site cria ao exportar a build (Maxroll, pobb.in, poe.ninja, poe2db, pob.codes, Pastebin ou Rentry) ou o código do Path of Building. O endereço da página do guia não serve.",
+        "Cole o link que o site cria ao exportar a build (Maxroll, pobb.in, poe.ninja, poe2db, pob.codes, Pastebin ou Rentry) ou o código do Path of Building. O endereço da página de um guia ou personagem não serve.",
       pick: "Escolher arquivo",
       pob: {
         title: "Uso o Path of Building",
