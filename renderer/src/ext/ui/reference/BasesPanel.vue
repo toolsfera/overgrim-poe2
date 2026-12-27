@@ -127,14 +127,21 @@
       <p v-if="!rows.length" class="ext-bases__muted">
         {{ t("guides.no_results", [query.trim()]) }}
       </p>
-      <div v-else class="ext-bases__layout">
+      <div
+        v-else
+        class="ext-bases__layout"
+        :class="{ 'ext-bases__layout--many': headers.length > 6 }"
+      >
         <table class="ext-table ext-bases__table">
           <thead>
             <tr>
               <th
                 v-for="col in headers"
                 :key="col.key"
-                :class="{ 'ext-table__num': col.numeric }"
+                :class="{
+                  'ext-table__num': col.numeric,
+                  'ext-bases__implicit-head': col.key === 'implicit',
+                }"
                 :aria-sort="ariaSort(col.key)"
               >
                 <button
@@ -1128,10 +1135,22 @@ export default defineComponent({
   flex-wrap: wrap;
   gap: var(--ext-space-2);
 }
+.ext-bases__layout--many .ext-bases__table > thead th {
+  vertical-align: bottom;
+  white-space: normal;
+}
+.ext-bases__layout--many .ext-bases__arrow:empty {
+  display: none;
+}
 /* Com espaço, a ficha fica ao lado e acompanha a rolagem. */
-@container (min-width: 64rem) {
+@container (min-width: 72rem) {
   .ext-bases__layout {
-    grid-template-columns: minmax(0, 1fr) 24rem;
+    grid-template-columns: minmax(0, 1fr) 20rem;
+  }
+  /* Tabela com muitas colunas: o implícito fica só na ficha, senão ela passa por baixo dela. */
+  .ext-bases__layout--many
+    :is(.ext-bases__implicit, .ext-bases__implicit-head) {
+    display: none;
   }
   .ext-bases__detail {
     position: sticky;
