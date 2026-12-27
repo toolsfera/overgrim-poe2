@@ -51,6 +51,10 @@ const BASE_CLASS: Readonly<Record<string, string>> = {
   "Amazon": "Huntress",
   "Spirit Walker": "Huntress",
   "Ritualist": "Huntress",
+  "Master at Arms": "Duelist",
+  "Knight": "Duelist",
+  "Assassin": "Shadow",
+  "Infiltrator": "Shadow",
   "Titan": "Warrior",
   "Warbringer": "Warrior",
   "Smith of Kitava": "Warrior",
@@ -71,6 +75,10 @@ const BASE_CLASS: Readonly<Record<string, string>> = {
   "Acolyte of Chayula": "Monk",
 };
 
+/** A classe de quem o log chama pela classe ou pela ascendência; nada para um nome novo. */
+export const baseClassOf = (name: string): string | undefined =>
+  BASE_CLASS[name] ?? Object.values(BASE_CLASS).find((base) => base === name);
+
 /**
  * O guia (`Witch3`) é da classe de quem está em jogo? Só diz que não quando conhece as duas:
  * uma ascendência nova não pode calar os avisos.
@@ -81,9 +89,6 @@ export function guideFitsLive(
 ): boolean {
   const guideClass = /^[A-Za-z]+/.exec(ascendancyId ?? "")?.[0];
   if (!guideClass || !live) return true;
-  const classes = Object.values(BASE_CLASS);
-  const liveClass =
-    BASE_CLASS[live.className] ??
-    classes.find((name) => name === live.className);
+  const liveClass = baseClassOf(live.className);
   return !liveClass || liveClass === guideClass;
 }

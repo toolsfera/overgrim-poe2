@@ -213,6 +213,7 @@
       <XpThin :level="42" known :area="46" show-exp />
       <XpThin :level="42" known :area="42" show-exp :editable="false" />
       <XpThin :level="1" :known="false" :area="0" show-exp :editable="false" />
+      <SightCard v-if="shownChips[0]" :chip="shownChips[0]" :at="cardAt" />
     </div>
 
     <!-- Janela de configurações: moldura no estilo do EE2, página do addon real. -->
@@ -367,6 +368,8 @@ import { selectedBuild } from "../../ui/build-checker/selected-build";
 import { noteItemPlace } from "../../ui/build-checker/item-place-store";
 import ExtScrollTop from "../../ui/components/ExtScrollTop.vue";
 import XpStrip from "../../ui/leveling/XpStrip.vue";
+import SightCard from "../../ui/area/SightCard.vue";
+import { shownChips } from "../../ui/area/sight-chips";
 import XpThin from "../../ui/leveling/XpThin.vue";
 import { registry } from "@/web/overlay/widget-registry";
 import type { WidgetMenu } from "@/web/overlay/widgets";
@@ -814,6 +817,8 @@ const mapConfig = reactive<MapCheckConfig>({
   selectedStats: [],
 });
 const appConfig = reactive(defaultConfig());
+/** Cartão do primeiro lugar da área, solto à direita das faixas. */
+const cardAt = new DOMRect(620, 400, 0, 0);
 /** `settings-page-<nome>`: as páginas que vieram do EE2. */
 const SETTINGS_PAGES: Record<string, unknown> = {
   about: SettingsAbout,

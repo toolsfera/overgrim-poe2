@@ -1,0 +1,5827 @@
+{
+ "source": {
+  "from": "Medido no Path of Building Community (PoE 2), licença MIT; dados do jogo © Grinding Gear Games",
+  "pob": "0.27.0"
+ },
+ "paths": {
+  "minions": {
+   "stages": [
+    {
+     "from": 1,
+     "skills": [
+      {
+       "name": "Skeletal Sniper",
+       "supports": [
+        {
+         "name": "Fire Attunement",
+         "gain": 55
+        }
+       ]
+      },
+      {
+       "name": "Unearth",
+       "why": "damage",
+       "supports": [
+        {
+         "name": "Fire Attunement",
+         "gain": 43
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "from": 14,
+     "skills": [
+      {
+       "name": "Skeletal Arsonist",
+       "supports": [
+        {
+         "name": "Concentrated Area",
+         "gain": 31
+        },
+        {
+         "name": "Fire Attunement",
+         "gain": 27
+        }
+       ]
+      },
+      {
+       "name": "Skeletal Sniper",
+       "why": "damage",
+       "supports": [
+        {
+         "name": "Fire Attunement",
+         "gain": 52
+        },
+        {
+         "name": "Rapid Attacks I",
+         "gain": 15
+        }
+       ]
+      },
+      {
+       "name": "Pain Offering",
+       "why": "boost",
+       "supports": []
+      },
+      {
+       "name": "Raging Spirits",
+       "why": "damage",
+       "supports": [
+        {
+         "name": "Fire Attunement",
+         "gain": 29
+        },
+        {
+         "name": "Elemental Armament I",
+         "gain": 16
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "from": 31,
+     "skills": [
+      {
+       "name": "Skeletal Arsonist",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 49
+        },
+        {
+         "name": "Fire Attunement",
+         "gain": 33
+        }
+       ]
+      },
+      {
+       "name": "Skeletal Frost Mage",
+       "why": "control",
+       "supports": []
+      },
+      {
+       "name": "Pain Offering",
+       "why": "boost",
+       "supports": []
+      },
+      {
+       "name": "Skeletal Reaver",
+       "why": "damage",
+       "supports": [
+        {
+         "name": "Fire Attunement",
+         "gain": 49
+        },
+        {
+         "name": "Elemental Penetration",
+         "gain": 20
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "from": 52,
+     "skills": [
+      {
+       "name": "Skeletal Arsonist",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 49
+        },
+        {
+         "name": "Fire Attunement",
+         "gain": 33
+        },
+        {
+         "name": "Concentrated Area",
+         "gain": 30
+        }
+       ]
+      },
+      {
+       "name": "Skeletal Cleric",
+       "why": "defence",
+       "supports": []
+      },
+      {
+       "name": "Pain Offering",
+       "why": "boost",
+       "supports": []
+      },
+      {
+       "name": "Skeletal Frost Mage",
+       "why": "control",
+       "supports": []
+      }
+     ]
+    },
+    {
+     "from": 65,
+     "skills": [
+      {
+       "name": "Skeletal Arsonist",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 49
+        },
+        {
+         "name": "Feeding Frenzy II",
+         "gain": 35
+        },
+        {
+         "name": "Fire Attunement",
+         "gain": 32
+        },
+        {
+         "name": "Concentrated Area",
+         "gain": 30
+        }
+       ]
+      },
+      {
+       "name": "Skeletal Cleric",
+       "why": "defence",
+       "supports": []
+      },
+      {
+       "name": "Pain Offering",
+       "why": "boost",
+       "supports": []
+      },
+      {
+       "name": "Skeletal Frost Mage",
+       "why": "control",
+       "supports": []
+      },
+      {
+       "name": "Elemental Weakness",
+       "why": "curse",
+       "supports": []
+      }
+     ]
+    },
+    {
+     "from": 82,
+     "skills": [
+      {
+       "name": "Skeletal Arsonist",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 49
+        },
+        {
+         "name": "Feeding Frenzy II",
+         "gain": 35
+        },
+        {
+         "name": "Fire Attunement",
+         "gain": 31
+        },
+        {
+         "name": "Concentrated Area",
+         "gain": 30
+        },
+        {
+         "name": "Elemental Armament II",
+         "gain": 23
+        }
+       ]
+      },
+      {
+       "name": "Skeletal Cleric",
+       "why": "defence",
+       "supports": []
+      },
+      {
+       "name": "Pain Offering",
+       "why": "boost",
+       "supports": []
+      },
+      {
+       "name": "Skeletal Frost Mage",
+       "why": "control",
+       "supports": []
+      },
+      {
+       "name": "Elemental Weakness",
+       "why": "curse",
+       "supports": []
+      }
+     ]
+    }
+   ],
+   "ascendancies": [
+    {
+     "name": "Infernalist",
+     "className": "Witch",
+     "notable": {
+      "id": "AscendancyWitch1Notable10",
+      "stats": [
+       "Grants Skill: Summon Infernal Hound"
+      ]
+     }
+    },
+    {
+     "name": "Disciple of Varashta",
+     "className": "Sorceress",
+     "notable": {
+      "id": "AscendancySorceress3Notable9",
+      "stats": [
+       "Grants Skill: Ruzhan, the Blazing Sword"
+      ]
+     }
+    }
+   ],
+   "passives": {
+    "Ranger": [
+     {
+      "id": "companions5",
+      "points": 15,
+      "stats": [
+       "30% increased Presence Area of Effect",
+       "Minions have 15% increased Area of Effect"
+      ]
+     },
+     {
+      "id": "minion_defence9",
+      "points": 21,
+      "stats": [
+       "Minions Revive 15% faster",
+       "Recover 2% of maximum Life when one of your Minions is Revived"
+      ]
+     },
+     {
+      "id": "minion_defence15",
+      "points": 22,
+      "stats": [
+       "Minions have 40% increased maximum Life",
+       "Minions have 10% reduced Life Recovery rate"
+      ]
+     }
+    ],
+    "Huntress": [
+     {
+      "id": "companions5",
+      "points": 15,
+      "stats": [
+       "30% increased Presence Area of Effect",
+       "Minions have 15% increased Area of Effect"
+      ]
+     },
+     {
+      "id": "minion_defence9",
+      "points": 21,
+      "stats": [
+       "Minions Revive 15% faster",
+       "Recover 2% of maximum Life when one of your Minions is Revived"
+      ]
+     },
+     {
+      "id": "minion_defence15",
+      "points": 22,
+      "stats": [
+       "Minions have 40% increased maximum Life",
+       "Minions have 10% reduced Life Recovery rate"
+      ]
+     }
+    ],
+    "Warrior": [
+     {
+      "id": "minion_offence13",
+      "points": 14,
+      "stats": [
+       "Minions deal 15% increased Damage",
+       "Minions gain 20% increased Movement Speed if they have dealt a Critical Hit Recently"
+      ]
+     },
+     {
+      "id": "minion_attack5",
+      "points": 15,
+      "stats": [
+       "Every five Rage also grants you 2% increased Minion Attack Speed",
+       "Every Rage also grants you 1% increased Minion Damage"
+      ]
+     },
+     {
+      "id": "minion_offence59",
+      "points": 17,
+      "stats": [
+       "3% increased Movement Speed",
+       "15% increased Attack Damage",
+       "Minions have 10% increased Movement Speed"
+      ]
+     },
+     {
+      "id": "companions50",
+      "points": 20,
+      "stats": [
+       "Minions have 15% increased maximum Life",
+       "5% increased Life and Mana Regeneration Rate for each Minion in your Presence, up to a maximum of 40%"
+      ]
+     },
+     {
+      "id": "minion_defence21",
+      "points": 20,
+      "stats": [
+       "Minions have +20% to all Elemental Resistances",
+       "Minions have +5% to all Maximum Elemental Resistances"
+      ]
+     },
+     {
+      "id": "minion_defence22_",
+      "points": 20,
+      "stats": [
+       "Minions gain 15% of their maximum Life as Extra maximum Energy Shield",
+       "4% of Maximum Life Converted to Energy Shield"
+      ]
+     }
+    ],
+    "Duelist": [
+     {
+      "id": "companions5",
+      "points": 19,
+      "stats": [
+       "30% increased Presence Area of Effect",
+       "Minions have 15% increased Area of Effect"
+      ]
+     },
+     {
+      "id": "minion_attack5",
+      "points": 22,
+      "stats": [
+       "Every five Rage also grants you 2% increased Minion Attack Speed",
+       "Every Rage also grants you 1% increased Minion Damage"
+      ]
+     },
+     {
+      "id": "minion_offence13",
+      "points": 22,
+      "stats": [
+       "Minions deal 15% increased Damage",
+       "Minions gain 20% increased Movement Speed if they have dealt a Critical Hit Recently"
+      ]
+     }
+    ],
+    "Mercenary": [
+     {
+      "id": "companions5",
+      "points": 19,
+      "stats": [
+       "30% increased Presence Area of Effect",
+       "Minions have 15% increased Area of Effect"
+      ]
+     },
+     {
+      "id": "minion_attack5",
+      "points": 22,
+      "stats": [
+       "Every five Rage also grants you 2% increased Minion Attack Speed",
+       "Every Rage also grants you 1% increased Minion Damage"
+      ]
+     },
+     {
+      "id": "minion_offence13",
+      "points": 22,
+      "stats": [
+       "Minions deal 15% increased Damage",
+       "Minions gain 20% increased Movement Speed if they have dealt a Critical Hit Recently"
+      ]
+     }
+    ],
+    "Druid": [
+     {
+      "id": "minion_offence13",
+      "points": 8,
+      "stats": [
+       "Minions deal 15% increased Damage",
+       "Minions gain 20% increased Movement Speed if they have dealt a Critical Hit Recently"
+      ]
+     },
+     {
+      "id": "minion_defence21",
+      "points": 13,
+      "stats": [
+       "Minions have +20% to all Elemental Resistances",
+       "Minions have +5% to all Maximum Elemental Resistances"
+      ]
+     },
+     {
+      "id": "minion_offence39",
+      "points": 13,
+      "stats": [
+       "Minions Revive 25% faster"
+      ]
+     },
+     {
+      "id": "spells59",
+      "points": 13,
+      "stats": [
+       "Minions deal 30% increased Damage if you've Hit Recently"
+      ]
+     },
+     {
+      "id": "spells60",
+      "points": 13,
+      "stats": [
+       "40% increased Spell Damage if a Minion has been killed Recently"
+      ]
+     },
+     {
+      "id": "minion_attack5",
+      "points": 15,
+      "stats": [
+       "Every five Rage also grants you 2% increased Minion Attack Speed",
+       "Every Rage also grants you 1% increased Minion Damage"
+      ]
+     }
+    ],
+    "Witch": [
+     {
+      "id": "spells59",
+      "points": 10,
+      "stats": [
+       "Minions deal 30% increased Damage if you've Hit Recently"
+      ]
+     },
+     {
+      "id": "spells60",
+      "points": 10,
+      "stats": [
+       "40% increased Spell Damage if a Minion has been killed Recently"
+      ]
+     },
+     {
+      "id": "minion_defence9",
+      "points": 11,
+      "stats": [
+       "Minions Revive 15% faster",
+       "Recover 2% of maximum Life when one of your Minions is Revived"
+      ]
+     },
+     {
+      "id": "minion_defence15",
+      "points": 12,
+      "stats": [
+       "Minions have 40% increased maximum Life",
+       "Minions have 10% reduced Life Recovery rate"
+      ]
+     },
+     {
+      "id": "minion_offence13",
+      "points": 12,
+      "stats": [
+       "Minions deal 15% increased Damage",
+       "Minions gain 20% increased Movement Speed if they have dealt a Critical Hit Recently"
+      ]
+     },
+     {
+      "id": "minion_defence21",
+      "points": 13,
+      "stats": [
+       "Minions have +20% to all Elemental Resistances",
+       "Minions have +5% to all Maximum Elemental Resistances"
+      ]
+     }
+    ],
+    "Sorceress": [
+     {
+      "id": "spells59",
+      "points": 10,
+      "stats": [
+       "Minions deal 30% increased Damage if you've Hit Recently"
+      ]
+     },
+     {
+      "id": "spells60",
+      "points": 10,
+      "stats": [
+       "40% increased Spell Damage if a Minion has been killed Recently"
+      ]
+     },
+     {
+      "id": "minion_defence9",
+      "points": 11,
+      "stats": [
+       "Minions Revive 15% faster",
+       "Recover 2% of maximum Life when one of your Minions is Revived"
+      ]
+     },
+     {
+      "id": "minion_defence15",
+      "points": 12,
+      "stats": [
+       "Minions have 40% increased maximum Life",
+       "Minions have 10% reduced Life Recovery rate"
+      ]
+     },
+     {
+      "id": "minion_offence13",
+      "points": 12,
+      "stats": [
+       "Minions deal 15% increased Damage",
+       "Minions gain 20% increased Movement Speed if they have dealt a Critical Hit Recently"
+      ]
+     },
+     {
+      "id": "minion_defence21",
+      "points": 13,
+      "stats": [
+       "Minions have +20% to all Elemental Resistances",
+       "Minions have +5% to all Maximum Elemental Resistances"
+      ]
+     }
+    ],
+    "Shadow": [
+     {
+      "id": "minion_defence9",
+      "points": 14,
+      "stats": [
+       "Minions Revive 15% faster",
+       "Recover 2% of maximum Life when one of your Minions is Revived"
+      ]
+     },
+     {
+      "id": "minion_defence15",
+      "points": 15,
+      "stats": [
+       "Minions have 40% increased maximum Life",
+       "Minions have 10% reduced Life Recovery rate"
+      ]
+     },
+     {
+      "id": "minion_offence15",
+      "points": 16,
+      "stats": [
+       "Minions deal 30% increased Physical Damage"
+      ]
+     },
+     {
+      "id": "minion_offence21_",
+      "points": 16,
+      "stats": [
+       "3% increased Movement Speed",
+       "Minions have 20% increased Movement Speed",
+       "Minions have 8% increased Attack and Cast Speed"
+      ]
+     },
+     {
+      "id": "spells59",
+      "points": 16,
+      "stats": [
+       "Minions deal 30% increased Damage if you've Hit Recently"
+      ]
+     },
+     {
+      "id": "spells60",
+      "points": 16,
+      "stats": [
+       "40% increased Spell Damage if a Minion has been killed Recently"
+      ]
+     }
+    ],
+    "Monk": [
+     {
+      "id": "minion_defence9",
+      "points": 14,
+      "stats": [
+       "Minions Revive 15% faster",
+       "Recover 2% of maximum Life when one of your Minions is Revived"
+      ]
+     },
+     {
+      "id": "minion_defence15",
+      "points": 15,
+      "stats": [
+       "Minions have 40% increased maximum Life",
+       "Minions have 10% reduced Life Recovery rate"
+      ]
+     },
+     {
+      "id": "minion_offence15",
+      "points": 16,
+      "stats": [
+       "Minions deal 30% increased Physical Damage"
+      ]
+     },
+     {
+      "id": "minion_offence21_",
+      "points": 16,
+      "stats": [
+       "3% increased Movement Speed",
+       "Minions have 20% increased Movement Speed",
+       "Minions have 8% increased Attack and Cast Speed"
+      ]
+     },
+     {
+      "id": "spells59",
+      "points": 16,
+      "stats": [
+       "Minions deal 30% increased Damage if you've Hit Recently"
+      ]
+     },
+     {
+      "id": "spells60",
+      "points": 16,
+      "stats": [
+       "40% increased Spell Damage if a Minion has been killed Recently"
+      ]
+     }
+    ]
+   }
+  },
+  "lightning": {
+   "stages": [
+    {
+     "from": 1,
+     "skills": [
+      {
+       "name": "Spark",
+       "supports": [
+        {
+         "name": "Unleash",
+         "gain": 23
+        }
+       ]
+      },
+      {
+       "name": "Frost Bomb",
+       "why": "expose",
+       "supports": []
+      }
+     ]
+    },
+    {
+     "from": 14,
+     "skills": [
+      {
+       "name": "Spark",
+       "supports": [
+        {
+         "name": "Lightning Attunement",
+         "gain": 28
+        },
+        {
+         "name": "Unleash",
+         "gain": 23
+        }
+       ]
+      },
+      {
+       "name": "Orb of Storms",
+       "why": "damage",
+       "supports": [
+        {
+         "name": "Lightning Attunement",
+         "gain": 26
+        },
+        {
+         "name": "Unleash",
+         "gain": 23
+        }
+       ]
+      },
+      {
+       "name": "Frost Bomb",
+       "why": "expose",
+       "supports": []
+      }
+     ]
+    },
+    {
+     "from": 31,
+     "skills": [
+      {
+       "name": "Spark",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 60
+        },
+        {
+         "name": "Lightning Attunement",
+         "gain": 25
+        }
+       ]
+      },
+      {
+       "name": "Orb of Storms",
+       "why": "damage",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 60
+        },
+        {
+         "name": "Lightning Attunement",
+         "gain": 26
+        }
+       ]
+      },
+      {
+       "name": "Mana Tempest",
+       "why": "boost",
+       "supports": []
+      },
+      {
+       "name": "Elemental Weakness",
+       "why": "curse",
+       "supports": []
+      }
+     ]
+    },
+    {
+     "from": 52,
+     "skills": [
+      {
+       "name": "Spark",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 60
+        },
+        {
+         "name": "Lightning Attunement",
+         "gain": 26
+        },
+        {
+         "name": "Unleash",
+         "gain": 23
+        }
+       ]
+      },
+      {
+       "name": "Lightning Conduit",
+       "why": "damage",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 60
+        },
+        {
+         "name": "Lightning Attunement",
+         "gain": 25
+        }
+       ]
+      },
+      {
+       "name": "Mana Tempest",
+       "why": "boost",
+       "supports": []
+      },
+      {
+       "name": "Elemental Weakness",
+       "why": "curse",
+       "supports": []
+      }
+     ]
+    },
+    {
+     "from": 65,
+     "skills": [
+      {
+       "name": "Spark",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 60
+        },
+        {
+         "name": "Lightning Attunement",
+         "gain": 25
+        },
+        {
+         "name": "Unleash",
+         "gain": 23
+        },
+        {
+         "name": "Deliberation",
+         "gain": 20
+        }
+       ]
+      },
+      {
+       "name": "Lightning Conduit",
+       "why": "damage",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 60
+        },
+        {
+         "name": "Lightning Attunement",
+         "gain": 25
+        }
+       ]
+      },
+      {
+       "name": "Mana Tempest",
+       "why": "boost",
+       "supports": []
+      },
+      {
+       "name": "Elemental Weakness",
+       "why": "curse",
+       "supports": []
+      }
+     ]
+    },
+    {
+     "from": 82,
+     "skills": [
+      {
+       "name": "Spark",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 60
+        },
+        {
+         "name": "Lightning Attunement",
+         "gain": 25
+        },
+        {
+         "name": "Unleash",
+         "gain": 23
+        },
+        {
+         "name": "Deliberation",
+         "gain": 20
+        },
+        {
+         "name": "Controlled Destruction",
+         "gain": 19
+        }
+       ]
+      },
+      {
+       "name": "Lightning Conduit",
+       "why": "damage",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 60
+        },
+        {
+         "name": "Lightning Attunement",
+         "gain": 25
+        }
+       ]
+      },
+      {
+       "name": "Mana Tempest",
+       "why": "boost",
+       "supports": []
+      },
+      {
+       "name": "Elemental Weakness",
+       "why": "curse",
+       "supports": []
+      }
+     ]
+    }
+   ],
+   "ascendancies": [
+    {
+     "name": "Stormweaver",
+     "className": "Sorceress",
+     "notable": {
+      "id": "AscendancySorceress1Notable6",
+      "stats": [
+       "All Damage from Hits Contributes to Shock Chance"
+      ]
+     }
+    },
+    {
+     "name": "Invoker",
+     "className": "Monk",
+     "notable": {
+      "id": "AscendancyMonk2Notable3",
+      "stats": [
+       "Gain 15% of Damage as Extra Lightning Damage",
+       "25% chance on Shocking Enemies to created Shocked Ground"
+      ]
+     }
+    }
+   ],
+   "passives": {
+    "Ranger": [
+     {
+      "id": "lightning36",
+      "points": 13,
+      "stats": [
+       "50% increased Electrocute Buildup against Shocked Enemies",
+       "50% increased Shock Chance against Electrocuted Enemies"
+      ]
+     },
+     {
+      "id": "lightning37",
+      "points": 13,
+      "stats": [
+       "Shocking Hits have a 50% chance to also Shock enemies in a 1.5 metre radius"
+      ]
+     },
+     {
+      "id": "lightning41",
+      "points": 14,
+      "stats": [
+       "Gain 5% of Damage as Extra Lightning Damage",
+       "30% increased chance to Shock"
+      ]
+     },
+     {
+      "id": "lightning_penetration29",
+      "points": 14,
+      "stats": [
+       "30% increased Electrocute Buildup",
+       "20% increased Electrocution Duration"
+      ]
+     },
+     {
+      "id": "elemental_attacks11",
+      "points": 15,
+      "stats": [
+       "50% increased Flammability Magnitude",
+       "25% increased Freeze Buildup",
+       "25% increased chance to Shock",
+       "25% increased Electrocute Buildup"
+      ]
+     },
+     {
+      "id": "shock21",
+      "points": 15,
+      "stats": [
+       "40% increased Power Charge Duration",
+       "40% increased Magnitude of Shock you inflict with Critical Hits"
+      ]
+     }
+    ],
+    "Huntress": [
+     {
+      "id": "lightning36",
+      "points": 13,
+      "stats": [
+       "50% increased Electrocute Buildup against Shocked Enemies",
+       "50% increased Shock Chance against Electrocuted Enemies"
+      ]
+     },
+     {
+      "id": "lightning37",
+      "points": 13,
+      "stats": [
+       "Shocking Hits have a 50% chance to also Shock enemies in a 1.5 metre radius"
+      ]
+     },
+     {
+      "id": "lightning41",
+      "points": 14,
+      "stats": [
+       "Gain 5% of Damage as Extra Lightning Damage",
+       "30% increased chance to Shock"
+      ]
+     },
+     {
+      "id": "lightning_penetration29",
+      "points": 14,
+      "stats": [
+       "30% increased Electrocute Buildup",
+       "20% increased Electrocution Duration"
+      ]
+     },
+     {
+      "id": "elemental_attacks11",
+      "points": 15,
+      "stats": [
+       "50% increased Flammability Magnitude",
+       "25% increased Freeze Buildup",
+       "25% increased chance to Shock",
+       "25% increased Electrocute Buildup"
+      ]
+     },
+     {
+      "id": "shock21",
+      "points": 15,
+      "stats": [
+       "40% increased Power Charge Duration",
+       "40% increased Magnitude of Shock you inflict with Critical Hits"
+      ]
+     }
+    ],
+    "Warrior": [
+     {
+      "id": "lightning31",
+      "points": 12,
+      "stats": [
+       "30% increased Damage with Hits against Shocked Enemies"
+      ]
+     },
+     {
+      "id": "totems7",
+      "points": 13,
+      "stats": [
+       "Gain 10% of Damage as Extra Lightning Damage while you have a Totem",
+       "50% reduced duration of Shock inflicted on you while you have a Totem"
+      ]
+     },
+     {
+      "id": "lightning30",
+      "points": 14,
+      "stats": [
+       "25% increased Lightning Damage",
+       "15% increased Shock Duration"
+      ]
+     },
+     {
+      "id": "armour45_",
+      "points": 19,
+      "stats": [
+       "10% increased Armour",
+       "+30% of Armour also applies to Lightning Damage",
+       "30% reduced effect of Shock on you"
+      ]
+     },
+     {
+      "id": "lightning68",
+      "points": 19,
+      "stats": [
+       "20% increased Lightning Damage",
+       "30% reduced effect of Shock on you",
+       "15% increased Magnitude of Shock you inflict"
+      ]
+     },
+     {
+      "id": "shock_mitigation12",
+      "points": 19,
+      "stats": [
+       "Gain 25% of Physical Damage as Extra Lightning Damage against Electrocuted Enemies"
+      ]
+     }
+    ],
+    "Duelist": [
+     {
+      "id": "lightning36",
+      "points": 13,
+      "stats": [
+       "50% increased Electrocute Buildup against Shocked Enemies",
+       "50% increased Shock Chance against Electrocuted Enemies"
+      ]
+     },
+     {
+      "id": "lightning37",
+      "points": 13,
+      "stats": [
+       "Shocking Hits have a 50% chance to also Shock enemies in a 1.5 metre radius"
+      ]
+     },
+     {
+      "id": "elemental_attacks11",
+      "points": 15,
+      "stats": [
+       "50% increased Flammability Magnitude",
+       "25% increased Freeze Buildup",
+       "25% increased chance to Shock",
+       "25% increased Electrocute Buildup"
+      ]
+     },
+     {
+      "id": "shock_mitigation12",
+      "points": 15,
+      "stats": [
+       "Gain 25% of Physical Damage as Extra Lightning Damage against Electrocuted Enemies"
+      ]
+     },
+     {
+      "id": "shock_mitigation8_",
+      "points": 15,
+      "stats": [
+       "Lightning Damage from Hits against enemies on Shocked Ground Contributes to Electrocution Buildup"
+      ]
+     },
+     {
+      "id": "exploiting_elemental_ailments15",
+      "points": 16,
+      "stats": [
+       "25% increased Damage with Hits against Enemies affected by Elemental Ailments",
+       "15% increased Duration of Ignite, Shock and Chill on Enemies"
+      ]
+     }
+    ],
+    "Mercenary": [
+     {
+      "id": "lightning36",
+      "points": 13,
+      "stats": [
+       "50% increased Electrocute Buildup against Shocked Enemies",
+       "50% increased Shock Chance against Electrocuted Enemies"
+      ]
+     },
+     {
+      "id": "lightning37",
+      "points": 13,
+      "stats": [
+       "Shocking Hits have a 50% chance to also Shock enemies in a 1.5 metre radius"
+      ]
+     },
+     {
+      "id": "elemental_attacks11",
+      "points": 15,
+      "stats": [
+       "50% increased Flammability Magnitude",
+       "25% increased Freeze Buildup",
+       "25% increased chance to Shock",
+       "25% increased Electrocute Buildup"
+      ]
+     },
+     {
+      "id": "shock_mitigation12",
+      "points": 15,
+      "stats": [
+       "Gain 25% of Physical Damage as Extra Lightning Damage against Electrocuted Enemies"
+      ]
+     },
+     {
+      "id": "shock_mitigation8_",
+      "points": 15,
+      "stats": [
+       "Lightning Damage from Hits against enemies on Shocked Ground Contributes to Electrocution Buildup"
+      ]
+     },
+     {
+      "id": "exploiting_elemental_ailments15",
+      "points": 16,
+      "stats": [
+       "25% increased Damage with Hits against Enemies affected by Elemental Ailments",
+       "15% increased Duration of Ignite, Shock and Chill on Enemies"
+      ]
+     }
+    ],
+    "Druid": [
+     {
+      "id": "fire32",
+      "points": 12,
+      "stats": [
+       "40% increased Flammability Magnitude",
+       "20% increased Freeze Buildup",
+       "20% increased chance to Shock"
+      ]
+     },
+     {
+      "id": "lightning31",
+      "points": 12,
+      "stats": [
+       "30% increased Damage with Hits against Shocked Enemies"
+      ]
+     },
+     {
+      "id": "totems7",
+      "points": 13,
+      "stats": [
+       "Gain 10% of Damage as Extra Lightning Damage while you have a Totem",
+       "50% reduced duration of Shock inflicted on you while you have a Totem"
+      ]
+     },
+     {
+      "id": "lightning30",
+      "points": 14,
+      "stats": [
+       "25% increased Lightning Damage",
+       "15% increased Shock Duration"
+      ]
+     },
+     {
+      "id": "energy_shield_and_armour24",
+      "points": 17,
+      "stats": [
+       "+8% of Armour also applies to Elemental Damage",
+       "10% faster start of Energy Shield Recharge",
+       "You cannot be Electrocuted",
+       "50% reduced effect of Shock on you"
+      ]
+     },
+     {
+      "id": "lightning69_",
+      "points": 18,
+      "stats": [
+       "Gain 6% of Lightning damage as Extra Cold damage",
+       "15% reduced effect of Shock on you",
+       "15% increased Magnitude of Shock you inflict"
+      ]
+     }
+    ],
+    "Witch": [
+     {
+      "id": "fire32",
+      "points": 8,
+      "stats": [
+       "40% increased Flammability Magnitude",
+       "20% increased Freeze Buildup",
+       "20% increased chance to Shock"
+      ]
+     },
+     {
+      "id": "lightning41",
+      "points": 11,
+      "stats": [
+       "Gain 5% of Damage as Extra Lightning Damage",
+       "30% increased chance to Shock"
+      ]
+     },
+     {
+      "id": "lightning45",
+      "points": 12,
+      "stats": [
+       "25% increased Mana Regeneration Rate if you have Shocked an Enemy Recently",
+       "20% increased Magnitude of Shock you inflict"
+      ]
+     },
+     {
+      "id": "lightning40",
+      "points": 13,
+      "stats": [
+       "30% increased Elemental Damage if you've Shocked an Enemy Recently"
+      ]
+     },
+     {
+      "id": "lightning69_",
+      "points": 14,
+      "stats": [
+       "Gain 6% of Lightning damage as Extra Cold damage",
+       "15% reduced effect of Shock on you",
+       "15% increased Magnitude of Shock you inflict"
+      ]
+     },
+     {
+      "id": "monkchakra24",
+      "points": 16,
+      "stats": [
+       "Gain 8% of Physical Damage as Extra Lightning Damage against Chilled Enemies",
+       "Gain 8% of Physical Damage as Extra Cold Damage against Shocked Enemies"
+      ]
+     }
+    ],
+    "Sorceress": [
+     {
+      "id": "fire32",
+      "points": 8,
+      "stats": [
+       "40% increased Flammability Magnitude",
+       "20% increased Freeze Buildup",
+       "20% increased chance to Shock"
+      ]
+     },
+     {
+      "id": "lightning41",
+      "points": 11,
+      "stats": [
+       "Gain 5% of Damage as Extra Lightning Damage",
+       "30% increased chance to Shock"
+      ]
+     },
+     {
+      "id": "lightning45",
+      "points": 12,
+      "stats": [
+       "25% increased Mana Regeneration Rate if you have Shocked an Enemy Recently",
+       "20% increased Magnitude of Shock you inflict"
+      ]
+     },
+     {
+      "id": "lightning40",
+      "points": 13,
+      "stats": [
+       "30% increased Elemental Damage if you've Shocked an Enemy Recently"
+      ]
+     },
+     {
+      "id": "lightning69_",
+      "points": 14,
+      "stats": [
+       "Gain 6% of Lightning damage as Extra Cold damage",
+       "15% reduced effect of Shock on you",
+       "15% increased Magnitude of Shock you inflict"
+      ]
+     },
+     {
+      "id": "monkchakra24",
+      "points": 16,
+      "stats": [
+       "Gain 8% of Physical Damage as Extra Lightning Damage against Chilled Enemies",
+       "Gain 8% of Physical Damage as Extra Cold Damage against Shocked Enemies"
+      ]
+     }
+    ],
+    "Shadow": [
+     {
+      "id": "lightning41",
+      "points": 7,
+      "stats": [
+       "Gain 5% of Damage as Extra Lightning Damage",
+       "30% increased chance to Shock"
+      ]
+     },
+     {
+      "id": "lightning45",
+      "points": 12,
+      "stats": [
+       "25% increased Mana Regeneration Rate if you have Shocked an Enemy Recently",
+       "20% increased Magnitude of Shock you inflict"
+      ]
+     },
+     {
+      "id": "lightning40",
+      "points": 13,
+      "stats": [
+       "30% increased Elemental Damage if you've Shocked an Enemy Recently"
+      ]
+     },
+     {
+      "id": "lightning_penetration29",
+      "points": 14,
+      "stats": [
+       "30% increased Electrocute Buildup",
+       "20% increased Electrocution Duration"
+      ]
+     },
+     {
+      "id": "fire32",
+      "points": 15,
+      "stats": [
+       "40% increased Flammability Magnitude",
+       "20% increased Freeze Buildup",
+       "20% increased chance to Shock"
+      ]
+     },
+     {
+      "id": "shadow_traps1",
+      "points": 15,
+      "stats": [
+       "Electrocute you inflict with Hazards can be Consumed an additional time",
+       "Freeze you inflict with Hazards can be Consumed an additional time",
+       "Hazards have 10% Surpassing Chance to Rearm"
+      ]
+     }
+    ],
+    "Monk": [
+     {
+      "id": "lightning41",
+      "points": 7,
+      "stats": [
+       "Gain 5% of Damage as Extra Lightning Damage",
+       "30% increased chance to Shock"
+      ]
+     },
+     {
+      "id": "lightning45",
+      "points": 12,
+      "stats": [
+       "25% increased Mana Regeneration Rate if you have Shocked an Enemy Recently",
+       "20% increased Magnitude of Shock you inflict"
+      ]
+     },
+     {
+      "id": "lightning40",
+      "points": 13,
+      "stats": [
+       "30% increased Elemental Damage if you've Shocked an Enemy Recently"
+      ]
+     },
+     {
+      "id": "lightning_penetration29",
+      "points": 14,
+      "stats": [
+       "30% increased Electrocute Buildup",
+       "20% increased Electrocution Duration"
+      ]
+     },
+     {
+      "id": "fire32",
+      "points": 15,
+      "stats": [
+       "40% increased Flammability Magnitude",
+       "20% increased Freeze Buildup",
+       "20% increased chance to Shock"
+      ]
+     },
+     {
+      "id": "shadow_traps1",
+      "points": 15,
+      "stats": [
+       "Electrocute you inflict with Hazards can be Consumed an additional time",
+       "Freeze you inflict with Hazards can be Consumed an additional time",
+       "Hazards have 10% Surpassing Chance to Rearm"
+      ]
+     }
+    ]
+   }
+  },
+  "fire": {
+   "stages": [
+    {
+     "from": 1,
+     "skills": [
+      {
+       "name": "Flame Wall",
+       "supports": [
+        {
+         "name": "Swift Affliction I",
+         "gain": 30
+        }
+       ]
+      },
+      {
+       "name": "Volcano",
+       "why": "damage",
+       "supports": [
+        {
+         "name": "Concentrated Area",
+         "gain": 28
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "from": 14,
+     "skills": [
+      {
+       "name": "Fireball",
+       "supports": [
+        {
+         "name": "Fire Attunement",
+         "gain": 25
+        },
+        {
+         "name": "Unleash",
+         "gain": 23
+        }
+       ]
+      },
+      {
+       "name": "Flame Wall",
+       "why": "boost",
+       "supports": []
+      },
+      {
+       "name": "Living Bomb",
+       "why": "damage",
+       "supports": [
+        {
+         "name": "Concentrated Area",
+         "gain": 30
+        },
+        {
+         "name": "Fire Attunement",
+         "gain": 25
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "from": 31,
+     "skills": [
+      {
+       "name": "Fireball",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 60
+        },
+        {
+         "name": "Fire Attunement",
+         "gain": 25
+        }
+       ]
+      },
+      {
+       "name": "Flame Wall",
+       "why": "boost",
+       "supports": []
+      },
+      {
+       "name": "Living Bomb",
+       "why": "damage",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 60
+        },
+        {
+         "name": "Considered Casting",
+         "gain": 35
+        }
+       ]
+      },
+      {
+       "name": "Elemental Weakness",
+       "why": "curse",
+       "supports": []
+      }
+     ]
+    },
+    {
+     "from": 52,
+     "skills": [
+      {
+       "name": "Fireball",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 60
+        },
+        {
+         "name": "Fire Attunement",
+         "gain": 25
+        },
+        {
+         "name": "Unleash",
+         "gain": 23
+        }
+       ]
+      },
+      {
+       "name": "Firestorm",
+       "why": "damage",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 59
+        },
+        {
+         "name": "Considered Casting",
+         "gain": 35
+        }
+       ]
+      },
+      {
+       "name": "Flame Wall",
+       "why": "boost",
+       "supports": []
+      },
+      {
+       "name": "Elemental Weakness",
+       "why": "curse",
+       "supports": []
+      }
+     ]
+    },
+    {
+     "from": 65,
+     "skills": [
+      {
+       "name": "Fireball",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 60
+        },
+        {
+         "name": "Fire Attunement",
+         "gain": 25
+        },
+        {
+         "name": "Unleash",
+         "gain": 23
+        },
+        {
+         "name": "Controlled Destruction",
+         "gain": 22
+        }
+       ]
+      },
+      {
+       "name": "Firestorm",
+       "why": "damage",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 59
+        },
+        {
+         "name": "Considered Casting",
+         "gain": 36
+        }
+       ]
+      },
+      {
+       "name": "Flame Wall",
+       "why": "boost",
+       "supports": []
+      },
+      {
+       "name": "Elemental Weakness",
+       "why": "curse",
+       "supports": []
+      }
+     ]
+    },
+    {
+     "from": 82,
+     "skills": [
+      {
+       "name": "Fireball",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 60
+        },
+        {
+         "name": "Fire Attunement",
+         "gain": 25
+        },
+        {
+         "name": "Unleash",
+         "gain": 23
+        },
+        {
+         "name": "Controlled Destruction",
+         "gain": 21
+        },
+        {
+         "name": "Deliberation",
+         "gain": 20
+        }
+       ]
+      },
+      {
+       "name": "Firestorm",
+       "why": "damage",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 59
+        },
+        {
+         "name": "Considered Casting",
+         "gain": 36
+        }
+       ]
+      },
+      {
+       "name": "Flame Wall",
+       "why": "boost",
+       "supports": []
+      },
+      {
+       "name": "Elemental Weakness",
+       "why": "curse",
+       "supports": []
+      }
+     ]
+    }
+   ],
+   "ascendancies": [
+    {
+     "name": "Infernalist",
+     "className": "Witch",
+     "notable": {
+      "id": "AscendancyWitch1Notable9",
+      "stats": [
+       "Gain 5% of Damage as Extra Fire Damage",
+       "Grants Skill: Pyromantic Pact"
+      ]
+     }
+    },
+    {
+     "name": "Smith of Kitava",
+     "className": "Warrior",
+     "notable": {
+      "id": "AscendancyWarrior3Notable1",
+      "stats": [
+       "Grants Skill: Fire Spell on Hit"
+      ]
+     }
+    }
+   ],
+   "passives": {
+    "Ranger": [
+     {
+      "id": "elemental_attacks11",
+      "points": 15,
+      "stats": [
+       "50% increased Flammability Magnitude",
+       "25% increased Freeze Buildup",
+       "25% increased chance to Shock",
+       "25% increased Electrocute Buildup"
+      ]
+     },
+     {
+      "id": "spell_suppression23",
+      "points": 15,
+      "stats": [
+       "40% increased Elemental Ailment Threshold",
+       "25% reduced Ignite Duration on you"
+      ]
+     },
+     {
+      "id": "exploiting_elemental_ailments15",
+      "points": 16,
+      "stats": [
+       "25% increased Damage with Hits against Enemies affected by Elemental Ailments",
+       "15% increased Duration of Ignite, Shock and Chill on Enemies"
+      ]
+     },
+     {
+      "id": "fire54",
+      "points": 16,
+      "stats": [
+       "35% increased Magnitude of Ignite against Poisoned enemies"
+      ]
+     },
+     {
+      "id": "azmerianimals61",
+      "points": 17,
+      "stats": [
+       "Skills that have consumed a Frenzy Charge Gain 15% of Damage as Extra Fire Damage"
+      ]
+     },
+     {
+      "id": "fire_penetration25",
+      "points": 17,
+      "stats": [
+       "Ignites you inflict deal Damage 12% faster",
+       "15% increased Duration of Damaging Ailments on Enemies"
+      ]
+     }
+    ],
+    "Huntress": [
+     {
+      "id": "elemental_attacks11",
+      "points": 15,
+      "stats": [
+       "50% increased Flammability Magnitude",
+       "25% increased Freeze Buildup",
+       "25% increased chance to Shock",
+       "25% increased Electrocute Buildup"
+      ]
+     },
+     {
+      "id": "spell_suppression23",
+      "points": 15,
+      "stats": [
+       "40% increased Elemental Ailment Threshold",
+       "25% reduced Ignite Duration on you"
+      ]
+     },
+     {
+      "id": "exploiting_elemental_ailments15",
+      "points": 16,
+      "stats": [
+       "25% increased Damage with Hits against Enemies affected by Elemental Ailments",
+       "15% increased Duration of Ignite, Shock and Chill on Enemies"
+      ]
+     },
+     {
+      "id": "fire54",
+      "points": 16,
+      "stats": [
+       "35% increased Magnitude of Ignite against Poisoned enemies"
+      ]
+     },
+     {
+      "id": "azmerianimals61",
+      "points": 17,
+      "stats": [
+       "Skills that have consumed a Frenzy Charge Gain 15% of Damage as Extra Fire Damage"
+      ]
+     },
+     {
+      "id": "fire_penetration25",
+      "points": 17,
+      "stats": [
+       "Ignites you inflict deal Damage 12% faster",
+       "15% increased Duration of Damaging Ailments on Enemies"
+      ]
+     }
+    ],
+    "Warrior": [
+     {
+      "id": "fire33",
+      "points": 8,
+      "stats": [
+       "15% increased Fire Damage",
+       "10% increased Ignite Magnitude",
+       "Damage Penetrates 10% Fire Resistance"
+      ]
+     },
+     {
+      "id": "fire38",
+      "points": 9,
+      "stats": [
+       "Gain 12% of Physical Damage as Extra Fire Damage"
+      ]
+     },
+     {
+      "id": "endurance_charges16_",
+      "points": 10,
+      "stats": [
+       "Gain 15% of Damage as Extra Fire Damage if you've consumed an Endurance Charge in the past 8 seconds"
+      ]
+     },
+     {
+      "id": "armour_break16_",
+      "points": 11,
+      "stats": [
+       "+10% to Fire Resistance",
+       "15% increased effect of Fully Broken Armour",
+       "Fully Broken Armour you inflict also increases Fire Damage Taken from Hits"
+      ]
+     },
+     {
+      "id": "totems20",
+      "points": 12,
+      "stats": [
+       "Totems have 20% additional Physical Damage Reduction",
+       "50% reduced duration of Ignites inflicted on you while you have a Totem",
+       "Gain 10% of Damage as Extra Fire Damage while you have a Totem"
+      ]
+     },
+     {
+      "id": "fire31",
+      "points": 14,
+      "stats": [
+       "30% increased Damage with Hits against Ignited Enemies"
+      ]
+     }
+    ],
+    "Duelist": [
+     {
+      "id": "endurance_charges16_",
+      "points": 13,
+      "stats": [
+       "Gain 15% of Damage as Extra Fire Damage if you've consumed an Endurance Charge in the past 8 seconds"
+      ]
+     },
+     {
+      "id": "fire_penetration25",
+      "points": 13,
+      "stats": [
+       "Ignites you inflict deal Damage 12% faster",
+       "15% increased Duration of Damaging Ailments on Enemies"
+      ]
+     },
+     {
+      "id": "armour_break16_",
+      "points": 14,
+      "stats": [
+       "+10% to Fire Resistance",
+       "15% increased effect of Fully Broken Armour",
+       "Fully Broken Armour you inflict also increases Fire Damage Taken from Hits"
+      ]
+     },
+     {
+      "id": "fire39",
+      "points": 14,
+      "stats": [
+       "60% increased Flammability Magnitude",
+       "30% increased Damage with Hits against Burning Enemies"
+      ]
+     },
+     {
+      "id": "fire58",
+      "points": 14,
+      "stats": [
+       "Every Rage also grants 1% increased Fire Damage"
+      ]
+     },
+     {
+      "id": "fire66",
+      "points": 14,
+      "stats": [
+       "100% increased Flammability Magnitude",
+       "Ignites you inflict deal Damage 10% faster"
+      ]
+     }
+    ],
+    "Mercenary": [
+     {
+      "id": "endurance_charges16_",
+      "points": 13,
+      "stats": [
+       "Gain 15% of Damage as Extra Fire Damage if you've consumed an Endurance Charge in the past 8 seconds"
+      ]
+     },
+     {
+      "id": "fire_penetration25",
+      "points": 13,
+      "stats": [
+       "Ignites you inflict deal Damage 12% faster",
+       "15% increased Duration of Damaging Ailments on Enemies"
+      ]
+     },
+     {
+      "id": "armour_break16_",
+      "points": 14,
+      "stats": [
+       "+10% to Fire Resistance",
+       "15% increased effect of Fully Broken Armour",
+       "Fully Broken Armour you inflict also increases Fire Damage Taken from Hits"
+      ]
+     },
+     {
+      "id": "fire39",
+      "points": 14,
+      "stats": [
+       "60% increased Flammability Magnitude",
+       "30% increased Damage with Hits against Burning Enemies"
+      ]
+     },
+     {
+      "id": "fire58",
+      "points": 14,
+      "stats": [
+       "Every Rage also grants 1% increased Fire Damage"
+      ]
+     },
+     {
+      "id": "fire66",
+      "points": 14,
+      "stats": [
+       "100% increased Flammability Magnitude",
+       "Ignites you inflict deal Damage 10% faster"
+      ]
+     }
+    ],
+    "Druid": [
+     {
+      "id": "fire33",
+      "points": 10,
+      "stats": [
+       "15% increased Fire Damage",
+       "10% increased Ignite Magnitude",
+       "Damage Penetrates 10% Fire Resistance"
+      ]
+     },
+     {
+      "id": "fire28_",
+      "points": 12,
+      "stats": [
+       "10% increased Ignite Duration on Enemies",
+       "25% increased Damage with Hits against Ignited Enemies"
+      ]
+     },
+     {
+      "id": "fire32",
+      "points": 12,
+      "stats": [
+       "40% increased Flammability Magnitude",
+       "20% increased Freeze Buildup",
+       "20% increased chance to Shock"
+      ]
+     },
+     {
+      "id": "fire38",
+      "points": 13,
+      "stats": [
+       "Gain 12% of Physical Damage as Extra Fire Damage"
+      ]
+     },
+     {
+      "id": "fire31",
+      "points": 14,
+      "stats": [
+       "30% increased Damage with Hits against Ignited Enemies"
+      ]
+     },
+     {
+      "id": "ignite10",
+      "points": 14,
+      "stats": [
+       "80% increased Flammability Magnitude",
+       "Enemies Ignited by you have -5% to Fire Resistance"
+      ]
+     }
+    ],
+    "Witch": [
+     {
+      "id": "fire32",
+      "points": 8,
+      "stats": [
+       "40% increased Flammability Magnitude",
+       "20% increased Freeze Buildup",
+       "20% increased chance to Shock"
+      ]
+     },
+     {
+      "id": "fire34",
+      "points": 11,
+      "stats": [
+       "30% increased Elemental Damage if you've Ignited an Enemy Recently"
+      ]
+     },
+     {
+      "id": "ignite10",
+      "points": 14,
+      "stats": [
+       "80% increased Flammability Magnitude",
+       "Enemies Ignited by you have -5% to Fire Resistance"
+      ]
+     },
+     {
+      "id": "ignite6",
+      "points": 14,
+      "stats": [
+       "20% increased Ignite Magnitude",
+       "20% increased Ignite Duration on Enemies"
+      ]
+     },
+     {
+      "id": "cold36",
+      "points": 15,
+      "stats": [
+       "Gain 25% of Cold Damage as Extra Fire Damage against Frozen targets",
+       "20% increased Freeze Buildup"
+      ]
+     },
+     {
+      "id": "fire28_",
+      "points": 16,
+      "stats": [
+       "10% increased Ignite Duration on Enemies",
+       "25% increased Damage with Hits against Ignited Enemies"
+      ]
+     }
+    ],
+    "Sorceress": [
+     {
+      "id": "fire32",
+      "points": 8,
+      "stats": [
+       "40% increased Flammability Magnitude",
+       "20% increased Freeze Buildup",
+       "20% increased chance to Shock"
+      ]
+     },
+     {
+      "id": "fire34",
+      "points": 11,
+      "stats": [
+       "30% increased Elemental Damage if you've Ignited an Enemy Recently"
+      ]
+     },
+     {
+      "id": "ignite10",
+      "points": 14,
+      "stats": [
+       "80% increased Flammability Magnitude",
+       "Enemies Ignited by you have -5% to Fire Resistance"
+      ]
+     },
+     {
+      "id": "ignite6",
+      "points": 14,
+      "stats": [
+       "20% increased Ignite Magnitude",
+       "20% increased Ignite Duration on Enemies"
+      ]
+     },
+     {
+      "id": "cold36",
+      "points": 15,
+      "stats": [
+       "Gain 25% of Cold Damage as Extra Fire Damage against Frozen targets",
+       "20% increased Freeze Buildup"
+      ]
+     },
+     {
+      "id": "fire28_",
+      "points": 16,
+      "stats": [
+       "10% increased Ignite Duration on Enemies",
+       "25% increased Damage with Hits against Ignited Enemies"
+      ]
+     }
+    ],
+    "Shadow": [
+     {
+      "id": "fire34",
+      "points": 11,
+      "stats": [
+       "30% increased Elemental Damage if you've Ignited an Enemy Recently"
+      ]
+     },
+     {
+      "id": "fire32",
+      "points": 15,
+      "stats": [
+       "40% increased Flammability Magnitude",
+       "20% increased Freeze Buildup",
+       "20% increased chance to Shock"
+      ]
+     },
+     {
+      "id": "cold36",
+      "points": 19,
+      "stats": [
+       "Gain 25% of Cold Damage as Extra Fire Damage against Frozen targets",
+       "20% increased Freeze Buildup"
+      ]
+     },
+     {
+      "id": "spell_suppression23",
+      "points": 19,
+      "stats": [
+       "40% increased Elemental Ailment Threshold",
+       "25% reduced Ignite Duration on you"
+      ]
+     },
+     {
+      "id": "fire54",
+      "points": 20,
+      "stats": [
+       "35% increased Magnitude of Ignite against Poisoned enemies"
+      ]
+     },
+     {
+      "id": "heralds16_",
+      "points": 20,
+      "stats": [
+       "40% increased Cold Damage while affected by Herald of Ice",
+       "40% increased Fire Damage while affected by Herald of Ash",
+       "40% increased Lightning Damage while affected by Herald of Thunder"
+      ]
+     }
+    ],
+    "Monk": [
+     {
+      "id": "fire34",
+      "points": 11,
+      "stats": [
+       "30% increased Elemental Damage if you've Ignited an Enemy Recently"
+      ]
+     },
+     {
+      "id": "fire32",
+      "points": 15,
+      "stats": [
+       "40% increased Flammability Magnitude",
+       "20% increased Freeze Buildup",
+       "20% increased chance to Shock"
+      ]
+     },
+     {
+      "id": "cold36",
+      "points": 19,
+      "stats": [
+       "Gain 25% of Cold Damage as Extra Fire Damage against Frozen targets",
+       "20% increased Freeze Buildup"
+      ]
+     },
+     {
+      "id": "spell_suppression23",
+      "points": 19,
+      "stats": [
+       "40% increased Elemental Ailment Threshold",
+       "25% reduced Ignite Duration on you"
+      ]
+     },
+     {
+      "id": "fire54",
+      "points": 20,
+      "stats": [
+       "35% increased Magnitude of Ignite against Poisoned enemies"
+      ]
+     },
+     {
+      "id": "heralds16_",
+      "points": 20,
+      "stats": [
+       "40% increased Cold Damage while affected by Herald of Ice",
+       "40% increased Fire Damage while affected by Herald of Ash",
+       "40% increased Lightning Damage while affected by Herald of Thunder"
+      ]
+     }
+    ]
+   }
+  },
+  "cold": {
+   "stages": [
+    {
+     "from": 1,
+     "skills": [
+      {
+       "name": "Ice Nova",
+       "supports": [
+        {
+         "name": "Concentrated Area",
+         "gain": 32
+        }
+       ]
+      },
+      {
+       "name": "Frost Bomb",
+       "why": "expose",
+       "supports": []
+      }
+     ]
+    },
+    {
+     "from": 14,
+     "skills": [
+      {
+       "name": "Ice Nova",
+       "supports": [
+        {
+         "name": "Concentrated Area",
+         "gain": 29
+        },
+        {
+         "name": "Cold Attunement",
+         "gain": 25
+        }
+       ]
+      },
+      {
+       "name": "Frostbolt",
+       "why": "combo",
+       "supports": [
+        {
+         "name": "Cold Attunement",
+         "gain": 26
+        },
+        {
+         "name": "Unleash",
+         "gain": 23
+        }
+       ]
+      },
+      {
+       "name": "Frost Bomb",
+       "why": "expose",
+       "supports": []
+      }
+     ]
+    },
+    {
+     "from": 31,
+     "skills": [
+      {
+       "name": "Ice Nova",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 60
+        },
+        {
+         "name": "Concentrated Area",
+         "gain": 29
+        }
+       ]
+      },
+      {
+       "name": "Frostbolt",
+       "why": "combo",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 60
+        },
+        {
+         "name": "Cold Attunement",
+         "gain": 26
+        }
+       ]
+      },
+      {
+       "name": "Frost Bomb",
+       "why": "expose",
+       "supports": []
+      },
+      {
+       "name": "Elemental Weakness",
+       "why": "curse",
+       "supports": []
+      }
+     ]
+    },
+    {
+     "from": 52,
+     "skills": [
+      {
+       "name": "Comet",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 60
+        },
+        {
+         "name": "Concentrated Area",
+         "gain": 30
+        },
+        {
+         "name": "Cold Attunement",
+         "gain": 25
+        }
+       ]
+      },
+      {
+       "name": "Ice Nova",
+       "why": "control",
+       "supports": []
+      },
+      {
+       "name": "Frost Bomb",
+       "why": "expose",
+       "supports": []
+      },
+      {
+       "name": "Elemental Weakness",
+       "why": "curse",
+       "supports": []
+      }
+     ]
+    },
+    {
+     "from": 65,
+     "skills": [
+      {
+       "name": "Comet",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 60
+        },
+        {
+         "name": "Concentrated Area",
+         "gain": 30
+        },
+        {
+         "name": "Cold Attunement",
+         "gain": 25
+        },
+        {
+         "name": "Unleash",
+         "gain": 23
+        }
+       ]
+      },
+      {
+       "name": "Ice Nova",
+       "why": "control",
+       "supports": []
+      },
+      {
+       "name": "Eye of Winter",
+       "why": "damage",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 60
+        },
+        {
+         "name": "Cold Attunement",
+         "gain": 27
+        }
+       ]
+      },
+      {
+       "name": "Elemental Weakness",
+       "why": "curse",
+       "supports": []
+      }
+     ]
+    },
+    {
+     "from": 82,
+     "skills": [
+      {
+       "name": "Comet",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 60
+        },
+        {
+         "name": "Concentrated Area",
+         "gain": 30
+        },
+        {
+         "name": "Cold Attunement",
+         "gain": 25
+        },
+        {
+         "name": "Unleash",
+         "gain": 23
+        },
+        {
+         "name": "Considered Casting",
+         "gain": 19
+        }
+       ]
+      },
+      {
+       "name": "Ice Nova",
+       "why": "control",
+       "supports": []
+      },
+      {
+       "name": "Eye of Winter",
+       "why": "damage",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 60
+        },
+        {
+         "name": "Cold Attunement",
+         "gain": 26
+        }
+       ]
+      },
+      {
+       "name": "Elemental Weakness",
+       "why": "curse",
+       "supports": []
+      }
+     ]
+    }
+   ],
+   "ascendancies": [
+    {
+     "name": "Stormweaver",
+     "className": "Sorceress",
+     "notable": {
+      "id": "AscendancySorceress1Notable7",
+      "stats": [
+       "Targets can be affected by two of your Chills at the same time",
+       "Your Chills can Slow targets by up to a maximum of 35%",
+       "25% less Magnitude of Chill you inflict"
+      ]
+     }
+    },
+    {
+     "name": "Invoker",
+     "className": "Monk",
+     "notable": {
+      "id": "AscendancyMonk2Notable4",
+      "stats": [
+       "Gain 15% of Damage as Extra Cold Damage",
+       "On Freezing Enemies create Chilled Ground"
+      ]
+     }
+    }
+   ],
+   "passives": {
+    "Ranger": [
+     {
+      "id": "cold39__",
+      "points": 11,
+      "stats": [
+       "Gain 5% of Damage as Extra Cold Damage",
+       "20% increased Freeze Buildup"
+      ]
+     },
+     {
+      "id": "cold43",
+      "points": 15,
+      "stats": [
+       "20% reduced Freeze Duration on Enemies",
+       "Enemies Frozen by you take 20% increased Cold Damage"
+      ]
+     },
+     {
+      "id": "companions51",
+      "points": 15,
+      "stats": [
+       "Gain 6% of Damage as Extra Cold Damage",
+       "Companions gain 12% Damage as Extra Cold Damage",
+       "+10 to Intelligence"
+      ]
+     },
+     {
+      "id": "elemental_attacks11",
+      "points": 15,
+      "stats": [
+       "50% increased Flammability Magnitude",
+       "25% increased Freeze Buildup",
+       "25% increased chance to Shock",
+       "25% increased Electrocute Buildup"
+      ]
+     },
+     {
+      "id": "armour_and_evasion37",
+      "points": 16,
+      "stats": [
+       "3% increased Movement Speed",
+       "+8% to Cold Resistance",
+       "+30% of Armour also applies to Cold Damage"
+      ]
+     },
+     {
+      "id": "azmerianimals37",
+      "points": 16,
+      "stats": [
+       "Skills that have consumed a Frenzy Charge Gain 15% of Damage as Extra Cold Damage"
+      ]
+     }
+    ],
+    "Huntress": [
+     {
+      "id": "cold39__",
+      "points": 11,
+      "stats": [
+       "Gain 5% of Damage as Extra Cold Damage",
+       "20% increased Freeze Buildup"
+      ]
+     },
+     {
+      "id": "cold43",
+      "points": 15,
+      "stats": [
+       "20% reduced Freeze Duration on Enemies",
+       "Enemies Frozen by you take 20% increased Cold Damage"
+      ]
+     },
+     {
+      "id": "companions51",
+      "points": 15,
+      "stats": [
+       "Gain 6% of Damage as Extra Cold Damage",
+       "Companions gain 12% Damage as Extra Cold Damage",
+       "+10 to Intelligence"
+      ]
+     },
+     {
+      "id": "elemental_attacks11",
+      "points": 15,
+      "stats": [
+       "50% increased Flammability Magnitude",
+       "25% increased Freeze Buildup",
+       "25% increased chance to Shock",
+       "25% increased Electrocute Buildup"
+      ]
+     },
+     {
+      "id": "armour_and_evasion37",
+      "points": 16,
+      "stats": [
+       "3% increased Movement Speed",
+       "+8% to Cold Resistance",
+       "+30% of Armour also applies to Cold Damage"
+      ]
+     },
+     {
+      "id": "azmerianimals37",
+      "points": 16,
+      "stats": [
+       "Skills that have consumed a Frenzy Charge Gain 15% of Damage as Extra Cold Damage"
+      ]
+     }
+    ],
+    "Warrior": [
+     {
+      "id": "chill_and_freeze18",
+      "points": 10,
+      "stats": [
+       "20% increased Freeze Buildup",
+       "15% increased Chill and Freeze Duration on Enemies",
+       "15% increased Magnitude of Chill you inflict"
+      ]
+     },
+     {
+      "id": "totems27",
+      "points": 11,
+      "stats": [
+       "50% reduced duration of Chill inflicted on you while you have a Totem",
+       "Gain 10% of Damage as Extra Cold Damage while you have a Totem"
+      ]
+     },
+     {
+      "id": "cold31",
+      "points": 14,
+      "stats": [
+       "30% increased Damage with Hits against Chilled Enemies"
+      ]
+     },
+     {
+      "id": "armour41",
+      "points": 16,
+      "stats": [
+       "10% increased Armour",
+       "30% increased Freeze Threshold",
+       "30% reduced Effect of Chill on you",
+       "+30% of Armour also applies to Cold Damage"
+      ]
+     },
+     {
+      "id": "cold30",
+      "points": 16,
+      "stats": [
+       "25% increased Cold Damage",
+       "15% increased Chill Duration on Enemies"
+      ]
+     },
+     {
+      "id": "cold58",
+      "points": 17,
+      "stats": [
+       "20% increased Cold Damage",
+       "5% Surpassing chance per monster Power for Freeze you inflict to be Consumable +1 time before being removed"
+      ]
+     }
+    ],
+    "Duelist": [
+     {
+      "id": "elemental_attacks11",
+      "points": 15,
+      "stats": [
+       "50% increased Flammability Magnitude",
+       "25% increased Freeze Buildup",
+       "25% increased chance to Shock",
+       "25% increased Electrocute Buildup"
+      ]
+     },
+     {
+      "id": "armour_and_evasion37",
+      "points": 16,
+      "stats": [
+       "3% increased Movement Speed",
+       "+8% to Cold Resistance",
+       "+30% of Armour also applies to Cold Damage"
+      ]
+     },
+     {
+      "id": "azmerianimals37",
+      "points": 16,
+      "stats": [
+       "Skills that have consumed a Frenzy Charge Gain 15% of Damage as Extra Cold Damage"
+      ]
+     },
+     {
+      "id": "exploiting_elemental_ailments15",
+      "points": 16,
+      "stats": [
+       "25% increased Damage with Hits against Enemies affected by Elemental Ailments",
+       "15% increased Duration of Ignite, Shock and Chill on Enemies"
+      ]
+     },
+     {
+      "id": "life_flasks62",
+      "points": 16,
+      "stats": [
+       "+8% to Cold Resistance",
+       "15% increased Mana Flask Charges gained",
+       "Remove Chill on you when you use a Mana Flask"
+      ]
+     },
+     {
+      "id": "attributes115",
+      "points": 17,
+      "stats": [
+       "Gain immunity to an Elemental Ailment if you have more socketed Support Gems of one colour than any other:",
+       "Red: Ignite",
+       "Green: Shock",
+       "Blue: Chill"
+      ]
+     }
+    ],
+    "Mercenary": [
+     {
+      "id": "elemental_attacks11",
+      "points": 15,
+      "stats": [
+       "50% increased Flammability Magnitude",
+       "25% increased Freeze Buildup",
+       "25% increased chance to Shock",
+       "25% increased Electrocute Buildup"
+      ]
+     },
+     {
+      "id": "armour_and_evasion37",
+      "points": 16,
+      "stats": [
+       "3% increased Movement Speed",
+       "+8% to Cold Resistance",
+       "+30% of Armour also applies to Cold Damage"
+      ]
+     },
+     {
+      "id": "azmerianimals37",
+      "points": 16,
+      "stats": [
+       "Skills that have consumed a Frenzy Charge Gain 15% of Damage as Extra Cold Damage"
+      ]
+     },
+     {
+      "id": "exploiting_elemental_ailments15",
+      "points": 16,
+      "stats": [
+       "25% increased Damage with Hits against Enemies affected by Elemental Ailments",
+       "15% increased Duration of Ignite, Shock and Chill on Enemies"
+      ]
+     },
+     {
+      "id": "life_flasks62",
+      "points": 16,
+      "stats": [
+       "+8% to Cold Resistance",
+       "15% increased Mana Flask Charges gained",
+       "Remove Chill on you when you use a Mana Flask"
+      ]
+     },
+     {
+      "id": "attributes115",
+      "points": 17,
+      "stats": [
+       "Gain immunity to an Elemental Ailment if you have more socketed Support Gems of one colour than any other:",
+       "Red: Ignite",
+       "Green: Shock",
+       "Blue: Chill"
+      ]
+     }
+    ],
+    "Druid": [
+     {
+      "id": "chill_and_freeze18",
+      "points": 8,
+      "stats": [
+       "20% increased Freeze Buildup",
+       "15% increased Chill and Freeze Duration on Enemies",
+       "15% increased Magnitude of Chill you inflict"
+      ]
+     },
+     {
+      "id": "totems27",
+      "points": 11,
+      "stats": [
+       "50% reduced duration of Chill inflicted on you while you have a Totem",
+       "Gain 10% of Damage as Extra Cold Damage while you have a Totem"
+      ]
+     },
+     {
+      "id": "fire32",
+      "points": 12,
+      "stats": [
+       "40% increased Flammability Magnitude",
+       "20% increased Freeze Buildup",
+       "20% increased chance to Shock"
+      ]
+     },
+     {
+      "id": "cold58",
+      "points": 13,
+      "stats": [
+       "20% increased Cold Damage",
+       "5% Surpassing chance per monster Power for Freeze you inflict to be Consumable +1 time before being removed"
+      ]
+     },
+     {
+      "id": "cold31",
+      "points": 14,
+      "stats": [
+       "30% increased Damage with Hits against Chilled Enemies"
+      ]
+     },
+     {
+      "id": "cold30",
+      "points": 16,
+      "stats": [
+       "25% increased Cold Damage",
+       "15% increased Chill Duration on Enemies"
+      ]
+     }
+    ],
+    "Witch": [
+     {
+      "id": "fire32",
+      "points": 8,
+      "stats": [
+       "40% increased Flammability Magnitude",
+       "20% increased Freeze Buildup",
+       "20% increased chance to Shock"
+      ]
+     },
+     {
+      "id": "cold37",
+      "points": 11,
+      "stats": [
+       "30% increased Elemental Damage if you've Chilled an Enemy Recently"
+      ]
+     },
+     {
+      "id": "chill_and_freeze8",
+      "points": 13,
+      "stats": [
+       "30% increased Freeze Buildup",
+       "20% increased Chill Duration on Enemies",
+       "20% increased Magnitude of Chill you inflict"
+      ]
+     },
+     {
+      "id": "cold39__",
+      "points": 14,
+      "stats": [
+       "Gain 5% of Damage as Extra Cold Damage",
+       "20% increased Freeze Buildup"
+      ]
+     },
+     {
+      "id": "cold68",
+      "points": 14,
+      "stats": [
+       "Gain 6% of Cold damage as Extra Lightning damage",
+       "15% reduced Effect of Chill on you",
+       "15% increased Magnitude of Chill you inflict"
+      ]
+     },
+     {
+      "id": "cold36",
+      "points": 15,
+      "stats": [
+       "Gain 25% of Cold Damage as Extra Fire Damage against Frozen targets",
+       "20% increased Freeze Buildup"
+      ]
+     }
+    ],
+    "Sorceress": [
+     {
+      "id": "fire32",
+      "points": 8,
+      "stats": [
+       "40% increased Flammability Magnitude",
+       "20% increased Freeze Buildup",
+       "20% increased chance to Shock"
+      ]
+     },
+     {
+      "id": "cold37",
+      "points": 11,
+      "stats": [
+       "30% increased Elemental Damage if you've Chilled an Enemy Recently"
+      ]
+     },
+     {
+      "id": "chill_and_freeze8",
+      "points": 13,
+      "stats": [
+       "30% increased Freeze Buildup",
+       "20% increased Chill Duration on Enemies",
+       "20% increased Magnitude of Chill you inflict"
+      ]
+     },
+     {
+      "id": "cold39__",
+      "points": 14,
+      "stats": [
+       "Gain 5% of Damage as Extra Cold Damage",
+       "20% increased Freeze Buildup"
+      ]
+     },
+     {
+      "id": "cold68",
+      "points": 14,
+      "stats": [
+       "Gain 6% of Cold damage as Extra Lightning damage",
+       "15% reduced Effect of Chill on you",
+       "15% increased Magnitude of Chill you inflict"
+      ]
+     },
+     {
+      "id": "cold36",
+      "points": 15,
+      "stats": [
+       "Gain 25% of Cold Damage as Extra Fire Damage against Frozen targets",
+       "20% increased Freeze Buildup"
+      ]
+     }
+    ],
+    "Shadow": [
+     {
+      "id": "cold39__",
+      "points": 7,
+      "stats": [
+       "Gain 5% of Damage as Extra Cold Damage",
+       "20% increased Freeze Buildup"
+      ]
+     },
+     {
+      "id": "cold37",
+      "points": 11,
+      "stats": [
+       "30% increased Elemental Damage if you've Chilled an Enemy Recently"
+      ]
+     },
+     {
+      "id": "chill_and_freeze8",
+      "points": 12,
+      "stats": [
+       "30% increased Freeze Buildup",
+       "20% increased Chill Duration on Enemies",
+       "20% increased Magnitude of Chill you inflict"
+      ]
+     },
+     {
+      "id": "cold43",
+      "points": 15,
+      "stats": [
+       "20% reduced Freeze Duration on Enemies",
+       "Enemies Frozen by you take 20% increased Cold Damage"
+      ]
+     },
+     {
+      "id": "fire32",
+      "points": 15,
+      "stats": [
+       "40% increased Flammability Magnitude",
+       "20% increased Freeze Buildup",
+       "20% increased chance to Shock"
+      ]
+     },
+     {
+      "id": "shadow_traps1",
+      "points": 15,
+      "stats": [
+       "Electrocute you inflict with Hazards can be Consumed an additional time",
+       "Freeze you inflict with Hazards can be Consumed an additional time",
+       "Hazards have 10% Surpassing Chance to Rearm"
+      ]
+     }
+    ],
+    "Monk": [
+     {
+      "id": "cold39__",
+      "points": 7,
+      "stats": [
+       "Gain 5% of Damage as Extra Cold Damage",
+       "20% increased Freeze Buildup"
+      ]
+     },
+     {
+      "id": "cold37",
+      "points": 11,
+      "stats": [
+       "30% increased Elemental Damage if you've Chilled an Enemy Recently"
+      ]
+     },
+     {
+      "id": "chill_and_freeze8",
+      "points": 12,
+      "stats": [
+       "30% increased Freeze Buildup",
+       "20% increased Chill Duration on Enemies",
+       "20% increased Magnitude of Chill you inflict"
+      ]
+     },
+     {
+      "id": "cold43",
+      "points": 15,
+      "stats": [
+       "20% reduced Freeze Duration on Enemies",
+       "Enemies Frozen by you take 20% increased Cold Damage"
+      ]
+     },
+     {
+      "id": "fire32",
+      "points": 15,
+      "stats": [
+       "40% increased Flammability Magnitude",
+       "20% increased Freeze Buildup",
+       "20% increased chance to Shock"
+      ]
+     },
+     {
+      "id": "shadow_traps1",
+      "points": 15,
+      "stats": [
+       "Electrocute you inflict with Hazards can be Consumed an additional time",
+       "Freeze you inflict with Hazards can be Consumed an additional time",
+       "Hazards have 10% Surpassing Chance to Rearm"
+      ]
+     }
+    ]
+   }
+  },
+  "chaos": {
+   "stages": [
+    {
+     "from": 1,
+     "skills": [
+      {
+       "name": "Contagion",
+       "supports": [
+        {
+         "name": "Swift Affliction I",
+         "gain": 30
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "from": 14,
+     "skills": [
+      {
+       "name": "Essence Drain",
+       "supports": [
+        {
+         "name": "Unleash",
+         "gain": 23
+        },
+        {
+         "name": "Controlled Destruction",
+         "gain": 20
+        }
+       ]
+      },
+      {
+       "name": "Contagion",
+       "why": "combo",
+       "supports": [
+        {
+         "name": "Swift Affliction I",
+         "gain": 30
+        }
+       ]
+      },
+      {
+       "name": "Withering Presence",
+       "why": "boost",
+       "supports": []
+      }
+     ]
+    },
+    {
+     "from": 31,
+     "skills": [
+      {
+       "name": "Essence Drain",
+       "supports": [
+        {
+         "name": "Unleash",
+         "gain": 23
+        },
+        {
+         "name": "Controlled Destruction",
+         "gain": 21
+        }
+       ]
+      },
+      {
+       "name": "Contagion",
+       "why": "combo",
+       "supports": [
+        {
+         "name": "Considered Casting",
+         "gain": 35
+        },
+        {
+         "name": "Swift Affliction I",
+         "gain": 30
+        }
+       ]
+      },
+      {
+       "name": "Withering Presence",
+       "why": "boost",
+       "supports": []
+      },
+      {
+       "name": "Despair",
+       "why": "curse",
+       "supports": []
+      }
+     ]
+    },
+    {
+     "from": 52,
+     "skills": [
+      {
+       "name": "Essence Drain",
+       "supports": [
+        {
+         "name": "Unleash",
+         "gain": 23
+        },
+        {
+         "name": "Controlled Destruction",
+         "gain": 22
+        },
+        {
+         "name": "Chaos Attunement",
+         "gain": 19
+        }
+       ]
+      },
+      {
+       "name": "Contagion",
+       "why": "combo",
+       "supports": [
+        {
+         "name": "Considered Casting",
+         "gain": 35
+        },
+        {
+         "name": "Swift Affliction I",
+         "gain": 30
+        }
+       ]
+      },
+      {
+       "name": "Withering Presence",
+       "why": "boost",
+       "supports": []
+      },
+      {
+       "name": "Despair",
+       "why": "curse",
+       "supports": []
+      }
+     ]
+    },
+    {
+     "from": 65,
+     "skills": [
+      {
+       "name": "Essence Drain",
+       "supports": [
+        {
+         "name": "Unleash",
+         "gain": 23
+        },
+        {
+         "name": "Controlled Destruction",
+         "gain": 22
+        },
+        {
+         "name": "Chaos Attunement",
+         "gain": 20
+        },
+        {
+         "name": "Deliberation",
+         "gain": 20
+        }
+       ]
+      },
+      {
+       "name": "Contagion",
+       "why": "combo",
+       "supports": [
+        {
+         "name": "Considered Casting",
+         "gain": 35
+        },
+        {
+         "name": "Derange",
+         "gain": 30
+        }
+       ]
+      },
+      {
+       "name": "Withering Presence",
+       "why": "boost",
+       "supports": []
+      },
+      {
+       "name": "Despair",
+       "why": "curse",
+       "supports": []
+      }
+     ]
+    },
+    {
+     "from": 82,
+     "skills": [
+      {
+       "name": "Essence Drain",
+       "supports": [
+        {
+         "name": "Unleash",
+         "gain": 23
+        },
+        {
+         "name": "Controlled Destruction",
+         "gain": 21
+        },
+        {
+         "name": "Chaos Attunement",
+         "gain": 20
+        },
+        {
+         "name": "Deliberation",
+         "gain": 20
+        },
+        {
+         "name": "Considered Casting",
+         "gain": 19
+        }
+       ]
+      },
+      {
+       "name": "Contagion",
+       "why": "combo",
+       "supports": [
+        {
+         "name": "Considered Casting",
+         "gain": 35
+        },
+        {
+         "name": "Derange",
+         "gain": 30
+        }
+       ]
+      },
+      {
+       "name": "Withering Presence",
+       "why": "boost",
+       "supports": []
+      },
+      {
+       "name": "Despair",
+       "why": "curse",
+       "supports": []
+      }
+     ]
+    }
+   ],
+   "ascendancies": [
+    {
+     "name": "Lich",
+     "className": "Witch",
+     "notable": {
+      "id": "AscendancyWitch3Notable2",
+      "stats": [
+       "Cursed Enemies killed by you, or by Allies in your Presence, have a 33% chance to explode, dealing a quarter of their maximum Life as Chaos damage"
+      ]
+     }
+    },
+    {
+     "name": "Acolyte of Chayula",
+     "className": "Monk",
+     "notable": {
+      "id": "AscendancyMonk3Notable3_",
+      "stats": [
+       "Leech recovers based on Chaos Damage as well as Physical Damage"
+      ]
+     }
+    }
+   ],
+   "passives": {
+    "Ranger": [
+     {
+      "id": "chaos37",
+      "points": 20,
+      "stats": [
+       "29% increased Chaos Damage",
+       "15% increased Skill Effect Duration"
+      ]
+     },
+     {
+      "id": "chaos33_",
+      "points": 21,
+      "stats": [
+       "53% increased Chaos Damage",
+       "Lose 3% of maximum Life and Energy Shield when you use a Chaos Skill"
+      ]
+     }
+    ],
+    "Huntress": [
+     {
+      "id": "chaos37",
+      "points": 20,
+      "stats": [
+       "29% increased Chaos Damage",
+       "15% increased Skill Effect Duration"
+      ]
+     },
+     {
+      "id": "chaos33_",
+      "points": 21,
+      "stats": [
+       "53% increased Chaos Damage",
+       "Lose 3% of maximum Life and Energy Shield when you use a Chaos Skill"
+      ]
+     }
+    ],
+    "Warrior": [
+     {
+      "id": "chaos34__",
+      "points": 20,
+      "stats": [
+       "29% increased Chaos Damage",
+       "20% increased Armour, Evasion and Energy Shield"
+      ]
+     }
+    ],
+    "Duelist": [],
+    "Mercenary": [],
+    "Druid": [
+     {
+      "id": "chaos34__",
+      "points": 11,
+      "stats": [
+       "29% increased Chaos Damage",
+       "20% increased Armour, Evasion and Energy Shield"
+      ]
+     },
+     {
+      "id": "chaos37",
+      "points": 18,
+      "stats": [
+       "29% increased Chaos Damage",
+       "15% increased Skill Effect Duration"
+      ]
+     },
+     {
+      "id": "mana_flasks22",
+      "points": 22,
+      "stats": [
+       "13% increased Fire Damage",
+       "13% increased Chaos Damage",
+       "Remove Ignite on you when you use a Mana Flask"
+      ]
+     }
+    ],
+    "Witch": [
+     {
+      "id": "chaos34__",
+      "points": 11,
+      "stats": [
+       "29% increased Chaos Damage",
+       "20% increased Armour, Evasion and Energy Shield"
+      ]
+     },
+     {
+      "id": "chaos37",
+      "points": 12,
+      "stats": [
+       "29% increased Chaos Damage",
+       "15% increased Skill Effect Duration"
+      ]
+     },
+     {
+      "id": "chaos33_",
+      "points": 18,
+      "stats": [
+       "53% increased Chaos Damage",
+       "Lose 3% of maximum Life and Energy Shield when you use a Chaos Skill"
+      ]
+     },
+     {
+      "id": "mana_flasks22",
+      "points": 18,
+      "stats": [
+       "13% increased Fire Damage",
+       "13% increased Chaos Damage",
+       "Remove Ignite on you when you use a Mana Flask"
+      ]
+     },
+     {
+      "id": "chaos38",
+      "points": 20,
+      "stats": [
+       "Unwithered enemies are Withered for 8 seconds when they enter your Presence",
+       "20% increased Withered Magnitude"
+      ]
+     },
+     {
+      "id": "chaos30",
+      "points": 21,
+      "stats": [
+       "Gain 11% of Damage as Extra Chaos Damage"
+      ]
+     }
+    ],
+    "Sorceress": [
+     {
+      "id": "chaos34__",
+      "points": 11,
+      "stats": [
+       "29% increased Chaos Damage",
+       "20% increased Armour, Evasion and Energy Shield"
+      ]
+     },
+     {
+      "id": "chaos37",
+      "points": 12,
+      "stats": [
+       "29% increased Chaos Damage",
+       "15% increased Skill Effect Duration"
+      ]
+     },
+     {
+      "id": "chaos33_",
+      "points": 18,
+      "stats": [
+       "53% increased Chaos Damage",
+       "Lose 3% of maximum Life and Energy Shield when you use a Chaos Skill"
+      ]
+     },
+     {
+      "id": "mana_flasks22",
+      "points": 18,
+      "stats": [
+       "13% increased Fire Damage",
+       "13% increased Chaos Damage",
+       "Remove Ignite on you when you use a Mana Flask"
+      ]
+     },
+     {
+      "id": "chaos38",
+      "points": 20,
+      "stats": [
+       "Unwithered enemies are Withered for 8 seconds when they enter your Presence",
+       "20% increased Withered Magnitude"
+      ]
+     },
+     {
+      "id": "chaos30",
+      "points": 21,
+      "stats": [
+       "Gain 11% of Damage as Extra Chaos Damage"
+      ]
+     }
+    ],
+    "Shadow": [
+     {
+      "id": "chaos37",
+      "points": 13,
+      "stats": [
+       "29% increased Chaos Damage",
+       "15% increased Skill Effect Duration"
+      ]
+     },
+     {
+      "id": "chaos33_",
+      "points": 17,
+      "stats": [
+       "53% increased Chaos Damage",
+       "Lose 3% of maximum Life and Energy Shield when you use a Chaos Skill"
+      ]
+     },
+     {
+      "id": "chaos38",
+      "points": 20,
+      "stats": [
+       "Unwithered enemies are Withered for 8 seconds when they enter your Presence",
+       "20% increased Withered Magnitude"
+      ]
+     },
+     {
+      "id": "chaos30",
+      "points": 21,
+      "stats": [
+       "Gain 11% of Damage as Extra Chaos Damage"
+      ]
+     },
+     {
+      "id": "chaos34__",
+      "points": 21,
+      "stats": [
+       "29% increased Chaos Damage",
+       "20% increased Armour, Evasion and Energy Shield"
+      ]
+     },
+     {
+      "id": "dagger17",
+      "points": 22,
+      "stats": [
+       "50% chance to Wither on Hit for 4 seconds with Ambushing Dagger Skills"
+      ]
+     }
+    ],
+    "Monk": [
+     {
+      "id": "chaos37",
+      "points": 13,
+      "stats": [
+       "29% increased Chaos Damage",
+       "15% increased Skill Effect Duration"
+      ]
+     },
+     {
+      "id": "chaos33_",
+      "points": 17,
+      "stats": [
+       "53% increased Chaos Damage",
+       "Lose 3% of maximum Life and Energy Shield when you use a Chaos Skill"
+      ]
+     },
+     {
+      "id": "chaos38",
+      "points": 20,
+      "stats": [
+       "Unwithered enemies are Withered for 8 seconds when they enter your Presence",
+       "20% increased Withered Magnitude"
+      ]
+     },
+     {
+      "id": "chaos30",
+      "points": 21,
+      "stats": [
+       "Gain 11% of Damage as Extra Chaos Damage"
+      ]
+     },
+     {
+      "id": "chaos34__",
+      "points": 21,
+      "stats": [
+       "29% increased Chaos Damage",
+       "20% increased Armour, Evasion and Energy Shield"
+      ]
+     },
+     {
+      "id": "dagger17",
+      "points": 22,
+      "stats": [
+       "50% chance to Wither on Hit for 4 seconds with Ambushing Dagger Skills"
+      ]
+     }
+    ]
+   }
+  },
+  "bow": {
+   "stages": [
+    {
+     "from": 1,
+     "skills": [
+      {
+       "name": "Lightning Arrow",
+       "supports": [
+        {
+         "name": "Heightened Accuracy I",
+         "gain": 33
+        }
+       ]
+      },
+      {
+       "name": "Poisonburst Arrow",
+       "why": "damage",
+       "supports": [
+        {
+         "name": "Lightning Attunement",
+         "gain": 55
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "from": 14,
+     "skills": [
+      {
+       "name": "Lightning Arrow",
+       "supports": [
+        {
+         "name": "Lightning Attunement",
+         "gain": 29
+        },
+        {
+         "name": "Heightened Accuracy I",
+         "gain": 28
+        }
+       ]
+      },
+      {
+       "name": "Electrocuting Arrow",
+       "why": "control",
+       "supports": []
+      },
+      {
+       "name": "Herald of Thunder",
+       "why": "boost",
+       "supports": []
+      }
+     ]
+    },
+    {
+     "from": 31,
+     "skills": [
+      {
+       "name": "Lightning Arrow",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 53
+        },
+        {
+         "name": "Lightning Attunement",
+         "gain": 28
+        }
+       ]
+      },
+      {
+       "name": "Electrocuting Arrow",
+       "why": "control",
+       "supports": []
+      },
+      {
+       "name": "Snipe",
+       "why": "boss",
+       "supports": [
+        {
+         "name": "Lightning Attunement",
+         "gain": 50
+        },
+        {
+         "name": "Heightened Accuracy I",
+         "gain": 21
+        }
+       ]
+      },
+      {
+       "name": "Herald of Thunder",
+       "why": "boost",
+       "supports": []
+      }
+     ]
+    },
+    {
+     "from": 52,
+     "skills": [
+      {
+       "name": "Lightning Arrow",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 53
+        },
+        {
+         "name": "Lightning Attunement",
+         "gain": 29
+        },
+        {
+         "name": "Elemental Armament II",
+         "gain": 24
+        }
+       ]
+      },
+      {
+       "name": "Magnetic Salvo",
+       "why": "boss",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 53
+        },
+        {
+         "name": "Lightning Attunement",
+         "gain": 29
+        }
+       ]
+      },
+      {
+       "name": "Electrocuting Arrow",
+       "why": "control",
+       "supports": []
+      },
+      {
+       "name": "Herald of Thunder",
+       "why": "boost",
+       "supports": []
+      }
+     ]
+    },
+    {
+     "from": 65,
+     "skills": [
+      {
+       "name": "Lightning Arrow",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 53
+        },
+        {
+         "name": "Lightning Attunement",
+         "gain": 29
+        },
+        {
+         "name": "Elemental Armament II",
+         "gain": 24
+        },
+        {
+         "name": "Deliberation",
+         "gain": 20
+        }
+       ]
+      },
+      {
+       "name": "Magnetic Salvo",
+       "why": "boss",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 53
+        },
+        {
+         "name": "Lightning Attunement",
+         "gain": 28
+        }
+       ]
+      },
+      {
+       "name": "Electrocuting Arrow",
+       "why": "control",
+       "supports": []
+      },
+      {
+       "name": "Herald of Thunder",
+       "why": "boost",
+       "supports": []
+      }
+     ]
+    },
+    {
+     "from": 82,
+     "skills": [
+      {
+       "name": "Lightning Arrow",
+       "supports": [
+        {
+         "name": "Deliberation",
+         "gain": 20
+        },
+        {
+         "name": "Rapid Attacks II",
+         "gain": 20
+        },
+        {
+         "name": "Elemental Penetration",
+         "gain": 20
+        },
+        {
+         "name": "Lightning Attunement",
+         "gain": 24
+        },
+        {
+         "name": "Charged Shots II",
+         "gain": 16
+        }
+       ]
+      },
+      {
+       "name": "Magnetic Salvo",
+       "why": "boss",
+       "supports": [
+        {
+         "name": "Rapid Attacks II",
+         "gain": 20
+        },
+        {
+         "name": "Elemental Penetration",
+         "gain": 20
+        }
+       ]
+      },
+      {
+       "name": "Electrocuting Arrow",
+       "why": "control",
+       "supports": []
+      },
+      {
+       "name": "Herald of Thunder",
+       "why": "boost",
+       "supports": []
+      }
+     ]
+    }
+   ],
+   "ascendancies": [
+    {
+     "name": "Deadeye",
+     "className": "Ranger",
+     "notable": {
+      "id": "AscendancyRanger1Notable1",
+      "stats": [
+       "Skills fire an additional Projectile"
+      ]
+     }
+    },
+    {
+     "name": "Spirit Walker",
+     "className": "Huntress",
+     "notable": {
+      "id": "AscendancyHuntress2Notable9",
+      "stats": [
+       "Bear Spirit gains Embrace of the Wild",
+       "Vivid Stags leap towards enemies",
+       "Central Projectile of Owl Feather-Empowered Skills leaves a trail of Soaring Ground"
+      ]
+     }
+    }
+   ],
+   "passives": {
+    "Ranger": [
+     {
+      "id": "ranger_huntress_notable2",
+      "points": 5,
+      "stats": [
+       "10% increased Projectile Speed",
+       "6% increased Attack Speed",
+       "+10 to Dexterity"
+      ]
+     },
+     {
+      "id": "projectiles23",
+      "points": 7,
+      "stats": [
+       "+15% Surpassing chance to Pierce a target",
+       "15% increased Projectile Damage"
+      ]
+     },
+     {
+      "id": "ranged32",
+      "points": 8,
+      "stats": [
+       "5% reduced Attack Speed",
+       "40% increased Projectile Damage",
+       "40% increased Projectile Stun Buildup"
+      ]
+     },
+     {
+      "id": "duelist_mercenary_notable2",
+      "points": 9,
+      "stats": [
+       "15% increased Projectile Damage",
+       "30% increased Stun Buildup against enemies within 2 metres",
+       "+5 to Strength and Dexterity"
+      ]
+     },
+     {
+      "id": "ranged31",
+      "points": 9,
+      "stats": [
+       "15% increased Accuracy Rating",
+       "20% increased Projectile Damage"
+      ]
+     },
+     {
+      "id": "deflect12",
+      "points": 10,
+      "stats": [
+       "Successfully Parrying a Melee Hit grants 40% increased damage to your next Projectile Attack",
+       "Successfully Parrying a Projectile Hit grants 40% increased Damage to your next Melee Attack"
+      ]
+     }
+    ],
+    "Huntress": [
+     {
+      "id": "ranger_huntress_notable2",
+      "points": 5,
+      "stats": [
+       "10% increased Projectile Speed",
+       "6% increased Attack Speed",
+       "+10 to Dexterity"
+      ]
+     },
+     {
+      "id": "projectiles23",
+      "points": 7,
+      "stats": [
+       "+15% Surpassing chance to Pierce a target",
+       "15% increased Projectile Damage"
+      ]
+     },
+     {
+      "id": "ranged32",
+      "points": 8,
+      "stats": [
+       "5% reduced Attack Speed",
+       "40% increased Projectile Damage",
+       "40% increased Projectile Stun Buildup"
+      ]
+     },
+     {
+      "id": "duelist_mercenary_notable2",
+      "points": 9,
+      "stats": [
+       "15% increased Projectile Damage",
+       "30% increased Stun Buildup against enemies within 2 metres",
+       "+5 to Strength and Dexterity"
+      ]
+     },
+     {
+      "id": "ranged31",
+      "points": 9,
+      "stats": [
+       "15% increased Accuracy Rating",
+       "20% increased Projectile Damage"
+      ]
+     },
+     {
+      "id": "deflect12",
+      "points": 10,
+      "stats": [
+       "Successfully Parrying a Melee Hit grants 40% increased damage to your next Projectile Attack",
+       "Successfully Parrying a Projectile Hit grants 40% increased Damage to your next Melee Attack"
+      ]
+     }
+    ],
+    "Warrior": [
+     {
+      "id": "duelist_mercenary_notable2",
+      "points": 13,
+      "stats": [
+       "15% increased Projectile Damage",
+       "30% increased Stun Buildup against enemies within 2 metres",
+       "+5 to Strength and Dexterity"
+      ]
+     },
+     {
+      "id": "projectiles28_",
+      "points": 14,
+      "stats": [
+       "15% increased Projectile Damage",
+       "Projectiles have 10% chance to Chain an additional time from terrain"
+      ]
+     },
+     {
+      "id": "projectiles39",
+      "points": 15,
+      "stats": [
+       "20% increased Projectile Damage",
+       "20% increased chance to inflict Ailments with Projectiles"
+      ]
+     },
+     {
+      "id": "armour31",
+      "points": 16,
+      "stats": [
+       "30% increased Armour",
+       "Defend with 120% of Armour against Projectile Attacks"
+      ]
+     },
+     {
+      "id": "ranged25",
+      "points": 17,
+      "stats": [
+       "Projectiles deal 75% increased Damage against Heavy Stunned Enemies"
+      ]
+     },
+     {
+      "id": "ranged40",
+      "points": 19,
+      "stats": [
+       "25% increased chance to inflict Ailments with Projectiles"
+      ]
+     }
+    ],
+    "Duelist": [
+     {
+      "id": "duelist_mercenary_notable2",
+      "points": 5,
+      "stats": [
+       "15% increased Projectile Damage",
+       "30% increased Stun Buildup against enemies within 2 metres",
+       "+5 to Strength and Dexterity"
+      ]
+     },
+     {
+      "id": "projectiles28_",
+      "points": 8,
+      "stats": [
+       "15% increased Projectile Damage",
+       "Projectiles have 10% chance to Chain an additional time from terrain"
+      ]
+     },
+     {
+      "id": "ranged32",
+      "points": 10,
+      "stats": [
+       "5% reduced Attack Speed",
+       "40% increased Projectile Damage",
+       "40% increased Projectile Stun Buildup"
+      ]
+     },
+     {
+      "id": "ranged31",
+      "points": 11,
+      "stats": [
+       "15% increased Accuracy Rating",
+       "20% increased Projectile Damage"
+      ]
+     },
+     {
+      "id": "deflect12",
+      "points": 13,
+      "stats": [
+       "Successfully Parrying a Melee Hit grants 40% increased damage to your next Projectile Attack",
+       "Successfully Parrying a Projectile Hit grants 40% increased Damage to your next Melee Attack"
+      ]
+     },
+     {
+      "id": "ranged21",
+      "points": 13,
+      "stats": [
+       "+0.4 metres to Melee Strike Range if you've dealt a Projectile Attack Hit in the past eight seconds",
+       "Projectiles have 25% chance to Fork if you've dealt a Melee Hit in the past eight seconds"
+      ]
+     }
+    ],
+    "Mercenary": [
+     {
+      "id": "duelist_mercenary_notable2",
+      "points": 5,
+      "stats": [
+       "15% increased Projectile Damage",
+       "30% increased Stun Buildup against enemies within 2 metres",
+       "+5 to Strength and Dexterity"
+      ]
+     },
+     {
+      "id": "projectiles28_",
+      "points": 8,
+      "stats": [
+       "15% increased Projectile Damage",
+       "Projectiles have 10% chance to Chain an additional time from terrain"
+      ]
+     },
+     {
+      "id": "ranged32",
+      "points": 10,
+      "stats": [
+       "5% reduced Attack Speed",
+       "40% increased Projectile Damage",
+       "40% increased Projectile Stun Buildup"
+      ]
+     },
+     {
+      "id": "ranged31",
+      "points": 11,
+      "stats": [
+       "15% increased Accuracy Rating",
+       "20% increased Projectile Damage"
+      ]
+     },
+     {
+      "id": "deflect12",
+      "points": 13,
+      "stats": [
+       "Successfully Parrying a Melee Hit grants 40% increased damage to your next Projectile Attack",
+       "Successfully Parrying a Projectile Hit grants 40% increased Damage to your next Melee Attack"
+      ]
+     },
+     {
+      "id": "ranged21",
+      "points": 13,
+      "stats": [
+       "+0.4 metres to Melee Strike Range if you've dealt a Projectile Attack Hit in the past eight seconds",
+       "Projectiles have 25% chance to Fork if you've dealt a Melee Hit in the past eight seconds"
+      ]
+     }
+    ],
+    "Druid": [
+     {
+      "id": "projectiles39",
+      "points": 11,
+      "stats": [
+       "20% increased Projectile Damage",
+       "20% increased chance to inflict Ailments with Projectiles"
+      ]
+     },
+     {
+      "id": "armour31",
+      "points": 16,
+      "stats": [
+       "30% increased Armour",
+       "Defend with 120% of Armour against Projectile Attacks"
+      ]
+     },
+     {
+      "id": "projectiles28_",
+      "points": 22,
+      "stats": [
+       "15% increased Projectile Damage",
+       "Projectiles have 10% chance to Chain an additional time from terrain"
+      ]
+     }
+    ],
+    "Witch": [
+     {
+      "id": "projectiles39",
+      "points": 15,
+      "stats": [
+       "20% increased Projectile Damage",
+       "20% increased chance to inflict Ailments with Projectiles"
+      ]
+     },
+     {
+      "id": "ranger_huntress_notable2",
+      "points": 19,
+      "stats": [
+       "10% increased Projectile Speed",
+       "6% increased Attack Speed",
+       "+10 to Dexterity"
+      ]
+     },
+     {
+      "id": "ranged30_",
+      "points": 20,
+      "stats": [
+       "3% increased Movement Speed",
+       "15% increased Projectile Speed",
+       "15% increased Projectile Damage"
+      ]
+     },
+     {
+      "id": "projectiles23",
+      "points": 21,
+      "stats": [
+       "+15% Surpassing chance to Pierce a target",
+       "15% increased Projectile Damage"
+      ]
+     },
+     {
+      "id": "accuracy28",
+      "points": 22,
+      "stats": [
+       "Projectiles have 50% increased Critical Damage Bonus against Enemies within 2m",
+       "30% increased penalty to Accuracy Rating at range"
+      ]
+     },
+     {
+      "id": "deflect12",
+      "points": 22,
+      "stats": [
+       "Successfully Parrying a Melee Hit grants 40% increased damage to your next Projectile Attack",
+       "Successfully Parrying a Projectile Hit grants 40% increased Damage to your next Melee Attack"
+      ]
+     }
+    ],
+    "Sorceress": [
+     {
+      "id": "projectiles39",
+      "points": 15,
+      "stats": [
+       "20% increased Projectile Damage",
+       "20% increased chance to inflict Ailments with Projectiles"
+      ]
+     },
+     {
+      "id": "ranger_huntress_notable2",
+      "points": 19,
+      "stats": [
+       "10% increased Projectile Speed",
+       "6% increased Attack Speed",
+       "+10 to Dexterity"
+      ]
+     },
+     {
+      "id": "ranged30_",
+      "points": 20,
+      "stats": [
+       "3% increased Movement Speed",
+       "15% increased Projectile Speed",
+       "15% increased Projectile Damage"
+      ]
+     },
+     {
+      "id": "projectiles23",
+      "points": 21,
+      "stats": [
+       "+15% Surpassing chance to Pierce a target",
+       "15% increased Projectile Damage"
+      ]
+     },
+     {
+      "id": "accuracy28",
+      "points": 22,
+      "stats": [
+       "Projectiles have 50% increased Critical Damage Bonus against Enemies within 2m",
+       "30% increased penalty to Accuracy Rating at range"
+      ]
+     },
+     {
+      "id": "deflect12",
+      "points": 22,
+      "stats": [
+       "Successfully Parrying a Melee Hit grants 40% increased damage to your next Projectile Attack",
+       "Successfully Parrying a Projectile Hit grants 40% increased Damage to your next Melee Attack"
+      ]
+     }
+    ],
+    "Shadow": [
+     {
+      "id": "ranger_huntress_notable2",
+      "points": 9,
+      "stats": [
+       "10% increased Projectile Speed",
+       "6% increased Attack Speed",
+       "+10 to Dexterity"
+      ]
+     },
+     {
+      "id": "projectiles23",
+      "points": 11,
+      "stats": [
+       "+15% Surpassing chance to Pierce a target",
+       "15% increased Projectile Damage"
+      ]
+     },
+     {
+      "id": "deflect12",
+      "points": 14,
+      "stats": [
+       "Successfully Parrying a Melee Hit grants 40% increased damage to your next Projectile Attack",
+       "Successfully Parrying a Projectile Hit grants 40% increased Damage to your next Melee Attack"
+      ]
+     },
+     {
+      "id": "ranged21",
+      "points": 14,
+      "stats": [
+       "+0.4 metres to Melee Strike Range if you've dealt a Projectile Attack Hit in the past eight seconds",
+       "Projectiles have 25% chance to Fork if you've dealt a Melee Hit in the past eight seconds"
+      ]
+     },
+     {
+      "id": "accuracy28",
+      "points": 15,
+      "stats": [
+       "Projectiles have 50% increased Critical Damage Bonus against Enemies within 2m",
+       "30% increased penalty to Accuracy Rating at range"
+      ]
+     },
+     {
+      "id": "accuracy40",
+      "points": 16,
+      "stats": [
+       "8% increased Projectile Speed",
+       "6% increased Attack Speed",
+       "12% increased Accuracy Rating"
+      ]
+     }
+    ],
+    "Monk": [
+     {
+      "id": "ranger_huntress_notable2",
+      "points": 9,
+      "stats": [
+       "10% increased Projectile Speed",
+       "6% increased Attack Speed",
+       "+10 to Dexterity"
+      ]
+     },
+     {
+      "id": "projectiles23",
+      "points": 11,
+      "stats": [
+       "+15% Surpassing chance to Pierce a target",
+       "15% increased Projectile Damage"
+      ]
+     },
+     {
+      "id": "deflect12",
+      "points": 14,
+      "stats": [
+       "Successfully Parrying a Melee Hit grants 40% increased damage to your next Projectile Attack",
+       "Successfully Parrying a Projectile Hit grants 40% increased Damage to your next Melee Attack"
+      ]
+     },
+     {
+      "id": "ranged21",
+      "points": 14,
+      "stats": [
+       "+0.4 metres to Melee Strike Range if you've dealt a Projectile Attack Hit in the past eight seconds",
+       "Projectiles have 25% chance to Fork if you've dealt a Melee Hit in the past eight seconds"
+      ]
+     },
+     {
+      "id": "accuracy28",
+      "points": 15,
+      "stats": [
+       "Projectiles have 50% increased Critical Damage Bonus against Enemies within 2m",
+       "30% increased penalty to Accuracy Rating at range"
+      ]
+     },
+     {
+      "id": "accuracy40",
+      "points": 16,
+      "stats": [
+       "8% increased Projectile Speed",
+       "6% increased Attack Speed",
+       "12% increased Accuracy Rating"
+      ]
+     }
+    ]
+   }
+  },
+  "melee": {
+   "stages": [
+    {
+     "from": 1,
+     "skills": [
+      {
+       "name": "Boneshatter",
+       "supports": [
+        {
+         "name": "Heightened Accuracy I",
+         "gain": 38
+        }
+       ]
+      },
+      {
+       "name": "Rolling Slam",
+       "why": "control",
+       "supports": []
+      }
+     ]
+    },
+    {
+     "from": 14,
+     "skills": [
+      {
+       "name": "Boneshatter",
+       "supports": [
+        {
+         "name": "Heightened Accuracy I",
+         "gain": 31
+        },
+        {
+         "name": "Concentrated Area",
+         "gain": 30
+        }
+       ]
+      },
+      {
+       "name": "Armour Breaker",
+       "why": "boost",
+       "supports": []
+      },
+      {
+       "name": "Perfect Strike",
+       "why": "boss",
+       "supports": [
+        {
+         "name": "Heightened Accuracy I",
+         "gain": 31
+        },
+        {
+         "name": "Concentrated Area",
+         "gain": 30
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "from": 31,
+     "skills": [
+      {
+       "name": "Boneshatter",
+       "supports": [
+        {
+         "name": "Brutality II",
+         "gain": 56
+        },
+        {
+         "name": "Concentrated Area",
+         "gain": 53
+        }
+       ]
+      },
+      {
+       "name": "Leap Slam",
+       "why": "movement",
+       "supports": []
+      },
+      {
+       "name": "Sunder",
+       "why": "damage",
+       "supports": [
+        {
+         "name": "Brutality II",
+         "gain": 51
+        },
+        {
+         "name": "Concentrated Area",
+         "gain": 49
+        }
+       ]
+      },
+      {
+       "name": "Armour Breaker",
+       "why": "boost",
+       "supports": []
+      }
+     ]
+    },
+    {
+     "from": 52,
+     "skills": [
+      {
+       "name": "Boneshatter",
+       "supports": [
+        {
+         "name": "Brutality II",
+         "gain": 33
+        },
+        {
+         "name": "Concentrated Area",
+         "gain": 55
+        },
+        {
+         "name": "Heightened Accuracy I",
+         "gain": 22
+        }
+       ]
+      },
+      {
+       "name": "Leap Slam",
+       "why": "movement",
+       "supports": []
+      },
+      {
+       "name": "Hammer of the Gods",
+       "why": "boss",
+       "supports": [
+        {
+         "name": "Brutality II",
+         "gain": 43
+        },
+        {
+         "name": "Concentrated Area",
+         "gain": 41
+        }
+       ]
+      },
+      {
+       "name": "Armour Breaker",
+       "why": "boost",
+       "supports": []
+      }
+     ]
+    },
+    {
+     "from": 65,
+     "skills": [
+      {
+       "name": "Boneshatter",
+       "supports": [
+        {
+         "name": "Brutality II",
+         "gain": 56
+        },
+        {
+         "name": "Concentrated Area",
+         "gain": 54
+        },
+        {
+         "name": "Heavy Swing",
+         "gain": 44
+        },
+        {
+         "name": "Rapid Attacks II",
+         "gain": 20
+        }
+       ]
+      },
+      {
+       "name": "Leap Slam",
+       "why": "movement",
+       "supports": []
+      },
+      {
+       "name": "Hammer of the Gods",
+       "why": "boss",
+       "supports": [
+        {
+         "name": "Brutality II",
+         "gain": 41
+        },
+        {
+         "name": "Concentrated Area",
+         "gain": 39
+        }
+       ]
+      },
+      {
+       "name": "Armour Breaker",
+       "why": "boost",
+       "supports": []
+      }
+     ]
+    },
+    {
+     "from": 82,
+     "skills": [
+      {
+       "name": "Boneshatter",
+       "supports": [
+        {
+         "name": "Brutality II",
+         "gain": 54
+        },
+        {
+         "name": "Concentrated Area",
+         "gain": 52
+        },
+        {
+         "name": "Heavy Swing",
+         "gain": 42
+        },
+        {
+         "name": "Close Combat II",
+         "gain": 27
+        },
+        {
+         "name": "Heft",
+         "gain": 24
+        }
+       ]
+      },
+      {
+       "name": "Leap Slam",
+       "why": "movement",
+       "supports": []
+      },
+      {
+       "name": "Hammer of the Gods",
+       "why": "boss",
+       "supports": [
+        {
+         "name": "Brutality II",
+         "gain": 40
+        },
+        {
+         "name": "Concentrated Area",
+         "gain": 38
+        }
+       ]
+      },
+      {
+       "name": "Armour Breaker",
+       "why": "boost",
+       "supports": []
+      }
+     ]
+    }
+   ],
+   "ascendancies": [
+    {
+     "name": "Titan",
+     "className": "Warrior",
+     "notable": {
+      "id": "AscendancyWarrior1Notable4",
+      "stats": [
+       "25% more Damage against Heavy Stunned Enemies",
+       "Your Hits are Crushing Blows"
+      ]
+     }
+    },
+    {
+     "name": "Warbringer",
+     "className": "Warrior",
+     "notable": {
+      "id": "AscendancyWarrior2Notable4_",
+      "stats": [
+       "Warcries Explode Corpses dealing 25% of their Life as Physical Damage",
+       "Warcries do not expend their Cooldown when used"
+      ]
+     }
+    }
+   ],
+   "passives": {
+    "Ranger": [
+     {
+      "id": "melee36_",
+      "points": 9,
+      "stats": [
+       "20% increased Accuracy Rating with Melee Weapons",
+       "+0.3 metres to Melee Strike Range"
+      ]
+     },
+     {
+      "id": "deflect12",
+      "points": 10,
+      "stats": [
+       "Successfully Parrying a Melee Hit grants 40% increased damage to your next Projectile Attack",
+       "Successfully Parrying a Projectile Hit grants 40% increased Damage to your next Melee Attack"
+      ]
+     },
+     {
+      "id": "ranged21",
+      "points": 10,
+      "stats": [
+       "+0.4 metres to Melee Strike Range if you've dealt a Projectile Attack Hit in the past eight seconds",
+       "Projectiles have 25% chance to Fork if you've dealt a Melee Hit in the past eight seconds"
+      ]
+     },
+     {
+      "id": "melee37_",
+      "points": 12,
+      "stats": [
+       "15% increased Melee Damage",
+       "15% increased Stun Buildup with Melee Damage",
+       "+15 to Strength"
+      ]
+     },
+     {
+      "id": "enemies_on_low_life9_",
+      "points": 13,
+      "stats": [
+       "20% increased Area of Effect if you've Stunned an Enemy with a Two Handed Melee Weapon Recently"
+      ]
+     },
+     {
+      "id": "ranged25",
+      "points": 13,
+      "stats": [
+       "Projectiles deal 75% increased Damage against Heavy Stunned Enemies"
+      ]
+     }
+    ],
+    "Huntress": [
+     {
+      "id": "melee36_",
+      "points": 9,
+      "stats": [
+       "20% increased Accuracy Rating with Melee Weapons",
+       "+0.3 metres to Melee Strike Range"
+      ]
+     },
+     {
+      "id": "deflect12",
+      "points": 10,
+      "stats": [
+       "Successfully Parrying a Melee Hit grants 40% increased damage to your next Projectile Attack",
+       "Successfully Parrying a Projectile Hit grants 40% increased Damage to your next Melee Attack"
+      ]
+     },
+     {
+      "id": "ranged21",
+      "points": 10,
+      "stats": [
+       "+0.4 metres to Melee Strike Range if you've dealt a Projectile Attack Hit in the past eight seconds",
+       "Projectiles have 25% chance to Fork if you've dealt a Melee Hit in the past eight seconds"
+      ]
+     },
+     {
+      "id": "melee37_",
+      "points": 12,
+      "stats": [
+       "15% increased Melee Damage",
+       "15% increased Stun Buildup with Melee Damage",
+       "+15 to Strength"
+      ]
+     },
+     {
+      "id": "enemies_on_low_life9_",
+      "points": 13,
+      "stats": [
+       "20% increased Area of Effect if you've Stunned an Enemy with a Two Handed Melee Weapon Recently"
+      ]
+     },
+     {
+      "id": "ranged25",
+      "points": 13,
+      "stats": [
+       "Projectiles deal 75% increased Damage against Heavy Stunned Enemies"
+      ]
+     }
+    ],
+    "Warrior": [
+     {
+      "id": "marauder_brute_notable1",
+      "points": 5,
+      "stats": [
+       "10% increased Stun Buildup",
+       "16% increased Melee Damage",
+       "+10 to Strength"
+      ]
+     },
+     {
+      "id": "block15",
+      "points": 7,
+      "stats": [
+       "12% increased Block chance",
+       "Your Heavy Stun buildup empties 50% faster"
+      ]
+     },
+     {
+      "id": "melee55",
+      "points": 7,
+      "stats": [
+       "20% increased Melee Damage",
+       "40% increased Melee Damage against Heavy Stunned enemies"
+      ]
+     },
+     {
+      "id": "fire38",
+      "points": 9,
+      "stats": [
+       "Gain 12% of Physical Damage as Extra Fire Damage"
+      ]
+     },
+     {
+      "id": "armour_break37",
+      "points": 12,
+      "stats": [
+       "Break 40% increased Armour",
+       "15% increased Physical Damage"
+      ]
+     },
+     {
+      "id": "armour_break38",
+      "points": 12,
+      "stats": [
+       "5% increased Physical Damage per Blinded Enemy in your Presence"
+      ]
+     }
+    ],
+    "Duelist": [
+     {
+      "id": "melee36_",
+      "points": 7,
+      "stats": [
+       "20% increased Accuracy Rating with Melee Weapons",
+       "+0.3 metres to Melee Strike Range"
+      ]
+     },
+     {
+      "id": "melee37_",
+      "points": 10,
+      "stats": [
+       "15% increased Melee Damage",
+       "15% increased Stun Buildup with Melee Damage",
+       "+15 to Strength"
+      ]
+     },
+     {
+      "id": "armour_break37",
+      "points": 11,
+      "stats": [
+       "Break 40% increased Armour",
+       "15% increased Physical Damage"
+      ]
+     },
+     {
+      "id": "armour_break38",
+      "points": 11,
+      "stats": [
+       "5% increased Physical Damage per Blinded Enemy in your Presence"
+      ]
+     },
+     {
+      "id": "block15",
+      "points": 11,
+      "stats": [
+       "12% increased Block chance",
+       "Your Heavy Stun buildup empties 50% faster"
+      ]
+     },
+     {
+      "id": "deflect12",
+      "points": 13,
+      "stats": [
+       "Successfully Parrying a Melee Hit grants 40% increased damage to your next Projectile Attack",
+       "Successfully Parrying a Projectile Hit grants 40% increased Damage to your next Melee Attack"
+      ]
+     }
+    ],
+    "Mercenary": [
+     {
+      "id": "melee36_",
+      "points": 7,
+      "stats": [
+       "20% increased Accuracy Rating with Melee Weapons",
+       "+0.3 metres to Melee Strike Range"
+      ]
+     },
+     {
+      "id": "melee37_",
+      "points": 10,
+      "stats": [
+       "15% increased Melee Damage",
+       "15% increased Stun Buildup with Melee Damage",
+       "+15 to Strength"
+      ]
+     },
+     {
+      "id": "armour_break37",
+      "points": 11,
+      "stats": [
+       "Break 40% increased Armour",
+       "15% increased Physical Damage"
+      ]
+     },
+     {
+      "id": "armour_break38",
+      "points": 11,
+      "stats": [
+       "5% increased Physical Damage per Blinded Enemy in your Presence"
+      ]
+     },
+     {
+      "id": "block15",
+      "points": 11,
+      "stats": [
+       "12% increased Block chance",
+       "Your Heavy Stun buildup empties 50% faster"
+      ]
+     },
+     {
+      "id": "deflect12",
+      "points": 13,
+      "stats": [
+       "Successfully Parrying a Melee Hit grants 40% increased damage to your next Projectile Attack",
+       "Successfully Parrying a Projectile Hit grants 40% increased Damage to your next Melee Attack"
+      ]
+     }
+    ],
+    "Druid": [
+     {
+      "id": "marauder_brute_notable1",
+      "points": 9,
+      "stats": [
+       "10% increased Stun Buildup",
+       "16% increased Melee Damage",
+       "+10 to Strength"
+      ]
+     },
+     {
+      "id": "bear16",
+      "points": 11,
+      "stats": [
+       "Enemies you Heavy Stun while Shapeshifted are Intimidated for 6 seconds"
+      ]
+     },
+     {
+      "id": "melee55",
+      "points": 11,
+      "stats": [
+       "20% increased Melee Damage",
+       "40% increased Melee Damage against Heavy Stunned enemies"
+      ]
+     },
+     {
+      "id": "stun27",
+      "points": 11,
+      "stats": [
+       "40% increased Stun Buildup against enemies within 2 metres",
+       "20% increased Melee Damage against Heavy Stunned enemies"
+      ]
+     },
+     {
+      "id": "shapeshifting12",
+      "points": 12,
+      "stats": [
+       "30% increased Physical Damage while Shapeshifted"
+      ]
+     },
+     {
+      "id": "area_attacks29",
+      "points": 13,
+      "stats": [
+       "20% increased Stun Buildup",
+       "25% increased Attack Area Damage",
+       "5% Surpassing chance for Slam Skills you use yourself to cause an Aftershock"
+      ]
+     }
+    ],
+    "Witch": [
+     {
+      "id": "physical33",
+      "points": 13,
+      "stats": [
+       "Gain 8% of Physical Damage as extra Chaos Damage"
+      ]
+     },
+     {
+      "id": "monkchakra24",
+      "points": 16,
+      "stats": [
+       "Gain 8% of Physical Damage as Extra Lightning Damage against Chilled Enemies",
+       "Gain 8% of Physical Damage as Extra Cold Damage against Shocked Enemies"
+      ]
+     },
+     {
+      "id": "physical54",
+      "points": 16,
+      "stats": [
+       "Debuffs you inflict have 5% increased Slow Magnitude",
+       "25% increased Physical Damage"
+      ]
+     },
+     {
+      "id": "physical_witch22",
+      "points": 16,
+      "stats": [
+       "Hits ignore Physical Damage Reduction of Pinned Enemy Monsters"
+      ]
+     },
+     {
+      "id": "bear16",
+      "points": 17,
+      "stats": [
+       "Enemies you Heavy Stun while Shapeshifted are Intimidated for 6 seconds"
+      ]
+     },
+     {
+      "id": "physical36",
+      "points": 17,
+      "stats": [
+       "15% increased effect of Fully Broken Armour",
+       "+10 to Strength",
+       "20% increased Physical Damage"
+      ]
+     }
+    ],
+    "Sorceress": [
+     {
+      "id": "physical33",
+      "points": 13,
+      "stats": [
+       "Gain 8% of Physical Damage as extra Chaos Damage"
+      ]
+     },
+     {
+      "id": "monkchakra24",
+      "points": 16,
+      "stats": [
+       "Gain 8% of Physical Damage as Extra Lightning Damage against Chilled Enemies",
+       "Gain 8% of Physical Damage as Extra Cold Damage against Shocked Enemies"
+      ]
+     },
+     {
+      "id": "physical54",
+      "points": 16,
+      "stats": [
+       "Debuffs you inflict have 5% increased Slow Magnitude",
+       "25% increased Physical Damage"
+      ]
+     },
+     {
+      "id": "physical_witch22",
+      "points": 16,
+      "stats": [
+       "Hits ignore Physical Damage Reduction of Pinned Enemy Monsters"
+      ]
+     },
+     {
+      "id": "bear16",
+      "points": 17,
+      "stats": [
+       "Enemies you Heavy Stun while Shapeshifted are Intimidated for 6 seconds"
+      ]
+     },
+     {
+      "id": "physical36",
+      "points": 17,
+      "stats": [
+       "15% increased effect of Fully Broken Armour",
+       "+10 to Strength",
+       "20% increased Physical Damage"
+      ]
+     }
+    ],
+    "Shadow": [
+     {
+      "id": "chaos35",
+      "points": 14,
+      "stats": [
+       "Hits Break 30% increased Armour on targets with Ailments",
+       "+10 to Strength",
+       "25% increased Physical Damage"
+      ]
+     },
+     {
+      "id": "deflect12",
+      "points": 14,
+      "stats": [
+       "Successfully Parrying a Melee Hit grants 40% increased damage to your next Projectile Attack",
+       "Successfully Parrying a Projectile Hit grants 40% increased Damage to your next Melee Attack"
+      ]
+     },
+     {
+      "id": "knockback18",
+      "points": 14,
+      "stats": [
+       "20% increased Stun Buildup",
+       "20% increased Knockback Distance",
+       "20% increased Physical Damage"
+      ]
+     },
+     {
+      "id": "ranged21",
+      "points": 14,
+      "stats": [
+       "+0.4 metres to Melee Strike Range if you've dealt a Projectile Attack Hit in the past eight seconds",
+       "Projectiles have 25% chance to Fork if you've dealt a Melee Hit in the past eight seconds"
+      ]
+     },
+     {
+      "id": "monkchakra24",
+      "points": 16,
+      "stats": [
+       "Gain 8% of Physical Damage as Extra Lightning Damage against Chilled Enemies",
+       "Gain 8% of Physical Damage as Extra Cold Damage against Shocked Enemies"
+      ]
+     },
+     {
+      "id": "physical33",
+      "points": 16,
+      "stats": [
+       "Gain 8% of Physical Damage as extra Chaos Damage"
+      ]
+     }
+    ],
+    "Monk": [
+     {
+      "id": "chaos35",
+      "points": 14,
+      "stats": [
+       "Hits Break 30% increased Armour on targets with Ailments",
+       "+10 to Strength",
+       "25% increased Physical Damage"
+      ]
+     },
+     {
+      "id": "deflect12",
+      "points": 14,
+      "stats": [
+       "Successfully Parrying a Melee Hit grants 40% increased damage to your next Projectile Attack",
+       "Successfully Parrying a Projectile Hit grants 40% increased Damage to your next Melee Attack"
+      ]
+     },
+     {
+      "id": "knockback18",
+      "points": 14,
+      "stats": [
+       "20% increased Stun Buildup",
+       "20% increased Knockback Distance",
+       "20% increased Physical Damage"
+      ]
+     },
+     {
+      "id": "ranged21",
+      "points": 14,
+      "stats": [
+       "+0.4 metres to Melee Strike Range if you've dealt a Projectile Attack Hit in the past eight seconds",
+       "Projectiles have 25% chance to Fork if you've dealt a Melee Hit in the past eight seconds"
+      ]
+     },
+     {
+      "id": "monkchakra24",
+      "points": 16,
+      "stats": [
+       "Gain 8% of Physical Damage as Extra Lightning Damage against Chilled Enemies",
+       "Gain 8% of Physical Damage as Extra Cold Damage against Shocked Enemies"
+      ]
+     },
+     {
+      "id": "physical33",
+      "points": 16,
+      "stats": [
+       "Gain 8% of Physical Damage as extra Chaos Damage"
+      ]
+     }
+    ]
+   }
+  },
+  "crit": {
+   "stages": [
+    {
+     "from": 1,
+     "skills": [
+      {
+       "name": "Glacial Cascade",
+       "supports": [
+        {
+         "name": "Heightened Accuracy I",
+         "gain": 36
+        }
+       ]
+      },
+      {
+       "name": "Killing Palm",
+       "why": "boost",
+       "supports": []
+      }
+     ]
+    },
+    {
+     "from": 14,
+     "skills": [
+      {
+       "name": "Ice Strike",
+       "supports": [
+        {
+         "name": "Concentrated Area",
+         "gain": 30
+        },
+        {
+         "name": "Heightened Accuracy I",
+         "gain": 29
+        }
+       ]
+      },
+      {
+       "name": "Tempest Bell",
+       "why": "boss",
+       "supports": []
+      },
+      {
+       "name": "Killing Palm",
+       "why": "boost",
+       "supports": []
+      }
+     ]
+    },
+    {
+     "from": 31,
+     "skills": [
+      {
+       "name": "Ice Strike",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 60
+        },
+        {
+         "name": "Concentrated Area",
+         "gain": 30
+        }
+       ]
+      },
+      {
+       "name": "Tempest Bell",
+       "why": "boss",
+       "supports": []
+      },
+      {
+       "name": "Herald of Ice",
+       "why": "boost",
+       "supports": []
+      },
+      {
+       "name": "Killing Palm",
+       "why": "boost",
+       "supports": []
+      }
+     ]
+    },
+    {
+     "from": 52,
+     "skills": [
+      {
+       "name": "Ice Strike",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 53
+        },
+        {
+         "name": "Concentrated Area",
+         "gain": 30
+        },
+        {
+         "name": "Cold Attunement",
+         "gain": 29
+        }
+       ]
+      },
+      {
+       "name": "Tempest Bell",
+       "why": "boss",
+       "supports": []
+      },
+      {
+       "name": "Herald of Ice",
+       "why": "boost",
+       "supports": []
+      },
+      {
+       "name": "Shattering Palm",
+       "why": "control",
+       "supports": []
+      }
+     ]
+    },
+    {
+     "from": 65,
+     "skills": [
+      {
+       "name": "Ice Strike",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 53
+        },
+        {
+         "name": "Concentrated Area",
+         "gain": 30
+        },
+        {
+         "name": "Cold Attunement",
+         "gain": 29
+        },
+        {
+         "name": "Crescendo II",
+         "gain": 25
+        }
+       ]
+      },
+      {
+       "name": "Tempest Bell",
+       "why": "boss",
+       "supports": []
+      },
+      {
+       "name": "Herald of Ice",
+       "why": "boost",
+       "supports": []
+      },
+      {
+       "name": "Shattering Palm",
+       "why": "control",
+       "supports": []
+      }
+     ]
+    },
+    {
+     "from": 82,
+     "skills": [
+      {
+       "name": "Ice Strike",
+       "supports": [
+        {
+         "name": "Elemental Penetration",
+         "gain": 53
+        },
+        {
+         "name": "Concentrated Area",
+         "gain": 30
+        },
+        {
+         "name": "Cold Attunement",
+         "gain": 29
+        },
+        {
+         "name": "Crescendo II",
+         "gain": 25
+        },
+        {
+         "name": "Elemental Armament II",
+         "gain": 24
+        }
+       ]
+      },
+      {
+       "name": "Tempest Bell",
+       "why": "boss",
+       "supports": []
+      },
+      {
+       "name": "Herald of Ice",
+       "why": "boost",
+       "supports": []
+      },
+      {
+       "name": "Shattering Palm",
+       "why": "control",
+       "supports": []
+      }
+     ]
+    }
+   ],
+   "ascendancies": [
+    {
+     "name": "Invoker",
+     "className": "Monk",
+     "notable": {
+      "id": "AscendancyMonk2Notable6",
+      "stats": [
+       "Critical Hits ignore non-negative Enemy Monster Elemental Resistances"
+      ]
+     }
+    },
+    {
+     "name": "Amazon",
+     "className": "Huntress",
+     "notable": {
+      "id": "AscendancyHuntress1Notable1",
+      "stats": [
+       "Chance to Hit with Attacks can exceed 100%",
+       "Gain additional Critical Hit Chance equal to 25% of excess chance to Hit with Attacks"
+      ]
+     }
+    }
+   ],
+   "passives": {
+    "Ranger": [
+     {
+      "id": "deflect11",
+      "points": 9,
+      "stats": [
+       "15% increased Parried Debuff Magnitude",
+       "Cannot be Critically Hit while Parrying"
+      ]
+     },
+     {
+      "id": "criticals39",
+      "points": 12,
+      "stats": [
+       "Opening Blows have 45% increased Critical Damage Bonus"
+      ]
+     },
+     {
+      "id": "criticals80",
+      "points": 12,
+      "stats": [
+       "50% increased Critical Damage Bonus against Enemies that are on Low Life"
+      ]
+     },
+     {
+      "id": "pin8",
+      "points": 13,
+      "stats": [
+       "20% increased Pin Duration",
+       "Enemies Pinned by you cannot deal Critical Hits"
+      ]
+     },
+     {
+      "id": "criticals3",
+      "points": 14,
+      "stats": [
+       "35% increased Damage if you've dealt a Critical Hit in the past 8 seconds"
+      ]
+     },
+     {
+      "id": "projectiles29",
+      "points": 14,
+      "stats": [
+       "Projectiles have 25% increased Critical Damage Bonus against Enemies within 2m",
+       "Projectiles deal 25% increased Damage with Hits against Enemies within 2m"
+      ]
+     }
+    ],
+    "Huntress": [
+     {
+      "id": "deflect11",
+      "points": 9,
+      "stats": [
+       "15% increased Parried Debuff Magnitude",
+       "Cannot be Critically Hit while Parrying"
+      ]
+     },
+     {
+      "id": "criticals39",
+      "points": 12,
+      "stats": [
+       "Opening Blows have 45% increased Critical Damage Bonus"
+      ]
+     },
+     {
+      "id": "criticals80",
+      "points": 12,
+      "stats": [
+       "50% increased Critical Damage Bonus against Enemies that are on Low Life"
+      ]
+     },
+     {
+      "id": "pin8",
+      "points": 13,
+      "stats": [
+       "20% increased Pin Duration",
+       "Enemies Pinned by you cannot deal Critical Hits"
+      ]
+     },
+     {
+      "id": "criticals3",
+      "points": 14,
+      "stats": [
+       "35% increased Damage if you've dealt a Critical Hit in the past 8 seconds"
+      ]
+     },
+     {
+      "id": "projectiles29",
+      "points": 14,
+      "stats": [
+       "Projectiles have 25% increased Critical Damage Bonus against Enemies within 2m",
+       "Projectiles deal 25% increased Damage with Hits against Enemies within 2m"
+      ]
+     }
+    ],
+    "Warrior": [
+     {
+      "id": "armour32",
+      "points": 10,
+      "stats": [
+       "Defend with 200% of Armour against Critical Hits",
+       "+15 to Strength"
+      ]
+     },
+     {
+      "id": "criticals25_",
+      "points": 12,
+      "stats": [
+       "30% increased Critical Damage Bonus",
+       "20% increased Magnitude of Non-Damaging Ailments you inflict with Critical Hits"
+      ]
+     },
+     {
+      "id": "getting_hit14",
+      "points": 12,
+      "stats": [
+       "+6% to Thorns Critical Hit Chance"
+      ]
+     },
+     {
+      "id": "criticals51_",
+      "points": 13,
+      "stats": [
+       "Critical Hits Break 25% increased Armour",
+       "40% increased Critical Damage Bonus against Enemies with Fully Broken Armour"
+      ]
+     },
+     {
+      "id": "criticals73",
+      "points": 13,
+      "stats": [
+       "10% reduced maximum Mana",
+       "35% increased Magnitude of Non-Damaging Ailments you inflict with Critical Hits",
+       "+15 to Strength"
+      ]
+     },
+     {
+      "id": "criticals74",
+      "points": 13,
+      "stats": [
+       "35% increased Critical Damage Bonus",
+       "10% increased Mana Cost of Skills",
+       "+15 to Strength"
+      ]
+     }
+    ],
+    "Duelist": [
+     {
+      "id": "criticals80",
+      "points": 11,
+      "stats": [
+       "50% increased Critical Damage Bonus against Enemies that are on Low Life"
+      ]
+     },
+     {
+      "id": "criticals51_",
+      "points": 13,
+      "stats": [
+       "Critical Hits Break 25% increased Armour",
+       "40% increased Critical Damage Bonus against Enemies with Fully Broken Armour"
+      ]
+     },
+     {
+      "id": "pin8",
+      "points": 13,
+      "stats": [
+       "20% increased Pin Duration",
+       "Enemies Pinned by you cannot deal Critical Hits"
+      ]
+     },
+     {
+      "id": "armour32",
+      "points": 14,
+      "stats": [
+       "Defend with 200% of Armour against Critical Hits",
+       "+15 to Strength"
+      ]
+     },
+     {
+      "id": "bleed12",
+      "points": 15,
+      "stats": [
+       "30% increased Attack Damage against Bleeding Enemies",
+       "30% increased Magnitude of Bleeding you inflict with Critical Hits"
+      ]
+     },
+     {
+      "id": "deflect11",
+      "points": 15,
+      "stats": [
+       "15% increased Parried Debuff Magnitude",
+       "Cannot be Critically Hit while Parrying"
+      ]
+     }
+    ],
+    "Mercenary": [
+     {
+      "id": "criticals80",
+      "points": 11,
+      "stats": [
+       "50% increased Critical Damage Bonus against Enemies that are on Low Life"
+      ]
+     },
+     {
+      "id": "criticals51_",
+      "points": 13,
+      "stats": [
+       "Critical Hits Break 25% increased Armour",
+       "40% increased Critical Damage Bonus against Enemies with Fully Broken Armour"
+      ]
+     },
+     {
+      "id": "pin8",
+      "points": 13,
+      "stats": [
+       "20% increased Pin Duration",
+       "Enemies Pinned by you cannot deal Critical Hits"
+      ]
+     },
+     {
+      "id": "armour32",
+      "points": 14,
+      "stats": [
+       "Defend with 200% of Armour against Critical Hits",
+       "+15 to Strength"
+      ]
+     },
+     {
+      "id": "bleed12",
+      "points": 15,
+      "stats": [
+       "30% increased Attack Damage against Bleeding Enemies",
+       "30% increased Magnitude of Bleeding you inflict with Critical Hits"
+      ]
+     },
+     {
+      "id": "deflect11",
+      "points": 15,
+      "stats": [
+       "15% increased Parried Debuff Magnitude",
+       "Cannot be Critically Hit while Parrying"
+      ]
+     }
+    ],
+    "Druid": [
+     {
+      "id": "criticals25_",
+      "points": 8,
+      "stats": [
+       "30% increased Critical Damage Bonus",
+       "20% increased Magnitude of Non-Damaging Ailments you inflict with Critical Hits"
+      ]
+     },
+     {
+      "id": "criticals26",
+      "points": 12,
+      "stats": [
+       "35% increased Critical Damage Bonus against Enemies that have exited your Presence Recently"
+      ]
+     },
+     {
+      "id": "criticals27",
+      "points": 12,
+      "stats": [
+       "40% increased Critical Damage Bonus against Unique Enemies"
+      ]
+     },
+     {
+      "id": "getting_hit14",
+      "points": 12,
+      "stats": [
+       "+6% to Thorns Critical Hit Chance"
+      ]
+     },
+     {
+      "id": "criticals73",
+      "points": 13,
+      "stats": [
+       "10% reduced maximum Mana",
+       "35% increased Magnitude of Non-Damaging Ailments you inflict with Critical Hits",
+       "+15 to Strength"
+      ]
+     },
+     {
+      "id": "criticals74",
+      "points": 13,
+      "stats": [
+       "35% increased Critical Damage Bonus",
+       "10% increased Mana Cost of Skills",
+       "+15 to Strength"
+      ]
+     }
+    ],
+    "Witch": [
+     {
+      "id": "spell_criticals14",
+      "points": 10,
+      "stats": [
+       "20% increased Critical Spell Damage Bonus",
+       "20% increased Spell Damage if you've dealt a Critical Hit Recently"
+      ]
+     },
+     {
+      "id": "criticals3",
+      "points": 11,
+      "stats": [
+       "35% increased Damage if you've dealt a Critical Hit in the past 8 seconds"
+      ]
+     },
+     {
+      "id": "criticals26",
+      "points": 12,
+      "stats": [
+       "35% increased Critical Damage Bonus against Enemies that have exited your Presence Recently"
+      ]
+     },
+     {
+      "id": "criticals27",
+      "points": 12,
+      "stats": [
+       "40% increased Critical Damage Bonus against Unique Enemies"
+      ]
+     },
+     {
+      "id": "spell_criticals11_",
+      "points": 12,
+      "stats": [
+       "8% increased Cast Speed if you've dealt a Critical Hit Recently",
+       "25% increased Spell Damage if you've dealt a Critical Hit Recently"
+      ]
+     },
+     {
+      "id": "criticals38_",
+      "points": 13,
+      "stats": [
+       "40% increased Critical Damage Bonus if you haven't dealt a Critical Hit Recently"
+      ]
+     }
+    ],
+    "Sorceress": [
+     {
+      "id": "spell_criticals14",
+      "points": 10,
+      "stats": [
+       "20% increased Critical Spell Damage Bonus",
+       "20% increased Spell Damage if you've dealt a Critical Hit Recently"
+      ]
+     },
+     {
+      "id": "criticals3",
+      "points": 11,
+      "stats": [
+       "35% increased Damage if you've dealt a Critical Hit in the past 8 seconds"
+      ]
+     },
+     {
+      "id": "criticals26",
+      "points": 12,
+      "stats": [
+       "35% increased Critical Damage Bonus against Enemies that have exited your Presence Recently"
+      ]
+     },
+     {
+      "id": "criticals27",
+      "points": 12,
+      "stats": [
+       "40% increased Critical Damage Bonus against Unique Enemies"
+      ]
+     },
+     {
+      "id": "spell_criticals11_",
+      "points": 12,
+      "stats": [
+       "8% increased Cast Speed if you've dealt a Critical Hit Recently",
+       "25% increased Spell Damage if you've dealt a Critical Hit Recently"
+      ]
+     },
+     {
+      "id": "criticals38_",
+      "points": 13,
+      "stats": [
+       "40% increased Critical Damage Bonus if you haven't dealt a Critical Hit Recently"
+      ]
+     }
+    ],
+    "Shadow": [
+     {
+      "id": "criticals3",
+      "points": 7,
+      "stats": [
+       "35% increased Damage if you've dealt a Critical Hit in the past 8 seconds"
+      ]
+     },
+     {
+      "id": "criticals38_",
+      "points": 9,
+      "stats": [
+       "40% increased Critical Damage Bonus if you haven't dealt a Critical Hit Recently"
+      ]
+     },
+     {
+      "id": "power_charges9",
+      "points": 10,
+      "stats": [
+       "40% increased Critical Damage Bonus if you've gained a Power Charge Recently"
+      ]
+     },
+     {
+      "id": "criticals39",
+      "points": 12,
+      "stats": [
+       "Opening Blows have 45% increased Critical Damage Bonus"
+      ]
+     },
+     {
+      "id": "blind11",
+      "points": 13,
+      "stats": [
+       "20% increased Blind Effect",
+       "Enemies Blinded by you have 30% reduced Critical Hit Chance"
+      ]
+     },
+     {
+      "id": "deflect11",
+      "points": 13,
+      "stats": [
+       "15% increased Parried Debuff Magnitude",
+       "Cannot be Critically Hit while Parrying"
+      ]
+     }
+    ],
+    "Monk": [
+     {
+      "id": "criticals3",
+      "points": 7,
+      "stats": [
+       "35% increased Damage if you've dealt a Critical Hit in the past 8 seconds"
+      ]
+     },
+     {
+      "id": "criticals38_",
+      "points": 9,
+      "stats": [
+       "40% increased Critical Damage Bonus if you haven't dealt a Critical Hit Recently"
+      ]
+     },
+     {
+      "id": "power_charges9",
+      "points": 10,
+      "stats": [
+       "40% increased Critical Damage Bonus if you've gained a Power Charge Recently"
+      ]
+     },
+     {
+      "id": "criticals39",
+      "points": 12,
+      "stats": [
+       "Opening Blows have 45% increased Critical Damage Bonus"
+      ]
+     },
+     {
+      "id": "blind11",
+      "points": 13,
+      "stats": [
+       "20% increased Blind Effect",
+       "Enemies Blinded by you have 30% reduced Critical Hit Chance"
+      ]
+     },
+     {
+      "id": "deflect11",
+      "points": 13,
+      "stats": [
+       "15% increased Parried Debuff Magnitude",
+       "Cannot be Critically Hit while Parrying"
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

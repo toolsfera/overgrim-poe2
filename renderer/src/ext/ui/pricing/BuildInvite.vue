@@ -1,9 +1,13 @@
 <template>
   <section class="ext-invite">
     <b>{{ t("quality.invite.title") }}</b>
-    <p>{{ t("quality.invite.text") }}</p>
     <p v-if="selectedPlan">
       {{ t("quality.invite.only_guide", { name: selectedPlan.name }) }}
+    </p>
+    <p v-else>
+      {{
+        t(templateId ? "quality.invite.with_template" : "quality.invite.text")
+      }}
     </p>
     <ExtButton
       v-if="openWidget"
@@ -20,6 +24,7 @@ export default { name: "ExtBuildInvite" };
 
 <script setup lang="ts">
 import { ExtButton } from "../components";
+import { useModGuide } from "../build-checker/mod-guide";
 import { selectedPlan } from "../build-checker/selected-build";
 import { useOpenWidget } from "../composables/use-open-widget";
 import { useExtI18n } from "../i18n";
@@ -27,6 +32,7 @@ import { useExtI18n } from "../i18n";
 /** Sem build carregada, a janela só dá notas de tier: isto diz o que falta e leva ao Verificador. */
 const { t } = useExtI18n();
 const openWidget = useOpenWidget();
+const { templateId } = useModGuide(() => undefined);
 </script>
 
 <style scoped>

@@ -16,8 +16,8 @@
     },
     {
       "type": "added",
-      "pt": "Sem build? Escolha um tipo (lacaios, raio, arco…) e veja o que procurar em cada peça",
-      "en": "No build yet? Pick a type (minions, lightning, bow…) and see what to look for on each piece"
+      "pt": "Sem build? Escolha um tipo (lacaios, raio, arco…) e siga por nível: gemas, suportes, peças e passivas",
+      "en": "No build yet? Pick a type (minions, lightning, bow…) and follow it by level: gems, supports, gear and passives"
     },
     {
       "type": "added",

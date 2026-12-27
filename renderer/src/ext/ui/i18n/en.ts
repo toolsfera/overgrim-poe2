@@ -847,6 +847,63 @@ export const en = {
     language_note:
       "Texts follow the game data language set in the app. If the game runs in another language, the search finds nothing.",
   },
+  build_path: {
+    parts: {
+      gems: "Gems by level",
+      gear: "What to look for on gear",
+      passives: "Passives and ascendancy",
+    },
+    stages: "Stages by level",
+    range: "Level {0} to {1}",
+    range_last: "Level {0} and up",
+    here: "You are here",
+    no_level:
+      "Pick the stage for your level. With log reading on, the app picks it for you.",
+    why: {
+      main: "Main skill",
+      damage: "More damage",
+      boost: "Strengthens the others",
+      control: "Holds enemies back",
+      defence: "Helps you survive",
+      curse: "Curse",
+      expose: "Lowers enemy resistance",
+      combo: "Used with the main skill",
+      boss: "For bosses",
+      movement: "To move around",
+    },
+    gain_hint: "Added {n}% damage in our measurement, counting the ones above",
+    next: "At level {0}",
+    enter: "In: {0}",
+    leave: "Out: {0}",
+    add_supports: "New supports on the main skill: {0}",
+    measured:
+      "The order of the supports was measured in Path of Building, on a simple character without passives. On yours the numbers change. Swap what you can't find.",
+    notice: "Level {level}: new {name} stage",
+    notice_detail: "See in the Build checker which gems to change.",
+    passives: {
+      intro:
+        "This is not a finished tree. Search the text below in the in-game tree: the matching points light up, and you choose the way.",
+      search: "Type in the tree's search:",
+      copy: "Copy",
+      copied: "Copied",
+      notables: "Notables near the start",
+      points: "{0} points from the class start",
+      none: "No notable of this type near this class's start.",
+      ascendancies: "Ascendancies that fit",
+    },
+    classes: {
+      Ranger: "Ranger",
+      Huntress: "Huntress",
+      Warrior: "Warrior",
+      Duelist: "Duelist",
+      Mercenary: "Mercenary",
+      Druid: "Druid",
+      Witch: "Witch",
+      Sorceress: "Sorceress",
+      Shadow: "Shadow",
+      Monk: "Monk",
+    },
+  },
   build_checker: {
     worn: {
       name: "I am wearing this item",
@@ -1752,15 +1809,23 @@ export const en = {
       text: "With it, the app tells you which mods suit your character, which piece to replace and how much your damage and life change. Without it, it can only show how strong each mod is.",
       only_guide:
         "The guide “{name}” is already picked and marks the mods below. Your character, from Path of Building, is missing.",
+      with_template:
+        "With it, the app compares pieces and measures how much your damage and life change. For now, the template counts.",
       open: "Load build",
     },
     plan: {
+      fit_good: "Good for the guide: {useful} of {total} mods help",
+      fit_some: "Partly fits the guide: {useful} of {total} mods",
+      fit_none: "No mod on this piece is in the guide",
       by: "By the guide “{name}”",
       others: "Not in the guide",
       no_piece:
         "The guide “{name}” doesn't say what to look for on this piece.",
     },
     template: {
+      fit_good: "Good for {name}: {useful} of {total} mods help",
+      fit_some: "Partly fits {name}: {useful} of {total} mods",
+      fit_none: "No mod on this piece helps {name}",
       title: "Or check by build type",
       none: "None",
       hint: "Just a reference: it shows the mods that usually suit this playstyle. Your own build, once loaded, counts more.",
@@ -1858,6 +1923,7 @@ export const en = {
     back: "Keep editing",
   },
   xp: {
+    of_xp: "{0} XP",
     value_hint: "How much of the normal experience you get in this area",
     gauge_hint:
       "One square per area level. Green ones give 90% or more; the tall one is the area you are in",
@@ -1994,6 +2060,8 @@ export const en = {
     "unreadable": "Could not read the AI answer. Try again.",
   },
   area_card: {
+    where: "Where:",
+    toggle: "Mark or unmark",
     guide:
       "Open act {0} in the campaign guide, where the AI checks the web for changes",
     deaths: "{n} death | {n} deaths",
