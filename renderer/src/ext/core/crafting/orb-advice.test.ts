@@ -14,6 +14,7 @@ it("diz quando parar e quando ainda vale um orbe", () => {
   expect(orbAdvice("better", potential("low"))).toBe("equip");
   expect(orbAdvice("empty", potential("some"))).toBe("equip-more");
   expect(orbAdvice("worse", potential("high"))).toBe("go");
+  expect(orbAdvice("worse", potential("high"), true)).toBe("risky");
   expect(orbAdvice("worse", potential("some"))).toBe("risky");
   expect(orbAdvice("worse", potential("low"))).toBe("short");
   expect(orbAdvice("worse", undefined)).toBe("full");

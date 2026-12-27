@@ -16,11 +16,13 @@ export type OrbAdvice =
 export function orbAdvice(
   swap: SwapLevel | undefined,
   potential: ItemPotential | undefined,
+  /** O guia usa outro tipo de peça no lugar: o orbe gasto aqui não segue com a build. */
+  offGuide = false,
 ): OrbAdvice {
   const wins = swap === "better" || swap === "empty";
   if (wins)
     return potential && potential.level !== "low" ? "equip-more" : "equip";
   if (!potential) return "full";
   if (potential.level === "low") return "short";
-  return potential.level === "high" ? "go" : "risky";
+  return potential.level === "high" && !offGuide ? "go" : "risky";
 }
