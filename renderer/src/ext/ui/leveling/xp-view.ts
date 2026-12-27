@@ -24,6 +24,10 @@ export function useXpView(props: XpProps) {
     const shown = value < 100 && value > 99 ? 99 : value;
     return `${shown < 10 ? formatNumber(shown, locale.value) : Math.round(shown)}%`;
   });
+  /** Quanto da experiência se perde, em %; 0 quando a área rende tudo. */
+  const lost = computed(() =>
+    exp.value >= 100 ? 0 : Math.max(1, Math.round(100 - exp.value)),
+  );
   const advice = computed(() => xpAdvice(props.level, props.area));
   const rangeText = computed(() => {
     const { low, high } = goodXpAreas(props.level);
@@ -39,5 +43,5 @@ export function useXpView(props: XpProps) {
     if (!props.area) return t("xp.need_area");
     return t(`xp.advice.${advice.value}`);
   });
-  return { ready, expText, rangeText, tone, headline };
+  return { ready, expText, lost, rangeText, tone, headline };
 }

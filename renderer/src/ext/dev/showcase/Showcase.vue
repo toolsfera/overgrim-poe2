@@ -212,6 +212,7 @@
       <XpStrip :level="80" known :area="79" :show-exp="false" />
       <XpThin :level="42" known :area="46" show-exp />
       <XpThin :level="42" known :area="42" show-exp :editable="false" />
+      <XpThin :level="49" known :area="47" show-exp :editable="false" />
       <XpThin :level="1" :known="false" :area="0" show-exp :editable="false" />
       <SightCard v-if="shownChips[0]" :chip="shownChips[0]" :at="cardAt" />
     </div>
