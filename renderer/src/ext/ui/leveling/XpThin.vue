@@ -8,9 +8,22 @@
       <strong v-if="showExp" :title="`${headline}\n${t('xp.value_hint')}`">{{
         expText
       }}</strong>
-      <span class="ext-xp-thin__area" :title="rangeText">{{
-        t("xp.area", [area])
-      }}</span>
+      <span class="ext-xp-thin__area">{{ t("xp.area", [area]) }}</span>
+      <!-- A mesma régua do painel: verdes rendem bem; o alto é a área atual. -->
+      <span
+        class="ext-xp-thin__ruler"
+        role="img"
+        :aria-label="rangeText"
+        :title="`${rangeText}\n${t('xp.gauge_hint')}`"
+      >
+        <i
+          v-for="cell in cells"
+          :key="cell.level"
+          :data-good="cell.good || undefined"
+          :data-here="cell.here || undefined"
+        />
+      </span>
+      <span class="ext-xp-thin__range">{{ rangeText }}</span>
     </template>
     <span v-else class="ext-xp-thin__area">{{ headline }}</span>
     <span
@@ -40,7 +53,9 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from "vue";
 import ExtIcon from "../components/ExtIcon.vue";
+import { xpRuler } from "../../core/reference/xp-range";
 import AreaSights from "../area/AreaSights.vue";
 import { useExtI18n } from "../i18n";
 import LevelStepper from "./LevelStepper.vue";
@@ -61,21 +76,24 @@ const emit = defineEmits<{
 }>();
 const { t } = useExtI18n();
 const { ready, expText, rangeText, tone, headline } = useXpView(props);
+const cells = computed(() => xpRuler(props.level, props.area));
 </script>
 
 <style scoped>
 .ext-xp-thin {
   --tone: var(--ext-muted);
   --ext-sight-icon: 1.375rem;
+  position: relative;
+  isolation: isolate;
   display: flex;
-  /* A largura do vão entre o relógio e o globo de mana, em 16:9. */
-  width: 38vw;
-  height: 1.625rem;
+  /* Do tamanho do que mostra, até o vão entre o relógio e o globo de mana, em 16:9. */
+  width: fit-content;
+  max-width: 38vw;
+  height: 1.875rem;
   box-sizing: border-box;
   align-items: center;
   gap: var(--ext-space-3);
-  padding: 0 var(--ext-space-2);
-  background: color-mix(in srgb, var(--ext-panel) 82%, transparent);
+  padding: 0 2rem;
   color: var(--ext-ink);
   font-size: 0.875rem;
   line-height: 1.2;
@@ -90,9 +108,54 @@ const { ready, expText, rangeText, tone, headline } = useXpView(props);
 .ext-xp-thin[data-tone="bad"] {
   --tone: var(--ext-verdict-skip);
 }
+/* O fundo se dissolve nas pontas, com um filete em cima: sem caixa cortada sobre o jogo. */
+.ext-xp-thin::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-top: 1px solid var(--ext-bronze);
+  background: color-mix(in srgb, var(--ext-panel) 88%, transparent);
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 2.5rem,
+    #000 calc(100% - 2.5rem),
+    transparent
+  );
+  pointer-events: none;
+}
 .ext-xp-thin strong {
   color: var(--tone);
-  font-weight: normal;
+  font: normal 1.125rem/1 var(--ext-font-display);
+}
+.ext-xp-thin__ruler {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  height: 0.875rem;
+}
+.ext-xp-thin__ruler > i {
+  width: 0.3125rem;
+  height: 0.3125rem;
+  background: var(--ext-field-line);
+}
+.ext-xp-thin__ruler > i[data-good] {
+  background: color-mix(in srgb, var(--ext-verdict-run) 75%, transparent);
+}
+.ext-xp-thin__ruler > i[data-here] {
+  height: 100%;
+  background: var(--tone);
+  outline: 1px solid var(--ext-ink);
+}
+.ext-xp-thin__range {
+  flex: none;
+  color: var(--ext-muted);
+}
+/* Com chefe e baús na linha, o espaço é deles; a faixa continua na régua e na dica. */
+.ext-xp-thin:has(.ext-sight) .ext-xp-thin__range {
+  display: none;
 }
 .ext-xp-thin strong,
 .ext-xp-thin__area {
@@ -116,7 +179,7 @@ const { ready, expText, rangeText, tone, headline } = useXpView(props);
 .ext-xp-thin :deep(.ext-sights) {
   width: auto;
   min-width: 0;
-  flex: 1;
+  flex: 0 1 auto;
   gap: var(--ext-space-3);
   padding: 0;
   border: 0;
