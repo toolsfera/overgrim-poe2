@@ -102,6 +102,8 @@ export const checkerEn = {
       damage: "damage",
       life: "effective life",
       own_hint: "Damage of this skill.",
+      weak_hint:
+        "It deals little damage: compared with your strongest skill, this swap is only worth {share}.",
       main_hint:
         "This skill deals no damage: it is the damage of your strongest one.",
       same_hint:
@@ -318,6 +320,8 @@ export const checkerPt: typeof checkerEn = {
       damage: "dano",
       life: "vida efetiva",
       own_hint: "Dano desta habilidade.",
+      weak_hint:
+        "Ela faz pouco dano: perto da sua habilidade mais forte, esta troca vale só {share}.",
       main_hint: "Esta habilidade não causa dano: é o dano da sua mais forte.",
       same_hint:
         "Não muda o dano nem a vida efetiva. Pode ajudar em outra coisa, como área ou duração.",
