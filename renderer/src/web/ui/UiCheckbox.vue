@@ -3,7 +3,7 @@
   <button
     type="button"
     role="checkbox"
-    class="ext-check"
+    class="ext-check ext-check--line"
     :aria-checked="modelValue === values[0]"
     @click="updateInput"
   >

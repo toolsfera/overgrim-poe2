@@ -1,49 +1,32 @@
 <template>
-  <div class="max-w-md p-2">
-    <div class="mb-4">{{ t("Recording settings") }}</div>
-    <!-- <ui-checkbox class="mb-2" v-model="addedMods">{{
-      t("added mods column")
-    }}</ui-checkbox>
-    <ui-checkbox class="mb-2" v-model="removedMods">{{
-      t("removed mods column")
-    }}</ui-checkbox> -->
-    <ui-checkbox class="mb-2" v-model="keepExplicit"
-      >{{ t("keep explicit mods") }}<unsaved-dot :obj="keep" k="explicit"
-    /></ui-checkbox>
-    <ui-checkbox class="mb-2" v-model="keepImplicit"
-      >{{ t("keep implicit mods") }}<unsaved-dot :obj="keep" k="implicit"
-    /></ui-checkbox>
-    <ui-checkbox class="mb-2" v-model="keepEnchant"
-      >{{ t("keep enchant mods") }}<unsaved-dot :obj="keep" k="enchant"
-    /></ui-checkbox>
-    <ui-checkbox class="mb-2" v-model="keepAugment"
-      >{{ t("keep augment mods") }}<unsaved-dot :obj="keep" k="augment"
-    /></ui-checkbox>
-    <!-- <ui-checkbox class="mb-2" v-model="modOptsTier">{{
-      t("show tier")
-    }}</ui-checkbox>
-    <ui-checkbox class="mb-2" v-model="modOptsRoll">{{
-      t("show roll")
-    }}</ui-checkbox>
-    <ui-checkbox class="mb-2" v-model="modOptsRef">{{
-      t("show ref")
-    }}</ui-checkbox>
-    <ui-checkbox class="mb-2" v-model="modOptsType">{{
-      t("show type")
-    }}</ui-checkbox> -->
-  </div>
+  <ExtSection :title="t('Recording settings')">
+    <div class="ext-settings__switches">
+      <ExtSwitch v-model="keepExplicit"
+        >{{ t("keep explicit mods") }}<unsaved-dot :obj="keep" k="explicit"
+      /></ExtSwitch>
+      <ExtSwitch v-model="keepImplicit"
+        >{{ t("keep implicit mods") }}<unsaved-dot :obj="keep" k="implicit"
+      /></ExtSwitch>
+      <ExtSwitch v-model="keepEnchant"
+        >{{ t("keep enchant mods") }}<unsaved-dot :obj="keep" k="enchant"
+      /></ExtSwitch>
+      <ExtSwitch v-model="keepAugment"
+        >{{ t("keep augment mods") }}<unsaved-dot :obj="keep" k="augment"
+      /></ExtSwitch>
+    </div>
+  </ExtSection>
 </template>
 
 <script lang="ts">
 import { defineComponent, computed, PropType } from "vue";
 import { useI18n } from "vue-i18n";
-import UiCheckbox from "@/web/ui/UiCheckbox.vue";
+import { ExtSection, ExtSwitch } from "@/ext/ui/components"; // [ext]
 import { ColumnOpts } from "./widget";
 import { configModelValue } from "../settings/utils";
 
 export default defineComponent({
   emits: [],
-  components: { UiCheckbox },
+  components: { ExtSection, ExtSwitch },
   props: {
     selectedProfile: {
       type: String,

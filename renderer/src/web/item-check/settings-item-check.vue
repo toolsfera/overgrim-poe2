@@ -1,60 +1,60 @@
 <template>
-  <div class="flex max-w-md flex-col gap-4 p-2">
-    <div class="flex">
-      <label class="flex-1"
-        >{{ t("item.open_on_wiki") }}<unsaved-dot :obj="itemCheck" k="wikiKey"
-      /></label>
-      <hotkey-input v-model="wikiKey" class="w-48" />
-    </div>
-    <div class="flex">
-      <label class="flex-1"
-        >{{ t("item.open_on_poedb")
-        }}<unsaved-dot :obj="itemCheck" k="poedbKey"
-      /></label>
-      <hotkey-input v-model="poedbKey" class="w-48" />
-    </div>
-    <div v-if="isEnglish" class="flex">
-      <label class="flex-1"
-        >Open base item on Craft of Exile<unsaved-dot
-          :obj="itemCheck"
-          k="craftOfExileKey"
-      /></label>
-      <hotkey-input v-model="craftOfExileKey" class="w-48" />
-    </div>
-
-    <div class="flex">
-      <label class="flex-1"
-        >{{ t("item.find_in_stash")
-        }}<unsaved-dot :obj="itemCheck" k="stashSearchKey"
-      /></label>
-      <hotkey-input v-model="stashSearchKey" class="w-48" />
-    </div>
-    <div class="flex">
-      <label class="flex-1"
-        >{{ t("item.find_same_price")
-        }}<unsaved-dot
-          :dirty="
-            isFieldDirty(itemCheck, 'samePricedKey') ||
-            isFieldDirty(itemCheck, 'samePricedType')
-          "
-      /></label>
-      <select v-model="samePricedType" class="w-32 rounded bg-gray-700 p-1">
-        <option value="price">{{ t("item.price") }}</option>
-        <option value="both">{{ t("item.price_and_item") }}</option>
-      </select>
-      <hotkey-input v-model="samePricedKey" class="w-48" />
-    </div>
-    <div>
-      <div v-if="isEnglish" class="flex">
-        <label class="flex-1"
-          >Open item in FilterBlade.xyz<unsaved-dot
-            :obj="itemCheck"
-            k="filterBladeKey"
-        /></label>
-        <hotkey-input v-model="filterBladeKey" class="w-48" />
+  <div class="ext-theme ext-settings">
+    <ExtSection :title="t('ext.settings.page.open_item')">
+      <div class="ext-settings__row">
+        <label
+          >{{ t("item.open_on_wiki")
+          }}<unsaved-dot :obj="itemCheck" k="wikiKey" /></label
+        ><hotkey-input v-model="wikiKey" />
       </div>
-      <div>Note: will open your selected startup filter in FilterBlade</div>
-    </div>
+      <div class="ext-settings__row">
+        <label
+          >{{ t("item.open_on_poedb")
+          }}<unsaved-dot :obj="itemCheck" k="poedbKey" /></label
+        ><hotkey-input v-model="poedbKey" />
+      </div>
+      <div v-if="isEnglish" class="ext-settings__row">
+        <label
+          >{{ t("ext.settings.page.open_coe")
+          }}<unsaved-dot :obj="itemCheck" k="craftOfExileKey" /></label
+        ><hotkey-input v-model="craftOfExileKey" />
+      </div>
+      <div v-if="isEnglish" class="ext-settings__row">
+        <label
+          >{{ t("ext.settings.page.open_filterblade")
+          }}<unsaved-dot :obj="itemCheck" k="filterBladeKey" /></label
+        ><hotkey-input v-model="filterBladeKey" />
+      </div>
+      <p v-if="isEnglish" class="ext-settings__hint">
+        {{ t("ext.settings.page.open_filterblade_hint") }}
+      </p>
+    </ExtSection>
+    <ExtSection :title="t('ext.settings.page.find_item')">
+      <div class="ext-settings__row">
+        <label
+          >{{ t("item.find_in_stash")
+          }}<unsaved-dot :obj="itemCheck" k="stashSearchKey" /></label
+        ><hotkey-input v-model="stashSearchKey" />
+      </div>
+      <div class="ext-settings__row">
+        <label
+          >{{ t("item.find_same_price")
+          }}<unsaved-dot
+            :dirty="
+              isFieldDirty(itemCheck, 'samePricedKey') ||
+              isFieldDirty(itemCheck, 'samePricedType')
+            "
+        /></label>
+        <ExtSelect
+          v-model="samePricedType"
+          :options="[
+            { value: 'price', label: t('item.price') },
+            { value: 'both', label: t('item.price_and_item') },
+          ]"
+        />
+        <hotkey-input v-model="samePricedKey" />
+      </div>
+    </ExtSection>
   </div>
 </template>
 
@@ -71,6 +71,7 @@ import { configProp, configModelValue, findWidget } from "../settings/utils.js";
 import type { ItemCheckWidget } from "./widget.js";
 import { isFieldDirty } from "@/ext/ui/settings/unsaved/unsaved-store"; // [ext]
 
+import { ExtSection, ExtSelect } from "@/ext/ui/components"; // [ext]
 import HotkeyInput from "../settings/HotkeyInput.vue";
 
 const props = defineProps(configProp());

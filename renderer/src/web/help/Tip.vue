@@ -1,9 +1,7 @@
 <template>
-  <div class="mt-auto w-full border border-dashed p-2">
-    <div class="mb-2 border-b text-lg font-bold">
-      {{ t("settings.tip_number_header", [tipNumber]) }}
-    </div>
-    <div>{{ tipText }}</div>
+  <div class="ext-settings__tip-text">
+    <b>{{ t("settings.tip_number_header", [tipNumber]) }}</b>
+    <p>{{ tipText }}</p>
   </div>
 </template>
 

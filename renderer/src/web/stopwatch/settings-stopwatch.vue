@@ -1,5 +1,5 @@
 <template>
-  <div class="flex max-w-md flex-col gap-4 p-2">
+  <div class="ext-theme ext-settings">
     <HotkeysGeneric :hotkeys="hotkeys" />
   </div>
 </template>

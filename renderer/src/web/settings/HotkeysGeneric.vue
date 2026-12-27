@@ -1,21 +1,23 @@
 <template>
-  <template v-for="itemOrGroup of hotkeys">
-    <div v-if="'items' in itemOrGroup" class="flex flex-col gap-1">
-      <div>{{ t(itemOrGroup.translationKey) }}</div>
-      <div class="flex flex-col gap-2 pl-4 text-gray-500">
-        <SettingsHotkey
-          v-for="item in itemOrGroup.items"
-          :schema="item"
-          :repeated="repeated"
-        />
-      </div>
-    </div>
-    <SettingsHotkey v-else :schema="itemOrGroup" :repeated="repeated" />
-  </template>
+  <!-- [ext] cada grupo numa caixa; atalhos sem grupo dividem uma só -->
+  <ExtSection
+    v-for="group of groups"
+    :key="group.title"
+    :title="t(group.title)"
+  >
+    <SettingsHotkey
+      v-for="item in group.items"
+      :key="item.label ?? item.translationKey"
+      :schema="item"
+      :repeated="repeated"
+    />
+  </ExtSection>
 </template>
 
 <script setup lang="ts">
+import { computed } from "vue";
 import { useI18n } from "vue-i18n";
+import { ExtSection } from "@/ext/ui/components"; // [ext]
 
 import SettingsHotkey, {
   HotkeySchema as SingleHotkey,
@@ -28,10 +30,29 @@ interface HotkeyGroup {
   readonly items: SingleHotkey[];
 }
 
-defineProps<{
+const props = defineProps<{
   hotkeys: readonly HotkeySchema[];
   repeated?: ReadonlySet<string>; // [ext]
 }>();
+
+// [ext] atalhos seguidos sem grupo ficam juntos
+const groups = computed(() => {
+  const out: Array<{ title: string; items: SingleHotkey[]; loose?: boolean }> =
+    [];
+  for (const entry of props.hotkeys) {
+    const last = out[out.length - 1];
+    if ("items" in entry)
+      out.push({ title: entry.translationKey, items: entry.items });
+    else if (last?.loose) last.items.push(entry);
+    else
+      out.push({
+        title: "ext.settings.page.windows",
+        items: [entry],
+        loose: true,
+      });
+  }
+  return out;
+});
 
 const { t } = useI18n();
 </script>

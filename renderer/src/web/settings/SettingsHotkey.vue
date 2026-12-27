@@ -1,9 +1,7 @@
 <template>
-  <div class="flex items-start">
+  <div class="ext-settings__row">
     <!-- [ext] nome escrito pelo jogador (busca salva), dica e aviso de tecla repetida -->
-    <label
-      class="min-w-0 flex-1"
-      :title="schema.hint ? t(schema.hint) : undefined"
+    <label :title="schema.hint ? t(schema.hint) : undefined"
       >{{ schema.label ?? t(schema.translationKey) }}
       <span v-if="schema.required" :class="$style.required">*</span
       ><unsaved-dot :dirty="hotkeyDirty" /><span
@@ -16,7 +14,6 @@
     <HotkeyInput
       v-if="'value' in schema.config"
       v-model="schema.config.value"
-      class="w-48"
       :required="schema.required"
     />
     <div
@@ -25,16 +22,20 @@
         $style.splitKey,
         { [$style.unset]: !schema.config.modKey.value },
       ]"
-      class="w-48"
+      class="ext-settings__split"
     >
       <button
-        :class="{ [$style.active]: schema.config.modKey.value === 'Ctrl' }"
+        type="button"
+        class="ext-button ext-button--sm"
+        :aria-pressed="schema.config.modKey.value === 'Ctrl'"
         @click="schema.config.modKey.value = 'Ctrl'"
       >
         Ctrl
       </button>
       <button
-        :class="{ [$style.active]: schema.config.modKey.value === 'Alt' }"
+        type="button"
+        class="ext-button ext-button--sm"
+        :aria-pressed="schema.config.modKey.value === 'Alt'"
         @click="schema.config.modKey.value = 'Alt'"
       >
         Alt
@@ -42,7 +43,6 @@
       <span>+</span>
       <HotkeyInput
         v-model="schema.config.nonModKey.value"
-        class="w-20"
         :required="schema.required"
         no-mod-keys
       />
@@ -104,30 +104,7 @@ const { t } = useI18n();
   color: theme("colors.red.500");
 }
 
-.splitKey {
-  display: flex;
-  gap: theme("spacing.1");
-  color: theme("colors.gray.100");
-
-  &.unset {
-    color: theme("colors.red.400");
-  }
-
-  & > button {
-    border-radius: theme("borderRadius.DEFAULT");
-    padding: 0 theme("spacing.1");
-    background: theme("colors.gray.900");
-    border: theme("borderWidth.DEFAULT") solid transparent;
-    line-height: 1;
-
-    &.active {
-      border-color: currentColor;
-    }
-  }
-
-  & > span {
-    flex: 1;
-    text-align: center;
-  }
+.splitKey.unset {
+  color: theme("colors.red.400");
 }
 </style>

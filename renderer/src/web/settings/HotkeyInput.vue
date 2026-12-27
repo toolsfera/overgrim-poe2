@@ -13,7 +13,7 @@
         ? t('ext.tooltips.hotkey_reserved', { key: modelValue })
         : undefined
     "
-    class="font-poe rounded bg-gray-900 px-1 text-center"
+    class="ext-input ext-hotkey"
   />
 </template>
 

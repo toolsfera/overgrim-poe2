@@ -1,25 +1,18 @@
 <template>
-  <div class="max-w-md p-2">
-    <div class="mb-2 rounded bg-gray-700 px-2 py-1 leading-none">
-      <i class="fas fa-info-circle"></i> {{ t("settings.clear_hotkey") }}
-    </div>
-    <div class="mb-8 flex flex-col gap-4">
-      <HotkeysGeneric :hotkeys="hotkeys" :repeated="repeated" />
-    </div>
-    <div class="mb-8 flex">
-      <label class="flex-1"
-        >{{ t("settings.stash_scroll")
-        }}<unsaved-dot :obj="config" k="stashScroll"
-      /></label>
-      <div class="flex gap-x-4">
-        <ui-radio v-model="stashScroll" :value="true" class="font-poe"
+  <div class="ext-theme ext-settings">
+    <ExtNote :text="t('settings.clear_hotkey')" />
+    <HotkeysGeneric :hotkeys="hotkeys" :repeated="repeated" />
+    <ExtSection :title="t('settings.stash_scroll')">
+      <div class="ext-settings__options">
+        <ui-radio v-model="stashScroll" :value="true"
           >Ctrl + MouseWheel</ui-radio
         >
         <ui-radio v-model="stashScroll" :value="false">{{
           t("Disabled")
         }}</ui-radio>
+        <unsaved-dot :obj="config" k="stashScroll" />
       </div>
-    </div>
+    </ExtSection>
   </div>
 </template>
 
@@ -43,6 +36,7 @@ import { ItemCheckWidget } from "../item-check/widget.js";
 
 import UiRadio from "@/web/ui/UiRadio.vue";
 // [ext]
+import { ExtNote, ExtSection } from "@/ext/ui/components";
 import { getAddonSettings } from "@/ext/adapters/ee2-config/addon-settings";
 import { repeatedConfigHotkeys } from "@/ext/adapters/ee2-config/config-hotkeys";
 import {

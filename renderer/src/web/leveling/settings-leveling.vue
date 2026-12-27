@@ -1,64 +1,61 @@
 <template>
-  <div class="max-w-md p-2">
-    <div class="mb-4">{{ t(":enable_read_client_logs") }}</div>
-    <div class="mb-2">
-      <div class="mb-1 flex-1">
-        {{ t("settings.poe_log_file")
-        }}<unsaved-dot :obj="config" k="clientLog" />
-      </div>
-      <input
-        v-model.trim="clientLog"
-        class="block w-full rounded bg-gray-900 px-1 font-sans"
-        placeholder="...?/Grinding Gear Games/Path of Exile 2/logs/Client.txt"
-      />
-    </div>
-    <ui-checkbox class="mb-1" v-model="readClientLog"
-      >{{ t("settings.read_client_log")
-      }}<unsaved-dot :obj="config" k="readClientLog"
-    /></ui-checkbox>
-    <div class="mb-4 italic text-gray-500">
-      {{ t("settings.client_log_explain") }}
-    </div>
-    <div class="mb-4 min-w-full border-b" />
-
-    <div class="text-lg">{{ t(":exp_tracking") }}</div>
-    {{ t(":exp_tracking_help_tldr") }}
-    <div class="mb-4 italic text-gray-500">
-      {{ t(":exp_tracking_help") }}
-    </div>
-
-    <div class="mb-4 italic text-gray-500">
-      {{ t(":exp_inspire") }}
-      <a
-        class="text-blue-400 underline"
-        href="https://github.com/JusKillmeQik/PoE-Leveling-Guide?tab=readme-ov-file#experience-tracker"
-        target="_blank"
-        >PoE-Leveling-Guide</a
+  <div class="ext-theme ext-settings">
+    <ExtSection
+      :title="t('ext.settings.page.log')"
+      :intro="t(':enable_read_client_logs')"
+    >
+      <ExtField
+        :label="t('settings.poe_log_file')"
+        :dirty="isFieldDirty(config, 'clientLog')"
       >
-    </div>
-
-    <ui-checkbox class="mb-2" v-model="showExp"
-      >{{ t(":show_exp") }}<unsaved-dot :obj="xpWidget" k="showExp"
-    /></ui-checkbox>
-    <div class="mb-4 italic text-gray-500">
-      {{ t(":exp_astrict") }}
-    </div>
-    <!-- <button class="btn" @click="triggerReparseLog" style="min-width: 5rem">
-      {{ t(":reparse") }}
-    </button> -->
+        <ExtInput
+          v-model.trim="clientLog"
+          placeholder="...?/Grinding Gear Games/Path of Exile 2/logs/Client.txt"
+        />
+      </ExtField>
+      <div class="ext-settings__switches">
+        <ExtSwitch v-model="readClientLog"
+          >{{ t("settings.read_client_log")
+          }}<unsaved-dot :obj="config" k="readClientLog"
+        /></ExtSwitch>
+      </div>
+      <p class="ext-settings__hint">{{ t("settings.client_log_explain") }}</p>
+    </ExtSection>
+    <ExtSection
+      :title="t(':exp_tracking')"
+      :intro="t(':exp_tracking_help_tldr')"
+    >
+      <div class="ext-settings__switches">
+        <ExtSwitch v-model="showExp"
+          >{{ t(":show_exp") }}<unsaved-dot :obj="xpWidget" k="showExp"
+        /></ExtSwitch>
+      </div>
+      <p class="ext-settings__hint">{{ t(":exp_astrict") }}</p>
+      <p class="ext-settings__hint">{{ t(":exp_tracking_help") }}</p>
+      <p class="ext-settings__hint">
+        {{ t(":exp_inspire") }}
+        <a
+          class="ext-link"
+          href="https://github.com/JusKillmeQik/PoE-Leveling-Guide?tab=readme-ov-file#experience-tracker"
+          target="_blank"
+          >PoE-Leveling-Guide</a
+        >
+      </p>
+    </ExtSection>
   </div>
 </template>
 <script lang="ts">
 import { defineComponent, computed } from "vue";
 import { useI18nNs } from "@/web/i18n";
-import UiCheckbox from "@/web/ui/UiCheckbox.vue";
+import { ExtField, ExtInput, ExtSection, ExtSwitch } from "@/ext/ui/components"; // [ext]
+import { isFieldDirty } from "@/ext/ui/settings/unsaved/unsaved-store"; // [ext]
 import { configModelValue, configProp, findWidget } from "../settings/utils.js";
 import { XpWidget } from "./widget.js";
 import { Host } from "@/web/background/IPC.js";
 
 export default defineComponent({
   name: "leveling.name",
-  components: { UiCheckbox },
+  components: { ExtField, ExtInput, ExtSection, ExtSwitch },
   props: configProp(),
   setup(props) {
     const configXpWidget = computed(() =>
@@ -69,6 +66,7 @@ export default defineComponent({
 
     return {
       t,
+      isFieldDirty, // [ext]
       readClientLog: configModelValue(() => props.config, "readClientLog"),
       clientLog: configModelValue(() => props.config, "clientLog"),
       showExp: configModelValue(() => configXpWidget.value, "showExp"),
