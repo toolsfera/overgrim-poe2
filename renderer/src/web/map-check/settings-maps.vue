@@ -1,56 +1,56 @@
 <template>
-  <div class="flex h-full flex-col overflow-hidden">
-    <div class="flex p-1">
-      <input
-        :placeholder="t('Search') + '...'"
-        v-model="search"
-        class="rounded bg-gray-900 px-1"
-      />
-      <UiToggle v-model="onlySelected" class="mx-2">{{
-        t(":search_selected")
-      }}</UiToggle>
-      <UiToggle v-model="showNewStats" class="ml-12"
-        >{{ t(":new_mods_icon")
-        }}<unsaved-dot :obj="widget.maps" k="showNewStats"
-      /></UiToggle>
-    </div>
-    <div class="flex items-baseline py-1 shadow">
-      <div class="flex-1 px-2 leading-none">
-        {{ t(":search_stat_col", [filteredStats.length]) }}
+  <div class="ext-theme ext-settings ext-settings--fill">
+    <ExtSection :title="t('map_check.name')">
+      <div class="ext-settings__options">
+        <ExtInput
+          v-model="search"
+          type="search"
+          :placeholder="t('Search') + '...'"
+        />
+        <ExtSwitch v-model="onlySelected" :label="t(':search_selected')" />
+        <ExtSwitch v-model="showNewStats"
+          >{{ t(":new_mods_icon")
+          }}<unsaved-dot :obj="widget.maps" k="showNewStats"
+        /></ExtSwitch>
       </div>
-      <div
-        class="flex items-center gap-x-1 text-center"
-        style="padding-right: calc(0.875rem + 2.35rem)"
+      <div class="flex items-baseline py-1 shadow">
+        <div class="flex-1 px-2 leading-none">
+          {{ t(":search_stat_col", [filteredStats.length]) }}
+        </div>
+        <div
+          class="flex items-center gap-x-1 text-center"
+          style="padding-right: calc(0.875rem + 2.35rem)"
+        >
+          <!-- [ext] dicas dos ícones -->
+          <i
+            class="fas fa-exclamation-triangle w-8 bg-orange-600 py-1"
+            :title="t('ext.tooltips.map_warning')"
+          ></i>
+          <i
+            class="fas fa-skull-crossbones w-8 bg-red-700 py-1"
+            :title="t('ext.tooltips.map_deadly')"
+          ></i>
+          <i
+            class="fas fa-check w-8 bg-green-700 py-1"
+            :title="t('ext.tooltips.map_good')"
+          ></i>
+        </div>
+      </div>
+      <VirtualScroll
+        class="flex-1"
+        style="overflow-y: scroll"
+        :items="filteredStats"
+        :item-height="2 * fontSize"
+        v-slot="props"
       >
-        <!-- [ext] dicas dos ícones -->
-        <i
-          class="fas fa-exclamation-triangle w-8 bg-orange-600 py-1"
-          :title="t('ext.tooltips.map_warning')"
-        ></i>
-        <i
-          class="fas fa-skull-crossbones w-8 bg-red-700 py-1"
-          :title="t('ext.tooltips.map_deadly')"
-        ></i>
-        <i
-          class="fas fa-check w-8 bg-green-700 py-1"
-          :title="t('ext.tooltips.map_good')"
-        ></i>
-      </div>
-    </div>
-    <VirtualScroll
-      class="flex-1"
-      style="overflow-y: scroll"
-      :items="filteredStats"
-      :item-height="2 * fontSize"
-      v-slot="props"
-    >
-      <SettingsMatcherEntry
-        :style="{ position: 'absolute', top: `${props.top}px` }"
-        :matcher="props.item"
-        :selected-stats="selectedStats"
-        :profile="profile"
-      />
-    </VirtualScroll>
+        <SettingsMatcherEntry
+          :style="{ position: 'absolute', top: `${props.top}px` }"
+          :matcher="props.item"
+          :selected-stats="selectedStats"
+          :profile="profile"
+        />
+      </VirtualScroll>
+    </ExtSection>
   </div>
 </template>
 
@@ -109,7 +109,7 @@ import { useI18nNs } from "@/web/i18n";
 import { configProp, findWidget, configModelValue } from "../settings/utils";
 import type { ItemCheckWidget } from "../item-check/widget.js";
 
-import UiToggle from "@/web/ui/UiToggle.vue";
+import { ExtInput, ExtSection, ExtSwitch } from "@/ext/ui/components"; // [ext]
 import VirtualScroll from "@/web/ui/VirtualScroll.vue";
 import SettingsMatcherEntry from "./SettingsMatcherEntry.vue";
 

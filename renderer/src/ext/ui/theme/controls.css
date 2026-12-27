@@ -240,6 +240,10 @@ textarea.ext-input {
   text-align: left;
   cursor: pointer;
 }
+/* Telas do EE2: uma opção por linha, senão elas grudam uma na outra. */
+.ext-check--line {
+  display: flex;
+}
 .ext-check:hover .ext-check__box,
 .ext-check:hover .ext-switch__track {
   border-color: var(--ext-gold);

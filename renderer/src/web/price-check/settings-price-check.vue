@@ -1,309 +1,286 @@
 <template>
-  <div class="max-w-md p-2">
-    <div class="mb-2" v-if="!leagues.error.value">
-      <div class="mb-1 flex-1">
-        {{ t("league") }}<unsaved-dot :obj="config" k="leagueId" />
-        <button
-          class="btn"
+  <div class="ext-theme ext-settings">
+    <ExtSection :title="t('ext.settings.page.league')">
+      <template v-if="!leagues.error.value">
+        <p v-if="leagues.isLoading.value" class="ext-settings__hint">
+          {{ t("app.leagues_loading") }}
+        </p>
+        <div v-else-if="leagues.list.value.length" class="ext-settings__choice">
+          <span
+            >{{ t("league") }}<unsaved-dot :obj="config" k="leagueId"
+          /></span>
+          <div class="ext-settings__options">
+            <ui-radio
+              v-for="league of leagues.list.value"
+              :key="league.id"
+              v-model="leagueId"
+              :value="league.id"
+              >{{ league.text }}</ui-radio
+            >
+          </div>
+        </div>
+        <ExtField
+          v-if="leagues.list.value.length"
+          :label="t('settings.private_league')"
+          ><ExtInput v-model="customLeagueId" placeholder="My League (PL12345)"
+        /></ExtField>
+        <ExtButton
+          small
+          class="ext-settings__action"
+          icon="refresh"
+          :label="t('Refresh')"
+          :loading="leagues.isLoading.value"
           @click="leagues.load"
-          :disabled="leagues.isLoading.value"
-        >
-          {{ t("Refresh") }}
-        </button>
-      </div>
-      <div v-if="leagues.isLoading.value" class="mb-4">
-        <i class="fas fa-info-circle text-gray-600"></i>
-        {{ t("app.leagues_loading") }}
-      </div>
-      <template v-else-if="leagues.list.value.length">
-        <div class="mb-2 flex flex-col items-start gap-1 whitespace-nowrap">
-          <ui-radio
-            v-for="league of leagues.list.value"
-            :key="league.id"
-            v-model="leagueId"
-            :value="league.id"
-            >{{ league.text }}</ui-radio
-          >
-        </div>
-        <div class="mb-4 flex gap-x-2">
-          <div class="text-gray-500">{{ t("settings.private_league") }}</div>
-          <input
-            v-model="customLeagueId"
-            placeholder="My League (PL12345)"
-            class="mb-1 flex-1 rounded bg-gray-900 px-1"
-          />
-        </div>
-      </template>
-    </div>
-    <ui-error-box v-else class="mb-4">
-      <template #name>{{ t("app.leagues_failed") }}</template>
-      <p>{{ t("app.leagues_failed_help_alt") }}</p>
-      <template #actions>
-        <button class="btn" @click="leagues.load">{{ t("Retry") }}</button>
-      </template>
-    </ui-error-box>
-    <div class="mb-2">
-      <div class="mb-1 flex-1">
-        {{ t("settings.account_name")
-        }}<unsaved-dot :obj="config" k="accountName" />
-      </div>
-      <div class="mb-4">
-        <input
-          v-model="accountName"
-          class="font-poe mb-1 block w-full rounded bg-gray-900 px-1"
         />
-      </div>
-    </div>
-    <div class="mb-2">
-      <div class="mb-1 flex-1">
-        {{ t(":show_seller") }}<unsaved-dot :obj="priceWidget" k="showSeller" />
-      </div>
-      <div class="mb-1 flex">
-        <ui-radio v-model="showSeller" :value="false" class="mr-4">{{
-          t("No")
-        }}</ui-radio>
-        <ui-radio v-model="showSeller" value="account" class="mr-4">{{
-          t("settings.account_name")
-        }}</ui-radio>
-        <ui-radio v-model="showSeller" value="ign">{{
-          t("settings.last_char_name")
-        }}</ui-radio>
-      </div>
-      <div class="mb-4 italic text-gray-500">{{ t(":highlight_hint") }}</div>
-    </div>
-    <div class="mb-2">
-      <div class="mb-1 flex-1">
-        {{ t(":fill_rolls")
-        }}<unsaved-dot :obj="priceWidget" k="searchStatRange" />
-      </div>
-      <div class="mb-4 flex">
-        <div class="mr-6 flex">
-          <span class="mr-1">+-</span>
-          <input
-            v-model.number="searchStatRange"
-            class="font-poe mb-1 block w-16 rounded bg-gray-900 px-1 text-center"
-          />
-          <span class="ml-1">%</span>
-        </div>
-        <ui-radio v-model="searchStatRange" :value="0">{{
-          t(":fill_roll_exact")
-        }}</ui-radio>
-      </div>
-    </div>
-    <div class="mb-4">
-      <div class="mb-1 flex-1">
-        {{ t(":core_currency")
-        }}<unsaved-dot :obj="priceWidget" k="coreCurrency" />
-      </div>
-      <div class="mb-1 flex">
-        <ui-radio
-          v-for="currency of availableCoreCurrencies"
-          v-model="coreCurrency"
-          :value="currency.id"
-          class="mr-4"
-          use-bg-selection
+      </template>
+      <ui-error-box v-else>
+        <template #name>{{ t("app.leagues_failed") }}</template>
+        <p>{{ t("app.leagues_failed_help_alt") }}</p>
+        <template #actions
+          ><button class="btn" @click="leagues.load">
+            {{ t("Retry") }}
+          </button></template
         >
-          <div class="flex flex-row items-center">
+      </ui-error-box>
+      <ExtField
+        :label="t('settings.account_name')"
+        :dirty="isFieldDirty(config, 'accountName')"
+      >
+        <ExtInput v-model="accountName" />
+      </ExtField>
+    </ExtSection>
+    <ExtSection :title="t('ext.settings.page.search')">
+      <div class="ext-settings__choice">
+        <span
+          >{{ t(":fill_rolls")
+          }}<unsaved-dot :obj="priceWidget" k="searchStatRange"
+        /></span>
+        <div class="ext-settings__options">
+          <span class="ext-settings__unit"
+            >+-
+            <ExtInput
+              v-model.number="searchStatRange"
+              class="ext-settings__number"
+              type="number"
+            />
+            %</span
+          >
+          <ui-radio v-model="searchStatRange" :value="0">{{
+            t(":fill_roll_exact")
+          }}</ui-radio>
+        </div>
+      </div>
+      <div class="ext-settings__choice">
+        <span
+          >{{ t(":core_currency")
+          }}<unsaved-dot :obj="priceWidget" k="coreCurrency"
+        /></span>
+        <div class="ext-settings__options">
+          <ui-radio
+            v-for="currency of availableCoreCurrencies"
+            :key="currency.id"
+            v-model="coreCurrency"
+            :value="currency.id"
+          >
             <ui-item-img
               :icon="currency.icon"
               overflow-hidden
               class="h-8 w-8"
-            />
-            <div>{{ t(currency.text) }}</div>
-          </div>
-        </ui-radio>
+            />{{ t(currency.text) }}</ui-radio
+          >
+        </div>
       </div>
-    </div>
-
-    <ui-checkbox class="mb-4" v-model="activateStockFilter"
-      >{{ t(":select_stock")
-      }}<unsaved-dot :obj="priceWidget" k="activateStockFilter"
-    /></ui-checkbox>
-    <div class="mb-4">
-      <div class="mb-1 flex-1">
-        {{ t(":show_volume")
-        }}<unsaved-dot :obj="priceWidget" k="currencyVolume" />
-      </div>
-      <div class="mb-1 flex">
-        <ui-radio v-model="currencyVolume" value="none" class="mr-4">{{
-          t("None")
-        }}</ui-radio>
-        <ui-radio v-model="currencyVolume" value="value" class="mr-4">{{
-          t("Currency / Hour")
-        }}</ui-radio>
-        <ui-radio v-model="currencyVolume" value="item" class="mr-4">{{
-          t("Items / Hour")
-        }}</ui-radio>
-        <ui-radio v-model="currencyVolume" value="both">{{
-          t("Both")
-        }}</ui-radio>
-      </div>
-    </div>
-    <ui-checkbox class="mb-4" v-model="requestPricePrediction"
-      >{{ t(":show_prediction") }}
-      <span class="rounded bg-gray-700 px-1">www.poeprices.info</span
-      ><unsaved-dot :obj="priceWidget" k="requestPricePrediction"
-    /></ui-checkbox>
-    <ui-checkbox class="mb-4" v-model="showCursor"
-      >{{ t(":cursor_pos") }}<unsaved-dot :obj="priceWidget" k="showCursor"
-    /></ui-checkbox>
-
-    <div class="mb-4">
-      <div class="mb-1 flex-1">
-        {{ t(":use_tooltip_hover")
-        }}<unsaved-dot :obj="priceWidget" k="itemHoverTooltip" />
-      </div>
-      <div class="mb-1 flex">
-        <ui-radio v-model="tooltipHover" value="off" class="mr-4">{{
-          t(":use_tooltip_off")
-        }}</ui-radio>
-        <ui-radio v-model="tooltipHover" value="keybind" class="mr-4">{{
-          t(":use_tooltip_keybind")
-        }}</ui-radio>
-        <ui-radio v-model="tooltipHover" value="always">{{
-          t(":use_tooltip_always")
-        }}</ui-radio>
-      </div>
-    </div>
-    <ui-checkbox class="mb-4" v-model="showItemCheck"
-      >{{ t(":show_item_check_links")
-      }}<unsaved-dot :obj="priceWidget" k="showItemCheck"
-    /></ui-checkbox>
-    <ui-checkbox class="mb-4" v-model="defaultAllSelected"
-      >{{ t(":default_all_selected")
-      }}<unsaved-dot :obj="priceWidget" k="defaultAllSelected"
-    /></ui-checkbox>
-    <ui-checkbox class="mb-4" v-model="alwaysShowTier"
-      >{{ t(":always_show_tier")
-      }}<unsaved-dot :obj="priceWidget" k="alwaysShowTier"
-    /></ui-checkbox>
-
-    <div class="mb-4 rounded border-2 border-gray-700">
-      <div class="bg-gray-700 p-2">
-        {{ t(":default_settings")
-        }}<unsaved-dot
-          :dirty="
-            isFieldDirty(priceWidget, 'defaultCurrency') ||
-            isFieldDirty(priceWidget, 'listingType')
-          "
+      <div class="ext-settings__choice">
+        <span
+          >{{ t(":default_settings")
+          }}<unsaved-dot
+            :dirty="
+              isFieldDirty(priceWidget, 'defaultCurrency') ||
+              isFieldDirty(priceWidget, 'listingType')
+            "
+        /></span>
+        <online-filter-core
+          class="ext-settings__filters"
+          api="trade"
+          context="settings"
+          :filters="onlineFilter"
         />
       </div>
-      <online-filter-core
-        class="p-2"
-        api="trade"
-        context="settings"
-        :filters="onlineFilter"
-      />
-    </div>
-
-    <div class="mb-4" :class="{ 'rounded bg-orange-600 p-2': builtinBrowser }">
-      <ui-checkbox v-model="builtinBrowser"
-        >{{ t(":enable_browser")
-        }}<unsaved-dot :obj="priceWidget" k="builtinBrowser"
-      /></ui-checkbox>
-      <div v-if="builtinBrowser" class="mt-1">
-        {{ t(":builtin_browser_warning") }}
+      <div class="ext-settings__switches">
+        <ExtSwitch v-model="activateStockFilter"
+          >{{ t(":select_stock")
+          }}<unsaved-dot :obj="priceWidget" k="activateStockFilter"
+        /></ExtSwitch>
+        <ExtSwitch v-model="defaultAllSelected"
+          >{{ t(":default_all_selected")
+          }}<unsaved-dot :obj="priceWidget" k="defaultAllSelected"
+        /></ExtSwitch>
+        <ExtSwitch v-model="alwaysShowTier"
+          >{{ t(":always_show_tier")
+          }}<unsaved-dot :obj="priceWidget" k="alwaysShowTier"
+        /></ExtSwitch>
+        <ExtSwitch v-model="showItemCheck"
+          >{{ t(":show_item_check_links")
+          }}<unsaved-dot :obj="priceWidget" k="showItemCheck"
+        /></ExtSwitch>
+        <ExtSwitch v-model="showCursor"
+          >{{ t(":cursor_pos") }}<unsaved-dot :obj="priceWidget" k="showCursor"
+        /></ExtSwitch>
+        <ExtSwitch v-model="requestPricePrediction"
+          ><span>{{ t(":show_prediction") }} www.poeprices.info</span
+          ><unsaved-dot :obj="priceWidget" k="requestPricePrediction"
+        /></ExtSwitch>
+        <ExtSwitch v-model="builtinBrowser"
+          >{{ t(":enable_browser")
+          }}<unsaved-dot :obj="priceWidget" k="builtinBrowser"
+        /></ExtSwitch>
       </div>
-    </div>
-    <div class="mb-2 rounded border-2 border-gray-700">
-      <div class="mb-2 bg-gray-700 p-2">{{ t(":warn_expensive") }}</div>
-      <ui-checkbox
-        class="mx-2 mb-4"
-        :values="['app', 'api']"
-        v-model="collapseListings"
-        >{{ t(":accurate_collapsed")
-        }}<unsaved-dot :obj="priceWidget" k="collapseListings"
-      /></ui-checkbox>
-      <div class="mx-2 mb-2">
-        <div class="mb-1 flex-1">
-          {{ t(":auto_search")
+      <ExtNote
+        v-if="builtinBrowser"
+        tone="warn"
+        :text="t(':builtin_browser_warning')"
+      />
+    </ExtSection>
+    <ExtSection :title="t('ext.settings.page.listings')">
+      <div class="ext-settings__choice">
+        <span
+          >{{ t(":show_seller")
+          }}<unsaved-dot :obj="priceWidget" k="showSeller"
+        /></span>
+        <div class="ext-settings__options">
+          <ui-radio v-model="showSeller" :value="false">{{ t("No") }}</ui-radio>
+          <ui-radio v-model="showSeller" value="account">{{
+            t("settings.account_name")
+          }}</ui-radio>
+          <ui-radio v-model="showSeller" value="ign">{{
+            t("settings.last_char_name")
+          }}</ui-radio>
+        </div>
+      </div>
+      <p class="ext-settings__hint">{{ t(":highlight_hint") }}</p>
+      <div class="ext-settings__choice">
+        <span
+          >{{ t(":use_tooltip_hover")
+          }}<unsaved-dot :obj="priceWidget" k="itemHoverTooltip"
+        /></span>
+        <div class="ext-settings__options">
+          <ui-radio v-model="tooltipHover" value="off">{{
+            t(":use_tooltip_off")
+          }}</ui-radio>
+          <ui-radio v-model="tooltipHover" value="keybind">{{
+            t(":use_tooltip_keybind")
+          }}</ui-radio>
+          <ui-radio v-model="tooltipHover" value="always">{{
+            t(":use_tooltip_always")
+          }}</ui-radio>
+        </div>
+      </div>
+      <div class="ext-settings__choice">
+        <span
+          >{{ t(":show_volume")
+          }}<unsaved-dot :obj="priceWidget" k="currencyVolume"
+        /></span>
+        <div class="ext-settings__options">
+          <ui-radio v-model="currencyVolume" value="none">{{
+            t("None")
+          }}</ui-radio>
+          <ui-radio v-model="currencyVolume" value="value">{{
+            t("Currency / Hour")
+          }}</ui-radio>
+          <ui-radio v-model="currencyVolume" value="item">{{
+            t("Items / Hour")
+          }}</ui-radio>
+          <ui-radio v-model="currencyVolume" value="both">{{
+            t("Both")
+          }}</ui-radio>
+        </div>
+      </div>
+    </ExtSection>
+    <ExtSection :title="t(':warn_expensive')">
+      <div class="ext-settings__switches">
+        <ExtSwitch
+          :model-value="collapseListings === 'app'"
+          @update:model-value="collapseListings = $event ? 'app' : 'api'"
+          >{{ t(":accurate_collapsed")
+          }}<unsaved-dot :obj="priceWidget" k="collapseListings"
+        /></ExtSwitch>
+      </div>
+      <div v-if="hotkeyQuick || hotkeyLocked" class="ext-settings__choice">
+        <span
+          >{{ t(":auto_search")
           }}<unsaved-dot
             :dirty="
               isFieldDirty(priceWidget, 'smartInitialSearch') ||
               isFieldDirty(priceWidget, 'lockedInitialSearch')
             "
-          />
-        </div>
-        <div class="mb-4 flex">
-          <ui-toggle
+        /></span>
+        <div class="ext-settings__options">
+          <ExtSwitch
             v-if="hotkeyQuick"
             v-model="smartInitialSearch"
-            class="mr-6"
-          >
-            <span class="rounded bg-gray-900 px-2 text-gray-500">{{
-              hotkeyQuick
-            }}</span>
-          </ui-toggle>
-          <ui-toggle v-if="hotkeyLocked" v-model="lockedInitialSearch">
-            <span class="rounded bg-gray-900 px-2 text-gray-500">{{
-              hotkeyLocked
-            }}</span>
-          </ui-toggle>
+            :label="hotkeyQuick"
+          /><ExtSwitch
+            v-if="hotkeyLocked"
+            v-model="lockedInitialSearch"
+            :label="hotkeyLocked"
+          />
         </div>
       </div>
-      <div class="mx-2 mb-2">
-        <div class="mb-1 flex-1">
-          {{ t(":extra_delay")
-          }}<unsaved-dot :obj="priceWidget" k="apiLatencySeconds" />
-        </div>
-        <div class="flex">
-          <div class="mr-6 flex">
-            <input
-              v-model.number="apiLatencySeconds"
-              class="font-poe mb-1 block w-16 rounded bg-gray-900 px-1 text-center"
-            />
-            <span class="ml-2">{{ t("seconds") }}</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <ui-collapsable :title="t(':warn_advanced')" :start-open="false">
-      <div class="mx-2 mb-2">
-        <div class="mb-1 flex-1">
-          {{ t(":initial_delay")
-          }}<unsaved-dot :obj="priceWidget" k="initialDelay" />
-        </div>
-        <div class="flex">
-          <div class="mr-6 flex">
-            <input
-              v-model.number="initialDelay"
-              class="font-poe mb-1 block w-16 rounded bg-gray-900 px-1 text-center"
-            />
-            <span class="ml-2">{{ t("milliseconds") }}</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- keep this at bottom -->
-      <div class="mx-2 mb-2">
-        <div class="mb-1 flex-1 border-b">
-          {{ t(":saved_augments")
-          }}<unsaved-dot :obj="priceWidget" k="savedAugments" />
-        </div>
-
-        <div
-          v-for="group in savedAugments"
-          class="grid grid-cols-10 items-center odd:bg-gray-800 even:bg-gray-700"
-          :key="group[0]"
+      <ExtField
+        :label="t(':extra_delay')"
+        :dirty="isFieldDirty(priceWidget, 'apiLatencySeconds')"
+      >
+        <span class="ext-settings__unit"
+          ><ExtInput
+            v-model.number="apiLatencySeconds"
+            class="ext-settings__number"
+            type="number"
+          />
+          {{ t("seconds") }}</span
         >
-          <template v-if="group[1].length">
-            <i
-              class="far fa-times-circle mr-1 cursor-pointer text-right text-red-300"
+      </ExtField>
+    </ExtSection>
+    <ExtFold :label="t(':warn_advanced')">
+      <ExtField
+        :label="t(':initial_delay')"
+        :dirty="isFieldDirty(priceWidget, 'initialDelay')"
+      >
+        <span class="ext-settings__unit"
+          ><ExtInput
+            v-model.number="initialDelay"
+            class="ext-settings__number"
+            type="number"
+          />
+          {{ t("milliseconds") }}</span
+        >
+      </ExtField>
+      <!-- keep this at bottom -->
+      <div class="ext-settings__choice">
+        <span
+          >{{ t(":saved_augments")
+          }}<unsaved-dot :obj="priceWidget" k="savedAugments"
+        /></span>
+        <template v-for="group in savedAugments" :key="group[0]"
+          ><div v-if="group[1].length" class="ext-settings__options">
+            <ExtButton
+              small
+              icon-only
+              variant="ghost"
+              icon="close"
+              :label="t('ext.tooltips.remove')"
               @click="removeAugmentByName(group[0])"
-              :title="t('ext.tooltips.remove')"
             />
-            <div class="col-span-3 w-32">{{ group[0] }}</div>
+            <span>{{ group[0] }}</span>
             <ui-item-img
-              v-for="aug in group[1]"
+              v-for="(aug, i) in group[1]"
+              :key="i"
               :icon="aug ? aug.icon : '/images/augments/empty-socket.png'"
               :title="aug ? aug.augment : 'empty'"
               class="h-8 w-8"
-            />
-          </template>
-        </div>
+            /></div
+        ></template>
       </div>
-    </ui-collapsable>
+    </ExtFold>
   </div>
 </template>
 
@@ -311,8 +288,15 @@
 import { defineComponent, computed } from "vue";
 import { useI18nNs } from "@/web/i18n";
 import UiRadio from "@/web/ui/UiRadio.vue";
-import UiCheckbox from "@/web/ui/UiCheckbox.vue";
-import UiToggle from "@/web/ui/UiToggle.vue";
+import {
+  ExtButton,
+  ExtField,
+  ExtFold,
+  ExtInput,
+  ExtNote,
+  ExtSection,
+  ExtSwitch,
+} from "@/ext/ui/components"; // [ext]
 import UiErrorBox from "@/web/ui/UiErrorBox.vue";
 import { configModelValue, configProp, findWidget } from "../settings/utils.js";
 import type { PriceCheckWidget } from "@/web/overlay/interfaces";
@@ -322,7 +306,6 @@ import { usePoeninja } from "../background/Prices.js";
 import UiItemImg from "../ui/UiItemImg.vue";
 import OnlineFilterCore from "./trade/OnlineFilterCore.vue";
 import { ItemFilters } from "./filters/interfaces.js";
-import UiCollapsable from "../ui/UiCollapsable.vue";
 import { AUGMENT_DATA_BY_AUGMENT } from "@/assets/data/index.js";
 import { isFieldDirty } from "@/ext/ui/settings/unsaved/unsaved-store"; // [ext]
 
@@ -330,12 +313,16 @@ export default defineComponent({
   name: "price_check.name",
   components: {
     UiRadio,
-    UiCheckbox,
-    UiToggle,
     UiErrorBox,
     UiItemImg,
     OnlineFilterCore,
-    UiCollapsable,
+    ExtButton,
+    ExtField,
+    ExtFold,
+    ExtInput,
+    ExtNote,
+    ExtSection,
+    ExtSwitch,
   },
   props: configProp(),
   setup(props) {

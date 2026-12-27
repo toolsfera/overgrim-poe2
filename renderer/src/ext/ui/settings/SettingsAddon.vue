@@ -526,10 +526,6 @@ async function testAi() {
 </script>
 
 <style scoped>
-/* Sem fundo próprio: a página fica direto na área de conteúdo do EE2 (sem caixa dentro de caixa). */
-.ext-settings {
-  padding: var(--ext-space-2) var(--ext-space-4);
-}
 .ext-settings__group {
   margin-top: var(--ext-space-2);
 }
@@ -539,11 +535,6 @@ async function testAi() {
   font-size: 1rem;
   font-weight: normal;
   color: var(--ext-ink);
-}
-.ext-settings__hint {
-  margin: var(--ext-space-1) 0 var(--ext-space-2);
-  color: var(--ext-muted);
-  font-size: 0.8125rem;
 }
 .ext-settings__test-area {
   display: flex;
@@ -568,21 +559,7 @@ async function testAi() {
 .ext-settings__result--error {
   color: var(--ext-verdict-skip);
 }
-.ext-settings__number {
-  width: 6rem;
-}
 .ext-settings__error {
   color: var(--ext-verdict-skip);
-}
-.ext-settings__switches {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-  gap: var(--ext-space-2);
-}
-.ext-settings__switches > * {
-  padding: var(--ext-pad-row);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
 }
 </style>

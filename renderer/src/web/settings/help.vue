@@ -1,78 +1,54 @@
 <template>
-  <div class="flex h-full max-w-md flex-col justify-between p-2">
-    <div>
-      <div class="mb-4">
-        <div class="mb-1 flex-1">{{ t(":show_tips_frequency") }}</div>
-        <select v-model="tipsFrequency" class="w-24 rounded bg-gray-700 p-1">
-          <option :value="1">{{ t(":tip_frequency_1") }}</option>
-          <option :value="2">{{ t(":tip_frequency_2") }}</option>
-          <option :value="3">{{ t(":tip_frequency_3") }}</option>
-          <option :value="4">{{ t(":tip_frequency_4") }}</option>
-          <option :value="5">{{ t(":tip_frequency_5") }}</option>
-          <option :value="6">{{ t(":tip_frequency_6") }}</option>
-        </select>
-      </div>
-    </div>
-    <div class="mt-auto">
-      <div class="mb-4 border-b border-double text-xl">
-        {{ t(":tips_header") }}
-      </div>
-      <div class="flex flex-row gap-2">
-        <button
-          class="btn flex items-center justify-center p-2"
+  <div class="ext-theme ext-settings">
+    <ExtSection :title="t('settings.help')">
+      <ExtField :label="t(':show_tips_frequency')"
+        ><ExtSelect
+          v-model="tipsFrequency"
+          :options="
+            [1, 2, 3, 4, 5, 6].map((n) => ({
+              value: n,
+              label: t(`:tip_frequency_${n}`),
+            }))
+          "
+      /></ExtField>
+    </ExtSection>
+    <ExtSection :title="t(':tips_header')">
+      <div class="ext-settings__tip">
+        <ExtButton
+          icon-only
+          icon="arrow-right"
+          class="ext-settings__back"
+          :label="t('ext.settings.page.previous')"
           @click="showPrev"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="h-6 w-6"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M15 19l-7-7 7-7"
-            />
-          </svg>
-        </button>
+        />
         <tip :selected="currentTip" />
-        <button
-          class="btn flex items-center justify-center p-2"
+        <ExtButton
+          icon-only
+          icon="arrow-right"
+          :label="t('ext.settings.page.next')"
           @click="showNext"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="h-6 w-6"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M9 5l7 7-7 7"
-            />
-          </svg>
-        </button>
+        />
       </div>
-    </div>
+    </ExtSection>
   </div>
 </template>
 
 <script lang="ts">
 import { defineComponent, ref } from "vue";
 import { useI18nNs } from "@/web/i18n";
-import UiCheckbox from "@/web/ui/UiCheckbox.vue";
+import {
+  ExtButton,
+  ExtField,
+  ExtSection,
+  ExtSelect,
+} from "@/ext/ui/components"; // [ext]
 import { configModelValue, configProp } from "./utils";
 import Tip from "../help/Tip.vue";
 import { TIP_COUNT } from "../help/tips";
 
 export default defineComponent({
   name: "settings.help",
-  components: { UiCheckbox, Tip },
+  components: { ExtButton, ExtField, ExtSection, ExtSelect, Tip },
   props: configProp(),
   setup(props) {
     const { t } = useI18nNs("settings");

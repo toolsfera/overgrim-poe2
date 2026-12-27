@@ -1,54 +1,52 @@
 <template>
-  <div class="flex h-full flex-col items-center p-2">
-    <div class="mb-4 flex flex-col items-center p-2">
+  <div class="ext-theme ext-settings">
+    <section class="ext-settings__card">
       <!-- [ext] emblema do addon -->
       <img class="h-16 w-16" src="/images/ext/app-icon.webp" alt="" />
       <!-- [ext] nome, links e crédito do addon (ipc/ext/brand.ts) -->
       <p class="text-base">{{ APP_TITLE }}</p>
       <p class="">{{ t("app.version", [version]) }}</p>
       <div class="flex gap-3">
-        <a class="border-b" :href="APP_SITE_URL" target="_blank">{{
+        <a class="ext-link" :href="APP_SITE_URL" target="_blank">{{
           t("ext.about.site")
         }}</a>
-        <a class="border-b" :href="APP_RELEASES_URL" target="_blank">{{
+        <a class="ext-link" :href="APP_RELEASES_URL" target="_blank">{{
           t("app.release_notes")
         }}</a>
         <button
           v-if="FEEDBACK_ON"
           type="button"
-          class="border-b"
+          class="ext-link"
           @click="talking = true"
         >
           {{ t("ext.feedback.open") }}
         </button>
-        <a v-else class="border-b" :href="APP_ISSUES_URL" target="_blank">{{
+        <a v-else class="ext-link" :href="APP_ISSUES_URL" target="_blank">{{
           t("app.report_bug")
         }}</a>
         <FeedbackDialog v-if="talking" @close="talking = false" />
       </div>
-    </div>
-    <div
-      class="w-72 min-w-min whitespace-nowrap rounded border border-gray-600 p-2"
-    >
+    </section>
+    <section class="ext-settings__card">
       <p>{{ info.str1 }}</p>
       <p>{{ info.str2 }}</p>
-      <button v-if="info.action" @click="info.action" class="btn mt-1 w-full">
+      <button v-if="info.action" @click="info.action" class="ext-button">
         {{ info.actionText }}
       </button>
-    </div>
+    </section>
     <!-- [ext] quanto o app ocupa no computador -->
-    <DiskUsage />
-    <div class="mt-auto py-8 text-center">
+    <DiskUsage class="ext-settings__disk" />
+    <section class="ext-settings__card">
       <!-- [ext] o contato do mantenedor do EE2 vira o crédito ao upstream -->
-      <p class="mb-2">
+      <p>
         {{ t("ext.about.based_on") }}
-        <a class="border-b" :href="UPSTREAM_URL" target="_blank">{{
+        <a class="ext-link" :href="UPSTREAM_URL" target="_blank">{{
           UPSTREAM_NAME
         }}</a>
         (MIT)
       </p>
       <!-- [ext] aviso de que o addon não é da GGG; fontes na página do addon -->
-      <p class="mb-2 max-w-md text-sm text-gray-400">
+      <p class="ext-settings__hint">
         {{ t("ext.about.disclaimer") }}
       </p>
       <!-- [ext] ícone e texto com espaço entre si e no mesmo tamanho -->
@@ -56,7 +54,7 @@
         <li class="flex items-center gap-2">
           <img class="h-6 w-6 rounded" src="/images/dc_reddit.png" alt="" />
           <a
-            class="border-b"
+            class="ext-link"
             href="https://old.reddit.com/r/pathofexile2"
             target="_blank"
             >r/pathofexile2</a
@@ -65,14 +63,14 @@
         <li class="flex items-center gap-2">
           <img class="h-6 w-6 rounded-full" src="/images/discord.png" alt="" />
           <a
-            class="border-b"
+            class="ext-link"
             href="https://discord.gg/pathofexile"
             target="_blank"
             >pathofexile</a
           >
         </li>
       </ul>
-    </div>
+    </section>
   </div>
 </template>
 

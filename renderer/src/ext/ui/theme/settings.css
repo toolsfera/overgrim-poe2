@@ -1,0 +1,144 @@
+/*
+ * Páginas de Configurações, as do addon e as do EE2: `<div class="ext-theme ext-settings">` com um
+ * ExtSection por assunto. Liga e desliga fica em `__switches`; escolha entre poucas opções, em
+ * `__choice`; atalho com o nome ao lado, em `__row`.
+ */
+.ext-settings {
+  padding: var(--ext-space-2) var(--ext-space-4);
+}
+.ext-settings__hint {
+  margin: 0;
+  color: var(--ext-muted);
+  font-size: 0.8125rem;
+}
+.ext-settings > .ext-note {
+  margin: 0 0 var(--ext-space-3);
+}
+.ext-settings__switches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: var(--ext-space-2);
+}
+.ext-settings__switches > * {
+  padding: var(--ext-pad-row);
+  border: 1px solid var(--ext-line);
+  border-radius: var(--ext-radius);
+  background: var(--ext-well);
+}
+.ext-settings__choice {
+  display: grid;
+  gap: var(--ext-space-2);
+}
+.ext-settings__options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ext-space-2) var(--ext-space-4);
+}
+.ext-settings__unit {
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-2);
+}
+.ext-settings__number {
+  width: 6rem;
+}
+.ext-settings__action {
+  justify-self: start;
+  align-self: flex-start;
+}
+.ext-settings__row {
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-3);
+}
+.ext-settings__row > label {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.ext-hotkey {
+  width: 12rem;
+  text-align: center;
+}
+.ext-settings__split {
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-2);
+  width: 12rem;
+}
+.ext-settings__split > .ext-hotkey {
+  flex: 1;
+  width: 0;
+}
+.ext-settings__command {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ext-space-2) var(--ext-space-3);
+  padding: var(--ext-pad-row);
+  border: 1px solid var(--ext-line);
+  border-radius: var(--ext-radius);
+  background: var(--ext-well);
+}
+.ext-settings__command > .ext-settings__unit {
+  flex: 1 1 12rem;
+}
+.ext-settings__command .ext-inputbox {
+  flex: 1;
+}
+/* O filtro do trade traz o fundo da janela de preço; aqui ele já está numa caixa. */
+.ext-settings .ext-settings__filters {
+  padding: 0;
+  background: none;
+}
+/* Páginas com uma lista longa: a caixa ocupa a altura e só a lista rola. */
+.ext-settings--fill {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.ext-settings--fill > .ext-section,
+.ext-settings--fill > .ext-section > .ext-section__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.ext-settings__log {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.ext-settings__card {
+  display: grid;
+  justify-items: center;
+  gap: var(--ext-space-2);
+  margin-bottom: var(--ext-space-3);
+  padding: var(--ext-pad-box);
+  border: 1px solid var(--ext-line);
+  border-radius: var(--ext-radius);
+  background: var(--ext-well);
+  text-align: center;
+}
+.ext-settings__disk {
+  width: auto;
+  margin: 0 0 var(--ext-space-3);
+}
+.ext-settings__tip {
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-3);
+}
+.ext-settings__back > .ext-icon {
+  transform: scaleX(-1);
+}
+.ext-settings__tip-text {
+  flex: 1;
+  min-width: 0;
+}
+.ext-settings__tip-text p {
+  margin: var(--ext-space-1) 0 0;
+}
+.ext-settings .ext-lang {
+  margin-bottom: 0;
+}

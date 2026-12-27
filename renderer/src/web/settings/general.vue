@@ -1,133 +1,133 @@
 <template>
-  <div class="max-w-md p-2">
-    <!-- [ext] dois idiomas: o dos textos e o do jogo -->
-    <LanguageSettings :config="config" />
-    <div class="mb-4" v-if="language !== 'en'">
-      <div class="mb-1 flex-1">
-        {{ t(":preferred_trade_site")
-        }}<unsaved-dot :obj="config" k="preferredTradeSite" />
-      </div>
-      <select v-model="preferredTradeSite" class="w-24 rounded bg-gray-700 p-1">
-        <option value="default">{{ tradeUrl }}</option>
-        <option value="www">www.pathofexile.com</option>
-      </select>
-    </div>
-    <div class="mb-4" v-if="language === 'cmn-Hant'">
-      <div class="mb-1 flex-1">
-        {{ t("realm") }}<unsaved-dot :obj="config" k="realm" />
-      </div>
-      <div class="flex gap-x-4">
-        <ui-radio v-model="realm" value="pc-ggg">{{
-          t("realm_intl")
-        }}</ui-radio>
-        <ui-radio v-model="realm" value="pc-garena">{{
-          t("Hotcool")
-        }}</ui-radio>
-      </div>
-    </div>
-    <div class="mb-4">
-      <div class="mb-1 flex-1">
-        {{ t(":font_size") }}<unsaved-dot :obj="config" k="fontSize" />
-      </div>
-      <div class="flex gap-1">
-        <input
-          v-model.number="fontSize"
-          class="font-poe block w-16 rounded bg-gray-900 px-1 text-center"
+  <div class="ext-theme ext-settings">
+    <ExtSection :title="t('ext.settings.page.language')">
+      <LanguageSettings :config="config" />
+      <ExtField
+        v-if="language !== 'en'"
+        :label="t(':preferred_trade_site')"
+        :dirty="isFieldDirty(config, 'preferredTradeSite')"
+      >
+        <ExtSelect
+          v-model="preferredTradeSite"
+          :options="[
+            { value: 'default', label: tradeUrl ?? '' },
+            { value: 'www', label: 'www.pathofexile.com' },
+          ]"
         />
-        <span>px</span>
+      </ExtField>
+      <div v-if="language === 'cmn-Hant'" class="ext-settings__choice">
+        <span>{{ t("realm") }}<unsaved-dot :obj="config" k="realm" /></span>
+        <div class="ext-settings__options">
+          <ui-radio v-model="realm" value="pc-ggg">{{
+            t("realm_intl")
+          }}</ui-radio>
+          <ui-radio v-model="realm" value="pc-garena">{{
+            t("Hotcool")
+          }}</ui-radio>
+        </div>
       </div>
-    </div>
-    <ui-checkbox class="mb-4" v-model="restoreClipboard"
-      >{{ t(":restore_clipboard")
-      }}<unsaved-dot :obj="config" k="restoreClipboard"
-    /></ui-checkbox>
-    <div class="mb-2">
-      <div class="mb-1 flex-1">
-        {{ t(":poe_log_file") }}<unsaved-dot :obj="config" k="clientLog" />
-      </div>
-      <input
-        v-model.trim="clientLog"
-        class="block w-full rounded bg-gray-900 px-1 font-sans"
-        placeholder="...?/Grinding Gear Games/Path of Exile 2/logs/Client.txt"
-      />
-    </div>
-    <div class="mb-4">
-      <div class="mb-1 flex-1">
-        {{ t(":poe_cfg_file") }}<unsaved-dot :obj="config" k="gameConfig" />
-      </div>
-      <input
-        v-model.trim="gameConfig"
-        class="block w-full rounded bg-gray-900 px-1 font-sans"
-        placeholder="...?/My Games/Path of Exile 2/poe2_production_Config.ini"
-      />
-    </div>
-    <hr class="mx-8 mb-4 border-gray-700" />
-    <div class="mb-2">
-      <div class="mb-1">
-        {{ t(":overlay_bg")
-        }}<unsaved-dot :obj="config" k="overlayBackground" />
-      </div>
-      <div class="flex items-baseline gap-4">
-        <input
-          v-model="overlayBackground"
-          class="font-poe block w-48 rounded bg-gray-900 px-1 text-center"
+    </ExtSection>
+    <ExtSection :title="t('ext.settings.page.game_files')">
+      <ExtField
+        :label="t('settings.poe_log_file')"
+        :dirty="isFieldDirty(config, 'clientLog')"
+      >
+        <ExtInput
+          v-model.trim="clientLog"
+          placeholder="...?/Grinding Gear Games/Path of Exile 2/logs/Client.txt"
         />
-        <ui-radio v-model="overlayBackground" value="rgba(255, 255, 255, 0)">{{
-          t(":overlay_bg_none")
-        }}</ui-radio>
+      </ExtField>
+      <ExtField
+        :label="t(':poe_cfg_file')"
+        :dirty="isFieldDirty(config, 'gameConfig')"
+      >
+        <ExtInput
+          v-model.trim="gameConfig"
+          placeholder="...?/My Games/Path of Exile 2/poe2_production_Config.ini"
+        />
+      </ExtField>
+      <div class="ext-settings__switches">
+        <ExtSwitch v-model="readClientLog"
+          >{{ t(":read_client_log")
+          }}<unsaved-dot :obj="config" k="readClientLog"
+        /></ExtSwitch>
       </div>
-    </div>
-    <ui-checkbox
-      class="mb-2"
-      v-if="overlayBackground !== 'rgba(255, 255, 255, 0)'"
-      v-model="overlayBackgroundClose"
-      >{{ t(":overlay_bg_focus_game")
-      }}<unsaved-dot :obj="config" k="overlayBackgroundClose"
-    /></ui-checkbox>
-    <ui-checkbox class="mb-4" v-model="showAttachNotification"
-      >{{ t(":show_overlay_ready")
-      }}<unsaved-dot :obj="config" k="showAttachNotification"
-    /></ui-checkbox>
-    <ui-checkbox class="mb-4" v-model="overlayAlwaysClose"
-      >{{ t(":overlay_always_close")
-      }}<unsaved-dot :obj="config" k="overlayAlwaysClose"
-    /></ui-checkbox>
-    <ui-checkbox class="mb-1" v-model="hideOverlayOnBlur"
-      >{{ t(":hide_overlay_on_blur")
-      }}<unsaved-dot :obj="config" k="hideOverlayOnBlur"
-    /></ui-checkbox>
-    <div class="mb-4 italic text-gray-500">
-      {{ t(":hide_overlay_on_blur_hint") }}
-    </div>
-    <div class="mb-4">
-      <div class="mb-1 flex-1">
-        {{ t(":window_title") }}<unsaved-dot :obj="config" k="windowTitle" />
-        <span class="rounded bg-gray-200 px-1 text-gray-900">{{
-          t("Restart required")
-        }}</span>
+      <p class="ext-settings__hint">{{ t(":client_log_explain") }}</p>
+    </ExtSection>
+    <ExtSection :title="t('ext.settings.page.overlay')">
+      <ExtField
+        :label="t(':font_size')"
+        :dirty="isFieldDirty(config, 'fontSize')"
+      >
+        <span class="ext-settings__unit"
+          ><ExtInput
+            v-model.number="fontSize"
+            class="ext-settings__number"
+            type="number"
+          />
+          px</span
+        >
+      </ExtField>
+      <div class="ext-settings__choice">
+        <span
+          >{{ t(":overlay_bg")
+          }}<unsaved-dot :obj="config" k="overlayBackground"
+        /></span>
+        <div class="ext-settings__options">
+          <ExtInput v-model="overlayBackground" width="14rem" />
+          <ui-radio
+            v-model="overlayBackground"
+            value="rgba(255, 255, 255, 0)"
+            >{{ t(":overlay_bg_none") }}</ui-radio
+          >
+        </div>
       </div>
-      <input
-        v-model="windowTitle"
-        class="font-poe mb-1 block w-full rounded bg-gray-900 px-1"
-      />
-    </div>
-    <ui-checkbox class="mb-1" v-model="readClientLog"
-      >{{ t(":read_client_log") }}<unsaved-dot :obj="config" k="readClientLog"
-    /></ui-checkbox>
-    <div class="mb-4 italic text-gray-500">
-      {{ t(":client_log_explain") }}
-    </div>
-    <div class="mb-4" :class="{ 'rounded bg-slate-800 p-2': enableAlphas }">
-      <ui-checkbox class="mb-4" v-model="enableAlphas"
-        >{{ t(":enable_alphas") }}<unsaved-dot :obj="config" k="enableAlphas"
-      /></ui-checkbox>
-      <ui-checkbox v-model="libraryAlpha" v-if="enableAlphas"
-        >{{ t(":alpha_library") }}<unsaved-dot :dirty="alphaDirty('library')"
-      /></ui-checkbox>
-      <ui-checkbox v-model="betaCoeAlpha" v-if="enableAlphas"
-        >{{ t(":alpha_beta_coe") }}<unsaved-dot :dirty="alphaDirty('beta-coe')"
-      /></ui-checkbox>
-    </div>
+      <div class="ext-settings__switches">
+        <ExtSwitch
+          v-if="overlayBackground !== 'rgba(255, 255, 255, 0)'"
+          v-model="overlayBackgroundClose"
+          >{{ t(":overlay_bg_focus_game")
+          }}<unsaved-dot :obj="config" k="overlayBackgroundClose"
+        /></ExtSwitch>
+        <ExtSwitch v-model="restoreClipboard"
+          >{{ t(":restore_clipboard")
+          }}<unsaved-dot :obj="config" k="restoreClipboard"
+        /></ExtSwitch>
+        <ExtSwitch v-model="showAttachNotification"
+          >{{ t(":show_overlay_ready")
+          }}<unsaved-dot :obj="config" k="showAttachNotification"
+        /></ExtSwitch>
+        <ExtSwitch v-model="overlayAlwaysClose"
+          >{{ t(":overlay_always_close")
+          }}<unsaved-dot :obj="config" k="overlayAlwaysClose"
+        /></ExtSwitch>
+        <ExtSwitch v-model="hideOverlayOnBlur"
+          >{{ t(":hide_overlay_on_blur")
+          }}<unsaved-dot :obj="config" k="hideOverlayOnBlur"
+        /></ExtSwitch>
+      </div>
+      <p class="ext-settings__hint">{{ t(":hide_overlay_on_blur_hint") }}</p>
+      <ExtField
+        :label="t(':window_title')"
+        :hint="t('Restart required')"
+        :dirty="isFieldDirty(config, 'windowTitle')"
+        ><ExtInput v-model="windowTitle"
+      /></ExtField>
+    </ExtSection>
+    <ExtSection :title="t('ext.settings.page.experimental')">
+      <div class="ext-settings__switches">
+        <ExtSwitch v-model="enableAlphas"
+          >{{ t(":enable_alphas") }}<unsaved-dot :obj="config" k="enableAlphas"
+        /></ExtSwitch>
+        <ExtSwitch v-if="enableAlphas" v-model="libraryAlpha"
+          >{{ t(":alpha_library") }}<unsaved-dot :dirty="alphaDirty('library')"
+        /></ExtSwitch>
+        <ExtSwitch v-if="enableAlphas" v-model="betaCoeAlpha"
+          >{{ t(":alpha_beta_coe")
+          }}<unsaved-dot :dirty="alphaDirty('beta-coe')"
+        /></ExtSwitch>
+      </div>
+    </ExtSection>
   </div>
 </template>
 
@@ -135,15 +135,32 @@
 import { defineComponent, computed, ref, watch } from "vue";
 import { useI18nNs } from "@/web/i18n";
 import UiRadio from "@/web/ui/UiRadio.vue";
-import UiCheckbox from "@/web/ui/UiCheckbox.vue";
 import { configModelValue, configProp } from "./utils";
 import { AppConfig } from "@/web/Config";
-import { originalOf } from "@/ext/ui/settings/unsaved/unsaved-store"; // [ext]
+import {
+  isFieldDirty,
+  originalOf,
+} from "@/ext/ui/settings/unsaved/unsaved-store"; // [ext]
+import {
+  ExtField,
+  ExtInput,
+  ExtSection,
+  ExtSelect,
+  ExtSwitch,
+} from "@/ext/ui/components"; // [ext]
 import LanguageSettings from "@/ext/ui/language/LanguageSettings.vue"; // [ext]
 
 export default defineComponent({
   name: "settings.general",
-  components: { LanguageSettings, UiRadio, UiCheckbox },
+  components: {
+    LanguageSettings,
+    UiRadio,
+    ExtField,
+    ExtInput,
+    ExtSection,
+    ExtSelect,
+    ExtSwitch,
+  },
   props: configProp(),
   setup(props) {
     const { t } = useI18nNs("settings");
@@ -187,6 +204,7 @@ export default defineComponent({
 
     return {
       t,
+      isFieldDirty, // [ext]
       fontSize: configModelValue(() => props.config, "fontSize"),
       overlayBackgroundClose: configModelValue(
         () => props.config,

@@ -238,6 +238,11 @@
             v-else-if="scene === 'settings-hotkeys'"
             :config="appConfig"
           />
+          <component
+            :is="settingsPage"
+            v-else-if="settingsPage"
+            :config="appConfig"
+          />
           <SettingsAddon v-else :config="appConfig" />
         </div>
       </div>
@@ -274,6 +279,16 @@ import WidgetBuildChecker from "../../ui/build-checker/WidgetBuildChecker.vue";
 import type { BuildCheckerWidget } from "../../ui/build-checker/widget";
 import OverlayWidget from "@/web/overlay/Widget.vue";
 import SettingsHotkeys from "@/web/settings/hotkeys.vue";
+import SettingsAbout from "@/web/settings/about.vue";
+import SettingsChat from "@/web/settings/chat.vue";
+import SettingsDebug from "@/web/settings/debug.vue";
+import SettingsGeneral from "@/web/settings/general.vue";
+import SettingsHelp from "@/web/settings/help.vue";
+import SettingsItem from "@/web/item-check/settings-item-check.vue";
+import SettingsLeveling from "@/web/leveling/settings-leveling.vue";
+import SettingsLibrary from "@/web/library/settings-library.vue";
+import SettingsMaps from "@/web/map-check/settings-maps.vue";
+import SettingsPrice from "@/web/price-check/settings-price-check.vue";
 import SettingsSkins from "../../ui/settings/SettingsSkins.vue";
 import { DEFAULT_SAVED_ICONS } from "../../ui/dock/widget-icons";
 import BuildCheckerReport from "../../ui/build-checker/BuildCheckerReport.vue";
@@ -796,6 +811,20 @@ const mapConfig = reactive<MapCheckConfig>({
   selectedStats: [],
 });
 const appConfig = reactive(defaultConfig());
+/** `settings-page-<nome>`: as páginas que vieram do EE2. */
+const SETTINGS_PAGES: Record<string, unknown> = {
+  about: SettingsAbout,
+  chat: SettingsChat,
+  debug: SettingsDebug,
+  general: SettingsGeneral,
+  help: SettingsHelp,
+  item: SettingsItem,
+  leveling: SettingsLeveling,
+  library: SettingsLibrary,
+  maps: SettingsMaps,
+  price: SettingsPrice,
+};
+const settingsPage = SETTINGS_PAGES[props.scene.replace("settings-page-", "")];
 // Configurações com duas mudanças por mod, para a cena mostrar o editor em uso.
 if (props.scene === "settings-hotkeys") {
   // F5 já é do /hideout: mostra o aviso de tecla repetida.
