@@ -274,3 +274,19 @@ export function gainCaution(
 /** Quanto de dano, em número, a porcentagem representa. */
 export const damageAdded = (skill: EngineSkill, gain: number): number =>
   Math.round((skill.damage * gain) / 100);
+
+/**
+ * A troca numa habilidade de pouco dano: a porcentagem é dela, e `share` é a mesma conta na régua
+ * da mais forte. A razão entre as duas diz o tamanho da habilidade.
+ */
+export function isWeakGain({
+  damage,
+  share,
+  own,
+}: {
+  damage: number;
+  share: number;
+  own: boolean;
+}): boolean {
+  return own && changes(damage) && share / damage < WEAK_SHARE;
+}

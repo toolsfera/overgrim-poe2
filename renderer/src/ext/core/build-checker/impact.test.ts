@@ -6,6 +6,7 @@ import { parseGems, type Gem } from "../reference/gems";
 import {
   damageAdded,
   gainCaution,
+  isWeakGain,
   middleValue,
   modProbes,
   modReport,
@@ -216,6 +217,16 @@ describe("o que a porcentagem não conta", () => {
     expect(caution.stronger?.index).toBe(3);
     expect(caution.guards).toBe("Meat Shield II");
     expect(damageAdded(warriors, 221)).toBe(124);
+  });
+
+  it("na troca, compara com a régua da mais forte", () => {
+    // +221% de 56 são 124: 26% de uma que faz 483.
+    expect(isWeakGain({ damage: 221, share: 26, own: true })).toBe(true);
+    expect(isWeakGain({ damage: 30, share: 30, own: true })).toBe(false);
+    expect(isWeakGain({ damage: -40, share: -5, own: true })).toBe(true);
+    // Sem dano próprio, a conta já é a da mais forte; e zero não diz nada.
+    expect(isWeakGain({ damage: 4, share: 4, own: false })).toBe(false);
+    expect(isWeakGain({ damage: 0, share: 0, own: true })).toBe(false);
   });
 
   it("não avisa à toa", () => {

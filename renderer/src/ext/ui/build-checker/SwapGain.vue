@@ -13,13 +13,13 @@ export default { name: "ExtSwapGain" };
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { changes } from "../../core/build-checker/impact";
+import { changes, isWeakGain } from "../../core/build-checker/impact";
 import { useExtI18n } from "../i18n";
 import { useGainText } from "./impact-text";
 
 /** O que uma troca de reforço rende: o dano ou, quando ele não muda, a vida efetiva. */
 const props = defineProps<{
-  gain: { damage: number; life: number; own: boolean };
+  gain: { damage: number; life: number; share: number; own: boolean };
 }>();
 const { t } = useExtI18n();
 const gainText = useGainText();
@@ -41,6 +41,11 @@ const hint = computed(() =>
       : isLife.value
         ? ""
         : t(`build_checker.gems.gain.${props.gain.own ? "own" : "main"}_hint`),
+    !isLife.value && isWeakGain(props.gain)
+      ? t("build_checker.gems.gain.weak_hint", {
+          share: gainText(props.gain.share),
+        })
+      : "",
     way.value === "down" ? t("build_checker.gems.gain.down_hint") : "",
   ]
     .filter(Boolean)
