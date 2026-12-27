@@ -7,9 +7,10 @@
     <div class="ext-xp-thin__line">
       <template v-if="ready">
         <strong
-          v-if="showExp && lost"
-          :title="`${headline}\n${rangeText}\n${t('xp.value_hint')}`"
-          >{{ t("xp.lost", [lost]) }}</strong
+          v-if="showExp"
+          :title="`${headline}\n${explain}\n${rangeText}`"
+          :data-tick="editable ? undefined : '[&quot;xp&quot;,0]'"
+          >{{ t("xp.of_xp", [expText]) }}</strong
         >
         <span class="ext-xp-thin__area">{{ t("xp.area", [area]) }}</span>
         <!-- Só quando a área não rende bem: aí vale saber para onde ir. -->
@@ -65,7 +66,7 @@ const emit = defineEmits<{
   (e: "level", value: number): void;
 }>();
 const { t } = useExtI18n();
-const { ready, lost, rangeText, tone, headline } = useXpView(props);
+const { ready, expText, explain, rangeText, tone, headline } = useXpView(props);
 </script>
 
 <style scoped>

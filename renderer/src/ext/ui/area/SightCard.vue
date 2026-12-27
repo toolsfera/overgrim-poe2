@@ -22,8 +22,14 @@ import { computed } from "vue";
 import { useExtI18n } from "../i18n";
 import type { SightChip } from "./sight-chips";
 
-/** O chefe, baú ou lugar sob o mouse: o nome inteiro, o que dá e onde procurar, em cima da faixa. */
-const props = defineProps<{ chip: SightChip; at: DOMRect }>();
+/** O que está sob o mouse na faixa: um chefe, baú ou lugar da área, ou o ganho de experiência. */
+const props = defineProps<{
+  chip: Pick<
+    SightChip,
+    "icon" | "kind" | "name" | "gain" | "hint" | "stateText"
+  >;
+  at: DOMRect;
+}>();
 const { t } = useExtI18n();
 
 const WIDTH = 352;
