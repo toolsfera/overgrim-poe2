@@ -1,12 +1,42 @@
 <template>
   <div class="ext-bstart">
     <ExtTabs v-model="tab" nav :tabs="tabs" />
+    <div v-if="tab === 'build'" class="ext-bstart__ways">
+      <section v-for="way in ways" :key="way.key">
+        <ExtIcon :name="way.icon" />
+        <div>
+          <h3>{{ t(`build_checker.start.${way.id}.title`) }}</h3>
+          <p>{{ t(`build_checker.start.${way.id}.text`) }}</p>
+          <p v-if="!way.files.length" class="ext-bstart__none">
+            {{ t(`build_checker.start.${way.id}.none`, { folder: pobFolder }) }}
+          </p>
+          <ExtSelect
+            v-else
+            :model-value="way.file ?? ''"
+            :aria-label="t(`build_checker.start.${way.id}.title`)"
+            @change="emit('choose', way.key, $event)"
+          >
+            <option value="">{{ t("build_checker.start.pick") }}</option>
+            <option v-for="f in way.files" :key="f.file" :value="f.file">
+              {{ f.file }}
+            </option>
+          </ExtSelect>
+          <ExtFold :label="t('build_checker.start.how')">
+            <ol>
+              <li v-for="n in 3" :key="n">
+                {{ t(`build_checker.start.${way.id}.steps.${n}`) }}
+              </li>
+            </ol>
+          </ExtFold>
+        </div>
+      </section>
+    </div>
     <form
       v-if="tab === 'build'"
       class="ext-bstart__main"
       @submit.prevent="emit('load')"
     >
-      <h3>{{ t("build_checker.start.title") }}</h3>
+      <h3>{{ t("build_checker.start.link.title") }}</h3>
       <div>
         <ExtInput
           :model-value="modelValue"
@@ -28,30 +58,14 @@
       </p>
       <p v-else>{{ t("build_checker.start.accepts") }}</p>
       <slot name="pasted" />
+      <ExtFold :label="t('build_checker.start.how')">
+        <ol>
+          <li v-for="n in 3" :key="n">
+            {{ t(`build_checker.start.link.steps.${n}`) }}
+          </li>
+        </ol>
+      </ExtFold>
     </form>
-    <div v-if="tab === 'build'" class="ext-bstart__ways">
-      <section v-for="way in ways" :key="way.key">
-        <ExtIcon :name="way.icon" />
-        <div>
-          <b>{{ t(`build_checker.start.${way.id}.title`) }}</b>
-          <p>{{ t(`build_checker.start.${way.id}.text`) }}</p>
-          <p v-if="!way.files.length" class="ext-bstart__none">
-            {{ t(`build_checker.start.${way.id}.none`, { folder: pobFolder }) }}
-          </p>
-          <ExtSelect
-            v-else
-            :model-value="way.file ?? ''"
-            :aria-label="t(`build_checker.start.${way.id}.title`)"
-            @change="emit('choose', way.key, $event)"
-          >
-            <option value="">{{ t("build_checker.start.pick") }}</option>
-            <option v-for="f in way.files" :key="f.file" :value="f.file">
-              {{ f.file }}
-            </option>
-          </ExtSelect>
-        </div>
-      </section>
-    </div>
     <p v-if="tab === 'build' && !hasBuild">
       {{ t("build_checker.start.without") }}
     </p>
@@ -68,6 +82,7 @@ import { computed, ref } from "vue";
 import type { BuildFileEntry } from "@ipc/ext/build-files";
 import {
   ExtButton,
+  ExtFold,
   ExtIcon,
   ExtInput,
   ExtSelect,
@@ -77,7 +92,7 @@ import { useExtI18n } from "../i18n";
 import GuidePageHelp from "./GuidePageHelp.vue";
 
 /**
- * De onde vem a build, tudo numa tela: colar o link é o caminho principal; os arquivos vêm embaixo. O que é
+ * De onde vem a build, tudo numa tela: primeiro o personagem e o guia; o link, embaixo, vale no lugar do arquivo. O que é
  * complementar (atalho, link do guia, apagar arquivo) fica na outra aba, sem repetir nada daqui.
  */
 const props = defineProps<{
@@ -144,12 +159,12 @@ const ways = computed(
 .ext-bstart__main {
   display: grid;
   gap: var(--ext-space-3);
-  padding: var(--ext-space-4);
-  border: 1px solid var(--ext-bronze);
+  padding: var(--ext-pad-box);
+  border: 1px solid var(--ext-line);
   border-radius: var(--ext-radius);
   background: var(--ext-well);
 }
-.ext-bstart__main h3 {
+.ext-bstart h3 {
   margin: 0;
   font: normal var(--ext-text-title) var(--ext-font-display);
 }
@@ -169,8 +184,9 @@ const ways = computed(
 .ext-bstart__ways section {
   display: flex;
   gap: var(--ext-space-3);
+  align-items: flex-start;
   padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-line);
+  border: 1px solid var(--ext-bronze);
   border-radius: var(--ext-radius);
   background: var(--ext-well);
 }
@@ -185,8 +201,12 @@ const ways = computed(
   align-content: start;
   min-width: 0;
 }
-.ext-bstart b {
-  font-weight: 600;
+.ext-bstart ol {
+  display: grid;
+  gap: var(--ext-space-1);
+  margin: 0;
+  padding-inline-start: 1.25rem;
+  list-style: decimal;
 }
 .ext-bstart .ext-bstart__none {
   color: var(--ext-ink);
