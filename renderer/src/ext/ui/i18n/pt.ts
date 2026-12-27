@@ -876,7 +876,7 @@ export const pt: ExtMessages = {
           "Este endereço abre uma página do {site}, e a build não vem nele.",
         find: "Nessa página, procure o botão do Path of Building ou o de exportar a build.",
         code: "Se ele copiar um link ou um código, cole aqui.",
-        file: "Se ele baixar um arquivo .build, importe no Build Planner do jogo e escolha em “Tenho um guia do jogo (.build)”.",
+        file: "Se ele baixar um arquivo .build, importe no Build Planner do jogo e escolha em “O guia que você segue”.",
       },
       unknown:
         "Não reconheci isto. Cole um link do Maxroll (poe2/pob) ou do poe.ninja (poe2/pob), um código do Path of Building, ou o conteúdo de um arquivo .build.",
@@ -938,19 +938,37 @@ export const pt: ExtMessages = {
     },
     start: {
       tabs: { build: "Sua build", extras: "Atalhos e extras" },
-      title: "Qual build você segue?",
+      how: "Como usar",
+      link: {
+        title: "Não tem o arquivo? Cole um link ou código",
+        steps: {
+          1: "No Path of Building, abra Import/Export e gere o código ou o link da build.",
+          2: "No Maxroll ou no poe.ninja, use o botão que exporta a build.",
+          3: "Cole aqui e clique em Carregar. Vale no lugar do arquivo do seu personagem.",
+        },
+      },
       paste: "Cole aqui o link da build",
       accepts:
         "Cole o link que o Maxroll ou o poe.ninja cria ao exportar a build, ou o código do Path of Building. O endereço da página de um guia ou personagem não serve.",
       pick: "Escolher arquivo",
       pob: {
-        title: "Uso o Path of Building",
-        text: "Compara o seu personagem com o guia e mede cada troca.",
+        title: "Seu personagem",
+        text: "Como ele está hoje. Vem do Path of Building, o programa gratuito que calcula builds.",
+        steps: {
+          1: "Abra o Path of Building e, em Import/Export, importe o seu personagem.",
+          2: "Salve com Ctrl+S.",
+          3: "Volte aqui e escolha o arquivo. Quando você salvar de novo, a análise se atualiza sozinha.",
+        },
         none: "Nenhuma build salva ainda. Salve no Path of Building (Ctrl+S) e ela aparece aqui: {folder}",
       },
       plan: {
-        title: "Tenho um guia do jogo (.build)",
-        text: "Avisa quando o seu nível pede gemas novas ou um respec.",
+        title: "O guia que você segue",
+        text: "Aonde você quer chegar. Vem do Build Planner, o planejador do próprio jogo.",
+        steps: {
+          1: "Na página do guia, baixe o arquivo .build.",
+          2: "No jogo, importe esse arquivo no Build Planner.",
+          3: "Volte aqui e escolha o guia. O app compara com o seu personagem e avisa quando trocar gemas e passivas.",
+        },
         none: "Nenhum guia ainda. Importe um no Build Planner do jogo e ele aparece aqui.",
       },
       without:
