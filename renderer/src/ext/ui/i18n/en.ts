@@ -1923,7 +1923,7 @@ export const en = {
     back: "Keep editing",
   },
   xp: {
-    of_xp: "{0} XP",
+    lost: "−{0}% XP",
     value_hint: "How much of the normal experience you get in this area",
     gauge_hint:
       "One square per area level. Green ones give 90% or more; the tall one is the area you are in",
