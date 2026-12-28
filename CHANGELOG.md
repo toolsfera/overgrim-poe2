@@ -5,6 +5,8 @@ All notable changes to Overgrim. The base app changes are in the
 
 ## Unreleased
 
+## 0.1.1
+
 - Explain Windows folder blocks when saving the loot filter, with a way to copy it manually.
 - Open the matching AI setting directly from loot-filter warnings.
 - Keep the First Steps checklist clear of floating widgets.
