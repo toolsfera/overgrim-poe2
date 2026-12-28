@@ -7,7 +7,7 @@
     :data-top="atTop || undefined"
     :style="barStyle"
   >
-    <ExtFrame corners-only class="ext-decisor__frame">
+    <ExtFrame class="ext-decisor__frame">
       <div class="ext-decisor__bar">
         <section class="ext-decisor__section">
           <span

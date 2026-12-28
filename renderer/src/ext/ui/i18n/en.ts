@@ -2080,6 +2080,12 @@ export const en = {
     gear_old: "{slot}: upgrade",
     gear_unique: "{slot}: unique",
     open_checker_hint: "Open Build checker",
+    close: "Close",
+    gear_tag: {
+      empty: "empty",
+      old: "upgrade",
+      unique: "unique",
+    },
     summary_skills: "{n} skill | {n} skills",
     summary_supports: "{n} support | {n} supports",
     pob_hint:
@@ -2510,6 +2516,26 @@ export const en = {
     no_note: "Listing has no price note",
     trend_down: "Price trending down",
     trend_up: "Price trending up",
+  },
+  empty_state: {
+    default_headline: "Nothing on the table.",
+    search_headline: "No trail found.",
+    search_description:
+      "Try another term or clear filters to see the full list.",
+    clear_search: "Clear search",
+    stash_headline: "Quiet stash.",
+    stash_title: "No saved searches",
+    stash_description:
+      "Create ready-made searches to filter your stash in-game with one click.",
+    stash_create: "Create search",
+    price_headline: "Empty scales.",
+    price_title: "No watched items",
+    price_description:
+      "Search an item above and click it to watch its price in-game.",
+    highlights_headline: "No active highlights.",
+    uniques_headline: "No unique records.",
+    uniques_open_build: "Open Build checker",
+    map_session_headline: "No session started.",
   },
 };
 

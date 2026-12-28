@@ -3,6 +3,7 @@ export { default as ExtBadge } from "./ExtBadge.vue";
 export { default as ExtBanner } from "./ExtBanner.vue";
 export { default as ExtButton } from "./ExtButton.vue";
 export { default as ExtCheckbox } from "./ExtCheckbox.vue";
+export { default as ExtEmptyState } from "./ExtEmptyState.vue";
 export { default as ExtField } from "./ExtField.vue";
 export { default as ExtFold } from "./ExtFold.vue";
 export { default as ExtFrame } from "./ExtFrame.vue";

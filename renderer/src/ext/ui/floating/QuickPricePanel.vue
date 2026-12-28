@@ -39,8 +39,21 @@
         </button>
         <BuyButton :item="row.info.refName" :kind="row.kind" />
       </li>
-      <li v-if="!foundRows.length" class="ext-float__muted">
-        {{ t("guides.no_results", [query.trim()]) }}
+      <li v-if="!foundRows.length">
+        <ExtEmptyState
+          compact
+          :headline="t('empty_state.search_headline')"
+          :title="t('guides.no_results', [query.trim()])"
+          :description="t('empty_state.search_description')"
+        >
+          <ExtButton
+            small
+            variant="ghost"
+            icon="close"
+            :label="t('empty_state.clear_search')"
+            @click="query = ''"
+          />
+        </ExtEmptyState>
       </li>
     </ul>
 
@@ -75,9 +88,13 @@
         </template>
       </li>
     </ul>
-    <p v-else-if="active" class="ext-float__muted">
-      {{ t("floating.price.empty") }}
-    </p>
+    <ExtEmptyState
+      v-else-if="active"
+      compact
+      :headline="t('empty_state.price_headline')"
+      :title="t('empty_state.price_title')"
+      :description="t('empty_state.price_description')"
+    />
   </section>
 </template>
 
@@ -91,7 +108,7 @@ import type { BaseType } from "@/assets/data";
 import { usePoeninja } from "@/web/background/Prices";
 import type { BuyKind } from "../../core/trade/buy-query";
 import { localBaseName } from "../../adapters/ee2-data/known-uniques";
-import { ExtButton, ExtInput, ExtSlot } from "../components";
+import { ExtButton, ExtEmptyState, ExtInput, ExtSlot } from "../components";
 import { useExtI18n } from "../i18n";
 import PriceTag from "../pricing/PriceTag.vue";
 import BuyButton from "../trade/BuyButton.vue";

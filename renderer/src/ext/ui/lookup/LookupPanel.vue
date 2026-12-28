@@ -97,9 +97,20 @@
 
     <template v-else>
       <ExtTabs v-if="kindTabs.length > 2" v-model="kind" :tabs="kindTabs" />
-      <p v-if="!results.length" class="ext-look__muted">
-        {{ t("guides.no_results", [state.query.trim()]) }}
-      </p>
+      <ExtEmptyState
+        v-if="!results.length"
+        :headline="t('empty_state.search_headline')"
+        :title="t('guides.no_results', [state.query.trim()])"
+        :description="t('empty_state.search_description')"
+      >
+        <ExtButton
+          small
+          variant="ghost"
+          icon="close"
+          :label="t('empty_state.clear_search')"
+          @click="state.query = ''"
+        />
+      </ExtEmptyState>
       <ul
         v-else
         id="ext-look-results"
@@ -207,6 +218,7 @@ import {
   ExtHotkeyLink,
   ExtIcon,
   ExtInput,
+  ExtEmptyState,
   ExtSlot,
   ExtTabs,
 } from "../components";
@@ -244,6 +256,7 @@ export default defineComponent({
     BuyButton,
     ExtBanner,
     ExtButton,
+    ExtEmptyState,
     ExtHotkeyLink,
     ExtInput,
     ExtSlot,

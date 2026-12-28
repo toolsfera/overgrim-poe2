@@ -59,24 +59,27 @@
           class="map-session__empty"
           @submit.prevent="start"
         >
-          <img :src="widgetImage('ext-map-session')" alt="" />
-          <p>{{ t("map_session.empty") }}</p>
-          <ExtField
-            class="map-session__currency"
-            :label="t('map_session.currency')"
+          <ExtEmptyState
+            :headline="t('empty_state.map_session_headline')"
+            :title="t('map_session.empty')"
           >
-            <ExtSelect v-model="currency">
-              <option value="exalted">{{ t("map_session.exalted") }}</option>
-              <option value="divine">{{ t("map_session.divine") }}</option>
-            </ExtSelect>
-          </ExtField>
-          <ExtButton
-            class="map-session__start"
-            type="submit"
-            variant="primary"
-            icon="play"
-            :label="t('map_session.start')"
-          />
+            <ExtField
+              class="map-session__currency"
+              :label="t('map_session.currency')"
+            >
+              <ExtSelect v-model="currency">
+                <option value="exalted">{{ t("map_session.exalted") }}</option>
+                <option value="divine">{{ t("map_session.divine") }}</option>
+              </ExtSelect>
+            </ExtField>
+            <ExtButton
+              class="map-session__start"
+              type="submit"
+              variant="primary"
+              icon="play"
+              :label="t('map_session.start')"
+            />
+          </ExtEmptyState>
         </form>
 
         <template v-else-if="totals">
@@ -369,7 +372,6 @@ import {
 import { intlLocale, useExtI18n } from "../i18n";
 import ExtPriceTag from "../pricing/PriceTag.vue";
 import { isWidgetDocked } from "../dock/dock-store";
-import { widgetImage } from "../dock/widget-icons";
 import SessionIntro from "./SessionIntro.vue";
 import SessionOverview from "./SessionOverview.vue";
 import { useMapNames } from "./map-names";
@@ -385,6 +387,7 @@ import {
 } from "./map-session-store";
 import {
   ExtButton,
+  ExtEmptyState,
   ExtField,
   ExtFold,
   ExtFrame,

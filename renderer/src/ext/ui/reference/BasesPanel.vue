@@ -124,9 +124,20 @@
         @remove="toggleFilterBase"
       />
 
-      <p v-if="!rows.length" class="ext-bases__muted">
-        {{ t("guides.no_results", [query.trim()]) }}
-      </p>
+      <ExtEmptyState
+        v-if="!rows.length"
+        :headline="t('empty_state.search_headline')"
+        :title="t('guides.no_results', [query.trim()])"
+        :description="t('empty_state.search_description')"
+      >
+        <ExtButton
+          small
+          variant="ghost"
+          icon="close"
+          :label="t('empty_state.clear_search')"
+          @click="query = ''"
+        />
+      </ExtEmptyState>
       <div
         v-else
         class="ext-bases__layout"
@@ -397,6 +408,7 @@ import CraftingBaseFilter from "./CraftingBaseFilter.vue";
 import {
   ExtBanner,
   ExtButton,
+  ExtEmptyState,
   ExtIcon,
   ExtSlot,
   ExtSwitch,
@@ -427,6 +439,7 @@ export default defineComponent({
     CraftingBaseFilter,
     ExtBanner,
     ExtButton,
+    ExtEmptyState,
     ExtSlot,
     ExtSwitch,
     ExtTabs,

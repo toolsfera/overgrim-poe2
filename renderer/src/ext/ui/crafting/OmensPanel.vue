@@ -21,9 +21,20 @@
       {{ t("crafting.omens.loading") }}
     </p>
 
-    <p v-if="total && !shown" class="ext-omen__muted">
-      {{ t("guides.no_results", [query.trim()]) }}
-    </p>
+    <ExtEmptyState
+      v-if="total && !shown"
+      :headline="t('empty_state.search_headline')"
+      :title="t('guides.no_results', [query.trim()])"
+      :description="t('empty_state.search_description')"
+    >
+      <ExtButton
+        small
+        variant="ghost"
+        icon="close"
+        :label="t('empty_state.clear_search')"
+        @click="query = ''"
+      />
+    </ExtEmptyState>
 
     <table v-if="sections.length" class="ext-table ext-omen__table">
       <colgroup>
@@ -140,7 +151,12 @@ import { useExtI18n } from "../i18n";
 import GameDataStale from "../game-data/GameDataStale.vue";
 import PriceCell from "../trade/PriceCell.vue";
 import GuideSearch from "./GuideSearch.vue";
-import { ExtBanner, ExtSortHeader } from "../components";
+import {
+  ExtBanner,
+  ExtButton,
+  ExtEmptyState,
+  ExtSortHeader,
+} from "../components";
 import { useSort } from "../composables/sort";
 
 /** Os dados dos presságios são fixos: carregam uma vez para todas as janelas. */
@@ -175,6 +191,8 @@ export default defineComponent({
   components: {
     GameDataStale,
     ExtBanner,
+    ExtButton,
+    ExtEmptyState,
     ExtSortHeader,
     GuideSearch,
     PriceCell,

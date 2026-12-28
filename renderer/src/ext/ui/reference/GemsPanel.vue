@@ -40,9 +40,20 @@
 
       <GuideSearch v-model="query" guide="gems" :results="rows.length" />
 
-      <p v-if="!rows.length" class="ext-gems__muted">
-        {{ t("guides.no_results", [query.trim()]) }}
-      </p>
+      <ExtEmptyState
+        v-if="!rows.length"
+        :headline="t('empty_state.search_headline')"
+        :title="t('guides.no_results', [query.trim()])"
+        :description="t('empty_state.search_description')"
+      >
+        <ExtButton
+          small
+          variant="ghost"
+          icon="close"
+          :label="t('empty_state.clear_search')"
+          @click="query = ''"
+        />
+      </ExtEmptyState>
       <table v-else class="ext-table ext-table--top ext-gems__table">
         <thead>
           <tr>
@@ -180,7 +191,13 @@ import { gemsState as state } from "./gems-store";
 import { useGemTagName } from "./gem-tags";
 import { useGemCut } from "./gem-cut";
 import PriceCell from "../trade/PriceCell.vue";
-import { ExtTabs, ExtBanner, ExtButton, ExtSortHeader } from "../components";
+import {
+  ExtTabs,
+  ExtBanner,
+  ExtButton,
+  ExtEmptyState,
+  ExtSortHeader,
+} from "../components";
 import { useSort } from "../composables/sort";
 
 const PAGE = 120;
@@ -201,6 +218,7 @@ export default defineComponent({
     PriceCell,
     ExtBanner,
     ExtButton,
+    ExtEmptyState,
     ExtSortHeader,
     GuideSearch,
   },

@@ -27,9 +27,20 @@
         <ContextualAi topic="campaign" :context="aiContext" />
       </div>
 
-      <p v-if="!acts.length" class="ext-camp__muted">
-        {{ t("guides.no_results", [query.trim()]) }}
-      </p>
+      <ExtEmptyState
+        v-if="!acts.length"
+        :headline="t('empty_state.search_headline')"
+        :title="t('guides.no_results', [query.trim()])"
+        :description="t('empty_state.search_description')"
+      >
+        <ExtButton
+          small
+          variant="ghost"
+          icon="close"
+          :label="t('empty_state.clear_search')"
+          @click="query = ''"
+        />
+      </ExtEmptyState>
       <section
         v-for="act in acts"
         :key="act.act"
@@ -179,7 +190,7 @@ import { buildSummary } from "../../core/ai/build-summary";
 import { selectedBuild } from "../build-checker/selected-build";
 import { campaignState as state } from "./campaign-store";
 import { campaignLive, sightState } from "./campaign-live";
-import { ExtBanner, ExtSwitch } from "../components";
+import { ExtBanner, ExtButton, ExtEmptyState, ExtSwitch } from "../components";
 
 /** Várias linhas de uma recompensa numa frase só, no idioma do jogo. */
 function joinLines(lines: string[]) {
@@ -204,6 +215,8 @@ export default defineComponent({
     CampaignOverview,
     ContextualAi,
     ExtBanner,
+    ExtButton,
+    ExtEmptyState,
     ExtSwitch,
     GuideSearch,
     SightChipButton,

@@ -20,9 +20,20 @@
       class="ext-ess__slots"
     />
 
-    <p v-if="allRows.length && !rows.length" class="ext-ess__muted">
-      {{ t("guides.no_results", [query.trim()]) }}
-    </p>
+    <ExtEmptyState
+      v-if="allRows.length && !rows.length"
+      :headline="t('empty_state.search_headline')"
+      :title="t('guides.no_results', [query.trim()])"
+      :description="t('empty_state.search_description')"
+    >
+      <ExtButton
+        small
+        variant="ghost"
+        icon="close"
+        :label="t('empty_state.clear_search')"
+        @click="query = ''"
+      />
+    </ExtEmptyState>
 
     <p v-if="error" class="ext-ess__error">
       {{ t("crafting.essences.load_error", [error]) }}
@@ -158,7 +169,7 @@ import GameDataStale from "../game-data/GameDataStale.vue";
 import PriceCell from "../trade/PriceCell.vue";
 import GuideSearch from "./GuideSearch.vue";
 import SlotFilter from "./SlotFilter.vue";
-import { ExtBanner } from "../components";
+import { ExtBanner, ExtButton, ExtEmptyState } from "../components";
 
 /** Os dados das essências são fixos: carregam uma vez para todas as janelas. */
 const essences = ref<Essence[]>([]);
@@ -190,6 +201,8 @@ export default defineComponent({
   components: {
     GameDataStale,
     ExtBanner,
+    ExtButton,
+    ExtEmptyState,
     GuideSearch,
     PriceCell,
     SlotFilter,

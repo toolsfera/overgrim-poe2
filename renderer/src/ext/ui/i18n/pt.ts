@@ -2087,6 +2087,12 @@ export const pt: ExtMessages = {
     gear_old: "{slot}: trocar",
     gear_unique: "{slot}: única",
     open_checker_hint: "Abrir Verificador de build",
+    close: "Fechar",
+    gear_tag: {
+      empty: "vazio",
+      old: "trocar",
+      unique: "única",
+    },
     summary_skills: "{n} habilidade | {n} habilidades",
     summary_supports: "{n} suporte | {n} suportes",
     pob_hint:
@@ -2515,5 +2521,25 @@ export const pt: ExtMessages = {
     no_note: "Anúncio sem nota de preço",
     trend_down: "Preço em queda",
     trend_up: "Preço em alta",
+  },
+  empty_state: {
+    default_headline: "Nada por aqui.",
+    search_headline: "Nenhum rastro encontrado.",
+    search_description:
+      "Tente outro termo ou limpe os filtros para ver a lista completa.",
+    clear_search: "Limpar busca",
+    stash_headline: "Baú em silêncio.",
+    stash_title: "Nenhuma busca salva",
+    stash_description:
+      "Crie buscas prontas para filtrar seu baú no jogo com um clique.",
+    stash_create: "Criar busca",
+    price_headline: "Balança vazia.",
+    price_title: "Nenhum item vigiado",
+    price_description:
+      "Procure um item acima e clique nele para acompanhar o preço durante o jogo.",
+    highlights_headline: "Nenhum destaque ativo.",
+    uniques_headline: "Sem registros únicos.",
+    uniques_open_build: "Abrir Verificador de build",
+    map_session_headline: "Nenhuma sessão iniciada.",
   },
 };

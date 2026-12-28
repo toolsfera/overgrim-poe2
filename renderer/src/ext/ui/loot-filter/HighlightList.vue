@@ -1,21 +1,21 @@
 <template>
   <div class="hl lf-list">
-    <div v-if="!entries.length && !curatedCount" class="lf-list__empty">
-      <img src="/images/ext/loot-filter/strictness-1.webp" alt="" />
-      <p>{{ t("loot_filter.highlights.empty") }}</p>
-      <div>
-        <ExtButton
-          icon="person"
-          :label="t('loot_filter.highlights.empty_build')"
-          @click="emit('go', 'build')"
-        />
-        <ExtButton
-          icon="coins"
-          :label="t('loot_filter.highlights.empty_market')"
-          @click="emit('go', 'market')"
-        />
-      </div>
-    </div>
+    <ExtEmptyState
+      v-if="!entries.length && !curatedCount"
+      :headline="t('empty_state.highlights_headline')"
+      :title="t('loot_filter.highlights.empty')"
+    >
+      <ExtButton
+        icon="person"
+        :label="t('loot_filter.highlights.empty_build')"
+        @click="emit('go', 'build')"
+      />
+      <ExtButton
+        icon="coins"
+        :label="t('loot_filter.highlights.empty_market')"
+        @click="emit('go', 'market')"
+      />
+    </ExtEmptyState>
 
     <SavedCuratedDrops />
 
@@ -200,7 +200,7 @@ import {
   setPersonalHighlights,
   sourceDoc,
 } from "./loot-filter-store";
-import { ExtButton, ExtIcon, ExtSwitch } from "../components";
+import { ExtButton, ExtEmptyState, ExtIcon, ExtSwitch } from "../components";
 
 defineProps<{ catalog: BaseChoice[] }>();
 const emit = defineEmits<{

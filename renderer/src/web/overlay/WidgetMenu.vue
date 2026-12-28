@@ -487,6 +487,7 @@ export default defineComponent({
   width: 100%;
 }
 .ext-menu--v3 .ext-menu__bar {
+  width: 100%;
   align-items: center;
   padding: var(--ext-space-2) var(--ext-space-3);
 }
@@ -611,7 +612,8 @@ export default defineComponent({
   max-width: none !important;
   width: auto !important;
 }
-#overlay-window [data-wm-type="menu"]:has(.ext-menu--v3) > .ext-frame {
+#overlay-window [data-wm-type="menu"]:has(.ext-menu--v3) > div:first-child,
+#overlay-window [data-wm-type="menu"]:has(.ext-menu--v3) .ext-frame {
   width: 100%;
   max-width: 100%;
 }

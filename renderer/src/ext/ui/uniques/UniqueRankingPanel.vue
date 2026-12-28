@@ -138,9 +138,29 @@
           <UniqueDetail :key="shown.name" :row="shown" />
         </aside>
       </div>
-      <p v-else class="ext-ur__muted">
-        {{ t(noBuild ? "uniques.need_build" : "uniques.empty") }}
-      </p>
+      <ExtEmptyState
+        v-else
+        :headline="t('empty_state.uniques_headline')"
+        :title="t(noBuild ? 'uniques.need_build' : 'uniques.empty')"
+        :description="noBuild ? undefined : t('empty_state.search_description')"
+      >
+        <ExtButton
+          v-if="noBuild && openWidget"
+          small
+          variant="primary"
+          icon="person"
+          :label="t('empty_state.uniques_open_build')"
+          @click="openWidget('ext-build-checker')"
+        />
+        <ExtButton
+          v-else-if="query.trim()"
+          small
+          variant="ghost"
+          icon="close"
+          :label="t('empty_state.clear_search')"
+          @click="query = ''"
+        />
+      </ExtEmptyState>
 
       <ExtButton
         v-if="filtered.length > limit"
@@ -191,10 +211,12 @@ import type {
 } from "../../core/uniques/unique-mods";
 import { loadUniqueMods } from "../../adapters/ext-data/load-crafting-data";
 import { tierModText } from "../../adapters/ee2-data/crafting-text";
+import { useOpenWidget } from "../composables/use-open-widget";
 import {
   ExtBadge,
   ExtBanner,
   ExtButton,
+  ExtEmptyState,
   ExtFold,
   ExtIcon,
   ExtInput,
@@ -259,6 +281,7 @@ export default defineComponent({
     ExtBadge,
     ExtBanner,
     ExtButton,
+    ExtEmptyState,
     ExtInput,
     ExtSlot,
     ExtSortHeader,
@@ -282,6 +305,7 @@ export default defineComponent({
     const busy = ref(false);
     const slow = useSlowFlag(busy);
     const query = toRef(guideQueries, "ranking");
+    const openWidget = useOpenWidget();
     const limit = ref(PAGE);
 
     // Mods de cada único (PoB); sem o arquivo, o ranking segue sem eles.
@@ -541,6 +565,7 @@ export default defineComponent({
       otherLeague,
       slow,
       query,
+      openWidget,
       limit,
       sourceText,
       view,

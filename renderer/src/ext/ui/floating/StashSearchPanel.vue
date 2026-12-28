@@ -47,10 +47,33 @@
         />
       </li>
     </ul>
-    <p v-else class="ext-float__muted">{{ t("floating.stash.empty") }}</p>
+    <ExtEmptyState
+      v-else-if="!creating"
+      compact
+      :headline="t('empty_state.stash_headline')"
+      :title="t('empty_state.stash_title')"
+      :description="t('empty_state.stash_description')"
+    >
+      <ExtButton
+        small
+        variant="primary"
+        icon="plus"
+        :label="t('empty_state.stash_create')"
+        @click="creating = true"
+      />
+      <ExtButton
+        v-if="openWidget"
+        small
+        variant="ghost"
+        icon="wand"
+        :label="t('floating.stash.build')"
+        :hint="t('floating.stash.build_hint')"
+        @click="openWidget('ext-game-search')"
+      />
+    </ExtEmptyState>
 
     <form
-      v-if="editing || !config.entries.length"
+      v-if="editing || creating"
       class="ext-float__form"
       @submit.prevent="add"
     >
@@ -99,7 +122,13 @@ import { offerUndo } from "../toast/toast-store";
 import { computed, reactive, ref } from "vue";
 import { pushHostConfig, saveConfig } from "@/web/Config";
 import type { StashSearchWidget } from "@/web/stash-search/widget";
-import { ExtButton, ExtIcon, ExtInput, ExtSwitch } from "../components";
+import {
+  ExtButton,
+  ExtEmptyState,
+  ExtIcon,
+  ExtInput,
+  ExtSwitch,
+} from "../components";
 import { useOpenWidget } from "../composables/use-open-widget";
 import { useExtI18n } from "../i18n";
 
@@ -110,6 +139,7 @@ const { t } = useExtI18n();
 const openWidget = useOpenWidget();
 
 const editing = ref(false);
+const creating = ref(false);
 const draft = reactive({ name: "", text: "" });
 const title = computed(
   () => props.config.wmTitle || t("floating.stash.untitled"),
@@ -146,6 +176,7 @@ function add() {
   });
   draft.text = "";
   draft.name = "";
+  creating.value = false;
 }
 function remove(id: number) {
   const before = [...props.config.entries];

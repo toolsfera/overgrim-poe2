@@ -29,9 +29,9 @@ export function useFrameEdges(
     const raw = screenEdges(box, screen, edgePadding());
     const next: FrameEdges = {
       top: raw.top && box.width >= 320,
-      bottom: raw.bottom && box.width >= 200,
-      left: raw.left && box.height >= 160,
-      right: raw.right && box.height >= 160,
+      bottom: raw.bottom && box.width >= 220,
+      left: raw.left && box.height >= 280,
+      right: raw.right && box.height >= 280,
     };
     const now = edges.value;
     if (
