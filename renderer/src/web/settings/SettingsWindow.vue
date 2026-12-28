@@ -171,7 +171,6 @@ import SettingsChat from "./chat.vue";
 import SettingsGeneral from "./general.vue";
 import SettingsAbout from "./about.vue";
 import SettingsPricecheck from "../price-check/settings-price-check.vue";
-import SettingsItemcheck from "../item-check/settings-item-check.vue";
 import SettingsHelp from "./help.vue";
 import SettingsDebug from "./debug.vue";
 import SettingsMaps from "../map-check/settings-maps.vue";
@@ -523,7 +522,7 @@ function widgetMenu(type?: string) {
       return [[SettingsStopwatch]];
     case "item-check":
       // [ext] SettingsAddon: presets de waystone ficam perto do map-check
-      return [[SettingsItemcheck, SettingsMaps, SettingsAddon]];
+      return [[SettingsHotkeys, SettingsMaps, SettingsAddon]];
     case "price-check":
       return [[SettingsPricecheck]];
     case "item-search":
@@ -540,7 +539,7 @@ function menuByType(type?: string) {
     widgetMenu(type) ?? [
       [SettingsHotkeys, SettingsChat],
       [SettingsGeneral, SettingsLeveling], // [ext] Experiência perto de Geral
-      [SettingsPricecheck, SettingsMaps, SettingsItemcheck],
+      [SettingsPricecheck, SettingsMaps],
       [SettingsAddon, SettingsSkins], // [ext]
       [SettingsHelp, SettingsDebug, SettingsAbout],
       ...(devPages.length ? [devPages] : []), // [ext]

@@ -2,6 +2,33 @@
   <div class="ext-theme ext-settings">
     <ExtNote :text="t('settings.clear_hotkey')" />
     <HotkeysGeneric :hotkeys="hotkeys" :repeated="repeated" />
+    <ExtSection :title="t('ext.settings.page.find_item')">
+      <SettingsHotkey :schema="stashSearchSchema" :repeated="repeated" />
+      <div class="ext-settings__row">
+        <label
+          >{{ t("item.find_same_price")
+          }}<unsaved-dot
+            :dirty="
+              isFieldDirty(itemCheckWidget, 'samePricedKey') ||
+              isFieldDirty(itemCheckWidget, 'samePricedType')
+            "
+          /><span
+            v-if="samePricedKey && repeated.has(samePricedKey)"
+            class="block text-sm"
+            style="color: var(--ext-verdict-caution)"
+            >{{ t("ext.hotkeys.repeated") }}</span
+          ></label
+        >
+        <ExtSelect
+          v-model="samePricedType"
+          :options="[
+            { value: 'price', label: t('item.price') },
+            { value: 'both', label: t('item.price_and_item') },
+          ]"
+        />
+        <HotkeyInput v-model="samePricedKey" />
+      </div>
+    </ExtSection>
     <ExtSection :title="t('settings.stash_scroll')">
       <div class="ext-settings__options">
         <ui-radio v-model="stashScroll" :value="true"
@@ -36,7 +63,8 @@ import { ItemCheckWidget } from "../item-check/widget.js";
 
 import UiRadio from "@/web/ui/UiRadio.vue";
 // [ext]
-import { ExtNote, ExtSection } from "@/ext/ui/components";
+import { ExtNote, ExtSection, ExtSelect } from "@/ext/ui/components";
+import { isFieldDirty } from "@/ext/ui/settings/unsaved/unsaved-store";
 import { getAddonSettings } from "@/ext/adapters/ee2-config/addon-settings";
 import { repeatedConfigHotkeys } from "@/ext/adapters/ee2-config/config-hotkeys";
 import {
@@ -44,9 +72,27 @@ import {
   itemWindowHotkeys,
   savedSearchHotkeys,
 } from "@/ext/ui/settings/addon-hotkeys";
+import HotkeyInput from "../settings/HotkeyInput.vue";
+import SettingsHotkey from "../settings/SettingsHotkey.vue";
 import HotkeysGeneric, { HotkeySchema } from "../settings/HotkeysGeneric.vue";
 
 const props = defineProps(configProp());
+
+const itemCheckWidget = computed(() =>
+  findWidget<ItemCheckWidget>("item-check", props.config)!,
+);
+const stashSearchSchema = computed(() => ({
+  translationKey: "item.find_in_stash",
+  config: _configModelValue(itemCheckWidget.value, "stashSearchKey"),
+}));
+const samePricedKey = configModelValue(
+  () => itemCheckWidget.value,
+  "samePricedKey",
+);
+const samePricedType = configModelValue(
+  () => itemCheckWidget.value,
+  "samePricedType",
+);
 
 const hotkeys = computed<HotkeySchema[]>(() => {
   const priceCheckWidget = findWidget<PriceCheckWidget>(
@@ -101,6 +147,33 @@ const hotkeys = computed<HotkeySchema[]>(() => {
     {
       translationKey: "settings.delve_grid",
       config: _configModelValue(delveGridWidget, "toggleKey"),
+    },
+    // [ext] abrir o item num site (veio da antiga aba Informações do item)
+    {
+      translationKey: "ext.settings.page.open_item",
+      items: [
+        {
+          translationKey: "item.open_on_wiki",
+          config: _configModelValue(itemCheckWidget, "wikiKey"),
+        },
+        {
+          translationKey: "item.open_on_poedb",
+          config: _configModelValue(itemCheckWidget, "poedbKey"),
+        },
+        ...(props.config.language === "en"
+          ? [
+              {
+                translationKey: "ext.settings.page.open_coe",
+                config: _configModelValue(itemCheckWidget, "craftOfExileKey"),
+              },
+              {
+                translationKey: "ext.settings.page.open_filterblade",
+                hint: "ext.settings.page.open_filterblade_hint",
+                config: _configModelValue(itemCheckWidget, "filterBladeKey"),
+              },
+            ]
+          : []),
+      ],
     },
     // [ext] atalhos do addon, todos num lugar só
     {
