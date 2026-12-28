@@ -8,7 +8,8 @@ usa o app.
 ## O que fica no seu computador
 
 - Configurações, buscas salvas e posição das janelas: `%APPDATA%\Overgrim`. Desinstalar mantém essa
-  pasta; apague-a para limpar tudo.
+  pasta; apague-a para limpar tudo. A entrada de inicialização no registro do Windows só é gravada
+  se você ligar **Abrir com o Windows** (desligado por padrão).
 - O log do jogo (`Client.txt`), lido só se você ligar, para saber a sua área e o seu nível.
 - Os arquivos do Path of Building, lidos para analisar a build. O app nunca grava
   nessa pasta.
@@ -31,7 +32,7 @@ Como em qualquer site, cada um vê o seu endereço IP e o pedido.
 | `poeprices.info` | Só se você ligar a previsão de preço dele (vem desligada) | O texto do item |
 | `poe2wiki.net` | Retratos na janela de história | O nome do arquivo |
 | `toolsfera.com` | Só quando você envia um bug, sugestão ou elogio pelo app | O que você escreveu e o que a janela mostra |
-| `github.com` | Atualizações do app, dados novos do jogo, avisos do projeto e a base do filtro de loot | Nada sobre você |
+| `github.com` | Atualizações do app (só se você ligar atualização automática, desligada por padrão, ou conferir manualmente), dados novos do jogo, avisos do projeto e a base do filtro de loot | Nada sobre você |
 
 **O login do trade** abre o site oficial numa janela. O app nunca vê a sua senha; o cookie da sessão fica
 na pasta acima, como num navegador, e só vai para o site oficial.

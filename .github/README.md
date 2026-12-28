@@ -3,8 +3,9 @@
 # Overgrim — Path of Exile 2 Overlay by Toolsfera
 
 A Path of Exile 2 overlay for Windows that keeps you in the game: price check, build checker, loot
-filter, endgame and campaign guides, all on top of the game, in English and Portuguese. It is a fork
-of [Exiled Exchange 2](https://github.com/Kvan7/exiled-exchange-2) and keeps everything EE2 does.
+filter, endgame and campaign guides, all on top of the game, in English and Portuguese. It does not
+inject into the game, read its memory, press keys for you, or collect telemetry. It is a fork of
+[Exiled Exchange 2](https://github.com/Kvan7/exiled-exchange-2) and keeps everything EE2 does.
 
 [Website and manual](https://toolsfera.com/overgrim/poe2) ·
 [Download](https://github.com/toolsfera/overgrim-poe2/releases) ·
@@ -51,6 +52,17 @@ of [Exiled Exchange 2](https://github.com/Kvan7/exiled-exchange-2) and keeps eve
 
 The first launch asks for your language and league, and a tour shows each window.
 
+## Default hotkeys
+
+| Hotkey | Action |
+|---|---|
+| `Shift + Space` | Toggle the overlay |
+| `Ctrl + D` | Price check (tiers, local estimate and listings) |
+| `Alt + D` | Compare item against your build and guide |
+| `Ctrl + T` | Price-only window |
+| `Alt + R` | Before and after crafting log |
+| `Ctrl + Alt + C` | Advanced item copy (used when a check needs modifier details) |
+
 ## Install
 
 Windows 10 or 11, 64-bit. Download from
@@ -61,16 +73,27 @@ Windows 10 or 11, 64-bit. Download from
 | `Overgrim-PoE2-Setup-x.y.z.exe` | Most people. Installs and can **update itself** (optional, off by default in settings). |
 | `Overgrim-PoE2-Portable-x.y.z.exe` | Runs without installing. Tells you about new versions, but you download them. |
 
-It works next to Exiled Exchange 2, with its own settings, but close one before opening the other:
-they use the same hotkeys.
+- **Per-user install, no admin required.** Settings, saved searches and daily logs stay in
+  `%APPDATA%\Overgrim` (delete that folder to reset everything; uninstall from Windows Apps).
+- **Clean Windows footprint.** The only registry entry the app writes is startup with Windows, and
+  only if you turn on **Start with Windows** (off by default).
+- **Updates stay opt-in.** Automatic app update checks and downloads are **off by default**; nothing
+  contacts GitHub for app updates unless you turn them on or click to check manually.
+- It works next to Exiled Exchange 2, with its own settings, but close one before opening the other:
+  they use the same hotkeys.
 
 **Windows warning.** The files are not signed yet, so SmartScreen may show "Windows protected your PC".
 Check the file first (below), then click *More info* and *Run anyway*.
 
 ### Check your download
 
-Each release has a `SHA256SUMS.txt` and a build attestation that proves the file came from this source
-code, built by GitHub Actions:
+Every release is built 100% by GitHub Actions from a public commit and ships with three independent
+checks:
+
+1. **`SHA256SUMS.txt`** — compare the file hash against the published checksum.
+2. **GitHub build attestation** — proves the binary came from this repository's workflow.
+3. **Automatic VirusTotal scan** — triggered automatically on publish by
+   [`virustotal.yml`](../.github/workflows/virustotal.yml), with the report link added to the release notes.
 
 ```powershell
 Get-FileHash .\Overgrim-PoE2-Setup-x.y.z.exe
@@ -79,13 +102,26 @@ gh attestation verify .\Overgrim-PoE2-Setup-x.y.z.exe --repo toolsfera/overgrim-
 
 More in [code signing and verification](../CODE_SIGNING.md).
 
-## Privacy and fair play
+## Privacy, fair play and quick audit
 
 - **No telemetry, no accounts, no ads.** Your settings stay on your computer.
 - **Nothing plays for you.** Each action starts from a key you press, one action per key.
 - It does not read the game's memory or change its files. It uses the item text the game copies, and
   the game log if you turn that on.
+- **Idle when the game is closed.** The global keyboard/mouse hook and `Client.txt` log watcher
+  automatically stop whenever Path of Exile 2 is not running ([`main/src/main.ts`](../main/src/main.ts)).
 - AI is optional and off by default. It runs a command you set up yourself.
+
+### Quick code audit
+
+Want to verify what the app touches without reading the whole repo? Start with these files:
+
+- **Network and proxy:** [`main/src/proxy.ts`](../main/src/proxy.ts),
+  [`main/src/AppUpdater.ts`](../main/src/AppUpdater.ts),
+  [`main/src/ext/feedback/send.ts`](../main/src/ext/feedback/send.ts)
+- **OS, files and hotkeys:** [`main/src/host-files/GameLogWatcher.ts`](../main/src/host-files/GameLogWatcher.ts),
+  [`main/src/shortcuts/Shortcuts.ts`](../main/src/shortcuts/Shortcuts.ts),
+  [`main/src/ext/startup/login-item.ts`](../main/src/ext/startup/login-item.ts)
 
 Every address the app talks to, and why, is in [PRIVACY.md](../PRIVACY.md).
 

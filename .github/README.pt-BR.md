@@ -3,8 +3,9 @@
 # Overgrim — Path of Exile 2 Overlay by Toolsfera
 
 Overlay de Path of Exile 2 para Windows que deixa você no jogo: price check, verificador de build,
-filtro de loot, guias de endgame e de campanha, tudo por cima do jogo, em português e inglês. É um fork
-do [Exiled Exchange 2](https://github.com/Kvan7/exiled-exchange-2) e mantém tudo o que o EE2 faz.
+filtro de loot, guias de endgame e de campanha, tudo por cima do jogo, em português e inglês. Não
+injeta no jogo, não lê a memória, não aperta teclas por você e não envia telemetria. É um fork do
+[Exiled Exchange 2](https://github.com/Kvan7/exiled-exchange-2) e mantém tudo o que o EE2 faz.
 
 [Site e manual](https://toolsfera.com/overgrim/poe2) ·
 [Baixar](https://github.com/toolsfera/overgrim-poe2/releases) ·
@@ -51,6 +52,17 @@ do [Exiled Exchange 2](https://github.com/Kvan7/exiled-exchange-2) e mantém tud
 
 Na primeira vez, o app pergunta o idioma e a liga, e um tour mostra cada janela.
 
+## Atalhos padrão
+
+| Atalho | Ação |
+|---|---|
+| `Shift + Space` | Abre ou fecha o overlay |
+| `Ctrl + D` | Consulta de preço (tiers, estimativa local e anúncios) |
+| `Alt + D` | Avalia e compara o item com a sua build e o guia |
+| `Ctrl + T` | Janela só de preço |
+| `Alt + R` | Antes e depois no craft |
+| `Ctrl + Alt + C` | Cópia avançada do item (quando a consulta pede os mods) |
+
 ## Instalação
 
 Windows 10 ou 11, 64 bits. Baixe em
@@ -61,8 +73,14 @@ Windows 10 ou 11, 64 bits. Baixe em
 | `Overgrim-PoE2-Setup-x.y.z.exe` | A maioria. Instala e pode **se atualizar sozinho** (opcional, desligado por padrão nas configurações). |
 | `Overgrim-PoE2-Portable-x.y.z.exe` | Abre sem instalar. Avisa de versão nova, mas você baixa. |
 
-Funciona ao lado do Exiled Exchange 2, com configurações próprias, mas feche um antes de abrir o outro:
-os dois usam os mesmos atalhos.
+- **Instalação por usuário, sem pedir admin.** Configurações, buscas salvas e logs diários ficam em
+  `%APPDATA%\Overgrim` (apagar essa pasta zera tudo; desinstalação pelo menu de aplicativos do Windows).
+- **Rastro mínimo no Windows.** A única chave de registro gravada pelo app é a inicialização com o
+  Windows, e só se você ligar **Abrir com o Windows** (desligado por padrão).
+- **Atualização só se você quiser.** A verificação e o download automático de novas versões vêm
+  **desligados por padrão**; nada consulta o GitHub por atualização do app sem você ligar ou clicar.
+- Funciona ao lado do Exiled Exchange 2, com configurações próprias, mas feche um antes de abrir o outro:
+  os dois usam os mesmos atalhos.
 
 **Aviso do Windows.** Os arquivos ainda não têm assinatura digital, então o SmartScreen pode mostrar "O
 Windows protegeu o computador". Confira o arquivo (abaixo) e clique em *Mais informações* e *Executar
@@ -70,8 +88,13 @@ assim mesmo*.
 
 ### Confira o arquivo baixado
 
-Cada release traz um `SHA256SUMS.txt` e um atestado que prova que o arquivo saiu deste código, montado
-pelo GitHub Actions:
+Toda release é compilada 100% pelo GitHub Actions a partir de um commit público e traz três formas
+independentes de conferência:
+
+1. **`SHA256SUMS.txt`** — compare o hash do arquivo baixado com o publicado.
+2. **Atestado de build do GitHub** — prova que o binário saiu do workflow deste repositório.
+3. **Análise automática no VirusTotal** — disparada ao publicar pelo
+   [`virustotal.yml`](../.github/workflows/virustotal.yml), com o link do relatório nas notas da release.
 
 ```powershell
 Get-FileHash .\Overgrim-PoE2-Setup-x.y.z.exe
@@ -80,13 +103,27 @@ gh attestation verify .\Overgrim-PoE2-Setup-x.y.z.exe --repo toolsfera/overgrim-
 
 Mais em [assinatura e conferência](../CODE_SIGNING.md) (em inglês).
 
-## Privacidade e jogo limpo
+## Privacidade, jogo limpo e auditoria rápida
 
 - **Sem telemetria, sem conta e sem anúncio.** Suas configurações ficam no seu computador.
 - **Nada joga por você.** Cada ação começa de uma tecla que você aperta, uma ação por tecla.
 - Não lê a memória do jogo nem altera os arquivos dele. Usa o texto do item que o próprio jogo copia, e
   o log do jogo, se você ligar.
+- **Parado quando o jogo está fechado.** O hook global de teclado/mouse e a leitura do `Client.txt`
+  são pausados automaticamente enquanto o Path of Exile 2 não está aberto
+  ([`main/src/main.ts`](../main/src/main.ts)).
 - A IA é opcional e vem desligada. Ela roda um comando que você mesmo configura.
+
+### Auditoria rápida no código
+
+Quer conferir o que o app acessa sem ler o repositório inteiro? Comece por estes arquivos:
+
+- **Rede e proxy:** [`main/src/proxy.ts`](../main/src/proxy.ts),
+  [`main/src/AppUpdater.ts`](../main/src/AppUpdater.ts),
+  [`main/src/ext/feedback/send.ts`](../main/src/ext/feedback/send.ts)
+- **Sistema, arquivos e atalhos:** [`main/src/host-files/GameLogWatcher.ts`](../main/src/host-files/GameLogWatcher.ts),
+  [`main/src/shortcuts/Shortcuts.ts`](../main/src/shortcuts/Shortcuts.ts),
+  [`main/src/ext/startup/login-item.ts`](../main/src/ext/startup/login-item.ts)
 
 Cada endereço com que o app fala, e por quê, está em [PRIVACY.pt-BR.md](../PRIVACY.pt-BR.md).
 

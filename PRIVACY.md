@@ -8,7 +8,8 @@ use the app.
 ## What stays on your computer
 
 - Settings, saved searches and window layout: `%APPDATA%\Overgrim`. Uninstalling keeps this folder;
-  delete it to erase everything.
+  delete it to erase everything. The Windows startup registry entry is written only if you enable
+  **Start with Windows** (off by default).
 - The game log (`Client.txt`), read only if you turn it on, to know your area and level.
 - Path of Building files, read to analyse your build. The app never writes to that folder.
 - The app's own log: one file per day, for 3 days, in `%APPDATA%\Overgrim\apt-data\logs`. It never records what
@@ -29,7 +30,7 @@ As with any site, each one sees your IP address and the request.
 | `poeprices.info` | Only if you turn on its price prediction (off by default) | The item text |
 | `poe2wiki.net` | Portraits in the story window | The file name |
 | `toolsfera.com` | Only when you send a bug, suggestion or praise through the app | What you wrote and what the window shows |
-| `github.com` | App updates, new game data, project notices and the loot filter base | Nothing about you |
+| `github.com` | App updates (only if you enable automatic updates, off by default, or check manually), new game data, project notices and the loot filter base | Nothing about you |
 
 **Trade sign-in** opens the official site in a window. The app never sees your password; the session
 cookie stays in the folder above, as in a browser, and goes only to the official site.
