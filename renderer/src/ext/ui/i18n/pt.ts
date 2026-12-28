@@ -2355,7 +2355,7 @@ export const pt: ExtMessages = {
     move_undo: "Desfazer",
     back: "Voltar às janelas",
     mode_ingame: "Em jogo (HUD)",
-    mode_ingame_hint: "Ajustando só o que fica fixo durante a partida.",
+    mode_ingame_hint: "Só os widgets fixos.",
     empty: "Nada fixo ainda. Volte às janelas e use o alfinete do menu",
   },
   widget_menu: {

@@ -16,7 +16,7 @@
         height: 100%;
         width: 100%;
         position: absolute;
-        z-index: -2;
+        z-index: -20;
       "
       :style="{ background: overlayBackground }"
       @click="handleBackgroundClick"
@@ -124,7 +124,6 @@ import HudSwitch from "@/ext/ui/hud/HudSwitch.vue"; // [ext]
 import FirstSteps from "@/ext/ui/welcome/FirstSteps.vue"; // [ext]
 import {
   BEHIND,
-  GAME_BUTTON_TYPES,
   isOffGame,
   movingHud,
   onlyFixed,
@@ -385,7 +384,7 @@ export default defineComponent({
                   : w.wmWants === "show" && // [ext]
                     (!isOffGame(w) ||
                       movingHud.value ||
-                      (!active.value && GAME_BUTTON_TYPES.has(w.wmType))),
+                      (!active.value && staysInGame(w))),
       }));
     });
 

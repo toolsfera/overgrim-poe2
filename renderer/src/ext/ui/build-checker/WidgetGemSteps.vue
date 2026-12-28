@@ -5,6 +5,7 @@
     readonly
     move-handles="top-bottom"
     keep-size
+    own-game-eye
   >
     <div
       ref="root"
@@ -47,7 +48,9 @@
             : t(off ? 'hud.show_in_game' : 'hud.hide_in_game')
         "
       >
+        <img v-if="button.act === 'corner' && gemArt" :src="gemArt" alt="" />
         <ExtIcon
+          v-if="button.act !== 'wallet'"
           :name="
             button.act === 'corner'
               ? off
@@ -89,6 +92,8 @@ import { ExtIcon } from "../components";
 import { useGameButtons } from "../hud/game-button";
 import { gameWidgetsHidden } from "../hud/game-widgets";
 import { BEHIND, isOffGame, OFF_GAME_FLAG } from "../hud/hud-mode";
+import { bringToFrontWallet } from "../hud/hud-wallet-store";
+import { widgetImage } from "../dock/widget-icons";
 import { isSwapPending, toggleSwap, type SwapMark } from "./gem-swaps-store";
 import { selectedBuild } from "./selected-build";
 import { buildLag } from "./stage-step-store";
@@ -138,6 +143,7 @@ export default defineComponent({
           (w) => w.wmZorder === "exclusive" && w.wmWants === "show",
         ),
     );
+    const gemArt = computed(() => widgetImage(GEM_STEPS_TYPE));
     const {
       body: buttonHost,
       buttons,
@@ -152,12 +158,19 @@ export default defineComponent({
       (act) => {
         if (act === "corner")
           wm.setFlag(props.config.wmId, OFF_GAME_FLAG, !off.value);
+        else if (act === "wallet") bringToFrontWallet(props.config.wmId);
         else toggleSwap(JSON.parse(act) as SwapMark);
+      },
+      {
+        cornerWidth: () => (gemArt.value ? 50 : 28),
+        includeWalletTabs: true,
       },
     );
     /** Marcada há pouco: o botão desfaz. */
     const waits = (act: string) =>
-      act !== "corner" && isSwapPending(JSON.parse(act) as SwapMark);
+      act !== "corner" &&
+      act !== "wallet" &&
+      isSwapPending(JSON.parse(act) as SwapMark);
     /** Quadradinhos vazios: o visto só aparece com o mouse em cima. */
     function buttonStyle(corner: boolean) {
       const c = colors.value;
@@ -182,6 +195,7 @@ export default defineComponent({
       build: selectedBuild,
       lag: buildLag,
       root,
+      gemArt,
       off,
       offInGame: computed(() => off.value && inGame.value),
       buttonHost,

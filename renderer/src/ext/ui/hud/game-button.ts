@@ -17,14 +17,15 @@ const STYLE = `
   html, body { margin: 0; overflow: hidden; background: transparent; }
   button { position: absolute; box-sizing: border-box; display: grid; place-items: center;
     margin: 0; padding: 0; border: 1px solid; border-radius: 3px; cursor: pointer; }
-  button[data-act="corner"] { opacity: 0.55; }
-  button:not([data-act="corner"], [data-undo], :hover) svg { opacity: 0; }
+  button[data-act="corner"] { display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 0 4px; opacity: 0.65; }
+  button:not([data-act="corner"], [data-act="wallet"], [data-undo], :hover) svg { opacity: 0; }
   button[data-undo]::after { content: ""; position: absolute; right: 0; bottom: 0; left: 0; height: 2px;
     background: currentColor; transform-origin: left; animation: time 5s linear forwards; }
   @keyframes time { to { transform: scaleX(0); } }
-  button[data-over] { border-color: transparent !important; background: rgb(0 0 0 / 0.01) !important; }
+  button[data-over], button[data-act="wallet"] { border-color: transparent !important; background: rgb(0 0 0 / 0.01) !important; opacity: 1; }
   button:hover { opacity: 1; filter: brightness(1.4); }
-  svg { width: 16px; height: 16px; fill: currentColor; }
+  button img { width: 16px; height: 16px; object-fit: contain; display: block; flex-shrink: 0; }
+  svg { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; }
 `;
 
 export interface GameButton {
@@ -51,6 +52,10 @@ export function useGameButtons(
   /** Sem o botão do canto: só os `[data-tick]`. */
   options: {
     noCorner?: boolean;
+    /** Largura da pílula do canto (ex.: 50 px quando traz ícone do widget + olho). */
+    cornerWidth?: () => number;
+    /** Expõe `[data-wallet-tab]` do widget como zona clicável `act: "wallet"`. */
+    includeWalletTabs?: boolean;
     /** O botão sob o mouse, ou nenhum. */
     onHover?: (act: string | undefined) => void;
   } = {},
@@ -63,11 +68,12 @@ export function useGameButtons(
   function layout() {
     const box = widget.value?.getBoundingClientRect();
     if (!box?.width) return null;
+    const cWidth = options.cornerWidth?.() ?? CORNER_PX;
     const corner = {
       act: "corner",
-      left: box.right - CORNER_PX - MARGIN_PX,
+      left: box.right - cWidth - MARGIN_PX,
       top: box.top + MARGIN_PX,
-      width: CORNER_PX,
+      width: cWidth,
       height: CORNER_PX,
     };
     const ticks = onlyCorner()
@@ -78,7 +84,18 @@ export function useGameButtons(
             return { act: el.dataset.tick!, left, top, width, height };
           },
         );
-    const all = options.noCorner ? ticks : [corner, ...ticks];
+    const walletTabs =
+      options.includeWalletTabs && !onlyCorner()
+        ? [
+            ...widget.value!.querySelectorAll<HTMLElement>("[data-wallet-tab]"),
+          ].map((el) => {
+            const { left, top, width, height } = el.getBoundingClientRect();
+            return { act: "wallet", left, top, width, height };
+          })
+        : [];
+    const all = options.noCorner
+      ? [...ticks, ...walletTabs]
+      : [corner, ...ticks, ...walletTabs];
     if (!all.length) return null;
     const left = Math.floor(Math.min(...all.map((b) => b.left)));
     const top = Math.floor(Math.min(...all.map((b) => b.top)));

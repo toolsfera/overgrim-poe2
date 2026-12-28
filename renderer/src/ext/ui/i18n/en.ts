@@ -2348,7 +2348,7 @@ export const en = {
     move_undo: "Undo",
     back: "Back to the windows",
     mode_ingame: "In-game HUD",
-    mode_ingame_hint: "Adjusting only what stays pinned while playing.",
+    mode_ingame_hint: "Pinned widgets only.",
     empty:
       "Nothing pinned yet. Go back to the windows and use the pin in the menu",
   },

@@ -20,6 +20,7 @@ All notable changes to Overgrim. The base app changes are in the [Exiled Exchang
 - Startup and updates: added `Start with Windows` and `Update the app automatically` switches in Addon settings, both off by default (`autoUpdate` disables automatic checks/downloads/install-on-quit until enabled; manual check remains available).
 - Layout: pinned in-game HUD widgets (such as Gem swaps, XP strip, or pinned Notes) are now excluded from the window magnet / Organize windows obstacles and sit dimmed behind the overlay when it is open.
 - Overlay V3: comfortable 4-zone layout with horizontal top menu bar (labels and build-step row on 1080p+, compact single line on 1680 and notebooks), dedicated side column for companion widgets, and The Decider footer bar with grouped miniatures and HUD shortcuts.
+- HUD widgets: unified `[icon + eye]` visibility toggles across all pinned in-game overlays and added a clickable wallet stack effect when multiple fixed overlays overlap.
 
 ## 0.1.1
 

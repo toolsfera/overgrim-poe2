@@ -21,6 +21,7 @@
       data-wm-widget
       :data-wm-type="config.wmType"
       :data-ext-hud="hudLayer ? '' : undefined"
+      :data-ext-off-game="offInGame ? '' : undefined"
       :class="[
         $style.widget,
         {
@@ -35,7 +36,37 @@
       :style="widgetPosition"
       @mouseenter="placeActions"
     >
-      <slot :isEditing="isEditing" :isMoving="dragging || movingHud" />
+      <div
+        ref="walletCardEl"
+        :class="[
+          $style.walletCard,
+          { [$style.walletBehind]: walletPlacement?.isBehind },
+        ]"
+        :style="walletStyle"
+      >
+        <button
+          v-if="walletPlacement?.isBehind"
+          type="button"
+          data-wallet-tab
+          :class="[
+            $style.walletTab,
+            walletPlacement.stepDir === 'down'
+              ? $style.walletTabBottom
+              : $style.walletTabTop,
+          ]"
+          :title="widgetName"
+          @mousedown.stop="focusWallet"
+        >
+          <img
+            v-if="widgetArt"
+            :src="widgetArt"
+            :class="$style.eyeArt"
+            alt=""
+          />
+          <span>{{ widgetName }}</span>
+        </button>
+        <slot :isEditing="isEditing" :isMoving="dragging || movingHud" />
+      </div>
       <!-- [ext] Segurar a borda move a janela, sem ligar nada antes. -->
       <template v-if="movable && !movingHud">
         <div
@@ -145,18 +176,36 @@
         v-if="eyeShown"
         type="button"
         :class="$style.eye"
-        :title="t(offGame ? 'ext.hud.show_in_game' : 'ext.hud.hide_in_game')"
-        :aria-label="
-          t(offGame ? 'ext.hud.show_in_game' : 'ext.hud.hide_in_game')
-        "
+        :title="eyeLabel"
+        :aria-label="eyeLabel"
         :aria-pressed="!offGame"
         @click="toggleInGame"
       >
+        <img v-if="widgetArt" :src="widgetArt" :class="$style.eyeArt" alt="" />
         <i
           :class="offGame ? 'fas fa-eye-slash' : 'fas fa-eye'"
           aria-hidden="true"
         />
       </button>
+      <!-- [ext] Em jogo, pílula [ícone + olho] e clique da aba do wallet sem tirar foco do jogo. -->
+      <Teleport v-if="gameEyeHost" :to="gameEyeHost">
+        <button
+          v-for="button in gameEyeButtons"
+          :key="button.act"
+          type="button"
+          :data-act="button.act"
+          :title="button.act === 'wallet' ? widgetName : eyeLabel"
+          :style="{
+            ...gameEyeStyle(button.act === 'corner'),
+            ...button.style,
+          }"
+        >
+          <template v-if="button.act === 'corner'">
+            <img v-if="widgetArt" :src="widgetArt" alt="" />
+            <ExtIcon :name="offGame ? 'eye-off' : 'eye'" />
+          </template>
+        </button>
+      </Teleport>
       <!-- [ext] Modo de mover: a janela inteira é a alça, e nada dentro dela responde. -->
       <div
         v-if="movable && movingHud"
@@ -213,6 +262,18 @@ import {
 } from "@/ext/ui/dock/side-store"; // [ext]
 import { watch } from "vue"; // [ext]
 
+import { Host } from "@/web/background/IPC"; // [ext]
+import { registry } from "./widget-registry"; // [ext]
+import ExtIcon from "@/ext/ui/components/ExtIcon.vue"; // [ext]
+import { useGameButtons } from "@/ext/ui/hud/game-button"; // [ext]
+import { gameWidgetsHidden } from "@/ext/ui/hud/game-widgets"; // [ext]
+import {
+  bringToFrontWallet,
+  registerHudRect,
+  unregisterHudRect,
+  walletMap,
+} from "@/ext/ui/hud/hud-wallet-store"; // [ext]
+import { isDefaultTitle, widgetImage } from "@/ext/ui/dock/widget-icons"; // [ext]
 import {
   BEHIND,
   isHudLayer,
@@ -256,6 +317,7 @@ function useRemovable(remove: () => void) {
 }
 
 export default defineComponent({
+  components: { ExtIcon },
   props: {
     config: {
       type: Object as PropType<Widget & { anchor: Anchor }>,
@@ -281,6 +343,11 @@ export default defineComponent({
     editMode: String as PropType<"inline" | "settings">,
     /** [ext] Faixa pequena: não encolhe perto da borda da tela, desliza para caber. */
     keepSize: {
+      type: Boolean,
+      default: false,
+    },
+    /** [ext] O widget já gerencia o próprio botão de olho em jogo (ex.: WidgetGemSteps). */
+    ownGameEye: {
       type: Boolean,
       default: false,
     },
@@ -333,6 +400,7 @@ export default defineComponent({
     });
     // [ext] abriu por cima de outra janela: vai para o vão livre mais perto
     const widgetEl = ref<HTMLElement | null>(null);
+    const walletCardEl = ref<HTMLElement | null>(null);
     const magnet = useWindowMagnet(() => props.config, widgetEl, inPanel);
     // [ext] arrasta pela borda ou, no modo de mover, por qualquer ponto
     const movable = computed(() => props.moveHandles !== "none");
@@ -363,6 +431,7 @@ export default defineComponent({
     const isEditing = ref(false);
     // [ext] Camada fixa do jogo: fica atrás e esmaecida enquanto o overlay está aberto.
     const hudLayer = computed(() => isHudLayer(props.config));
+    const offGame = computed(() => isOffGame(props.config));
     const hudDimmed = computed(() =>
       shouldDimHudWidget({
         isHud: hudLayer.value,
@@ -372,6 +441,84 @@ export default defineComponent({
         dragging: dragging.value,
         editing: isEditing.value,
       }),
+    );
+    const walletPlacement = computed(() =>
+      hudLayer.value && !offGame.value && !dragging.value
+        ? walletMap.value.get(props.config.wmId)
+        : undefined,
+    );
+    const walletStyle = computed(() => {
+      const p = walletPlacement.value;
+      if (!p) return undefined;
+      return {
+        transform: `translateY(${p.offsetY}px) scale(${p.scale})`,
+        transformOrigin: p.stepDir === "down" ? "center bottom" : "center top",
+      };
+    });
+    function resolveZIndex(
+      base: number | "exclusive" | null,
+    ): number | undefined {
+      const p = walletPlacement.value;
+      if (p) {
+        if (hudDimmed.value) return BEHIND - p.depth;
+        return typeof base === "number" && base >= 0
+          ? base + (p.total - p.depth)
+          : 10 - p.depth;
+      }
+      if (hudDimmed.value) return BEHIND;
+      return typeof base === "number" ? base : undefined;
+    }
+    function focusWallet() {
+      bringToFrontWallet(props.config.wmId);
+      if (props.config.wmId != null) wm.bringToTop(props.config.wmId);
+    }
+    const widgetRectObserver = new ResizeObserver(syncWalletRect);
+    function syncWalletRect() {
+      if (
+        !hudLayer.value ||
+        offGame.value ||
+        dragging.value ||
+        !widgetEl.value
+      ) {
+        unregisterHudRect(props.config.wmId);
+        return;
+      }
+      const r = widgetEl.value.getBoundingClientRect();
+      if (!r.width || !r.height) {
+        unregisterHudRect(props.config.wmId);
+        return;
+      }
+      registerHudRect({
+        id: props.config.wmId,
+        left: r.left,
+        top: r.top,
+        right: r.right,
+        bottom: r.bottom,
+      });
+    }
+    onMounted(() => {
+      if (widgetEl.value) widgetRectObserver.observe(widgetEl.value);
+      window.addEventListener("resize", syncWalletRect);
+      syncWalletRect();
+    });
+    onUnmounted(() => {
+      widgetRectObserver.disconnect();
+      window.removeEventListener("resize", syncWalletRect);
+      unregisterHudRect(props.config.wmId);
+    });
+    watch(
+      () => [
+        hudLayer.value,
+        offGame.value,
+        dragging.value,
+        props.config.anchor.pos,
+        props.config.anchor.x,
+        props.config.anchor.y,
+        wm.size.value.width,
+        wm.size.value.height,
+        wm.active.value,
+      ],
+      () => requestAnimationFrame(syncWalletRect),
     );
 
     const widgetPosition = computed(() => {
@@ -441,7 +588,7 @@ export default defineComponent({
         return {
           "top": `${y}px`,
           "left": `${x}px`,
-          "z-index": typeof wmZorder === "number" ? wmZorder : undefined,
+          "z-index": resolveZIndex(wmZorder),
         };
       }
 
@@ -462,11 +609,7 @@ export default defineComponent({
         "max-width": within(max.w),
         "max-height": within(max.h),
         "transform": translate,
-        "z-index": hudDimmed.value
-          ? BEHIND
-          : typeof wmZorder === "number"
-            ? wmZorder
-            : undefined,
+        "z-index": resolveZIndex(wmZorder),
       };
     });
 
@@ -534,19 +677,83 @@ export default defineComponent({
       }
     }
 
-    // [ext] esconder só no jogo; o botão aparece ao arrumar a tela
-    const offGame = computed(() => isOffGame(props.config));
+    // [ext] esconder só no jogo; o botão aparece ao arrumar a tela (com ícone do widget + olho)
+    const { t } = useI18n();
     const eyeShown = computed(
       () => (movingHud.value || onlyFixed.value) && staysInGame(props.config),
     );
+    const widgetArt = computed(() => widgetImage(props.config.wmType));
+    const widgetName = computed(() => {
+      const spec = registry.widgets.find(
+        (item) => item.widget.type === props.config.wmType,
+      )?.widget;
+      const own = props.config.wmTitle.replace(/^\{icon=[^}]+\}\s*/, "");
+      if (own && !isDefaultTitle(props.config.wmType, own)) return own;
+      return spec?.trNameKey ? t(spec.trNameKey) : props.config.wmType;
+    });
+    const eyeLabel = computed(
+      () =>
+        `${widgetName.value} — ${t(offGame.value ? "ext.hud.show_in_game" : "ext.hud.hide_in_game")}`,
+    );
+    const inGame = computed(
+      () =>
+        !wm.active.value &&
+        props.config.wmWants === "show" &&
+        !gameWidgetsHidden.value &&
+        !wm.widgets.value.some(
+          (w) => w.wmZorder === "exclusive" && w.wmWants === "show",
+        ),
+    );
+    const offInGame = computed(() => offGame.value && inGame.value);
+    const {
+      body: gameEyeHost,
+      buttons: gameEyeButtons,
+      colors: gameEyeColors,
+    } = useGameButtons(
+      `hud-eye-${props.config.wmId}`,
+      walletCardEl,
+      () =>
+        Host.isElectron &&
+        hudLayer.value &&
+        !props.ownGameEye &&
+        inGame.value &&
+        !docked.value &&
+        !sided.value,
+      () => [
+        props.config.anchor,
+        wm.size.value,
+        walletPlacement.value?.offsetY,
+        walletPlacement.value?.depth,
+      ],
+      () => offGame.value,
+      (act) => {
+        if (act === "corner") {
+          wm.setFlag(props.config.wmId, OFF_GAME_FLAG, !offGame.value);
+        } else if (act === "wallet") {
+          focusWallet();
+        }
+      },
+      {
+        cornerWidth: () => (widgetArt.value ? 50 : 28),
+        includeWalletTabs: true,
+      },
+    );
+    function gameEyeStyle(corner: boolean) {
+      const c = gameEyeColors.value;
+      return c
+        ? {
+            color: c.gold,
+            borderColor: corner ? c.gold : c.line,
+            background: c.background,
+          }
+        : undefined;
+    }
 
     const { startRemoveTimer, cancelRemoveTimer, isRemoving } = useRemovable(
       () => {
         wm.remove(props.config.wmId);
       },
     );
-
-    const { t } = useI18n();
 
     // [ext] Nome do ícone sob o mouse; muda com o estado (editando, segurando).
     type ActionHint = "redock" | "hide" | "edit" | "move" | "delete";
@@ -599,6 +806,17 @@ export default defineComponent({
       dragging,
       startDrag,
       widgetEl,
+      walletCardEl,
+      walletPlacement,
+      walletStyle,
+      focusWallet,
+      widgetArt,
+      widgetName,
+      eyeLabel,
+      offInGame,
+      gameEyeHost,
+      gameEyeButtons,
+      gameEyeStyle,
       placeActions,
       railSide,
       labelSide,
@@ -608,6 +826,7 @@ export default defineComponent({
       handleMouseDown() {
         // @TODO: why null check?
         if (props.config.wmId != null) {
+          if (walletPlacement.value) bringToFrontWallet(props.config.wmId);
           wm.bringToTop(props.config.wmId);
         }
       },
@@ -898,15 +1117,75 @@ export default defineComponent({
   }
 }
 
+.walletCard {
+  position: relative;
+  display: flex;
+  transition:
+    transform 180ms ease,
+    filter 180ms ease;
+}
+
+.walletBehind {
+  filter: brightness(0.76);
+
+  &:hover {
+    filter: brightness(0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .walletCard {
+    transition: none;
+  }
+}
+
+.walletTab {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--ext-bronze);
+  border-radius: var(--ext-radius);
+  background: var(--ext-panel);
+  color: var(--ext-gold);
+  font-size: 0.72rem;
+  font-family: var(--ext-font-display);
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.walletTabTop {
+  top: -12px;
+}
+
+.walletTabBottom {
+  bottom: -12px;
+}
+
+.widget[data-ext-off-game] .walletCard {
+  visibility: hidden;
+}
+
 .eye {
   position: absolute;
   top: 4px;
   right: 4px;
-  z-index: 3;
-  display: grid;
-  place-items: center;
-  width: 2rem;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: auto;
+  min-width: 2rem;
   height: 2rem;
+  padding: 0 6px;
   border: 1px solid var(--ext-gold);
   border-radius: var(--ext-radius);
   background: var(--ext-panel);
@@ -915,6 +1194,13 @@ export default defineComponent({
   &:hover {
     background: var(--ext-panel-raised);
   }
+}
+
+.eyeArt {
+  width: 1rem;
+  height: 1rem;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .off .eye {
