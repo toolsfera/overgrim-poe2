@@ -26,8 +26,8 @@
     <div v-show="!arranging">
       <ext-dock v-if="!settingsWindow" />
       <ext-side-panel v-if="!settingsWindow" />
-      <ext-decisor-bar v-if="!settingsWindow" />
     </div>
+    <ext-decisor-bar v-if="!settingsWindow" />
     <!-- [ext] avisos curtos no canto direito ("Configurações salvas") -->
     <ext-toaster />
     <template v-for="widget of shownWidgets" :key="widget.wmId">

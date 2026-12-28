@@ -4,9 +4,10 @@
     ref="root"
     class="ext-theme ext-decisor"
     :class="`ext-decisor--${layoutSpec.tier}`"
+    :data-top="atTop || undefined"
     :style="barStyle"
   >
-    <ExtFrame class="ext-decisor__frame">
+    <ExtFrame corners-only class="ext-decisor__frame">
       <div class="ext-decisor__bar">
         <section class="ext-decisor__section">
           <span
@@ -84,6 +85,25 @@
             />
           </div>
         </section>
+
+        <section
+          v-if="movingHud"
+          class="ext-decisor__section ext-decisor__section--sep"
+        >
+          <ExtButton
+            small
+            icon="undo"
+            :label="t('hud.move_undo')"
+            @click="undo"
+          />
+          <ExtButton
+            small
+            variant="primary"
+            icon="check"
+            :label="t('hud.move_done')"
+            @click="movingHud = false"
+          />
+        </section>
       </div>
     </ExtFrame>
 
@@ -96,6 +116,9 @@
     </div>
     <Teleport v-if="pinning" to="#overlay-window">
       <div class="ext-decisor-shade" @click="pinning = false" />
+    </Teleport>
+    <Teleport v-if="visible && atTop" to="#overlay-window">
+      <div class="ext-decisor-grid" aria-hidden="true" />
     </Teleport>
   </footer>
 </template>
@@ -120,10 +143,11 @@ import {
 } from "../../adapters/ee2-config/addon-settings";
 import { overlayLayoutFor } from "../../core/layout/overlay-layout";
 import { skinIconUrl } from "../../core/skins/skins";
-import { ExtFrame, ExtIcon, ExtSlot } from "../components";
+import { ExtButton, ExtFrame, ExtIcon, ExtSlot } from "../components";
 import { useDialog } from "../composables/use-dialog";
 import { useLeaveOverlay } from "../composables/use-leave-overlay";
 import { movingHud, onlyFixed } from "../hud/hud-mode";
+import { usePlacesUndo } from "../hud/places-undo";
 import { isPinKind, isPinned, pinWidget } from "../hud/pinned-widgets";
 import PinnedPicker from "../hud/PinnedPicker.vue";
 import { useExtI18n } from "../i18n";
@@ -225,16 +249,18 @@ useDialog(
 );
 
 const root = ref<HTMLElement | null>(null);
+const { undo } = usePlacesUndo();
+const atTop = computed(() => onlyFixed.value || movingHud.value);
 const barStyle = computed(() => {
   const edge = edgePadding();
   return {
-    bottom: `${edge}px`,
+    ...(atTop.value ? { top: `${edge}px` } : { bottom: `${edge}px` }),
     maxWidth: `calc(100vw - ${2 * edge}px)`,
   };
 });
 
 function publishHeight() {
-  if (!visible.value || !root.value) {
+  if (!visible.value || atTop.value || !root.value) {
     decisorHeight.value = 0;
     return;
   }
@@ -255,6 +281,8 @@ onBeforeUnmount(() => {
 watch(
   () => [
     visible.value,
+    atTop.value,
+    movingHud.value,
     layoutSpec.value.tier,
     pinWidgets.value.length,
     canReopenSide.value,
@@ -351,6 +379,10 @@ watch(
   background: var(--ext-panel-surface);
   box-shadow: 0 10px 24px rgb(0 0 0 / 0.7);
 }
+.ext-decisor[data-top] .ext-decisor__pop {
+  top: calc(100% + 6px);
+  bottom: auto;
+}
 </style>
 
 <style>
@@ -359,6 +391,24 @@ watch(
   inset: 0;
   z-index: 19;
   background: rgb(0 0 0 / 0.65);
+}
+.ext-decisor-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(var(--ext-gold) 0 0), linear-gradient(var(--ext-gold) 0 0),
+    linear-gradient(to right, var(--ext-gold) 1px, transparent 1px),
+    linear-gradient(var(--ext-gold) 1px, transparent 1px);
+  background-position: center;
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
+  background-size:
+    2px 100%,
+    100% 2px,
+    64px 64px,
+    64px 64px;
+  opacity: 0.16;
+  pointer-events: none;
 }
 #overlay-window:has(> .ext-decisor-shade) .ext-decisor {
   z-index: 21;

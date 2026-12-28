@@ -46,7 +46,11 @@
       />
     </div>
   </div>
-  <div v-if="visible && movingHud" class="ext-hud-grid" aria-hidden="true" />
+  <div
+    v-if="visible && (movingHud || onlyFixed)"
+    class="ext-hud-grid"
+    aria-hidden="true"
+  />
 </template>
 
 <script setup lang="ts">
@@ -93,15 +97,13 @@ const { undo } = usePlacesUndo();
 
 const visible = computed(
   () =>
+    !getAddonSettings(AppConfig()).layout.dock &&
     wm.active.value &&
     overlayOpenedByHotkey.value &&
     !xpEditing.value &&
     !wm.widgets.value.some(
       (w) => w.wmZorder === "exclusive" && w.wmWants === "show",
-    ) &&
-    (!getAddonSettings(AppConfig()).layout.dock ||
-      onlyFixed.value ||
-      movingHud.value),
+    ),
 );
 const anyFixed = computed(() => wm.widgets.value.some(staysInGame));
 

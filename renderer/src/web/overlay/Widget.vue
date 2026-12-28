@@ -736,14 +736,16 @@ export default defineComponent({
       {
         cornerWidth: () => (widgetArt.value ? 50 : 28),
         includeWalletTabs: true,
+        noTicks: true,
       },
     );
     function gameEyeStyle(corner: boolean) {
+      if (!corner) return undefined;
       const c = gameEyeColors.value;
       return c
         ? {
             color: c.gold,
-            borderColor: corner ? c.gold : c.line,
+            borderColor: c.gold,
             background: c.background,
           }
         : undefined;

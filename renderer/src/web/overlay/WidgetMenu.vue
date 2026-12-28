@@ -483,8 +483,8 @@ export default defineComponent({
   background: var(--ext-panel-surface);
 }
 .ext-menu--v3 {
-  max-width: calc(100vw - 2 * var(--ext-edge, 0px));
-  width: fit-content;
+  max-width: none;
+  width: 100%;
 }
 .ext-menu--v3 .ext-menu__bar {
   align-items: center;
@@ -514,6 +514,7 @@ export default defineComponent({
   flex: none;
   align-items: center;
   gap: var(--ext-space-2);
+  margin-left: auto;
 }
 .ext-menu__groups {
   display: flex;
@@ -601,17 +602,17 @@ export default defineComponent({
 </style>
 
 <style>
-/* [ext] No modo V3, o menu fica preso no topo à esquerda com largura natural (sem faixa vazia). */
+/* [ext] No modo V3, o menu ocupa 100% da largura no topo, alinhado com dock e coluna lateral. */
 #overlay-window [data-wm-type="menu"]:has(.ext-menu--v3) {
   top: var(--ext-edge, 0px) !important;
   left: var(--ext-edge, 0px) !important;
-  right: auto !important;
+  right: var(--ext-edge, 0px) !important;
   transform: none !important;
-  max-width: calc(100vw - 2 * var(--ext-edge, 0px)) !important;
-  width: fit-content !important;
+  max-width: none !important;
+  width: auto !important;
 }
 #overlay-window [data-wm-type="menu"]:has(.ext-menu--v3) > .ext-frame {
-  width: fit-content;
+  width: 100%;
   max-width: 100%;
 }
 /* [ext] Com o catálogo aberto, tudo menos o menu escurece, e nada sai do lugar. */

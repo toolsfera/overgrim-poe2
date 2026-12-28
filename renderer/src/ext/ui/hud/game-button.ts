@@ -56,6 +56,8 @@ export function useGameButtons(
     cornerWidth?: () => number;
     /** Expõe `[data-wallet-tab]` do widget como zona clicável `act: "wallet"`. */
     includeWalletTabs?: boolean;
+    /** Não copia `[data-tick]` internos (usado pela pílula genérica do Widget). */
+    noTicks?: boolean;
     /** O botão sob o mouse, ou nenhum. */
     onHover?: (act: string | undefined) => void;
   } = {},
@@ -69,21 +71,26 @@ export function useGameButtons(
     const box = widget.value?.getBoundingClientRect();
     if (!box?.width) return null;
     const cWidth = options.cornerWidth?.() ?? CORNER_PX;
+    const cornerTop =
+      box.height < CORNER_PX + 2 * MARGIN_PX
+        ? Math.max(0, Math.round(box.top + (box.height - CORNER_PX) / 2))
+        : box.top + MARGIN_PX;
     const corner = {
       act: "corner",
       left: box.right - cWidth - MARGIN_PX,
-      top: box.top + MARGIN_PX,
+      top: cornerTop,
       width: cWidth,
       height: CORNER_PX,
     };
-    const ticks = onlyCorner()
-      ? []
-      : [...widget.value!.querySelectorAll<HTMLElement>("[data-tick]")].map(
-          (el) => {
-            const { left, top, width, height } = el.getBoundingClientRect();
-            return { act: el.dataset.tick!, left, top, width, height };
-          },
-        );
+    const ticks =
+      onlyCorner() || options.noTicks
+        ? []
+        : [...widget.value!.querySelectorAll<HTMLElement>("[data-tick]")].map(
+            (el) => {
+              const { left, top, width, height } = el.getBoundingClientRect();
+              return { act: el.dataset.tick!, left, top, width, height };
+            },
+          );
     const walletTabs =
       options.includeWalletTabs && !onlyCorner()
         ? [

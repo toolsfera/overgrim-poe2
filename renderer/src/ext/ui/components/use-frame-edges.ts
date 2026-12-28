@@ -26,7 +26,13 @@ export function useFrameEdges(
     const box = el.value?.getBoundingClientRect();
     if (!box?.width) return;
     const screen = { width: window.innerWidth, height: window.innerHeight };
-    const next = screenEdges(box, screen, edgePadding());
+    const raw = screenEdges(box, screen, edgePadding());
+    const next: FrameEdges = {
+      top: raw.top && box.width >= 320,
+      bottom: raw.bottom && box.width >= 200,
+      left: raw.left && box.height >= 160,
+      right: raw.right && box.height >= 160,
+    };
     const now = edges.value;
     if (
       next.top !== now.top ||
