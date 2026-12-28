@@ -4,10 +4,156 @@
     v-show="visible"
     ref="aside"
     class="ext-theme ext-appear ext-step"
+    :class="{ 'ext-step--compact': compactRow }"
     :style="stripStyle"
     role="status"
   >
-    <ExtFrame class="ext-step__frame">
+    <template v-if="compactRow">
+      <ExtFrame class="ext-step__frame">
+        <div ref="compactBar" class="ext-step__compact-bar">
+          <strong class="ext-step__compact-title">{{
+            currentStep
+              ? t("build_step.title", range)
+              : t("build_step.respec.title", { level: respecLevel })
+          }}</strong>
+          <span class="ext-step__compact-summary">{{ compactSummary }}</span>
+          <div v-if="previewChanges.length" class="ext-step__pills">
+            <span
+              v-for="change in previewChanges"
+              :key="change.id"
+              class="ext-step__pill"
+            >
+              <img
+                v-if="icon(change.gem, change.kind === 'support')"
+                :src="icon(change.gem, change.kind === 'support')"
+                alt=""
+              />
+              <span>{{ localGemName(gemToCut(change.gem)) }}</span>
+            </span>
+            <span v-if="extraCount > 0" class="ext-step__more"
+              >+{{ extraCount }}</span
+            >
+          </div>
+          <div class="ext-step__compact-actions">
+            <ExtButton
+              small
+              :aria-expanded="expanded"
+              :label="t('build_step.details')"
+              @click="expanded = !expanded"
+            />
+            <ExtButton
+              small
+              variant="primary"
+              icon="check"
+              :label="t('build_step.done_short')"
+              @click="finishStep"
+            />
+            <ExtButton
+              small
+              icon="clock"
+              :hint="t('build_step.snooze_hint')"
+              :label="t('build_step.snooze_short', { n: SNOOZE_HOURS })"
+              @click="snoozeStep"
+            />
+            <ExtButton
+              small
+              :disabled="openingPob"
+              :hint="t('build_step.pob_hint')"
+              :label="t('build_step.pob_short')"
+              @click="openPob"
+            />
+            <ExtButton
+              v-if="guideUrl"
+              small
+              icon="external"
+              :href="guideUrl"
+              :label="t('build_step.open_guide_short')"
+            />
+          </div>
+        </div>
+      </ExtFrame>
+
+      <div v-if="expanded" class="ext-step__pop">
+        <ExtFrame class="ext-step__frame">
+          <div class="ext-step__pop-inner">
+            <p class="ext-step__pop-note">
+              {{
+                t(
+                  currentStep ? "build_step.level" : "build_step.respec.level",
+                  { level: stepLevel },
+                )
+              }}
+            </p>
+            <p v-if="currentStep?.stale" class="ext-step__pop-note">
+              {{ t("build_step.stale") }}
+            </p>
+            <p v-if="pobFailed" class="ext-step__pop-note">
+              {{ t("build_step.pob_failed") }}
+            </p>
+            <RespecNodes
+              v-if="currentRespec"
+              :respec="currentRespec"
+              :titled="!!currentStep"
+              :all="open"
+              :source="respecSource"
+            />
+            <section v-if="main.length" class="ext-step__part">
+              <h4>{{ t("build_step.skills") }}</h4>
+              <ul class="ext-step__list">
+                <li v-for="change in main" :key="change.id">
+                  <ExtIcon
+                    :name="change.kind === 'add' ? 'plus' : 'minus'"
+                    :data-kind="change.kind === 'add' ? 'add' : 'remove'"
+                  />
+                  <img
+                    v-if="icon(change.gem, false)"
+                    :src="icon(change.gem, false)"
+                    alt=""
+                  />
+                  <span class="ext-step__name"
+                    >{{ localGemName(gemToCut(change.gem)) }}
+                    <small v-if="englishGemName(gemToCut(change.gem))">{{
+                      englishGemName(gemToCut(change.gem))
+                    }}</small></span
+                  >
+                  <SkipButton @click="skipChange(change.id)" />
+                </li>
+              </ul>
+            </section>
+            <section
+              v-if="supports.length"
+              class="ext-step__part ext-step__part--supports"
+            >
+              <h4>
+                {{
+                  t(
+                    "build_step.supports",
+                    { n: supports.length },
+                    supports.length,
+                  )
+                }}
+              </h4>
+              <ul class="ext-step__list">
+                <li v-for="change in supports" :key="change.id">
+                  <img
+                    v-if="icon(change.gem, true)"
+                    :src="icon(change.gem, true)"
+                    alt=""
+                  />
+                  <span class="ext-step__name"
+                    >{{ localGemName(gemToCut(change.gem)) }}
+                    <small>{{ supportNote(change) }}</small></span
+                  >
+                  <SkipButton @click="skipChange(change.id)" />
+                </li>
+              </ul>
+            </section>
+          </div>
+        </ExtFrame>
+      </div>
+    </template>
+
+    <ExtFrame v-else class="ext-step__frame">
       <div class="ext-step__inner">
         <header class="ext-step__head">
           <h3>
@@ -44,14 +190,13 @@
                 :label="t('build_step.open_pob')"
                 @click="openPob"
               />
-              <a
+              <ExtButton
                 v-if="guideUrl"
-                class="ext-link"
+                small
+                icon="external"
                 :href="guideUrl"
-                target="_blank"
-                rel="noopener"
-                >{{ t("build_step.open_guide") }}</a
-              >
+                :label="t('build_step.open_guide')"
+              />
             </div>
             <p v-if="pobFailed">{{ t("build_step.pob_failed") }}</p>
           </template>
@@ -127,6 +272,7 @@ import {
   defineComponent,
   h,
   inject,
+  nextTick,
   onBeforeUnmount,
   onMounted,
   ref,
@@ -135,7 +281,10 @@ import {
 } from "vue";
 import { AppConfig } from "@/web/Config";
 import type { WidgetManager } from "@/web/overlay/interfaces";
-import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
+import {
+  edgePadding,
+  getAddonSettings,
+} from "../../adapters/ee2-config/addon-settings";
 import { overlayLayoutFor } from "../../core/layout/overlay-layout";
 import {
   englishGemName,
@@ -150,6 +299,7 @@ import type { StepChange } from "../../core/build-plan/stage-step";
 import { ExtButton, ExtFrame, ExtIcon } from "../components";
 import { useDialog } from "../composables/use-dialog";
 import { useLeaveOverlay } from "../composables/use-leave-overlay";
+import { MENU_SELECTOR } from "../dock/beside-menu";
 import { overlayOpenedByHotkey, stripBox } from "../dock/dock-store";
 import { stepChipOpen } from "../dock/side-store";
 import { useMenuStrip } from "../dock/use-menu-strip";
@@ -173,44 +323,71 @@ import {
 import { buildLinkUrl } from "./widget";
 
 /**
- * O que a etapa do guia pede e ainda falta: gemas e o respec da árvore. Aparece sozinho uma vez, na primeira cidade
- * depois de subir para a etapa; com o overlay aberto na cidade, fica até o jogador resolver ou pedir para lembrar
- * depois. Nunca divide a tela com a janela do item. Fica montado e só liga e desliga, como os widgets, para abrir
- * e sumir junto com eles. É uma faixa
- * deitada ao lado do menu, para não cobrir o meio da tela.
+ * O que a etapa do guia pede e ainda falta: gemas e o respec da árvore.
+ * No modo V3 com overlay aberto, vira uma faixa enxuta padronizada logo abaixo do menu,
+ * com detalhes em popover que não empurra o ExtDock nem o ExtSidePanel.
  */
 const { t } = useExtI18n();
 watchBuildSteps();
 
 const open = overlayOpenedByHotkey;
 const wm = inject<WidgetManager | null>("wm", null);
-/** Preço, qualidade do item ou configurações: foi o que a pessoa pediu para ver. */
 const busy = computed(
   () =>
     !!wm?.widgets.value.some(
       (w) => w.wmZorder === "exclusive" && w.wmWants === "show",
     ),
 );
-// Quem abriu o overlay ou uma janela já viu o aviso: daqui em diante ele some junto com eles.
 watch([busy, open], ([isBusy, isOpen]) => {
   if (isBusy || isOpen) stepPushed.value = false;
   if (isOpen) checkSnooze();
 });
+
 const v3Active = computed(() => getAddonSettings(AppConfig()).layout.dock);
+const compactRow = computed(() => v3Active.value && open.value);
+const expanded = ref(false);
+
 const screenSize = ref({
   width: window.innerWidth,
   height: window.innerHeight,
 });
+const menuBottom = ref(0);
+const menuObserver = new ResizeObserver(measureMenu);
+let observedMenu: Element | null = null;
+
+function measureMenu() {
+  const menu = document.querySelector(MENU_SELECTOR);
+  if (menu !== observedMenu) {
+    if (observedMenu) menuObserver.unobserve(observedMenu);
+    if (menu) menuObserver.observe(menu);
+    observedMenu = menu;
+  }
+  const rect = menu?.getBoundingClientRect();
+  menuBottom.value = rect?.height ? Math.ceil(rect.bottom) : 0;
+}
+
 const onResize = () => {
   screenSize.value = { width: window.innerWidth, height: window.innerHeight };
+  measureMenu();
 };
-onMounted(() => window.addEventListener("resize", onResize));
+onMounted(() => {
+  window.addEventListener("resize", onResize);
+  nextTick(measureMenu).catch(() => undefined);
+});
+
 const layoutSpec = computed(() => overlayLayoutFor(screenSize.value));
-useLeaveOverlay(() => (stepChipOpen.value = false));
+useLeaveOverlay(() => {
+  stepChipOpen.value = false;
+  expanded.value = false;
+});
 useDialog(
-  () => stepChipOpen.value,
-  () => (stepChipOpen.value = false),
+  () => stepChipOpen.value || expanded.value,
+  () => {
+    if (expanded.value) expanded.value = false;
+    else stepChipOpen.value = false;
+  },
 );
+
 const visible = computed(() => {
   if (!stepReady.value || busy.value) return false;
   if (stepPushed.value) return true;
@@ -220,30 +397,50 @@ const visible = computed(() => {
   }
   return true;
 });
+
+watch(visible, (vis) => {
+  if (!vis) expanded.value = false;
+  else nextTick(measureMenu).catch(() => undefined);
+});
+
 const overlayKey = computed(() => AppConfig().overlayKey);
-/** A faixa ao lado do menu do overlay, da altura dele. */
 const strip = useMenuStrip(visible);
 const aside = ref<HTMLElement | null>(null);
+const compactBar = ref<HTMLElement | null>(null);
 const measuredHeight = ref(0);
 const heightObserver = new ResizeObserver(() => {
-  if (aside.value && visible.value) {
-    measuredHeight.value = Math.ceil(
-      aside.value.getBoundingClientRect().height,
-    );
+  const target = compactRow.value
+    ? compactBar.value?.closest(".ext-step__frame")
+    : aside.value;
+  if (target && visible.value) {
+    measuredHeight.value = Math.ceil(target.getBoundingClientRect().height);
   }
 });
 watch(
-  [aside, visible],
-  ([el, isVis]) => {
+  [aside, compactBar, visible, compactRow],
+  ([el, bar, isVis, isCompact]) => {
     heightObserver.disconnect();
-    if (el && isVis) {
-      heightObserver.observe(el);
-      measuredHeight.value = Math.ceil(el.getBoundingClientRect().height);
+    const target = isCompact ? bar?.closest(".ext-step__frame") : el;
+    if (target && isVis) {
+      heightObserver.observe(target);
+      measuredHeight.value = Math.ceil(target.getBoundingClientRect().height);
     }
   },
   { flush: "post" },
 );
+
 const stripStyle = computed(() => {
+  if (compactRow.value) {
+    const edge = edgePadding();
+    const top = menuBottom.value ? menuBottom.value + 6 : edge;
+    return {
+      left: `${edge}px`,
+      top: `${top}px`,
+      width: "fit-content",
+      maxWidth: `calc(100vw - ${2 * edge}px)`,
+      height: "auto",
+    };
+  }
   const { left, top, width, height } = strip.value;
   return {
     left: `${left}px`,
@@ -252,22 +449,40 @@ const stripStyle = computed(() => {
     height: `${height}px`,
   };
 });
+
 watchEffect(() => {
+  if (!visible.value) {
+    stripBox.value = null;
+    return;
+  }
+  if (compactRow.value) {
+    const edge = edgePadding();
+    const top = menuBottom.value ? menuBottom.value + 6 : edge;
+    const h = measuredHeight.value || 48;
+    stripBox.value = {
+      left: edge,
+      right: window.innerWidth - edge,
+      top,
+      bottom: top + h,
+    };
+    return;
+  }
   const { left, top, width, height } = strip.value;
-  stripBox.value = visible.value
-    ? {
-        left,
-        right: left + width,
-        top,
-        bottom: top + Math.max(height, measuredHeight.value),
-      }
-    : null;
+  stripBox.value = {
+    left,
+    right: left + width,
+    top,
+    bottom: top + Math.max(height, measuredHeight.value),
+  };
 });
+
 onBeforeUnmount(() => {
   window.removeEventListener("resize", onResize);
   heightObserver.disconnect();
+  menuObserver.disconnect();
   stripBox.value = null;
 });
+
 const range = computed(() => ({
   min: currentStep.value?.min ?? 0,
   max: currentStep.value?.max ?? 0,
@@ -277,15 +492,41 @@ const main = computed(() => changes.value.filter((c) => c.kind !== "support"));
 const supports = computed(() =>
   changes.value.filter((c) => c.kind === "support"),
 );
+const previewChanges = computed(() => changes.value.slice(0, 3));
+const extraCount = computed(() =>
+  Math.max(0, changes.value.length - previewChanges.value.length),
+);
+const compactSummary = computed(() => {
+  const parts: string[] = [];
+  if (main.value.length) {
+    parts.push(
+      t(
+        "build_step.summary_skills",
+        { n: main.value.length },
+        main.value.length,
+      ),
+    );
+  }
+  if (supports.value.length) {
+    parts.push(
+      t(
+        "build_step.summary_supports",
+        { n: supports.value.length },
+        supports.value.length,
+      ),
+    );
+  }
+  if (currentRespec.value) parts.push("Respec");
+  return parts.join(" · ");
+});
+
 const guideUrl = computed(() => buildLinkUrl(stepGuideLink.value ?? ""));
 const respecLevel = computed(() => currentRespec.value?.atLevel ?? 0);
-/** Em que a lista de nós se apoia: na build em dia, numa antiga ou só no guia. */
 const respecSource = computed(() => {
   const character = selectedBuild.value?.character;
   if (!character?.passives?.length) return "no_build";
   return character.level < respecLevel.value ? "stale" : "build";
 });
-/** Embaixo do suporte: o nome em inglês, como nos guias, e a habilidade em que ele entra. */
 const supportNote = (change: StepChange) =>
   [
     englishGemName(gemToCut(change.gem)),
@@ -332,6 +573,90 @@ async function openPob() {
   width: 100%;
   height: 100%;
 }
+.ext-step--compact .ext-step__frame {
+  width: fit-content;
+  max-width: 100%;
+  height: auto;
+}
+.ext-step__compact-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--ext-space-3);
+  padding: var(--ext-space-1) var(--ext-space-3);
+  border: var(--ext-frame);
+  border-radius: var(--ext-radius);
+  background: var(--ext-panel-surface);
+  overflow-x: auto;
+}
+.ext-step__compact-title {
+  color: var(--ext-gold);
+  font: normal 0.95rem / 1 var(--ext-font-display);
+  white-space: nowrap;
+}
+.ext-step__compact-summary {
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
+  white-space: nowrap;
+}
+.ext-step__pills {
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-1);
+  flex-shrink: 0;
+}
+.ext-step__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.45rem;
+  border: 1px solid var(--ext-line);
+  border-radius: var(--ext-radius);
+  background: var(--ext-well);
+  color: var(--ext-ink);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.ext-step__pill img {
+  width: 1rem;
+  height: 1rem;
+  object-fit: contain;
+}
+.ext-step__more {
+  color: var(--ext-muted);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.ext-step__compact-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-1);
+  flex-shrink: 0;
+}
+.ext-step__pop {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 901;
+  width: min(56rem, calc(100vw - 2rem));
+  max-height: min(60vh, 28rem);
+  overflow-y: auto;
+}
+.ext-step__pop-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ext-space-2);
+  padding: var(--ext-space-3);
+  border: var(--ext-frame);
+  border-radius: var(--ext-radius);
+  background: var(--ext-panel-surface);
+  box-shadow: var(--ext-shadow);
+}
+.ext-step__pop-note {
+  margin: 0;
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
+}
 .ext-step__inner {
   display: flex;
   gap: var(--ext-space-4);
@@ -341,7 +666,6 @@ async function openPob() {
   border-radius: var(--ext-radius);
   background: var(--ext-panel-surface);
 }
-/* Cada parte rola sozinha quando não cabe na altura da faixa. */
 .ext-step__inner > * {
   min-width: 0;
   overflow-y: auto;
@@ -404,7 +728,6 @@ async function openPob() {
   flex: 1;
   min-width: 0;
   line-height: 1.2;
-  /* Nome de gema nunca é cortado: é por ele que se procura no guia e no jogo. */
   overflow-wrap: anywhere;
 }
 .ext-step__name small {
@@ -416,7 +739,6 @@ async function openPob() {
 .ext-step .ext-icon[data-kind="remove"] {
   color: var(--ext-verdict-skip);
 }
-/* Aparece por cima do fim da linha, para não tirar espaço do nome. */
 .ext-step .ext-step__skip {
   position: absolute;
   right: 0;

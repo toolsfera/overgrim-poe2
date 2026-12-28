@@ -8,85 +8,43 @@
   >
     <ExtFrame class="ext-decisor__frame">
       <div class="ext-decisor__bar">
-        <div class="ext-decisor__groups">
-          <section
-            v-for="entry in groups"
-            :key="entry.group"
-            class="ext-decisor__group"
+        <section class="ext-decisor__section">
+          <span
+            v-if="layoutSpec.showDecisorHeaders"
+            class="ext-decisor__label"
+            >{{ t("decisor.view_label") }}</span
           >
-            <div v-if="layoutSpec.showDecisorHeaders" class="ext-decisor__head">
-              <strong>{{ t(`decisor.groups.${entry.group}`) }}</strong>
-              <span>{{ entry.items.length }}</span>
-            </div>
-            <div class="ext-decisor__items">
-              <div
-                v-for="item in entry.items"
-                :key="item.wmId"
-                class="ext-decisor__slot"
-                :class="{
-                  'ext-decisor__slot--confirm': confirmId === item.wmId,
-                }"
-                @mouseleave="confirmId = null"
-              >
-                <button
-                  type="button"
-                  class="ext-chip ext-decisor__mini"
-                  :class="{
-                    'ext-decisor__mini--active': item.focused,
-                    'ext-decisor__mini--open': item.shown && !item.focused,
-                  }"
-                  :aria-pressed="item.focused"
-                  :title="item.name"
-                  @click="toggleSideWidget(wm, item.wmId)"
-                >
-                  <img
-                    v-if="item.image"
-                    :src="item.image"
-                    class="ext-decisor__art"
-                    alt=""
-                  />
-                  <ExtIcon
-                    v-else
-                    :name="item.icon ?? 'windows'"
-                    class="ext-decisor__icon"
-                  />
-                  <span class="ext-decisor__text">
-                    <span class="ext-decisor__title">{{ item.name }}</span>
-                    <span
-                      v-if="layoutSpec.showDecisorSubs"
-                      class="ext-decisor__sub"
-                      >{{ item.subtitle }}</span
-                    >
-                  </span>
-                  <span
-                    v-if="item.shown"
-                    class="ext-decisor__dot"
-                    :class="{ 'ext-decisor__dot--focus': item.focused }"
-                    aria-hidden="true"
-                  />
-                </button>
-                <button
-                  v-if="item.removable"
-                  type="button"
-                  class="ext-decisor__remove"
-                  :title="removeLabel(item)"
-                  :aria-label="removeLabel(item)"
-                  @click="removeWidget(item.wmId)"
-                >
-                  <ExtIcon
-                    :name="confirmId === item.wmId ? 'trash' : 'close'"
-                  />
-                </button>
-              </div>
-            </div>
-          </section>
-        </div>
-
-        <section class="ext-decisor__hud">
-          <div v-if="layoutSpec.showDecisorHeaders" class="ext-decisor__head">
-            <strong>{{ t("decisor.hud_shortcuts") }}</strong>
+          <div class="ext-decisor__views" role="group">
+            <button
+              type="button"
+              class="ext-chip ext-decisor__view"
+              :class="{ 'ext-decisor__view--active': !onlyFixed }"
+              :aria-pressed="!onlyFixed"
+              @click="onlyFixed = false"
+            >
+              <ExtIcon name="columns" />
+              <span>{{ t("decisor.view_panel") }}</span>
+            </button>
+            <button
+              type="button"
+              class="ext-chip ext-decisor__view"
+              :class="{ 'ext-decisor__view--active': onlyFixed }"
+              :aria-pressed="onlyFixed"
+              @click="onlyFixed = true"
+            >
+              <ExtIcon name="eye" />
+              <span>{{ t("decisor.view_ingame") }}</span>
+            </button>
           </div>
-          <div class="ext-decisor__hud-actions">
+        </section>
+
+        <section class="ext-decisor__section ext-decisor__section--sep">
+          <span
+            v-if="layoutSpec.showDecisorHeaders"
+            class="ext-decisor__label"
+            >{{ t("decisor.hud_shortcuts") }}</span
+          >
+          <div class="ext-decisor__actions">
             <ExtSlot
               v-for="pin in pinWidgets"
               :key="pin.wmId"
@@ -112,17 +70,17 @@
             />
             <ExtSlot
               button
-              :image="skinIconUrl(activeSkinId, 'hud-switch')"
-              :active="onlyFixed"
-              :label="t(onlyFixed ? 'hud.back' : 'hud.only_fixed')"
-              @click="onlyFixed = !onlyFixed"
-            />
-            <ExtSlot
-              button
               :image="skinIconUrl(activeSkinId, 'hud-move')"
               :active="movingHud"
               :label="t(movingHud ? 'hud.move_done' : 'hud.move')"
               @click="movingHud = !movingHud"
+            />
+            <ExtSlot
+              v-if="canReopenSide"
+              button
+              icon="columns"
+              :label="t('side_panel.reopen')"
+              @click="reopenSide"
             />
           </div>
         </section>
@@ -131,7 +89,7 @@
 
     <div
       v-if="pinning"
-      class="ext-decisor__pop ext-decisor__pop--end"
+      class="ext-decisor__pop"
       :style="{ '--pop-room': `${popRoom}px` }"
     >
       <PinnedPicker :name-of="nameOf" />
@@ -172,18 +130,17 @@ import { useExtI18n } from "../i18n";
 import { organizeWindows } from "../layout/window-magnet";
 import { xpEditing } from "../leveling/xp-edit-store";
 import { activeSkinId } from "../theme/use-skin";
-import { offerUndo } from "../toast/toast-store";
-import { groupForDecisor, isSideWidgetType } from "./decisor-groups";
+import { isSideWidgetType } from "./decisor-groups";
 import { overlayOpenedByHotkey } from "./dock-store";
 import {
   activeSideId,
   decisorHeight,
+  focusSideWidget,
   sideCollapsed,
-  toggleSideWidget,
 } from "./side-store";
 import { isDefaultTitle, WIDGET_TYPE_ICONS, widgetImage } from "./widget-icons";
 
-/** Rodapé compacto O Decisor: grupos de widgets de apoio + atalhos com ícones do HUD. */
+/** Rodapé compacto: troca clara entre as visões do overlay + atalhos dos widgets fixos em jogo. */
 const wm = inject<WidgetManager>("wm")!;
 const { t } = useExtI18n();
 const { t: tGlobal } = useI18n();
@@ -220,48 +177,26 @@ function nameOf(type: string, widget?: Widget): string {
   return own && !isDefaultTitle(type, own) ? own : typeName;
 }
 
-function subtitleOf(widget: Widget): string {
-  if (widget.wmType === "stash-search") {
-    const entries = (widget as Widget & { entries?: unknown[] }).entries;
-    if (Array.isArray(entries)) {
-      return t("decisor.entries", [entries.length], entries.length);
-    }
-  }
-  return widget.wmWants === "show" ? t("decisor.open") : t("decisor.hidden");
+const availableSideWidgets = computed(() =>
+  wm.widgets.value.filter(
+    (w) =>
+      !w.wmFlags.includes("menu::skip") &&
+      w.wmZorder !== "exclusive" &&
+      isSideWidgetType(w.wmType),
+  ),
+);
+const canReopenSide = computed(
+  () =>
+    availableSideWidgets.value.length > 0 &&
+    (sideCollapsed.value ||
+      !availableSideWidgets.value.some((w) => w.wmWants === "show")),
+);
+function reopenSide() {
+  const target =
+    availableSideWidgets.value.find((w) => w.wmId === activeSideId.value) ??
+    availableSideWidgets.value[0];
+  if (target) focusSideWidget(wm, target.wmId);
 }
-
-const sideItems = computed(() =>
-  wm.widgets.value
-    .filter(
-      (w) =>
-        !w.wmFlags.includes("menu::skip") &&
-        w.wmZorder !== "exclusive" &&
-        isSideWidgetType(w.wmType),
-    )
-    .map((w) => {
-      const spec = registry.widgets.find(
-        ({ widget }) => widget.type === w.wmType,
-      )?.widget;
-      const shown = w.wmWants === "show";
-      const focused =
-        shown && !sideCollapsed.value && activeSideId.value === w.wmId;
-      return {
-        wmId: w.wmId,
-        wmType: w.wmType,
-        name: nameOf(w.wmType, w),
-        subtitle: subtitleOf(w),
-        icon: WIDGET_TYPE_ICONS[w.wmType],
-        image: widgetImage(w.wmType),
-        removable: spec?.instances === "multi",
-        shown,
-        focused,
-      };
-    }),
-);
-
-const groups = computed(() =>
-  groupForDecisor(sideItems.value, (item) => item.wmType),
-);
 
 const pinWidgets = computed(() =>
   wm.widgets.value.filter(isPinKind).map((w) => ({
@@ -277,23 +212,6 @@ const pinWidgets = computed(() =>
 function togglePin(pin: { wmId: number; on: boolean }) {
   if (pin.on) wm.hide(pin.wmId);
   else pinWidget(wm, pin.wmId);
-}
-
-const confirmId = ref<number | null>(null);
-function removeLabel(item: { wmId: number; name: string }) {
-  return confirmId.value === item.wmId
-    ? t("widget_menu.remove_confirm")
-    : t("widget_menu.remove", [item.name]);
-}
-function removeWidget(wmId: number) {
-  if (confirmId.value !== wmId) {
-    confirmId.value = wmId;
-    return;
-  }
-  confirmId.value = null;
-  const before = AppConfig().widgets;
-  wm.remove(wmId);
-  offerUndo("widget", () => (AppConfig().widgets = before));
 }
 
 const pinning = ref(false);
@@ -338,8 +256,8 @@ watch(
   () => [
     visible.value,
     layoutSpec.value.tier,
-    groups.value.length,
-    sideItems.value.length,
+    pinWidgets.value.length,
+    canReopenSide.value,
     edgePadding(),
   ],
   () => nextTick(publishHeight).catch(() => undefined),
@@ -362,177 +280,63 @@ watch(
 }
 .ext-decisor__bar {
   display: flex;
-  align-items: stretch;
-  gap: var(--ext-space-2);
+  align-items: center;
+  gap: var(--ext-space-3);
   width: auto;
   max-width: 100%;
   padding: var(--ext-space-1) var(--ext-space-2);
   background: var(--ext-panel-surface);
   border: var(--ext-frame);
   border-radius: var(--ext-radius);
-  overflow: hidden;
 }
-.ext-decisor__groups {
-  display: flex;
-  flex: 0 1 auto;
-  align-items: stretch;
-  gap: var(--ext-space-2);
-  min-width: 0;
-  overflow-x: auto;
-}
-.ext-decisor__group {
-  display: flex;
-  flex: 0 0 auto;
-  flex-direction: column;
-  gap: var(--ext-space-1);
-  padding: var(--ext-pad-chip);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
-}
-.ext-decisor__head {
+.ext-decisor__section {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: var(--ext-space-2);
+  flex-shrink: 0;
+}
+.ext-decisor__section--sep {
+  padding-left: var(--ext-space-3);
+  border-left: 1px solid var(--ext-line);
+}
+.ext-decisor__label {
   color: var(--ext-muted);
   font-size: 0.7rem;
+  font-family: var(--ext-font-display);
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  line-height: 1;
+  white-space: nowrap;
 }
-.ext-decisor__head strong {
-  color: var(--ext-gold);
-  font-weight: normal;
-  font-family: var(--ext-font-display);
-}
-.ext-decisor__items {
-  display: flex;
-  flex: 1;
-  align-items: stretch;
-  gap: var(--ext-space-1);
-}
-.ext-decisor__slot {
-  position: relative;
-  display: flex;
-  flex: 0 0 auto;
-}
-.ext-decisor__mini {
+.ext-decisor__views {
   display: flex;
   align-items: center;
-  gap: var(--ext-space-2);
-  min-width: 7.75rem;
-  max-width: 12rem;
-  width: auto;
+  gap: var(--ext-space-1);
+}
+.ext-decisor__view {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ext-space-1);
   padding: var(--ext-pad-chip);
-  text-align: left;
   border: 1px solid var(--ext-line);
   border-radius: var(--ext-radius);
   background: var(--ext-panel-raised);
+  color: var(--ext-muted);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+.ext-decisor__view:hover {
+  border-color: var(--ext-bronze);
   color: var(--ext-ink);
 }
-.ext-decisor__mini:hover {
-  border-color: var(--ext-bronze);
-}
-.ext-decisor__mini--active {
+.ext-decisor__view--active {
   border-color: var(--ext-glow);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--ext-glow) 35%, transparent);
+  background: color-mix(in srgb, var(--ext-glow) 16%, var(--ext-panel-raised));
   color: var(--ext-gold);
 }
-.ext-decisor__art {
-  width: 1.5rem;
-  height: 1.5rem;
-  object-fit: contain;
-  flex-shrink: 0;
-}
-.ext-decisor__icon {
-  color: var(--ext-muted);
-  flex-shrink: 0;
-}
-.ext-decisor__text {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-width: 0;
-}
-.ext-decisor__title {
-  color: var(--ext-gold);
-  font-size: 0.8125rem;
-  line-height: 1.15;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.ext-decisor__sub {
-  color: var(--ext-muted);
-  font-size: 0.72rem;
-  line-height: 1.15;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.ext-decisor__dot {
-  width: 0.375rem;
-  height: 0.375rem;
-  border-radius: 50%;
-  background: var(--ext-verdict-run);
-  flex-shrink: 0;
-}
-.ext-decisor__dot--focus {
-  background: var(--ext-glow);
-}
-.ext-decisor__remove {
-  position: absolute;
-  top: -0.35rem;
-  right: -0.35rem;
-  display: none;
-  place-items: center;
-  width: 1rem;
-  height: 1rem;
-  border: 1px solid var(--ext-field-line);
-  border-radius: 50%;
-  background: var(--ext-panel);
-  color: var(--ext-muted);
-  font-size: 0.625rem;
-}
-.ext-decisor__slot:hover .ext-decisor__remove,
-.ext-decisor__remove:focus-visible {
-  display: grid;
-}
-.ext-decisor__slot--confirm .ext-decisor__remove {
-  display: grid;
-  border-color: var(--ext-verdict-skip);
-  background: var(--ext-verdict-skip);
-  color: var(--ext-bg);
-}
-.ext-decisor__hud {
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  justify-content: center;
-  gap: var(--ext-space-1);
-  padding: var(--ext-pad-chip);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
-}
-.ext-decisor__hud-actions {
+.ext-decisor__actions {
   display: flex;
   align-items: center;
   gap: var(--ext-space-1);
-}
-.ext-decisor--notebook .ext-decisor__group {
-  flex-direction: row;
-  align-items: center;
-  padding: var(--ext-space-1);
-}
-.ext-decisor--notebook .ext-decisor__mini {
-  min-width: 6.5rem;
-  max-width: 10.5rem;
-}
-.ext-decisor--notebook .ext-decisor__art {
-  width: 1.25rem;
-  height: 1.25rem;
 }
 .ext-decisor__pop {
   position: absolute;

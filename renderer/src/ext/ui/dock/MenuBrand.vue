@@ -1,14 +1,48 @@
 <template>
-  <!-- Quem é o app: o ícone, igual em todas as skins, o nome e a versão dos dados do jogo. -->
+  <!-- Quem é o app: o ícone, igual em todas as skins, o nome, a versão dos dados e a build seguida. -->
   <div
     class="ext-brand"
     :class="{ 'ext-brand--tall': vertical, 'ext-brand--compact': compact }"
   >
     <img class="ext-brand__logo" src="/images/ext/app-icon.webp" alt="" />
-    <div>
-      <strong class="ext-brand__name">{{ APP_NAME }}</strong>
-      <span v-if="!compact">Path of Exile 2</span>
-      <span v-if="vertical">Overlay by Toolsfera</span>
+    <div class="ext-brand__body">
+      <div class="ext-brand__top">
+        <strong class="ext-brand__name">{{ APP_NAME }}</strong>
+        <a
+          v-if="!vertical && data"
+          class="ext-brand__ver"
+          :class="{
+            'ext-brand__old': staleGameData,
+            'ext-brand__new': fresh,
+          }"
+          :href="APP_CHANGES_URL"
+          target="_blank"
+          rel="noopener"
+          :title="
+            staleGameData
+              ? t('game_data.stale', [staleGameData.game, staleGameData.data])
+              : t('game_data.changes')
+          "
+          @click="fresh && dismissNotice()"
+          >{{ data }}</a
+        >
+      </div>
+      <template v-if="!compact && !vertical">
+        <button
+          v-if="followed"
+          type="button"
+          class="ext-brand__follow-inline"
+          :title="followed.name"
+          @click="openWidget?.('ext-build-checker')"
+        >
+          {{ followed.name }}
+        </button>
+        <span v-else>Path of Exile 2</span>
+      </template>
+      <template v-else-if="vertical">
+        <span>Path of Exile 2</span>
+        <span>Overlay by Toolsfera</span>
+      </template>
     </div>
     <div v-if="vertical && data" class="ext-brand__data">
       <span
@@ -83,21 +117,74 @@ const followed = computed(() => {
   display: flex;
   flex: none;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: var(--ext-space-2);
-  /* A mesma largura nos dois jeitos: se mudasse, a quebra de linha do menu mudaria junto. */
-  width: 8.5rem;
+  width: auto;
+  min-width: 8.5rem;
+  max-width: 13.5rem;
   color: var(--ext-muted);
   font-size: 0.75rem;
-  line-height: 1.35;
+  line-height: 1.25;
   white-space: nowrap;
 }
 .ext-brand--tall {
   flex-direction: column;
+  justify-content: center;
+  width: 8.5rem;
   text-align: center;
 }
+.ext-brand__logo {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+}
+.ext-brand--tall .ext-brand__logo {
+  width: 4rem;
+  height: 4rem;
+}
+.ext-brand__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ext-brand__top {
+  display: flex;
+  align-items: baseline;
+  gap: var(--ext-space-1);
+}
+.ext-brand--tall .ext-brand__top {
+  justify-content: center;
+}
+.ext-brand__ver {
+  padding: 0 0.3rem;
+  border: 1px solid var(--ext-line);
+  border-radius: var(--ext-radius);
+  background: var(--ext-well);
+  color: var(--ext-muted);
+  font-size: 0.65rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.ext-brand__ver:hover {
+  border-color: var(--ext-bronze);
+  color: var(--ext-gold);
+}
+.ext-brand__follow-inline {
+  overflow: hidden;
+  padding: 0;
+  color: var(--ext-ink);
+  font: inherit;
+  font-size: 0.72rem;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ext-brand__follow-inline:hover {
+  color: var(--ext-gold);
+}
 .ext-brand--compact {
-  width: auto;
+  min-width: 0;
+  max-width: none;
   gap: var(--ext-space-1);
 }
 .ext-brand--compact .ext-brand__logo {
@@ -105,15 +192,7 @@ const followed = computed(() => {
   height: 1.75rem;
 }
 .ext-brand--compact .ext-brand__name {
-  font-size: 1rem;
-}
-.ext-brand__logo {
-  width: 2.75rem;
-  height: 2.75rem;
-}
-.ext-brand--tall .ext-brand__logo {
-  width: 4rem;
-  height: 4rem;
+  font-size: 0.95rem;
 }
 .ext-brand__data {
   width: 100%;
@@ -131,11 +210,12 @@ const followed = computed(() => {
 .ext-brand__follow:hover > span {
   color: var(--ext-gold);
 }
-.ext-brand__data .ext-brand__old {
+.ext-brand__old {
   color: var(--ext-verdict-caution);
 }
 .ext-brand__new {
   font-weight: 600;
+  color: var(--ext-gold);
 }
 .ext-brand__name,
 .ext-brand span {
@@ -143,6 +223,6 @@ const followed = computed(() => {
 }
 .ext-brand__name {
   color: var(--ext-gold);
-  font: normal var(--ext-text-title) / 1.1 var(--ext-font-display);
+  font: normal var(--ext-text-title) / 1.05 var(--ext-font-display);
 }
 </style>

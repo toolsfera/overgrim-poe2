@@ -8,6 +8,55 @@
   >
     <ExtFrame class="ext-side-panel__frame">
       <div class="ext-side-panel__inner">
+        <!-- Seletor agrupado dos widgets de apoio no topo da coluna lateral -->
+        <nav
+          v-if="switcherGroups.length"
+          class="ext-side-panel__switcher"
+          :aria-label="t('side_panel.layer_tag')"
+        >
+          <div
+            v-for="entry in switcherGroups"
+            :key="entry.group"
+            class="ext-side-panel__sgroup"
+            :title="t(`decisor.groups.${entry.group}`)"
+          >
+            <div
+              v-for="item in entry.items"
+              :key="item.wmId"
+              class="ext-side-panel__sslot"
+              :class="{
+                'ext-side-panel__sslot--confirm': confirmId === item.wmId,
+              }"
+              @mouseleave="confirmId = null"
+            >
+              <ExtSlot
+                button
+                :image="item.image"
+                :icon="item.icon ?? 'windows'"
+                :active="item.focused"
+                :danger="confirmId === item.wmId"
+                :label="item.label"
+                @click="toggleSideWidget(wm, item.wmId)"
+              />
+              <span
+                v-if="item.shown && !item.focused"
+                class="ext-side-panel__dot"
+                aria-hidden="true"
+              />
+              <button
+                v-if="item.removable"
+                type="button"
+                class="ext-side-panel__remove"
+                :title="removeLabel(item)"
+                :aria-label="removeLabel(item)"
+                @click="removeWidget(item.wmId)"
+              >
+                <ExtIcon :name="confirmId === item.wmId ? 'trash' : 'close'" />
+              </button>
+            </div>
+          </div>
+        </nav>
+
         <header v-if="activeMeta" class="ext-side-panel__head">
           <img
             v-if="activeMeta.image"
@@ -22,6 +71,9 @@
           />
           <div class="ext-side-panel__title-wrap">
             <h3>{{ activeMeta.name }}</h3>
+            <span class="ext-side-panel__tag">{{
+              t("side_panel.layer_tag")
+            }}</span>
           </div>
           <div class="ext-side-panel__actions">
             <ExtButton
@@ -80,10 +132,12 @@ import {
   getAddonSettings,
 } from "../../adapters/ee2-config/addon-settings";
 import { overlayLayoutFor } from "../../core/layout/overlay-layout";
-import { ExtButton, ExtFrame, ExtIcon } from "../components";
+import { ExtButton, ExtFrame, ExtIcon, ExtSlot } from "../components";
 import { useExtI18n } from "../i18n";
 import { xpEditing } from "../leveling/xp-edit-store";
+import { offerUndo } from "../toast/toast-store";
 import { MENU_SELECTOR } from "./beside-menu";
+import { groupForDecisor, isSideWidgetType } from "./decisor-groups";
 import {
   activeDockId,
   dockTabWidth,
@@ -100,10 +154,11 @@ import {
   sideEditingId,
   sideMeta,
   sidePanel,
+  toggleSideWidget,
 } from "./side-store";
 import { isDefaultTitle, WIDGET_TYPE_ICONS, widgetImage } from "./widget-icons";
 
-/** Coluna vertical oposta ao ExtDock que exibe o widget de apoio focado em O Decisor. */
+/** Coluna vertical oposta ao ExtDock que exibe o widget de apoio focado e seus seletores no topo. */
 const wm = inject<WidgetManager>("wm")!;
 const { t } = useExtI18n();
 const { t: tGlobal } = useI18n();
@@ -124,6 +179,57 @@ const sideWidgets = computed(() => {
     (w) => w.wmWants === "show" && isWidgetSided(w),
   );
 });
+
+const switcherItems = computed(() =>
+  wm.widgets.value
+    .filter(
+      (w) =>
+        !w.wmFlags.includes("menu::skip") &&
+        w.wmZorder !== "exclusive" &&
+        isSideWidgetType(w.wmType),
+    )
+    .map((w) => {
+      const spec = registry.widgets.find(
+        ({ widget }) => widget.type === w.wmType,
+      )?.widget;
+      const shown = w.wmWants === "show";
+      const focused =
+        shown && !sideCollapsed.value && activeSideId.value === w.wmId;
+      const name = nameOf(w);
+      return {
+        wmId: w.wmId,
+        wmType: w.wmType,
+        name,
+        label: name,
+        icon: WIDGET_TYPE_ICONS[w.wmType],
+        image: widgetImage(w.wmType),
+        removable: spec?.instances === "multi",
+        shown,
+        focused,
+      };
+    }),
+);
+
+const switcherGroups = computed(() =>
+  groupForDecisor(switcherItems.value, (item) => item.wmType),
+);
+
+const confirmId = ref<number | null>(null);
+function removeLabel(item: { wmId: number; name: string }) {
+  return confirmId.value === item.wmId
+    ? t("widget_menu.remove_confirm")
+    : t("widget_menu.remove", [item.name]);
+}
+function removeWidget(wmId: number) {
+  if (confirmId.value !== wmId) {
+    confirmId.value = wmId;
+    return;
+  }
+  confirmId.value = null;
+  const before = AppConfig().widgets;
+  wm.remove(wmId);
+  offerUndo("widget", () => (AppConfig().widgets = before));
+}
 
 const exclusiveOpen = computed(() =>
   wm.widgets.value.some(
@@ -345,6 +451,63 @@ watch(
   border: var(--ext-frame);
   border-radius: var(--ext-radius);
 }
+.ext-side-panel__switcher {
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-2);
+  padding: var(--ext-space-1) var(--ext-space-2);
+  border-bottom: 1px solid var(--ext-line);
+  background: var(--ext-well);
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+.ext-side-panel__sgroup {
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-1);
+  flex-shrink: 0;
+}
+.ext-side-panel__sgroup + .ext-side-panel__sgroup {
+  padding-left: var(--ext-space-2);
+  border-left: 1px solid var(--ext-line);
+}
+.ext-side-panel__sslot {
+  position: relative;
+}
+.ext-side-panel__dot {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ext-verdict-run);
+  pointer-events: none;
+}
+.ext-side-panel__remove {
+  position: absolute;
+  top: -0.35rem;
+  right: -0.35rem;
+  display: none;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid var(--ext-field-line);
+  border-radius: 50%;
+  background: var(--ext-panel);
+  color: var(--ext-muted);
+  font-size: 0.625rem;
+}
+.ext-side-panel__sslot:hover .ext-side-panel__remove,
+.ext-side-panel__remove:focus-visible {
+  display: grid;
+}
+.ext-side-panel__sslot--confirm .ext-side-panel__remove {
+  display: grid;
+  border-color: var(--ext-verdict-skip);
+  background: var(--ext-verdict-skip);
+  color: var(--ext-bg);
+}
 .ext-side-panel__head {
   display: flex;
   align-items: center;
@@ -369,7 +532,10 @@ watch(
   flex-shrink: 0;
 }
 .ext-side-panel__title-wrap {
+  display: flex;
   flex: 1;
+  align-items: baseline;
+  gap: var(--ext-space-2);
   min-width: 0;
 }
 .ext-side-panel__title-wrap h3 {
@@ -379,6 +545,15 @@ watch(
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.ext-side-panel__tag {
+  flex-shrink: 0;
+  padding: 0 0.35rem;
+  border: 1px solid var(--ext-line);
+  border-radius: var(--ext-radius);
+  color: var(--ext-muted);
+  font-size: 0.65rem;
+  line-height: 1.35;
 }
 .ext-side-panel__actions {
   display: flex;

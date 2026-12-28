@@ -34,8 +34,17 @@
         @click="movingHud = false"
       />
     </div>
-    <!-- Sem as janelas à vista, o texto diz como voltar. -->
-    <p v-else-if="onlyFixed">{{ t(anyFixed ? "hud.back" : "hud.empty") }}</p>
+    <!-- Sem as janelas à vista, deixa claro que estamos ajustando a visão Em jogo (HUD). -->
+    <div v-else-if="onlyFixed" class="ext-hud__bar" role="status">
+      <strong class="ext-hud__badge">{{ t("hud.mode_ingame") }}</strong>
+      <span>{{ anyFixed ? t("hud.mode_ingame_hint") : t("hud.empty") }}</span>
+      <ExtButton
+        small
+        variant="primary"
+        :label="t('hud.back')"
+        @click="onlyFixed = false"
+      />
+    </div>
   </div>
   <div v-if="visible && movingHud" class="ext-hud-grid" aria-hidden="true" />
 </template>
@@ -202,6 +211,15 @@ watch(
     64px 64px;
   opacity: 0.16;
   pointer-events: none;
+}
+.ext-hud__badge {
+  padding: 0 0.45rem;
+  border: 1px solid var(--ext-glow);
+  border-radius: var(--ext-radius);
+  color: var(--ext-gold);
+  font-family: var(--ext-font-display);
+  font-weight: normal;
+  white-space: nowrap;
 }
 .ext-hud p {
   margin: 0;

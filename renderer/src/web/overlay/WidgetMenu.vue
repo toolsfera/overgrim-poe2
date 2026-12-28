@@ -501,6 +501,13 @@ export default defineComponent({
 }
 .ext-menu--compact .ext-menu__bar {
   padding: var(--ext-space-1) var(--ext-space-2);
+  gap: var(--ext-space-1);
+}
+.ext-menu--compact .ext-menu__groups {
+  gap: var(--ext-space-1);
+}
+.ext-menu--compact .ext-menu__v3-end {
+  gap: var(--ext-space-1);
 }
 .ext-menu__v3-end {
   display: flex;
