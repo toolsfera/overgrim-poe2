@@ -18,3 +18,14 @@
 - **Durante o trabalho**, só os testes do que mudou: `npx vitest run <pasta ou nome>` (`docs/dev/FLUXO.md`, passo 3).
 - **Ao fechar a implementação**, uma vez, da pasta `renderer`: `npx vitest run`, `npx vitest run --root ../tests/main-ext`,
   `npm run check-types`, `npx eslint src/ext --ext .ts,.vue`.
+
+## Onde encontrar no app
+
+| Assunto | No Estúdio | No app |
+| --- | --- | --- |
+| Decidir uma tela, texto ou peça | [Mesa](../estudio/aprovacao/README.md) e [Editorial](../estudio/guias/editorial/README.md) | [Padrão visual](docs/dev/DESIGN.md) |
+| Anti-slop, tokens e interação | [Checklist](../estudio/guias/qualidade/anti-slop.md) | [Diretrizes de UI](docs/dev/ARCHITECTURE.md#diretrizes-de-ui) e [tokens do app](renderer/src/ext/ui/theme/tokens.css) |
+| Arte, lore e tema | [Identidade](../estudio/guias/identidade/README.md) | [Arte](docs/addon/ARTE.md), [lore](docs/addon/LORE.md), [imagens](renderer/public/images/ext/) |
+| Interface, traduções e recursos | [Mapa dos produtos](../estudio/guias/mapa-dos-produtos.md) | [Interface do overlay](renderer/src/ext/ui/), [traduções](renderer/src/ext/ui/i18n/) e [arquitetura](docs/dev/ARCHITECTURE.md) |
+| Capturas e demonstração real | [Acervo de vídeo](../estudio/acervo/video/README.md) | [Roteiros de captura](local-assets/skin-overgrim/) e [roteiro da vitrine](../overgrim-site/docs/companion/CAPTURAS.md) |
+| Release, privacidade e assinatura | [Referências replicadas](../estudio/referencias/produtos/README.md) | [Fluxo](docs/dev/FLUXO.md), [changelog](CHANGELOG.md), [privacidade](PRIVACY.pt-BR.md) e [assinatura](CODE_SIGNING.md) |
