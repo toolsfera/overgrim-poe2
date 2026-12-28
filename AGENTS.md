@@ -8,6 +8,7 @@
 - **Como o código é dividido:** `docs/dev/ARCHITECTURE.md`. O nosso fica em `renderer/src/ext`, `main/src/ext`
   e `ipc/ext`; arquivo do Exiled Exchange 2 só ganha gancho marcado com `[ext]`.
 - **Tela nova:** `docs/dev/DESIGN.md`. Todo estado vazio ou sem resultados usa `<ExtEmptyState>` (relíquia contextual em `public/images/ext/empty/`, frase de clima, orientação e CTA; memes só ocasionalmente) e barras horizontais usam altura uniforme via `--ext-control` ou `--ext-control-sm`.
+- **Vídeo, imagem, copy ou interface:** antes de criar ou editar, leia o [anti-slop do Estúdio](../estudio/guias/qualidade/anti-slop.md) e consulte só o guia do formato e idioma em uso.
 - **`.specs/` e `docs/` são locais**, fora do git, com exceção de `docs/dev`. Nunca as adicione a um commit nem
   ligue um arquivo público a elas.
 - **Testar com o app no Windows:** rode `npm run dev` na raiz para usar uma cópia do perfil instalado.
