@@ -230,7 +230,7 @@ describe("sons próprios", () => {
 
 describe("rotas HTTP", () => {
   const opened: string[] = [];
-  async function start(): Promise<string> {
+  async function start(filterDocumentsDir?: string): Promise<string> {
     server = createServer();
     addExtRoutes(server, {
       loadConfig: async () => null,
@@ -239,6 +239,7 @@ describe("rotas HTTP", () => {
         opened.push(folder);
       },
       lootFilter: {
+        documentsDir: filterDocumentsDir,
         cacheDir: path.join(tmp, "cache"),
         bundledPath: path.join(tmp, "bundled.filter"),
         soundDirs: [path.join(tmp, "sounds")],
@@ -293,6 +294,37 @@ describe("rotas HTTP", () => {
     const withSound = `${FILTER}\tCustomAlertSound "Overgrim/ec-01.mp3" 300\n`;
     expect((await post(withSound)).soundsCopied).toBe(2);
     expect((await post(withSound)).soundsCopied).toBe(0);
+  });
+
+  it("usa os Documentos de teste para gravar e abrir o filtro e os sons", async () => {
+    makeSounds();
+    const docs = path.join(tmp, "perfil-dev", "Documents");
+    const folder = lootFilterFolder(docs);
+    const base = await start(docs);
+    const post = (route: string, body?: object) =>
+      fetch(base + route, {
+        method: "POST",
+        headers,
+        body: body && JSON.stringify(body),
+      });
+
+    const written = await post(LOOT_FILTER_WRITE_ROUTE, {
+      name: "abc",
+      content: FILTER + '\tCustomAlertSound "Overgrim/ec-01.mp3" 300\n',
+    });
+    expect(written.status).toBe(200);
+    expect(await written.json()).toEqual({
+      path: path.join(folder, "abc.filter"),
+      soundsCopied: 2,
+    });
+    expect(fs.existsSync(path.join(folder, "Overgrim", "ec-01.mp3"))).toBe(
+      true,
+    );
+    expect(fs.existsSync(lootFilterFolder(tmp))).toBe(false);
+
+    const openedFolder = await post(LOOT_FILTER_OPEN_FOLDER_ROUTE);
+    expect(await openedFolder.json()).toEqual({ folder });
+    expect(opened.at(-1)).toBe(folder);
   });
 
   it("open-folder: cria e abre a pasta do PoE2", async () => {

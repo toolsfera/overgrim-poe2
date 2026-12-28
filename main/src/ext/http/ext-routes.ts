@@ -147,6 +147,8 @@ export interface ExtRoutesDeps {
     Partial<Pick<LootFilterSourceDeps, "fetch" | "now">> & {
       /** Pastas candidatas com os sons próprios (empacotado e dev); vale a primeira que existe. */
       soundDirs?: string[];
+      /** Nos perfis dev, filtros e sons ficam em Documentos do próprio perfil. */
+      documentsDir?: string;
     };
 }
 
@@ -372,9 +374,10 @@ async function handle(
       sendJson(res, 400, { error: "invalid-json" });
       return;
     }
+    const documentsDir = deps.lootFilter?.documentsDir ?? deps.documentsDir();
     try {
       const filterPath = await writeLootFilter(
-        deps.documentsDir(),
+        documentsDir,
         parsed.name,
         parsed.content,
       );
@@ -383,7 +386,7 @@ async function handle(
       if (soundDirs.length && usesCustomSounds(String(parsed.content))) {
         try {
           response.soundsCopied = await syncLootFilterSounds(
-            deps.documentsDir(),
+            documentsDir,
             soundDirs,
           );
         } catch {
@@ -397,7 +400,7 @@ async function handle(
         if (e.message === "blocked") {
           sendJson(res, 403, {
             error: "blocked",
-            folder: lootFilterFolder(deps.documentsDir()),
+            folder: lootFilterFolder(documentsDir),
             appPath: process.execPath,
           } satisfies LootFilterBlockedResponse);
         } else sendJson(res, 400, { error: e.message });
@@ -412,7 +415,9 @@ async function handle(
     req.method === "POST" &&
     deps.openFolder
   ) {
-    const folder = lootFilterFolder(deps.documentsDir());
+    const folder = lootFilterFolder(
+      deps.lootFilter?.documentsDir ?? deps.documentsDir(),
+    );
     await mkdir(folder, { recursive: true });
     await deps.openFolder(folder);
     sendJson(res, 200, { folder });

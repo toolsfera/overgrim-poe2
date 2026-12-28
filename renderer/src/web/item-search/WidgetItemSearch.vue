@@ -3,7 +3,7 @@
     :config="config"
     move-handles="corners"
     :removable="false"
-    :inline-edit="false"
+    edit-mode="settings"
   >
     <!-- [ext] painel do addon no lugar da busca por tipo do EE2 -->
     <ExtFrame corners-only v-if="showSearch || pricePins.length">

@@ -5,6 +5,10 @@ All notable changes to Overgrim. The base app changes are in the
 
 ## Unreleased
 
+- Find the XP bar format at the top of Experience settings or switch it from the widget header.
+- Show Edit only on widgets with an editor.
+- Explain how to pick a runeshape and claim its reward in the Expedition guide.
+
 ## 0.1.1
 
 - Explain Windows folder blocks when saving the loot filter, with a way to copy it manually.

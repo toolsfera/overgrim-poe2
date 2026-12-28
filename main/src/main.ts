@@ -27,12 +27,23 @@ import { HttpProxy } from "./proxy";
 import { installExtension, VUEJS_DEVTOOLS } from "electron-devtools-installer";
 import { FileWriter } from "./host-files/FileWriter";
 
-if (!app.requestSingleInstanceLock()) {
+// [ext] O lançador dev pede a saída normal do app pela mesma trava de instância.
+const quitForDev = app.isPackaged && process.argv.includes("--quit-for-dev");
+if (!app.requestSingleInstanceLock({ quitForDev }) || quitForDev) {
   app.exit();
 }
-// [ext] abrir o app de novo (atalho, fim da instalação) mostra as configurações
-// em vez de não fazer nada.
-app.on("second-instance", () => {
+// [ext] Abrir de novo pelo atalho ou instalador mostra as configurações.
+app.on("second-instance", (_event, _argv, _cwd, data) => {
+  if (
+    app.isPackaged &&
+    data &&
+    typeof data === "object" &&
+    "quitForDev" in data &&
+    data.quitForDev === true
+  ) {
+    app.quit();
+    return;
+  }
   tray?.showSettings();
 });
 const isFirstRun = !existsSync(

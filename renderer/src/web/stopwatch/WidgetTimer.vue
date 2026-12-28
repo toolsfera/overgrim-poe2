@@ -3,7 +3,7 @@
     :config="config"
     move-handles="center"
     v-slot="{ isMoving }"
-    :inline-edit="false"
+    edit-mode="settings"
     :hideable="false"
   >
     <!-- [ext] no visual do addon; no jogo fica só o tempo -->

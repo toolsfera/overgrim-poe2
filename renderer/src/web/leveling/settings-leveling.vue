@@ -1,30 +1,17 @@
 <template>
   <div class="ext-theme ext-settings">
     <ExtSection
-      :title="t('ext.settings.page.log')"
-      :intro="t(':enable_read_client_logs')"
-    >
-      <ExtField
-        :label="t('settings.poe_log_file')"
-        :dirty="isFieldDirty(config, 'clientLog')"
-      >
-        <ExtInput
-          v-model.trim="clientLog"
-          placeholder="...?/Grinding Gear Games/Path of Exile 2/logs/Client.txt"
-        />
-      </ExtField>
-      <div class="ext-settings__switches">
-        <ExtSwitch v-model="readClientLog"
-          >{{ t("settings.read_client_log")
-          }}<unsaved-dot :obj="config" k="readClientLog"
-        /></ExtSwitch>
-      </div>
-      <p class="ext-settings__hint">{{ t("settings.client_log_explain") }}</p>
-    </ExtSection>
-    <ExtSection
       :title="t(':exp_tracking')"
       :intro="t(':exp_tracking_help_tldr')"
     >
+      <!-- [ext] A mesma escolha que aparece no widget, aqui junto às demais preferências. -->
+      <ExtField
+        :label="t('ext.xp.format')"
+        :hint="t('ext.xp.format_hint')"
+        :dirty="isFieldDirty(xpWidget, 'thin')"
+      >
+        <ExtSelect v-model="xpThin" :options="xpFormats" />
+      </ExtField>
       <div class="ext-settings__switches">
         <ExtSwitch v-model="showExp"
           >{{ t(":show_exp") }}<unsaved-dot :obj="xpWidget" k="showExp"
@@ -47,15 +34,20 @@
 <script lang="ts">
 import { defineComponent, computed } from "vue";
 import { useI18nNs } from "@/web/i18n";
-import { ExtField, ExtInput, ExtSection, ExtSwitch } from "@/ext/ui/components"; // [ext]
+import {
+  ExtField,
+  ExtSection,
+  ExtSelect,
+  ExtSwitch,
+} from "@/ext/ui/components"; // [ext]
+import { setXpFormat } from "@/ext/ui/leveling/xp-format"; // [ext]
 import { isFieldDirty } from "@/ext/ui/settings/unsaved/unsaved-store"; // [ext]
 import { configModelValue, configProp, findWidget } from "../settings/utils.js";
 import { XpWidget } from "./widget.js";
-import { Host } from "@/web/background/IPC.js";
 
 export default defineComponent({
-  name: "leveling.name",
-  components: { ExtField, ExtInput, ExtSection, ExtSwitch },
+  name: "ext.xp.settings_name", // [ext]
+  components: { ExtField, ExtSection, ExtSelect, ExtSwitch },
   props: configProp(),
   setup(props) {
     const configXpWidget = computed(() =>
@@ -63,20 +55,22 @@ export default defineComponent({
     );
 
     const { t } = useI18nNs("leveling");
+    const xpThin = computed({
+      get: () => Boolean(configXpWidget.value.thin),
+      set: (thin: boolean) => setXpFormat(configXpWidget.value, thin),
+    }); // [ext]
+    const xpFormats = computed(() => [
+      { value: false, label: t("ext.xp.format_full") },
+      { value: true, label: t("ext.xp.format_thin") },
+    ]); // [ext]
 
     return {
+      xpThin,
+      xpFormats,
       t,
       isFieldDirty, // [ext]
-      readClientLog: configModelValue(() => props.config, "readClientLog"),
-      clientLog: configModelValue(() => props.config, "clientLog"),
       showExp: configModelValue(() => configXpWidget.value, "showExp"),
       xpWidget: configXpWidget, // [ext] pontinho de "não salvo"
-      triggerReparseLog: () => {
-        Host.sendEvent({
-          name: "CLIENT->MAIN::re-parse-log",
-          payload: undefined,
-        });
-      },
     };
   },
 });

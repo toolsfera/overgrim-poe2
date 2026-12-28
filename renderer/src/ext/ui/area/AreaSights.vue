@@ -1,5 +1,8 @@
 <template>
-  <div v-if="chips.length || deaths || (editable && act)" class="ext-sights">
+  <div
+    v-if="chips.length || deaths || (editable && act) || $slots.actions"
+    class="ext-sights"
+  >
     <SightChipButton
       v-for="chip in chips"
       :key="chip.key"
@@ -17,12 +20,15 @@
     >
       <ExtIcon name="globe" />
     </button>
-    <span
-      v-if="deaths"
-      class="ext-sights__deaths"
-      :title="t('area_card.deaths_hint')"
-      >{{ t("area_card.deaths", { n: deaths }, deaths) }}</span
-    >
+    <div v-if="deaths || $slots.actions" class="ext-sights__end">
+      <span
+        v-if="deaths"
+        class="ext-sights__deaths"
+        :title="t('area_card.deaths_hint')"
+        >{{ t("area_card.deaths", { n: deaths }, deaths) }}</span
+      >
+      <slot name="actions" />
+    </div>
   </div>
 </template>
 
@@ -110,8 +116,14 @@ watchEffect(() => (shownChips.value = chips.value));
 .ext-sights__guide:hover {
   color: var(--ext-gold);
 }
+.ext-sights__end {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ext-space-2);
+  margin-inline-start: auto;
+}
 .ext-sights__deaths {
-  margin-left: auto;
   color: var(--ext-verdict-caution);
   font-size: var(--ext-text-sm);
 }

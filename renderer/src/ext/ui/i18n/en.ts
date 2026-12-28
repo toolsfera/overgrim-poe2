@@ -1941,6 +1941,11 @@ export const en = {
     back: "Keep editing",
   },
   xp: {
+    settings_name: "Experience",
+    format: "XP bar format",
+    format_full: "Full panel",
+    format_thin: "Thin line",
+    format_hint: "The thin line sits above the game's XP bar.",
     of_xp: "{0} XP",
     gain: "Experience gain",
     explain_lost:

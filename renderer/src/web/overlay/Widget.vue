@@ -70,12 +70,12 @@
           <i class="fas fa-eye-slash" aria-hidden="true" />
         </button>
         <button
-          v-if="!readonly"
+          v-if="canEdit"
           type="button"
           @click="toggleEdit"
           :class="[$style.action, { [$style.active]: isEditing }]"
           :aria-label="t('ext.tooltips.widget_edit')"
-          :aria-pressed="isEditing"
+          :aria-pressed="editMode === 'inline' ? isEditing : undefined"
           @mouseenter="showHint('edit', $event)"
           @focus="showHint('edit', $event)"
           @mouseleave="hint = null"
@@ -250,10 +250,8 @@ export default defineComponent({
       type: Boolean,
       default: true,
     },
-    inlineEdit: {
-      type: Boolean,
-      default: true,
-    },
+    /** [ext] O widget só oferece o lápis quando declara um editor. */
+    editMode: String as PropType<"inline" | "settings">,
     /** [ext] Faixa pequena: não encolhe perto da borda da tela, desliza para caber. */
     keepSize: {
       type: Boolean,
@@ -400,12 +398,21 @@ export default defineComponent({
     const vertical = computed(
       () => railSide.value !== "top" && railSide.value !== "bottom",
     );
+    const settings = computed(() =>
+      wm.widgets.value.find((widget) => widget.wmType === "settings"),
+    );
+    const canEdit = computed(
+      () =>
+        !props.readonly &&
+        (props.editMode === "inline" ||
+          (props.editMode === "settings" && !!settings.value)),
+    );
     const actionCount = computed(
       () =>
         [
           canRedock(props.config),
           props.hideable,
-          !props.readonly,
+          canEdit.value,
           props.moveHandles !== "none",
           props.removable,
         ].filter(Boolean).length,
@@ -509,22 +516,20 @@ export default defineComponent({
         }
       },
       isEditing,
+      canEdit,
       hide() {
         wm.hide(props.config.wmId);
       },
       toggleEdit() {
-        if (props.inlineEdit) {
+        if (!canEdit.value) return;
+        if (props.editMode === "inline") {
           isEditing.value = !isEditing.value;
-        } else {
-          const settings = wm.widgets.value.find(
-            (w) => w.wmType === "settings",
-          )!;
-          wm.setFlag(
-            settings.wmId,
-            `settings::widget=${props.config.wmId}`,
-            true,
-          );
-          wm.show(settings.wmId);
+          return;
+        }
+        if (props.editMode === "settings" && settings.value) {
+          const id = settings.value.wmId;
+          wm.setFlag(id, `settings::widget=${props.config.wmId}`, true);
+          wm.show(id);
         }
       },
       startRemoveTimer,

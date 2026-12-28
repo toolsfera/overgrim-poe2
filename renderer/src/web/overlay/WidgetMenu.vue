@@ -1,6 +1,7 @@
 <template>
   <widget
     :config="config"
+    edit-mode="inline"
     :hideable="false"
     :removable="false"
     move-handles="corners"

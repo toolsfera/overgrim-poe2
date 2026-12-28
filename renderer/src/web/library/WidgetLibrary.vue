@@ -2,7 +2,7 @@
   <Widget
     :config="config"
     :removable="false"
-    :inline-edit="false"
+    edit-mode="settings"
     move-handles="corners"
   >
     <!-- [ext] painel do addon; quem lê o item e grava continua sendo o SingleItemSession -->

@@ -9,6 +9,10 @@
 - **Tela nova:** `docs/dev/DESIGN.md`.
 - **`.specs/` e `docs/` são locais**, fora do git, com exceção de `docs/dev`. Nunca as adicione a um commit nem
   ligue um arquivo público a elas.
+- **Testar com o app no Windows:** rode `npm run dev` na raiz para usar uma cópia do perfil instalado.
+  Use `npm run dev -- zero` para a primeira abertura e `npm run dev -- upgrade "pasta do backup"` para migração.
+  O roteiro fica em `npm run dev -- --help` e em [DEVELOPING.md](DEVELOPING.md#how-to-develop).
+  Quando o dono preferir operar o desktop, indique o comando, o caminho do checkout e os passos no jogo.
 - **Durante o trabalho**, só os testes do que mudou: `npx vitest run <pasta ou nome>` (`docs/dev/FLUXO.md`, passo 3).
 - **Ao fechar a implementação**, uma vez, da pasta `renderer`: `npx vitest run`, `npx vitest run --root ../tests/main-ext`,
   `npm run check-types`, `npx eslint src/ext --ext .ts,.vue`.

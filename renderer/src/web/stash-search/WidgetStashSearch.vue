@@ -1,5 +1,5 @@
 <template>
-  <Widget :config="config" move-handles="corners" :inline-edit="false">
+  <Widget :config="config" move-handles="corners" edit-mode="settings">
     <!-- [ext] painel do addon: cria e apaga buscas sem abrir as configurações -->
     <ExtFrame corners-only>
       <StashSearchPanel :config="config" @search="stashSearch" />

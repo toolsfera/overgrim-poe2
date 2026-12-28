@@ -320,11 +320,16 @@ export default defineComponent({
           flag.startsWith("settings::widget="),
         );
         if (flagStr) {
-          const _wmId = Number(flagStr.split("=")[1]);
-          const _widget = wm.widgets.value.find((w) => w.wmId === _wmId)!;
-          selectedWmId.value = _wmId;
-          selectedComponent.value = menuByType(_widget.wmType)[0][0];
+          const wmId = Number(flagStr.split("=")[1]);
+          const widget = wm.widgets.value.find((w) => w.wmId === wmId);
           wm.setFlag(props.config.wmId, flagStr, false);
+          if (!widget) return;
+          const editor = widgetMenu(widget.wmType)?.[0][0];
+          if (!editor) return;
+          // [ext] O lápis da faixa seleciona Experiência na barra lateral completa.
+          selectedWmId.value =
+            widget.wmType === "experience-tracker" ? null : wmId;
+          selectedComponent.value = editor;
         }
       },
       { deep: true },
@@ -509,7 +514,8 @@ export default defineComponent({
   },
 });
 
-function menuByType(type?: string) {
+function widgetMenu(type?: string) {
+  // [ext] só widgets com editor têm uma página aqui
   switch (type) {
     case "stash-search":
       return [[SettingsStashSearch]];
@@ -524,17 +530,22 @@ function menuByType(type?: string) {
       return [[SettingsItemSearch]];
     case "library":
       return [[SettingsLibrary]];
-    default:
-      return [
-        [SettingsHotkeys, SettingsChat],
-        [SettingsGeneral],
-        [SettingsPricecheck, SettingsMaps, SettingsItemcheck],
-        [SettingsLeveling],
-        [SettingsAddon, SettingsSkins], // [ext]
-        [SettingsHelp, SettingsDebug, SettingsAbout],
-        ...(devPages.length ? [devPages] : []), // [ext]
-      ];
+    case "experience-tracker": // [ext] edição da faixa de XP
+      return [[SettingsLeveling]];
   }
+}
+
+function menuByType(type?: string) {
+  return (
+    widgetMenu(type) ?? [
+      [SettingsHotkeys, SettingsChat],
+      [SettingsGeneral, SettingsLeveling], // [ext] Experiência perto de Geral
+      [SettingsPricecheck, SettingsMaps, SettingsItemcheck],
+      [SettingsAddon, SettingsSkins], // [ext]
+      [SettingsHelp, SettingsDebug, SettingsAbout],
+      ...(devPages.length ? [devPages] : []), // [ext]
+    ]
+  );
 }
 
 function flatJoin<T, J>(arr: T[][], joinEl: () => J) {

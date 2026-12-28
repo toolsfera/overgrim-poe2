@@ -495,22 +495,40 @@
      "pt": "Arme a cadeia de explosivos passando por baús e monstros marcados."
     },
     {
-     "en": "Read the *Verisium Remnants* first: their modifier applies to everything that blows up after them.",
-     "pt": "Leia os *Vestígios de Verísio* antes: o modificador vale para tudo o que explodir depois deles."
+     "en": "Before detonating, select a *runeshape recipe* on each Verisium Remnant in range. The game picks one at random if you skip this step.",
+     "pt": "Antes de detonar, escolha uma *receita de forma rúnica* em cada Vestígio de Verísio que estiver no alcance. Sem escolha, o jogo sorteia uma."
     },
     {
-     "en": "Detonate, beat the monsters and open the chests.",
-     "pt": "Detone, vença os monstros e abra os baús."
-    },
-    {
-     "en": "At the Remnant, complete a runeshape. Each extra inscription adds a wave and improves the reward.",
-     "pt": "No Vestígio, monte uma forma rúnica. Cada inscrição a mais soma uma leva e melhora o prêmio."
+     "en": "Detonate and clear the waves. When the last wave falls, *shatter the Remnant* to claim your selected reward, then open the chests.",
+     "pt": "Detone e vença as levas. Ao terminar a última, *estilhace o Vestígio* para pegar o prêmio escolhido. Abra também os baús."
     }
    ],
    "care": [
     {
-     "en": "Skip Remnants with an immunity or damage your build cannot take. They last until the end of the chain.",
-     "pt": "Pule o Vestígio com imunidade ou dano que a sua build não aguenta. Ele fica até o fim da cadeia."
+     "en": "Leave a Remnant out of the chain if its modifiers shut down your build. For example, skip lightning immunity if lightning is your main damage type.",
+     "pt": "Deixe o Vestígio fora da cadeia se um modificador travar sua build. Por exemplo, pule imunidade a raio se esse for seu dano principal."
+    }
+   ],
+   "more": [
+    {
+     "title": {
+      "en": "How runeshapes work",
+      "pt": "Como funcionam as formas rúnicas"
+     },
+     "points": [
+      {
+       "en": "A *runeshape* is a recipe that pairs a set of inscriptions with a specific reward. The first rune is already set and limits the recipes you can choose. Compare the reward and modifiers in the list.",
+       "pt": "Uma *forma rúnica* é uma receita que combina inscrições e dá um prêmio específico. A primeira runa já vem gravada e limita as receitas disponíveis. Compare o prêmio e os modificadores na lista."
+      },
+      {
+       "en": "The first wave uses the first two inscriptions. Each additional inscription adds a wave and a modifier, from left to right. Choose a recipe you can finish.",
+       "pt": "A primeira leva usa as duas primeiras inscrições. Cada inscrição a mais acrescenta uma leva e um modificador, da esquerda para a direita. Escolha uma receita que você consiga completar."
+      },
+      {
+       "en": "The golden-bordered rune shows the effect that can carry over to monsters from later blasts. Put a useful, manageable Remnant early in the chain to spread its effect.",
+       "pt": "A runa com borda dourada indica o efeito que pode passar aos monstros das próximas explosões. Coloque cedo na cadeia um Vestígio com efeito útil que sua build aguente."
+      }
+     ]
     }
    ],
    "rewards": [

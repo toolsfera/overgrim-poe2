@@ -1,6 +1,7 @@
 <template>
   <Widget
     :config="config"
+    edit-mode="inline"
     v-slot="{ isEditing, isMoving }"
     move-handles="top-bottom"
   >

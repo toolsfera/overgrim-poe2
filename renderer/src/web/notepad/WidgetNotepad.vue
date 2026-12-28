@@ -1,6 +1,7 @@
 <template>
   <widget
     :config="config"
+    edit-mode="inline"
     move-handles="corners"
     v-slot="{ isMoving, isEditing }"
   >
@@ -8,6 +9,7 @@
     <ExtFrame corners-only>
       <NotepadPanel
         :config="config"
+        edit-mode="inline"
         :editing="isEditing"
         :moving="isMoving"
         @title="config.wmTitle = $event"

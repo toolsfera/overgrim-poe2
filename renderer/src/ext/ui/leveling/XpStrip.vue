@@ -5,7 +5,20 @@
     :data-tone="tone"
   >
     <!-- O tour põe um exemplo aqui. -->
-    <slot><AreaSights :editable="editable" /></slot>
+    <slot>
+      <AreaSights :editable="editable">
+        <template v-if="editable" #actions>
+          <ExtButton
+            variant="ghost"
+            small
+            icon-only
+            icon="compress"
+            :label="t('xp.thin')"
+            @click="emit('thin')"
+          />
+        </template>
+      </AreaSights>
+    </slot>
     <img class="ext-xp__art" :src="widgetImage('experience-tracker')" alt="" />
     <div class="ext-xp__main">
       <div class="ext-xp__row">
@@ -16,16 +29,6 @@
           >{{ expText }}</span
         >
         <span class="ext-xp__headline">{{ headline }}</span>
-        <button
-          v-if="editable"
-          type="button"
-          class="ext-xp__thin"
-          :title="t('xp.thin')"
-          :aria-label="t('xp.thin')"
-          @click="emit('thin')"
-        >
-          <ExtIcon name="compress" />
-        </button>
       </div>
       <!-- Régua: um quadrado por nível de área. Verdes rendem bem; o alto é a área atual. -->
       <div
@@ -66,7 +69,7 @@
 </template>
 
 <script setup lang="ts">
-import ExtIcon from "../components/ExtIcon.vue";
+import ExtButton from "../components/ExtButton.vue";
 import { computed } from "vue";
 import { xpRuler } from "../../core/reference/xp-range";
 import GameLevel from "./GameLevel.vue";
@@ -149,13 +152,6 @@ const cells = computed(() => xpRuler(props.level, props.area));
 .ext-xp__headline {
   color: var(--ext-ink);
   font-size: var(--ext-text-sm);
-}
-.ext-xp__thin {
-  margin-left: auto;
-  color: var(--ext-muted);
-}
-.ext-xp__thin:hover {
-  color: var(--ext-gold);
 }
 .ext-xp__ruler {
   display: flex;

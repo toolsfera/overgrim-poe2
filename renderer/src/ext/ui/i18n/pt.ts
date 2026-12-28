@@ -1948,6 +1948,11 @@ export const pt: ExtMessages = {
     back: "Continuar editando",
   },
   xp: {
+    settings_name: "Experiência",
+    format: "Formato da faixa",
+    format_full: "Painel completo",
+    format_thin: "Linha fina",
+    format_hint: "A linha fina fica sobre a barra de XP do jogo.",
     of_xp: "{0} XP",
     gain: "Ganho de experiência",
     explain_lost:

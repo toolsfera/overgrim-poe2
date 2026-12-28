@@ -30,22 +30,22 @@
         <GameLevel v-else :level="level" :known="known" />
       </span>
       <AreaSights :editable="!!editable" all-names />
-      <button
+      <ExtButton
         v-if="editable"
-        type="button"
+        variant="ghost"
+        small
+        icon-only
+        icon="expand"
         class="ext-xp-thin__toggle"
-        :title="t('xp.full')"
-        :aria-label="t('xp.full')"
+        :label="t('xp.full')"
         @click="emit('full')"
-      >
-        <ExtIcon name="expand" />
-      </button>
+      />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import ExtIcon from "../components/ExtIcon.vue";
+import ExtButton from "../components/ExtButton.vue";
 import AreaSights from "../area/AreaSights.vue";
 import { useExtI18n } from "../i18n";
 import GameLevel from "./GameLevel.vue";
@@ -170,11 +170,11 @@ const { ready, expText, explain, rangeText, tone, headline } = useXpView(props);
 .ext-xp-thin :deep(.ext-sight:not([data-state="open"]) .ext-sight__name) {
   color: var(--ext-muted);
 }
-.ext-xp-thin__toggle {
-  margin-left: auto;
-  color: var(--ext-muted);
+.ext-xp-thin__line:has(.ext-xp-thin__toggle) {
+  padding-inline-end: var(--ext-space-3);
 }
-.ext-xp-thin__toggle:hover {
-  color: var(--ext-gold);
+.ext-xp-thin__toggle {
+  flex: none;
+  margin-inline-start: auto;
 }
 </style>

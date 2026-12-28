@@ -1,0 +1,23 @@
+{
+  "title": {
+    "pt": "Ajustes no Overgrim",
+    "en": "Overgrim improvements"
+  },
+  "changes": [
+    {
+      "type": "fixed",
+      "pt": "Troque o formato da faixa de XP na aba Experiência ou no canto do widget.",
+      "en": "Switch the XP bar format in Experience settings or in the widget header."
+    },
+    {
+      "type": "fixed",
+      "pt": "O lápis aparece só nos widgets que têm edição.",
+      "en": "Edit only appears on widgets with an editor."
+    },
+    {
+      "type": "fixed",
+      "pt": "O guia de Expedição explica como escolher uma forma rúnica e resgatar o prêmio.",
+      "en": "The Expedition guide explains how to choose a runeshape and claim its reward."
+    }
+  ]
+}

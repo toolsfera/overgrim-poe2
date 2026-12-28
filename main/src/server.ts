@@ -13,6 +13,7 @@ import type { Logger } from "./RemoteLogger";
 // [ext] rotas HTTP do addon (/ext-api/)
 import { addExtRoutes } from "./ext/http/ext-routes";
 import { ToolStorage } from "./ext/http/tool-storage";
+import { devProfileDir } from "./ext/user-data";
 import originalFs from "original-fs"; // [ext]
 import { measureDiskUsage } from "./ext/disk-usage/disk-usage"; // [ext]
 import { APP_UPDATER_FOLDER } from "../../ipc/ext/brand"; // [ext]
@@ -186,6 +187,7 @@ export async function startServer(
     documentsDir: () => app.getPath("documents"),
     devServerUrl: process.env.VITE_DEV_SERVER_URL,
     lootFilter: {
+      documentsDir: devProfileDir && path.join(devProfileDir, "Documents"),
       cacheDir: path.join(app.getPath("userData"), "apt-data", "loot-filter"),
       // Empacotado: o renderer fica ao lado do main (mesma raiz do servidor estático);
       // em dev, a pasta public do renderer no repositório.
