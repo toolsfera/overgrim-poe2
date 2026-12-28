@@ -54,7 +54,10 @@
                 group.kind === "boss" ? t("lore.bosses") : t("lore.characters")
               }}
             </h4>
-            <ul class="ext-lore__cards">
+            <ul
+              class="ext-lore__cards"
+              :class="{ 'ext-lore__cards--full': full }"
+            >
               <li
                 v-for="c in group.list"
                 :key="c.id"
@@ -113,7 +116,10 @@
 
           <section v-if="act.places.length">
             <h4 class="ext-lore__group">{{ t("lore.places") }}</h4>
-            <ul class="ext-lore__cards">
+            <ul
+              class="ext-lore__cards ext-lore__cards--places"
+              :class="{ 'ext-lore__cards--full': full }"
+            >
               <li
                 v-for="place in act.places"
                 :key="place.area"
@@ -482,9 +488,6 @@ export default defineComponent({
 .ext-lore__depth {
   margin-left: auto;
 }
-.ext-lore__place {
-  display: block;
-}
 .ext-lore__spoilers {
   margin-top: var(--ext-space-4);
 }
@@ -518,19 +521,28 @@ export default defineComponent({
   color: var(--ext-gold);
   font: normal var(--ext-text-box) var(--ext-font-display);
 }
-/* Personagens de um lado, chefes do outro, quando a aba tem largura. */
+/* Personagens, chefes e lugares em faixas horizontais de largura inteira. */
 .ext-lore__groups {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 44rem), 1fr));
-  gap: 0 var(--ext-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ext-space-2);
 }
 .ext-lore__cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
   gap: var(--ext-space-2);
   margin: 0;
   padding: 0;
   list-style: none;
+}
+.ext-lore__cards--full {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+}
+.ext-lore__cards--places {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+}
+.ext-lore__cards--places.ext-lore__cards--full {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
 }
 .ext-lore__card {
   position: relative;
@@ -541,13 +553,23 @@ export default defineComponent({
   border-radius: var(--ext-radius);
   background: var(--ext-well);
 }
+.ext-lore__place {
+  flex-direction: column;
+  gap: var(--ext-space-1);
+}
+.ext-lore__place .ext-lore__name-row {
+  padding-right: 0;
+}
+.ext-lore__place :deep(.ext-lore-text) {
+  margin-top: 0;
+}
 .ext-lore__card--here {
   border-color: var(--ext-gold);
   background: var(--ext-hover);
 }
 .ext-lore__portrait {
   flex: none;
-  width: 7.5rem;
+  width: 6rem;
 }
 .ext-lore__body {
   flex: 1;

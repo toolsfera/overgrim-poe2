@@ -2206,6 +2206,8 @@ export const pt: ExtMessages = {
     no_build:
       "Carregue sua build no Verificador de build para saber se melhorou.",
     unchanged: "{n} mod igual | {n} mods iguais",
+    no_changes: "Nada mudou nos mods nem nos valores desta peça.",
+    no_changes_corrupted: "Só corrompeu — nada mudou nos mods nem nos encaixes.",
     timeline: "Passos",
     start: "Começo",
     current: "Agora",

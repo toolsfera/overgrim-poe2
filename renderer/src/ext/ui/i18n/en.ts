@@ -2202,6 +2202,8 @@ export const en = {
     },
     no_build: "Load your build in the Build checker to know if it got better.",
     unchanged: "{n} mod unchanged | {n} mods unchanged",
+    no_changes: "No mods or values changed on this item.",
+    no_changes_corrupted: "Corrupted only — no mods or sockets changed.",
     timeline: "Steps",
     start: "Start",
     current: "Now",

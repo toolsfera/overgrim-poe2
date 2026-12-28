@@ -87,7 +87,7 @@
           />
         </div>
 
-        <table class="ext-craftlog__table">
+        <table v-if="changes.length" class="ext-craftlog__table">
           <thead>
             <tr>
               <th>{{ t("craft_log.before") }}</th>
@@ -128,6 +128,14 @@
             </tr>
           </tbody>
         </table>
+        <ExtNote
+          v-else
+          :text="
+            diff.corrupted
+              ? t('craft_log.no_changes_corrupted')
+              : t('craft_log.no_changes')
+          "
+        />
         <ExtFold
           v-if="kept.length"
           class="ext-craftlog__kept"

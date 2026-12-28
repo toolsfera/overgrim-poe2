@@ -28,6 +28,16 @@
       "type": "added",
       "pt": "História expandida: 33 novos personagens e chefes nos Atos 2 a 6, retratos conferidos e resumo rápido dos lugares.",
       "en": "Lore expanded: 33 new characters and bosses across Acts 2-6, verified portraits and quick summaries for places."
+    },
+    {
+      "type": "fixed",
+      "pt": "História organizada em faixas horizontais de largura inteira, com título e descrição empilhados nos lugares.",
+      "en": "Lore arranged in full-width horizontal rows, with stacked title and description on place cards."
+    },
+    {
+      "type": "fixed",
+      "pt": "Antes e depois mostra aviso claro quando nada mudou (inclusive quando só corrompeu) no lugar da tabela vazia.",
+      "en": "Before and after shows a clear note when nothing changed (including corrupted-only) instead of an empty table."
     }
   ]
 }
