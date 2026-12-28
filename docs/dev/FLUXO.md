@@ -38,6 +38,8 @@ spec → branch → pull request → main → (quando o dono decidir) release/X.
 
 ## 2. Branch
 
+Trabalhe sempre direto na pasta principal do repositório, **numa branch só** (a branch em uso, sem abrir branches paralelas sem o dono pedir) e **sem git worktree** (em Temp nem em outra pasta).
+
 Sempre a partir da `main` atualizada. Nada de commit direto na `main`.
 
 | Nome | Para quê |

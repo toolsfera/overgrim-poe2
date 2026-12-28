@@ -63,7 +63,15 @@
               :key="part.title.en"
               class="ext-sheet__part"
             >
-              <h4>{{ say(part.title) }}</h4>
+              <div class="ext-sheet__part-head">
+                <img
+                  v-if="part.item || part.art"
+                  class="ext-sheet__part-art"
+                  :src="part.item ? itemIcon(part.item) : endgameArt(part.art!)"
+                  alt=""
+                />
+                <h4>{{ say(part.title) }}</h4>
+              </div>
               <ul class="ext-sheet__points">
                 <li v-for="(point, i) in part.points" :key="i">
                   <RichText :text="point" />
@@ -104,6 +112,7 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
+import { itemIcon } from "../../adapters/ee2-data/crafting-text";
 import { loadMechanics } from "../../adapters/ext-data/load-crafting-data";
 import { ExtButton, ExtIcon, ExtNote } from "../components";
 import { useOpenWidget } from "../composables/use-open-widget";
@@ -128,7 +137,7 @@ const mechanic = computed(
 );
 const rewards = computed(() =>
   (mechanic.value?.rewards ?? []).map(({ note, items }) => ({
-    note: say(note),
+    note,
     items,
   })),
 );

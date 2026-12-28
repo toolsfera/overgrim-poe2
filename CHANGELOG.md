@@ -7,7 +7,7 @@ All notable changes to Overgrim. The base app changes are in the
 
 - Find the XP bar format at the top of Experience settings or switch it from the widget header.
 - Show Edit only on widgets with an editor.
-- Explain how to pick a runeshape and claim its reward in the Expedition guide.
+- League mechanics: every mechanic now explains its rewards and how to use them, with inline item icons and a full Expedition guide (runeshapes, Verisium Anvil, Sagas, Crests, Fluxes, Starlit Ore and Alloys).
 
 ## 0.1.1
 

@@ -93,7 +93,12 @@ export interface LeagueMechanic {
   rewards: { note: LocalizedText; items: string[] }[];
   /** Passivas do Atlas que rendem mais nela. */
   passives: { name: LocalizedText; effect: LocalizedText }[];
-  more: { title: LocalizedText; points: LocalizedText[] }[];
+  more: {
+    title: LocalizedText;
+    points: LocalizedText[];
+    art?: string;
+    item?: string;
+  }[];
   tablet?: string;
   boss?: string;
 }
@@ -187,6 +192,8 @@ export function parseMechanics(
         more: list(m, "more", at, (x, xAt) => ({
           title: both(x, "title", xAt),
           points: texts(x, "points", xAt),
+          art: optionalString(x, "art", xAt),
+          item: optionalString(x, "item", xAt),
         })),
         tablet: optionalString(m, "tablet", at),
         boss: optionalString(m, "boss", at),

@@ -2,7 +2,10 @@
   <table class="ext-table ext-iprices">
     <tbody v-for="(group, g) in groups" :key="g">
       <tr v-if="group.note" class="ext-table__group">
-        <th colspan="2">{{ group.note }}</th>
+        <th colspan="2">
+          <RichText v-if="typeof group.note === 'object'" :text="group.note" />
+          <template v-else>{{ group.note }}</template>
+        </th>
       </tr>
       <tr v-for="row in group.rows" :key="row.ref">
         <th scope="row">
@@ -40,14 +43,16 @@ import {
   priceByName,
   uniqueCatalog,
 } from "../../adapters/ee2-data/known-uniques";
+import type { LocalizedText } from "../../core/waystone/types";
 import { ExtSlot } from "../components";
+import RichText from "./RichText.vue";
 import PriceCell from "../trade/PriceCell.vue";
 
 /** Itens com ícone, nome nos dois idiomas e o preço na última coluna. */
 const props = withDefaults(
   defineProps<{
     lists: ReadonlyArray<{
-      note?: string;
+      note?: string | LocalizedText;
       items: ReadonlyArray<string | { item: string; count: number }>;
     }>;
     kind?: "item" | "unique";

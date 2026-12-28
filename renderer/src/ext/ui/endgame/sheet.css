@@ -61,6 +61,17 @@
   display: grid;
   gap: var(--ext-space-2);
 }
+.ext-sheet__part-head {
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-2);
+}
+.ext-sheet__part-art {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  object-fit: contain;
+}
 .ext-sheet h4 {
   color: var(--ext-gold);
   font: normal var(--ext-text-box) var(--ext-font-display);

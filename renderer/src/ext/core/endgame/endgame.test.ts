@@ -35,6 +35,7 @@ describe("dados do fim de jogo", () => {
       ...endgame.tips.flatMap((t) => t.item ?? []),
       ...mechanics.flatMap((m) => [
         ...m.rewards.flatMap((r) => r.items),
+        ...m.more.flatMap((x) => x.item ?? []),
         ...(m.tablet ? [m.tablet] : []),
       ]),
       ...[...raw.matchAll(/\[\[([^\]]+)\]\]/g)].map(([, name]) => name),
@@ -60,6 +61,7 @@ describe("dados do fim de jogo", () => {
       ...endgame.objectives.map((o) => o.art),
       ...bosses,
       ...kinds,
+      ...mechanics.flatMap((m) => m.more.flatMap((x) => x.art ?? [])),
       ...endgame.tips.flatMap((t) => t.art ?? []),
     ];
     expect(

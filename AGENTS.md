@@ -2,6 +2,7 @@
 
 - **Antes de qualquer mudança:** leia `docs/dev/FLUXO.md`. Spec, branch, pull request, versão e capturas do site seguem
   esse caminho. Nada de commit direto na `main`, e entrar na `main` não lança versão.
+- **Sempre numa branch só, sem git worktree:** trabalhe direto na pasta principal do repositório e continue na mesma branch em uso até o dono pedir outra. Nunca crie worktrees em Temp nem em outra pasta, nem abra branches paralelas sem pedido explícito.
 - **Lançar uma versão:** só a pedido do dono, com `.claude/skills/lancar-versao/SKILL.md`.
 - **Saiu patch do jogo:** siga `.claude/skills/atualizar-patch/ROTEIRO.md`.
 - **Como o código é dividido:** `docs/dev/ARCHITECTURE.md`. O nosso fica em `renderer/src/ext`, `main/src/ext`

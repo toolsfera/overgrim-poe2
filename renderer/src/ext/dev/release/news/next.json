@@ -1,7 +1,7 @@
 {
   "title": {
-    "pt": "Ajustes no Overgrim",
-    "en": "Overgrim improvements"
+    "pt": "Ajustes no Overgrim e guia de mecânicas",
+    "en": "Overgrim fixes and League Mechanics guide"
   },
   "changes": [
     {
@@ -15,9 +15,9 @@
       "en": "Edit only appears on widgets with an editor."
     },
     {
-      "type": "fixed",
-      "pt": "O guia de Expedição explica como escolher uma forma rúnica e resgatar o prêmio.",
-      "en": "The Expedition guide explains how to choose a runeshape and claim its reward."
+      "type": "changed",
+      "pt": "Mecânicas da liga explicam todas as recompensas, como usar cada uma e formas rúnicas na Expedição, com ícones nos textos.",
+      "en": "League Mechanics explains all rewards, how to use each one and Expedition runeshapes, with inline item icons."
     }
   ]
 }
