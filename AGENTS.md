@@ -7,7 +7,7 @@
 - **Saiu patch do jogo:** siga `.claude/skills/atualizar-patch/ROTEIRO.md`.
 - **Como o código é dividido:** `docs/dev/ARCHITECTURE.md`. O nosso fica em `renderer/src/ext`, `main/src/ext`
   e `ipc/ext`; arquivo do Exiled Exchange 2 só ganha gancho marcado com `[ext]`.
-- **Tela nova:** `docs/dev/DESIGN.md`.
+- **Tela nova:** `docs/dev/DESIGN.md`. Todo estado vazio ou sem resultados usa `<ExtEmptyState>` (relíquia contextual em `public/images/ext/empty/`, frase de clima, orientação e CTA; memes só ocasionalmente) e barras horizontais usam altura uniforme via `--ext-control` ou `--ext-control-sm`.
 - **`.specs/` e `docs/` são locais**, fora do git, com exceção de `docs/dev`. Nunca as adicione a um commit nem
   ligue um arquivo público a elas.
 - **Testar com o app no Windows:** rode `npm run dev` na raiz para usar uma cópia do perfil instalado.

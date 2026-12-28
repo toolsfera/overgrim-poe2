@@ -341,16 +341,23 @@ watch(
   gap: var(--ext-space-1);
 }
 .ext-decisor__view {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   gap: var(--ext-space-1);
-  padding: var(--ext-pad-chip);
+  height: var(--ext-control);
+  min-height: var(--ext-control);
+  padding: 0 var(--ext-control-pad);
   border: 1px solid var(--ext-line);
   border-radius: var(--ext-radius);
   background: var(--ext-panel-raised);
   color: var(--ext-muted);
-  font-size: 0.8125rem;
+  font-size: var(--ext-control-sm-text);
   white-space: nowrap;
+}
+.ext-decisor__section :deep(.ext-button) {
+  height: var(--ext-control);
+  min-height: var(--ext-control);
 }
 .ext-decisor__view:hover {
   border-color: var(--ext-bronze);

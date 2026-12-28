@@ -42,6 +42,7 @@
 
       <ExtEmptyState
         v-if="!rows.length"
+        scene="gems"
         :headline="t('empty_state.search_headline')"
         :title="t('guides.no_results', [query.trim()])"
         :description="t('empty_state.search_description')"

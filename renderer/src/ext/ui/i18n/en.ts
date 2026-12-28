@@ -2081,6 +2081,13 @@ export const en = {
     gear_unique: "{slot}: unique",
     open_checker_hint: "Open Build checker",
     close: "Close",
+    gems_pop_title: "Stage {min}–{max} gems",
+    priorities_pop_title: "Build priorities",
+    priorities_defences: "Defences below target",
+    priorities_gear: "Gear to upgrade",
+    action_add: "Add",
+    action_remove: "Remove",
+    action_support: "Socket",
     gear_tag: {
       empty: "empty",
       old: "upgrade",

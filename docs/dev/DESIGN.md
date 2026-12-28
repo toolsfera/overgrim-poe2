@@ -70,6 +70,17 @@ O botão principal tem a altura do nível 2, com 1rem dos lados e letra de 1rem.
   traz "Desfazer" por 5 segundos. Numa lista que se mexe, a linha espera no lugar (`gem-swaps-store.ts`).
 - **Ficha de um assunto** (chefe, mecânica): `endgame/sheet.css`, com `StepList` de um lado e `ItemPrices` do outro.
   O próximo passo de uma lista leva o fundo âmbar; só um por tela.
+- **Estado vazio ou sem resultados:** `<ExtEmptyState scene="..." :headline="..." :title="..." :description="...">`
+  com CTAs no slot padrão (`components/ExtEmptyState.vue`). Usa pintura de relíquia sombria em
+  `public/images/ext/empty/vazio-*.webp` com máscara radial (sem caixa tracejada); novos domínios devem gerar uma
+  relíquia própria no mesmo estilo de óleo sombrio sobre pedra molhada. Os memes (`scene="meme"`) entram só de vez em
+  quando, nunca como padrão de toda lista vazia.
+- **Altura uniforme na mesma barra:** controles, pílulas, chips e botões na mesma faixa horizontal dividem o mesmo
+  token oficial de altura (`--ext-control` ou `--ext-control-sm`) — nunca misture alturas soltas nem deixe
+  `variant="primary"` mais alto que os irmãos numa faixa.
+- **Detalhes por grupo e gemas agrupadas:** numa faixa de resumo, o clique em cada grupo abre o popover daquele
+  grupo logo abaixo dele (com fundo escurecido), e listas de gemas agrupam suportes sob a habilidade mãe seguindo
+  `GemStepsList.vue` / `GemView.vue`.
 - **Urgência (Verificador):** a cor cobre o cartão. Vermelho em no máximo três peças (`urgentSlots`) e nas
   defesas longe do alvo, barra âmbar no resto a trocar, e o que está bom recua com `--ext-dim`. "Buscar no
   mercado" é um botão comum, na linha do título.
@@ -95,6 +106,7 @@ Toda tela nova ou rearranjo de overlay deve ser revisado ao menos em `1920×1080
 - Janelas de preço, widgets por cima do jogo, menu, gemas, skins e Filtro de loot são referência de
   gosto. Podem mudar, desde que a essência e os detalhes fiquem.
 - Caixa ou faixa em vez de linha separando. Sem barra colorida na lateral de caixa.
+- Toda tela nova ou lista vazia/sem resultados usa `<ExtEmptyState>` com relíquia contextual (`public/images/ext/empty/`), frase de clima, título, orientação curta e CTA; não deixe um `<p>` solto.
 - Cor só quando muda uma decisão. O que está em dia fica neutro.
 
 `ui/design.test.ts` falha quando uma tela foge disso.

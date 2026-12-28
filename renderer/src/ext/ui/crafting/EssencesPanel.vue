@@ -22,6 +22,7 @@
 
     <ExtEmptyState
       v-if="allRows.length && !rows.length"
+      scene="craft"
       :headline="t('empty_state.search_headline')"
       :title="t('guides.no_results', [query.trim()])"
       :description="t('empty_state.search_description')"

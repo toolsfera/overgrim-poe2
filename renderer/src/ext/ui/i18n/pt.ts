@@ -2088,6 +2088,13 @@ export const pt: ExtMessages = {
     gear_unique: "{slot}: única",
     open_checker_hint: "Abrir Verificador de build",
     close: "Fechar",
+    gems_pop_title: "Gemas da etapa {min}–{max}",
+    priorities_pop_title: "Prioridades da build",
+    priorities_defences: "Defesas abaixo do alvo",
+    priorities_gear: "Equipamento para trocar",
+    action_add: "Coloque",
+    action_remove: "Tire",
+    action_support: "Coloque",
     gear_tag: {
       empty: "vazio",
       old: "trocar",

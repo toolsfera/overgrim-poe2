@@ -50,6 +50,7 @@
     <ExtEmptyState
       v-else-if="!creating"
       compact
+      scene="stash"
       :headline="t('empty_state.stash_headline')"
       :title="t('empty_state.stash_title')"
       :description="t('empty_state.stash_description')"

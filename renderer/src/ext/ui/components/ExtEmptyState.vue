@@ -6,10 +6,13 @@
   >
     <img
       class="ext-empty__art"
+      :class="
+        scene === 'meme' ? 'ext-empty__art--meme' : 'ext-empty__art--relic'
+      "
       :src="artUrl"
       alt=""
-      width="256"
-      height="256"
+      :width="scene === 'meme' ? 256 : 960"
+      :height="scene === 'meme' ? 256 : 400"
       decoding="async"
     />
     <div class="ext-empty__text">
@@ -26,6 +29,30 @@
 </template>
 
 <script lang="ts">
+export type EmptyScene =
+  | "stash"
+  | "price"
+  | "search"
+  | "craft"
+  | "gems"
+  | "uniques"
+  | "highlights"
+  | "session"
+  | "scroll"
+  | "meme";
+
+const RELIC_BY_SCENE: Record<Exclude<EmptyScene, "meme">, string> = {
+  stash: "/images/ext/empty/vazio-bau.webp",
+  price: "/images/ext/empty/vazio-balanca.webp",
+  search: "/images/ext/empty/vazio-lanterna.webp",
+  craft: "/images/ext/empty/vazio-martelo.webp",
+  gems: "/images/ext/empty/vazio-gema.webp",
+  uniques: "/images/ext/empty/vazio-coroa.webp",
+  highlights: "/images/ext/empty/vazio-espada.webp",
+  session: "/images/ext/empty/vazio-botas.webp",
+  scroll: "/images/ext/empty/vazio-pergaminho.webp",
+};
+
 export default { name: "ExtEmptyState" };
 </script>
 
@@ -35,16 +62,24 @@ import { skinMemeUrl } from "../../core/skins/skins";
 import { useExtI18n } from "../i18n";
 import { activeSkinId } from "../theme/use-skin";
 
-/** Estado vazio ou sem resultados, no mesmo clima do painel do site, com arte da skin ativa. */
-defineProps<{
-  headline?: string;
-  title: string;
-  description?: string;
-  compact?: boolean;
-}>();
+/** Estado vazio ou sem resultados no clima do painel do site: relíquia com máscara radial + frase + CTA. */
+const props = withDefaults(
+  defineProps<{
+    scene?: EmptyScene;
+    headline?: string;
+    title: string;
+    description?: string;
+    compact?: boolean;
+  }>(),
+  { scene: "scroll" },
+);
 
 const { t } = useExtI18n();
-const artUrl = computed(() => skinMemeUrl(activeSkinId.value, "empty"));
+const artUrl = computed(() =>
+  props.scene === "meme"
+    ? skinMemeUrl(activeSkinId.value, "empty")
+    : RELIC_BY_SCENE[props.scene],
+);
 </script>
 
 <style scoped>
@@ -54,25 +89,40 @@ const artUrl = computed(() => skinMemeUrl(activeSkinId.value, "empty"));
   align-items: center;
   justify-content: center;
   gap: var(--ext-space-3);
-  padding: var(--ext-space-5) var(--ext-space-4);
-  border: 1px dashed var(--ext-line);
-  border-radius: var(--ext-radius);
-  background: color-mix(in srgb, var(--ext-well) 70%, transparent);
+  padding: 0 var(--ext-space-4) var(--ext-space-4);
+  overflow: clip;
+  border: 0;
+  background: transparent;
   text-align: center;
 }
 .ext-empty--compact {
   gap: var(--ext-space-2);
-  padding: var(--ext-space-4) var(--ext-space-3);
+  padding: 0 var(--ext-space-3) var(--ext-space-3);
 }
 .ext-empty__art {
-  width: 7.5rem;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 8px 18px rgb(0 0 0 / 0.55));
   pointer-events: none;
   user-select: none;
 }
-.ext-empty--compact .ext-empty__art {
+.ext-empty__art--relic {
+  width: min(100%, 24rem);
+  margin-block-end: -0.75rem;
+  mask-image: radial-gradient(
+    ellipse 60% 62% at 50% 50%,
+    black 35%,
+    transparent 98%
+  );
+}
+.ext-empty--compact .ext-empty__art--relic {
+  width: min(100%, 18rem);
+  margin-block-end: -0.5rem;
+}
+.ext-empty__art--meme {
+  width: 7.5rem;
+  filter: drop-shadow(0 8px 18px rgb(0 0 0 / 0.55));
+}
+.ext-empty--compact .ext-empty__art--meme {
   width: 5.5rem;
 }
 .ext-empty__text {
@@ -84,10 +134,10 @@ const artUrl = computed(() => skinMemeUrl(activeSkinId.value, "empty"));
 .ext-empty__headline {
   margin: 0;
   color: var(--ext-gold);
-  font: normal var(--ext-text-box) / 1.2 var(--ext-font-display);
+  font: normal 1.35rem / 1.1 var(--ext-font-display);
 }
 .ext-empty--compact .ext-empty__headline {
-  font-size: var(--ext-nav-text);
+  font-size: var(--ext-text-box);
 }
 .ext-empty__title {
   margin: 0;

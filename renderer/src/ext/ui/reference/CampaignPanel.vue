@@ -29,6 +29,7 @@
 
       <ExtEmptyState
         v-if="!acts.length"
+        scene="search"
         :headline="t('empty_state.search_headline')"
         :title="t('guides.no_results', [query.trim()])"
         :description="t('empty_state.search_description')"

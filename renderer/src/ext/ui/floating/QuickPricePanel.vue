@@ -42,6 +42,7 @@
       <li v-if="!foundRows.length">
         <ExtEmptyState
           compact
+          scene="search"
           :headline="t('empty_state.search_headline')"
           :title="t('guides.no_results', [query.trim()])"
           :description="t('empty_state.search_description')"
@@ -91,6 +92,7 @@
     <ExtEmptyState
       v-else-if="active"
       compact
+      scene="price"
       :headline="t('empty_state.price_headline')"
       :title="t('empty_state.price_title')"
       :description="t('empty_state.price_description')"

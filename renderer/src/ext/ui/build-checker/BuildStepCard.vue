@@ -19,21 +19,25 @@
 
           <section
             v-if="previewChanges.length || currentRespec"
+            ref="gemsGroupEl"
             class="ext-step__group"
           >
             <span class="ext-step__group-label">{{
               t("build_step.gems_label")
             }}</span>
             <div class="ext-step__pills">
-              <span
+              <button
                 v-for="change in previewChanges"
                 :key="change.id"
-                class="ext-step__pill"
+                type="button"
+                class="ext-chip ext-step__pill"
+                :data-open="openGroup === 'gems' || undefined"
                 :title="
                   change.kind === 'support'
                     ? supportNote(change)
                     : localGemName(gemToCut(change.gem))
                 "
+                @click="toggleGroup('gems')"
               >
                 <img
                   v-if="icon(change.gem, change.kind === 'support')"
@@ -41,24 +45,32 @@
                   alt=""
                 />
                 <span>{{ localGemName(gemToCut(change.gem)) }}</span>
-              </span>
+              </button>
               <button
                 v-if="extraCount > 0"
                 type="button"
                 class="ext-chip ext-step__more-btn"
+                :data-open="openGroup === 'gems' || undefined"
                 :title="t('build_step.details')"
-                @click="expanded = !expanded"
+                @click="toggleGroup('gems')"
               >
                 +{{ extraCount }}
               </button>
-              <span v-if="currentRespec && currentStep" class="ext-step__pill">
+              <button
+                v-if="currentRespec && currentStep"
+                type="button"
+                class="ext-chip ext-step__pill"
+                :data-open="openGroup === 'gems' || undefined"
+                @click="toggleGroup('gems')"
+              >
                 {{ t("build_step.respec_short", { level: respecLevel }) }}
-              </span>
+              </button>
             </div>
           </section>
 
           <section
             v-if="buildPriorities.length"
+            ref="prioGroupEl"
             class="ext-step__group ext-step__group--sep"
           >
             <span class="ext-step__group-label">{{
@@ -71,8 +83,9 @@
                 type="button"
                 class="ext-chip ext-step__prio"
                 :data-tone="item.tone"
-                :title="t('build_step.open_checker_hint')"
-                @click="openChecker"
+                :data-open="openGroup === 'priorities' || undefined"
+                :title="t('build_step.priorities_pop_title')"
+                @click="toggleGroup('priorities')"
               >
                 <img
                   v-if="item.image"
@@ -94,9 +107,9 @@
           <div class="ext-step__compact-actions">
             <ExtButton
               small
-              :aria-expanded="expanded"
+              :aria-expanded="openGroup === 'all'"
               :label="t('build_step.details')"
-              @click="expanded = !expanded"
+              @click="toggleGroup('all')"
             />
             <ExtButton
               small
@@ -130,100 +143,150 @@
         </div>
       </ExtFrame>
 
-      <div v-if="expanded" class="ext-step__pop">
+      <div v-if="openGroup" class="ext-step__pop" :style="popStyle">
         <div class="ext-step__pop-inner">
           <header class="ext-step__pop-head">
-            <h3>
-              {{
-                currentStep
-                  ? t("build_step.title", range)
-                  : t("build_step.respec.title", { level: respecLevel })
-              }}
-            </h3>
+            <h3>{{ popTitle }}</h3>
             <ExtButton
               small
               icon-only
               variant="ghost"
               icon="close"
               :label="t('build_step.close')"
-              @click="expanded = false"
+              @click="openGroup = null"
             />
           </header>
-          <p class="ext-step__pop-note">
-            {{
-              t(currentStep ? "build_step.level" : "build_step.respec.level", {
-                level: stepLevel,
-              })
-            }}
-          </p>
-          <p v-if="currentStep?.stale" class="ext-step__pop-note">
-            {{ t("build_step.stale") }}
-          </p>
-          <p v-if="pobFailed" class="ext-step__pop-note">
-            {{ t("build_step.pob_failed") }}
-          </p>
-          <RespecNodes
-            v-if="currentRespec"
-            :respec="currentRespec"
-            :titled="!!currentStep"
-            :all="open"
-            :source="respecSource"
-          />
-          <section v-if="main.length" class="ext-step__part">
-            <h4>{{ t("build_step.skills") }}</h4>
-            <ul class="ext-step__list">
-              <li v-for="change in main" :key="change.id">
-                <ExtIcon
-                  :name="change.kind === 'add' ? 'plus' : 'minus'"
-                  :data-kind="change.kind === 'add' ? 'add' : 'remove'"
-                />
-                <img
-                  v-if="icon(change.gem, false)"
-                  :src="icon(change.gem, false)"
-                  alt=""
-                />
-                <span class="ext-step__name"
-                  >{{ localGemName(gemToCut(change.gem)) }}
-                  <small v-if="englishGemName(gemToCut(change.gem))">{{
-                    englishGemName(gemToCut(change.gem))
-                  }}</small></span
-                >
-                <SkipButton @click="skipChange(change.id)" />
-              </li>
-            </ul>
-          </section>
-          <section
-            v-if="supports.length"
-            class="ext-step__part ext-step__part--supports"
-          >
-            <h4>
+
+          <template v-if="openGroup === 'gems' || openGroup === 'all'">
+            <p class="ext-step__pop-note">
               {{
                 t(
-                  "build_step.supports",
-                  { n: supports.length },
-                  supports.length,
+                  currentStep ? "build_step.level" : "build_step.respec.level",
+                  { level: stepLevel },
                 )
               }}
-            </h4>
-            <ul class="ext-step__list">
-              <li v-for="change in supports" :key="change.id">
-                <img
-                  v-if="icon(change.gem, true)"
-                  :src="icon(change.gem, true)"
-                  alt=""
-                />
-                <span class="ext-step__name"
-                  >{{ localGemName(gemToCut(change.gem)) }}
-                  <small>{{ supportNote(change) }}</small></span
+            </p>
+            <p v-if="currentStep?.stale" class="ext-step__pop-note">
+              {{ t("build_step.stale") }}
+            </p>
+            <p v-if="pobFailed" class="ext-step__pop-note">
+              {{ t("build_step.pob_failed") }}
+            </p>
+            <RespecNodes
+              v-if="currentRespec"
+              :respec="currentRespec"
+              :titled="!!currentStep"
+              :all="open"
+              :source="respecSource"
+            />
+            <ol v-if="skillGroups.length" class="ext-step__gem-groups">
+              <li v-for="(group, index) in skillGroups" :key="group.key">
+                <header class="ext-step__skill-head">
+                  <b>{{ index + 1 }}</b>
+                  <img
+                    v-if="icon(group.skill, false)"
+                    :src="icon(group.skill, false)"
+                    alt=""
+                  />
+                  <span class="ext-step__skill-title">
+                    {{ localGemName(gemToCut(group.skill)) }}
+                    <small v-if="englishGemName(gemToCut(group.skill))">{{
+                      englishGemName(gemToCut(group.skill))
+                    }}</small>
+                  </span>
+                  <span
+                    v-if="group.skillChange"
+                    class="ext-step__do"
+                    :data-kind="group.skillChange.kind"
+                    >{{
+                      t(
+                        group.skillChange.kind === "add"
+                          ? "build_step.action_add"
+                          : "build_step.action_remove",
+                      )
+                    }}</span
+                  >
+                  <SkipButton
+                    v-if="group.skillChange"
+                    @click="skipChange(group.skillChange.id)"
+                  />
+                </header>
+                <ul
+                  v-if="group.supports.length"
+                  class="ext-list ext-step__skill-supports"
                 >
-                <SkipButton @click="skipChange(change.id)" />
+                  <li v-for="change in group.supports" :key="change.id">
+                    <span class="ext-step__do">{{
+                      t("build_step.action_support")
+                    }}</span>
+                    <img
+                      v-if="icon(change.gem, true)"
+                      :src="icon(change.gem, true)"
+                      alt=""
+                    />
+                    <span class="ext-step__name">
+                      {{ localGemName(gemToCut(change.gem)) }}
+                      <small v-if="englishGemName(gemToCut(change.gem))">{{
+                        englishGemName(gemToCut(change.gem))
+                      }}</small>
+                    </span>
+                    <SkipButton @click="skipChange(change.id)" />
+                  </li>
+                </ul>
               </li>
-            </ul>
-          </section>
+            </ol>
+          </template>
+
+          <template v-if="openGroup === 'priorities' || openGroup === 'all'">
+            <section
+              v-if="failingDefenceRows.length && selectedBuild"
+              class="ext-step__pop-section"
+              :class="{ 'ext-step__pop-section--sep': openGroup === 'all' }"
+            >
+              <h4>{{ t("build_step.priorities_defences") }}</h4>
+              <DefenceTiles
+                :rows="failingDefenceRows"
+                :level="selectedBuild.character.level"
+              />
+            </section>
+            <section v-if="urgentGearRows.length" class="ext-step__pop-section">
+              <h4>{{ t("build_step.priorities_gear") }}</h4>
+              <ul class="ext-list ext-step__gear-list">
+                <li
+                  v-for="gear in urgentGearRows"
+                  :key="gear.id"
+                  class="ext-step__gear-row"
+                  :data-tone="gear.tone"
+                >
+                  <ExtSlot
+                    size="2.25rem"
+                    :image="gear.image"
+                    :icon="gear.icon"
+                  />
+                  <span class="ext-step__name">
+                    {{ gear.slotName }}
+                    <small v-if="gear.itemName">{{ gear.itemName }}</small>
+                  </span>
+                  <span class="ext-step__gear-tag" :data-tone="gear.tone">{{
+                    gear.tag
+                  }}</span>
+                </li>
+              </ul>
+            </section>
+            <div v-if="openGroup === 'priorities'" class="ext-step__pop-foot">
+              <ExtButton
+                small
+                variant="primary"
+                icon="external"
+                :label="t('build_step.open_checker_hint')"
+                @click="openCheckerAndClose"
+              />
+            </div>
+          </template>
         </div>
       </div>
-      <Teleport v-if="expanded" to="#overlay-window">
-        <div class="ext-step-shade" @click="expanded = false" />
+      <Teleport v-if="openGroup" to="#overlay-window">
+        <div class="ext-step-shade" @click="openGroup = null" />
       </Teleport>
     </template>
 
@@ -287,54 +350,62 @@
           :source="respecSource"
         />
 
-        <section v-if="main.length" class="ext-step__part">
-          <h4>{{ t("build_step.skills") }}</h4>
-          <ul class="ext-step__list">
-            <li v-for="change in main" :key="change.id">
-              <ExtIcon
-                :name="change.kind === 'add' ? 'plus' : 'minus'"
-                :data-kind="change.kind === 'add' ? 'add' : 'remove'"
-              />
+        <ol v-if="skillGroups.length" class="ext-step__gem-groups">
+          <li v-for="(group, index) in skillGroups" :key="group.key">
+            <header class="ext-step__skill-head">
+              <b>{{ index + 1 }}</b>
               <img
-                v-if="icon(change.gem, false)"
-                :src="icon(change.gem, false)"
+                v-if="icon(group.skill, false)"
+                :src="icon(group.skill, false)"
                 alt=""
               />
-              <span class="ext-step__name"
-                >{{ localGemName(gemToCut(change.gem)) }}
-                <small v-if="englishGemName(gemToCut(change.gem))">{{
-                  englishGemName(gemToCut(change.gem))
-                }}</small></span
+              <span class="ext-step__skill-title">
+                {{ localGemName(gemToCut(group.skill)) }}
+                <small v-if="englishGemName(gemToCut(group.skill))">{{
+                  englishGemName(gemToCut(group.skill))
+                }}</small>
+              </span>
+              <span
+                v-if="group.skillChange"
+                class="ext-step__do"
+                :data-kind="group.skillChange.kind"
+                >{{
+                  t(
+                    group.skillChange.kind === "add"
+                      ? "build_step.action_add"
+                      : "build_step.action_remove",
+                  )
+                }}</span
               >
-              <SkipButton v-if="open" @click="skipChange(change.id)" />
-            </li>
-          </ul>
-        </section>
-
-        <section
-          v-if="supports.length"
-          class="ext-step__part ext-step__part--supports"
-        >
-          <h4>
-            {{
-              t("build_step.supports", { n: supports.length }, supports.length)
-            }}
-          </h4>
-          <ul class="ext-step__list">
-            <li v-for="change in supports" :key="change.id">
-              <img
-                v-if="icon(change.gem, true)"
-                :src="icon(change.gem, true)"
-                alt=""
+              <SkipButton
+                v-if="open && group.skillChange"
+                @click="skipChange(group.skillChange.id)"
               />
-              <span class="ext-step__name"
-                >{{ localGemName(gemToCut(change.gem)) }}
-                <small>{{ supportNote(change) }}</small></span
-              >
-              <SkipButton v-if="open" @click="skipChange(change.id)" />
-            </li>
-          </ul>
-        </section>
+            </header>
+            <ul
+              v-if="group.supports.length"
+              class="ext-list ext-step__skill-supports"
+            >
+              <li v-for="change in group.supports" :key="change.id">
+                <span class="ext-step__do">{{
+                  t("build_step.action_support")
+                }}</span>
+                <img
+                  v-if="icon(change.gem, true)"
+                  :src="icon(change.gem, true)"
+                  alt=""
+                />
+                <span class="ext-step__name">
+                  {{ localGemName(gemToCut(change.gem)) }}
+                  <small v-if="englishGemName(gemToCut(change.gem))">{{
+                    englishGemName(gemToCut(change.gem))
+                  }}</small>
+                </span>
+                <SkipButton v-if="open" @click="skipChange(change.id)" />
+              </li>
+            </ul>
+          </li>
+        </ol>
       </div>
     </ExtFrame>
   </aside>
@@ -373,7 +444,7 @@ import { gemToCut } from "../../core/reference/gems";
 import { pobApp } from "../../adapters/host/build-files-client";
 import { SNOOZE_HOURS } from "../../core/build-plan/stage-notice";
 import type { StepChange } from "../../core/build-plan/stage-step";
-import { ExtButton, ExtFrame, ExtIcon } from "../components";
+import { ExtButton, ExtFrame, ExtIcon, ExtSlot } from "../components";
 import type { IconName } from "../icons/icons";
 import { useDialog } from "../composables/use-dialog";
 import { useLeaveOverlay } from "../composables/use-leave-overlay";
@@ -383,6 +454,7 @@ import { overlayOpenedByHotkey, stripBox } from "../dock/dock-store";
 import { stepChipOpen } from "../dock/side-store";
 import { useMenuStrip } from "../dock/use-menu-strip";
 import { useExtI18n } from "../i18n";
+import DefenceTiles from "./DefenceTiles.vue";
 import RespecNodes from "./RespecNodes.vue";
 import { selectedBuild } from "./selected-build";
 import {
@@ -410,7 +482,8 @@ const { t } = useExtI18n();
 const openWidget = useOpenWidget();
 watchBuildSteps();
 
-function openChecker() {
+function openCheckerAndClose() {
+  openGroup.value = null;
   openWidget?.("ext-build-checker");
 }
 
@@ -429,7 +502,56 @@ watch([busy, open], ([isBusy, isOpen]) => {
 
 const v3Active = computed(() => getAddonSettings(AppConfig()).layout.dock);
 const compactRow = computed(() => v3Active.value && open.value);
-const expanded = ref(false);
+type StepPopoverGroup = "gems" | "priorities" | "all";
+const openGroup = ref<StepPopoverGroup | null>(null);
+const gemsGroupEl = ref<HTMLElement | null>(null);
+const prioGroupEl = ref<HTMLElement | null>(null);
+const popLeft = ref<number | null>(null);
+
+function toggleGroup(group: StepPopoverGroup) {
+  if (openGroup.value === group) {
+    openGroup.value = null;
+    return;
+  }
+  openGroup.value = group;
+  if (group === "all") {
+    popLeft.value = null;
+    return;
+  }
+  const hostRect = aside.value?.getBoundingClientRect();
+  const groupRect = (
+    group === "gems" ? gemsGroupEl.value : prioGroupEl.value
+  )?.getBoundingClientRect();
+  if (!hostRect || !groupRect) {
+    popLeft.value = 0;
+    return;
+  }
+  const popWidth = Math.min(720, window.innerWidth - 2 * edgePadding());
+  const rawLeft = groupRect.left - hostRect.left;
+  const maxLeft = Math.max(0, hostRect.width - popWidth);
+  popLeft.value = Math.max(0, Math.min(Math.round(rawLeft), maxLeft));
+}
+
+const popStyle = computed(() => {
+  if (openGroup.value === "all" || popLeft.value === null) {
+    return { right: "0px", left: "auto" };
+  }
+  return { left: `${popLeft.value}px`, right: "auto" };
+});
+
+const popTitle = computed(() => {
+  if (openGroup.value === "gems") {
+    return currentStep.value
+      ? t("build_step.gems_pop_title", range.value)
+      : t("build_step.respec.title", { level: respecLevel.value });
+  }
+  if (openGroup.value === "priorities") {
+    return t("build_step.priorities_pop_title");
+  }
+  return currentStep.value
+    ? t("build_step.title", range.value)
+    : t("build_step.respec.title", { level: respecLevel.value });
+});
 
 const screenSize = ref({
   width: window.innerWidth,
@@ -462,12 +584,12 @@ onMounted(() => {
 const layoutSpec = computed(() => overlayLayoutFor(screenSize.value));
 useLeaveOverlay(() => {
   stepChipOpen.value = false;
-  expanded.value = false;
+  openGroup.value = null;
 });
 useDialog(
-  () => stepChipOpen.value || expanded.value,
+  () => stepChipOpen.value || openGroup.value !== null,
   () => {
-    if (expanded.value) expanded.value = false;
+    if (openGroup.value !== null) openGroup.value = null;
     else stepChipOpen.value = false;
   },
 );
@@ -483,7 +605,7 @@ const visible = computed(() => {
 });
 
 watch(visible, (vis) => {
-  if (!vis) expanded.value = false;
+  if (!vis) openGroup.value = null;
   else nextTick(measureMenu).catch(() => undefined);
 });
 
@@ -572,14 +694,90 @@ const range = computed(() => ({
   max: currentStep.value?.max ?? 0,
 }));
 const changes = computed(() => currentStep.value?.changes ?? []);
-const main = computed(() => changes.value.filter((c) => c.kind !== "support"));
-const supports = computed(() =>
-  changes.value.filter((c) => c.kind === "support"),
-);
+interface SkillChangeGroup {
+  key: string;
+  skill: string;
+  skillChange?: StepChange;
+  supports: StepChange[];
+}
+const skillGroups = computed<SkillChangeGroup[]>(() => {
+  const bySkill = new Map<string, SkillChangeGroup>();
+  for (const change of changes.value) {
+    const key =
+      change.kind === "support" ? change.skill || change.gem : change.gem;
+    let group = bySkill.get(key);
+    if (!group) {
+      group = { key, skill: key, supports: [] };
+      bySkill.set(key, group);
+    }
+    if (change.kind === "support") group.supports.push(change);
+    else group.skillChange = change;
+  }
+  return [...bySkill.values()];
+});
 const previewChanges = computed(() => changes.value.slice(0, 3));
 const extraCount = computed(() =>
   Math.max(0, changes.value.length - previewChanges.value.length),
 );
+
+const failingDefenceRows = computed<DefenceRow[]>(() => {
+  const analysis = selectedBuild.value;
+  if (!analysis) return [];
+  return [...analysis.defences]
+    .filter((d) => d.state !== "ok")
+    .sort(
+      (a, b) => (a.state === "bad" ? -1 : 1) - (b.state === "bad" ? -1 : 1),
+    );
+});
+
+interface UrgentGearRow {
+  id: string;
+  slotName: string;
+  itemName: string;
+  tag: string;
+  tone: "bad" | "low";
+  icon: IconName;
+  image?: string;
+}
+
+const urgentGearRows = computed<UrgentGearRow[]>(() => {
+  const analysis = selectedBuild.value;
+  if (!analysis) return [];
+  const rows: UrgentGearRow[] = [];
+  const seenSlots = new Set<string>();
+  const gearKeyByKind: Record<
+    string,
+    { key: "empty" | "unique" | "old"; tone: "bad" | "low" }
+  > = {
+    "slot-empty": { key: "empty", tone: "bad" },
+    "plan-unique-missing": { key: "unique", tone: "bad" },
+    "leveling-item": { key: "old", tone: "low" },
+  };
+  for (const f of analysis.findings) {
+    if (!f.slot || seenSlots.has(f.slot)) continue;
+    const spec = gearKeyByKind[f.kind];
+    if (!spec) continue;
+    seenSlots.add(f.slot);
+    const equipped = analysis.character.items.find(
+      (item) => item.slot === f.slot,
+    );
+    const isUnique = equipped?.rarity === "unique";
+    const ref = isUnique
+      ? (equipped?.name ?? equipped?.baseType ?? "")
+      : (equipped?.baseType ?? "");
+    const art = ref ? (isUnique ? uniqueIcon(ref) : itemIcon(ref)) : undefined;
+    rows.push({
+      id: `gear-${f.slot}-${f.kind}`,
+      slotName: t(`build_checker.slot.${f.slot}`),
+      itemName: equipped?.name || equipped?.baseType || "",
+      tag: t(`build_step.gear_tag.${spec.key}`),
+      icon: SLOT_ICONS[f.slot],
+      image: art,
+      tone: spec.tone,
+    });
+  }
+  return rows;
+});
 
 interface PriorityPill {
   id: string;
@@ -779,16 +977,23 @@ async function openPob() {
   flex-shrink: 0;
 }
 .ext-step__pill {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-  padding: var(--ext-pad-chip);
+  gap: 0.3rem;
+  height: var(--ext-control);
+  min-height: var(--ext-control);
+  padding: 0 var(--ext-space-2);
   border: 1px solid var(--ext-line);
   border-radius: var(--ext-radius);
   background: var(--ext-well);
   color: var(--ext-ink);
-  font-size: 0.78rem;
+  font-size: var(--ext-control-sm-text);
   white-space: nowrap;
+}
+.ext-step__pill:hover,
+.ext-step__pill[data-open] {
+  border-color: var(--ext-bronze);
 }
 .ext-step__pill img {
   width: 1rem;
@@ -796,27 +1001,36 @@ async function openPob() {
   object-fit: contain;
 }
 .ext-step__more-btn {
-  padding: var(--ext-pad-chip);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  height: var(--ext-control);
+  min-height: var(--ext-control);
+  padding: 0 var(--ext-space-2);
   border: 1px solid var(--ext-line);
   border-radius: var(--ext-radius);
   background: var(--ext-panel-raised);
   color: var(--ext-muted);
-  font-size: 0.78rem;
+  font-size: var(--ext-control-sm-text);
   white-space: nowrap;
 }
-.ext-step__more-btn:hover {
+.ext-step__more-btn:hover,
+.ext-step__more-btn[data-open] {
   border-color: var(--ext-bronze);
   color: var(--ext-ink);
 }
 .ext-step__prio {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: var(--ext-pad-chip);
+  height: var(--ext-control);
+  min-height: var(--ext-control);
+  padding: 0 var(--ext-space-2);
   border: 1px solid var(--ext-line);
   border-radius: var(--ext-radius);
   background: var(--ext-well);
-  font-size: 0.78rem;
+  font-size: var(--ext-control-sm-text);
   white-space: nowrap;
 }
 .ext-step__prio-art {
@@ -873,14 +1087,16 @@ async function openPob() {
   flex-shrink: 0;
   margin-left: auto;
 }
+.ext-step__compact-actions :deep(.ext-button) {
+  height: var(--ext-control);
+  min-height: var(--ext-control);
+}
 .ext-step__pop {
   position: absolute;
   top: calc(100% + 4px);
-  right: 0;
-  left: auto;
   z-index: 952;
-  width: min(48rem, calc(100vw - 2rem));
-  max-height: min(60vh, 28rem);
+  width: min(45rem, calc(100vw - 2rem));
+  max-height: min(62vh, 30rem);
   overflow-y: auto;
   border: 1px solid var(--ext-bronze);
   border-radius: var(--ext-radius);
@@ -890,8 +1106,118 @@ async function openPob() {
 .ext-step__pop-inner {
   display: flex;
   flex-direction: column;
-  gap: var(--ext-space-2);
+  gap: var(--ext-space-3);
   padding: var(--ext-space-3);
+}
+.ext-step__pop-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ext-space-2);
+}
+.ext-step__pop-section--sep {
+  padding-top: var(--ext-space-3);
+  border-top: 1px solid var(--ext-line);
+}
+.ext-step__pop-section h4 {
+  margin: 0;
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
+  font-family: var(--ext-font-display);
+}
+.ext-step__pop-foot {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: var(--ext-space-2);
+  border-top: 1px solid var(--ext-line);
+}
+.ext-step__gem-groups,
+.ext-step__skill-supports {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ext-step__gem-groups > li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ext-space-2);
+  padding-block: var(--ext-space-2);
+}
+.ext-step__gem-groups > li:first-child {
+  padding-top: 0;
+}
+.ext-step__gem-groups > li:last-child {
+  padding-bottom: 0;
+}
+.ext-step__gem-groups > li + li {
+  border-top: var(--ext-hairline);
+}
+.ext-step__skill-head {
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-2);
+  font-weight: 600;
+}
+.ext-step__skill-head b {
+  min-width: 0.9rem;
+  color: var(--ext-gold);
+  font: normal var(--ext-text-lg) var(--ext-font-display);
+}
+.ext-step__skill-head img,
+.ext-step__skill-supports img {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: contain;
+}
+.ext-step__skill-title {
+  flex: 1;
+  min-width: 0;
+}
+.ext-step__skill-title small {
+  display: inline;
+  margin-left: var(--ext-space-1);
+  color: var(--ext-muted);
+  font-size: var(--ext-text-xs);
+  font-weight: normal;
+}
+.ext-step__skill-supports li {
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-2);
+  padding: var(--ext-space-1) 0 var(--ext-space-1) 1.5rem;
+}
+.ext-step__do {
+  min-width: 3.75rem;
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
+}
+.ext-step__do[data-kind="add"] {
+  color: var(--ext-verdict-run);
+}
+.ext-step__do[data-kind="remove"] {
+  color: var(--ext-verdict-skip);
+}
+.ext-step__gear-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: var(--ext-space-2);
+}
+.ext-step__gear-row {
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-2);
+  padding: var(--ext-pad-row);
+}
+.ext-step__gear-tag {
+  font-size: var(--ext-text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ext-step__gear-tag[data-tone="bad"] {
+  color: var(--ext-verdict-skip);
+}
+.ext-step__gear-tag[data-tone="low"] {
+  color: var(--ext-gold);
 }
 .ext-step__pop-head {
   display: flex;
@@ -994,11 +1320,11 @@ async function openPob() {
   color: var(--ext-verdict-skip);
 }
 .ext-step .ext-step__skip {
-  position: absolute;
-  right: 0;
-  background: var(--ext-panel);
+  flex: none;
+  margin-left: auto;
 }
-.ext-step li:not(:hover, :focus-within) .ext-step__skip {
+.ext-step li:not(:hover, :focus-within) .ext-step__skip,
+.ext-step header:not(:hover, :focus-within) .ext-step__skip {
   opacity: 0;
 }
 </style>

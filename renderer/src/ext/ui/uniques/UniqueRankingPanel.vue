@@ -140,6 +140,7 @@
       </div>
       <ExtEmptyState
         v-else
+        scene="uniques"
         :headline="t('empty_state.uniques_headline')"
         :title="t(noBuild ? 'uniques.need_build' : 'uniques.empty')"
         :description="noBuild ? undefined : t('empty_state.search_description')"

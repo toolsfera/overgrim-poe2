@@ -99,6 +99,7 @@
       <ExtTabs v-if="kindTabs.length > 2" v-model="kind" :tabs="kindTabs" />
       <ExtEmptyState
         v-if="!results.length"
+        scene="search"
         :headline="t('empty_state.search_headline')"
         :title="t('guides.no_results', [state.query.trim()])"
         :description="t('empty_state.search_description')"

@@ -2,6 +2,7 @@
   <div class="hl lf-list">
     <ExtEmptyState
       v-if="!entries.length && !curatedCount"
+      scene="highlights"
       :headline="t('empty_state.highlights_headline')"
       :title="t('loot_filter.highlights.empty')"
     >
