@@ -1,5 +1,5 @@
 {
-  "note": "Resumos com nossas palavras, conferidos na wiki da comunidade (poe2wiki.net) em 2026-12-19. Nada aqui é texto oficial. Retratos e capturas de tela: URL da wiki carregada em tempo de execução; arte e imagens © Grinding Gear Games.",
+  "note": "Resumos com nossas palavras, conferidos na wiki da comunidade (poe2wiki.net) e nos dados do jogo em 2026-12-27. Nada aqui é texto oficial. Retratos e capturas de tela: URL da wiki carregada em tempo de execução; arte e imagens © Grinding Gear Games.",
   "intro": {
     "pt": "Wraeclast, cerca de vinte anos depois da queda de Kitava no primeiro jogo. Uma corrupção antiga, ligada a uma criatura chamada a Besta, volta a se espalhar e transforma gente e bichos em monstros. Você é mais um exilado, condenado à morte, que acaba no meio dessa história.",
     "en": "Wraeclast, about twenty years after Kitava fell in the first game. An old corruption tied to a creature called the Beast is spreading again, twisting people and animals into monsters. You are one more exile, condemned to die, who ends up in the middle of it."
@@ -397,6 +397,72 @@
       }
     },
     {
+      "id": "sin",
+      "name": "Sin",
+      "act": 2,
+      "kind": "npc",
+      "area": "G2_12",
+      "role": {
+        "pt": "Quem é o Encapuzado",
+        "en": "Who the Hooded One is"
+      },
+      "summary": {
+        "pt": "Revelação do fim do ato 2: o Encapuzado é Sin, o Ladrão da Virtude, um deus que queria livrar Wraeclast da tirania dos deuses. Jogadores do primeiro jogo já o conhecem, e a busca dele tem ligação direta com a origem da Besta.",
+        "en": "End of act 2 reveal: the Hooded One is Sin, Thief of Virtue, a god who wanted to free Wraeclast from the tyranny of the gods. First-game players already know him, and his search is directly tied to the Beast's origin."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/The_Hooded_One",
+      "image": "https://www.poe2wiki.net/images/d/db/The_Hooded_One_Sin.png",
+      "status": "reviewed",
+      "details": {
+        "pt": "Sin nasceu mortal e virou deus contra a vontade, pelas mãos do irmão, Innocence. Viveu em Keth, amou a deusa Garukhan e viu a pessoa que ela era sumir atrás da imagem que o povo adorava. Para acabar com isso, plantou a Besta, que fez os deuses dormirem por dois mil anos. No caminho, traiu a própria filha e mandou matá-la, achando que era o único jeito de salvar a humanidade. A Besta acabou servindo a tiranos, e ele carrega essa culpa desde então.",
+        "en": "Sin was born mortal and made a god against his will by his brother, Innocence. He lived in Keth, loved the goddess Garukhan, and watched the person she was vanish behind the image her people adored. To end this he planted the Beast, which put the gods to sleep for two thousand years. Along the way he betrayed his own daughter and had her killed, thinking it was the only way to save humanity. The Beast ended up serving tyrants, and he has carried that guilt ever since."
+      }
+    },
+    {
+      "id": "shambrin",
+      "name": "Shambrin",
+      "act": 2,
+      "kind": "npc",
+      "area": "G2_town",
+      "role": {
+        "pt": "Ferreira da Caravana Ardura",
+        "en": "Armourer of the Ardura Caravan"
+      },
+      "summary": {
+        "pt": "Vende armas marciais e armaduras na Caravana Ardura e comenta a guerra contra os Faridun e os segredos de Vastiri.",
+        "en": "She sells martial weapons and armour aboard the Ardura Caravan and comments on the war with the Faridun and Vastiri lore."
+      },
+      "details": {
+        "pt": "Shambrin acompanha a caravana de Asala abastecendo os combatentes contra o avanço de Jamanra. Em seus diálogos ela fala sobre os Faridun, a traição de Balbala e o passado de quem viaja com você.",
+        "en": "Shambrin travels with Asala's caravan keeping fighters equipped against Jamanra's advance. In her dialogue she reflects on the Faridun, Balbala's betrayal and those travelling with you."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Shambrin",
+      "image": "https://www.poe2wiki.net/images/9/9c/Shambrin_portrait.png",
+      "status": "reviewed"
+    },
+    {
+      "id": "risu",
+      "name": "Risu",
+      "act": 2,
+      "kind": "npc",
+      "area": "G2_10_2",
+      "role": {
+        "pt": "Desertora Faridun",
+        "en": "Faridun Defector"
+      },
+      "summary": {
+        "pt": "Desertora Faridun resgatada da Mina Mawdun. Na Caravana Ardura, vende itens às cegas e revela a loucura crescente de Jamanra.",
+        "en": "A Faridun defector rescued from Mawdun Mine. At the Ardura Caravan she sells blind items and describes Jamanra's growing madness."
+      },
+      "details": {
+        "pt": "Risu abandonou a causa de Jamanra quando viu a Besta corromper o rei ressurgido. Resgatada ao vencer Rudja, ela passa a ajudar os Maraketh e mostra que nem todos os Faridun querem a guerra.",
+        "en": "Risu broke from Jamanra's cause once she saw the Beast warp the risen king. Rescued after defeating Rudja, she aids the Maraketh and shows that not all Faridun want war."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Risu",
+      "image": "https://www.poe2wiki.net/images/1/1d/Risu_portrait.png",
+      "status": "reviewed"
+    },
+    {
       "id": "jamanra",
       "name": "Jamanra, the Risen King",
       "namePt": "Jamanra, o Rei Renascido",
@@ -443,26 +509,142 @@
       }
     },
     {
-      "id": "sin",
-      "name": "Sin",
+      "id": "rathbreaker",
+      "name": "Rathbreaker",
+      "namePt": "Rompe-fortes",
       "act": 2,
-      "kind": "npc",
-      "area": "G2_12",
+      "kind": "boss",
+      "area": "G2_1",
       "role": {
-        "pt": "Quem é o Encapuzado",
-        "en": "Who the Hooded One is"
+        "pt": "Chefe dos Arredores de Vastiri",
+        "en": "Boss of the Vastiri Outskirts"
       },
       "summary": {
-        "pt": "Revelação do fim do ato 2: o Encapuzado é Sin, o Ladrão da Virtude, um deus que queria livrar Wraeclast da tirania dos deuses. Jogadores do primeiro jogo já o conhecem, e a busca dele tem ligação direta com a origem da Besta.",
-        "en": "End of act 2 reveal: the Hooded One is Sin, Thief of Virtue, a god who wanted to free Wraeclast from the tyranny of the gods. First-game players already know him, and his search is directly tied to the Beast's origin."
+        "pt": "O primeiro chefe de Vastiri, cercado por hienas e saqueadores do Clã do Sol. Derrotá-lo abre acesso à Caravana Ardura.",
+        "en": "The first boss of Vastiri, flanked by hyenas and Sun Clan scavengers. Beating him grants passage to the Ardura Caravan."
       },
-      "wiki": "https://www.poe2wiki.net/wiki/The_Hooded_One",
-      "image": "https://www.poe2wiki.net/images/d/db/The_Hooded_One_Sin.png",
-      "status": "reviewed",
       "details": {
-        "pt": "Sin nasceu mortal e virou deus contra a vontade, pelas mãos do irmão, Innocence. Viveu em Keth, amou a deusa Garukhan e viu a pessoa que ela era sumir atrás da imagem que o povo adorava. Para acabar com isso, plantou a Besta, que fez os deuses dormirem por dois mil anos. No caminho, traiu a própria filha e mandou matá-la, achando que era o único jeito de salvar a humanidade. A Besta acabou servindo a tiranos, e ele carrega essa culpa desde então.",
-        "en": "Sin was born mortal and made a god against his will by his brother, Innocence. He lived in Keth, loved the goddess Garukhan, and watched the person she was vanish behind the image her people adored. To end this he planted the Beast, which put the gods to sleep for two thousand years. Along the way he betrayed his own daughter and had her killed, thinking it was the only way to save humanity. The Beast ended up serving tyrants, and he has carried that guilt ever since."
-      }
+        "pt": "Rathbreaker espera num platô no fundo dos Arredores de Vastiri enquanto lanceiros atacam do alto. Vencê-lo completa a missão que conquista o direito de embarcar na caravana de Asala.",
+        "en": "Rathbreaker holds a plateau at the back of the Vastiri Outskirts while spear-throwers harass from above. Defeating him completes the quest to earn passage aboard Asala's caravan."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Rathbreaker",
+      "image": "https://www.poe2wiki.net/images/0/00/Rathbreaker.jpg",
+      "status": "reviewed"
+    },
+    {
+      "id": "rudja",
+      "name": "Rudja, the Dread Engineer",
+      "namePt": "Rudja, Engenheira Pavorosa",
+      "act": 2,
+      "kind": "boss",
+      "area": "G2_10_2",
+      "role": {
+        "pt": "Engenheira Faridun",
+        "en": "Faridun engineer"
+      },
+      "summary": {
+        "pt": "Defende o depósito de munições da Mina Mawdun com lança-chamas e granadas. Derrotá-la liberta Risu.",
+        "en": "She guards the munitions bunker in Mawdun Mine with a flamethrower and grenades. Beating her frees Risu."
+      },
+      "details": {
+        "pt": "Rudja comanda as explosões e armas de fogo que sustentam a mineração forçada dos Faridun na Mina Mawdun. Também reaparece no fim de jogo como chefe de mapa.",
+        "en": "Rudja commands the explosives and fire weapons backing the Faridun's forced mining in Mawdun Mine. She also returns in the endgame as a map boss."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Rudja,_the_Dread_Engineer",
+      "image": "https://www.poe2wiki.net/images/c/c8/Rudja%2C_the_Dread_Engineer.jpg",
+      "status": "reviewed"
+    },
+    {
+      "id": "balbala",
+      "name": "Balbala, the Traitor",
+      "namePt": "Balbala, a Traidora",
+      "act": 2,
+      "kind": "boss",
+      "area": "G2_2",
+      "role": {
+        "pt": "Prisioneira do Estreito",
+        "en": "Prisoner of the Passage"
+      },
+      "summary": {
+        "pt": "Enfrentada no Estreito da Traidora. Deixa cair a Barya que libera a Provação das Sekhemas, onde volta como conselheira.",
+        "en": "Fought in Traitor's Passage. She drops the Barya that opens the Trial of the Sekhemas, where she reappears as advisor."
+      },
+      "details": {
+        "pt": "Presa na Prisão dos Desgraçados dentro do Estreito da Traidora, Balbala luta usando fogo, veneno e sombras. A moeda dela dá início ao primeiro teste de Ascendência.",
+        "en": "Locked inside the Prison of the Disgraced in Traitor's Passage, Balbala fights with fire, chaos and stealth. Her coin starts the first Trial of Ascendancy."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Balbala,_the_Traitor",
+      "image": "https://www.poe2wiki.net/images/9/9e/Balbala%2C_the_Traitor.jpg",
+      "status": "reviewed"
+    },
+    {
+      "id": "zalmarath",
+      "name": "Zalmarath, the Colossus",
+      "namePt": "Zalmarath, o Colosso",
+      "act": 2,
+      "kind": "boss",
+      "area": "G2_7",
+      "role": {
+        "pt": "Colosso da Gruta do Titã",
+        "en": "Colossus of the Titan Grotto"
+      },
+      "summary": {
+        "pt": "Um colosso gigantesco na Gruta do Titã. Guarda o Rubi da Chama necessário para reforjar a Trombeta de Vastiri.",
+        "en": "A towering colossus inside the Titan Grotto. It guards the Flame Ruby needed to reforge the Horn of the Vastiri."
+      },
+      "details": {
+        "pt": "No Altar do Ajuste de Contas, Zalmarath ataca com varreduras de lâmina colossal e golpes de fogo. A queda dele entrega o Rubi da Chama da missão Uma Coroa de Pedra.",
+        "en": "At the Dais of Reckoning, Zalmarath sweeps the arena with a colossal blade and fire slams. Defeating it drops the Flame Ruby for A Crown of Stone."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Zalmarath,_the_Colossus",
+      "image": "https://www.poe2wiki.net/images/f/f3/Zalmarath%2C_the_Colossus.jpg",
+      "status": "reviewed"
+    },
+    {
+      "id": "azarian",
+      "name": "Azarian, the Forsaken Son",
+      "namePt": "Azarian, o Filho Esquecido",
+      "act": 2,
+      "kind": "boss",
+      "area": "G2_4_3",
+      "role": {
+        "pt": "Guardião do Coração de Keth",
+        "en": "Warden of the Heart of Keth"
+      },
+      "summary": {
+        "pt": "Encontrado nos Santuários Enterrados tentando arrombar a porta do Coração de Keth. Ataca com fogo e golpes giratórios.",
+        "en": "Found in the Buried Shrines trying to break into the Heart of Keth. He attacks with spinning fire blows."
+      },
+      "details": {
+        "pt": "Azarian usa tochas em chamas que deixam rastros incendiados pela câmara principal do santuário. Vencê-lo abre o caminho da essência da água na missão da trilha da corrupção.",
+        "en": "Azarian swings blazing torches that leave trails of fire across the shrine's main chamber. Defeating him advances the water-essence leg of the Trail of Corruption."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Azarian,_the_Forsaken_Son",
+      "image": "https://www.poe2wiki.net/images/d/dd/Azarian%2C_the_Forsaken_Son.jpg",
+      "status": "reviewed"
+    },
+    {
+      "id": "tor-gul",
+      "name": "Tor Gul, the Defiler",
+      "namePt": "Tor Gul, o Profanador",
+      "act": 2,
+      "kind": "boss",
+      "area": "G2_9_2",
+      "role": {
+        "pt": "Profanador das Torres de Deshar",
+        "en": "Defiler of the Spires of Deshar"
+      },
+      "summary": {
+        "pt": "Criatura enorme no alto das Torres de Deshar, misturando fogo e veneno. Derrotá-lo leva ao confronto no Couraçado.",
+        "en": "A massive creature atop the Spires of Deshar wielding fire and poison. Beating it leads to the Dreadnought showdown."
+      },
+      "details": {
+        "pt": "Tor Gul ocupa a Torre Profanada, no topo do santuário funerário dos Maraketh. Ele varre a arena com sopro de fogo e runas explosivas que viram tornados.",
+        "en": "Tor Gul occupies the Defiled Spire atop the Maraketh funerary towers. It sweeps the arena with fire breath and explosive runes that leave lingering tornadoes."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Tor_Gul,_the_Defiler",
+      "image": "https://www.poe2wiki.net/images/d/db/Tor_Gul%2C_the_Defiler.jpg",
+      "status": "reviewed"
     },
     {
       "id": "alva",
@@ -485,6 +667,50 @@
         "pt": "Alva Valai nasceu em Oriath e sonha em fundar uma sociedade de arqueólogos, os Reliquarianos. Tem fama de sortuda: passa por armadilhas que disparam para todo mundo menos para ela. Na luta contra as máquinas, é quem lê os escritos Vaal e lembra, de vez em quando, que cada tesouro pertenceu a alguém que morreu ali. Quem jogou o primeiro jogo já a conhece.",
         "en": "Alva Valai was born in Oriath and dreams of founding an archaeological society, the Reliquarians. She is famously lucky: she walks past traps that go off for everyone but her. She is the one who reads the Vaal writings and remembers, now and then, that every treasure belonged to someone who died there. Players of the first game already know her."
       }
+    },
+    {
+      "id": "servi",
+      "name": "Servi",
+      "act": 3,
+      "kind": "npc",
+      "area": "G3_town",
+      "role": {
+        "pt": "Guia da selva",
+        "en": "Jungle guide"
+      },
+      "summary": {
+        "pt": "Guia experiente do Acampamento Zigurate. Vende armas mágicas e joias, desfaz raros e alerta sobre as tribos da selva.",
+        "en": "Experienced guide at the Ziggurat Encampment. She sells caster gear and jewellery, disenchants rares and warns of local tribes."
+      },
+      "details": {
+        "pt": "Servi conhece os perigos do pântano e das tribos Azak e Orok, e é avó de Apu. Pede ajuda contra a bruxa Ignagduk e entrega recompensas em missões opcionais do ato.",
+        "en": "Servi knows the dangers of the marsh and the Azak and Orok tribes, and is Apu's grandmother. She sends you against Ignagduk and rewards optional quests in Act 3."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Servi",
+      "image": "https://www.poe2wiki.net/images/a/af/Servi_portrait.png",
+      "status": "reviewed"
+    },
+    {
+      "id": "oswald",
+      "name": "Oswald",
+      "act": 3,
+      "kind": "npc",
+      "area": "G3_town",
+      "role": {
+        "pt": "Caçador de tesouros",
+        "en": "Treasure hunter"
+      },
+      "summary": {
+        "pt": "Estudioso e vendedor no Acampamento Zigurate que catalogou os monstros de Utzaal. Envia você atrás do Martelo de Kamasa.",
+        "en": "Scholar and vendor at the Ziggurat Encampment who catalogued Utzaal's monsters. He sends you after the Hammer of Kamasa."
+      },
+      "details": {
+        "pt": "Oswald escreveu o Guia do Explorador de Utzaal (1619 IC), anotando as criaturas e os riscos das ruínas Vaal. Ele explica a história do templo do Deus Sol submerso abaixo do acampamento.",
+        "en": "Oswald wrote the Explorer's Guide to Utzaal (1619 IC), documenting the creatures and hazards of the Vaal ruins. He explains the history of the flooded Sun God temple beneath the camp."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Oswald",
+      "image": "https://www.poe2wiki.net/images/9/98/Oswald_portrait.png",
+      "status": "reviewed"
     },
     {
       "id": "queen-of-filth",
@@ -556,6 +782,144 @@
       }
     },
     {
+      "id": "xyclucian",
+      "name": "Xyclucian, the Chimera",
+      "namePt": "Xyclucian, a Quimera",
+      "act": 3,
+      "kind": "boss",
+      "area": "G3_5",
+      "role": {
+        "pt": "Fera do Pantanal Quimérico",
+        "en": "Beast of the Chimeral Wetlands"
+      },
+      "summary": {
+        "pt": "Guarda o caminho até o Maquinário de Jiquani. Larga o Ultimato Inscrito que abre a Provação do Caos.",
+        "en": "Guards the entrance to Jiquani's Machinarium. Drops the Inscribed Ultimatum that opens the Trial of Chaos."
+      },
+      "details": {
+        "pt": "No Ninho Mortal, Xyclucian sobe nos três pilares da arena para disparar ataques à distância entre as investidas. Derrubá-lo destrava tanto o avanço na história quanto o segundo teste de Ascendência.",
+        "en": "In the Deadly Nest, Xyclucian perches atop three pillars to unleash ranged attacks between dives. Defeating it advances both the main story and the second Trial of Ascendancy."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Xyclucian,_the_Chimera",
+      "image": "https://www.poe2wiki.net/images/7/7f/Xyclucian%2C_the_Chimera.jpg",
+      "status": "reviewed"
+    },
+    {
+      "id": "blackjaw",
+      "name": "Blackjaw, the Remnant",
+      "namePt": "Bocarra Negra, o Remanescente",
+      "act": 3,
+      "kind": "boss",
+      "area": "G3_6_1",
+      "role": {
+        "pt": "Guardião do Núcleo da Chama",
+        "en": "Keeper of the Flame Core"
+      },
+      "summary": {
+        "pt": "Chefe opcional no Maquinário de Jiquani. Larga o Núcleo da Chama, que dá resistência a fogo permanente.",
+        "en": "Optional boss in Jiquani's Machinarium. Drops the Flame Core, granting a permanent fire resistance bonus."
+      },
+      "details": {
+        "pt": "Preso no Oubliette do maquinário Vaal, Bocarra Negra combina sopro de fogo, golpes de machado e paredes circulares de chamas. Vale a visita pelo bônus permanente.",
+        "en": "Found in the Oubliette of the Vaal machinarium, Blackjaw mixes fire breath, axe slams and circular flame walls. Worth the detour for the permanent resistance bonus."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Blackjaw,_the_Remnant",
+      "image": "https://www.poe2wiki.net/images/f/fd/Blackjaw%2C_the_Remnant.jpg",
+      "status": "reviewed"
+    },
+    {
+      "id": "zicoatl",
+      "name": "Zicoatl, Warden of the Core",
+      "namePt": "Zicoatl, Guardião do Núcleo",
+      "act": 3,
+      "kind": "boss",
+      "area": "G3_6_2",
+      "role": {
+        "pt": "Construto Vaal",
+        "en": "Vaal construct"
+      },
+      "summary": {
+        "pt": "Construto que desperta no Santuário de Jiquani ao ligar os geradores. Guarda o Grande Núcleo d'Alma.",
+        "en": "A construct that awakens in Jiquani's Sanctum when the generators start. It guards the Large Soul Core."
+      },
+      "details": {
+        "pt": "No Nexus do Grande Núcleo d'Alma, Zicoatl dispara raios pelas cabeças de serpente e ondas triangulares de energia. É preciso vencê-lo para Alva drenar as águas de Utzaal.",
+        "en": "Inside the Grand Soul Core Nexus, Zicoatl fires beams from its serpent heads and triangular waves of energy. You must beat it so Alva can drain Utzaal."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Zicoatl,_Warden_of_the_Core",
+      "image": "https://www.poe2wiki.net/images/4/44/Zicoatl%2C_Warden_of_the_Core.jpg",
+      "status": "reviewed"
+    },
+    {
+      "id": "ignagduk",
+      "name": "Ignagduk, the Bog Witch",
+      "namePt": "Ignagduk, a Bruxa do Pântano",
+      "act": 3,
+      "kind": "boss",
+      "area": "G3_7",
+      "role": {
+        "pt": "Rainha-bruxa Azak",
+        "en": "Azak witch-queen"
+      },
+      "summary": {
+        "pt": "Líder da tribo Azak no Charco Azak. Larga um crânio que dá Espírito permanente e a lança da missão de Servi.",
+        "en": "Leader of the Azak tribe in the Azak Bog. Drops a skull giving permanent Spirit and the spear for Servi's quest."
+      },
+      "details": {
+        "pt": "Ignagduk luta montada numa lança em Gor-gor Mog e controla fogo e feras do pântano. O Crânio de Gemar podre concede Espírito permanente e uma gema de Espírito.",
+        "en": "Ignagduk rides her spear in Gor-gor Mog, commanding fire and bog beasts. Her Gemrot Skull grants permanent Spirit alongside an uncut Spirit gem."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Ignagduk,_the_Bog_Witch",
+      "image": "https://www.poe2wiki.net/images/7/7b/Ignagduk%2C_the_Bog_Witch.jpg",
+      "status": "reviewed"
+    },
+    {
+      "id": "mektul",
+      "name": "Mektul, the Forgemaster",
+      "namePt": "Mektul, o Mestre da Forja",
+      "act": 3,
+      "kind": "boss",
+      "area": "G3_9",
+      "role": {
+        "pt": "Guardião do Cofre Derretido",
+        "en": "Warden of the Molten Vault"
+      },
+      "summary": {
+        "pt": "Luta contra o tempo enquanto ouro derretido inunda o canal. Larga o Martelo de Kamasa, que libera a Bancada de Reforja.",
+        "en": "A race against molten gold flooding the channel. Drops the Hammer of Kamasa, unlocking the Reforging Bench."
+      },
+      "details": {
+        "pt": "Quando o combate começa no Aureaduct, a parede dos fundos despeja ouro líquido que avança sem parar e fortalece Mektul. O martelo dele conclui a missão Tesouros de Utzaal.",
+        "en": "Once the fight begins in the Aureaduct, the far wall pours molten gold down the channel, empowering Mektul and putting you on a clock. His hammer finishes Treasures of Utzaal."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Mektul,_the_Forgemaster",
+      "image": "https://www.poe2wiki.net/images/0/0f/Mektul%2C_the_Forgemaster.jpg",
+      "status": "reviewed"
+    },
+    {
+      "id": "ketzuli",
+      "name": "Ketzuli, High Priest of the Sun",
+      "namePt": "Ketzuli, Sumo Sacerdote do Sol",
+      "act": 3,
+      "kind": "boss",
+      "area": "G3_12",
+      "role": {
+        "pt": "Sumo Sacerdote do Sol",
+        "en": "High Priest of the Sun"
+      },
+      "summary": {
+        "pt": "Preso no Templo de Kopec desde o Cataclismo, guarda o altar do sol artificial. Derrotá-lo abre acesso ao passado de Utzaal.",
+        "en": "Trapped in the Temple of Kopec since the Cataclysm, guarding the artificial sun altar. Beating him opens the road to Utzaal's past."
+      },
+      "details": {
+        "pt": "Ketzuli dispara feixes solares, orbes de fogo que perseguem o jogador e portais de energia no Altar do Sol. A vitória avança a missão Legado dos Vaal.",
+        "en": "Ketzuli channels solar beams, homing fire orbs and energy rifts at the Altar of the Sun. Defeating him advances Legacy of the Vaal."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Ketzuli,_High_Priest_of_the_Sun",
+      "image": "https://www.poe2wiki.net/images/c/ce/Ketzuli%2C_High_Priest_of_the_Sun.jpg",
+      "status": "reviewed"
+    },
+    {
       "id": "tavakai",
       "name": "Tavakai",
       "act": 4,
@@ -599,6 +963,160 @@
       }
     },
     {
+      "id": "makoru",
+      "name": "Makoru",
+      "act": 4,
+      "kind": "npc",
+      "area": "G4_town",
+      "role": {
+        "pt": "Capitã do navio kalguurano",
+        "en": "Captain of the Kalguuran ship"
+      },
+      "summary": {
+        "pt": "Primeira capitã Karui de um navio kalguurano. Leva você entre as ilhas de Ngamakanui atrás das partes da arma.",
+        "en": "The first Karui captain of a Kalguuran ship. She sails you across Ngamakanui in search of the weapon pieces."
+      },
+      "details": {
+        "pt": "Makoru fugiu de Ngakanu há vinte anos, começou como marinheira da Guilda do Comércio e subiu até vencer o Desafio do Capitão. Por isso voltar à própria ilha no fim do ato pesa tanto.",
+        "en": "Makoru left Ngakanu twenty years ago, signed on as a Trade Guild deckhand and rose until she passed the Captain's Challenge. Returning home at the end of the act weighs heavily on her."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Makoru",
+      "image": "https://www.poe2wiki.net/images/9/91/Makoru_portrait.png",
+      "status": "reviewed"
+    },
+    {
+      "id": "dannig",
+      "name": "Dannig",
+      "act": 4,
+      "kind": "npc",
+      "area": "G4_town",
+      "role": {
+        "pt": "Líder da Expedição",
+        "en": "Expedition leader"
+      },
+      "summary": {
+        "pt": "Vende armas e armaduras em Kingsmarch e ajuda a erguer a cidade. Também reaparece nas Ruínas de Kingsmarch no endgame.",
+        "en": "Sells weapons and armour in Kingsmarch and oversees its trade. Also appears in the Ruins of Kingsmarch during the endgame."
+      },
+      "details": {
+        "pt": "Dannig representa a carta comercial kalguurana que transformou um posto simples em Kingsmarch. No fim de jogo, depois da missão certa, ele pode forjar uma Loreweave em troca de 60 anéis únicos.",
+        "en": "Dannig represents the Kalguuran charter that built Kingsmarch into a trading hub. In the endgame, after the right quest, he can forge a Loreweave from 60 unique rings."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Dannig",
+      "image": "https://www.poe2wiki.net/images/7/7d/Dannig_portrait.png",
+      "status": "reviewed"
+    },
+    {
+      "id": "rog",
+      "name": "Rog",
+      "act": 4,
+      "kind": "npc",
+      "area": "G4_town",
+      "role": {
+        "pt": "Artesão kalguurano",
+        "en": "Kalguuran crafter"
+      },
+      "summary": {
+        "pt": "Vende itens de conjurador e desfaz equipamentos em Kingsmarch. Também faz parte do grupo da Expedição.",
+        "en": "Sells caster gear and disenchants items in Kingsmarch. Also part of the Expedition crew in the endgame."
+      },
+      "details": {
+        "pt": "Rog é um dos velhos companheiros da Expedição kalguurana e cuida dos itens arcanos no porto durante a passagem pelo Ato 4.",
+        "en": "Rog is one of the veteran Kalguuran Expedition members, handling caster gear at the harbour throughout Act 4."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Rog",
+      "image": "https://www.poe2wiki.net/images/3/38/Rog_portrait.png",
+      "status": "reviewed"
+    },
+    {
+      "id": "tujen",
+      "name": "Tujen",
+      "act": 4,
+      "kind": "npc",
+      "area": "G4_town",
+      "role": {
+        "pt": "Mercador kalguurano",
+        "en": "Kalguuran merchant"
+      },
+      "summary": {
+        "pt": "Cuida das apostas em Kingsmarch e conduz a missão Névoas Escuras em busca de lingotes de Verísio.",
+        "en": "Runs gambling in Kingsmarch and leads the Dark Mists quest to recover Verisium Ingots."
+      },
+      "details": {
+        "pt": "Além da loja em Kingsmarch, Tujen é um dos rostos centrais da Expedição no fim de jogo e acompanha os navios perdidos na baía.",
+        "en": "Besides his shop in Kingsmarch, Tujen is a key Expedition figure in the endgame and keeps track of ships lost in the bay."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Tujen",
+      "image": "https://www.poe2wiki.net/images/b/bd/Tujen_portrait.png",
+      "status": "reviewed"
+    },
+    {
+      "id": "ange",
+      "name": "Ange",
+      "act": 4,
+      "kind": "npc",
+      "area": "G4_town",
+      "role": {
+        "pt": "Mercadora do Câmbio",
+        "en": "Currency Exchange merchant"
+      },
+      "summary": {
+        "pt": "Gerencia o Câmbio de Moedas e as trocas assíncronas em Kingsmarch. Pode ser convidada para o seu refúgio.",
+        "en": "Manages the Currency Exchange and asynchronous trade in Kingsmarch. Can be invited to your hideout."
+      },
+      "details": {
+        "pt": "A partir do Ato 4, Ange também atua como vendedora de apostas no refúgio e avisa com ícones acima da cabeça quando uma troca é concluída.",
+        "en": "Starting in Act 4, Ange also serves as your hideout gambler and displays icons overhead whenever a trade finishes or earnings tabs fill up."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Ange",
+      "image": "https://www.poe2wiki.net/images/0/0a/Ange_portrait.png",
+      "status": "reviewed"
+    },
+    {
+      "id": "navali",
+      "name": "Navali",
+      "act": 4,
+      "kind": "npc",
+      "area": "G4_4_1",
+      "role": {
+        "pt": "Profetisa de Hinekora",
+        "en": "Prophetess of Hinekora"
+      },
+      "summary": {
+        "pt": "Aconselha quem chega ao Olho de Hinekora e conduz a jornada rumo à Provação dos Ancestrais.",
+        "en": "Advises newcomers at the Eye of Hinekora and guides the quest toward the Trial of the Ancestors."
+      },
+      "details": {
+        "pt": "Jogadores do primeiro jogo já conhecem Navali pelas profecias. No Ato 4 ela está ligada ao além dos Karui e ao Salão dos Mortos.",
+        "en": "First-game players remember Navali for her prophecies. In Act 4 she stands at the threshold of the Karui afterlife and the Halls of the Dead."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Navali",
+      "image": "https://www.poe2wiki.net/images/2/25/Navali_portrait.png",
+      "status": "reviewed"
+    },
+    {
+      "id": "matiki",
+      "name": "Matiki",
+      "act": 4,
+      "kind": "npc",
+      "area": "G4_4_1",
+      "role": {
+        "pt": "Prisioneiro Karui",
+        "en": "Karui prisoner"
+      },
+      "summary": {
+        "pt": "Mantido preso numa das ilhas do arquipélago. Resgatá-lo libera a viagem ao Olho de Hinekora e o acesso a Ngakanu.",
+        "en": "Held captive on one of the archipelago's islands. Freeing him unlocks the Eye of Hinekora and entry into Ngakanu."
+      },
+      "details": {
+        "pt": "A ilha onde Matiki está preso muda de liga para liga: é sempre a que não carrega uma peça da arma dos Precursores. Depois de solto, ele aparece em Ngakanu, no Olho de Hinekora e em Kingsmarch.",
+        "en": "The island holding Matiki rotates between leagues: it is always the one without a Precursor weapon piece. Once freed, he travels between Ngakanu, the Eye of Hinekora and Kingsmarch."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Matiki",
+      "image": "https://www.poe2wiki.net/images/c/c9/Matiki_portrait.png",
+      "status": "reviewed"
+    },
+    {
       "id": "tavakai-chieftain",
       "name": "Tavakai, Tukohama Chieftain",
       "namePt": "Tavakai, Caudilho de Tukohama",
@@ -622,6 +1140,256 @@
       }
     },
     {
+      "id": "krutog",
+      "name": "Krutog, Lord of Kin",
+      "namePt": "Krutog, o Senhor da Família",
+      "act": 4,
+      "kind": "boss",
+      "area": "G4_1_2",
+      "role": {
+        "pt": "Falso deus das galerias",
+        "en": "False god of the warrens"
+      },
+      "summary": {
+        "pt": "Gigante adorado nas Galerias Vulcânicas da Ilha da Família. Guarda uma peça da arma dos Precursores ou Matiki.",
+        "en": "A giant worshipped in the Volcanic Warrens of the Isle of Kin. Holds a Precursor weapon piece or Matiki."
+      },
+      "details": {
+        "pt": "No Trono do Tirano, Krutog luta com ataques físicos e elétricos. Como é enorme, é possível passar por baixo dele entre as pernas para desviar.",
+        "en": "At the Tyrant's Throne, Krutog relies on physical and lightning slams. Because of his size, you can dodge right underneath him between his legs."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Krutog,_Lord_of_Kin",
+      "image": "https://www.poe2wiki.net/images/5/54/Krutog%2C_Lord_of_Kin.jpg",
+      "status": "reviewed"
+    },
+    {
+      "id": "hartlin",
+      "name": "Captain Hartlin",
+      "namePt": "Capitão Hartlin",
+      "act": 4,
+      "kind": "boss",
+      "area": "G4_2_2",
+      "role": {
+        "pt": "Capitão do Fim da Jornada",
+        "en": "Captain of Journey's End"
+      },
+      "summary": {
+        "pt": "Capitão morto-vivo armado com âncora e canhão. Guarda os lingotes de Verísio da missão Névoas Escuras.",
+        "en": "An undead captain armed with an anchor and cannon. Drops the Verisium Ingots for the Dark Mists quest."
+      },
+      "details": {
+        "pt": "Na Cadeira do Capitão, Hartlin dispara ondas de gelo, tiros de canhão e golpes pesados com a âncora. Vencê-lo conclui a busca de Tujen na baía.",
+        "en": "At the Captain's Chair, Hartlin sends out freezing tidal waves, cannon fire and heavy anchor swings. Beating him resolves Tujen's search in the bay."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Captain_Hartlin",
+      "image": "https://www.poe2wiki.net/images/a/a0/Captain_Hartlin.jpg",
+      "status": "reviewed"
+    },
+    {
+      "id": "diamora",
+      "name": "Diamora, Song of Death",
+      "namePt": "Diamora, Canção da Morte",
+      "act": 4,
+      "kind": "boss",
+      "area": "G4_3_2",
+      "role": {
+        "pt": "Sereia das Cavernas Cantoras",
+        "en": "Siren of the Singing Caverns"
+      },
+      "summary": {
+        "pt": "Criatura das Cavernas Cantoras que usa espelhos d'água para petrificar. Guarda uma peça da arma ou Matiki.",
+        "en": "A creature in the Singing Caverns whose water mirrors petrify you. Holds a Precursor weapon piece or Matiki."
+      },
+      "details": {
+        "pt": "Durante a fase invulnerável na Câmara dos Ecos, Diamora gira um feixe de luz contra quatro espelhos d'água; encarar o reflexo petrifica o personagem.",
+        "en": "During her invulnerable phase in the Chamber of Echoes, Diamora sweeps a light across four water mirrors; facing the reflection builds petrification."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Diamora,_Song_of_Death",
+      "image": "https://www.poe2wiki.net/images/e/e5/Diamora%2C_Song_of_Death.jpg",
+      "status": "reviewed"
+    },
+    {
+      "id": "scourge-skies",
+      "name": "Scourge of the Skies",
+      "namePt": "Flagelo dos Céus",
+      "act": 4,
+      "kind": "boss",
+      "area": "G4_7",
+      "role": {
+        "pt": "Predador da Ilha dos Peneireiros",
+        "en": "Predator of Shrike Island"
+      },
+      "summary": {
+        "pt": "Fera alada corrompida nos ninhos da Ilha dos Peneireiros. Guarda uma peça da arma ou Matiki e deixa gema de Espírito.",
+        "en": "A corrupted winged beast in the nests of Shrike Island. Holds a Precursor weapon piece or Matiki and drops a Spirit gem."
+      },
+      "details": {
+        "pt": "Responsável por afastar os jovens Karui que escalavam os penhascos, ataca com bicadas rápidas e rajadas de gelo e veneno, tendo fraqueza a fogo.",
+        "en": "The reason young Karui stopped returning from the cliffs, it fights with quick beak strikes and icy sprays, and is weak to fire."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Scourge_of_the_Skies",
+      "image": "https://www.poe2wiki.net/images/5/5b/Scourge_of_the_Skies.jpg",
+      "status": "reviewed"
+    },
+    {
+      "id": "prisoner",
+      "name": "The Prisoner",
+      "namePt": "O Prisioneiro",
+      "act": 4,
+      "kind": "boss",
+      "area": "G4_5_2",
+      "role": {
+        "pt": "Detento da Solitária",
+        "en": "Inmate of Solitary Confinement"
+      },
+      "summary": {
+        "pt": "Trancado atrás de três portas metálicas na Prisão Abandonada. Guarda uma peça da arma dos Precursores.",
+        "en": "Locked behind three steel doors in the Abandoned Prison. Holds one of the Precursor weapon pieces."
+      },
+      "details": {
+        "pt": "Ao chegar na metade da vida, O Prisioneiro fica invulnerável e regenera rapidamente até você disparar uma das três balistas da arena para interromper a cura.",
+        "en": "At half life, The Prisoner turns invulnerable and heals quickly until you fire one of the three ballistas in the arena to interrupt him."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/The_Prisoner",
+      "image": "https://www.poe2wiki.net/images/e/ec/The_Prisoner.jpg",
+      "status": "reviewed"
+    },
+    {
+      "id": "yama",
+      "name": "Yama The White",
+      "namePt": "Yama, o Branco",
+      "act": 4,
+      "kind": "boss",
+      "area": "G4_4_2",
+      "role": {
+        "pt": "Guardião do Salão dos Mortos",
+        "en": "Guardian of the Halls of the Dead"
+      },
+      "summary": {
+        "pt": "Enfrentado no Salão dos Mortos antes de falar com Hinekora. Depois de vencido, fica ali como NPC da Provação dos Ancestrais.",
+        "en": "Fought in the Halls of the Dead before meeting Hinekora. Afterward he stays there as a Trial of the Ancestors NPC."
+      },
+      "details": {
+        "pt": "Vencer Yama conclui a etapa de combate da Provação dos Ancestrais no Ato 4. Ele também reaparece no fim de jogo como chefe de mapa em Sinkhole.",
+        "en": "Beating Yama finishes the combat step of the Trial of the Ancestors in Act 4. He also returns in the endgame as the boss of Sinkhole."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Yama_The_White",
+      "image": "https://www.poe2wiki.net/images/f/fd/Yama_the_White_portrait.png",
+      "status": "reviewed"
+    },
+    {
+      "id": "torvian",
+      "name": "Torvian, Hand of the Saviour",
+      "namePt": "Torvian, a Mão do Salvador",
+      "act": 4,
+      "kind": "boss",
+      "area": "G4_8a",
+      "role": {
+        "pt": "Campeão da Ordem em Arastas",
+        "en": "Champion of the Order in Arastas"
+      },
+      "summary": {
+        "pt": "Chefe da Ordem do Crepúsculo em Arastas, reforçado por sacerdotes nas plataformas. Abre o caminho para a Escavação.",
+        "en": "Twilight Order champion in Arastas, buffed by priests on raised platforms. Opens the road to the Excavation."
+      },
+      "details": {
+        "pt": "Três sacerdotes inalvejáveis fortalecem Torvian com imunidade e escudos de vitral que causam dano se atravessados. Vencê-lo entrega o acesso à Forja dos Precursores.",
+        "en": "Three untargetable priests empower Torvian with immunities and stained-glass shields that punish crossing them. Beating him opens the path to the Precursor Forge."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Torvian,_Hand_of_the_Saviour",
+      "image": "https://www.poe2wiki.net/images/b/b1/Torvian%2C_Hand_of_the_Saviour.jpg",
+      "status": "reviewed"
+    },
+    {
+      "id": "benedictus",
+      "name": "Benedictus, First Herald of Utopia",
+      "namePt": "Benedictus, Arauto Primevo",
+      "act": 4,
+      "kind": "boss",
+      "area": "G4_10",
+      "role": {
+        "pt": "Primeiro Arauto da Utopia",
+        "en": "First Herald of Utopia"
+      },
+      "summary": {
+        "pt": "Guarda a Forja dos Precursores na Escavação. Cria labirintos circulares de pedra e ataques elétricos.",
+        "en": "Guards the Precursor Forge inside the Excavation. Traps you in circular stone mazes and lightning blasts."
+      },
+      "details": {
+        "pt": "Benedictus ergue muros com saídas brilhantes que desabam se você não escapar a tempo, além de diminuir a arena com pilares gigantes. Derrotá-lo avança a missão A Busca.",
+        "en": "Benedictus raises stone rings with glowing exits that collapse if you miss them, and narrows the arena with giant pillars. Beating him completes this leg of The Search."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Benedictus,_First_Herald_of_Utopia",
+      "image": "https://www.poe2wiki.net/images/a/a2/Benedictus%2C_First_Herald_of_Utopia.jpg",
+      "status": "reviewed"
+    },
+    {
+      "id": "cedrus",
+      "name": "Cedrus",
+      "act": 5,
+      "kind": "npc",
+      "area": "G5_town",
+      "role": {
+        "pt": "Líder do Refúgio",
+        "en": "Leader of The Hideaway"
+      },
+      "summary": {
+        "pt": "Vende armas marciais no Refúgio em Oriath e acompanha quem foge da Ordem do Crepúsculo.",
+        "en": "Sells martial weapons at The Hideaway in Oriath and leads those hiding from the Twilight Order."
+      },
+      "details": {
+        "pt": "Cedrus também dá informações locais e guarda a história da própria espada, Veronica, ligada à missão opcional na Grande Arena. Depois da queda de Lumerius, ele deixa o Refúgio.",
+        "en": "Cedrus also offers local knowledge and keeps the story of his blade, Veronica, tied to the optional Grand Arena quest. After Lumerius falls, he leaves The Hideaway."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Cedrus",
+      "image": "https://www.poe2wiki.net/images/3/32/Cedrus_portrait.png",
+      "status": "reviewed"
+    },
+    {
+      "id": "elwynian",
+      "name": "Elwynian",
+      "act": 5,
+      "kind": "npc",
+      "area": "G5_town",
+      "role": {
+        "pt": "Estudiosa de Oriath",
+        "en": "Scholar of Oriath"
+      },
+      "summary": {
+        "pt": "Vende armas mágicas, focos, frascos e joias no Refúgio e desfaz itens. Pode ser chamada na Cripta Infestada.",
+        "en": "Sells caster weapons, foci, flasks and jewellery at The Hideaway and disenchants items. Can be summoned in the Blighted Crypt."
+      },
+      "details": {
+        "pt": "Elwynian passou tempo estudando a história dos Templários em Oriath e conta como os seguidores de Innocence fundaram a ilha antes de serem corrompidos pelo poder.",
+        "en": "Elwynian has read deeply through Templar records in Oriath, recounting how Innocence's followers founded the island before power corrupted them."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Elwynian",
+      "image": "https://www.poe2wiki.net/images/c/c5/Elwynian_portrait.png",
+      "status": "reviewed"
+    },
+    {
+      "id": "innocence",
+      "name": "Innocence",
+      "act": 5,
+      "kind": "npc",
+      "area": "G5_7",
+      "role": {
+        "pt": "Deus da pureza, irmão de Sin",
+        "en": "God of purity, brother of Sin"
+      },
+      "summary": {
+        "pt": "O antigo deus de Oriath e irmão de Sin, resgatado do Panteão Eterno e levado ao Refúgio.",
+        "en": "The old god of Oriath and brother of Sin, rescued from the Eternal Pantheon and brought to The Hideaway."
+      },
+      "details": {
+        "pt": "No primeiro jogo, a guerra entre Innocence e Kitava deixou Oriath em ruínas. Agora ele responde às perguntas sobre como ascendeu e sobre a culpa que divide com Sin.",
+        "en": "In the first game, the clash between Innocence and Kitava left Oriath in ruins. Now he answers questions about how he ascended and the guilt he shares with Sin."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Innocence",
+      "image": "https://www.poe2wiki.net/images/0/0a/Innocence_portrait.png",
+      "status": "reviewed"
+    },
+    {
       "id": "lumerius",
       "name": "Lumerius, the Saviour",
       "namePt": "Lumerius, o Salvador",
@@ -637,12 +1405,58 @@
         "en": "The act's final boss, in the Square of the Saviour at the heart of the Twilight Order's domain. Beating him ends the siege of Oriath."
       },
       "wiki": "https://www.poe2wiki.net/wiki/Lumerius,_the_Saviour",
-      "image": "",
+      "image": "https://www.poe2wiki.net/images/c/c6/Lumerius%2C_the_Saviour.png",
       "status": "reviewed",
       "details": {
         "pt": "Lumerius foi uma das nove crianças criadas no Cradle of the Nine para virar o Salvador da Ordem. O diretor da escola o descreve como aluno exemplar e forte, com o ouvido aberto demais para a mãe. O pontífice Nero o proclama escolhido, e ele promete não falhar com ninguém. As outras oito crianças foram levadas a acreditar que também tinham chance.",
         "en": "Lumerius was one of nine children raised in the Cradle of the Nine to become the Order's Saviour. The headmaster describes him as a model student and strong-willed, with his ear too open to his mother. Nero the Pontifex proclaims him chosen, and he promises to fail no one. The other eight children were led to believe they had a chance too."
       }
+    },
+    {
+      "id": "ursea",
+      "name": "Ursea, Matron of the Slumborn",
+      "namePt": "Ursea, a Matriarca dos Favelados",
+      "act": 5,
+      "kind": "boss",
+      "area": "G5_2",
+      "role": {
+        "pt": "Matriarca das Favelas",
+        "en": "Matron of the Slums"
+      },
+      "summary": {
+        "pt": "Enfrentada nas Favelas de Teópolis. Ataca com ondas de sangue, sangramento e criaturas que espalham veneno.",
+        "en": "Fought in the Slums of Theopolis. Attacks with blood waves, bleeding combos and poison-spreading summons."
+      },
+      "details": {
+        "pt": "Ursea comanda os miseráveis das vielas subterrâneas de Oriath e convoca crias lentas que envenenam o chão durante a luta.",
+        "en": "Ursea rules over the outcasts in Oriath's lower slums and summons slow-moving creatures that leave poison ground during the fight."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Ursea,_Matron_of_the_Slumborn",
+      "image": "https://www.poe2wiki.net/images/2/26/Ursea%2C_Matron_of_the_Slumborn.png",
+      "status": "reviewed"
+    },
+    {
+      "id": "thrax",
+      "name": "Thrax, Cyclops of Trarthus",
+      "namePt": "Thrax, Ciclope de Trarthus",
+      "act": 5,
+      "kind": "boss",
+      "area": "G5_6",
+      "role": {
+        "pt": "Campeão da Grande Arena",
+        "en": "Champion of the Grand Arena"
+      },
+      "summary": {
+        "pt": "Ciclope de Trarthus que espera desafiantes na Grande Arena de Oriath. Ligado à missão Querida Veronica, de Cedrus.",
+        "en": "A cyclops of Trarthus waiting for challengers in Oriath's Grand Arena. Tied to Cedrus's Dear Veronica quest."
+      },
+      "details": {
+        "pt": "Na metade da vida, Thrax incendia o próprio mangual na tocha da arena e passa a deixar chão em chamas nos ataques giratórios.",
+        "en": "At half life, Thrax lights his flail on the arena torch and starts leaving burning ground with his spin attacks."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Thrax,_Cyclops_of_Trarthus",
+      "image": "",
+      "status": "reviewed"
     },
     {
       "id": "oriana",
@@ -688,6 +1502,75 @@
         "pt": "Quem a criou não queria um monstro: queria algo que só existisse, devorando a fé que alimenta os deuses. Mas uma criatura sem vontade própria é uma ferramenta, e cada tirano que a encontrou a usou à sua maneira. A primeira Besta destruiu os Vaal e o Império Eterno e morreu no primeiro jogo. Esta nasceu da mesma Semente.",
         "en": "Its maker did not want a monster: it was meant to simply exist, devouring the faith that feeds the gods. But a creature with no will of its own is a tool, and every tyrant who found it used it their own way. The first Beast destroyed the Vaal and the Eternal Empire and died in the first game. This one was born from the same Seed."
       }
+    },
+    {
+      "id": "asala-dream",
+      "name": "Asala, the Divine Sekhema",
+      "namePt": "A Sekhema Divina",
+      "act": 6,
+      "kind": "boss",
+      "area": "G6_2",
+      "role": {
+        "pt": "Pesadelo de Asala",
+        "en": "Asala's nightmare"
+      },
+      "summary": {
+        "pt": "Chefe do Sonho de Asala: a visão de uma líder divina que exige harmonia absoluta de todos.",
+        "en": "Boss of Asala's Dream: the vision of a divine leader demanding absolute harmony from everyone."
+      },
+      "details": {
+        "pt": "Dentro dos pesadelos da Besta, o desejo de Asala de unir os povos de Vastiri vira uma deusa implacável onde duvidar significa morrer na areia.",
+        "en": "Inside the Beast's nightmares, Asala's wish to unite the peoples of Vastiri turns into a relentless goddess where doubt means death in the sands."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Asala,_the_Divine_Sekhema",
+      "image": "https://www.poe2wiki.net/images/8/8b/Asala%2C_the_Divine_Sekhema.png",
+      "status": "reviewed"
+    },
+    {
+      "id": "doryani-dream",
+      "name": "Doryani, the Prodigium",
+      "namePt": "O Prodígio",
+      "act": 6,
+      "kind": "boss",
+      "area": "G6_3",
+      "role": {
+        "pt": "Pesadelo de Doryani",
+        "en": "Doryani's nightmare"
+      },
+      "summary": {
+        "pt": "Chefe do Sonho de Doryani: o próprio taumaturgo refeito na busca sem limites pela imortalidade.",
+        "en": "Boss of Doryani's Dream: the thaumaturge remade by an unchecked pursuit of immortality."
+      },
+      "details": {
+        "pt": "Na arena Sonho da Eternidade, o pesadelo de Doryani mostra o que restaria de sua ciência sem ninguém para dizer basta.",
+        "en": "In the Dream of Eternity arena, Doryani's nightmare shows what remains of his science with nobody left to say enough."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Doryani%27s_Dream",
+      "image": "",
+      "status": "reviewed"
+    },
+    {
+      "id": "tavakai-dream",
+      "name": "Tavakai, the Ngakuramakoi",
+      "namePt": "O Ngakuramakoi",
+      "act": 6,
+      "kind": "boss",
+      "area": "G6_4",
+      "role": {
+        "pt": "Pesadelo de Tavakai",
+        "en": "Tavakai's nightmare"
+      },
+      "summary": {
+        "pt": "Chefe do Sonho de Tavakai: o chefe Karui transformado no guerreiro supremo de uma guerra sem fim.",
+        "en": "Boss of Tavakai's Dream: the Karui chieftain turned into the supreme warrior of an endless war."
+      },
+      "details": {
+        "pt": "Aqui o orgulho e o medo da derrota de Tavakai se tornam a figura que prometeu nunca deixar seu povo se curvar a ninguém.",
+        "en": "Here Tavakai's pride and fear of subjugation take form as the warrior who vowed his people would never bow to anyone again."
+      },
+      "wiki": "https://www.poe2wiki.net/wiki/Tavakai,_the_Ngakuramakoi",
+      "image": "https://www.poe2wiki.net/images/4/4b/Tavakai%2C_the_Ngakuramakoi.png",
+      "status": "reviewed"
     }
   ],
   "places": [
@@ -697,6 +1580,10 @@
       "text": {
         "en": "It was only a logging site. It became Ogham's last shelter, with too many sick and wounded for its wooden walls. Finn calls it a tomb; by the end of the act, Renly calls it the seed of a new start.",
         "pt": "Era só um acampamento de lenhadores. Virou o último abrigo de Ogham, com gente doente e ferida demais para as paredes de madeira. Finn o chama de túmulo; no fim do ato, Renly o chama de semente de um novo começo."
+      },
+      "summary": {
+        "pt": "Último abrigo de Ogham, erguido num antigo acampamento de lenhadores.",
+        "en": "Ogham's last shelter, built out of an old logging site."
       }
     },
     {
@@ -705,6 +1592,10 @@
       "text": {
         "en": "An ancient forest where, they say, the First Ones hunted to entertain the spirits. The curse has twisted its paths, and nobody finds the same trail twice. At its heart stands the Tree of Souls, which the Ezomytes used to attract spirits and the Eternals turned into a place of torture.",
         "pt": "Uma floresta antiga onde, dizem, os Primevos caçavam para divertir os espíritos. A maldição embaralhou os caminhos, e ninguém acha a mesma trilha duas vezes. No meio dela está a Árvore das Almas, que os ezomytas usavam para chamar espíritos e os Eternos transformaram em lugar de tortura."
+      },
+      "summary": {
+        "pt": "Floresta amaldiçoada que abriga a Árvore das Almas, onde o Encapuzado foi preso.",
+        "en": "A cursed forest holding the Tree of Souls, where the Hooded One was bound."
       }
     },
     {
@@ -713,6 +1604,10 @@
       "text": {
         "en": "The field of the last Ezomyte battle against the Eternal Empire. They won, but lost whole generations. The ground is red with rust, and weapons and armour still move on their own.",
         "pt": "O campo da última batalha dos ezomytas contra o Império Eterno. Eles venceram, mas perderam gerações inteiras. O chão é vermelho de ferrugem, e armas e armaduras ainda se mexem sozinhas."
+      },
+      "summary": {
+        "pt": "Campo da última batalha dos ezomytas contra o Império Eterno, tomado por ferrugem e armas animadas.",
+        "en": "Site of the Ezomytes' last battle against the Eternal Empire, stained with rust and animated arms."
       }
     },
     {
@@ -721,6 +1616,10 @@
       "text": {
         "en": "The Eternals built their tombs on top of the Ezomyte graves to humiliate the conquered. Count Lachlann still wanders there, unaware that he is dead, looking for his wife Isabel and his two sons, taken hostage and killed centuries ago.",
         "pt": "Os Eternos construíram seus túmulos em cima dos ezomytas para humilhar o povo conquistado. O conde Lachlann ainda anda por ali sem saber que morreu, procurando a esposa Isabel e os dois filhos, feitos reféns e mortos há séculos."
+      },
+      "summary": {
+        "pt": "Túmulos Eternos erguidos sobre covas ezomytas, assombrados pelo conde Lachlann.",
+        "en": "Eternal tombs built over Ezomyte graves, haunted by Count Lachlann."
       }
     },
     {
@@ -729,6 +1628,10 @@
       "text": {
         "en": "The resting place of Draven, the praetor who took Ogham for the Empire in a night raid, without warning. He wanted the graveyard to erase the Ezomytes from the land. He failed: Una says her people live on in songs, not in graves.",
         "pt": "O descanso de Draven, o pretor que tomou Ogham para o Império numa invasão noturna, sem aviso. Ele queria que o cemitério apagasse os ezomytas da terra. Não conseguiu: Una diz que o povo dela vive nas canções, não nas covas."
+      },
+      "summary": {
+        "pt": "Cemitério de Draven, o pretor que invadiu Ogham de surpresa.",
+        "en": "Resting place of Draven, the praetor who took Ogham in a surprise raid."
       }
     },
     {
@@ -737,6 +1640,10 @@
       "text": {
         "en": "Asinia was a servant of Draven's family. They say she poisoned his first wife to take her place, and he embraced the darkness he saw in her. It was she who hexed the graves so the dead could not rest.",
         "pt": "Asinia era criada da família de Draven. Dizem que envenenou a primeira esposa dele para tomar o lugar, e ele gostou da escuridão que viu nela. Foi ela quem enfeitiçou as covas para que os mortos não descansassem."
+      },
+      "summary": {
+        "pt": "Descanso de Asinia, que enfeitiçou as covas para impedir os mortos de repousar.",
+        "en": "Tomb of Asinia, who hexed the graves so the dead could not rest."
       }
     },
     {
@@ -745,6 +1652,10 @@
       "text": {
         "en": "Homes high in the trees where the clanless, thieves and outcasts of Ogham lived. It was the closest thing to a home Finn ever had.",
         "pt": "Casas no alto das árvores onde viviam os sem-clã, ladrões e excluídos de Ogham. Era o mais perto de um lar que Finn teve."
+      },
+      "summary": {
+        "pt": "Abrigos nas árvores onde viviam os sem-clã e excluídos de Ogham, antigo lar de Finn.",
+        "en": "Treetop homes of Ogham's clanless outcasts and Finn's old home."
       }
     },
     {
@@ -753,6 +1664,10 @@
       "text": {
         "en": "When the soldiers ordered everyone rounded up, the people resisted, and the village was burned. Renly's forge is still there. Leitis lost everything here, including her husband Eamon.",
         "pt": "Quando os soldados mandaram reunir todo mundo, o povo resistiu, e o vilarejo foi queimado. A forja de Renly ainda está lá. Leitis perdeu ali tudo o que tinha, inclusive o marido, Eamon."
+      },
+      "summary": {
+        "pt": "Vilarejo queimado por resistir ao conde; ainda guarda a forja de Renly.",
+        "en": "Village burned for resisting the Count; Renly's forge still stands there."
       }
     },
     {
@@ -761,6 +1676,10 @@
       "text": {
         "en": "Geonor had the floor torn up to dig, perhaps for proof of his own blood. Beneath a layer of ash they found twisted shapes of stone, remains of a disaster far older than Ogham. One by one, the nobles turned cruel.",
         "pt": "Geonor mandou arrancar o piso para cavar, talvez atrás de uma prova do próprio sangue. Embaixo de uma camada de cinza acharam formas retorcidas de pedra, restos de um desastre muito mais antigo que Ogham. Os nobres foram ficando cruéis, um a um."
+      },
+      "summary": {
+        "pt": "Mansão de Geonor, escavada até ruínas mais antigas que Ogham em busca da Semente.",
+        "en": "Geonor's manor, dug down to ruins older than Ogham beneath the floor."
       }
     },
     {
@@ -769,6 +1688,10 @@
       "text": {
         "en": "A town that travels. Ardura is the name of the akhara, the group of families led by Asala. Prisoners of war pull the carts: serving is the alternative to execution, and the Hooded One admits it bothers him.",
         "pt": "Uma cidade que anda. O nome Ardura é o da akhara, o grupo de famílias liderado por Asala. Prisioneiros de guerra puxam os carros: servir é a alternativa a ser executado, e o Encapuzado admite que isso o incomoda."
+      },
+      "summary": {
+        "pt": "Cidade móvel da tribo Ardura, liderada pela Sekhema Asala.",
+        "en": "A travelling town of the Ardura tribe, led by Sekhema Asala."
       }
     },
     {
@@ -777,6 +1700,10 @@
       "text": {
         "en": "The Faridun base. Those who feared the Beast were forced to mine for the Dreadnought and then sealed inside to die. It is where you find Risu.",
         "pt": "A base dos Faridun. Quem teve medo da Besta foi obrigado a minerar para o Couraçado e depois trancado lá dentro para morrer. É onde você encontra Risu."
+      },
+      "summary": {
+        "pt": "Base de mineração dos Faridun para o Couraçado, onde Risu é encontrada.",
+        "en": "Faridun mining base for the Dreadnought, where you find Risu."
       }
     },
     {
@@ -785,6 +1712,10 @@
       "text": {
         "en": "The way out of the desert, open for a thousand years and now shut by the Faridun, with the guards' bodies raised on spikes. This is where the king back from the dead first appears.",
         "pt": "A saída do deserto, aberta havia mil anos e agora fechada pelos Faridun, com os corpos dos guardas espetados em estacas. É aqui que o rei que voltou dos mortos aparece pela primeira vez."
+      },
+      "summary": {
+        "pt": "Saída do deserto tomada pelos Faridun; primeiro encontro com Jamanra.",
+        "en": "The desert pass shut by the Faridun; first clash with Jamanra."
       }
     },
     {
@@ -793,6 +1724,10 @@
       "text": {
         "en": "The Maraketh capital at its height, with hanging gardens and water flowing in patterns. Today it is sand. It was the birthplace of the Maraketh people, and gods once walked its streets.",
         "pt": "A capital dos Maraketh no auge, com jardins suspensos e água correndo em desenhos. Foi onde o povo deles nasceu, e deuses já andaram por estas ruas. Hoje é areia."
+      },
+      "summary": {
+        "pt": "Antiga capital dos Maraketh, hoje reduzida a ruínas na areia.",
+        "en": "Former Maraketh capital, now reduced to ruins in the sand."
       }
     },
     {
@@ -801,6 +1736,10 @@
       "text": {
         "en": "A graveyard of mastodons, wise creatures that vanished when the world changed. To Asala it is a warning of what happens to a people that dwindles with each generation. The Lost Men who live there know nothing of the war.",
         "pt": "Um cemitério de mastodontes, criaturas sábias que sumiram quando o mundo mudou. Para Asala, é um aviso do que acontece com um povo que diminui a cada geração. Os Homens Perdidos que vivem ali não sabem nada da guerra."
+      },
+      "summary": {
+        "pt": "Cemitério de mastodontes habitado pelos Homens Perdidos.",
+        "en": "A graveyard of mastodons inhabited by the Lost Men."
       }
     },
     {
@@ -809,6 +1748,10 @@
       "text": {
         "en": "The Maraketh do not set foot here. An ancient pact forbids Asala from invoking the Rite of Flame; each side sends an emissary instead, and your opponent is a colossus.",
         "pt": "Os Maraketh não pisam aqui. Um pacto antigo proíbe Asala de invocar o Ritual da Chama; cada lado manda um emissário no lugar, e o seu adversário é um colosso."
+      },
+      "summary": {
+        "pt": "Vale proibido aos Maraketh, onde emissários travam o Ritual da Chama.",
+        "en": "A valley forbidden to the Maraketh, where emissaries fight the Rite of Flame."
       }
     },
     {
@@ -817,6 +1760,10 @@
       "text": {
         "en": "A city for the dead. The Maraketh bury their heroes atop the towers, close to the sky, and only travel there bearing a body. To keep them from Jamanra, you are the one who must destroy them, and Asala asks for silence.",
         "pt": "Uma cidade para os mortos. Os Maraketh enterram seus heróis no alto das torres, perto do céu, e só vão até lá levando um corpo. Para que Jamanra não os use, é você quem precisa destruí-los, e Asala pede segredo."
+      },
+      "summary": {
+        "pt": "Cidade funerária dos Maraketh, cujos heróis repousam no alto das torres.",
+        "en": "Funerary city of the Maraketh, where heroes rest atop the towers."
       }
     },
     {
@@ -825,6 +1772,10 @@
       "text": {
         "en": "It was meant to be the first great caravan of the Faridun, their chance at a better life. As the king went mad, it became the greatest war machine the Vastiri has ever known.",
         "pt": "Era para ser a primeira grande caravana dos Faridun, a chance de uma vida melhor. Com a loucura do rei, virou a maior máquina de guerra que Vastiri já viu."
+      },
+      "summary": {
+        "pt": "Grande caravana Faridun transformada em máquina de guerra por Jamanra.",
+        "en": "The great Faridun caravan turned into Jamanra's war machine."
       }
     },
     {
@@ -833,6 +1784,10 @@
       "text": {
         "en": "Treasure hunters camped on top of a temple. Oswald logs every new way to die in the jungle. Servi, the guide, charges plenty and is the reason anyone is still alive.",
         "pt": "Caçadores de tesouro acampados em cima de um templo. Oswald anota no livro cada jeito novo de morrer na selva. Servi, a guia, cobra caro e é a razão de alguém ainda estar vivo."
+      },
+      "summary": {
+        "pt": "Acampamento de caçadores de tesouro no alto de um templo Vaal submerso.",
+        "en": "Treasure-hunter camp built atop a flooded Vaal temple."
       }
     },
     {
@@ -841,6 +1796,10 @@
       "text": {
         "en": "The Orok tribe worships a three-headed snake and takes from it the poison it uses on everyone. The place was once a Vaal crypt.",
         "pt": "A tribo Orok cultua uma serpente de três cabeças e tira dela o veneno que usa contra todo mundo. O lugar era uma cripta Vaal."
+      },
+      "summary": {
+        "pt": "Antiga cripta Vaal tomada pela tribo Orok e seu culto da serpente.",
+        "en": "Former Vaal crypt claimed by the Orok tribe and their serpent cult."
       }
     },
     {
@@ -849,6 +1808,10 @@
       "text": {
         "en": "The workshop of Jiquani, the architect behind the Vaal machines. When labour ran short, the answer was to sacrifice citizens and use their souls as fuel. Alva says you can feel the crystal warm in your hand.",
         "pt": "A oficina de Jiquani, o arquiteto que fez as máquinas Vaal. Quando faltou gente para trabalhar, a solução foi sacrificar cidadãos e usar as almas como combustível. Alva diz que dá para sentir o cristal quente na mão."
+      },
+      "summary": {
+        "pt": "Oficina de Jiquani, movida por Núcleos d'Alma forjados com sacrifícios.",
+        "en": "Workshop of Jiquani, powered by Soul Cores made through sacrifice."
       }
     },
     {
@@ -857,6 +1820,10 @@
       "text": {
         "en": "Canals that diverted the Matlan river to the city. The Vaal built in a way to flood everything: a failsafe, so their creations could never get out of control.",
         "pt": "Canais que desviavam o rio Matlan para a cidade. Os Vaal incluíram um jeito de inundar tudo: uma trava de segurança, para que suas criações nunca fugissem do controle."
+      },
+      "summary": {
+        "pt": "Canais que podiam inundar Utzaal como trava de segurança dos Vaal.",
+        "en": "Canals designed to flood Utzaal as a Vaal failsafe."
       }
     },
     {
@@ -865,6 +1832,10 @@
       "text": {
         "en": "The territory of the Azak tribe, masters of beasts. Their witch-queen Ignagduk takes a child every blood moon and traps its spirit. Servi asks you to end it.",
         "pt": "O território da tribo Azak, que domina feras. A rainha-bruxa Ignagduk rouba uma criança por lua de sangue e prende o espírito dela. Servi pede que você acabe com isso."
+      },
+      "summary": {
+        "pt": "Território da tribo Azak e da rainha-bruxa Ignagduk.",
+        "en": "Territory of the Azak tribe and the witch-queen Ignagduk."
       }
     },
     {
@@ -873,6 +1844,10 @@
       "text": {
         "en": "A vault of Kamasa, the monkey god of wealth. In the first tales he was wise and mischievous; as the empire grew rich, he became an extortionist. His cult ran the Vaal treasury.",
         "pt": "Um cofre de Kamasa, o deus-macaco da riqueza. Nas primeiras histórias ele era sábio e travesso; conforme o império enriqueceu, virou um cobrador. O culto dele cuidava do tesouro Vaal."
+      },
+      "summary": {
+        "pt": "Cofre do culto de Kamasa, o deus-macaco da riqueza Vaal.",
+        "en": "Vault of Kamasa's cult, the Vaal monkey god of wealth."
       }
     },
     {
@@ -881,6 +1856,10 @@
       "text": {
         "en": "The temple of the Sun God, in use for over a thousand years. An artificial sun still burns inside, and its priests remain trapped, unable to die, since the Cataclysm.",
         "pt": "O templo do deus Sol, usado por mais de mil anos. Lá dentro ainda brilha um sol artificial, e os sacerdotes continuam presos, sem conseguir morrer, desde o Cataclismo."
+      },
+      "summary": {
+        "pt": "Templo milenar do deus Sol, com sacerdotes presos desde o Cataclismo.",
+        "en": "Millennia-old temple of the Sun God with priests trapped since the Cataclysm."
       }
     },
     {
@@ -889,6 +1868,10 @@
       "text": {
         "en": "The same city, two thousand years earlier: gold, crowds and an empire that believes itself eternal. Alva knows how many will escape to the mountains: three thousand, one hundred and twenty-six.",
         "pt": "A mesma cidade, dois mil anos antes: ouro, multidões e um império que se acha eterno. Alva sabe quantos vão escapar para as montanhas: três mil, cento e vinte e seis."
+      },
+      "summary": {
+        "pt": "Utzaal dois mil anos antes, viva às vésperas da queda dos Vaal.",
+        "en": "Utzaal two thousand years earlier, alive on the eve of the Vaal's fall."
       }
     },
     {
@@ -897,6 +1880,10 @@
       "text": {
         "en": "Doryani's laboratories, where the Vaal mixed life, death and machine. The work was kept secret even from the queen.",
         "pt": "Os laboratórios de Doryani, onde os Vaal misturavam vida, morte e máquina. O trabalho era escondido até da rainha."
+      },
+      "summary": {
+        "pt": "Laboratórios secretos de Doryani, misturando vida, morte e máquina.",
+        "en": "Doryani's secret laboratories, blending life, death and machine."
       }
     },
     {
@@ -905,6 +1892,10 @@
       "text": {
         "en": "It began as a supply lodge. A farmer came, then his family, and by the time the Kalguurans noticed there was a town. Their king, across the sea, only cares about Vaal relics.",
         "pt": "Começou como uma cabana de suprimentos. Veio um lavrador, depois a família dele, e quando os kalguuranos notaram havia uma cidade. O rei deles, do outro lado do mar, só se interessa pelas relíquias Vaal."
+      },
+      "summary": {
+        "pt": "Porto kalguurano erguido em busca de relíquias Vaal; base do Ato 4.",
+        "en": "Kalguuran port built to hunt Vaal relics; Act 4's hub."
       }
     },
     {
@@ -913,6 +1904,10 @@
       "text": {
         "en": "A volcano with a warren of creatures that worship a false god below. Sailors swear he is bigger on every trip.",
         "pt": "Um vulcão com um formigueiro de criaturas que adoram um falso deus lá embaixo. Os marinheiros juram que ele está maior a cada viagem."
+      },
+      "summary": {
+        "pt": "Ilha vulcânica tomada por criaturas que adoram um falso deus.",
+        "en": "Volcanic island overrun by creatures worshipping a false god."
       }
     },
     {
@@ -921,6 +1916,10 @@
       "text": {
         "en": "Dozens of ships sank in this bay, drawn by visions in the mist. Karui totems imprison something there that takes any shape and tells only lies.",
         "pt": "Dezenas de navios afundaram nesta baía, atraídos por visões na névoa. Totens Karui prendem ali algo que assume qualquer forma e só diz mentiras."
+      },
+      "summary": {
+        "pt": "Baía cheia de naufrágios, onde totens Karui prendem uma entidade enganadora.",
+        "en": "Shipwreck-strewn bay where Karui totems bind a lying entity."
       }
     },
     {
@@ -929,6 +1928,10 @@
       "text": {
         "en": "A perfect beach, canoes abandoned on the sand. Those who settle there disappear, and a song comes from the caverns.",
         "pt": "Praia perfeita, canoas abandonadas na areia. Quem se muda para lá some, e das cavernas vem uma canção."
+      },
+      "summary": {
+        "pt": "Praia paradisíaca abandonada, com canções misteriosas vindas das cavernas.",
+        "en": "Abandoned idyllic beach where eerie songs echo from the caverns."
       }
     },
     {
@@ -937,6 +1940,10 @@
       "text": {
         "en": "The door to the Karui afterlife. Navali advises those who arrive, and families come to speak with their ancestors.",
         "pt": "A porta do além Karui. Navali aconselha quem chega, e as famílias vêm falar com os ancestrais."
+      },
+      "summary": {
+        "pt": "Entrada para o além dos Karui, onde Navali orienta os recém-chegados.",
+        "en": "Threshold to the Karui afterlife, where Navali advises arrivals."
       }
     },
     {
@@ -945,6 +1952,10 @@
       "text": {
         "en": "A prison where the condemned were kept in half-sunken cages: the tide decided who lived. It is abandoned, but the chains can still be heard.",
         "pt": "Uma prisão onde os condenados ficavam em jaulas meio submersas: a maré decidia quem vivia. Está abandonada, mas ainda se ouvem correntes."
+      },
+      "summary": {
+        "pt": "Antiga prisão costeira cujas jaulas submergiam com a maré.",
+        "en": "Old coastal prison whose cages flooded with the rising tide."
       }
     },
     {
@@ -953,6 +1964,10 @@
       "text": {
         "en": "Young Karui climb these cliffs to steal eggs and prove themselves adults. In recent years something huge has nested at the top, and almost nobody returns.",
         "pt": "Jovens Karui sobem estes penhascos para roubar ovos e provar que são adultos. Nos últimos anos algo enorme fez ninho no topo, e quase ninguém volta."
+      },
+      "summary": {
+        "pt": "Penhascos de prova para jovens Karui, agora ocupados por uma fera alada.",
+        "en": "Cliffs used for Karui coming-of-age climbs, now nested by a winged beast."
       }
     },
     {
@@ -961,6 +1976,10 @@
       "text": {
         "en": "The Twilight Order's outpost among the Karui: smiles, golden bells and the promise of a world without gods.",
         "pt": "O posto da Ordem do Crepúsculo entre os Karui: sorrisos, sinos dourados e a promessa de um mundo sem deuses."
+      },
+      "summary": {
+        "pt": "Entreposto da Ordem do Crepúsculo entre os Karui.",
+        "en": "Outpost of the Twilight Order among the Karui."
       }
     },
     {
@@ -969,6 +1988,10 @@
       "text": {
         "en": "Makoru's home, which she left twenty years ago. The first time, you are politely received. The second time, Blood Fever has taken everyone.",
         "pt": "A casa de Makoru, que ela deixou há vinte anos. Na primeira visita, recebem você com educação. Na segunda, a febre sangrenta já tomou todo mundo."
+      },
+      "summary": {
+        "pt": "Terra natal de Makoru, depois tomada pela febre sangrenta.",
+        "en": "Makoru's homeland, later overtaken by Blood Fever."
       }
     },
     {
@@ -977,6 +2000,10 @@
       "text": {
         "en": "The hideaway of Cedrus and those hiding from the Order. It may not be much, but it is safe.",
         "pt": "O esconderijo de Cedrus e de quem foge da Ordem. Não é grande coisa, mas é seguro."
+      },
+      "summary": {
+        "pt": "Esconderijo de Cedrus e dos sobreviventes que fogem da Ordem em Oriath.",
+        "en": "Shelter of Cedrus and those hiding from the Order in Oriath."
       }
     },
     {
@@ -985,6 +2012,10 @@
       "text": {
         "en": "The arena where Oriath cheered for death. The champion is still there: Thrax, a cyclops of Trarthus, waiting for a challenger.",
         "pt": "A arena onde Oriath torcia pela morte. O campeão ainda está lá: Thrax, um ciclope de Trarthus, à espera de um desafiante."
+      },
+      "summary": {
+        "pt": "Antiga arena de Oriath, onde o ciclope Thrax ainda espera desafiantes.",
+        "en": "Oriath's old arena, where the cyclops Thrax still awaits challengers."
       }
     },
     {
@@ -993,6 +2024,10 @@
       "text": {
         "en": "The temple where the Templar displayed their heroes. Marble statues stare at a single point, and a hidden ladder leads down to what they did not show.",
         "pt": "O templo onde os Templários exibiam seus heróis. Estátuas de mármore encaram um mesmo ponto, e uma escada escondida desce para o que eles não mostravam."
+      },
+      "summary": {
+        "pt": "Templo dos heróis Templários, com uma passagem secreta abaixo das estátuas.",
+        "en": "Temple of Templar heroes, hiding a secret stair beneath its statues."
       }
     },
     {
@@ -1001,6 +2036,10 @@
       "text": {
         "en": "The home of Dominus, the High Templar who exiled the hero of the first game. A painter he hand-picked left a journal that begins with pride and promises never to fail him.",
         "pt": "A casa de Dominus, o Sumo Templário que exilou o herói do primeiro jogo. Uma pintora escolhida por ele deixou um diário que começa orgulhoso e promete nunca falhar."
+      },
+      "summary": {
+        "pt": "Antiga propriedade de Dominus, o Sumo Templário do primeiro jogo.",
+        "en": "Former estate of Dominus, the High Templar of the first game."
       }
     },
     {
@@ -1009,6 +2048,10 @@
       "text": {
         "en": "A school for nine children and a single destiny. The headmaster's records judge each as a candidate for Saviour, from brilliant Martia to rebellious Essie. Only one would be chosen.",
         "pt": "Uma escola para nove crianças e um só destino. As fichas do diretor julgam cada uma como candidata a Salvador, da brilhante Martia à rebelde Essie. Só uma seria escolhida."
+      },
+      "summary": {
+        "pt": "Escola onde nove crianças foram avaliadas para se tornar o Salvador da Ordem.",
+        "en": "School where nine children were judged to become the Order's Saviour."
       }
     },
     {
@@ -1017,6 +2060,10 @@
       "text": {
         "en": "Nero the Pontifex preaches here against Sin and Innocence, whom he calls brothers of tyranny. The sermon invites all to turn from twilight to dawn.",
         "pt": "O pontífice Nero prega aqui contra Sin e Innocence, que ele chama de irmãos da tirania. O sermão convida todos a deixar o crepúsculo e entrar no amanhecer."
+      },
+      "summary": {
+        "pt": "Salão onde o pontífice Nero prega contra Sin e Innocence.",
+        "en": "Hall where Pontifex Nero preaches against Sin and Innocence."
       }
     },
     {
@@ -1025,6 +2072,10 @@
       "text": {
         "en": "A dream with Asala as goddess. Harmony for those who follow, the sands for those who doubt.",
         "pt": "Um sonho em que Asala é a deusa de todos. Harmonia para quem segue, areia para quem duvida."
+      },
+      "summary": {
+        "pt": "Pesadelo em que Asala vira uma deusa que exige obediência absoluta.",
+        "en": "Nightmare where Asala becomes a goddess demanding total obedience."
       }
     },
     {
@@ -1033,6 +2084,10 @@
       "text": {
         "en": "What Doryani calls progress, with nobody to say enough. The Prodigium is himself, remade.",
         "pt": "O que Doryani chama de progresso, sem ninguém para dizer chega. O Prodígio é ele mesmo, refeito."
+      },
+      "summary": {
+        "pt": "Pesadelo de Doryani, onde a ciência avança sem limites.",
+        "en": "Doryani's nightmare, where science pushes on without restraint."
       }
     },
     {
@@ -1041,6 +2096,10 @@
       "text": {
         "en": "Tavakai as the supreme warrior, leading a people that will never again be slaves to anyone.",
         "pt": "Tavakai como o guerreiro supremo, à frente de um povo que nunca mais será escravo de ninguém."
+      },
+      "summary": {
+        "pt": "Pesadelo de Tavakai como guerreiro supremo de um povo em guerra eterna.",
+        "en": "Tavakai's nightmare as supreme warrior of a people in endless war."
       }
     },
     {
@@ -1049,6 +2108,10 @@
       "text": {
         "en": "The memory of a son still small, kept by the mother who gave him up.",
         "pt": "A memória do filho ainda pequeno, guardada pela mãe que o entregou."
+      },
+      "summary": {
+        "pt": "Sonho de Oriana, guardando a lembrança do filho ainda criança.",
+        "en": "Oriana's dream, holding onto the memory of her young son."
       }
     },
     {
@@ -1057,6 +2120,10 @@
       "text": {
         "en": "The centre of the Beast, where the nightmares that feed the world's thaumaturgy come from.",
         "pt": "O centro da Besta, de onde saem os pesadelos que alimentam a taumaturgia do mundo."
+      },
+      "summary": {
+        "pt": "Coração da Besta, fonte dos pesadelos e da taumaturgia do mundo.",
+        "en": "Heart of the Beast, source of the world's nightmares and thaumaturgy."
       }
     }
   ]

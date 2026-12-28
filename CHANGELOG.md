@@ -9,6 +9,7 @@ All notable changes to Overgrim. The base app changes are in the
 - Show Edit only on widgets with an editor.
 - League mechanics: every mechanic now explains its rewards and how to use them, with inline item icons and a full Expedition guide (runeshapes, Verisium Anvil, Sagas, Crests, Fluxes, Starlit Ore and Alloys).
 - Endgame: added See mechanic links, Atziri's Temple objective, Sevira's signet keys, Atlas master specialties, boss notes, Fate icons and new map tips.
+- Lore: added 33 verified characters and bosses across Acts 2-6 (with wiki portraits, including Lumerius) and Quick-mode summaries for all 46 places.
 
 ## 0.1.1
 

@@ -90,6 +90,7 @@ describe("história", () => {
     const places = new Set<string>();
     for (const place of data.places) {
       expect(areas.get(place.area), place.area).toBe(place.act);
+      expect(place.summary?.pt, place.area).toBeTruthy();
       expect(place.text.pt, place.area).toBeTruthy();
       expect(places.has(place.area), place.area).toBe(false);
       places.add(place.area);

@@ -111,7 +111,7 @@
             </ul>
           </section>
 
-          <section v-if="full && act.places.length">
+          <section v-if="act.places.length">
             <h4 class="ext-lore__group">{{ t("lore.places") }}</h4>
             <ul class="ext-lore__cards">
               <li
@@ -132,7 +132,9 @@
                     :label="t('lore.you_are_here')"
                   />
                 </div>
-                <LoreText :text="text(place.text)" />
+                <LoreText
+                  :text="full ? text(place.text) : text(place.summary ?? place.text)"
+                />
               </li>
             </ul>
           </section>

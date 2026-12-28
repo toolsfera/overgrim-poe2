@@ -29,6 +29,8 @@ export interface LorePlace {
   /** Área (id do areas.json); o nome sai dos dados do jogo. */
   area: string;
   act: number;
+  /** Resumo curto para o modo Rápido; sem ele, cai para `text`. */
+  summary?: LocalizedText;
   text: LocalizedText;
 }
 
@@ -144,6 +146,9 @@ export function parseLore(json: string): Result<LoreData, JsonReadError> {
         return {
           area: requiredString(obj, "area", path),
           act: requiredNumber(obj, "act", path),
+          ...(obj.summary
+            ? { summary: localizedField(obj, "summary", `${path}.summary`) }
+            : {}),
           text: localizedField(obj, "text", path),
         };
       },
