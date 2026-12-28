@@ -35,8 +35,17 @@ export function useOrbAdvice(item: () => ParsedItem) {
         })
       : undefined,
   );
+  const locked = computed(() => {
+    const current = item();
+    return Boolean(
+      current.isCorrupted ||
+        current.isMirrored ||
+        current.isSanctified ||
+        current.isUnmodifiable,
+    );
+  });
   const advice = computed<OrbAdvice | undefined>(() =>
-    active.value && fitBuild.value && tiers.value
+    active.value && fitBuild.value && tiers.value && !locked.value
       ? orbAdvice(swap.value, potential.value, !!otherPiece.value)
       : undefined,
   );

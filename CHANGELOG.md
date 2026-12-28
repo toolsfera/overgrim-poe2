@@ -11,7 +11,7 @@ All notable changes to Overgrim. The base app changes are in the
 - Endgame: added See mechanic links, Atziri's Temple objective, Sevira's signet keys, Atlas master specialties, boss notes, Fate icons and new map tips.
 - Lore: added 33 verified characters and bosses across Acts 2-6 (with wiki portraits, including Lumerius) and Quick-mode summaries for all 46 places.
 - Lore: stacked characters, bosses, and places in full-width horizontal grids and stacked place titles above their descriptions.
-- Before and after: show a clear note (including corrupted-only) instead of an empty Before/After table when no mods or values changed.
+- Before and after: show a clear note (including corrupted-only) instead of an empty Before/After table when no mods or values changed, and show a clear Corrupted/locked notice without the orb prompt on corrupted or locked items.
 
 ## 0.1.1
 

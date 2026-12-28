@@ -36,8 +36,8 @@
     },
     {
       "type": "fixed",
-      "pt": "Antes e depois mostra aviso claro quando nada mudou (inclusive quando só corrompeu) no lugar da tabela vazia.",
-      "en": "Before and after shows a clear note when nothing changed (including corrupted-only) instead of an empty table."
+      "pt": "Antes e depois mostra aviso claro quando nada mudou (inclusive quando só corrompeu) e exibe selo e recado de corrompido ou travado sem o aviso de orbe.",
+      "en": "Before and after shows a clear note when nothing changed (including corrupted-only) and shows a Corrupted/locked notice without the orb prompt."
     }
   ]
 }

@@ -46,10 +46,20 @@
         v-if="pinned === null && lastCaptured?.id === open.id"
         :item="lastCaptured.item"
       />
-      <ExtNote
-        v-if="open.steps.length < 2"
-        :text="t('craft_log.first', { key: hotkey })"
-      />
+      <template v-if="open.steps.length < 2">
+        <div v-if="now.corrupted" class="ext-craftlog__head">
+          <ExtBadge tone="bad" :label="t('craft_log.corrupted')" />
+        </div>
+        <ExtNote
+          :text="
+            now.corrupted
+              ? t('craft_log.locked_corrupted')
+              : locked
+                ? t('craft_log.not_craftable')
+                : t('craft_log.first', { key: hotkey })
+          "
+        />
+      </template>
       <template v-else>
         <ExtTabs
           v-if="!embedded"
@@ -254,6 +264,15 @@ function showView(value: "last" | "total") {
 
 const steps = computed<ItemSnapshot[]>(() => open.value?.steps ?? []);
 const now = computed(() => steps.value[steps.value.length - 1]);
+const locked = computed(() =>
+  Boolean(
+    now.value?.corrupted ||
+      (lastCaptured.value?.id === open.value?.id &&
+        (lastCaptured.value.item.isMirrored ||
+          lastCaptured.value.item.isSanctified ||
+          lastCaptured.value.item.isUnmodifiable)),
+  ),
+);
 const toIndex = computed(() => pinned.value ?? steps.value.length - 1);
 const fromIndex = computed(() =>
   pinned.value === null && view.value === "total" ? 0 : toIndex.value - 1,

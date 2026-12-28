@@ -2190,6 +2190,7 @@ export const en = {
       "Ctrl+C alone does not include the mods. Use Ctrl+Alt+C on the item.",
     first:
       "Starting snapshot saved. Use the orb and press {key} on the item again.",
+    locked_corrupted: "This item is corrupted and has no more room for orbs.",
     item: "Item",
     steps: "{n} step | {n} steps",
     view: { last: "Last step", total: "Since the start" },

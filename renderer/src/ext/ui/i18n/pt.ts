@@ -2193,6 +2193,7 @@ export const pt: ExtMessages = {
     simple_copy: "O Ctrl+C sozinho não traz os mods. Use Ctrl+Alt+C no item.",
     first:
       "Retrato inicial guardado. Use o orbe e aperte {key} de novo no item.",
+    locked_corrupted: "Esta peça está corrompida e não tem mais espaço para orbes.",
     item: "Item",
     steps: "{n} passo | {n} passos",
     view: { last: "Último passo", total: "Desde o começo" },
