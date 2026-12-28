@@ -17,14 +17,27 @@
           <strong>{{ name(row.name) }}</strong>
           <small>{{ english(row.name) }}</small>
           <p><RichText :text="row.do" /></p>
-          <button
-            v-if="row.boss"
-            type="button"
-            class="ext-objs__more"
-            @click="emit('boss', row.boss)"
+          <div
+            v-if="row.boss || (row.mechanic && canOpenMechanic)"
+            class="ext-objs__links"
           >
-            {{ t("endgame.see_boss") }} <ExtIcon name="arrow-right" />
-          </button>
+            <button
+              v-if="row.boss"
+              type="button"
+              class="ext-objs__more"
+              @click="emit('boss', row.boss)"
+            >
+              {{ t("endgame.see_boss") }} <ExtIcon name="arrow-right" />
+            </button>
+            <button
+              v-if="row.mechanic && canOpenMechanic"
+              type="button"
+              class="ext-objs__more"
+              @click="emit('mechanic', row.mechanic)"
+            >
+              {{ t("endgame.see_mechanic") }} <ExtIcon name="arrow-right" />
+            </button>
+          </div>
         </div>
         <div class="ext-objs__side">
           <span v-if="row.id === next" class="ext-objs__next">{{
@@ -71,8 +84,9 @@ const props = defineProps<{
   objectives: readonly EndgameObjective[];
   marks: EndgameMarks;
   char: string;
+  canOpenMechanic?: boolean;
 }>();
-const emit = defineEmits<{ (e: "boss", id: string): void }>();
+const emit = defineEmits<{ (e: "boss" | "mechanic", id: string): void }>();
 const { t } = useExtI18n();
 const { say, name, english } = useNames();
 
@@ -92,7 +106,12 @@ const groups = computed(() =>
       id,
       rows: list,
       done: list.filter((r) => r.state === "done").length,
-      hint: id === "permanent" ? t("endgame.permanent_hint") : "",
+      hint:
+        id === "permanent"
+          ? t("endgame.permanent_hint")
+          : id === "masters"
+            ? t("endgame.masters_hint")
+            : "",
     };
   }),
 );
@@ -175,8 +194,13 @@ const groups = computed(() =>
   margin-top: var(--ext-space-1);
   line-height: 1.45;
 }
-.ext-objs__more {
+.ext-objs__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ext-space-1) var(--ext-space-3);
   margin-top: var(--ext-space-1);
+}
+.ext-objs__more {
   color: var(--ext-muted);
   font-size: 0.875rem;
 }

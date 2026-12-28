@@ -18,13 +18,17 @@
         :objectives="data.objectives"
         :marks="marks"
         :char="char"
+        :can-open-mechanic="Boolean(openWidget)"
         @boss="openBoss"
+        @mechanic="openMechanic"
       />
       <EndgameBosses
         v-else-if="state.tab === 'bosses'"
         :bosses="data.bosses"
         :marks="marks"
         :char="char"
+        :can-open-mechanic="Boolean(openWidget)"
+        @mechanic="openMechanic"
       />
       <EndgameAscendancy
         v-else-if="state.tab === 'ascendancy'"
@@ -43,6 +47,7 @@ import { loadEndgame } from "../../adapters/ext-data/load-crafting-data";
 import { objectiveState } from "../../core/endgame/progress";
 import type { IconName } from "../icons/icons";
 import { ExtNote, ExtTabs } from "../components";
+import { useOpenWidget } from "../composables/use-open-widget";
 import { useExtI18n } from "../i18n";
 import { campaignLive } from "../reference/campaign-live";
 import GameDataStale from "../game-data/GameDataStale.vue";
@@ -60,6 +65,7 @@ import EndgameTips from "./EndgameTips.vue";
 import { useLoaded } from "./use-endgame-data";
 
 const { t } = useExtI18n();
+const openWidget = useOpenWidget();
 const { data, error } = useLoaded(loadEndgame);
 const char = computed(() => campaignLive.charName);
 const marks = computed(() => endgameMarks(char.value));
@@ -87,5 +93,9 @@ const tabs = computed(() =>
 function openBoss(id: string) {
   state.boss = id;
   state.tab = "bosses";
+}
+function openMechanic(id: string) {
+  state.mechanic = id;
+  openWidget?.("ext-league-mechanics");
 }
 </script>

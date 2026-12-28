@@ -224,6 +224,10 @@
     "glossary": ["ContainsAbyss"],
     "words": ["well of souls", "abyssal power"]
   },
+  "objectives/atziri-temple": {
+    "glossary": ["IncursionCrystal"],
+    "words": ["atziri", "vaal ruins"]
+  },
   "objectives/silas": {
     "glossary": ["ConquerorsSupplies"],
     "words": ["last bastion", "silas"]
@@ -278,5 +282,18 @@
     "glossary": ["CorruptedNexus", "Cleansed"],
     "atlas": ["RedCleansedNotable"],
     "words": ["nexus", "cleansed"]
+  },
+  "tips/waystone-craft": {
+    "glossary": ["Waystone", "LimitedRespawn"],
+    "words": ["waystone"]
+  },
+  "tips/atlas-points": {
+    "glossary": ["BonusMapEvent"],
+    "words": ["atlas passive", "atlas point"]
+  },
+  "tips/cleansed": {
+    "glossary": ["CorruptedNexus", "Cleansed", "Tablet"],
+    "atlas": ["RedCleansedNotable"],
+    "words": ["cleansed", "tablet"]
   }
 }

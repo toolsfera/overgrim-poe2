@@ -1,6 +1,6 @@
 {
  "patch": "1.0.1",
- "reviewedAt": "2026-12-24",
+ "reviewedAt": "2026-12-27",
  "sources": [
   "repoe",
   "poe2db",
@@ -92,8 +92,8 @@
     "pt": "O Monólito Ardente"
    },
    "do": {
-    "en": "Collect the three fragments in the Fortress and beat *The Arbiter of Ash*.",
-    "pt": "Junte os três fragmentos na Fortaleza e vença *O Árbitro das Cinzas*."
+    "en": "Collect [[Ancient Crisis Fragment]], [[Faded Crisis Fragment]] and [[Weathered Crisis Fragment]] in the Fortress and beat *The Arbiter of Ash*.",
+    "pt": "Junte [[Ancient Crisis Fragment]], [[Faded Crisis Fragment]] e [[Weathered Crisis Fragment]] na Fortaleza e vença *O Árbitro das Cinzas*."
    },
    "art": "arbiter-ash",
    "gives": {
@@ -113,8 +113,8 @@
     "pt": "A Torre da Origem"
    },
    "do": {
-    "en": "Build the Origin Core and beat *The Arbiter of Divinity*.",
-    "pt": "Monte o Núcleo de Origem e vença *O Árbitro da Divindade*."
+    "en": "Build the [[Origin Core]] and beat *The Arbiter of Divinity*.",
+    "pt": "Monte o [[Origin Core]] e vença *O Árbitro da Divindade*."
    },
    "art": "arbiter-divinity",
    "gives": {
@@ -134,8 +134,8 @@
     "pt": "Dádiva de Olroth"
    },
    "do": {
-    "en": "Beat Olroth in a *Grand Expedition* and right-click the Boon to use it.",
-    "pt": "Vença Olroth numa *Grande Expedição* e clique com o botão direito na Dádiva para usar."
+    "en": "Beat Olroth in a *Grand Expedition* and right-click the Boon. Arm [[Olroth's Saga]] before a Logbook to guarantee him.",
+    "pt": "Vença Olroth numa *Grande Expedição* e clique direito na Dádiva. Ative [[Olroth's Saga]] antes do Diário para garanti-lo."
    },
    "art": "expedition",
    "gives": {
@@ -151,8 +151,8 @@
     "pt": "Dádiva de Vorana"
    },
    "do": {
-    "en": "Beat Vorana in a *Grand Expedition* and right-click the Boon to use it.",
-    "pt": "Vença Vorana numa *Grande Expedição* e clique com o botão direito na Dádiva para usar."
+    "en": "Beat Vorana in a *Grand Expedition* and right-click the Boon. Arm [[Vorana's Saga]] before a Logbook to guarantee her.",
+    "pt": "Vença Vorana numa *Grande Expedição* e clique direito na Dádiva. Ative [[Vorana's Saga]] antes do Diário para garanti-la."
    },
    "art": "expedition",
    "gives": {
@@ -168,8 +168,8 @@
     "pt": "Dádiva de Uhtred"
    },
    "do": {
-    "en": "Beat Uhtred in a *Grand Expedition* and right-click the Boon to use it.",
-    "pt": "Vença Uhtred numa *Grande Expedição* e clique com o botão direito na Dádiva para usar."
+    "en": "Beat Uhtred in a *Grand Expedition* and right-click the Boon. Arm [[Uhtred's Saga]] before a Logbook to guarantee him.",
+    "pt": "Vença Uhtred numa *Grande Expedição* e clique direito na Dádiva. Ative [[Uhtred's Saga]] antes do Diário para garanti-lo."
    },
    "art": "expedition",
    "gives": {
@@ -185,8 +185,8 @@
     "pt": "Dádiva de Medved"
    },
    "do": {
-    "en": "Beat Medved in a *Grand Expedition* and right-click the Boon to use it.",
-    "pt": "Vença Medved numa *Grande Expedição* e clique com o botão direito na Dádiva para usar."
+    "en": "Beat Medved in a *Grand Expedition* and right-click the Boon. Arm [[Medved's Saga]] before a Logbook to guarantee him.",
+    "pt": "Vença Medved numa *Grande Expedição* e clique direito na Dádiva. Ative [[Medved's Saga]] antes do Diário para garanti-lo."
    },
    "art": "expedition",
    "gives": {
@@ -302,6 +302,25 @@
    "mechanic": "abyss"
   },
   {
+   "id": "atziri-temple",
+   "group": "leagues",
+   "name": {
+    "en": "Atziri's Temple",
+    "pt": "Templo de Atziri"
+   },
+   "do": {
+    "en": "Charge 6 crystals at *Vaal Beacons*, power the terminal at the *Vaal Ruins* and build your path to Atziri.",
+    "pt": "Encha 6 cristais nos *Sinalizadores Vaal*, ligue o terminal nas *Ruínas Vaal* e monte o caminho até Atziri."
+   },
+   "art": "temple",
+   "items": [
+    "Temple Tablet"
+   ],
+   "seen": [],
+   "boss": "atziri",
+   "mechanic": "temple"
+  },
+  {
    "id": "silas",
    "group": "leagues",
    "name": {
@@ -337,8 +356,8 @@
    },
    "art": "nexus",
    "gives": {
-    "en": "Quests and bonuses from an Atlas master",
-    "pt": "Missões e bônus de um mestre do Atlas"
+    "en": "Atlas master: waystones, corruption and extra revive",
+    "pt": "Mestre do Atlas: pedras-guia, corrupção e renascimento extra"
    }
   },
   {
@@ -354,8 +373,8 @@
    },
    "art": "strongbox",
    "gives": {
-    "en": "Quests and bonuses from an Atlas master",
-    "pt": "Missões e bônus de um mestre do Atlas"
+    "en": "Atlas master: strongboxes, tablets, relics and exceptional items",
+    "pt": "Mestre do Atlas: caixas-fortes, tábuas, relíquias e itens excepcionais"
    },
    "seen": [
     "mapvaalvault"
@@ -374,8 +393,8 @@
    },
    "art": "exile",
    "gives": {
-    "en": "Quests and bonuses from an Atlas master",
-    "pt": "Missões e bônus de um mestre do Atlas"
+    "en": "Atlas master: extra rares, Powerful Map Bosses and high-risk hunts",
+    "pt": "Mestre do Atlas: raros extras, Chefes de Mapa Poderosos e caçadas"
    },
    "seen": [
     "map_hildacampsite"
@@ -410,12 +429,12 @@
      "pt": "Vença os chefes do *Portal Ocidental* e do *Portal Oriental*."
     },
     {
-     "en": "Beat Geonor in the *Western Enigma Chamber* and Doryani in the *Eastern Enigma Chamber*. Both ask for a tier 10 waystone or higher.",
-     "pt": "Vença Geonor na *Câmara Enigma Ocidental* e Doryani na *Câmara Enigma Oriental*. As duas pedem pedra-guia de nível 10 ou mais."
+     "en": "Beat Geonor in the *Western Enigma Chamber* and Doryani in the *Eastern Enigma Chamber*. Both ask for [[Waystone (Tier 10)]] or higher.",
+     "pt": "Vença Geonor na *Câmara Enigma Ocidental* e Doryani na *Câmara Enigma Oriental*. As duas pedem [[Waystone (Tier 10)]] ou mais."
     },
     {
-     "en": "Go back to the Monolith with one fragment of each kind and open the door.",
-     "pt": "Volte ao Monólito com um fragmento de cada tipo e abra a porta."
+     "en": "Go back to the Monolith with [[Ancient Crisis Fragment]], [[Faded Crisis Fragment]] and [[Weathered Crisis Fragment]] and open the door.",
+     "pt": "Volte ao Monólito com [[Ancient Crisis Fragment]], [[Faded Crisis Fragment]] e [[Weathered Crisis Fragment]] e abra a porta."
     }
    ],
    "keys": [
@@ -433,8 +452,8 @@
     }
    ],
    "repeat": {
-    "en": "Beat one citadel of each kind: *Iron* in Ezomyte cities, *Copper* in Faridun cities and *Stone* in Vaal cities. They all ask for a tier 15 waystone or higher.",
-    "pt": "Vença uma cidadela de cada tipo: *Ferro* em cidade ezomyta, *Cobre* em cidade faridun e *Pedra* em cidade vaal. Todas pedem pedra-guia de nível 15 ou mais."
+    "en": "Beat one citadel of each kind: *Iron* in Ezomyte cities, *Copper* in Faridun cities and *Stone* in Vaal cities. They all ask for [[Waystone (Tier 15)]] or higher.",
+    "pt": "Vença uma cidadela de cada tipo: *Ferro* em cidade ezomyta, *Cobre* em cidade faridun e *Pedra* em cidade vaal. Todas pedem [[Waystone (Tier 15)]] ou mais."
    },
    "uniques": [
     "Morior Invictus",
@@ -448,6 +467,10 @@
    "atlas": {
     "en": "Atlas points on every kill",
     "pt": "Pontos do Atlas a cada vitória"
+   },
+   "note": {
+    "en": "The boss has one-shot fire corridor attacks: check your build's defences before spending all three fragments.",
+    "pt": "O chefe tem ataques letais, como o corredor de fogo: confira as defesas da build antes de gastar os três fragmentos."
    }
   },
   {
@@ -469,12 +492,12 @@
      "pt": "Vença O Árbitro das Cinzas e explore a *Torre da Origem*."
     },
     {
-     "en": "In *The Patriarch Halls*, beat Phyx and take the [[Origin Spark]]. It asks for a tier 15 waystone or higher.",
-     "pt": "Em *Os Salões Patriarcais*, vença Phyx e pegue a [[Origin Spark]]. Pede pedra-guia de nível 15 ou mais."
+     "en": "In *The Patriarch Halls*, beat Phyx and take the [[Origin Spark]]. It asks for [[Waystone (Tier 15)]] or higher.",
+     "pt": "Em *Os Salões Patriarcais*, vença Phyx e pegue a [[Origin Spark]]. Pede [[Waystone (Tier 15)]] ou mais."
     },
     {
-     "en": "In *The Matriarch Halls*, beat Phya and take the [[Origin Cradle]]. It also asks for tier 15 or higher.",
-     "pt": "Em *Os Salões Matriarcais*, vença Phya e pegue o [[Origin Cradle]]. Também pede nível 15 ou mais."
+     "en": "In *The Matriarch Halls*, beat Phya and take the [[Origin Cradle]]. It also asks for [[Waystone (Tier 15)]] or higher.",
+     "pt": "Em *Os Salões Matriarcais*, vença Phya e pegue o [[Origin Cradle]]. Também pede [[Waystone (Tier 15)]] ou mais."
     },
     {
      "en": "Combine both inside the tower. They become the [[Origin Core]].",
@@ -539,8 +562,8 @@
      "pt": "Use a Pedra de Fenda para revelar um domínio da Fenda no Atlas."
     },
     {
-     "en": "In that domain's *Hive Fortress*, beat Tul and Esh and take the [[Breachlord Sac]]. It asks for a tier 6 waystone or higher.",
-     "pt": "Na *Fortaleza da Colmeia* desse domínio, vença Tul e Esh e pegue a [[Breachlord Sac]]. Pede pedra-guia de nível 6 ou mais."
+     "en": "In that domain's *Hive Fortress*, beat Tul and Esh and take the [[Breachlord Sac]]. It asks for [[Waystone (Tier 6)]] or higher.",
+     "pt": "Na *Fortaleza da Colmeia* desse domínio, vença Tul e Esh e pegue a [[Breachlord Sac]]. Pede [[Waystone (Tier 6)]] ou mais."
     },
     {
      "en": "Hand the Sac over at the *Monastery of the Keepers*.",
@@ -571,6 +594,10 @@
    "atlas": {
     "en": "3 points for the mechanic's tree",
     "pt": "3 pontos na árvore da mecânica"
+   },
+   "note": {
+    "en": "[[Breachstone]] also grows from [[Revelatory Wombgift]] (area 80+) at the *Genesis Tree*, and [[Breachlord Sac]] can be bought to skip the fortress.",
+    "pt": "[[Breachstone]] também sai de [[Revelatory Wombgift]] (área 80+) na *Árvore de Gênese*, e [[Breachlord Sac]] pode ser comprada para pular a fortaleza."
    }
   },
   {
@@ -631,6 +658,10 @@
    "atlas": {
     "en": "3 points for the mechanic's tree",
     "pt": "3 pontos na árvore da mecânica"
+   },
+   "note": {
+    "en": "The *Simulacrum* has 7 escalating waves. To refight the boss without another run, you can buy [[Raven's Reflection]].",
+    "pt": "O *Simulacrum* tem 7 levas cada vez mais duras. Para repetir o chefe sem outro *Simulacrum*, dá para comprar [[Raven's Reflection]]."
    }
   },
   {
@@ -652,8 +683,8 @@
      "pt": "Faça Rituais. O Tributo que sobra conta para receber [[An Audience with the King]]."
     },
     {
-     "en": "The Audience reveals the *Crux of Nothingness* on the Atlas. Beat The King in the Mists and take the [[Head of the King]]. It asks for a tier 14 waystone or higher.",
-     "pt": "A Audiência revela o *Cerne do Nada* no Atlas. Vença O Rei nas Brumas e pegue a [[Head of the King]]. Pede pedra-guia de nível 14 ou mais."
+     "en": "The Audience reveals the *Crux of Nothingness* on the Atlas. Beat The King in the Mists and take the [[Head of the King]]. It asks for [[Waystone (Tier 14)]] or higher.",
+     "pt": "A Audiência revela o *Cerne do Nada* no Atlas. Vença O Rei nas Brumas e pegue a [[Head of the King]]. Pede [[Waystone (Tier 14)]] ou mais."
     },
     {
      "en": "Bring the Head to Aoife in *Caer Tarth*. The *Rite of the Nameless* begins.",
@@ -690,6 +721,10 @@
    "atlas": {
     "en": "3 points for the mechanic's tree",
     "pt": "3 pontos na árvore da mecânica"
+   },
+   "note": {
+    "en": "If [[An Audience with the King]] appears without enough Tribute, *defer* it. To repeat the fight, 5 [[Call of the Shadows]] can be bought.",
+    "pt": "Quando [[An Audience with the King]] aparecer sem Tributo bastante, *adie* o favor. Para repetir a luta, 5 [[Call of the Shadows]] podem ser comprados."
    }
   },
   {
@@ -707,8 +742,8 @@
    ],
    "steps": [
     {
-     "en": "Follow *The Grand Expedition* quest. Logbooks open islands in the Atlas ocean.",
-     "pt": "Siga a missão *A Grande Expedição*. Os diários abrem ilhas no oceano do Atlas."
+     "en": "Follow *The Grand Expedition* quest. [[Expedition Logbook]] opens islands in the Atlas ocean.",
+     "pt": "Siga a missão *A Grande Expedição*. [[Expedition Logbook]] abre ilhas no oceano do Atlas."
     },
     {
      "en": "Beat Olroth and take the [[Shattered Triskelion]].",
@@ -743,6 +778,10 @@
    "atlas": {
     "en": "Points for the Expedition tree",
     "pt": "Pontos na árvore de Expedição"
+   },
+   "note": {
+    "en": "Arm [[Olroth's Saga]] before a Logbook to guarantee Olroth. The four Grand Expedition bosses also grant permanent Boons and Crests.",
+    "pt": "Ative [[Olroth's Saga]] no inventário antes do Diário para garantir Olroth. Os quatro chefes da Grande Expedição também dão Dádivas permanentes e Brasões."
    }
   },
   {
@@ -791,6 +830,10 @@
    "atlas": {
     "en": "3 points for the mechanic's tree",
     "pt": "3 pontos na árvore da mecânica"
+   },
+   "note": {
+    "en": "Abyssals steal modifiers from rares killed near the pit — pull dangerous rares away. [[Kulemak's Invitation]] can be bought to repeat.",
+    "pt": "Perto do fosso, os abissais roubam mods de raros mortos — mate raros perigosos longe. [[Kulemak's Invitation]] pode ser comprada para repetir."
    }
   },
   {
@@ -872,19 +915,32 @@
      "pt": "Vença a batalha do *Vilarejo Sitiado*."
     },
     {
-     "en": "Beat *Rathmire*, *Lazarin* and *Morukoa* castles, in any order, and then the three warlords, who only come in tier 15 or higher maps.",
-     "pt": "Vença os castelos *Rathmire*, *Lazarin* e *Morukoa*, em qualquer ordem, e depois os três senhores da guerra, que só vêm em mapa de tier 15 ou mais."
+     "en": "Beat *Rathmire*, *Lazarin* and *Morukoa* castles, in any order, and then the three warlords, who only come in [[Waystone (Tier 15)]] or higher maps.",
+     "pt": "Vença os castelos *Rathmire*, *Lazarin* e *Morukoa*, em qualquer ordem, e depois os três senhores da guerra, que só vêm em mapa com [[Waystone (Tier 15)]] ou mais."
     },
     {
      "en": "With the three keys, open the vault and free the prisoner.",
      "pt": "Com as três chaves, abra o cofre e solte o prisioneiro."
     },
     {
-     "en": "Collect Sevira's three Signets and hand them over at the *Sanguar Sanctuary*.",
-     "pt": "Junte os três Sinetes de Sevira e entregue-os no *Santuário Sanguar*."
+     "en": "Collect [[Sevira's First Signet]], [[Sevira's Second Signet]] and [[Sevira's Third Signet]] and hand them over at the *Sanguar Sanctuary*.",
+     "pt": "Junte [[Sevira's First Signet]], [[Sevira's Second Signet]] e [[Sevira's Third Signet]] e entregue-os no *Santuário Sanguar*."
     }
    ],
-   "keys": [],
+   "keys": [
+    {
+     "item": "Sevira's First Signet",
+     "count": 1
+    },
+    {
+     "item": "Sevira's Second Signet",
+     "count": 1
+    },
+    {
+     "item": "Sevira's Third Signet",
+     "count": 1
+    }
+   ],
    "repeat": {
     "en": "There is a repeatable version with another three Signets. Where they come from has not been published.",
     "pt": "Existe versão repetível com outros três Sinetes. De onde eles saem ainda não foi publicado."
@@ -990,8 +1046,8 @@
      },
      "key": "Inscribed Ultimatum",
      "how": {
-      "en": "10 trials, the three Fates and the fight against The Trialmaster.",
-      "pt": "10 provações, os três Destinos e a luta contra O Mestre das Provações."
+      "en": "10 trials, then [[Cowardly Fate]], [[Deadly Fate]] and [[Victorious Fate]] (farmed or bought) to face The Trialmaster.",
+      "pt": "10 provações, depois [[Cowardly Fate]], [[Deadly Fate]] e [[Victorious Fate]] (obtidos ou comprados) para enfrentar O Mestre das Provações."
      }
     }
    ]
@@ -1018,11 +1074,65 @@
      "pt": "Três do mesmo nível viram uma do seguinte na bancada, até o 15."
     },
     {
-     "en": "Tier 16 only comes from corrupting a tier 15 with a [[Vaal Orb]].",
-     "pt": "Nível 16 só sai corrompendo uma de nível 15 com [[Vaal Orb]]."
+     "en": "Tier 16 only comes from corrupting [[Waystone (Tier 15)]] with a [[Vaal Orb]].",
+     "pt": "Nível 16 só sai corrompendo [[Waystone (Tier 15)]] com [[Vaal Orb]]."
     }
    ],
    "item": "Waystone (Tier 15)"
+  },
+  {
+   "id": "waystone-craft",
+   "name": {
+    "en": "Preparing waystones",
+    "pt": "Preparar pedras-guia"
+   },
+   "points": [
+    {
+     "en": "Use [[Orb of Alchemy]], [[Regal Orb]] and [[Exalted Orb]] for more drops, keeping an eye on how many revives remain.",
+     "pt": "Use [[Orb of Alchemy]], [[Regal Orb]] e [[Exalted Orb]] para mais prêmio, sempre de olho nos renascimentos restantes."
+    },
+    {
+     "en": "For heavier juicing, desecrate with [[Preserved Vertebrae]] (Abyss) or instil Liquid Emotions such as [[Diluted Liquid Greed]] (Delirium).",
+     "pt": "Para turbinar mais, profane com [[Preserved Vertebrae]] (Abismo) ou instile Emoções Líquidas como [[Diluted Liquid Greed]] (Delírio)."
+    }
+   ],
+   "item": "Orb of Alchemy"
+  },
+  {
+   "id": "atlas-points",
+   "name": {
+    "en": "Where Atlas points come from",
+    "pt": "Onde pegar pontos do Atlas"
+   },
+   "points": [
+    {
+     "en": "Main points come from *Fortresses* (5 per Crystalline Core) and from beating the two *Arbiters*.",
+     "pt": "Os pontos principais saem das *Fortalezas* (5 por Núcleo Cristalino) e de vencer os dois *Árbitros*."
+    },
+    {
+     "en": "Each league mechanic's own tree grows by beating its pinnacle boss. Only one *Atlas master* stays active per map and can be swapped freely.",
+     "pt": "A árvore própria de cada mecânica sobe vencendo o chefe supremo dela. Só um *Mestre do Atlas* fica ativo por mapa e pode ser trocado livremente."
+    }
+   ],
+   "art": "arbiter-ash"
+  },
+  {
+   "id": "cleansed",
+   "name": {
+    "en": "Cleansed areas and tablets",
+    "pt": "Áreas purificadas e tábuas"
+   },
+   "points": [
+    {
+     "en": "Beating a *Corrupted Nexus* cleanses nearby maps, swapping corruption for safer modifiers and unlocking [[Fracturing Orb]] with *Healing the Land*.",
+     "pt": "Vencer um *Nexus Corrompido* purifica os mapas vizinhos, trocando a corrupção por modificadores melhores e liberando [[Fracturing Orb]] com *Curando a Terra*."
+    },
+    {
+     "en": "Stack tablets from the same mechanic, prioritising item quantity, rarity and pack size.",
+     "pt": "Empilhe tábuas da mesma mecânica, priorizando quantidade, raridade de itens e tamanho de grupo."
+    }
+   ],
+   "art": "tablet"
   },
   {
    "id": "tablets",

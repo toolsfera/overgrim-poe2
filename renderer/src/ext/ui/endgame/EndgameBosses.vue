@@ -18,11 +18,19 @@
           }}</span>
         </p>
       </div>
-      <ExtCheckbox
-        :model-value="won.has(boss.id)"
-        :label="t('endgame.won')"
-        @update:model-value="setEndgameDone(char, bossMark(boss.id), $event)"
-      />
+      <div class="ext-boss__actions">
+        <ExtButton
+          v-if="boss.mechanic && canOpenMechanic"
+          icon="book"
+          :label="t('endgame.see_mechanic')"
+          @click="emit('mechanic', boss.mechanic)"
+        />
+        <ExtCheckbox
+          :model-value="won.has(boss.id)"
+          :label="t('endgame.won')"
+          @update:model-value="setEndgameDone(char, bossMark(boss.id), $event)"
+        />
+      </div>
     </header>
     <div class="ext-sheet__cols">
       <div class="ext-sheet__col">
@@ -68,7 +76,7 @@ export default { name: "ExtEndgameBosses" };
 import { computed } from "vue";
 import type { EndgameBoss } from "../../core/endgame/endgame";
 import { bossMark, type EndgameMarks } from "../../core/endgame/progress";
-import { ExtCheckbox, ExtIcon } from "../components";
+import { ExtButton, ExtCheckbox, ExtIcon } from "../components";
 import { useExtI18n } from "../i18n";
 import ArtPicker from "./ArtPicker.vue";
 import { endgameState as state, setEndgameDone } from "./endgame-store";
@@ -82,7 +90,9 @@ const props = defineProps<{
   bosses: readonly EndgameBoss[];
   marks: EndgameMarks;
   char: string;
+  canOpenMechanic?: boolean;
 }>();
+const emit = defineEmits<{ (e: "mechanic", id: string): void }>();
 const { t } = useExtI18n();
 const { say, name, english } = useNames();
 
@@ -109,3 +119,11 @@ const boss = computed(
 </script>
 
 <style src="./sheet.css"></style>
+<style scoped>
+.ext-boss__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ext-space-2) var(--ext-space-3);
+}
+</style>

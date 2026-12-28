@@ -14,12 +14,15 @@ export const endgameEn = {
   },
   permanent_hint:
     "They stay on the character for good. Each one comes from a Grand Expedition boss.",
+  masters_hint:
+    "Only one Atlas master is active per map, and you can swap freely before opening a map.",
   progress: "{0} of {1}",
   next: "Next",
   seen: "The log saw you there",
   done: "Mark as done",
   undo: "Mark as not done",
   see_boss: "How to reach the boss",
+  see_mechanic: "See mechanic",
   won: "I beat it",
   beaten: "beaten",
   not_beaten: "not yet",
@@ -47,7 +50,7 @@ export const endgameEn = {
     done: "done",
     next: "next",
     or: "or",
-    note: "The game gives up to the total of each step, not two points per run. The 1.0 patch notes do not change these steps, but do not confirm them either.",
+    note: "The game fills up to each step's total, not two points per run. Sekhemas rewards honour resistance on relics; Chaos rewards skipping modifiers that shut down your build.",
     no_build:
       "Choose your build in the build checker to see how many points are missing.",
     open_checker: "Open the build checker",
@@ -70,12 +73,15 @@ export const endgamePt: typeof endgameEn = {
   },
   permanent_hint:
     "Ficam no personagem para sempre. Cada um vem de um chefe da Grande Expedição.",
+  masters_hint:
+    "Só um mestre do Atlas fica ativo por mapa, e você troca livremente antes de abrir o mapa.",
   progress: "{0} de {1}",
   next: "Próximo",
   seen: "O log viu você lá",
   done: "Marcar como feito",
   undo: "Desmarcar",
   see_boss: "Como chegar no chefe",
+  see_mechanic: "Ver mecânica",
   won: "Já venci",
   beaten: "vencido",
   not_beaten: "ainda não",
@@ -102,7 +108,7 @@ export const endgamePt: typeof endgameEn = {
     done: "feito",
     next: "próximo",
     or: "ou",
-    note: "O jogo completa até o total de cada etapa, não dá dois pontos por tentativa. As notas da versão 1.0 não mudam estas etapas, mas também não confirmam.",
+    note: "O jogo completa até o total de cada etapa, não dá dois pontos por tentativa. Nas Sekhemas ajuda levar relíquias com resistência a Honra; no Caos, pule modificadores que travem sua build.",
     no_build:
       "Escolha a sua build no Verificador para ver quantos pontos faltam.",
     open_checker: "Abrir o Verificador",

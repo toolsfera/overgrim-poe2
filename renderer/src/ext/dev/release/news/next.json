@@ -18,6 +18,11 @@
       "type": "changed",
       "pt": "Mecânicas da liga explicam todas as recompensas, como usar cada uma e formas rúnicas na Expedição, com ícones nos textos.",
       "en": "League Mechanics explains all rewards, how to use each one and Expedition runeshapes, with inline item icons."
+    },
+    {
+      "type": "changed",
+      "pt": "Endgame revisado: Ver mecânica, Templo de Atziri, chaves de Sevira, mestres do Atlas, avisos nos chefes e novas dicas.",
+      "en": "Endgame guide expanded: See mechanic links, Atziri's Temple, Sevira's keys, Atlas masters, boss notes and new map tips."
     }
   ]
 }

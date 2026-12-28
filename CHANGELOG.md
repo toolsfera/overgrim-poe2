@@ -8,6 +8,7 @@ All notable changes to Overgrim. The base app changes are in the
 - Find the XP bar format at the top of Experience settings or switch it from the widget header.
 - Show Edit only on widgets with an editor.
 - League mechanics: every mechanic now explains its rewards and how to use them, with inline item icons and a full Expedition guide (runeshapes, Verisium Anvil, Sagas, Crests, Fluxes, Starlit Ore and Alloys).
+- Endgame: added See mechanic links, Atziri's Temple objective, Sevira's signet keys, Atlas master specialties, boss notes, Fate icons and new map tips.
 
 ## 0.1.1
 
