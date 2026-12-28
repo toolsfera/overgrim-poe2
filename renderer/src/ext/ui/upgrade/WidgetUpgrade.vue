@@ -42,17 +42,22 @@
             >
           </button>
         </div>
-        <p v-else class="ext-upgrade__muted">
-          {{ t("upgrade.workshop.no_worn") }}
-          <button
+        <ExtEmptyState
+          v-else
+          scene="craft"
+          compact
+          :headline="t('empty_state.default_headline')"
+          :title="t('upgrade.workshop.no_worn')"
+        >
+          <ExtButton
             v-if="openWidget"
-            type="button"
-            class="ext-link"
+            small
+            variant="primary"
+            icon="person"
+            :label="t('upgrade.checker')"
             @click="openWidget('ext-build-checker')"
-          >
-            {{ t("upgrade.checker") }}
-          </button>
-        </p>
+          />
+        </ExtEmptyState>
 
         <div v-if="upgradeCandidates.length" class="ext-upgrade__pinned">
           <span class="ext-upgrade__muted">{{
@@ -81,7 +86,17 @@
             />
           </span>
         </div>
-        <ExtNote v-else :text="t('upgrade.workshop.pin_hint')" />
+        <ExtNote
+          v-else
+          callout
+          icon="tip"
+          :title="t('upgrade.workshop.pin_tip_title')"
+          class="ext-upgrade__tip"
+        >
+          {{ t("upgrade.workshop.pin_hint_before") }}
+          <kbd>Ctrl+D</kbd>
+          {{ t("upgrade.workshop.pin_hint_after") }}
+        </ExtNote>
 
         <template v-if="selected">
           <ItemWorkshopPanel
@@ -130,6 +145,7 @@ import { useWornCandidates, type WornCandidate } from "./worn-candidates";
 import {
   ExtBanner,
   ExtButton,
+  ExtEmptyState,
   ExtFrame,
   ExtNote,
   ExtSlot,
@@ -154,6 +170,7 @@ export default defineComponent({
   components: {
     ExtBanner,
     ExtButton,
+    ExtEmptyState,
     ExtFrame,
     ExtNote,
     ExtSlot,
@@ -301,5 +318,9 @@ export default defineComponent({
   margin: 0;
   color: var(--ext-muted);
   font-size: 0.8125rem;
+}
+.ext-upgrade__tip {
+  width: 100%;
+  margin-inline: auto;
 }
 </style>

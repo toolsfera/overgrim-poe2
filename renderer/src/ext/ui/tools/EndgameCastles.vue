@@ -84,8 +84,19 @@
         :selected="selectedId"
         :label="t('tools_new.castles.map')"
         :describe="describe"
-        @select="toggle"
+        @select="selectFromMap"
       />
+      <div class="ext-castles__legend" aria-hidden="true">
+        <span><FactionMark faction="Maraketh" /> Maraketh</span>
+        <span><FactionMark faction="Ezomyte" /> Ezomyte</span>
+        <span><FactionMark faction="Karui" /> Karui</span>
+        <span class="ext-castles__legend-ring ext-castles__legend-ring--attack">
+          {{ t("castles_legend.attack") }}
+        </span>
+        <span class="ext-castles__legend-ring ext-castles__legend-ring--moon">
+          {{ t("castles_legend.moon") }}
+        </span>
+      </div>
 
       <article v-if="selected" class="ext-castles__detail">
         <header>
@@ -135,7 +146,7 @@
             v-for="near in neighbors"
             :key="near.index"
             type="button"
-            class="ext-castles__near"
+            class="ext-chip ext-castles__near"
             :title="describe(near)"
             @click="selectedId = near.index"
           >
@@ -166,6 +177,7 @@
           <tr
             v-for="castle in sorted.slice(0, limit)"
             :key="castle.index"
+            :data-castle-row="castle.index"
             class="ext-table__pick"
             :data-on="castle.index === selectedId"
             @click="toggle(castle.index)"
@@ -204,7 +216,25 @@
           </tr>
         </tbody>
       </table>
-      <ExtNote v-else :text="t('tools_new.castles.none')" />
+      <ExtEmptyState
+        v-else
+        scene="uniques"
+        compact
+        :headline="t('empty_state.search_headline')"
+        :title="t('tools_new.castles.none')"
+      >
+        <ExtButton
+          small
+          variant="ghost"
+          icon="close"
+          :label="t('empty_state.clear_filters')"
+          @click="
+            faction = '';
+            status = '';
+            query = '';
+          "
+        />
+      </ExtEmptyState>
       <ExtButton
         v-if="shown.length > limit"
         variant="ghost"
@@ -217,7 +247,14 @@
 
 <script setup lang="ts">
 import type { IconName } from "../icons/icons";
-import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import {
+  computed,
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  watch,
+} from "vue";
 import { AppConfig } from "@/web/Config";
 import { loadCastles } from "../../adapters/host/public-market";
 import { factionCounts } from "../../core/tools/castle-map";
@@ -229,6 +266,7 @@ import ToolPanel from "./ToolPanel.vue";
 import {
   ExtBadge,
   ExtButton,
+  ExtEmptyState,
   ExtField,
   ExtIcon,
   ExtInput,
@@ -323,6 +361,17 @@ watch([faction, status, query], () => (limit.value = PAGE));
 function toggle(index: number) {
   selectedId.value = selectedId.value === index ? null : index;
 }
+function selectFromMap(index: number) {
+  toggle(index);
+  if (selectedId.value == null) return;
+  const pos = sorted.value.findIndex((c) => c.index === index);
+  if (pos >= limit.value) limit.value = pos + 1;
+  nextTick(() => {
+    document
+      .querySelector(`[data-castle-row="${index}"]`)
+      ?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }).catch(() => undefined);
+}
 function strength(castle: Castle) {
   return `${formatNumber(Math.round(castle.relative_strength * 100), locale.value)}%`;
 }
@@ -365,6 +414,30 @@ onBeforeUnmount(() => controller?.abort());
 
 <style src="./tools.css" scoped></style>
 <style scoped>
+.ext-castles__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ext-space-2) var(--ext-space-4);
+  color: var(--ext-muted);
+  font-size: var(--ext-text-xs);
+}
+.ext-castles__legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ext-space-1);
+}
+.ext-castles__legend-ring::before {
+  content: "";
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid var(--ext-verdict-skip);
+  border-radius: 50%;
+}
+.ext-castles__legend-ring--moon::before {
+  border-color: var(--ext-glow);
+}
 .ext-castles__source,
 .ext-castles__filters,
 .ext-castles__factions,

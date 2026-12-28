@@ -13,6 +13,24 @@
       :results="rows.length"
       class="ext-ess__search"
     />
+    <button
+      v-if="prioritySlot"
+      type="button"
+      class="ext-chip ext-ess__prio"
+      :aria-pressed="slot === prioritySlot.essenceSlot"
+      @click="
+        slot = slot === prioritySlot.essenceSlot ? '' : prioritySlot.essenceSlot
+      "
+    >
+      {{
+        t(
+          slot === prioritySlot.essenceSlot
+            ? "essences_priority.all_slots"
+            : "essences_priority.filter_slot",
+          [t(`build_checker.slot.${prioritySlot.gearSlot}`)],
+        )
+      }}
+    </button>
     <SlotFilter
       v-if="allRows.length"
       v-model="slot"
@@ -99,9 +117,12 @@
             {{ row.special ? "" : t(`crafting.essences.grade.${row.grade}`) }}
           </td>
           <td v-for="g in groups" :key="g">
-            <span v-if="!row.cells[g].lines.length" class="ext-ess__none">{{
-              t("crafting.essences.no_effect")
-            }}</span>
+            <span
+              v-if="!row.cells[g].lines.length"
+              class="ext-ess__none"
+              :title="t('crafting.essences.no_effect')"
+              >—</span
+            >
             <template v-else>
               <span
                 v-for="(line, i) in row.cells[g].lines"
@@ -120,9 +141,11 @@
                 <span class="ext-ess__where"
                   >{{ slotList(row.cells[g].missing) }}:</span
                 >
-                <span class="ext-ess__none">{{
-                  t("crafting.essences.no_effect")
-                }}</span>
+                <span
+                  class="ext-ess__none"
+                  :title="t('crafting.essences.no_effect')"
+                  >—</span
+                >
               </span>
             </template>
           </td>
@@ -166,6 +189,7 @@ import {
 } from "../../adapters/ee2-data/crafting-text";
 import { useSlowFlag } from "../composables/use-slow-flag";
 import { useExtI18n } from "../i18n";
+import { selectedBuild } from "../build-checker/selected-build";
 import GameDataStale from "../game-data/GameDataStale.vue";
 import PriceCell from "../trade/PriceCell.vue";
 import GuideSearch from "./GuideSearch.vue";
@@ -215,6 +239,27 @@ export default defineComponent({
 
     /** A peça escolhida: sobra a coluna do grupo dela e só o que funciona nela. */
     const slot = ref<EssenceSlot | "">("");
+    const GEAR_TO_ESSENCE: Partial<Record<string, EssenceSlot>> = {
+      helmet: "helmet",
+      body: "body",
+      gloves: "gloves",
+      boots: "boots",
+      amulet: "amulet",
+      ring1: "ring",
+      ring2: "ring",
+      belt: "belt",
+      offhand: "shield",
+    };
+    const prioritySlot = computed(() => {
+      const analysis = selectedBuild.value;
+      if (!analysis?.slots) return null;
+      for (const [gearSlot, essenceSlot] of Object.entries(GEAR_TO_ESSENCE)) {
+        if (analysis.slots[gearSlot as keyof typeof analysis.slots]) {
+          return { gearSlot, essenceSlot: essenceSlot! };
+        }
+      }
+      return null;
+    });
     const groups = computed(() =>
       ESSENCE_GUIDE_GROUP_IDS.filter(
         (g) =>
@@ -315,6 +360,7 @@ export default defineComponent({
     return {
       t,
       slot,
+      prioritySlot,
       slotGroups,
       groups,
       error,
@@ -344,6 +390,12 @@ export default defineComponent({
 }
 .ext-ess__search {
   margin-top: var(--ext-space-2);
+}
+.ext-ess__prio {
+  margin-top: var(--ext-space-2);
+  height: var(--ext-control);
+  padding: 0 var(--ext-control-sm-pad);
+  font-size: var(--ext-control-sm-text);
 }
 .ext-ess__error {
   color: var(--ext-verdict-skip);

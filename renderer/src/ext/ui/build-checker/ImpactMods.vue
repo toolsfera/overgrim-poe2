@@ -13,9 +13,11 @@
       </h3>
       <ExtTabs v-model="side" :tabs="tabs" />
     </header>
-    <p v-if="!report" class="ext-impact__muted" role="status">
-      <ExtIcon name="spinner" spin /> {{ t("build_checker.impact.measuring") }}
-    </p>
+    <ExtLoader
+      v-if="!report"
+      compact
+      :label="t('build_checker.impact.measuring')"
+    />
     <template v-else>
       <p v-if="!rows.length" class="ext-impact__muted">
         {{ t("build_checker.impact.no_mods") }}
@@ -111,6 +113,7 @@ import {
   ExtButton,
   ExtFold,
   ExtIcon,
+  ExtLoader,
   ExtNote,
   ExtTabs,
 } from "../components";

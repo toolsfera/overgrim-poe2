@@ -114,12 +114,13 @@
         <strong>{{ t(`loot_filter.level_${overrides.strictness}`) }}.</strong>
         {{ t(`loot_filter.desc_${overrides.strictness}`) }}
       </p>
-      <StrictnessPreview
-        v-if="generated"
-        :level="overrides.strictness"
-        :document="generated.doc"
-        :document-at-level="documentAtStrictness"
-      />
+      <ExtFold v-if="generated" :label="t('filter_preview.toggle')">
+        <StrictnessPreview
+          :level="overrides.strictness"
+          :document="generated.doc"
+          :document-at-level="documentAtStrictness"
+        />
+      </ExtFold>
     </section>
 
     <section class="lf-section">

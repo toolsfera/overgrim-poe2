@@ -286,11 +286,8 @@ function openGem(name: string) {
 }
 .ext-gemv__grid {
   display: grid;
-  grid-template-columns: repeat(
-    auto-fill,
-    minmax(min(100%, max(38rem, 45%)), 1fr)
-  );
-  gap: var(--ext-space-3);
+  grid-template-columns: 1fr;
+  gap: var(--ext-space-2);
 }
 .ext-gemv__card {
   display: flex;
@@ -298,8 +295,7 @@ function openGem(name: string) {
   gap: var(--ext-space-2);
   --state: var(--ext-verdict-caution);
   padding: var(--ext-pad-box);
-  border: none;
-  border-inline-start: 5px solid var(--state);
+  border: 1px solid color-mix(in srgb, var(--state) 45%, var(--ext-line));
   border-radius: var(--ext-radius);
   background: var(--ext-well);
 }

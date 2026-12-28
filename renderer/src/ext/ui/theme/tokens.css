@@ -35,7 +35,8 @@
   /* --- Significado: igual em todas as skins --- */
   --ext-verdict-run: #89bd67;
   --ext-verdict-caution: #e9af4c;
-  --ext-verdict-skip: #ff785e;
+  --ext-verdict-skip: #ff856c;
+  --ext-alert-line: color-mix(in srgb, var(--ext-glow) 65%, var(--ext-gold));
   --ext-severity-1: #ceb282;
   --ext-severity-2: #e9af4c;
   --ext-severity-3: #ff785e;
@@ -51,8 +52,8 @@
   /* Versalete só em títulos e vereditos; frases e listas em Fontin normal. */
   --ext-font-display: "FontinSmallCaps", "Fontin", Georgia, serif;
   --ext-font-body: "Fontin", Georgia, serif;
-  --ext-text-xs: 0.75rem;
-  --ext-text-sm: 0.8125rem;
+  --ext-text-xs: max(0.75rem, 11.5px);
+  --ext-text-sm: max(0.8125rem, 12.5px);
   --ext-text-md: 0.875rem;
   --ext-text-lg: 1rem;
   --ext-text-title: 1.25rem;

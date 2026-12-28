@@ -10,6 +10,7 @@ export { default as ExtFrame } from "./ExtFrame.vue";
 export { default as ExtHotkeyLink } from "./ExtHotkeyLink.vue";
 export { default as ExtIcon } from "./ExtIcon.vue";
 export { default as ExtInput } from "./ExtInput.vue";
+export { default as ExtLoader } from "./ExtLoader.vue";
 export { default as ExtNote } from "./ExtNote.vue";
 export { default as ExtSection } from "./ExtSection.vue";
 export { default as ExtSelect } from "./ExtSelect.vue";

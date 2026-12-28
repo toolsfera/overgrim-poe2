@@ -71,6 +71,13 @@
         </li>
       </ul>
     </section>
+    <section class="ext-settings__card">
+      <ExtFold :label="t('ext.about.patrons')">
+        <p class="ext-settings__hint">
+          {{ patronNames }}
+        </p>
+      </ExtFold>
+    </section>
   </div>
 </template>
 
@@ -89,8 +96,10 @@ import {
   UPSTREAM_URL,
 } from "@ipc/ext/brand";
 import DiskUsage from "@/ext/ui/about/DiskUsage.vue";
+import { ExtFold } from "@/ext/ui/components";
 import FeedbackDialog from "@/ext/ui/feedback/FeedbackDialog.vue";
 import { FEEDBACK_ON } from "@/ext/ui/feedback/feedback-open";
+import { APP_PATRONS } from "@/assets/data";
 
 function checkForUpdates() {
   Host.sendEvent({
@@ -116,7 +125,7 @@ function fmtTime(millis: number) {
 
 export default defineComponent({
   name: "settings.about",
-  components: { DiskUsage, FeedbackDialog }, // [ext]
+  components: { DiskUsage, ExtFold, FeedbackDialog }, // [ext]
   inheritAttrs: false,
   setup() {
     const { t } = useI18n();
@@ -185,6 +194,7 @@ export default defineComponent({
       APP_ISSUES_URL,
       UPSTREAM_NAME,
       UPSTREAM_URL,
+      patronNames: APP_PATRONS.map((p) => p.from).join(" · "),
     };
   },
 });

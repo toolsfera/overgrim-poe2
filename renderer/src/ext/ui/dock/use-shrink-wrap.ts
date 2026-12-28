@@ -17,16 +17,20 @@ export function useShrinkWrap(
 ): { multiline: Ref<boolean> } {
   const multiline = ref(false);
   let run = 0;
+  let rafId = 0;
   /**
    * Mede sempre como se coubesse numa linha: o que está ao lado muda de forma com a resposta e
    * mudaria a conta. Tudo antes de o navegador pintar.
    */
   async function fit() {
     const mine = ++run;
-    multiline.value = false;
-    await nextTick();
     const node = list.value;
-    if (mine !== run || !node?.offsetWidth) return;
+    // No modo V3 full-width o menu controla a própria largura por CSS.
+    if (!node || node.closest(".ext-menu--v3")) return;
+    if (multiline.value) multiline.value = false;
+    await nextTick();
+    if (mine !== run || !node.offsetWidth) return;
+    const prevWidth = node.style.width;
     node.style.width = "";
     const items = Array.from(node.children) as HTMLElement[];
     if (!items.length) return;
@@ -40,10 +44,16 @@ export function useShrinkWrap(
     const end = Math.max(
       ...items.map((item) => item.getBoundingClientRect().right),
     );
-    node.style.width = `${Math.ceil(end - start)}px`;
+    const nextWidth = `${Math.ceil(end - start)}px`;
+    if (prevWidth !== nextWidth) node.style.width = nextWidth;
+    else node.style.width = prevWidth;
   }
   const refit = () => {
-    fit().catch(() => undefined);
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(() => {
+      rafId = 0;
+      fit().catch(() => undefined);
+    });
   };
   const observer = new ResizeObserver(refit);
   onMounted(() => {
@@ -51,6 +61,7 @@ export function useShrinkWrap(
     window.addEventListener("resize", refit);
   });
   onBeforeUnmount(() => {
+    if (rafId) cancelAnimationFrame(rafId);
     observer.disconnect();
     window.removeEventListener("resize", refit);
   });

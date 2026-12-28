@@ -31,6 +31,26 @@
           <WindowAdvisor />
           <DockTabs :tabs="tabs" @move="startMove" @close="wm.hide" />
           <button
+            v-if="sideCollapsed"
+            type="button"
+            class="ext-dock__action"
+            :title="t('side_panel.reopen')"
+            :aria-label="t('side_panel.reopen')"
+            @click="sideCollapsed = false"
+          >
+            <ExtIcon name="columns" />
+          </button>
+          <button
+            v-if="tabs.length > 3"
+            type="button"
+            class="ext-dock__action"
+            :title="t('dock.close_others')"
+            :aria-label="t('dock.close_others')"
+            @click="closeOthers"
+          >
+            <ExtIcon name="close" />
+          </button>
+          <button
             type="button"
             class="ext-dock__action"
             :title="t('dock.side')"
@@ -101,7 +121,7 @@ import {
   UNDOCKED_FLAG,
   stripBox,
 } from "./dock-store";
-import { decisorHeight, sideColumnWidth } from "./side-store";
+import { decisorHeight, sideCollapsed, sideColumnWidth } from "./side-store";
 import { MENU_SELECTOR, XP_SELECTOR } from "./beside-menu";
 import DockTabs from "./DockTabs.vue";
 import { WIDGET_TYPE_ICONS, widgetImage } from "./widget-icons";
@@ -203,6 +223,7 @@ onMounted(() => {
   nextTick(measureMenu).catch(() => undefined);
 });
 onBeforeUnmount(() => {
+  if (measureRaf) cancelAnimationFrame(measureRaf);
   dockPanel.value = null;
   window.removeEventListener("resize", readScreen);
   window.removeEventListener("resize", measureMenu);
@@ -224,9 +245,10 @@ const coversXp = ref(false);
 watch(coversXp, (covers) =>
   document.documentElement.toggleAttribute("data-ext-covers-xp", covers),
 );
+let measureRaf = 0;
 const menuObserver = new ResizeObserver(() => measureMenu());
 let observed: Array<Element | null> = [];
-function measureMenu() {
+function measureMenuNow() {
   const menu = document.querySelector(MENU_SELECTOR);
   const xp = document.querySelector(XP_SELECTOR);
   if (menu !== observed[0] || xp !== observed[1]) {
@@ -236,24 +258,25 @@ function measureMenu() {
   }
   const dock = root.value;
   if (!dock || !visible.value) {
-    menuBottom.value = 0;
-    coversXp.value = false;
+    if (menuBottom.value !== 0) menuBottom.value = 0;
+    if (coversXp.value !== false) coversXp.value = false;
     return;
   }
   const d = dock.getBoundingClientRect();
   const x = xp?.getBoundingClientRect();
-  coversXp.value =
+  const nextCovers =
     !!x?.width &&
     x.left < d.right &&
     x.right > d.left &&
     x.bottom > d.top &&
     x.top > window.innerHeight * XP_ZONE;
+  if (coversXp.value !== nextCovers) coversXp.value = nextCovers;
   if (!menu) {
-    menuBottom.value = 0;
+    if (menuBottom.value !== 0) menuBottom.value = 0;
     return;
   }
   const m = menu.getBoundingClientRect();
-  menuBottom.value = Math.max(
+  const nextBottom = Math.max(
     0,
     ...[m, stripBox.value]
       .filter(
@@ -266,6 +289,14 @@ function measureMenu() {
       )
       .map((box) => box!.bottom),
   );
+  if (menuBottom.value !== nextBottom) menuBottom.value = nextBottom;
+}
+function measureMenu() {
+  if (measureRaf) cancelAnimationFrame(measureRaf);
+  measureRaf = requestAnimationFrame(() => {
+    measureRaf = 0;
+    measureMenuNow();
+  });
 }
 
 function updateLayout(patch: Partial<typeof layout.value>) {
@@ -280,6 +311,12 @@ function updateLayout(patch: Partial<typeof layout.value>) {
 function undock() {
   if (activeDockId.value != null)
     wm.setFlag(activeDockId.value, UNDOCKED_FLAG, true);
+}
+function closeOthers() {
+  const keep = activeDockId.value;
+  for (const tab of tabs.value) {
+    if (tab.wmId !== keep) wm.hide(tab.wmId);
+  }
 }
 function switchSide() {
   updateLayout({
@@ -340,7 +377,8 @@ const space = computed(() =>
 const dockStyle = computed(() => {
   const style: Record<string, string> = { width: `${width.value}vw` };
   const edge = edgePadding();
-  const bottomEdge = edge + (decisorHeight.value ? decisorHeight.value + 6 : 0);
+  const bottomEdge =
+    edge + (decisorHeight.value ? decisorHeight.value + 12 : 0);
   if (space.value) {
     style.width = `${space.value.width}px`;
     style.left = `${space.value.left + edge}px`;
@@ -563,14 +601,12 @@ watch(
 .ext-dock__action {
   display: grid;
   place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-bottom: 0.25rem;
   border-radius: var(--ext-radius);
   color: var(--ext-muted);
-  font-size: 0.75rem;
-}
-.ext-dock__action {
-  margin-bottom: 0.25rem;
+  font-size: 0.8rem;
 }
 .ext-dock__action:hover {
   background: var(--ext-panel-raised);

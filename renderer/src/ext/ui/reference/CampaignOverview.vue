@@ -1,89 +1,97 @@
 <template>
   <section class="ext-over" :aria-label="t('reference.campaign.overview.name')">
-    <p class="ext-over__here">
-      <template v-if="view.here">
-        <ExtIcon name="pin" />
-        <strong>{{ areaText(view.here) }}</strong>
-        <span
-          >{{ t("reference.campaign.act", [view.here.act]) }},
-          {{
-            t("reference.campaign.overview.area_level", [view.here.level])
-          }}</span
-        >
-      </template>
-      <span v-else>{{ t("reference.campaign.overview.no_area") }}</span>
-    </p>
-
-    <ul class="ext-stats">
-      <ExtStat
-        v-for="stat in stats"
-        :key="stat.label"
-        :icon="stat.icon"
-        :label="stat.label"
-        :of="String(stat.total)"
-        :ratio="(stat.done / stat.total) * 100"
-        :tone="stat.done === stat.total ? 'ok' : undefined"
-        >{{ stat.done }}</ExtStat
-      >
-    </ul>
-
-    <div class="ext-stats">
-      <ExtStat
-        v-for="act in acts"
-        :key="act.act"
-        tag="button"
-        type="button"
-        icon="flag"
-        :label="t('reference.campaign.act', [act.act])"
-        :of="String(act.total)"
-        :ratio="(act.done / act.total) * 100"
-        :tone="act.done === act.total ? 'ok' : undefined"
-        :note="`${percent(act.done, act.total)}, ${bonusOf(act.act)}`"
-        :aria-current="act.act === view.here?.act ? 'true' : undefined"
-        :hint="t('reference.campaign.overview.go_act', [act.act])"
-        @click="emit('act', act.act)"
-        >{{ act.done }}</ExtStat
-      >
-    </div>
-
-    <div v-if="view.behind.length" class="ext-over__behind">
-      <h3>
-        {{ t("reference.campaign.overview.behind", [view.behind.length]) }}
-        <span>{{ t("reference.campaign.overview.behind_hint") }}</span>
-      </h3>
-      <ul>
-        <li v-for="row in behind" :key="row.key">
-          <ExtCheckbox
-            :aria-label="t('reference.campaign.now.mark', [row.quest])"
-            @update:model-value="setRewardTaken(row.reward, true)"
+    <div class="ext-over__bar">
+      <div class="ext-over__here">
+        <template v-if="view.here">
+          <ExtIcon name="pin" class="ext-over__pin" />
+          <div class="ext-over__loc">
+            <strong>{{ areaText(view.here) }}</strong>
+            <span>
+              {{ t("reference.campaign.act", [view.here.act]) }} —
+              {{
+                t("reference.campaign.overview.area_level", [view.here.level])
+              }}
+            </span>
+          </div>
+          <ExtBadge
+            v-if="sourceBadge"
+            :tone="sourceBadge.tone"
+            :label="sourceBadge.label"
           />
-          <button
-            type="button"
-            :title="t('reference.campaign.overview.find', [row.area])"
-            @click="emit('find', row.search)"
-          >
-            <span class="ext-over__stat">{{ row.text }}</span>
-            <span>{{ row.quest }}</span>
-            <small>{{ row.area }}</small>
-          </button>
+        </template>
+        <span v-else class="ext-over__empty">{{
+          t("reference.campaign.overview.no_area")
+        }}</span>
+      </div>
+
+      <ul class="ext-over__metrics">
+        <li
+          v-for="stat in stats"
+          :key="stat.label"
+          class="ext-over__metric"
+          :data-done="stat.done === stat.total || undefined"
+        >
+          <span class="ext-over__metric-head">
+            <ExtIcon :name="stat.icon" />
+            <span class="ext-over__metric-label">{{ stat.label }}</span>
+            <strong class="ext-over__metric-val"
+              >{{ stat.done }}<small>/{{ stat.total }}</small></strong
+            >
+          </span>
+          <span class="ext-over__track" aria-hidden="true">
+            <span
+              :style="{
+                width: `${stat.total ? Math.min(100, (stat.done / stat.total) * 100) : 0}%`,
+              }"
+            />
+          </span>
         </li>
       </ul>
-      <ExtButton
-        v-if="view.behind.length > LIMIT"
-        small
-        variant="ghost"
-        :aria-expanded="all"
-        :label="
-          t(
-            all
-              ? 'reference.campaign.overview.less'
-              : 'reference.campaign.overview.more',
-            [view.behind.length - LIMIT],
-          )
-        "
-        @click="all = !all"
-      />
     </div>
+
+    <ExtFold
+      v-if="view.behind.length"
+      class="ext-over__behind-fold"
+      :label="t('reference.campaign.overview.behind', [view.behind.length])"
+    >
+      <div class="ext-over__behind">
+        <p class="ext-over__behind-hint">
+          {{ t("reference.campaign.overview.behind_hint") }}
+        </p>
+        <ul>
+          <li v-for="row in behind" :key="row.key">
+            <ExtCheckbox
+              :aria-label="t('reference.campaign.now.mark', [row.quest])"
+              @update:model-value="setRewardTaken(row.reward, true)"
+            />
+            <button
+              type="button"
+              :title="t('reference.campaign.overview.find', [row.area])"
+              @click="emit('find', row.search)"
+            >
+              <span class="ext-over__stat">{{ row.text }}</span>
+              <span class="ext-over__quest">{{ row.quest }}</span>
+              <small>{{ row.area }}</small>
+            </button>
+          </li>
+        </ul>
+        <ExtButton
+          v-if="view.behind.length > LIMIT"
+          small
+          variant="ghost"
+          :aria-expanded="all"
+          :label="
+            t(
+              all
+                ? 'reference.campaign.overview.less'
+                : 'reference.campaign.overview.more',
+              [view.behind.length - LIMIT],
+            )
+          "
+          @click="all = !all"
+        />
+      </div>
+    </ExtFold>
   </section>
 </template>
 
@@ -93,10 +101,17 @@ export default { name: "ExtCampaignOverview" };
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
+import { AppConfig } from "@/web/Config";
 import { rewardKey, type CampaignData } from "../../core/reference/areas";
 import { campaignOverview } from "../../core/reference/campaign-overview";
 import { useExtI18n } from "../i18n";
-import { ExtButton, ExtCheckbox, ExtIcon, ExtStat } from "../components";
+import {
+  ExtBadge,
+  ExtButton,
+  ExtCheckbox,
+  ExtFold,
+  ExtIcon,
+} from "../components";
 import { campaignLive, setRewardTaken, takenSet } from "./campaign-live";
 import { useCampaignNames } from "./campaign-names";
 
@@ -107,15 +122,36 @@ const props = defineProps<{
   acts: { act: number; done: number; total: number }[];
 }>();
 const emit = defineEmits<{
-  (e: "act", act: number): void;
   (e: "find", area: string): void;
 }>();
 const { t } = useExtI18n();
 const { areaText, questText, bonusText } = useCampaignNames();
 
-/** Quantos bônus esquecidos cabem sem empurrar o guia para fora da tela. */
-const LIMIT = 8;
+/** Mostra poucos bônus esquecidos por padrão para a tabela caber na primeira dobra. */
+const LIMIT = 3;
 const all = ref(false);
+
+const sourceBadge = computed(() => {
+  if (!AppConfig().readClientLog) {
+    return {
+      tone: "muted" as const,
+      label: t("reference.campaign.now.source_log_off"),
+    };
+  }
+  if (campaignLive.source === "live") {
+    return {
+      tone: "good" as const,
+      label: t("reference.campaign.now.source_live"),
+    };
+  }
+  if (campaignLive.source === "historical" && campaignLive.areaId) {
+    return {
+      tone: "muted" as const,
+      label: t("reference.campaign.now.source_historical"),
+    };
+  }
+  return null;
+});
 
 const view = computed(() =>
   campaignOverview(props.data, takenSet(), campaignLive.areaId),
@@ -136,12 +172,6 @@ const stats = computed(() => {
     },
   ];
 });
-const percent = (done: number, total: number) =>
-  `${total ? Math.floor((done / total) * 100) : 0}%`;
-function bonusOf(act: number) {
-  const { done, total } = view.value.byAct.get(act) ?? { done: 0, total: 0 };
-  return t("reference.campaign.overview.act_bonus", [done, total]);
-}
 const behind = computed(() =>
   view.value.behind
     .slice(0, all.value ? undefined : LIMIT)
@@ -159,45 +189,111 @@ const behind = computed(() =>
 <style scoped>
 .ext-over {
   display: grid;
-  gap: var(--ext-space-3);
-  margin: var(--ext-space-2) 0 var(--ext-space-4);
+  gap: var(--ext-space-2);
+  margin: var(--ext-space-2) 0 var(--ext-space-3);
+}
+.ext-over__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ext-space-2) var(--ext-space-4);
+  padding: var(--ext-pad-row);
+  border: 1px solid var(--ext-line);
+  border-radius: var(--ext-radius);
+  background: var(--ext-well);
 }
 .ext-over__here {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ext-space-2);
+  min-width: 0;
+}
+.ext-over__pin {
+  color: var(--ext-gold);
+  font-size: 1rem;
+}
+.ext-over__loc {
+  display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: 0 var(--ext-space-2);
-  margin: 0;
-  color: var(--ext-muted);
 }
-.ext-over__here i {
-  color: var(--ext-gold);
-}
-.ext-over__here strong {
+.ext-over__loc strong {
   color: var(--ext-ink);
   font-family: var(--ext-font-display);
   font-size: 1.0625rem;
   font-weight: normal;
 }
-.ext-over__behind {
-  padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
+.ext-over__loc span,
+.ext-over__empty {
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
 }
-.ext-over__behind h3 {
+.ext-over__metrics {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 var(--ext-space-2);
-  margin: 0 0 var(--ext-space-2);
-  color: var(--ext-gold);
-  font: normal var(--ext-text-box) var(--ext-font-display);
+  align-items: center;
+  gap: var(--ext-space-2) var(--ext-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.ext-over__behind h3 span {
+.ext-over__metric {
+  display: grid;
+  gap: 4px;
+  min-width: 7.5rem;
+}
+.ext-over__metric-head {
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-1);
   color: var(--ext-muted);
-  font-family: var(--ext-font-body);
-  font-size: 0.8125rem;
+  font-size: var(--ext-text-xs);
+}
+.ext-over__metric-head .ext-icon {
+  color: var(--ext-bronze);
+  font-size: 0.8rem;
+}
+.ext-over__metric[data-done] .ext-over__metric-head .ext-icon {
+  color: var(--ext-verdict-run);
+}
+.ext-over__metric-label {
+  white-space: nowrap;
+}
+.ext-over__metric-val {
+  margin-left: auto;
+  color: var(--ext-ink);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.ext-over__metric-val small {
+  color: var(--ext-muted);
+  font-weight: normal;
+}
+.ext-over__track {
+  height: 2px;
+  border-radius: 999px;
+  background: var(--ext-line);
+  overflow: hidden;
+}
+.ext-over__track > span {
+  display: block;
+  height: 100%;
+  background: var(--ext-gold);
+}
+.ext-over__metric[data-done] .ext-over__track > span {
+  background: var(--ext-verdict-run);
+}
+.ext-over__behind {
+  display: grid;
+  gap: var(--ext-space-2);
+}
+.ext-over__behind-hint {
+  margin: 0;
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
 }
 .ext-over__behind ul {
   display: grid;
@@ -223,14 +319,17 @@ const behind = computed(() =>
   text-align: left;
   cursor: pointer;
 }
-.ext-over__behind li button:hover span:not(.ext-over__stat) {
+.ext-over__behind li button:hover .ext-over__stat {
+  color: var(--ext-gold);
   text-decoration: underline;
 }
-.ext-over__behind small {
+.ext-over__behind small,
+.ext-over__quest {
   color: var(--ext-muted);
-  font-size: 0.8125rem;
+  font-size: var(--ext-text-xs);
 }
 .ext-over__stat {
-  color: var(--ext-rarity-magic);
+  color: var(--ext-ink);
+  font-size: var(--ext-text-sm);
 }
 </style>

@@ -141,7 +141,11 @@
                 t("reference.gems.weapons", [row.weapons])
               }}</span>
             </td>
-            <td class="ext-gems__desc">{{ row.description ?? "–" }}</td>
+            <td class="ext-gems__desc" :title="row.description ?? undefined">
+              <span class="ext-gems__desc-clamp">{{
+                row.description ?? "–"
+              }}</span>
+            </td>
             <td class="ext-table__num">
               <PriceCell :item="row.gem.name" kind="gem" quiet />
             </td>
@@ -438,6 +442,12 @@ export default defineComponent({
 .ext-gems__table td.ext-gems__desc {
   width: 50%;
   color: var(--ext-muted);
+}
+.ext-gems__desc-clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 .ext-gems__more {
   margin-top: var(--ext-space-3);

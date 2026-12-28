@@ -56,17 +56,18 @@ const emit = defineEmits<{ (e: "update:modelValue", value: string): void }>();
 <style scoped>
 .ext-rswitch {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: var(--ext-space-3);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--ext-space-2);
 }
 .ext-rswitch__option {
   position: relative;
   isolation: isolate;
   display: flex;
   align-items: center;
-  gap: var(--ext-space-3);
+  gap: var(--ext-space-2);
+  min-width: 0;
   overflow: hidden;
-  padding: var(--ext-pad-box);
+  padding: var(--ext-pad-row);
   border: 1px solid var(--ext-line);
   border-radius: var(--ext-radius);
   background: var(--ext-well);
@@ -79,29 +80,39 @@ const emit = defineEmits<{ (e: "update:modelValue", value: string): void }>();
   z-index: -1;
   background: var(--art) right center / cover no-repeat;
   mask-image: linear-gradient(to right, transparent 45%, #000 85%);
-  opacity: 0.25;
+  opacity: 0.12;
   content: "";
 }
 .ext-rswitch__option img {
-  width: 3.5rem;
-  height: 3.5rem;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
   object-fit: contain;
 }
 .ext-rswitch__option > span:not(.ext-rswitch__go) {
   display: grid;
+  flex: 1;
   gap: 2px;
+  min-width: 0;
 }
 .ext-rswitch__go {
   display: inline-flex;
+  flex: none;
   align-items: center;
-  gap: var(--ext-space-2);
+  gap: var(--ext-space-1);
   margin-inline-start: auto;
   color: var(--ext-muted);
   font-family: var(--ext-font-display);
+  font-size: var(--ext-text-sm);
 }
-/* Três lados numa janela estreita: só a seta, para o texto não ser cortado. */
-@container (max-width: 60rem) {
+/* Três lados numa janela estreita: primeiro some o texto, depois a seta, evitando sobreposição. */
+@container (max-width: 68rem) {
   .ext-rswitch__go > span {
+    display: none;
+  }
+}
+@container (max-width: 48rem) {
+  .ext-rswitch__go {
     display: none;
   }
 }
@@ -109,10 +120,16 @@ const emit = defineEmits<{ (e: "update:modelValue", value: string): void }>();
   color: var(--ext-gold);
 }
 .ext-rswitch__option strong {
-  font: normal 1.25rem var(--ext-font-display);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: normal 1.0625rem var(--ext-font-display);
 }
 .ext-rswitch__option small {
-  font-size: 0.875rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--ext-text-xs);
 }
 .ext-rswitch__option small[data-done="true"] {
   color: var(--ext-verdict-run);
@@ -130,6 +147,6 @@ const emit = defineEmits<{ (e: "update:modelValue", value: string): void }>();
   color: var(--ext-gold);
 }
 .ext-rswitch__option[aria-selected="true"]::before {
-  opacity: 0.85;
+  opacity: 0.45;
 }
 </style>

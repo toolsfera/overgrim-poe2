@@ -2,168 +2,220 @@
   <div
     ref="root"
     class="ext-dtabs"
-    :data-wrap="fit.wraps || undefined"
     role="tablist"
     :title="t('dock.move')"
     @mousedown="emit('move', $event)"
-    @mouseenter="hover(true)"
-    @mouseleave="hover(false)"
-    @focusin="hover(true)"
-    @focusout="hover(false)"
   >
-    <!-- As mesmas categorias do menu; só um respiro separa uma da outra. -->
     <div
-      v-for="(group, i) in fit.groups"
-      :key="groups[i].category"
-      class="ext-dtabs__group"
-      role="presentation"
+      v-for="tab in visibleTabs"
+      :key="tab.wmId"
+      class="ext-dtabs__tab"
+      :data-on="tab.wmId === activeDockId || undefined"
     >
-      <!-- As que não couberam abrem embaixo do grupo delas, por cima da janela. -->
-      <div
-        v-for="part in open && group.rest.length
-          ? [group.face, group.rest]
-          : [group.face]"
-        :key="part === group.rest ? 'rest' : 'face'"
-        :class="
-          part === group.rest ? 'ext-dtabs__rest ext-appear' : 'ext-dtabs__face'
-        "
-        role="presentation"
+      <button
+        type="button"
+        role="tab"
+        class="ext-dtabs__main"
+        :aria-selected="tab.wmId === activeDockId"
+        :aria-label="tab.name"
+        :title="tab.name"
+        @click="choose(tab.wmId)"
       >
-        <div
-          v-for="tab in part"
+        <img v-if="tab.image" :src="tab.image" alt="" />
+        <ExtIcon v-else-if="tab.icon" :name="tab.icon" />
+        <span>{{ tab.name }}</span>
+      </button>
+      <button
+        type="button"
+        class="ext-dtabs__close"
+        :title="t('dock.close', [tab.name])"
+        :aria-label="t('dock.close', [tab.name])"
+        @click="emit('close', tab.wmId)"
+      >
+        <ExtIcon name="close" />
+      </button>
+    </div>
+
+    <div v-if="overflowTabs.length" class="ext-dtabs__overflow">
+      <button
+        type="button"
+        class="ext-dtabs__more"
+        :aria-expanded="menuOpen"
+        :title="t('dock.more_tabs', [overflowTabs.length])"
+        :aria-label="t('dock.more_tabs', [overflowTabs.length])"
+        @click.stop="menuOpen = !menuOpen"
+      >
+        {{ t("dock.more_tabs", [overflowTabs.length]) }}
+        <ExtIcon name="chevron-down" class="ext-chevron" />
+      </button>
+      <ul v-if="menuOpen" class="ext-dtabs__menu ext-appear" role="menu">
+        <li
+          v-for="tab in overflowTabs"
           :key="tab.wmId"
-          class="ext-dtabs__tab"
-          :data-on="tab.wmId === activeDockId || undefined"
-          :data-named="isNamed(tab.wmId) || undefined"
+          class="ext-dtabs__menu-row"
         >
           <button
             type="button"
-            role="tab"
-            class="ext-dtabs__main"
-            :aria-selected="tab.wmId === activeDockId"
-            :aria-label="tab.name"
-            :title="tab.name"
+            role="menuitem"
+            class="ext-dtabs__menu-pick"
             @click="choose(tab.wmId)"
           >
             <img v-if="tab.image" :src="tab.image" alt="" />
             <ExtIcon v-else-if="tab.icon" :name="tab.icon" />
-            <span v-if="isNamed(tab.wmId) || !(tab.image || tab.icon)">{{
-              tab.name
-            }}</span>
+            <span>{{ tab.name }}</span>
           </button>
           <button
             type="button"
-            class="ext-dtabs__close"
+            class="ext-dtabs__menu-close"
             :title="t('dock.close', [tab.name])"
             :aria-label="t('dock.close', [tab.name])"
-            @click="emit('close', tab.wmId)"
+            @click.stop="emit('close', tab.wmId)"
           >
             <ExtIcon name="close" />
           </button>
-        </div>
-        <small
-          v-if="part === group.face && group.rest.length && !open"
-          class="ext-dtabs__more"
-          aria-hidden="true"
-          >+{{ group.rest.length }}</small
-        >
-      </div>
+        </li>
+      </ul>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from "vue";
-import { fitTabs } from "../../core/layout/dock-tabs";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { ExtIcon } from "../components";
+import { useDialog } from "../composables/use-dialog";
+import { useLeaveOverlay } from "../composables/use-leave-overlay";
 import { useExtI18n } from "../i18n";
 import type { IconName } from "../icons/icons";
 import { activeDockId } from "./dock-store";
-import { groupByCategory } from "./widget-categories";
 
-/** As abas do painel, sempre numa linha: o que não cabe abre com o mouse em cima. */
-const props = defineProps<{
-  tabs: ReadonlyArray<{
-    wmId: number;
-    type: string;
-    name: string;
-    icon?: IconName;
-    image?: string;
-  }>;
-}>();
+interface DockTabItem {
+  wmId: number;
+  type: string;
+  name: string;
+  icon?: IconName;
+  image?: string;
+}
+
+/**
+ * Faixa enxuta de abas abertas (máx. 6 visíveis com nomes completos e posições estáveis);
+ * o restante entra no botão clicável "Mais N" em vez de repetir todos os ícones do menu.
+ */
+const props = defineProps<{ tabs: ReadonlyArray<DockTabItem> }>();
 const emit = defineEmits<{
   (e: "move", event: MouseEvent): void;
   (e: "close", wmId: number): void;
 }>();
 const { t } = useExtI18n();
 
+const MAX_VISIBLE = 6;
 const root = ref<HTMLElement | null>(null);
-const widthRem = ref(0);
-const groups = computed(() => groupByCategory(props.tabs, (tab) => tab.type));
-const fit = computed(() =>
-  fitTabs(
-    groups.value.map(({ items }) => items),
-    widthRem.value,
-    activeDockId.value,
-  ),
-);
-const isNamed = (wmId: number) =>
-  fit.value.named === "all" ||
-  (fit.value.named === "active" && wmId === activeDockId.value);
+const menuOpen = ref(false);
+const widthPx = ref(1200);
 
-/** Só passar o mouse a caminho da janela não abre; sair por um instante não fecha. */
-const HOVER_MS = 120;
-const open = ref(false);
-let timer: ReturnType<typeof setTimeout> | undefined;
-function hover(on: boolean) {
-  clearTimeout(timer);
-  timer = setTimeout(() => (open.value = on), HOVER_MS);
-}
+const maxVisible = computed(() => {
+  if (widthPx.value < 680) return 3;
+  if (widthPx.value < 960) return 4;
+  return MAX_VISIBLE;
+});
+
+/** Ordem estável de uso recente para decidir quais abas aparecem na barra sem ficar pulando. */
+const mruIds = ref<number[]>([]);
+watch(
+  activeDockId,
+  (id) => {
+    if (id == null) return;
+    mruIds.value = [id, ...mruIds.value.filter((x) => x !== id)];
+  },
+  { immediate: true },
+);
+
+const visibleIdSet = computed(() => {
+  const cap = maxVisible.value;
+  if (props.tabs.length <= cap) return new Set(props.tabs.map((t) => t.wmId));
+  const ids = new Set<number>();
+  if (
+    activeDockId.value != null &&
+    props.tabs.some((t) => t.wmId === activeDockId.value)
+  ) {
+    ids.add(activeDockId.value);
+  }
+  for (const id of mruIds.value) {
+    if (ids.size >= cap) break;
+    if (props.tabs.some((t) => t.wmId === id)) ids.add(id);
+  }
+  for (const tab of props.tabs) {
+    if (ids.size >= cap) break;
+    ids.add(tab.wmId);
+  }
+  return ids;
+});
+
+// Mantém a ordem relativa original das abas visíveis para não deslocar vizinhas à toa.
+const visibleTabs = computed(() =>
+  props.tabs.filter((tab) => visibleIdSet.value.has(tab.wmId)),
+);
+const overflowTabs = computed(() =>
+  props.tabs.filter((tab) => !visibleIdSet.value.has(tab.wmId)),
+);
+
 function choose(wmId: number) {
-  clearTimeout(timer);
-  open.value = false;
+  menuOpen.value = false;
   activeDockId.value = wmId;
 }
 
+function onDocClick(e: MouseEvent) {
+  if (!menuOpen.value) return;
+  if (root.value && !root.value.contains(e.target as Node)) {
+    menuOpen.value = false;
+  }
+}
+
+useLeaveOverlay(() => (menuOpen.value = false));
+useDialog(
+  () => menuOpen.value,
+  () => (menuOpen.value = false),
+);
+
+let rafId = 0;
 const observer = new ResizeObserver(([entry]) => {
-  // Painel escondido mede zero: vale a última largura.
-  if (!entry.contentRect.width) return;
-  widthRem.value =
-    entry.contentRect.width /
-    parseFloat(getComputedStyle(document.documentElement).fontSize);
+  if (!entry?.contentRect.width) return;
+  if (rafId) cancelAnimationFrame(rafId);
+  const w = Math.round(entry.contentRect.width);
+  rafId = requestAnimationFrame(() => {
+    rafId = 0;
+    if (widthPx.value !== w) widthPx.value = w;
+  });
 });
-onMounted(() => root.value && observer.observe(root.value));
+
+onMounted(() => {
+  if (root.value) observer.observe(root.value);
+  document.addEventListener("click", onDocClick);
+});
 onBeforeUnmount(() => {
-  clearTimeout(timer);
+  if (rafId) cancelAnimationFrame(rafId);
   observer.disconnect();
+  document.removeEventListener("click", onDocClick);
 });
 </script>
 
 <style scoped>
-/* Acima do cabeçalho preso das tabelas, que as abas abertas cobrem. */
 .ext-dtabs {
   position: relative;
   z-index: 7;
   display: flex;
   flex: 1;
-  gap: 2px var(--ext-space-3);
+  align-items: flex-end;
+  gap: var(--ext-space-1);
   min-width: 0;
-}
-.ext-dtabs[data-wrap] {
-  flex-wrap: wrap;
-}
-.ext-dtabs__group {
-  position: relative;
-}
-.ext-dtabs__face {
-  display: flex;
-  gap: 2px;
 }
 .ext-dtabs__tab {
   position: relative;
   display: flex;
   align-items: center;
-  max-width: 16rem;
+  box-sizing: border-box;
+  height: var(--ext-nav);
+  min-width: 0;
+  max-width: 14rem;
   margin-bottom: -1px;
   border: 1px solid var(--ext-line);
   border-bottom: none;
@@ -179,27 +231,23 @@ onBeforeUnmount(() => {
 .ext-dtabs__main {
   display: flex;
   align-items: center;
-  gap: var(--ext-space-2);
+  gap: var(--ext-space-1);
   min-width: 0;
-  padding: 0.3125rem var(--ext-space-2);
+  padding: 0.3125rem 0.25rem 0.3125rem var(--ext-space-2);
   font-family: var(--ext-font-display);
-  font-size: 0.9375rem;
-}
-.ext-dtabs__tab[data-named] .ext-dtabs__main {
-  padding-right: 0.25rem;
+  font-size: 0.875rem;
 }
 .ext-dtabs__tab:not([data-on]) .ext-dtabs__main:hover {
   color: var(--ext-ink);
 }
 .ext-dtabs__main > .ext-icon {
-  font-size: 1.25rem;
+  font-size: 1rem;
 }
 .ext-dtabs__main > img {
   flex: none;
-  /* O mesmo tamanho da arte nos encaixes do menu. */
-  width: 2.125rem;
-  height: 2.125rem;
-  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.8));
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: contain;
 }
 .ext-dtabs__tab:not([data-on]) .ext-dtabs__main > img {
   opacity: 0.85;
@@ -211,64 +259,105 @@ onBeforeUnmount(() => {
 }
 .ext-dtabs__close {
   display: grid;
+  flex: none;
   place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  margin-right: 0.125rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-right: 0.2rem;
   border-radius: var(--ext-radius);
   color: var(--ext-muted);
-  font-size: 0.75rem;
+  font-size: 0.7rem;
 }
 .ext-dtabs__close:hover {
   color: var(--ext-verdict-skip);
 }
-/* No ícone, o fechar aparece no canto ao passar o mouse. */
-.ext-dtabs__tab:not([data-named]) .ext-dtabs__close {
-  position: absolute;
-  top: -0.375rem;
-  right: -0.375rem;
-  z-index: 1;
-  width: 1.125rem;
-  height: 1.125rem;
-  margin: 0;
-  border: 1px solid var(--ext-field-line);
-  border-radius: 50%;
-  background: var(--ext-panel);
-  font-size: 0.625rem;
-}
-.ext-dtabs__tab:not([data-named], :hover, :focus-within) .ext-dtabs__close {
-  opacity: 0;
+.ext-dtabs__overflow {
+  position: relative;
+  flex: none;
+  margin-bottom: -1px;
+  margin-left: var(--ext-space-1);
 }
 .ext-dtabs__more {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ext-space-1);
+  height: var(--ext-nav);
+  padding: 0 var(--ext-space-3);
+  border: 1px solid var(--ext-line);
+  border-bottom: none;
+  border-radius: var(--ext-radius) var(--ext-radius) 0 0;
+  background: var(--ext-bg);
+  color: var(--ext-muted);
+  font-family: var(--ext-font-display);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ext-dtabs__more:hover,
+.ext-dtabs__more[aria-expanded="true"] {
+  border-color: var(--ext-bronze);
+  background: var(--ext-panel-raised);
+  color: var(--ext-gold);
+}
+.ext-dtabs__menu {
   position: absolute;
-  right: 0.1875rem;
-  bottom: 0.125rem;
-  padding: 0 0.1875rem;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 50;
+  display: grid;
+  min-width: 15rem;
+  max-height: 22rem;
+  overflow-y: auto;
+  margin: 0;
+  padding: var(--ext-space-1);
+  border: 1px solid var(--ext-bronze);
   border-radius: var(--ext-radius);
   background: var(--ext-panel);
-  color: var(--ext-gold);
-  font-size: var(--ext-text-xs);
-  line-height: 1.2;
-  pointer-events: none;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.75);
+  list-style: none;
 }
-/* A caixa do grupo cresce para baixo, com a borda mais grossa só embaixo. */
-.ext-dtabs__rest {
-  position: absolute;
-  top: 100%;
-  left: 0;
+.ext-dtabs__menu-row {
   display: flex;
-  flex-wrap: wrap;
-  gap: 2px;
-  box-sizing: border-box;
-  width: 100%;
-  border-bottom: 2px solid var(--ext-bronze);
-  border-radius: 0 0 var(--ext-radius) var(--ext-radius);
-  background: var(--ext-panel);
-  box-shadow: 0 10px 14px rgb(0 0 0 / 0.6);
+  align-items: center;
+  gap: var(--ext-space-1);
+  border-radius: var(--ext-radius);
 }
-.ext-dtabs__rest .ext-dtabs__tab {
-  margin: 0;
-  border-bottom: 1px solid var(--ext-line);
-  border-radius: 0;
+.ext-dtabs__menu-row:hover {
+  background: var(--ext-hover);
+}
+.ext-dtabs__menu-pick {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--ext-space-2);
+  min-width: 0;
+  padding: var(--ext-space-1) var(--ext-space-2);
+  color: var(--ext-ink);
+  font-size: var(--ext-text-sm);
+  text-align: left;
+}
+.ext-dtabs__menu-pick > img {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  object-fit: contain;
+}
+.ext-dtabs__menu-pick > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ext-dtabs__menu-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--ext-muted);
+  font-size: 0.7rem;
+}
+.ext-dtabs__menu-close:hover {
+  color: var(--ext-verdict-skip);
 }
 </style>

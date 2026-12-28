@@ -27,15 +27,20 @@
           :label="t('reference.bases.profile')"
           @update:model-value="pickPool"
         />
-        <!-- O nível do item decide o que pode sair: os que importam, a um clique. -->
+        <!-- O nível do item decide o que pode sair: atalhos compactos ao lado do campo. -->
         <div class="ext-mods__levels">
           <span>{{ t("crafting.mods.item_level") }}</span>
-          <ExtTabs
-            :model-value="level"
-            :tabs="levelTabs"
-            :label="t('crafting.mods.item_level')"
-            @update:model-value="state.itemLevel = $event"
-          />
+          <button
+            v-for="lt in levelTabs"
+            :key="lt.value"
+            type="button"
+            class="ext-chip ext-mods__lvl-chip"
+            :aria-pressed="level === lt.value"
+            :title="lt.hint"
+            @click="state.itemLevel = lt.value"
+          >
+            {{ lt.label }}
+          </button>
           <ExtInput
             v-model.number="state.itemLevel"
             class="ext-mods__level"
@@ -70,7 +75,22 @@
       </div>
       <GuideSearch v-model="query" guide="mods" :results="resultCount" />
 
-      <div class="ext-mods__cols">
+      <ExtEmptyState
+        v-if="!resultCount && query.trim()"
+        scene="craft"
+        :headline="t('empty_state.search_headline')"
+        :title="t('guides.no_results', [query.trim()])"
+        :description="t('empty_state.search_description')"
+      >
+        <ExtButton
+          small
+          variant="ghost"
+          icon="close"
+          :label="t('empty_state.clear_search')"
+          @click="query = ''"
+        />
+      </ExtEmptyState>
+      <div v-else class="ext-mods__cols">
         <section v-for="col in columns" :key="col.id">
           <h3 class="ext-mods__subtitle">
             {{ col.title }}
@@ -155,6 +175,7 @@ import { modsByBaseState as state } from "./mods-by-base-store";
 import {
   ExtBanner,
   ExtButton,
+  ExtEmptyState,
   ExtFold,
   ExtIcon,
   ExtInput,
@@ -186,6 +207,7 @@ export default defineComponent({
   name: "ExtModsByBasePanel",
   components: {
     GameDataStale,
+    ExtEmptyState,
     ExtFold,
     ExtIcon,
     ExtBanner,
@@ -485,6 +507,18 @@ export default defineComponent({
   gap: var(--ext-space-2);
   color: var(--ext-muted);
   font-size: 0.8125rem;
+}
+.ext-mods__levels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ext-space-1);
+}
+.ext-mods__lvl-chip {
+  height: var(--ext-control);
+  padding: 0 var(--ext-control-sm-pad);
+  font-size: var(--ext-control-sm-text);
+  font-variant-numeric: tabular-nums;
 }
 .ext-mods__level {
   width: 4.5rem;

@@ -8,6 +8,12 @@
     <div class="ext-brand__body">
       <div class="ext-brand__top">
         <strong class="ext-brand__name">{{ APP_NAME }}</strong>
+        <span
+          v-if="!vertical && appVersion"
+          class="ext-brand__app-ver"
+          :title="versionTooltip"
+          >v{{ appVersion }}</span
+        >
         <a
           v-if="!vertical && data"
           class="ext-brand__ver"
@@ -18,13 +24,9 @@
           :href="APP_CHANGES_URL"
           target="_blank"
           rel="noopener"
-          :title="
-            staleGameData
-              ? t('game_data.stale', [staleGameData.game, staleGameData.data])
-              : t('game_data.changes')
-          "
+          :title="versionTooltip"
           @click="fresh && dismissNotice()"
-          >{{ data }}</a
+          >{{ t("game_data.stale_short", [data]) }}</a
         >
       </div>
       <template v-if="!compact && !vertical">
@@ -44,14 +46,12 @@
         <span>Overlay by Toolsfera</span>
       </template>
     </div>
-    <div v-if="vertical && data" class="ext-brand__data">
+    <div v-if="vertical && (appVersion || data)" class="ext-brand__data">
+      <span v-if="appVersion">App v{{ appVersion }}</span>
       <span
+        v-if="data"
         :class="{ 'ext-brand__old': staleGameData }"
-        :title="
-          staleGameData
-            ? t('game_data.stale', [staleGameData.game, staleGameData.data])
-            : undefined
-        "
+        :title="versionTooltip"
         >{{ t("game_data.stale_short", [data]) }}</span
       >
       <a
@@ -81,6 +81,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { APP_CHANGES_URL, APP_NAME } from "@ipc/ext/brand";
+import { Host } from "@/web/background/IPC";
 import {
   currentNotice,
   dismissNotice,
@@ -94,7 +95,26 @@ import { useExtI18n } from "../i18n";
 
 defineProps<{ vertical?: boolean; compact?: boolean }>();
 const { t } = useExtI18n();
+const appVersion = computed(() =>
+  Host.version.value && Host.version.value !== "0.0.00000"
+    ? Host.version.value
+    : "",
+);
 const data = computed(() => gameData.value?.using.game);
+const versionTooltip = computed(() => {
+  const parts: string[] = [];
+  if (appVersion.value) parts.push(`App v${appVersion.value}`);
+  if (data.value) parts.push(t("game_data.stale_short", [data.value]));
+  if (staleGameData.value) {
+    parts.push(
+      t("game_data.stale", [
+        staleGameData.value.game,
+        staleGameData.value.data,
+      ]),
+    );
+  }
+  return parts.join(" · ") || t("game_data.changes");
+});
 /** Os dados trocaram desde a última vez: o link chama atenção até a pessoa abrir. */
 const fresh = computed(() => currentNotice.value?.kind === "updated");
 const openWidget = useOpenWidget();
@@ -149,8 +169,14 @@ const followed = computed(() => {
 }
 .ext-brand__top {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--ext-space-1);
+  gap: 0 var(--ext-space-1);
+}
+.ext-brand__app-ver {
+  color: var(--ext-muted);
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
 }
 .ext-brand--tall .ext-brand__top {
   justify-content: center;
@@ -161,9 +187,10 @@ const followed = computed(() => {
   border-radius: var(--ext-radius);
   background: var(--ext-well);
   color: var(--ext-muted);
-  font-size: 0.65rem;
+  font-size: 0.68rem;
   line-height: 1.35;
   text-decoration: none;
+  font-variant-numeric: tabular-nums;
 }
 .ext-brand__ver:hover {
   border-color: var(--ext-bronze);

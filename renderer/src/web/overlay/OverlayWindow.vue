@@ -32,6 +32,7 @@
     <ext-toaster />
     <template v-for="widget of shownWidgets" :key="widget.wmId">
       <component
+        v-if="shouldMount(widget)"
         v-show="isVisible(widget.wmId)"
         :config="widget"
         :id="`widget-${widget.wmId}`"
@@ -87,6 +88,7 @@
 import {
   defineComponent,
   provide,
+  reactive,
   shallowRef,
   watch,
   readonly,
@@ -498,6 +500,31 @@ export default defineComponent({
       return visibilityState.value.find((_) => _.wmId === wmId)!.isVisible;
     }
 
+    // [ext] Lazy-mount: painéis pesados só montam na primeira abertura (mantendo cache/estado depois).
+    const ALWAYS_MOUNT_TYPES = new Set([
+      "menu",
+      "settings",
+      "price-check",
+      "item-check",
+      "ext-build-checker",
+      "experience-tracker",
+      "ext-gem-steps",
+    ]);
+    const mountedIds = reactive(new Set<WMID>());
+    function shouldMount(widget: Widget): boolean {
+      if (mountedIds.has(widget.wmId)) return true;
+      if (
+        settingsWindow ||
+        ALWAYS_MOUNT_TYPES.has(widget.wmType) ||
+        widget.wmFlags.includes("uninitialized") ||
+        widget.wmWants === "show"
+      ) {
+        mountedIds.add(widget.wmId);
+        return true;
+      }
+      return false;
+    }
+
     document.addEventListener("click", (e) => {
       if (e.target instanceof HTMLInputElement && e.target.type === "file") {
         showEditingNotification.value = true;
@@ -526,6 +553,7 @@ export default defineComponent({
       arranging, // [ext]
       handleBackgroundClick,
       isVisible,
+      shouldMount,
       overlayKey: computed(() => AppConfig().overlayKey),
       get showLogs() {
         return !active.value && AppConfig().logKeys;

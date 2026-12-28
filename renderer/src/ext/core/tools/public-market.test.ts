@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  buildTrendChart,
   exchangeQuote,
   pairTrend,
   trendPoints,
@@ -140,5 +141,62 @@ describe("pairTrend", () => {
     expect(trendPoints(trend, 100, 40)).toBe("");
     expect(pairTrend(hours, "Standard", "divine", "divine")).toBeNull();
     expect(pairTrend(hours, "Hardcore", "divine", "exalted")).toBeNull();
+  });
+});
+
+describe("buildTrendChart", () => {
+  const hour = (at: number, exalted: number): ExchangeHour => ({
+    hour: at,
+    markets: [
+      {
+        league: "Standard",
+        market_pair: ["exalted", "divine"],
+        volume_traded: { exalted, divine: 1 },
+      },
+    ],
+  });
+
+  it("quebra o segmento e conta lacunas quando falta hora no intervalo", () => {
+    const t0 = 1_700_000_000;
+    const trend = pairTrend(
+      [hour(t0 + 10_800, 300), hour(t0 + 3_600, 200), hour(t0, 100)],
+      "Standard",
+      "divine",
+      "exalted",
+    )!;
+    const chart = buildTrendChart(trend, { width: 400, height: 200 });
+    expect(chart.gaps).toBe(1);
+    expect(chart.segments).toHaveLength(2);
+    expect(chart.segments[0]).toHaveLength(2);
+    expect(chart.segments[1]).toHaveLength(1);
+    expect(chart.singlePoint).toBe(false);
+    // Posição X usa tempo real: t0+3600 fica a 1/3 da largura, não na metade.
+    const [p0, p1, p2] = chart.points;
+    const ratio = (p1.x - p0.x) / (p2.x - p0.x);
+    expect(ratio).toBeCloseTo(1 / 3, 2);
+  });
+
+  it("trata ponto único e taxa constante sem NaN", () => {
+    const one = pairTrend(
+      [hour(1_700_000_000, 100)],
+      "Standard",
+      "divine",
+      "exalted",
+    )!;
+    const oneChart = buildTrendChart(one, { width: 400, height: 200 });
+    expect(oneChart.singlePoint).toBe(true);
+    expect(oneChart.yTicks).toHaveLength(1);
+    expect(Number.isFinite(oneChart.points[0].x)).toBe(true);
+
+    const flat = pairTrend(
+      [hour(1_700_003_600, 150), hour(1_700_000_000, 150)],
+      "Standard",
+      "divine",
+      "exalted",
+    )!;
+    const flatChart = buildTrendChart(flat, { width: 400, height: 200 });
+    expect(flatChart.yTicks).toHaveLength(1);
+    expect(flatChart.points[0].y).toBe(flatChart.points[1].y);
+    expect(Number.isFinite(flatChart.points[0].y)).toBe(true);
   });
 });

@@ -1,8 +1,20 @@
 <template>
   <section class="ext-sgs">
-    <p v-if="!saved.length" class="ext-sgs__muted ext-sgs__empty">
-      {{ t("game_search.saved_empty") }}
-    </p>
+    <ExtEmptyState
+      v-if="!saved.length"
+      scene="search"
+      compact
+      :headline="t('empty_state.stash_headline')"
+      :title="t('game_search.saved_empty')"
+    >
+      <ExtButton
+        small
+        variant="primary"
+        icon="filter"
+        :label="t('game_search.sections.waystone')"
+        @click="$emit('build')"
+      />
+    </ExtEmptyState>
     <template v-else>
       <div class="ext-sgs__head">
         <p class="ext-sgs__muted">{{ t("game_search.hotkeys_hint") }}</p>
@@ -91,12 +103,12 @@ import {
   type SavedGameSearch,
 } from "../../core/search/saved-searches";
 import { useExtI18n } from "../i18n";
-import { ExtButton, ExtSwitch } from "../components";
+import { ExtButton, ExtEmptyState, ExtSwitch } from "../components";
 
 /** Lista das buscas salvas: colar, copiar, testar, editar, apagar e atalho de cada uma. */
 export default defineComponent({
   name: "ExtSavedGameSearches",
-  components: { ExtButton, ExtSwitch, HotkeyInput },
+  components: { ExtButton, ExtEmptyState, ExtSwitch, HotkeyInput },
   props: {
     saved: { type: Array as PropType<SavedGameSearch[]>, required: true },
     hotkeysEnabled: { type: Boolean, required: true },
@@ -109,6 +121,7 @@ export default defineComponent({
     "remove",
     "hotkey",
     "toggle-hotkeys",
+    "build",
   ],
   setup(props) {
     const { t } = useExtI18n();

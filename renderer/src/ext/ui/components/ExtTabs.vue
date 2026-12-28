@@ -1,17 +1,21 @@
 <template>
   <div
+    ref="root"
     class="ext-tabs"
     :class="{ 'ext-tabs--nav': nav }"
-    role="tablist"
+    :role="nav ? 'tablist' : 'radiogroup'"
     :aria-label="label"
+    @keydown="onKeydown"
   >
     <button
-      v-for="tab in tabs"
+      v-for="(tab, index) in tabs"
       :key="String(tab.value)"
       type="button"
-      role="tab"
+      :role="nav ? 'tab' : 'radio'"
       class="ext-tabs__tab"
-      :aria-selected="tab.value === modelValue"
+      :aria-selected="nav ? tab.value === modelValue : undefined"
+      :aria-checked="nav ? undefined : tab.value === modelValue"
+      :tabindex="index === activeTabIndex ? 0 : -1"
       :disabled="tab.disabled"
       :title="tab.hint"
       @click="emit('update:modelValue', tab.value)"
@@ -32,10 +36,12 @@
 </template>
 
 <script setup lang="ts">
+import { computed, ref } from "vue";
 import type { IconName } from "../icons/icons";
 import ExtIcon from "./ExtIcon.vue";
-/** Abas ou filtro de escolha única: uma opção ativa por vez. */
-withDefaults(
+
+/** Abas (`nav`) ou grupo de escolha única com foco móvel e navegação por setas. */
+const props = withDefaults(
   defineProps<{
     modelValue?: string | number | boolean | null;
     tabs: ReadonlyArray<{
@@ -59,4 +65,36 @@ const emit = defineEmits<{
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   (e: "update:modelValue", value: any): void;
 }>();
+
+const root = ref<HTMLElement | null>(null);
+const activeTabIndex = computed(() => {
+  const match = props.tabs.findIndex(
+    (tab) => tab.value === props.modelValue && !tab.disabled,
+  );
+  if (match >= 0) return match;
+  return props.tabs.findIndex((tab) => !tab.disabled);
+});
+
+function onKeydown(e: KeyboardEvent) {
+  if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+  const enabled = props.tabs
+    .map((tab, index) => ({ tab, index }))
+    .filter(({ tab }) => !tab.disabled);
+  if (!enabled.length) return;
+  e.preventDefault();
+  const currentPos = Math.max(
+    0,
+    enabled.findIndex(({ index }) => index === activeTabIndex.value),
+  );
+  let nextPos = currentPos;
+  if (e.key === "ArrowRight") nextPos = (currentPos + 1) % enabled.length;
+  else if (e.key === "ArrowLeft")
+    nextPos = (currentPos - 1 + enabled.length) % enabled.length;
+  else if (e.key === "Home") nextPos = 0;
+  else if (e.key === "End") nextPos = enabled.length - 1;
+  const next = enabled[nextPos];
+  emit("update:modelValue", next.tab.value);
+  const buttons = root.value?.querySelectorAll<HTMLButtonElement>("button");
+  buttons?.[next.index]?.focus();
+}
 </script>

@@ -10,31 +10,91 @@
       }}</span>
     </header>
 
-    <template v-if="!logOn">
-      <p class="ext-now__text">{{ t("reference.campaign.now.log_off") }}</p>
-      <ExtButton
-        @click="turnLogOn"
-        :label="t('reference.campaign.now.turn_on')"
+    <div v-if="!status && (live.charName || sourceBadge)" class="ext-now__meta">
+      <span v-if="live.charName" class="ext-now__char">{{
+        live.charName
+      }}</span>
+      <ExtBadge
+        v-if="sourceBadge"
+        :tone="sourceBadge.tone"
+        :label="sourceBadge.label"
+        :hint="sourceBadge.hint"
       />
-    </template>
+    </div>
+
+    <ExtEmptyState
+      v-if="!logOn"
+      scene="campaign"
+      compact
+      :headline="t('reference.campaign.now.waiting_headline')"
+      :title="t('reference.campaign.now.source_log_off')"
+      :description="t('reference.campaign.now.log_off')"
+    >
+      <ExtButton
+        small
+        variant="primary"
+        :label="t('reference.campaign.now.turn_on')"
+        @click="turnLogOn"
+      />
+      <ExtButton
+        v-if="openGuide"
+        small
+        variant="ghost"
+        icon="map"
+        :label="t('reference.campaign.now.open_guide')"
+        @click="open"
+      />
+    </ExtEmptyState>
+
     <p v-else-if="error" class="ext-now__error">
       {{ t("reference.load_error", [error]) }}
     </p>
     <p v-else-if="!data" class="ext-now__muted">
       {{ t("reference.loading") }}
     </p>
-    <p v-else-if="!live.seen" class="ext-now__text">
-      {{ t("reference.campaign.now.waiting") }}
-    </p>
-    <p v-else-if="!status" class="ext-now__text">
-      {{ t("reference.campaign.now.outside") }}
-    </p>
+
+    <ExtEmptyState
+      v-else-if="!status"
+      scene="campaign"
+      compact
+      :headline="
+        live.source === 'unknown'
+          ? t('reference.campaign.now.waiting_headline')
+          : t('reference.campaign.now.outside_headline')
+      "
+      :title="
+        live.source === 'unknown'
+          ? t('reference.campaign.now.waiting')
+          : t('reference.campaign.now.outside')
+      "
+    >
+      <ExtButton
+        v-if="openGuide"
+        small
+        variant="ghost"
+        icon="map"
+        :label="t('reference.campaign.now.open_guide')"
+        @click="open"
+      />
+    </ExtEmptyState>
+
     <template v-else>
-      <!-- Onde está e como está: uma faixa só, na largura toda. -->
-      <div class="ext-now__top">
+      <section class="ext-now__hero">
+        <div class="ext-now__hero-top">
+          <span v-if="live.charName" class="ext-now__char">{{
+            live.charName
+          }}</span>
+          <ExtBadge
+            v-if="sourceBadge"
+            :tone="sourceBadge.tone"
+            :label="sourceBadge.label"
+            :hint="sourceBadge.hint"
+          />
+        </div>
         <div class="ext-now__here">
+          <ExtIcon name="pin" class="ext-now__pin" />
           <span class="ext-now__area">{{ status.areaName }}</span>
-          <span class="ext-now__muted">{{
+          <span class="ext-now__act-tag">{{
             t(
               awayFromCampaign
                 ? "reference.campaign.now.last_area"
@@ -43,52 +103,60 @@
             )
           }}</span>
         </div>
-        <dl class="ext-now__stats">
-          <div>
-            <dt>{{ t("reference.campaign.now.area_level") }}</dt>
+        <dl class="ext-now__vitals">
+          <div class="ext-now__vital">
+            <dt>{{ t("reference.campaign.now.area_short") }}</dt>
             <dd>{{ live.areaLevel }}</dd>
           </div>
-          <div>
-            <dt>{{ t("reference.campaign.now.char_level") }}</dt>
-            <dd>
-              {{ charLevel }}
-              <span v-if="status.gap" class="ext-now__muted">{{
-                t("reference.campaign.now.gap_short", [gapText])
-              }}</span>
-            </dd>
+          <div
+            class="ext-now__vital"
+            :title="
+              status.gap
+                ? t('reference.campaign.now.gap_short', [gapText])
+                : undefined
+            "
+          >
+            <dt>{{ t("reference.campaign.now.level_short") }}</dt>
+            <dd>{{ charLevel }}</dd>
           </div>
-          <div :title="expFull ? undefined : expHint">
-            <dt>{{ t("reference.campaign.now.exp") }}</dt>
-            <dd :data-exp="expTone">
-              {{ expText }}
-            </dd>
+          <div
+            class="ext-now__vital"
+            :data-tone="expStatTone"
+            :title="expFull ? undefined : expHint"
+          >
+            <dt>{{ t("reference.campaign.now.exp_short") }}</dt>
+            <dd>{{ expText }}</dd>
           </div>
         </dl>
-      </div>
+      </section>
       <p v-if="expTone !== 'ok'" class="ext-now__hint">{{ expHint }}</p>
 
       <div class="ext-now__columns">
         <section v-if="nextStop" class="ext-now__card ext-now__next">
-          <h3 class="ext-now__sub">{{ nextStop.title }}</h3>
+          <div class="ext-now__sub-row">
+            <h3 class="ext-now__sub">{{ nextStop.title }}</h3>
+            <ExtBadge
+              v-if="nextStop.area.waypoint"
+              tone="gold"
+              icon="pin"
+              :label="nextStop.waypoint"
+            />
+          </div>
           <div class="ext-now__stop">
             <div class="ext-now__here">
               <span class="ext-now__area">{{ nextStop.areaName }}</span>
               <span class="ext-now__muted">{{
                 t("reference.campaign.act", [nextStop.area.act])
               }}</span>
-              <span v-if="nextStop.area.waypoint" class="ext-now__tag">
-                <ExtIcon name="pin" />
-                {{ nextStop.waypoint }}
-              </span>
             </div>
             <div class="ext-now__why">
               <p v-if="nextStop.note" class="ext-now__text">
                 {{ nextStop.note }}
               </p>
-              <ul v-if="nextStop.rewards.length" class="ext-now__list">
+              <ul v-if="nextStop.rewards.length" class="ext-now__stop-rewards">
                 <li v-for="reward in nextStop.rewards" :key="reward.key">
-                  <span class="ext-now__muted">{{ reward.quest }}</span>
                   <span class="ext-now__stat">{{ reward.text }}</span>
+                  <span class="ext-now__muted">{{ reward.quest }}</span>
                 </li>
               </ul>
               <p v-if="loreHere.length" class="ext-now__text ext-now__gold">
@@ -96,40 +164,51 @@
               </p>
             </div>
             <div class="ext-now__actions">
-              <ExtButton v-if="openGuide" small @click="openNextStop">{{
-                nextStop.open
-              }}</ExtButton>
+              <ExtButton
+                v-if="openGuide"
+                small
+                icon="map"
+                :label="nextStop.open"
+                @click="openNextStop"
+              />
               <ExtButton
                 v-if="openGuide && loreHere.length"
                 small
                 variant="ghost"
                 icon="book"
-                @click="openLore"
                 :label="t('lore.read')"
+                @click="openLore"
               />
             </div>
           </div>
         </section>
 
         <section class="ext-now__card">
-          <h3 class="ext-now__sub">
-            {{
-              t("reference.campaign.now.rewards", [
-                status.takenInAct,
-                status.totalInAct,
-              ])
-            }}
+          <div class="ext-now__sub-row">
+            <h3 class="ext-now__sub">
+              {{
+                t("reference.campaign.now.rewards", [
+                  status.takenInAct,
+                  status.totalInAct,
+                ])
+              }}
+            </h3>
             <ExtIcon
               name="info"
               role="img"
+              class="ext-now__info"
               :title="t('reference.campaign.now.foot')"
               :aria-label="t('reference.campaign.now.foot')"
             />
-          </h3>
+          </div>
+          <div class="ext-now__progress" aria-hidden="true">
+            <span :style="{ width: `${actProgressPct}%` }" />
+          </div>
           <p v-if="!status.pending.length" class="ext-now__good">
+            <ExtIcon name="check" />
             {{ t("reference.campaign.now.all_taken") }}
           </p>
-          <ul class="ext-now__list">
+          <ul v-else class="ext-list ext-now__list">
             <li
               v-for="row in pending"
               :key="row.key"
@@ -140,36 +219,43 @@
                 :aria-label="t('reference.campaign.now.mark', [row.quest])"
                 @update:model-value="mark(row.index)"
               />
-              <!-- Tudo da recompensa começa na mesma linha vertical, ao lado da caixa. -->
-              <div>
-                <span class="ext-now__stat"
-                  >{{ row.text
-                  }}<span v-if="!row.translated" class="ext-now__en">{{
-                    t("crafting.mods.untranslated")
-                  }}</span></span
-                >
-                <span>{{ row.quest }}</span>
-                <span class="ext-now__muted">{{ row.area }}</span>
-                <span
-                  v-if="row.here || row.behind"
-                  class="ext-now__place"
-                  :data-here="row.here"
-                  >{{
-                    t(
-                      row.here
-                        ? "reference.campaign.now.here"
-                        : "reference.campaign.now.behind",
-                    )
-                  }}</span
+              <div class="ext-now__reward-body">
+                <div class="ext-now__reward-top">
+                  <span class="ext-now__stat"
+                    >{{ row.text
+                    }}<span v-if="!row.translated" class="ext-now__en">{{
+                      t("crafting.mods.untranslated")
+                    }}</span></span
+                  >
+                  <ExtBadge
+                    v-if="row.here"
+                    tone="gold"
+                    :label="t('reference.campaign.now.here')"
+                  />
+                  <ExtBadge
+                    v-else-if="row.behind"
+                    tone="warn"
+                    :label="t('reference.campaign.now.behind')"
+                  />
+                </div>
+                <span class="ext-now__muted"
+                  >{{ row.quest }} — {{ row.area }}</span
                 >
               </div>
             </li>
           </ul>
-          <p v-if="status.missedBefore" class="ext-now__warn">
-            {{
+          <button
+            v-if="status.missedBefore"
+            type="button"
+            class="ext-now__missed"
+            @click="openMissing"
+          >
+            <ExtIcon name="warning" />
+            <span>{{
               t("reference.campaign.now.missed_before", [status.missedBefore])
-            }}
-          </p>
+            }}</span>
+            <ExtIcon name="arrow-right" class="ext-now__missed-arrow" />
+          </button>
           <p v-if="lastAuto" class="ext-now__muted">
             {{ t("reference.campaign.now.auto", [lastAuto]) }}
           </p>
@@ -179,10 +265,11 @@
         <ContextualAi topic="campaign" :context="aiContext" />
         <ExtButton
           v-if="openGuide && !nextStop"
+          small
           variant="ghost"
           icon="map"
-          @click="open"
           :label="t('reference.campaign.now.open_guide')"
+          @click="open"
         />
       </div>
     </template>
@@ -218,12 +305,25 @@ import {
 import { campaignState } from "./campaign-store";
 import { useCampaignNames } from "./campaign-names";
 import { campaignRouteMessages as routeMessages } from "./campaign-route-messages";
-import { ExtButton, ExtCheckbox, ExtIcon } from "../components";
+import {
+  ExtBadge,
+  ExtButton,
+  ExtCheckbox,
+  ExtEmptyState,
+  ExtIcon,
+} from "../components";
 
-/** Janela compacta da campanha: onde o personagem está e o que falta pegar no ato. */
+/** Janela compacta da campanha ao vivo, para deixar aberta num canto enquanto joga. */
 export default defineComponent({
   name: "ExtCampaignNowPanel",
-  components: { ExtIcon, ContextualAi, ExtButton, ExtCheckbox },
+  components: {
+    ExtBadge,
+    ExtEmptyState,
+    ExtIcon,
+    ContextualAi,
+    ExtButton,
+    ExtCheckbox,
+  },
   setup() {
     const { t, locale } = useExtI18n();
     const { playerLevel } = useClientLog();
@@ -273,6 +373,31 @@ export default defineComponent({
     loadSights().catch(() => undefined);
     const { areaText, questText, bonusText } = useCampaignNames();
 
+    const sourceBadge = computed(() => {
+      if (!logOn.value) {
+        return {
+          tone: "muted" as const,
+          label: t("reference.campaign.now.source_log_off"),
+          hint: t("reference.campaign.now.log_off"),
+        };
+      }
+      if (live.source === "live") {
+        return {
+          tone: "good" as const,
+          label: t("reference.campaign.now.source_live"),
+          hint: undefined,
+        };
+      }
+      if (live.source === "historical" && live.areaId) {
+        return {
+          tone: "muted" as const,
+          label: t("reference.campaign.now.source_historical"),
+          hint: t("reference.campaign.now.last_area"),
+        };
+      }
+      return null;
+    });
+
     const taken = computed(() => takenSet(live.charName));
     const status = computed(() => {
       const now = campaign();
@@ -305,12 +430,24 @@ export default defineComponent({
       const exp = status.value?.exp ?? 100;
       return exp >= 90 ? "ok" : exp >= 60 ? "low" : "bad";
     });
+    const expStatTone = computed(() =>
+      expTone.value === "bad"
+        ? ("bad" as const)
+        : expTone.value === "low"
+          ? ("low" as const)
+          : undefined,
+    );
     const expText = computed(
       () => `${number.value.format(status.value?.exp ?? 100)}%`,
     );
     const gapText = computed(() => {
       const gap = status.value?.gap ?? 0;
       return gap > 0 ? `+${gap}` : String(gap);
+    });
+    const actProgressPct = computed(() => {
+      const total = status.value?.totalInAct ?? 0;
+      if (!total) return 0;
+      return Math.round(((status.value?.takenInAct ?? 0) / total) * 100);
     });
 
     const expHint = computed(() =>
@@ -362,12 +499,20 @@ export default defineComponent({
       campaignState.query = nextStop.value.area.name;
       openGuide("ext-campaign");
     }
+    function openMissing() {
+      if (!openGuide) return;
+      campaignState.query = "";
+      campaignState.onlyRewards = true;
+      campaignState.onlyMissing = true;
+      openGuide("ext-campaign");
+    }
     const aiContext = computed(() => {
       const current = status.value;
       if (!current) return null;
       return {
         area: current.area.name,
         act: current.area.act,
+        source: live.source,
         lastKnownCampaignArea: awayFromCampaign.value,
         areaLevel: current.area.level,
         characterLevel: playerLevel.value,
@@ -406,7 +551,7 @@ export default defineComponent({
     });
 
     function open() {
-      if (!openGuide || !status.value) return;
+      if (!openGuide) return;
       campaignState.query = "";
       openGuide("ext-campaign");
     }
@@ -418,17 +563,21 @@ export default defineComponent({
       error,
       logOn,
       turnLogOn,
+      sourceBadge,
       status,
       awayFromCampaign,
       charLevel: playerLevel,
       expFull,
       expTone,
+      expStatTone,
       expText,
       gapText,
+      actProgressPct,
       expHint,
       pending,
       nextStop,
       openNextStop,
+      openMissing,
       aiContext,
       mark,
       lastAuto,
@@ -445,9 +594,11 @@ export default defineComponent({
 <style scoped>
 .ext-now {
   container-type: inline-size;
+  display: grid;
+  gap: var(--ext-space-2);
   padding: var(--ext-space-3);
   background: var(--ext-panel-surface);
-  font-size: 0.875rem;
+  font-size: var(--ext-text-md);
   color: var(--ext-ink);
 }
 .ext-now__head {
@@ -459,28 +610,47 @@ export default defineComponent({
 .ext-now__title {
   margin: 0;
   font-family: var(--ext-font-display);
-  font-size: 1.125rem;
+  font-size: var(--ext-text-box);
   color: var(--ext-gold);
 }
-.ext-now__muted {
-  color: var(--ext-muted);
-  font-size: 0.8125rem;
-}
-p.ext-now__muted,
-.ext-now__text,
-.ext-now__hint {
-  margin: var(--ext-space-1) 0;
-}
-.ext-now__error {
-  color: var(--ext-verdict-skip);
-}
-.ext-now__top {
+.ext-now__meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--ext-space-2) var(--ext-space-4);
-  margin-top: var(--ext-space-3);
+  gap: var(--ext-space-2);
+}
+.ext-now__char {
+  color: var(--ext-ink);
+  font-weight: 600;
+  font-size: var(--ext-text-sm);
+}
+.ext-now__muted {
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
+}
+.ext-now__text,
+.ext-now__hint {
+  margin: 0;
+}
+.ext-now__error {
+  margin: 0;
+  color: var(--ext-verdict-skip);
+}
+.ext-now__hero {
+  display: grid;
+  gap: var(--ext-space-2);
+  padding: var(--ext-pad-row);
+  border: 1px solid var(--ext-line);
+  border-radius: var(--ext-radius);
+  background: var(--ext-well);
+}
+.ext-now__hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ext-space-1) var(--ext-space-2);
 }
 .ext-now__here {
   display: flex;
@@ -488,84 +658,127 @@ p.ext-now__muted,
   align-items: baseline;
   gap: 0 var(--ext-space-2);
 }
+.ext-now__pin {
+  color: var(--ext-gold);
+  align-self: center;
+}
+.ext-now__area {
+  font-family: var(--ext-font-display);
+  font-size: 1.1875rem;
+  line-height: 1.2;
+  color: var(--ext-ink);
+}
+.ext-now__act-tag {
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
+}
+.ext-now__vitals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding-top: var(--ext-space-2);
+  border-top: 1px solid var(--ext-line);
+}
+.ext-now__vital {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding-inline: var(--ext-space-2);
+}
+.ext-now__vital:first-child {
+  padding-left: 0;
+}
+.ext-now__vital + .ext-now__vital {
+  border-left: 1px solid var(--ext-line);
+}
+.ext-now__vital dt {
+  color: var(--ext-muted);
+  font-size: var(--ext-text-xs);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ext-now__vital dd {
+  margin: 0;
+  color: var(--ext-ink);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.ext-now__vital[data-tone="low"] dd {
+  color: var(--ext-verdict-caution);
+}
+.ext-now__vital[data-tone="bad"] dd {
+  color: var(--ext-verdict-skip);
+}
 .ext-now__card {
+  display: grid;
+  gap: var(--ext-space-2);
   padding: var(--ext-pad-box);
   border: 1px solid var(--ext-line);
   border-radius: var(--ext-radius);
   background: var(--ext-well);
 }
 .ext-now__next {
-  border-color: var(--ext-gold);
+  border-top: 2px solid var(--ext-gold);
 }
-.ext-now__area {
-  font-family: var(--ext-font-display);
-  font-size: 1.0625rem;
-  color: var(--ext-ink);
-}
-.ext-now__stats {
+.ext-now__sub-row {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: var(--ext-space-2);
+}
+.ext-now__sub {
   margin: 0;
-}
-.ext-now__stats div {
-  padding: var(--ext-pad-chip);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-}
-.ext-now__stats dt {
-  color: var(--ext-muted);
-  font-size: 0.75rem;
-}
-.ext-now__stats dd {
-  margin: 0;
-  font-size: 1rem;
-  font-variant-numeric: tabular-nums;
-}
-.ext-now__good {
-  color: var(--ext-verdict-run);
-}
-.ext-now__stats dd[data-exp="ok"] {
-  color: var(--ext-verdict-run);
-}
-.ext-now__stats dd[data-exp="low"] {
-  color: var(--ext-verdict-caution);
-}
-.ext-now__stats dd[data-exp="bad"] {
-  color: var(--ext-verdict-skip);
-}
-.ext-now__place {
-  color: var(--ext-verdict-caution);
-  font-size: 0.8125rem;
-}
-.ext-now__place[data-here="true"] {
+  font: normal var(--ext-text-md) var(--ext-font-display);
   color: var(--ext-gold);
 }
-.ext-now__warn {
-  color: var(--ext-verdict-caution);
+.ext-now__info {
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
+}
+.ext-now__progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--ext-field);
+  overflow: hidden;
+}
+.ext-now__progress > span {
+  display: block;
+  height: 100%;
+  background: var(--ext-gold);
+}
+.ext-now__good {
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-1);
+  margin: 0;
+  color: var(--ext-ink);
+  font-size: var(--ext-text-sm);
 }
 .ext-now__hint {
   color: var(--ext-muted);
-  font-size: 0.8125rem;
-}
-.ext-now__sub {
-  display: flex;
-  align-items: baseline;
-  gap: var(--ext-space-2);
-  margin: 0 0 var(--ext-space-2);
-  font-family: var(--ext-font-display);
-  font-size: 0.9375rem;
-  font-weight: normal;
-  color: var(--ext-gold);
-}
-.ext-now__sub i {
-  color: var(--ext-muted);
-  font-size: 0.8125rem;
+  font-size: var(--ext-text-sm);
 }
 .ext-now__gold {
   color: var(--ext-gold);
 }
+.ext-now__stop {
+  display: grid;
+  gap: var(--ext-space-2);
+}
+.ext-now__stop-rewards {
+  display: grid;
+  gap: var(--ext-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 .ext-now__list {
+  display: grid;
+  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -575,64 +788,89 @@ p.ext-now__muted,
   grid-template-columns: auto 1fr;
   align-items: start;
   gap: var(--ext-space-2);
-  padding: var(--ext-space-2) 0;
-  border-top: 1px solid var(--ext-line);
-}
-.ext-now__reward > div {
-  display: grid;
-  min-width: 0;
-  line-height: 1.4;
+  padding: var(--ext-pad-row);
 }
 .ext-now__reward--here {
   background: color-mix(in srgb, var(--ext-gold) 8%, transparent);
 }
-.ext-now__tag {
-  font-size: 0.75rem;
-  color: var(--ext-gold);
+.ext-now__reward-body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  line-height: 1.35;
+}
+.ext-now__reward-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ext-space-1) var(--ext-space-2);
 }
 .ext-now__stat {
-  display: block;
-  color: var(--ext-rarity-magic);
+  color: var(--ext-ink);
+  font-size: var(--ext-text-sm);
+  font-weight: 500;
 }
 .ext-now__en {
   margin-left: var(--ext-space-1);
   color: var(--ext-muted);
-  font-size: 0.75rem;
+  font-size: var(--ext-text-xs);
+}
+.ext-now__missed {
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-2);
+  width: 100%;
+  padding: var(--ext-pad-row);
+  border: 1px solid
+    color-mix(in srgb, var(--ext-verdict-caution) 35%, var(--ext-line));
+  border-radius: var(--ext-radius);
+  background: color-mix(
+    in srgb,
+    var(--ext-verdict-caution) 7%,
+    var(--ext-well)
+  );
+  color: var(--ext-verdict-caution);
+  font-size: var(--ext-text-sm);
+  text-align: left;
+  cursor: pointer;
+}
+.ext-now__missed:hover {
+  border-color: var(--ext-gold);
+  color: var(--ext-gold);
+}
+.ext-now__missed-arrow {
+  margin-left: auto;
 }
 .ext-now__actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--ext-space-2);
-  margin-top: var(--ext-space-2);
 }
 .ext-now__actions > .ext-context-ai[data-open="true"] {
-  flex: 1;
+  flex: 1 0 100%;
   min-width: 0;
 }
 .ext-now__columns {
   display: grid;
-  gap: var(--ext-space-3);
-  margin-top: var(--ext-space-3);
+  gap: var(--ext-space-2);
 }
 .ext-now__why:empty {
   display: none;
 }
-/* Com largura, a próxima parada vira uma linha e as recompensas se dividem em colunas. */
 @container (min-width: 36rem) {
   .ext-now__stop {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--ext-space-1) var(--ext-space-4);
+    gap: var(--ext-space-2) var(--ext-space-4);
   }
   .ext-now__stop .ext-now__actions {
-    margin: 0 0 0 auto;
+    margin-left: auto;
   }
   .ext-now__card:last-child .ext-now__list {
-    display: grid;
     grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-    column-gap: var(--ext-space-4);
+    column-gap: var(--ext-space-3);
   }
 }
 </style>

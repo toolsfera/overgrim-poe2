@@ -3,25 +3,27 @@
     ref="root"
     class="ext-portrait"
     :class="{ 'ext-portrait--card': isSilhouette }"
-    :tabindex="shownSrc ? 0 : undefined"
+    :tabindex="loaded && shownSrc ? 0 : undefined"
     @mouseenter="show"
     @mouseleave="spot = null"
     @focus="show"
     @blur="spot = null"
   >
+    <LoreCrest :name="name" :act="act" class="ext-portrait__fallback" />
     <img
       v-if="shownSrc"
       :src="shownSrc"
       :alt="name"
+      :class="{ 'ext-portrait__img--ready': loaded }"
       loading="lazy"
       referrerpolicy="no-referrer"
+      @load="onImageLoad"
       @error="onImageError"
     />
-    <LoreCrest v-else :name="name" :act="act" />
     <!-- Fora do painel, que rola e cortaria a imagem. -->
     <teleport to="body">
       <figure
-        v-if="spot && shownSrc"
+        v-if="spot && loaded && shownSrc"
         class="ext-theme ext-portrait__large ext-appear"
         :style="spot"
       >
@@ -59,6 +61,7 @@ const props = defineProps<{
 const root = ref<HTMLElement | null>(null);
 const wikiBroken = ref(false);
 const localBroken = ref(false);
+const loaded = ref(false);
 const spot = ref<Record<string, string> | null>(null);
 
 watch(
@@ -66,6 +69,7 @@ watch(
   () => {
     wikiBroken.value = false;
     localBroken.value = false;
+    loaded.value = false;
   },
 );
 
@@ -85,7 +89,14 @@ const isSilhouette = computed(() =>
   Boolean(shownSrc.value && shownSrc.value === localSrc.value),
 );
 
+function onImageLoad(e: Event) {
+  const img = e.target as HTMLImageElement | null;
+  if (img && img.naturalWidth > 0) loaded.value = true;
+  else onImageError();
+}
+
 function onImageError() {
+  loaded.value = false;
   if (props.image && !wikiBroken.value) wikiBroken.value = true;
   else localBroken.value = true;
 }
@@ -94,7 +105,7 @@ function onImageError() {
 const ROOM_REM = { width: 24, height: 34 };
 
 function show() {
-  if (!shownSrc.value || !root.value) return;
+  if (!loaded.value || !shownSrc.value || !root.value) return;
   const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
   const width = ROOM_REM.width * rem;
   const height = Math.min(ROOM_REM.height * rem, window.innerHeight - 16);
@@ -111,17 +122,38 @@ function show() {
 </script>
 
 <style scoped>
-.ext-portrait > img {
-  display: block;
+.ext-portrait {
+  position: relative;
   width: 100%;
   aspect-ratio: 6 / 7;
+  overflow: hidden;
+  border-radius: var(--ext-radius);
+}
+.ext-portrait__fallback {
+  width: 100%;
+  height: 100%;
+}
+.ext-portrait > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: top;
   border: 1px solid var(--ext-bronze);
   border-radius: var(--ext-radius);
+  background: var(--ext-well);
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+.ext-portrait > img.ext-portrait__img--ready {
+  opacity: 1;
+}
+.ext-portrait--card {
+  aspect-ratio: 2 / 3;
 }
 .ext-portrait--card > img {
-  aspect-ratio: 2 / 3;
   object-fit: contain;
   border: 0;
 }

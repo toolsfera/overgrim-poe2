@@ -134,11 +134,11 @@ const names = (tabs: readonly StashTab[]) =>
 
 <style scoped>
 .ext-stashg-next {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--ext-space-3) 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--ext-space-3) var(--ext-space-4);
   padding: var(--ext-pad-box);
-  border-inline-start: 5px solid var(--ext-verdict-run);
+  border: 1px solid color-mix(in srgb, var(--ext-verdict-run) 45%, var(--ext-line));
   border-radius: var(--ext-radius);
   background: var(--ext-well);
 }

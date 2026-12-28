@@ -10,11 +10,14 @@
       {{ t("reference.load_error", [error]) }}
     </p>
     <template v-else-if="data">
-      <CampaignOverview
-        :data="data"
-        :acts="allActs"
-        @act="goToAct"
-        @find="query = $event"
+      <CampaignOverview :data="data" :acts="allActs" @find="query = $event" />
+      <ExtTabs
+        v-if="actTabs.length > 2"
+        v-model="selectedAct"
+        nav
+        class="ext-camp__tabs"
+        :tabs="actTabs"
+        :label="t('reference.campaign.name')"
       />
       <div class="ext-camp__filters">
         <GuideSearch v-model="query" guide="campaign" :results="resultCount" />
@@ -157,7 +160,7 @@
         {{ t("reference.campaign.sources") }}
       </p>
     </template>
-    <p v-else class="ext-camp__muted">{{ t("reference.loading") }}</p>
+    <ExtLoader v-else :label="t('reference.loading')" />
   </div>
 </template>
 
@@ -191,7 +194,14 @@ import { buildSummary } from "../../core/ai/build-summary";
 import { selectedBuild } from "../build-checker/selected-build";
 import { campaignState as state } from "./campaign-store";
 import { campaignLive, sightState } from "./campaign-live";
-import { ExtBanner, ExtButton, ExtEmptyState, ExtSwitch } from "../components";
+import {
+  ExtBanner,
+  ExtButton,
+  ExtEmptyState,
+  ExtLoader,
+  ExtSwitch,
+  ExtTabs,
+} from "../components";
 
 /** Várias linhas de uma recompensa numa frase só, no idioma do jogo. */
 function joinLines(lines: string[]) {
@@ -218,7 +228,9 @@ export default defineComponent({
     ExtBanner,
     ExtButton,
     ExtEmptyState,
+    ExtLoader,
     ExtSwitch,
+    ExtTabs,
     GuideSearch,
     SightChipButton,
     SightUpdatePanel,
@@ -317,8 +329,37 @@ export default defineComponent({
         };
       });
     });
-    const acts = computed(() =>
-      allActs.value
+    const selectedAct = ref<number>(0);
+    const initializedAct = ref(false);
+    watch(
+      () => [hereId.value, data.value] as const,
+      ([here, loaded]) => {
+        if (initializedAct.value || !loaded || !here) return;
+        const area = findArea(loaded, here);
+        if (area) {
+          selectedAct.value = area.act;
+          initializedAct.value = true;
+        }
+      },
+      { immediate: true },
+    );
+    const actTabs = computed(() => [
+      ...allActs.value.map((act) => ({
+        value: act.act,
+        label: t("reference.campaign.act", [act.act]),
+        count: act.total - act.done || undefined,
+      })),
+      { value: 0, label: t("reference.campaign.overview.all_acts") },
+    ]);
+    const acts = computed(() => {
+      const searching = Boolean(terms.value.length);
+      return allActs.value
+        .filter(
+          (act) =>
+            searching ||
+            selectedAct.value === 0 ||
+            act.act === selectedAct.value,
+        )
         .map((act) => ({
           ...act,
           areas: act.areas
@@ -336,17 +377,19 @@ export default defineComponent({
                 row.places.length || !(state.onlyRewards || state.onlyMissing),
             ),
         }))
-        .filter((act) => act.areas.length),
-    );
+        .filter((act) => act.areas.length);
+    });
     function goToAct(act: number) {
       query.value = "";
+      selectedAct.value = act;
       state.focusAct = act;
     }
     const root = ref<HTMLElement | null>(null);
     watch(
-      () => [state.focusAct, acts.value.length] as const,
+      () => [state.focusAct, allActs.value.length] as const,
       async ([act, loaded]) => {
         if (!act || !loaded) return;
+        selectedAct.value = act;
         state.focusAct = 0;
         await nextTick();
         root.value
@@ -404,6 +447,8 @@ export default defineComponent({
       state,
       query,
       acts,
+      selectedAct,
+      actTabs,
       root,
       aiContext,
       resultCount,
@@ -435,14 +480,19 @@ export default defineComponent({
 .ext-camp__error {
   color: var(--ext-verdict-skip);
 }
+.ext-camp__tabs {
+  margin-bottom: var(--ext-space-2);
+}
 .ext-camp__filters {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--ext-space-2) var(--ext-space-4);
+  gap: var(--ext-space-2) var(--ext-space-3);
+  margin-bottom: var(--ext-space-2);
 }
 .ext-camp__filters > :first-child {
-  flex: 0 1 34rem;
+  flex: 1 1 16rem;
+  max-width: 28rem;
 }
 .ext-camp__filters > .ext-context-ai {
   margin-left: auto;
@@ -451,7 +501,7 @@ export default defineComponent({
   flex-basis: 100%;
 }
 .ext-camp__act {
-  margin-top: var(--ext-space-4);
+  margin-top: var(--ext-space-3);
 }
 /* O título e o botão dividem a linha; a resposta da IA, quando vem, desce inteira. */
 .ext-camp__act-head {
@@ -509,7 +559,7 @@ export default defineComponent({
 }
 .ext-camp__stat {
   margin-left: var(--ext-space-2);
-  color: var(--ext-rarity-magic);
+  color: color-mix(in srgb, var(--ext-gold) 72%, var(--ext-ink));
 }
 .ext-camp__stat + .ext-camp__stat::before {
   content: ", ";
@@ -518,7 +568,7 @@ export default defineComponent({
 .ext-camp__option {
   flex-basis: 100%;
   padding-left: var(--ext-space-3);
-  color: var(--ext-rarity-magic);
+  color: color-mix(in srgb, var(--ext-gold) 72%, var(--ext-ink));
 }
 .ext-camp__en {
   margin-left: var(--ext-space-1);

@@ -77,6 +77,14 @@
           </div>
           <div class="ext-side-panel__actions">
             <ExtButton
+              small
+              icon-only
+              icon="pushpin"
+              :label="t(sidePinned ? 'side_panel.unpin' : 'side_panel.pin')"
+              :variant="sidePinned ? 'primary' : 'ghost'"
+              @click="setSidePinned(!sidePinned)"
+            />
+            <ExtButton
               v-if="activeEditMode"
               small
               icon-only
@@ -149,11 +157,13 @@ import {
   activeSideId,
   decisorHeight,
   isWidgetSided,
+  setSidePinned,
   sideCollapsed,
   sideColumnWidth,
   sideEditingId,
   sideMeta,
   sidePanel,
+  sidePinned,
   toggleSideWidget,
 } from "./side-store";
 import { isDefaultTitle, WIDGET_TYPE_ICONS, widgetImage } from "./widget-icons";
@@ -252,6 +262,33 @@ const visible = computed(
     (!exclusiveOpen.value || overlayOpenedByHotkey.value),
 );
 
+// Auto-recolhe a coluna lateral quando está vazia e o usuário não fixou.
+function isSideWidgetEmpty(widget: Widget | undefined): boolean {
+  if (!widget) return true;
+  if (widget.wmType === "item-search") {
+    const w = widget as Widget & { ocrGemsKey?: unknown; items?: unknown[] };
+    return Array.isArray(w.items) && w.items.length === 0;
+  }
+  if (widget.wmType === "stash-search") {
+    const w = widget as Widget & { entries?: unknown[] };
+    return Array.isArray(w.entries) && w.entries.length === 0;
+  }
+  return false;
+}
+let autoCollapsedOnce = false;
+watch(
+  () => [overlayOpenedByHotkey.value, sideWidgets.value.length] as const,
+  ([open, count]) => {
+    if (!open || !count || autoCollapsedOnce || sidePinned.value) return;
+    autoCollapsedOnce = true;
+    const current =
+      sideWidgets.value.find((w) => w.wmId === activeSideId.value) ??
+      sideWidgets.value[0];
+    if (isSideWidgetEmpty(current)) sideCollapsed.value = true;
+  },
+  { immediate: true },
+);
+
 // Widget recém-aberto vira o ativo; fechando o ativo, passa para o último que sobrou.
 watch(
   () => sideWidgets.value.map((w) => w.wmId),
@@ -340,11 +377,18 @@ const body = ref<HTMLElement | null>(null);
 const root = ref<HTMLElement | null>(null);
 const menuBottom = ref(0);
 
-const menuObserver = new ResizeObserver(() => {
-  measureMenu();
-  publishWidth();
-});
+let sideRaf = 0;
+const menuObserver = new ResizeObserver(() => scheduleMeasure());
 let observedMenu: Element | null = null;
+
+function scheduleMeasure() {
+  if (sideRaf) cancelAnimationFrame(sideRaf);
+  sideRaf = requestAnimationFrame(() => {
+    sideRaf = 0;
+    measureMenu();
+    publishWidth();
+  });
+}
 
 function measureMenu() {
   const menu = document.querySelector(MENU_SELECTOR);
@@ -354,32 +398,34 @@ function measureMenu() {
     observedMenu = menu;
   }
   if (!menu || !visible.value) {
-    menuBottom.value = 0;
+    if (menuBottom.value !== 0) menuBottom.value = 0;
     return;
   }
   const m = menu.getBoundingClientRect();
   const s = stripBox.value;
-  menuBottom.value = Math.max(
+  const next = Math.max(
     0,
     ...[m, s]
       .filter((box) => box && box.top < window.innerHeight / 2)
       .map((box) => box!.bottom),
   );
+  if (menuBottom.value !== next) menuBottom.value = next;
 }
 
 function publishWidth() {
   if (!visible.value || !root.value) {
-    sideColumnWidth.value = 0;
+    if (sideColumnWidth.value !== 0) sideColumnWidth.value = 0;
     return;
   }
   const width = Math.round(root.value.getBoundingClientRect().width);
-  sideColumnWidth.value = width > 0 ? width : layoutSpec.value.sideWidth;
+  const next = width > 0 ? width : layoutSpec.value.sideWidth;
+  if (sideColumnWidth.value !== next) sideColumnWidth.value = next;
 }
 
 const panelStyle = computed(() => {
   const edge = edgePadding();
   const top = menuBottom.value ? Math.ceil(menuBottom.value) + 6 : edge;
-  const bottom = edge + (decisorHeight.value ? decisorHeight.value + 6 : 0);
+  const bottom = edge + (decisorHeight.value ? decisorHeight.value + 12 : 0);
   return {
     [side.value]: `${edge}px`,
     top: `${top}px`,
@@ -401,6 +447,7 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
+  if (sideRaf) cancelAnimationFrame(sideRaf);
   sidePanel.value = null;
   sideColumnWidth.value = 0;
   window.removeEventListener("resize", readScreen);
@@ -509,6 +556,7 @@ watch(
   color: var(--ext-bg);
 }
 .ext-side-panel__head {
+  container-type: inline-size;
   display: flex;
   align-items: center;
   gap: var(--ext-space-2);
@@ -520,6 +568,11 @@ watch(
     transparent
   );
   flex-shrink: 0;
+}
+@container (max-width: 22.5rem) {
+  .ext-side-panel__tag {
+    display: none;
+  }
 }
 .ext-side-panel__art {
   width: 1.5rem;
@@ -592,7 +645,8 @@ watch(
   border-radius: 0 !important;
   box-shadow: none !important;
 }
-.ext-side__body .ext-float > header:has(> h2:only-child) {
+.ext-side__body .ext-float > header:has(> h2:only-child),
+.ext-side__body .ext-banner {
   display: none;
 }
 </style>

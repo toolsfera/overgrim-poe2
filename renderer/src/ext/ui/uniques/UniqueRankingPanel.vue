@@ -18,11 +18,10 @@
 
       <div class="ext-ur__filters">
         <ExtTabs v-model="view" nav :tabs="viewTabs" />
-        <ExtInput
+        <GuideSearch
           v-model="query"
-          type="search"
-          :placeholder="t('uniques.search')"
-          :aria-label="t('uniques.search')"
+          guide="ranking"
+          :results="filtered.length"
         />
       </div>
       <div class="ext-ur__filters">
@@ -31,7 +30,22 @@
           :tabs="categoryTabs"
           @update:model-value="$emit('update:category', $event)"
         />
-        <ExtTabs v-model="tier" :tabs="tierTabs" />
+        <div
+          class="ext-ur__tier-chips"
+          role="group"
+          :aria-label="t('uniques.col.tier')"
+        >
+          <button
+            v-for="tt in tierTabs"
+            :key="String(tt.value)"
+            type="button"
+            class="ext-chip ext-ur__tier-chip"
+            :aria-pressed="tier === tt.value"
+            @click="tier = tt.value"
+          >
+            {{ tt.label }}
+          </button>
+        </div>
       </div>
       <p v-if="view === 'build'" class="ext-ur__muted">
         {{ t("uniques.view_hint.build") }}
@@ -193,6 +207,7 @@ import {
   toRef,
 } from "vue";
 import { guideQueries } from "../crafting/guide-query-store";
+import GuideSearch from "../crafting/GuideSearch.vue";
 import { DateTime } from "luxon";
 import { useLeagues } from "@/web/background/Leagues";
 import type { RankedUnique, UniqueCategory } from "../../core/uniques/ranking";
@@ -220,7 +235,6 @@ import {
   ExtEmptyState,
   ExtFold,
   ExtIcon,
-  ExtInput,
   ExtSlot,
   ExtSortHeader,
   ExtTabs,
@@ -283,10 +297,10 @@ export default defineComponent({
     ExtBanner,
     ExtButton,
     ExtEmptyState,
-    ExtInput,
     ExtSlot,
     ExtSortHeader,
     ExtTabs,
+    GuideSearch,
     PriceCell,
     UniqueDetail,
   },
@@ -617,8 +631,20 @@ export default defineComponent({
   gap: var(--ext-space-2) var(--ext-space-4);
   margin: var(--ext-space-2) 0;
 }
-.ext-ur__filters .ext-inputbox {
+.ext-ur__filters :deep(.ext-gsearch) {
   flex: 1 1 14rem;
+}
+.ext-ur__tier-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ext-space-1);
+}
+.ext-ur__tier-chip {
+  height: var(--ext-control);
+  padding: 0 var(--ext-control-sm-pad);
+  font-size: var(--ext-control-sm-text);
+  font-variant-numeric: tabular-nums;
 }
 .ext-ur__layout {
   display: grid;

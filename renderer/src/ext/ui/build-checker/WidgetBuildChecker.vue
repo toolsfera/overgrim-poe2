@@ -317,6 +317,7 @@ import { doneSwapsOf, undoSwap } from "./gem-swaps-store";
 import { undoWorn, wornGearOf } from "./worn-gear-store";
 import { offerUndo } from "../toast/toast-store";
 import { GEM_STEPS_TYPE } from "./use-pinned-gems";
+import { activeDockId, isWidgetDocked } from "../dock/dock-store";
 import {
   ExtButton,
   ExtField,
@@ -845,27 +846,29 @@ export default defineComponent({
     watch(buildRefreshTick, () => inBackground(refreshLists()));
     watch(busy, (value) => (buildBusy.value = value), { immediate: true });
 
-    // Atualiza ao abrir a janela: o usuário pode ter salvo a build no PoB nesse meio tempo.
-    // Fechada, analisa uma vez a build salva para a janela de qualidade do item usar.
+    // Só roda polling quando a aba está realmente visível (não quando inativa no dock) ou observando PoB/gemas.
+    const isEffectivelyVisible = computed(() => {
+      if (props.config.wmWants !== "show") return false;
+      if (!isWidgetDocked(props.config)) return true;
+      return activeDockId.value === props.config.wmId;
+    });
     watch(
-      () => props.config.wmWants,
-      (wants) => {
-        if (wants === "show") {
+      [isEffectivelyVisible, watching],
+      ([vis, watchOn], prev) => {
+        if (vis && !prev?.[0]) {
           inBackground(refreshLists());
           inBackground(refreshPobStatus());
+        }
+        if (vis || watchOn) {
           startPolling();
         } else {
-          if (!watching.value) stopPolling();
+          stopPolling();
           const { pobFile, planFile } = props.config;
           if (!analysis.value && (pobFile || planFile)) inBackground(analyze());
         }
       },
       { immediate: true },
     );
-    watch(watching, (on) => {
-      if (on) startPolling();
-      else if (props.config.wmWants !== "show") stopPolling();
-    });
 
     /** Do arquivo ou colado: com ele e o personagem, não falta nada. */
     const hasGuide = computed(() => !!selectedPlan.value);
@@ -1013,9 +1016,18 @@ export default defineComponent({
 /* A build escolhida, numa linha, com o botão que abre o formulário. */
 .ext-bc__chosen {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--ext-space-3);
+  gap: var(--ext-space-1) var(--ext-space-3);
+  padding-block: var(--ext-space-1);
+}
+.ext-bc__chosen > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--ext-space-3);
+  min-width: 0;
 }
 .ext-bc__chosen p {
   margin: 0;

@@ -15,14 +15,27 @@
 
     <ExtNote v-if="simpleCopy" tone="warn" :text="t('craft_log.simple_copy')" />
 
-    <div v-if="!open" class="ext-craftlog__empty">
-      <strong>{{ t("craft_log.empty_title") }}</strong>
-      <ol>
+    <ExtEmptyState
+      v-if="!open"
+      scene="craft"
+      compact
+      :headline="t('empty_state.craft_log_headline')"
+      :title="t('craft_log.empty_title')"
+    >
+      <ol class="ext-craftlog__how">
         <li v-for="n in 3" :key="n">
           {{ t(`craft_log.how.${n}`, { key: hotkey }) }}
         </li>
       </ol>
-    </div>
+      <ExtButton
+        v-if="!embedded && hasSettings"
+        small
+        variant="primary"
+        icon="settings"
+        :label="t('empty_state.craft_log_set_hotkey')"
+        @click="openSettings"
+      />
+    </ExtEmptyState>
 
     <template v-else>
       <div v-if="!embedded" class="ext-craftlog__item">
@@ -177,8 +190,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from "vue";
+import { computed, inject, ref, watch } from "vue";
 import type { ItemCategory } from "@/parser";
+import type { WidgetManager } from "@/web/overlay/interfaces";
 import { AppConfig } from "@/web/Config";
 import type { PriceCheckWidget } from "@/web/overlay/widgets";
 import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
@@ -194,6 +208,7 @@ import {
   ExtBadge,
   ExtBanner,
   ExtButton,
+  ExtEmptyState,
   ExtFold,
   ExtIcon,
   ExtNote,
@@ -214,6 +229,14 @@ import ColumnTitle from "../pricing/ColumnTitle.vue";
 import OrbAdvice from "./OrbAdvice.vue";
 
 /** `embedded`: ao lado do preço, já no item checado, sem banner nem lista de itens. */
+const wm = inject<WidgetManager | null>("wm", null);
+const hasSettings = computed(() =>
+  Boolean(wm?.widgets.value.some((w) => w.wmType === "settings")),
+);
+function openSettings() {
+  const settings = wm?.widgets.value.find((w) => w.wmType === "settings");
+  if (settings && wm) wm.show(settings.wmId);
+}
 const props = defineProps<{ embedded?: boolean }>();
 const { t, locale } = useExtI18n();
 const { reasonText } = useWorkshopSteps();
@@ -386,10 +409,13 @@ const timeline = computed(() =>
   overflow: visible;
   background: none;
 }
-.ext-craftlog__empty ol {
-  margin: var(--ext-space-2) 0 0;
+.ext-craftlog__how {
+  margin: 0;
   padding-left: 1.25rem;
   color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
+  line-height: 1.45;
+  text-align: left;
   list-style: decimal;
 }
 .ext-craftlog__item,

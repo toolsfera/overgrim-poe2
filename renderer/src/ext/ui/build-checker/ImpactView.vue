@@ -23,9 +23,10 @@
         @click="retry"
       />
     </div>
-    <p v-else-if="!skills.data" class="ext-impact__muted" role="status">
-      <ExtIcon name="spinner" spin /> {{ t("build_checker.impact.loading") }}
-    </p>
+    <ExtLoader
+      v-else-if="!skills.data"
+      :label="t('build_checker.impact.loading')"
+    />
 
     <template v-else>
       <header class="ext-impact__source">
@@ -49,27 +50,26 @@
       </header>
 
       <div
-        class="ext-pieces ext-impact__skills"
-        role="group"
+        class="ext-impact__skills"
+        role="radiogroup"
         :aria-label="t('build_checker.impact.skills')"
       >
         <button
           v-for="item in list"
           :key="item.index"
           type="button"
-          class="ext-piece"
-          :aria-pressed="item === skill"
+          role="radio"
+          class="ext-chip ext-impact__skill"
+          :data-idle="!(item.damage > 0 || helps(item)) || undefined"
+          :aria-checked="item === skill"
           :title="englishGemName(item.name)"
           @click="choose(item.name)"
         >
-          <ExtSlot size="2.75rem" :image="artOf(item.name)" icon="gem" />
-          <span>{{ localGemName(item.name) }}</span>
-          <span
-            class="ext-piece__state"
-            :data-idle="!(item.damage > 0 || helps(item)) || undefined"
-          >
-            {{ stateOf(item) }}
-          </span>
+          <img :src="artOf(item.name)" alt="" />
+          <span class="ext-impact__skill-name">{{
+            localGemName(item.name)
+          }}</span>
+          <small class="ext-impact__skill-stat">{{ stateOf(item) }}</small>
         </button>
       </div>
 
@@ -157,7 +157,7 @@ import {
   localGemName,
 } from "../../adapters/ee2-data/gem-text";
 import { loadModTiers } from "../../adapters/ext-data/load-crafting-data";
-import { ExtButton, ExtIcon, ExtNote, ExtSlot } from "../components";
+import { ExtButton, ExtIcon, ExtLoader, ExtNote, ExtSlot } from "../components";
 import { formatNumber, useExtI18n } from "../i18n";
 import ImpactMods from "./ImpactMods.vue";
 import ImpactSupports from "./ImpactSupports.vue";

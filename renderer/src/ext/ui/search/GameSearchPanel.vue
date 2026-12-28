@@ -31,6 +31,7 @@
           @remove="remove"
           @hotkey="setHotkey"
           @toggle-hotkeys="toggleHotkeys"
+          @build="tab = 'waystone'"
         />
       </section>
 
@@ -108,7 +109,7 @@
               group.strong
                 ? {}
                 : {
-                    open: docked,
+                    open: false,
                     label: t('game_search.mild', [
                       group.excluded,
                       group.list.length,
@@ -194,9 +195,8 @@
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, inject, reactive, ref, watch } from "vue";
+import { computed, defineComponent, reactive, ref, watch } from "vue";
 import { cleanEffect } from "../../adapters/ee2-data/clean-text";
-import { DOCKED_KEY } from "../dock/dock-store";
 import { AppConfig } from "@/web/Config";
 import type { ItemCheckWidget } from "@/web/item-check/widget";
 import {
@@ -551,8 +551,6 @@ export default defineComponent({
     }
 
     return {
-      // Na aba sobra altura: os avisos leves já vêm abertos.
-      docked: inject(DOCKED_KEY, ref(false)),
       t,
       blocks,
       error,

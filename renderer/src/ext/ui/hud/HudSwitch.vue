@@ -112,10 +112,13 @@ const left = ref(0);
 /** O painel de abas chega até a borda de baixo: onde ele cobriria o botão, termina antes. */
 const ROOM = "data-ext-hud-room";
 const rectOf = (el: Element) => el.getBoundingClientRect();
-function place() {
+let placeRaf = 0;
+function placeNow() {
   const own = root.value && rectOf(root.value);
   if (!own) {
-    document.documentElement.removeAttribute(ROOM);
+    if (document.documentElement.hasAttribute(ROOM)) {
+      document.documentElement.removeAttribute(ROOM);
+    }
     return;
   }
   const widgets = [...document.querySelectorAll("[data-wm-widget]")]
@@ -123,18 +126,31 @@ function place() {
     .map(rectOf)
     .filter((r) => r.width && r.height);
   // No modo de mover ele não sai de baixo do mouse.
-  if (!movingHud.value)
-    left.value = hudLeft(own, wm.size.value, edgePadding(), widgets);
+  if (!movingHud.value) {
+    const nextLeft = hudLeft(own, wm.size.value, edgePadding(), widgets);
+    if (left.value !== nextLeft) left.value = nextLeft;
+  }
   const dock = document.querySelector(".ext-dock:not(.ext-dock--free)");
   const box = dock && rectOf(dock);
-  document.documentElement.toggleAttribute(
-    ROOM,
-    !!box?.width && box.left < left.value + own.width && box.right > left.value,
-  );
-  document.documentElement.style.setProperty(
-    "--ext-hud-height",
-    `${own.height}px`,
-  );
+  const needsRoom =
+    !!box?.width && box.left < left.value + own.width && box.right > left.value;
+  if (document.documentElement.hasAttribute(ROOM) !== needsRoom) {
+    document.documentElement.toggleAttribute(ROOM, needsRoom);
+  }
+  const nextH = `${Math.ceil(own.height)}px`;
+  if (
+    document.documentElement.style.getPropertyValue("--ext-hud-height") !==
+    nextH
+  ) {
+    document.documentElement.style.setProperty("--ext-hud-height", nextH);
+  }
+}
+function place() {
+  if (placeRaf) cancelAnimationFrame(placeRaf);
+  placeRaf = requestAnimationFrame(() => {
+    placeRaf = 0;
+    placeNow();
+  });
 }
 
 const observer = new ResizeObserver(place);
@@ -147,6 +163,7 @@ function watchSizes() {
 }
 onMounted(watchSizes);
 onBeforeUnmount(() => {
+  if (placeRaf) cancelAnimationFrame(placeRaf);
   observer.disconnect();
   document.documentElement.removeAttribute(ROOM);
 });

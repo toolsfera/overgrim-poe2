@@ -94,18 +94,23 @@ const width = computed(() =>
   text-align: start;
 }
 .ext-impact-row[data-tone="top"] {
-  box-shadow: inset 4px 0 0 var(--ext-verdict-run);
-  background: linear-gradient(
-    100deg,
-    color-mix(in srgb, var(--ext-verdict-run) 17%, var(--ext-bg)),
-    transparent 70%
-  );
+  border: 1px solid
+    color-mix(in srgb, var(--ext-verdict-run) 45%, var(--ext-line));
+  border-radius: var(--ext-radius);
+  background: color-mix(in srgb, var(--ext-verdict-run) 12%, var(--ext-well));
 }
 .ext-impact-row[data-tone="top"] .ext-impact-row__gain {
   color: var(--ext-verdict-run);
 }
 .ext-impact-row[data-tone="weak"] {
-  box-shadow: inset 4px 0 0 var(--ext-verdict-caution);
+  border: 1px solid
+    color-mix(in srgb, var(--ext-verdict-caution) 45%, var(--ext-line));
+  border-radius: var(--ext-radius);
+  background: color-mix(
+    in srgb,
+    var(--ext-verdict-caution) 8%,
+    var(--ext-well)
+  );
 }
 .ext-impact-row[data-tone="idle"]:not(:hover, [aria-pressed="true"]) {
   opacity: var(--ext-dim);

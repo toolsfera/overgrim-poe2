@@ -3,6 +3,7 @@ import { ok } from "neverthrow";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   campaignLive,
+  handleCampaignLogEvent,
   loadCampaignHistory,
   resetCampaignHistoryForTest,
 } from "./campaign-live";
@@ -51,6 +52,34 @@ describe("histórico da campanha", () => {
     expect(campaignLive.areaLevel).toBe(45);
     expect(campaignLive.charName).toBe("Exilado");
     expect(campaignLive.zone).toBe("HideoutFelled");
+    expect(campaignLive.source).toBe("historical");
+    expect(campaignLive.seen).toBe(false);
+    expect(campaignLive.lastEventTs).toBeGreaterThan(0);
+  });
+
+  it("evento ao vivo promove o estado de histórico para ao vivo", async () => {
+    loadCampaignHistory();
+    await vi.waitFor(() => expect(campaignLive.source).toBe("historical"));
+    handleCampaignLogEvent({
+      ts: Date.parse("2026/12/22 20:30:00"),
+      ms: 1,
+      type: "load-zone",
+      zone: "G4_1_2",
+      areaLevel: 46,
+      seed: 2,
+    });
+    expect(campaignLive.source).toBe("live");
+    expect(campaignLive.seen).toBe(true);
+    expect(campaignLive.zone).toBe("G4_1_2");
+  });
+
+  it("log vazio mantém origem desconhecida", async () => {
+    logLines.current = [];
+    loadCampaignHistory();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(campaignLive.source).toBe("unknown");
+    expect(campaignLive.areaId).toBe("");
+    expect(campaignLive.seen).toBe(false);
   });
 
   it("ignora subida de nível de outro jogador na cidade", async () => {

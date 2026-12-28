@@ -95,9 +95,11 @@
                 />
               </div>
             </ExtWell>
+          </div>
+          <div class="ext-menu__tools">
             <ExtSlot
               button
-              class="ext-menu__add"
+              class="ext-menu__tool"
               :icon="adding ? 'close' : 'plus'"
               :active="adding"
               :label="
@@ -106,7 +108,15 @@
                   : t('ext.widget_menu.add')
               "
               data-tour="add"
-              @click="adding = !adding"
+              @click="toggleCatalog(false)"
+            />
+            <ExtSlot
+              button
+              class="ext-menu__tool"
+              icon="search"
+              :active="adding && searchMode"
+              :label="t('ext.widget_menu.search_open')"
+              @click="toggleCatalog(true)"
             />
           </div>
           <div v-if="v3Topbar" class="ext-menu__v3-end">
@@ -143,7 +153,12 @@
       :data-end="popEnd || undefined"
       :style="{ '--pop-room': `${popRoom}px` }"
     >
-      <WidgetCatalog v-if="adding" :entries="catalog" @pick="createOfType" />
+      <WidgetCatalog
+        v-if="adding"
+        :entries="catalog"
+        :autofocus="searchMode"
+        @pick="createOfType"
+      />
       <PinnedPicker v-if="pinning" :name-of="nameOf" />
       <div v-if="isEditing" class="ext-menu__foot">
         <ui-toggle v-model="config.alwaysShow">{{
@@ -174,7 +189,11 @@ import {
   currentStep,
   stepReady,
 } from "@/ext/ui/build-checker/stage-step-store"; // [ext]
-import { isDockableType } from "@/ext/ui/dock/dock-store"; // [ext]
+import {
+  activeDockId,
+  isDockableType,
+  isWidgetDocked,
+} from "@/ext/ui/dock/dock-store"; // [ext]
 import { stepChipOpen } from "@/ext/ui/dock/side-store"; // [ext]
 import { useOpenWidget } from "@/ext/ui/composables/use-open-widget"; // [ext]
 import { useDialog } from "@/ext/ui/composables/use-dialog"; // [ext]
@@ -310,6 +329,7 @@ export default defineComponent({
           return {
             wmId: widget.wmId,
             wmType: widget.wmType,
+            wmFlags: widget.wmFlags,
             // [ext] Nome para leitores de tela e o botão de remover.
             // Duas buscas prontas têm o mesmo ícone: a dica diz qual é qual.
             name:
@@ -351,6 +371,16 @@ export default defineComponent({
     const { multiline } = useShrinkWrap(groupList, () => widgets.value);
     // [ext] Catálogo para adicionar, aberto no próprio menu (sem o popover branco).
     const adding = ref(false);
+    const searchMode = ref(false);
+    function toggleCatalog(withSearch: boolean) {
+      if (adding.value && searchMode.value === withSearch) {
+        adding.value = false;
+        searchMode.value = false;
+        return;
+      }
+      searchMode.value = withSearch;
+      adding.value = true;
+    }
     // [ext] Para que lado ele abre: o que tem mais espaço a partir do menu.
     const popUp = ref(false);
     const popEnd = ref(false);
@@ -382,6 +412,7 @@ export default defineComponent({
     onBeforeUnmount(() => window.removeEventListener("resize", onResize));
     function closePop() {
       adding.value = false;
+      searchMode.value = false;
       pinning.value = false;
     }
     useLeaveOverlay(closePop); // [ext]
@@ -417,6 +448,8 @@ export default defineComponent({
       multiline,
       widgets,
       adding,
+      searchMode,
+      toggleCatalog,
       pinning,
       closePop,
       /** [ext] O título que a pessoa deu, ou o nome do tipo. */
@@ -460,10 +493,26 @@ export default defineComponent({
         else wm.create(type);
         adding.value = false;
       },
-      toggle(widget: Pick<IWidget, "wmId"> & { on: boolean; pinned: boolean }) {
+      toggle(
+        widget: Pick<IWidget, "wmId" | "wmType" | "wmFlags"> & {
+          on: boolean;
+          pinned: boolean;
+        },
+      ) {
         if (widget.pinned && !widget.on) {
           pinWidget(wm, widget.wmId); // [ext]
-        } else if (!widget.on) {
+          return;
+        }
+        if (
+          v3Topbar.value &&
+          widget.on &&
+          isWidgetDocked(widget) &&
+          activeDockId.value !== widget.wmId
+        ) {
+          activeDockId.value = widget.wmId;
+          return;
+        }
+        if (!widget.on) {
           wm.show(widget.wmId);
         } else {
           wm.hide(widget.wmId);
@@ -495,17 +544,41 @@ export default defineComponent({
   flex: 0 1 auto;
   flex-wrap: nowrap;
   overflow-x: auto;
+  scrollbar-width: none;
 }
-.ext-menu--v3 .ext-menu__add {
+.ext-menu--v3 .ext-menu__groups::-webkit-scrollbar {
+  display: none;
+}
+.ext-menu__tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ext-space-1);
+  align-self: flex-end;
+  margin-bottom: calc(var(--ext-space-2) + 1px);
+}
+.ext-menu--v3 .ext-menu__tools {
   align-self: center;
   margin-bottom: 0;
+  padding-left: var(--ext-space-2);
+  border-left: 1px solid var(--ext-line);
+}
+.ext-menu__tool {
+  border-color: var(--ext-line);
+}
+.ext-menu--compact {
+  --ext-slot-size: 2.125rem;
 }
 .ext-menu--compact .ext-menu__bar {
   padding: var(--ext-space-1) var(--ext-space-2);
-  gap: var(--ext-space-1);
+  gap: var(--ext-space-2);
 }
 .ext-menu--compact .ext-menu__groups {
   gap: var(--ext-space-1);
+  mask-image: linear-gradient(to right, #000 calc(100% - 1.25rem), transparent);
+}
+.ext-menu--compact .ext-menu__tools {
+  padding-left: var(--ext-space-1);
 }
 .ext-menu--compact .ext-menu__v3-end {
   gap: var(--ext-space-1);

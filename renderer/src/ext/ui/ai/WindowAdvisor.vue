@@ -210,23 +210,28 @@ onBeforeUnmount(() => {
 .ext-advisor {
   position: relative;
   flex: none;
-  align-self: flex-start;
+  align-self: flex-end;
 }
 .ext-advisor__toggle {
   display: grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: var(--ext-nav);
+  height: var(--ext-nav);
+  margin-bottom: -1px;
   border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
+  border-bottom-color: transparent;
+  border-radius: var(--ext-radius) var(--ext-radius) 0 0;
   background: var(--ext-bg);
-  color: var(--ext-gold);
-  font-size: 1.375rem;
+  color: var(--ext-muted);
+  font-size: 1rem;
+  cursor: pointer;
 }
 .ext-advisor__toggle:hover,
 .ext-advisor__toggle[aria-expanded="true"] {
   border-color: var(--ext-gold);
+  border-bottom-color: transparent;
   background: var(--ext-selected);
+  color: var(--ext-gold);
 }
 .ext-advisor__panel {
   position: absolute;

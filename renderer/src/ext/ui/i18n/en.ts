@@ -627,20 +627,29 @@ export const en = {
         find: "Show {0} in the guide",
         more: "Show {0} more",
         less: "Show less",
+        all_acts: "All acts",
       },
       now: {
         name: "Campaign now",
+        source_live: "Live",
+        source_historical: "Last known area",
+        source_log_off: "Log off",
         log_off:
           "This window reads the game log (Client.txt) to know the area and the character level. Log reading is off by default in EE2.",
         turn_on: "Read the game log",
+        waiting_headline: "Compass at rest.",
         waiting: "Waiting for the game: enter an area to start.",
+        outside_headline: "Off the route.",
         outside:
           "Outside the campaign. When the character enters a campaign area, it shows here.",
         last_area: "Last campaign area the character entered.",
         area_level: "Area level",
+        area_short: "Area",
         gap_short: "{0} vs. the area",
         char_level: "Character",
+        level_short: "Level",
         exp: "Experience",
+        exp_short: "XP",
         too_high:
           "The area is above the safe range for your level: experience drops.",
         too_low: "You are past the area level: experience drops.",
@@ -1079,6 +1088,13 @@ export const en = {
         "Prices, campaign, guides and the loot filter work without a build.",
     },
     change_build: "Change build",
+    next_priority: "Next priority",
+    see_piece: "View piece",
+    decision_ok: "Gear is up to date with the guide.",
+    decision_gap: "{0} of {1} guide mods",
+    crit_guide_missing: "Guide asks for ({0})",
+    crit_guide_hint:
+      "Build Checker counts every mod requested by the guide; Workshop focuses on craftable/defensive gaps on this piece.",
     load_code: "Load",
     refresh_hint: "Read the build saved in PoB again",
     refresh: "Refresh",
@@ -1167,6 +1183,7 @@ export const en = {
       gap: "Spacing",
       frame: "Item art",
       titles: "Titles",
+      surface: "Surface",
       sample_button: "Search the market",
       sample_other: "See mods",
       sample_item: "Omen",
@@ -1190,6 +1207,7 @@ export const en = {
         gap: { junto: "Tight", normal: "Normal", solto: "Loose" },
         frame: { moldura: "Framed", solta: "Unframed" },
         titles: { dourado: "Gold", claro: "Light" },
+        surface: { classico: "Classic", foco: "Focus" },
       },
     },
     skins: {
@@ -1483,6 +1501,7 @@ export const en = {
   },
   about: {
     based_on: "Based on",
+    patrons: "Credits (Exiled Exchange 2)",
     site: "Website and manual",
     title: "About and sources",
     disk: {
@@ -2371,6 +2390,8 @@ export const en = {
     only_fixed: "Show only what stays on the game",
     move: "Move the windows",
     move_done: "Done",
+    move_drag_hint: "Drag panels",
+    move_esc_suffix: "to exit",
     move_how:
       "Drag anything (with Alt, it stays exactly where you drop it). Click outside or press Esc to finish.",
     hide_in_game: "Hide while playing",
@@ -2385,6 +2406,8 @@ export const en = {
   widget_menu: {
     add: "Add widget",
     add_close: "Close the list",
+    search_open: "Find tool",
+    search_placeholder: "Search tool by name or function…",
     organize: "Organize windows",
     shortcuts: "Shortcuts",
     add_hint: "Opens a new window of this kind",
@@ -2441,6 +2464,8 @@ export const en = {
   },
   dock: {
     close: "Close {0}",
+    close_others: "Close other tabs",
+    more_tabs: "More {0}",
     side: "Move the panel to the other side",
     undock: "Detach this tab as a window",
     redock: "Back to the tabbed panel",
@@ -2471,6 +2496,8 @@ export const en = {
     undock: "Detach",
     hide: "Hide",
     edit: "Edit",
+    pin: "Pin side column open",
+    unpin: "Unpin side column (collapses when empty)",
     redock: "Back to side column",
     step_chip: "Step ({0})",
     layer_tag: "In panel",
@@ -2543,6 +2570,40 @@ export const en = {
     uniques_headline: "No unique records.",
     uniques_open_build: "Open Build checker",
     map_session_headline: "No session started.",
+    lore_locked_headline: "Sealed chronicle.",
+    lore_locked_title: "Act not reached yet",
+    lore_locked_description:
+      "Progress through the campaign to open spoiler-free, or unlock this act manually.",
+    craft_log_headline: "Quiet anvil.",
+    craft_log_set_hotkey: "Set hotkey",
+    clear_filters: "Clear filters",
+  },
+  settings_nav: {
+    search: "Search settings…",
+    groups: {
+      usage: "Usage",
+      appearance: "Appearance",
+      data: "Data & game",
+      advanced: "Help & about",
+    },
+  },
+  maps_outdated: {
+    title: "Review outdated rules ({0})",
+    hint: "These rules use text from an older game version. Nothing is deleted automatically.",
+    migrate: "Migrate to current",
+    remove: "Remove",
+    undo: "Undo last change",
+  },
+  castles_legend: {
+    attack: "Under attack",
+    moon: "Blood Moon",
+  },
+  filter_preview: {
+    toggle: "Compare all 7 strictness levels",
+  },
+  essences_priority: {
+    filter_slot: "Focus priority slot ({0})",
+    all_slots: "All slots",
   },
 };
 

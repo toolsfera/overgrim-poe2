@@ -22,6 +22,9 @@ export const toolsEn = {
     volume: "Volume ({0})",
     no_pair: "No direct trades for this pair in the loaded hours.",
     no_data: "No exchange data for the selected league ({0}).",
+    single_point: "Only 1 observation in the loaded window.",
+    gaps_note: "{0} missing hour(s) in the loaded window (shown as gaps).",
+    chart_unit: "{0} per 1 {1}",
   },
   castles: {
     title: "Castles of Wraeclast",
@@ -73,6 +76,10 @@ export const toolsPt: typeof toolsEn = {
     volume: "Volume ({0})",
     no_pair: "Sem trocas diretas para este par nas horas carregadas.",
     no_data: "Sem dados de câmbio para a liga selecionada ({0}).",
+    single_point: "Apenas 1 observação na janela carregada.",
+    gaps_note:
+      "{0} hora(s) sem negociação na janela (mostrada(s) como lacuna).",
+    chart_unit: "{0} por 1 {1}",
   },
   castles: {
     title: "Castelos de Wraeclast",

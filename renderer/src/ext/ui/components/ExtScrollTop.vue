@@ -71,12 +71,21 @@ function onScroll(e: Event) {
   place();
 }
 
+let moveRaf = 0;
+let lastMoveTarget: EventTarget | null = null;
 /** Com duas telas roladas, vale a que está sob o mouse; também acompanha uma janela arrastada. */
 function onMove(e: PointerEvent) {
-  let el = e.target instanceof Element ? e.target : null;
-  while (el && !scrolled(el)) el = el.parentElement;
-  if (el) watchArea(el);
-  place();
+  if (e.target === lastMoveTarget) return;
+  lastMoveTarget = e.target;
+  if (moveRaf) cancelAnimationFrame(moveRaf);
+  const target = e.target;
+  moveRaf = requestAnimationFrame(() => {
+    moveRaf = 0;
+    let el = target instanceof Element ? target : null;
+    while (el && !scrolled(el)) el = el.parentElement;
+    if (el) watchArea(el);
+    place();
+  });
 }
 
 function toTop() {
@@ -90,6 +99,7 @@ onMounted(() => {
   window.addEventListener("pointermove", onMove, passive);
 });
 onBeforeUnmount(() => {
+  if (moveRaf) cancelAnimationFrame(moveRaf);
   window.removeEventListener("scroll", onScroll, passive);
   window.removeEventListener("pointermove", onMove, passive);
   resized.disconnect();

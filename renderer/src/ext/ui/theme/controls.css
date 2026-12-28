@@ -395,7 +395,8 @@ textarea.ext-input {
   border-color: var(--ext-field-line);
   color: var(--ext-ink);
 }
-.ext-tabs__tab[aria-selected="true"] {
+.ext-tabs__tab[aria-selected="true"],
+.ext-tabs__tab[aria-checked="true"] {
   border-color: var(--ext-bronze);
   background: var(--ext-selected);
   color: var(--ext-gold);
@@ -422,7 +423,8 @@ textarea.ext-input {
 .ext-tabs--nav > .ext-tabs__tab:hover:not(:disabled) {
   border-color: var(--ext-gold);
 }
-.ext-tabs--nav > .ext-tabs__tab[aria-selected="true"] {
+.ext-tabs--nav > .ext-tabs__tab[aria-selected="true"],
+.ext-tabs--nav > .ext-tabs__tab[aria-checked="true"] {
   border-color: var(--ext-gold);
   background: var(--ext-panel-raised);
   box-shadow: inset 0 -2px 0 var(--ext-gold);
@@ -591,6 +593,52 @@ button.ext-slot:hover:not(:disabled),
 }
 .ext-note--bad {
   color: var(--ext-verdict-skip);
+}
+.ext-note--callout {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ext-space-2);
+  box-sizing: border-box;
+  max-width: 44rem;
+  padding: var(--ext-pad-row);
+  border: 1px solid color-mix(in srgb, var(--ext-bronze) 45%, var(--ext-line));
+  border-radius: var(--ext-radius);
+  background: color-mix(in srgb, var(--ext-gold) 5%, var(--ext-well));
+  color: var(--ext-ink);
+  font-size: var(--ext-text-sm);
+  line-height: 1.45;
+}
+.ext-note--callout .ext-note__icon {
+  margin-top: 0.125rem;
+  color: var(--ext-gold);
+  font-size: 1rem;
+}
+.ext-note--callout .ext-note__content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.ext-note--callout .ext-note__title {
+  color: var(--ext-gold);
+  font-family: var(--ext-font-display);
+  font-size: var(--ext-text-xs);
+  font-weight: normal;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ext-note--callout .ext-note__body {
+  color: var(--ext-muted);
+}
+.ext-note--callout kbd {
+  display: inline-block;
+  margin-inline: 0.15rem;
+  padding: 0 0.35rem;
+  border: 1px solid var(--ext-field-line);
+  border-radius: var(--ext-radius);
+  background: var(--ext-panel-raised);
+  color: var(--ext-gold);
+  font: 600 0.72rem / 1.45 var(--ext-font-body);
 }
 
 /* --- Estados comuns ---------------------------------------------------- */

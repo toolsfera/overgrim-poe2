@@ -156,16 +156,16 @@ const groups = computed(() =>
   align-items: center;
   gap: var(--ext-space-3);
   padding: var(--ext-pad-box);
-  border-inline-start: 5px solid var(--ext-field-line);
+  border: 1px solid var(--ext-line);
   border-radius: var(--ext-radius);
   background: var(--ext-well);
 }
 .ext-objs li[data-next] {
   border-color: var(--ext-verdict-caution);
-  background: linear-gradient(
-    100deg,
-    color-mix(in srgb, var(--ext-verdict-caution) 20%, var(--ext-bg)),
-    color-mix(in srgb, var(--ext-verdict-caution) 3%, var(--ext-bg)) 60%
+  background: color-mix(
+    in srgb,
+    var(--ext-verdict-caution) 10%,
+    var(--ext-well)
   );
 }
 .ext-objs li[data-state="done"]:not(:hover, :focus-within) {

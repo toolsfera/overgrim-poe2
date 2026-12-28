@@ -75,7 +75,7 @@ const reviewedAt = computed(() =>
 .ext-stashg-affinity {
   display: grid;
   gap: var(--ext-space-4);
-  max-width: 44rem;
+  max-width: 66ch;
 }
 .ext-stashg-affinity :is(p, ul) {
   margin: 0;

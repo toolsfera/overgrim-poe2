@@ -39,6 +39,8 @@ export type EmptyScene =
   | "highlights"
   | "session"
   | "scroll"
+  | "campaign"
+  | "lore"
   | "meme";
 
 const RELIC_BY_SCENE: Record<Exclude<EmptyScene, "meme">, string> = {
@@ -51,6 +53,8 @@ const RELIC_BY_SCENE: Record<Exclude<EmptyScene, "meme">, string> = {
   highlights: "/images/ext/empty/vazio-espada.webp",
   session: "/images/ext/empty/vazio-botas.webp",
   scroll: "/images/ext/empty/vazio-pergaminho.webp",
+  campaign: "/images/ext/empty/vazio-bussola.webp",
+  lore: "/images/ext/empty/vazio-grimorio.webp",
 };
 
 export default { name: "ExtEmptyState" };

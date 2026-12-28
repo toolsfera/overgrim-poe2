@@ -80,9 +80,11 @@
     <p v-for="line in cautions" :key="line" class="ext-impact__caution">
       {{ line }}
     </p>
-    <p v-if="!report" class="ext-impact__muted" role="status">
-      <ExtIcon name="spinner" spin /> {{ t("build_checker.impact.measuring") }}
-    </p>
+    <ExtLoader
+      v-if="!report"
+      compact
+      :label="t('build_checker.impact.measuring')"
+    />
     <template v-else>
       <p
         v-if="!report.better.some((row) => row.gain > 0)"
@@ -189,6 +191,7 @@ import {
   ExtButton,
   ExtFold,
   ExtIcon,
+  ExtLoader,
   ExtNote,
   ExtSwitch,
   ExtTabs,

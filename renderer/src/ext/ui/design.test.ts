@@ -154,7 +154,15 @@ describe("padrão visual", () => {
 
   it("toda opção de peça muda alguma coisa no tema", () => {
     // Os ícones são lidos direto por ExtIcon; estas opções são o desenho base.
-    const base = ["discreto", "reto", "alto", "normal", "moldura", "dourado"];
+    const base = [
+      "discreto",
+      "reto",
+      "alto",
+      "normal",
+      "moldura",
+      "dourado",
+      "classico",
+    ];
     const pieces = readFileSync("src/ext/ui/theme/pieces.css", "utf8");
     for (const id of PIECE_IDS.filter((p) => p !== "icons"))
       for (const option of PIECES[id])

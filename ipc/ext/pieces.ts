@@ -15,6 +15,7 @@ export const PIECES = {
   gap: ["normal", "junto", "solto"],
   frame: ["moldura", "solta"],
   titles: ["dourado", "claro"],
+  surface: ["classico", "foco"],
 } as const;
 
 export type PieceId = keyof typeof PIECES;

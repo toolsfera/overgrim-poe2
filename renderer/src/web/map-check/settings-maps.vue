@@ -13,6 +13,47 @@
           }}<unsaved-dot :obj="widget.maps" k="showNewStats"
         /></ExtSwitch>
       </div>
+      <ExtFold
+        v-if="outdatedEntries.length"
+        :label="t('ext.maps_outdated.title', [outdatedEntries.length])"
+        class="mb-2"
+      >
+        <p class="ext-settings__hint mb-2">
+          {{ t("ext.maps_outdated.hint") }}
+        </p>
+        <div v-if="outdatedUndo" class="mb-2">
+          <ExtButton
+            small
+            variant="ghost"
+            icon="undo"
+            :label="t('ext.maps_outdated.undo')"
+            @click="restoreOutdated"
+          />
+        </div>
+        <ul class="ext-list flex flex-col gap-1">
+          <li
+            v-for="item in outdatedEntries"
+            :key="item.entry.matcher"
+            class="flex flex-wrap items-center gap-2 p-1 text-sm"
+          >
+            <span class="min-w-0 flex-1">{{ item.entry.matcher }}</span>
+            <ExtButton
+              v-if="item.replacement"
+              small
+              icon="swap"
+              :label="t('ext.maps_outdated.migrate')"
+              @click="migrateOutdated(item.entry, item.replacement)"
+            />
+            <ExtButton
+              small
+              variant="ghost"
+              icon="trash"
+              :label="t('ext.maps_outdated.remove')"
+              @click="removeOutdated(item.entry)"
+            />
+          </li>
+        </ul>
+      </ExtFold>
       <div class="flex items-baseline py-1 shadow">
         <div class="flex-1 px-2 leading-none">
           {{ t(":search_stat_col", [filteredStats.length]) }}
@@ -109,7 +150,13 @@ import { useI18nNs } from "@/web/i18n";
 import { configProp, findWidget, configModelValue } from "../settings/utils";
 import type { ItemCheckWidget } from "../item-check/widget.js";
 
-import { ExtInput, ExtSection, ExtSwitch } from "@/ext/ui/components"; // [ext]
+import {
+  ExtButton,
+  ExtFold,
+  ExtInput,
+  ExtSection,
+  ExtSwitch,
+} from "@/ext/ui/components"; // [ext]
 import VirtualScroll from "@/web/ui/VirtualScroll.vue";
 import SettingsMatcherEntry from "./SettingsMatcherEntry.vue";
 
@@ -130,12 +177,58 @@ const selectedProfileMatchers = computed(() => {
   return matchers;
 });
 
-const outdatedTranslationList = computed<StatMatcher[]>(() => {
-  const { profile } = widget.value.maps;
-  return widget.value.maps.selectedStats
+const normalizeMatcher = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[#\d]+/g, "#")
+    .replace(/\s+/g, " ")
+    .trim();
+
+const outdatedEntries = computed(() => {
+  const { profile, selectedStats } = widget.value.maps;
+  const byNorm = new Map<string, string>();
+  for (const stat of areaStatsDb.value) {
+    byNorm.set(normalizeMatcher(stat.matchStr), stat.matchStr);
+  }
+  return selectedStats
     .filter((entry) => isOutdated(profile, entry))
-    .map((entry) => ({ matchStr: entry.matcher, tag: StatTag.Outdated }));
+    .map((entry) => {
+      const candidate = byNorm.get(normalizeMatcher(entry.matcher));
+      return {
+        entry,
+        replacement:
+          candidate && candidate !== entry.matcher ? candidate : undefined,
+      };
+    });
 });
+
+const outdatedUndo = ref<typeof widget.value.maps.selectedStats | null>(null);
+function snapshotSelected() {
+  outdatedUndo.value = JSON.parse(
+    JSON.stringify(widget.value.maps.selectedStats),
+  );
+}
+function migrateOutdated(
+  entry: ItemCheckWidget["maps"]["selectedStats"][number],
+  replacement: string,
+) {
+  snapshotSelected();
+  entry.matcher = replacement;
+}
+function removeOutdated(
+  entry: ItemCheckWidget["maps"]["selectedStats"][number],
+) {
+  snapshotSelected();
+  widget.value.maps.selectedStats = widget.value.maps.selectedStats.filter(
+    (item) => item !== entry,
+  );
+}
+function restoreOutdated() {
+  if (outdatedUndo.value) {
+    widget.value.maps.selectedStats = outdatedUndo.value;
+    outdatedUndo.value = null;
+  }
+}
 
 const areaStatsDb = computed(() => findAllAreaMods());
 const search = ref("");
@@ -152,7 +245,7 @@ const filteredStats = computed<StatMatcher[]>(() => {
     return true;
   });
 
-  return [...outdatedTranslationList.value, ...filtered];
+  return filtered;
 });
 
 const selectedStats = computed(() => widget.value.maps.selectedStats);

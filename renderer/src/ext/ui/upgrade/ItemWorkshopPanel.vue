@@ -95,9 +95,11 @@
       </section>
 
       <section v-if="build">
-        <h4 :data-lack="missing.length > 0">
-          {{ t("upgrade.workshop.missing")
-          }}<template v-if="missing.length"> ({{ missing.length }})</template>
+        <h4
+          :data-lack="missing.length > 0"
+          :title="t('build_checker.crit_guide_hint')"
+        >
+          {{ t("build_checker.crit_guide_missing", [missing.length]) }}
         </h4>
         <ul v-if="missing.length" class="ext-workshop__mods">
           <li v-for="gap in missing" :key="gap.label">
@@ -122,89 +124,97 @@
       </p>
     </div>
 
-    <h3 class="ext-workshop__title">
-      {{ t(skip ? "upgrade.workshop.plan_anyway" : "upgrade.workshop.plan") }}
-    </h3>
-    <p v-if="!steps.length" class="ext-workshop__muted">
-      {{ t("upgrade.workshop.plan_empty") }}
-    </p>
-    <ol v-else class="ext-workshop__steps">
-      <li
-        v-for="(step, index) in steps"
-        :key="step.key"
-        :data-done="progressOf(step.key).done"
-        :data-next="index === nextIndex && !skip"
-        :data-later="step.later"
-        :title="step.later ? t('upgrade.workshop.later_hint') : undefined"
-      >
-        <ExtSlot size="2.5rem" :image="step.icon" icon="craft" />
-        <div class="ext-workshop__step-body">
-          <span v-if="index === nextIndex && !skip" class="ext-workshop__now">{{
-            t("upgrade.workshop.now")
-          }}</span>
-          <span v-else-if="step.later" class="ext-workshop__muted">{{
-            t("upgrade.workshop.later")
-          }}</span>
-          <p>{{ step.text }}</p>
-          <ul v-if="step.list.length" class="ext-workshop__list">
-            <li v-for="line in step.list" :key="line">{{ line }}</li>
-          </ul>
-          <div
-            v-for="pool in step.pools"
-            :key="pool.side"
-            class="ext-workshop__pool"
-            :data-empty="!pool.useful.length"
-          >
-            <p>{{ pool.summary }}</p>
-            <ul v-if="pool.useful.length" class="ext-workshop__list">
-              <li v-for="line in pool.useful" :key="line">{{ line }}</li>
+    <component
+      :is="skip && steps.length ? ExtFold : 'div'"
+      :open="skip ? false : undefined"
+      :label="skip ? t('upgrade.workshop.plan_anyway') : undefined"
+    >
+      <h3 v-if="!skip || !steps.length" class="ext-workshop__title">
+        {{ t(skip ? "upgrade.workshop.plan_anyway" : "upgrade.workshop.plan") }}
+      </h3>
+      <p v-if="!steps.length" class="ext-workshop__muted">
+        {{ t("upgrade.workshop.plan_empty") }}
+      </p>
+      <ol v-else class="ext-workshop__steps">
+        <li
+          v-for="(step, index) in steps"
+          :key="step.key"
+          :data-done="progressOf(step.key).done"
+          :data-next="index === nextIndex && !skip"
+          :data-later="step.later"
+          :title="step.later ? t('upgrade.workshop.later_hint') : undefined"
+        >
+          <ExtSlot size="2.5rem" :image="step.icon" icon="craft" />
+          <div class="ext-workshop__step-body">
+            <span
+              v-if="index === nextIndex && !skip"
+              class="ext-workshop__now"
+              >{{ t("upgrade.workshop.now") }}</span
+            >
+            <span v-else-if="step.later" class="ext-workshop__muted">{{
+              t("upgrade.workshop.later")
+            }}</span>
+            <p>{{ step.text }}</p>
+            <ul v-if="step.list.length" class="ext-workshop__list">
+              <li v-for="line in step.list" :key="line">{{ line }}</li>
+            </ul>
+            <ExtFold
+              v-for="pool in step.pools"
+              :key="pool.side"
+              class="ext-workshop__pool"
+              :data-empty="!pool.useful.length"
+              :label="pool.summary"
+            >
+              <ul v-if="pool.useful.length" class="ext-workshop__list">
+                <li v-for="line in pool.useful" :key="line">{{ line }}</li>
+              </ul>
+            </ExtFold>
+            <!-- Essências e presságios que servem no passo, cada um com o carrinho. -->
+            <ul
+              v-if="step.picks.length || step.omens.length"
+              class="ext-workshop__picks"
+            >
+              <li
+                v-for="pick in [...step.picks, ...step.omens]"
+                :key="pick.ref"
+                :title="pick.detail"
+              >
+                <img v-if="pick.icon" :src="pick.icon" alt="" />
+                <span>
+                  {{ pick.name }}
+                  <small v-if="pick.covers">{{ pick.covers }}</small>
+                </span>
+                <BuyButton :item="pick.ref" />
+              </li>
             </ul>
           </div>
-          <!-- Essências e presságios que servem no passo, cada um com o carrinho. -->
-          <ul
-            v-if="step.picks.length || step.omens.length"
-            class="ext-workshop__picks"
-          >
-            <li
-              v-for="pick in [...step.picks, ...step.omens]"
-              :key="pick.ref"
-              :title="pick.detail"
-            >
-              <img v-if="pick.icon" :src="pick.icon" alt="" />
-              <span>
-                {{ pick.name }}
-                <small v-if="pick.covers">{{ pick.covers }}</small>
-              </span>
-              <BuyButton :item="pick.ref" />
-            </li>
-          </ul>
-        </div>
-        <div class="ext-workshop__track">
-          <BuyButton v-if="step.buy" :item="step.buy" />
-          <template v-if="step.trackable">
-            <ExtCheckbox
-              :model-value="progressOf(step.key).done"
-              @update:model-value="setDone(step.key, $event)"
-              >{{ t("upgrade.workshop.step_done") }}</ExtCheckbox
-            >
-            <!-- O gasto só interessa depois de feito. -->
-            <ExtInput
-              v-if="progressOf(step.key).done || progressOf(step.key).cost"
-              :model-value="progressOf(step.key).cost || ''"
-              type="number"
-              min="0"
-              step="any"
-              class="ext-workshop__cost"
-              :placeholder="t('upgrade.workshop.cost')"
-              :aria-label="t('upgrade.workshop.cost')"
-              @change="
-                setCost(step.key, ($event.target as HTMLInputElement).value)
-              "
-            />
-          </template>
-        </div>
-      </li>
-    </ol>
+          <div class="ext-workshop__track">
+            <BuyButton v-if="step.buy" :item="step.buy" />
+            <template v-if="step.trackable">
+              <ExtCheckbox
+                :model-value="progressOf(step.key).done"
+                @update:model-value="setDone(step.key, $event)"
+                >{{ t("upgrade.workshop.step_done") }}</ExtCheckbox
+              >
+              <!-- O gasto só interessa depois de feito. -->
+              <ExtInput
+                v-if="progressOf(step.key).done || progressOf(step.key).cost"
+                :model-value="progressOf(step.key).cost || ''"
+                type="number"
+                min="0"
+                step="any"
+                class="ext-workshop__cost"
+                :placeholder="t('upgrade.workshop.cost')"
+                :aria-label="t('upgrade.workshop.cost')"
+                @change="
+                  setCost(step.key, ($event.target as HTMLInputElement).value)
+                "
+              />
+            </template>
+          </div>
+        </li>
+      </ol>
+    </component>
     <p v-if="spent" class="ext-workshop__spent">
       {{ t("upgrade.workshop.spent") }}
       <PriceTag :amount="spent" currency="exalted" />

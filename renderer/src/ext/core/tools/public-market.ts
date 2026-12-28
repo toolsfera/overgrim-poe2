@@ -84,6 +84,131 @@ export function pairTrend(
   };
 }
 
+export interface ChartPoint {
+  x: number;
+  y: number;
+  hour: number;
+  rate: number;
+  fromVolume: number;
+  toVolume: number;
+}
+
+export interface TrendChart {
+  segments: ChartPoint[][];
+  points: ChartPoint[];
+  yTicks: Array<{ y: number; value: number }>;
+  xTicks: Array<{ x: number; hour: number }>;
+  gaps: number;
+  singlePoint: boolean;
+}
+
+const HOUR_SECONDS = 3600;
+
+/**
+ * Pontos e eixos honestos para o gráfico principal: posiciona X pelo horário real
+ * (segundos Unix) e quebra a linha quando falta uma ou mais horas entre observações.
+ */
+export function buildTrendChart(
+  { quotes }: PairTrend,
+  opts: {
+    width: number;
+    height: number;
+    padLeft?: number;
+    padRight?: number;
+    padTop?: number;
+    padBottom?: number;
+  },
+): TrendChart {
+  const padLeft = opts.padLeft ?? 56;
+  const padRight = opts.padRight ?? 16;
+  const padTop = opts.padTop ?? 14;
+  const padBottom = opts.padBottom ?? 28;
+  const plotW = Math.max(1, opts.width - padLeft - padRight);
+  const plotH = Math.max(1, opts.height - padTop - padBottom);
+  const ordered = [...quotes].sort((a, b) => a.hour - b.hour);
+
+  if (!ordered.length) {
+    return {
+      segments: [],
+      points: [],
+      yTicks: [],
+      xTicks: [],
+      gaps: 0,
+      singlePoint: false,
+    };
+  }
+
+  const rates = ordered.map((q) => q.rate);
+  const minRate = Math.min(...rates);
+  const maxRate = Math.max(...rates);
+  const spanRate = maxRate - minRate;
+  const yOf = (rate: number) =>
+    spanRate
+      ? padTop + plotH - ((rate - minRate) / spanRate) * plotH
+      : padTop + plotH / 2;
+
+  const minHour = ordered[0].hour;
+  const maxHour = ordered[ordered.length - 1].hour;
+  const spanHour = maxHour - minHour;
+  const xOf = (hour: number) =>
+    spanHour
+      ? padLeft + ((hour - minHour) / spanHour) * plotW
+      : padLeft + plotW / 2;
+
+  const points: ChartPoint[] = ordered.map((q) => ({
+    x: xOf(q.hour),
+    y: yOf(q.rate),
+    hour: q.hour,
+    rate: q.rate,
+    fromVolume: q.fromVolume,
+    toVolume: q.toVolume,
+  }));
+
+  const segments: ChartPoint[][] = [];
+  let gaps = 0;
+  for (let i = 0; i < points.length; i++) {
+    if (i === 0) {
+      segments.push([points[i]]);
+      continue;
+    }
+    const delta = points[i].hour - points[i - 1].hour;
+    if (delta > HOUR_SECONDS * 1.1) {
+      gaps += Math.max(1, Math.round(delta / HOUR_SECONDS) - 1);
+      segments.push([points[i]]);
+    } else {
+      segments[segments.length - 1].push(points[i]);
+    }
+  }
+
+  const yTicks = spanRate
+    ? [
+        { y: padTop, value: maxRate },
+        { y: padTop + plotH / 2, value: (minRate + maxRate) / 2 },
+        { y: padTop + plotH, value: minRate },
+      ]
+    : [{ y: padTop + plotH / 2, value: minRate }];
+
+  const xTicks: Array<{ x: number; hour: number }> =
+    spanHour > 0
+      ? [
+          { x: padLeft, hour: minHour },
+          ...(ordered.length > 2
+            ? [{ x: padLeft + plotW / 2, hour: (minHour + maxHour) / 2 }]
+            : []),
+          { x: padLeft + plotW, hour: maxHour },
+        ]
+      : [{ x: padLeft + plotW / 2, hour: minHour }];
+
+  return {
+    segments,
+    points,
+    yTicks,
+    xTicks,
+    gaps,
+    singlePoint: ordered.length === 1,
+  };
+}
+
 /** Pontos do traço num quadro de `width` × `height`; vazio com menos de duas horas. */
 export function trendPoints(
   { quotes }: PairTrend,

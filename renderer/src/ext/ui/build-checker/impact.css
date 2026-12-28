@@ -57,25 +57,49 @@
   color: var(--ext-ink);
   font-size: var(--ext-text-lg);
 }
-/* Os cartões das habilidades, com lugar para o nome e o dano. */
-.ext-impact .ext-impact__skills {
-  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+/* Seletor compacto de habilidades em faixa horizontal (evita paredão de 11 cards). */
+.ext-impact__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ext-space-1);
 }
-.ext-impact__skills .ext-piece {
-  color: var(--ext-ink);
-  font-size: var(--ext-text-md);
-}
-.ext-impact__skills .ext-piece > span {
-  padding-inline: var(--ext-space-1);
-}
-/* Aqui a peça é só escolha: o dano vai em texto, sem tarja verde em todas. */
-.ext-impact .ext-impact__skills .ext-piece__state {
-  background: none;
-  color: var(--ext-muted);
+.ext-impact__skill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ext-space-2);
+  height: var(--ext-option);
+  padding: 0 var(--ext-space-2);
   font-size: var(--ext-text-sm);
 }
-.ext-impact__skills .ext-piece:has([data-idle]):not(:hover) {
+.ext-impact__skill img {
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  object-fit: contain;
+}
+.ext-impact__skill-name {
+  color: var(--ext-ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ext-impact__skill-stat {
+  color: var(--ext-muted);
+  font-size: var(--ext-text-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ext-impact__skill[data-idle]:not(:hover, [aria-checked="true"]) {
   opacity: var(--ext-dim);
+}
+.ext-impact__skill[aria-checked="true"] {
+  border-color: var(--ext-gold);
+  background: var(--ext-selected);
+}
+.ext-impact__skill[aria-checked="true"] .ext-impact__skill-name {
+  color: var(--ext-gold);
+}
+.ext-impact__muted[role="status"] {
+  min-height: 12rem;
 }
 .ext-impact__hero {
   display: flex;

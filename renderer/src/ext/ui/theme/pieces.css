@@ -224,6 +224,20 @@
       grid-template-columns: 1fr;
     }
   }
+}
+/* Em notebooks e telas intermediárias (em px para não depender do scaleFor):
+   coluna estreita preservando espaço amplo para o detalhe da peça. */
+@container (min-width: 700px) and (max-width: 1079px) {
+  @scope ([data-ext-gear="grade"]) to (:scope .ext-sample) {
+    :scope .ext-gear .ext-gear__cols {
+      grid-template-columns: 14.5rem minmax(0, 1fr);
+    }
+    :scope .ext-gear .ext-gear__list {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+@container (min-width: 1080px) {
   /* Duas colunas ao lado: as dez peças e os detalhes da escolhida cabem juntos. */
   @scope ([data-ext-gear="grade"]) to (:scope .ext-sample) {
     :scope .ext-gear .ext-gear__cols {
@@ -296,5 +310,86 @@
 @scope ([data-ext-titles="claro"]) to (:scope .ext-sample) {
   :scope .ext-theme :is(h2, h3, h4, h5) {
     color: var(--ext-ink) !important;
+  }
+}
+
+/* --- Superfície (Clássico / Foco) ---------------------------------------- */
+/* Preset Foco: textura zerada, corpo sans legível, moldura ornamental só no dock e no menu,
+   e superfícies internas calmas para os dados e decisões respirarem. */
+@scope ([data-ext-surface="foco"]) to (:scope .ext-sample) {
+  :scope {
+    --ext-texture-opacity: 0%;
+    --ext-font-body: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+    --ext-well: color-mix(in srgb, var(--ext-bg) 42%, transparent);
+  }
+  :scope .ext-theme .ext-dock__inner,
+  :scope .ext-theme .ext-side-panel__inner,
+  :scope .ext-theme .ext-decisor__bar,
+  :scope .ext-theme .ext-step__compact-bar {
+    background: var(--ext-panel);
+  }
+  :scope :is(.ext-side-panel, .ext-decisor, .ext-step) .ext-frame {
+    padding: 0;
+  }
+  :scope :is(.ext-side-panel, .ext-decisor, .ext-step) .ext-frame::before,
+  :scope
+    :is(.ext-side-panel, .ext-decisor, .ext-step)
+    :is(
+      .ext-frame__rail,
+      .ext-frame__img-corner,
+      .ext-frame__img-crest,
+      .ext-frame__img-foot,
+      .ext-frame__img-side,
+      .ext-frame__corner,
+      .ext-frame__crest,
+      .ext-frame__foot
+    ) {
+    display: none;
+  }
+  :scope
+    :is(.ext-side-panel__inner, .ext-decisor__bar, .ext-step__compact-bar) {
+    border: 1px solid var(--ext-line);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
+  }
+  :scope .ext-theme .ext-well,
+  :scope .ext-theme .ext-card {
+    box-shadow: none;
+  }
+  :scope .ext-rswitch__option {
+    background: transparent;
+    border-color: var(--ext-line);
+  }
+  :scope .ext-rswitch__option::before {
+    display: none;
+  }
+  :scope .ext-rswitch__option[aria-selected="true"] {
+    background: var(--ext-panel-raised);
+    border-color: var(--ext-line);
+    box-shadow: inset 0 -2px 0 var(--ext-gold);
+  }
+  :scope .ext-defences .ext-stat[data-tone="low"] {
+    background: color-mix(
+      in srgb,
+      var(--ext-verdict-caution) 8%,
+      var(--ext-well)
+    );
+  }
+  :scope .ext-defences .ext-stat[data-tone="bad"] {
+    border-color: color-mix(
+      in srgb,
+      var(--ext-verdict-skip) 38%,
+      var(--ext-line)
+    );
+    background: color-mix(
+      in srgb,
+      var(--ext-verdict-skip) 12%,
+      var(--ext-well)
+    );
+  }
+  :scope .ext-gear__pick {
+    border-inline-start-width: 2px;
+  }
+  :scope .ext-gear__pick[data-urgent] {
+    background: color-mix(in srgb, var(--ext-verdict-skip) 8%, var(--ext-well));
   }
 }

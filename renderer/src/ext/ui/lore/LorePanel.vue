@@ -31,14 +31,19 @@
       </div>
 
       <Poe1Overview v-if="poe1" :full="full" />
-      <div v-else-if="!act.open" class="ext-lore__closed">
-        <ExtIcon name="lock" />
-        <p>{{ t("lore.act_locked") }}</p>
+      <ExtEmptyState
+        v-else-if="!act.open"
+        scene="lore"
+        :headline="t('empty_state.lore_locked_headline')"
+        :title="t('empty_state.lore_locked_title')"
+        :description="t('lore.act_locked')"
+      >
         <ExtButton
+          variant="primary"
           :label="t('lore.already_passed')"
           @click="state.openedThrough = act.act"
         />
-      </div>
+      </ExtEmptyState>
       <template v-else>
         <p v-if="act.act === 1" class="ext-lore__intro">
           {{ text(lore.intro) }}
@@ -223,6 +228,7 @@ import {
   ExtBadge,
   ExtBanner,
   ExtButton,
+  ExtEmptyState,
   ExtIcon,
   ExtNote,
   ExtSwitch,
@@ -242,6 +248,7 @@ export default defineComponent({
     ExtBadge,
     ExtBanner,
     ExtButton,
+    ExtEmptyState,
     ExtNote,
     ExtSwitch,
     ExtTabs,
@@ -535,10 +542,14 @@ export default defineComponent({
   margin: 0;
 }
 .ext-lore__intro {
+  max-width: 66ch;
   line-height: 1.6;
   margin: var(--ext-space-3) 0 0;
   color: var(--ext-muted);
   font-style: italic;
+}
+.ext-lore > :deep(.ext-lore-text) {
+  max-width: 66ch;
 }
 .ext-lore__act-title {
   margin: var(--ext-space-3) 0 var(--ext-space-1);

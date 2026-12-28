@@ -630,20 +630,29 @@ export const pt: ExtMessages = {
         find: "Ver {0} no guia",
         more: "Ver mais {0}",
         less: "Ver menos",
+        all_acts: "Todos os atos",
       },
       now: {
         name: "Campanha agora",
+        source_live: "Ao vivo",
+        source_historical: "Última área conhecida",
+        source_log_off: "Log desligado",
         log_off:
           "Esta janela lê o log do jogo (Client.txt) para saber a área e o nível do personagem. A leitura do log vem desligada no EE2.",
         turn_on: "Ler o log do jogo",
+        waiting_headline: "Bússola parada.",
         waiting: "Esperando o jogo: entre numa área para começar.",
+        outside_headline: "Além da rota.",
         outside:
           "Fora da campanha. Quando o personagem entrar numa área da campanha, ela aparece aqui.",
         last_area: "Última área da campanha em que o personagem entrou.",
         area_level: "Nível da área",
+        area_short: "Área",
         gap_short: "{0} da área",
         char_level: "Personagem",
+        level_short: "Nível",
         exp: "Experiência",
+        exp_short: "XP",
         too_high:
           "A área está acima da faixa segura do seu nível: a experiência cai.",
         too_low: "Você passou do nível da área: a experiência cai.",
@@ -1082,6 +1091,13 @@ export const pt: ExtMessages = {
       without: "Preço, campanha, guias e filtro de loot funcionam sem build.",
     },
     change_build: "Trocar build",
+    next_priority: "Próxima prioridade",
+    see_piece: "Ver peça",
+    decision_ok: "Equipamento em dia com o guia.",
+    decision_gap: "{0} de {1} mods do guia",
+    crit_guide_missing: "O guia pede ({0})",
+    crit_guide_hint:
+      "O Verificador conta todos os mods que o guia pede; a Oficina foca nas lacunas defensivas e de craft desta peça.",
     load_code: "Carregar",
     refresh_hint: "Ler de novo a build salva no PoB",
     refresh: "Atualizar",
@@ -1170,6 +1186,7 @@ export const pt: ExtMessages = {
       gap: "Espaço",
       frame: "Arte dos itens",
       titles: "Títulos",
+      surface: "Superfície",
       sample_button: "Buscar no mercado",
       sample_other: "Ver mods",
       sample_item: "Presságio",
@@ -1193,6 +1210,7 @@ export const pt: ExtMessages = {
         gap: { junto: "Junto", normal: "Normal", solto: "Solto" },
         frame: { moldura: "Com moldura", solta: "Solta" },
         titles: { dourado: "Dourados", claro: "Claros" },
+        surface: { classico: "Clássico", foco: "Foco" },
       },
     },
     skins: {
@@ -1492,6 +1510,7 @@ export const pt: ExtMessages = {
   },
   about: {
     based_on: "Baseado no",
+    patrons: "Agradecimentos (Exiled Exchange 2)",
     site: "Site e manual",
     title: "Sobre e fontes",
     disk: {
@@ -2378,6 +2397,8 @@ export const pt: ExtMessages = {
     only_fixed: "Mostrar só o que fica fixo no jogo",
     move: "Mover as janelas",
     move_done: "Pronto",
+    move_drag_hint: "Arraste os painéis",
+    move_esc_suffix: "para sair",
     move_how:
       "Arraste o que quiser (com Alt, fica exatamente onde soltar). Clique fora ou Esc para terminar.",
     hide_in_game: "Esconder no jogo",
@@ -2391,6 +2412,8 @@ export const pt: ExtMessages = {
   widget_menu: {
     add: "Adicionar widget",
     add_close: "Fechar a lista",
+    search_open: "Buscar ferramenta",
+    search_placeholder: "Buscar ferramenta por nome ou função…",
     organize: "Organizar janelas",
     shortcuts: "Atalhos",
     add_hint: "Abre uma janela nova deste tipo",
@@ -2446,6 +2469,8 @@ export const pt: ExtMessages = {
   },
   dock: {
     close: "Fechar {0}",
+    close_others: "Fechar outras abas",
+    more_tabs: "Mais {0}",
     side: "Trocar o painel de lado",
     undock: "Soltar esta aba como janela",
     redock: "Voltar ao painel com abas",
@@ -2476,6 +2501,8 @@ export const pt: ExtMessages = {
     undock: "Soltar",
     hide: "Ocultar",
     edit: "Editar",
+    pin: "Fixar coluna lateral aberta",
+    unpin: "Soltar coluna lateral (recolhe quando vazia)",
     redock: "Voltar à coluna lateral",
     step_chip: "Etapa ({0})",
     layer_tag: "No painel",
@@ -2548,5 +2575,39 @@ export const pt: ExtMessages = {
     uniques_headline: "Sem registros únicos.",
     uniques_open_build: "Abrir Verificador de build",
     map_session_headline: "Nenhuma sessão iniciada.",
+    lore_locked_headline: "Crônica selada.",
+    lore_locked_title: "Ato ainda não alcançado",
+    lore_locked_description:
+      "Avance na campanha para abrir sem spoilers, ou libere este ato manualmente.",
+    craft_log_headline: "Bigorna quieta.",
+    craft_log_set_hotkey: "Definir atalho",
+    clear_filters: "Limpar filtros",
+  },
+  settings_nav: {
+    search: "Buscar configuração…",
+    groups: {
+      usage: "Uso",
+      appearance: "Aparência",
+      data: "Dados e jogo",
+      advanced: "Ajuda e sobre",
+    },
+  },
+  maps_outdated: {
+    title: "Revisar regras antigas ({0})",
+    hint: "Estas regras usam texto de versão anterior do jogo. Nenhuma é apagada sozinha.",
+    migrate: "Migrar para atual",
+    remove: "Remover",
+    undo: "Desfazer última alteração",
+  },
+  castles_legend: {
+    attack: "Sob ataque",
+    moon: "Lua de Sangue",
+  },
+  filter_preview: {
+    toggle: "Comparar os 7 níveis de rigorosidade",
+  },
+  essences_priority: {
+    filter_slot: "Focar peça prioritária ({0})",
+    all_slots: "Todas as peças",
   },
 };

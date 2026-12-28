@@ -108,9 +108,12 @@
             </div>
           </th>
           <td v-for="g in groups" :key="g">
-            <span v-if="!row.cells[g].length" class="ext-aug__none">{{
-              t("crafting.augments.no_slot")
-            }}</span>
+            <span
+              v-if="!row.cells[g].length"
+              class="ext-aug__none"
+              :title="t('crafting.augments.no_slot')"
+              >—</span
+            >
             <span
               v-for="(line, i) in row.cells[g]"
               :key="i"

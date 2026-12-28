@@ -47,19 +47,83 @@
               label(from),
             ])
           }}
+          · {{ t("tools_new.exchange.chart_unit", [label(to), label(from)]) }}
         </p>
-        <svg
-          v-if="points"
-          class="ex-spark"
-          viewBox="0 0 100 40"
-          preserveAspectRatio="none"
-          role="img"
-          :aria-label="t('tools_new.exchange.trend')"
-        >
-          <polyline :points="points" />
-        </svg>
+        <div v-if="chart" class="ex-chart-box">
+          <svg
+            class="ex-chart"
+            :viewBox="`0 0 ${CHART_W} ${CHART_H}`"
+            role="img"
+            :aria-label="t('tools_new.exchange.trend')"
+          >
+            <g class="ex-chart__grid">
+              <line
+                v-for="tick in chart.yTicks"
+                :key="`g-${tick.y}`"
+                :x1="CHART_PAD_LEFT"
+                :x2="CHART_W - CHART_PAD_RIGHT"
+                :y1="tick.y"
+                :y2="tick.y"
+              />
+            </g>
+            <g class="ex-chart__axes">
+              <text
+                v-for="tick in chart.yTicks"
+                :key="`y-${tick.y}`"
+                :x="CHART_PAD_LEFT - 8"
+                :y="tick.y + 4"
+                text-anchor="end"
+              >
+                {{ rate(tick.value) }}
+              </text>
+              <text
+                v-for="tick in chart.xTicks"
+                :key="`x-${tick.hour}`"
+                :x="tick.x"
+                :y="CHART_H - 8"
+                text-anchor="middle"
+              >
+                {{ shortTime(tick.hour) }}
+              </text>
+            </g>
+            <polyline
+              v-for="(seg, si) in chart.segments"
+              :key="`s-${si}`"
+              :points="
+                seg.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')
+              "
+            />
+            <circle
+              v-for="pt in chart.points"
+              :key="`p-${pt.hour}`"
+              :cx="pt.x"
+              :cy="pt.y"
+              r="3.5"
+              class="ex-chart__dot"
+            >
+              <title>
+                {{ date(pt.hour) }} — {{ rate(pt.rate) }} ({{
+                  formatNumber(pt.fromVolume, locale)
+                }}
+                {{ label(from) }})
+              </title>
+            </circle>
+          </svg>
+          <p v-if="chart.singlePoint" class="ex-muted">
+            {{ t("tools_new.exchange.single_point") }}
+          </p>
+          <p v-else-if="chart.gaps" class="ex-muted">
+            {{ t("tools_new.exchange.gaps_note", [chart.gaps]) }}
+          </p>
+        </div>
       </section>
-      <p v-else>{{ t("tools_new.exchange.no_pair") }}</p>
+      <ExtEmptyState
+        v-else
+        scene="price"
+        compact
+        :headline="t('empty_state.price_headline')"
+        :title="t('tools_new.exchange.no_pair')"
+      />
 
       <div class="ex-side">
         <!-- Todos os favoritos com a taxa à vista; o clique só troca o gráfico. -->
@@ -209,6 +273,7 @@ import { AppConfig } from "@/web/Config";
 import { loadExchangeHour } from "../../adapters/host/public-market";
 import { itemIcon, localItemName } from "../../adapters/ee2-data/crafting-text";
 import {
+  buildTrendChart,
   pairTrend,
   trendPoints,
   type ExchangeHour,
@@ -217,6 +282,7 @@ import { formatNumber, intlLocale, useExtI18n } from "../i18n";
 import ToolPanel from "./ToolPanel.vue";
 import {
   ExtButton,
+  ExtEmptyState,
   ExtField,
   ExtFold,
   ExtIcon,
@@ -251,9 +317,22 @@ const currencies = computed(() =>
 );
 type Pair = [from: string, to: string];
 const trendOf = ([a, b]: Pair) => pairTrend(hours.value, league.value, a, b);
+const CHART_W = 560;
+const CHART_H = 220;
+const CHART_PAD_LEFT = 62;
+const CHART_PAD_RIGHT = 20;
 const trend = computed(() => trendOf([from.value, to.value]));
-const points = computed(() =>
-  trend.value ? trendPoints(trend.value, 100, 40) : "",
+const chart = computed(() =>
+  trend.value
+    ? buildTrendChart(trend.value, {
+        width: CHART_W,
+        height: CHART_H,
+        padLeft: CHART_PAD_LEFT,
+        padRight: CHART_PAD_RIGHT,
+        padTop: 14,
+        padBottom: 28,
+      })
+    : null,
 );
 const newestHour = computed(() => hours.value[0]?.hour);
 /** Campo vazio ou inválido conta como uma unidade, para a taxa não sumir. */
@@ -330,6 +409,12 @@ function time(ms: number) {
 function date(hour: number) {
   return new Intl.DateTimeFormat(intlLocale(locale.value), {
     dateStyle: "short",
+    timeStyle: "short",
+  }).format(hour * 1000);
+}
+
+function shortTime(hour: number) {
+  return new Intl.DateTimeFormat(intlLocale(locale.value), {
     timeStyle: "short",
   }).format(hour * 1000);
 }
@@ -442,9 +527,40 @@ onMounted(refresh);
 .ex-change[data-trend="down"] {
   color: var(--ext-verdict-skip);
 }
-.ex-spark {
+.ex-chart-box {
+  display: grid;
+  gap: var(--ext-space-1);
+}
+.ex-chart {
+  display: block;
   width: 100%;
-  height: 4rem;
+  height: auto;
+  max-height: 16rem;
+  border: 1px solid var(--ext-line);
+  border-radius: var(--ext-radius);
+  background: var(--ext-well);
+}
+.ex-chart__grid line {
+  stroke: var(--ext-line);
+  stroke-dasharray: 3 3;
+  stroke-width: 1;
+}
+.ex-chart__axes text {
+  fill: var(--ext-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.ex-chart polyline {
+  fill: none;
+  stroke: var(--ext-gold);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.ex-chart__dot {
+  fill: var(--ext-gold);
+  stroke: var(--ext-bg);
+  stroke-width: 1.5;
 }
 .ex-cols,
 .ex-side {
@@ -453,12 +569,12 @@ onMounted(refresh);
   gap: var(--ext-space-3);
   min-width: 0;
 }
-/* Com espaço, a lista fica à esquerda e o gráfico pega a altura toda à direita. */
+/* Com espaço, a lista fica à esquerda e o gráfico tem altura estável à direita. */
 @container (min-width: 64rem) {
   .ex-cols {
     flex: 1;
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    align-content: stretch;
+    align-content: start;
     gap: var(--ext-space-4);
   }
   .ex-side {
@@ -466,17 +582,9 @@ onMounted(refresh);
   }
   .ex-main {
     grid-column: 2;
-    grid-template-rows: auto auto minmax(8rem, 1fr);
-  }
-  .ex-spark {
-    height: 0;
-    min-height: 100%;
-    border: 1px solid var(--ext-line);
-    border-radius: var(--ext-radius);
-    background: var(--ext-well);
+    align-content: start;
   }
 }
-.ex-spark polyline,
 .ex-item__spark polyline {
   fill: none;
   stroke: var(--ext-gold);

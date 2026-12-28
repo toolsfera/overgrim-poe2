@@ -25,7 +25,8 @@ import { ref } from "vue";
 import type { EquipmentSlot } from "../../core/build-checker/types";
 
 /** A peça aberta continua a mesma enquanto o app estiver aberto. */
-const selected = ref<EquipmentSlot>();
+export const selectedGearSlot = ref<EquipmentSlot>();
+const selected = selectedGearSlot;
 export default { name: "ExtGearView" };
 </script>
 

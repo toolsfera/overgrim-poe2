@@ -17,7 +17,6 @@
         edge.a.castle.index === selected || edge.b.castle.index === selected
       "
     />
-    <!-- Sem foco por teclado aqui: a lista embaixo tem os mesmos castelos. -->
     <g
       v-for="node in map.nodes"
       :key="node.castle.index"
@@ -34,7 +33,13 @@
             ? 'moon'
             : undefined
       "
+      role="button"
+      tabindex="0"
+      :aria-label="describe(node.castle)"
+      :aria-pressed="node.castle.index === selected"
       @click="$emit('select', node.castle.index)"
+      @keydown.enter.prevent="$emit('select', node.castle.index)"
+      @keydown.space.prevent="$emit('select', node.castle.index)"
     >
       <title>{{ describe(node.castle) }}</title>
       <!-- Área de clique maior que o desenho. -->
@@ -101,6 +106,11 @@ function shape(faction: string, r: number): string {
 }
 .ext-castles-map g {
   cursor: pointer;
+  outline: none;
+}
+.ext-castles-map g:focus-visible .ext-castles-map__mark {
+  stroke: var(--ext-gold);
+  stroke-width: 0.22;
 }
 .ext-castles-map__hit {
   fill: transparent;

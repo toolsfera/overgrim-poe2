@@ -61,6 +61,7 @@
         >
           <ExtEmptyState
             scene="session"
+            compact
             :headline="t('empty_state.map_session_headline')"
             :title="t('map_session.empty')"
           >

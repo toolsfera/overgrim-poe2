@@ -42,14 +42,20 @@ import {
   type FurthestAreas,
 } from "../../adapters/storage/campaign-furthest";
 
+export type CampaignSource = "unknown" | "historical" | "live";
+
 /**
  * O que o log do cliente disse sobre a campanha nesta sessão do overlay. Os eventos chegam por
  * useClientLog (src/web/client-log/client-log.ts, ponto [ext]); o nível do personagem fica com o
  * próprio useClientLog, que a janela de XP do EE2 também usa e deixa corrigir à mão.
  */
 export const campaignLive = reactive({
-  /** Algum evento do log já chegou. */
+  /** Algum evento do log ao vivo já chegou nesta sessão. */
   seen: false,
+  /** Origem dos dados de área exibidos: desconhecido, replay do histórico ou evento ao vivo. */
+  source: "unknown" as CampaignSource,
+  /** Timestamp do último evento relevante lido do log (ms; 0 se desconhecido). */
+  lastEventTs: 0,
   /** Id da última área em que o personagem entrou, como o log escreve (minúsculas). */
   zone: "",
   /** Id da última área da campanha (fica quando o personagem vai ao esconderijo ou a um mapa). */
@@ -340,6 +346,12 @@ function replay(
   if (areaId && !campaignLive.areaId) {
     campaignLive.areaId = areaId;
     campaignLive.areaLevel = areaLevel;
+    if (campaignLive.source === "unknown") {
+      campaignLive.source = "historical";
+    }
+  }
+  if (last.ts && !campaignLive.lastEventTs) {
+    campaignLive.lastEventTs = last.ts;
   }
   countedUntil = { ts: last.ts, ms: last.ms };
 }
@@ -372,6 +384,8 @@ export function handleCampaignLogEvent(e: ClientLogEvent, text = ""): void {
   switch (e.type) {
     case "load-zone":
       campaignLive.seen = true;
+      campaignLive.source = "live";
+      campaignLive.lastEventTs = e.ts || Date.now();
       enterZone(e.zone, e.areaLevel);
       visitEndgameZone(campaignLive.charName, e.zone);
       withData((d) => {
@@ -398,12 +412,16 @@ export function handleCampaignLogEvent(e: ClientLogEvent, text = ""): void {
       )
         break;
       campaignLive.seen = true;
+      campaignLive.source = "live";
+      campaignLive.lastEventTs = e.ts || Date.now();
       setCharacter(e.charName);
       campaignLive.charClass = e.charClass;
       campaignLive.charLevel = e.level;
       break;
     case "permanent-bonus":
       campaignLive.seen = true;
+      campaignLive.source = "live";
+      campaignLive.lastEventTs = e.ts || Date.now();
       setCharacter(e.charName);
       withData(() => {
         if (!isCounted(e)) autoMark(e.permanentBonus);
@@ -428,6 +446,8 @@ export function resetCampaignHistoryForTest(): void {
   countedUntil = { ts: 0, ms: 0 };
   replayed.clear();
   campaignLive.seen = false;
+  campaignLive.source = "unknown";
+  campaignLive.lastEventTs = 0;
   campaignLive.zone = "";
   campaignLive.areaId = "";
   campaignLive.areaLevel = 0;
@@ -448,8 +468,11 @@ export function setCampaignLiveForPreview(state: {
   areaLevel: number;
   charName: string;
   taken: string[];
+  source?: CampaignSource;
 }): void {
-  campaignLive.seen = true;
+  campaignLive.seen = (state.source ?? "live") === "live";
+  campaignLive.source = state.source ?? "live";
+  campaignLive.lastEventTs = Date.now();
   campaignLive.zone = state.areaId;
   campaignLive.areaId = state.areaId;
   campaignLive.areaLevel = state.areaLevel;

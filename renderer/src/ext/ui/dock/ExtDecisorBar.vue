@@ -88,8 +88,17 @@
 
         <section
           v-if="movingHud"
-          class="ext-decisor__section ext-decisor__section--sep"
+          class="ext-decisor__section ext-decisor__section--sep ext-decisor__move"
+          role="status"
         >
+          <span class="ext-decisor__move-hint">
+            <span>{{ t("hud.move_drag_hint") }}</span>
+            <span class="ext-decisor__hint-sep" aria-hidden="true" />
+            <span class="ext-decisor__kbd">
+              <kbd>Esc</kbd>
+              {{ t("hud.move_esc_suffix") }}
+            </span>
+          </span>
           <ExtButton
             small
             icon="undo"
@@ -117,7 +126,7 @@
     <Teleport v-if="pinning" to="#overlay-window">
       <div class="ext-decisor-shade" @click="pinning = false" />
     </Teleport>
-    <Teleport v-if="visible && atTop" to="#overlay-window">
+    <Teleport v-if="visible && (onlyFixed || movingHud)" to="#overlay-window">
       <div class="ext-decisor-grid" aria-hidden="true" />
     </Teleport>
   </footer>
@@ -242,15 +251,23 @@ const pinning = ref(false);
 const popRoom = computed(() =>
   Math.max(220, screen.value.height - decisorHeight.value - 48),
 );
-useLeaveOverlay(() => (pinning.value = false));
+useLeaveOverlay(() => {
+  pinning.value = false;
+  movingHud.value = false;
+  onlyFixed.value = false;
+});
 useDialog(
   () => pinning.value,
   () => (pinning.value = false),
 );
+useDialog(
+  () => movingHud.value,
+  () => (movingHud.value = false),
+);
 
 const root = ref<HTMLElement | null>(null);
 const { undo } = usePlacesUndo();
-const atTop = computed(() => onlyFixed.value || movingHud.value);
+const atTop = computed(() => onlyFixed.value);
 const barStyle = computed(() => {
   const edge = edgePadding();
   return {
@@ -259,12 +276,20 @@ const barStyle = computed(() => {
   };
 });
 
+let publishRaf = 0;
+function publishHeightNow() {
+  const next =
+    !visible.value || atTop.value || !root.value
+      ? 0
+      : Math.ceil(root.value.getBoundingClientRect().height);
+  if (decisorHeight.value !== next) decisorHeight.value = next;
+}
 function publishHeight() {
-  if (!visible.value || atTop.value || !root.value) {
-    decisorHeight.value = 0;
-    return;
-  }
-  decisorHeight.value = Math.ceil(root.value.getBoundingClientRect().height);
+  if (publishRaf) cancelAnimationFrame(publishRaf);
+  publishRaf = requestAnimationFrame(() => {
+    publishRaf = 0;
+    publishHeightNow();
+  });
 }
 
 const observer = new ResizeObserver(publishHeight);
@@ -274,6 +299,7 @@ onMounted(() => {
   nextTick(publishHeight).catch(() => undefined);
 });
 onBeforeUnmount(() => {
+  if (publishRaf) cancelAnimationFrame(publishRaf);
   decisorHeight.value = 0;
   window.removeEventListener("resize", readScreen);
   observer.disconnect();
@@ -296,7 +322,7 @@ watch(
 .ext-decisor {
   position: absolute;
   left: 50%;
-  z-index: 20;
+  z-index: 901;
   display: flex;
   width: fit-content;
   transform: translateX(-50%);
@@ -368,6 +394,32 @@ watch(
   background: color-mix(in srgb, var(--ext-glow) 16%, var(--ext-panel-raised));
   color: var(--ext-gold);
 }
+.ext-decisor__move-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ext-space-2);
+  color: var(--ext-muted);
+  font-size: var(--ext-control-sm-text);
+  white-space: nowrap;
+}
+.ext-decisor__hint-sep {
+  width: 1px;
+  height: 0.85rem;
+  background: var(--ext-line);
+}
+.ext-decisor__kbd {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ext-space-1);
+}
+.ext-decisor__move-hint kbd {
+  padding: 0 0.35rem;
+  border: 1px solid var(--ext-field-line);
+  border-radius: var(--ext-radius);
+  background: var(--ext-well);
+  color: var(--ext-gold);
+  font: 600 0.72rem / 1.45 var(--ext-font-body);
+}
 .ext-decisor__actions {
   display: flex;
   align-items: center;
@@ -396,7 +448,7 @@ watch(
 .ext-decisor-shade {
   position: absolute;
   inset: 0;
-  z-index: 19;
+  z-index: 900;
   background: rgb(0 0 0 / 0.65);
 }
 .ext-decisor-grid {
@@ -418,6 +470,6 @@ watch(
   pointer-events: none;
 }
 #overlay-window:has(> .ext-decisor-shade) .ext-decisor {
-  z-index: 21;
+  z-index: 902;
 }
 </style>
