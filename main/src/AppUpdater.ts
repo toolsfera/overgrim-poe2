@@ -1,15 +1,28 @@
 import { autoUpdater } from "electron-updater";
 import type { ServerEvents } from "./server";
 import type { UpdateInfo } from "../../ipc/types";
+import { resolveAutoUpdatePolicy } from "./ext/startup/auto-update-policy"; // [ext]
 
 export class AppUpdater {
   private _checkedAtStartup = false;
+  private _autoUpdate = false; // [ext] desligado por padrão até o usuário ligar
   private _info: UpdateInfo = { state: "initial" };
 
-  public readonly noAutoUpdatesReason: Extract<
+  private currentPolicy() {
+    return resolveAutoUpdatePolicy({
+      enabled: this._autoUpdate,
+      isPortable: Boolean(process.env.PORTABLE_EXECUTABLE_DIR),
+      platform: process.platform,
+      hasNoUpdatesFlag: process.argv.includes("--no-updates"),
+    });
+  }
+
+  public get noAutoUpdatesReason(): Extract<
     UpdateInfo,
     { state: "update-available" }
-  >["noDownloadReason"] = null;
+  >["noDownloadReason"] {
+    return this.currentPolicy().noDownloadReason;
+  }
 
   get info() {
     return this._info;
@@ -49,7 +62,14 @@ export class AppUpdater {
   }
 
   constructor(private server: ServerEvents) {
-    setInterval(this.check, 16 * 60 * 60 * 1000);
+    setInterval(
+      () => {
+        if (this.currentPolicy().allowAutoCheck) {
+          this.check();
+        }
+      },
+      16 * 60 * 60 * 1000,
+    );
 
     this.server.onEventAnyClient("CLIENT->MAIN::user-action", ({ action }) => {
       if (action === "check-for-update") {
@@ -60,14 +80,7 @@ export class AppUpdater {
     });
 
     // https://www.electron.build/configuration/nsis.html#portable
-    autoUpdater.autoDownload = !process.env.PORTABLE_EXECUTABLE_DIR;
-
-    if (!autoUpdater.autoDownload || process.platform === "darwin") {
-      this.noAutoUpdatesReason = "not-supported";
-    } else if (process.argv.includes("--no-updates")) {
-      autoUpdater.autoDownload = false;
-      this.noAutoUpdatesReason = "disabled-by-flag";
-    }
+    this.applyPolicy();
 
     autoUpdater.on("checking-for-update", () => {
       this.info = { state: "checking-for-update" };
@@ -92,8 +105,24 @@ export class AppUpdater {
     // on('download-progress') https://github.com/electron-userland/electron-builder/issues/2521
   }
 
+  private applyPolicy() {
+    const policy = this.currentPolicy();
+    autoUpdater.autoDownload = policy.autoDownload;
+    autoUpdater.autoInstallOnAppQuit = policy.autoInstallOnAppQuit;
+    return policy;
+  }
+
+  /** [ext] Aplica a preferência do usuário sem checar sozinho quando desligada. */
+  setAutoUpdate(enabled: boolean) {
+    this._autoUpdate = enabled;
+    const policy = this.applyPolicy();
+    if (policy.allowAutoCheck && !this._checkedAtStartup) {
+      this.checkAtStartup();
+    }
+  }
+
   checkAtStartup() {
-    if (!this._checkedAtStartup) {
+    if (!this._checkedAtStartup && this.currentPolicy().allowAutoCheck) {
       this._checkedAtStartup = true;
       this.check();
     }

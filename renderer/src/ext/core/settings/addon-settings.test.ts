@@ -61,6 +61,26 @@ describe("readAddonSettings", () => {
     ).toBe(false);
   });
 
+  it("autoUpdate e startWithWindows vêm desligados e aceitam booleanos", () => {
+    const defaults = readAddonSettings(undefined);
+    expect(defaults.autoUpdate).toBe(false);
+    expect(defaults.startWithWindows).toBe(false);
+
+    const enabled = readAddonSettings({
+      autoUpdate: true,
+      startWithWindows: true,
+    });
+    expect(enabled.autoUpdate).toBe(true);
+    expect(enabled.startWithWindows).toBe(true);
+
+    const invalid = readAddonSettings({
+      autoUpdate: "sim",
+      startWithWindows: 1,
+    });
+    expect(invalid.autoUpdate).toBe(false);
+    expect(invalid.startWithWindows).toBe(false);
+  });
+
   it("aparência valida skin conhecida e faz fallback para o padrão", () => {
     expect(readAddonSettings(undefined).appearance).toEqual({
       skin: "overgrim",

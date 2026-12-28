@@ -58,7 +58,7 @@ Windows 10 or 11, 64-bit. Download from
 
 | File | For whom |
 |---|---|
-| `Overgrim-PoE2-Setup-x.y.z.exe` | Most people. Installs and **updates itself**. |
+| `Overgrim-PoE2-Setup-x.y.z.exe` | Most people. Installs and can **update itself** (optional, off by default in settings). |
 | `Overgrim-PoE2-Portable-x.y.z.exe` | Runs without installing. Tells you about new versions, but you download them. |
 
 It works next to Exiled Exchange 2, with its own settings, but close one before opening the other:

@@ -68,6 +68,11 @@
       "type": "changed",
       "pt": "Padronização visual: diálogos, botões de ícone e cores de mods agora seguem a skin ativa, com testes de padrão.",
       "en": "UI standardization: dialogs, icon buttons and mod value colors now follow the active skin, guarded by design tests."
+    },
+    {
+      "type": "added",
+      "pt": "Opções para abrir com o Windows e ativar atualização automática nas configurações (ambas vêm desligadas).",
+      "en": "Added settings switches to start with Windows and enable automatic updates (both off by default)."
     }
   ]
 }

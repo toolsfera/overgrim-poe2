@@ -263,14 +263,40 @@
       </p>
     </ExtSection>
 
+    <ExtSection :title="t('settings.app.title')">
+      <div class="ext-settings__switches">
+        <ExtSwitch v-model="addon.startWithWindows"
+          >{{ t("settings.app.start_with_windows")
+          }}<unsaved-dot
+            :dirty="
+              !!addonBefore &&
+              addon.startWithWindows !== addonBefore.startWithWindows
+            "
+        /></ExtSwitch>
+        <ExtSwitch v-model="addon.autoUpdate"
+          >{{ t("settings.app.auto_update")
+          }}<unsaved-dot
+            :dirty="
+              !!addonBefore && addon.autoUpdate !== addonBefore.autoUpdate
+            "
+        /></ExtSwitch>
+        <ExtSwitch v-model="addon.autoGameData"
+          >{{ t("game_data.auto")
+          }}<unsaved-dot
+            :dirty="
+              !!addonBefore && addon.autoGameData !== addonBefore.autoGameData
+            "
+        /></ExtSwitch>
+      </div>
+      <p class="ext-settings__hint">
+        {{ t("settings.app.start_with_windows_hint") }}
+      </p>
+      <p class="ext-settings__hint">
+        {{ t("settings.app.auto_update_hint") }}
+      </p>
+    </ExtSection>
+
     <ExtSection :title="t('about.title')">
-      <ExtSwitch v-model="addon.autoGameData"
-        >{{ t("game_data.auto")
-        }}<unsaved-dot
-          :dirty="
-            !!addonBefore && addon.autoGameData !== addonBefore.autoGameData
-          "
-      /></ExtSwitch>
       <AboutAddon />
     </ExtSection>
   </div>

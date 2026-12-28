@@ -18,6 +18,7 @@ All notable changes to Overgrim. The base app changes are in the
 - Lore portraits: added the 9 approved silhouette cards (`512×768` WebP) as local fallback when a character has no wiki portrait or fails to load.
 - Hideout travel button: converted `HideoutTravelButton` to `<ExtButton class="ext-theme">` inheriting the active skin (no hardcoded colors), unified the fallback buy action in Guide Upgrade search, and made the toggle hint in Trade dialog compact once enabled.
 - UI standardization: migrated `UnsavedDialog` off Tailwind `@apply` to skin tokens and `<ExtButton>`, converted raw icon/button elements in `PobInstallGuide`, `ItemQuality`, `CompactToggle`, `ItemDecision`, `ExtToaster`, `WidgetMapSession`, `GuideUpgradeSearch`, and `ContextualAi` to `<ExtButton>`, replaced hardcoded colors (`UnsavedDot`, `ModGroupRow`, `ModTiers`, `CampaignPanel`, `VisualEditor`) with skin tokens, and added guardrails in `design.test.ts`.
+- Startup and updates: added `Start with Windows` and `Update the app automatically` switches in Addon settings, both off by default (`autoUpdate` disables automatic checks/downloads/install-on-quit until enabled; manual check remains available).
 
 ## 0.1.1
 

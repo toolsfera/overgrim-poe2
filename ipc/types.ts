@@ -14,6 +14,8 @@ export interface HostConfig {
   libraryOutputPath: string | null;
   initialDelay: number;
   hideOverlayOnBlur: boolean;
+  autoUpdate: boolean; // [ext]
+  startWithWindows: boolean; // [ext]
 }
 
 export interface ShortcutAction {
@@ -61,7 +63,8 @@ export type UpdateInfo =
   | {
       state: "update-available";
       version: string;
-      noDownloadReason: "not-supported" | "disabled-by-flag" | null;
+      noDownloadReason:
+        "not-supported" | "disabled-by-flag" | "disabled-by-setting" | null;
     }
   | {
       state: "update-downloaded";

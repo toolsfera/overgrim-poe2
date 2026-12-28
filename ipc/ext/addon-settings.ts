@@ -61,6 +61,10 @@ export interface AddonSettings {
   appearance: AppearanceSettings;
   /** Baixar sozinho os dados do jogo quando sai um patch. */
   autoGameData: boolean;
+  /** Verificar e baixar atualizações do app sozinho (instala ao sair ou com um clique). */
+  autoUpdate: boolean;
+  /** Abrir o Overgrim automaticamente junto com o Windows. */
+  startWithWindows: boolean;
   /** O tour de apresentação já foi visto (ou pulado): não abre mais sozinho. */
   tourSeen: boolean;
   /** Passou pelas boas-vindas. Quem já usava o app não as vê. */
@@ -410,6 +414,8 @@ export function defaultAddonSettings(): AddonSettings {
     appLanguage: null,
     autoGameLanguage: true,
     autoGameData: true,
+    autoUpdate: false,
+    startWithWindows: false,
     wornItem: { hotkey: null },
     buildSearch: { hotkey: null },
     layout: {
@@ -530,6 +536,8 @@ export function readAddonSettings(raw: unknown): AddonSettings {
         : null,
     autoGameLanguage: bool(root.autoGameLanguage, d.autoGameLanguage),
     autoGameData: bool(root.autoGameData, d.autoGameData),
+    autoUpdate: bool(root.autoUpdate, d.autoUpdate),
+    startWithWindows: bool(root.startWithWindows, d.startWithWindows),
     hideWidgets: {
       hotkey:
         typeof hideWidgets.hotkey === "string" && hideWidgets.hotkey.trim()

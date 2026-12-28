@@ -1126,6 +1126,15 @@ export const pt: ExtMessages = {
   },
   settings: {
     name: "Addon",
+    app: {
+      title: "Inicialização e atualizações",
+      start_with_windows: "Abrir com o Windows",
+      start_with_windows_hint:
+        "Vale só para o app instalado no Windows (não afeta o modo portátil nem dev).",
+      auto_update: "Atualizar o app automaticamente",
+      auto_update_hint:
+        "Quando ligado, verifica e baixa novas versões em segundo plano para instalar ao sair ou com um clique.",
+    },
     /** Títulos das páginas que vieram do EE2. */
     page: {
       language: "Idioma e site",

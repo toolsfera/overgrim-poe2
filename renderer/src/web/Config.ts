@@ -961,5 +961,7 @@ function getConfigForHost(): HostConfig {
     libraryOutputPath: library.libraryOutputPath,
     initialDelay: priceCheck.initialDelay,
     hideOverlayOnBlur: config.hideOverlayOnBlur,
+    autoUpdate: getAddonSettings(config).autoUpdate, // [ext]
+    startWithWindows: getAddonSettings(config).startWithWindows, // [ext]
   };
 }

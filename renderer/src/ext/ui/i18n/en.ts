@@ -1123,6 +1123,15 @@ export const en = {
   },
   settings: {
     name: "Addon",
+    app: {
+      title: "Startup and updates",
+      start_with_windows: "Start with Windows",
+      start_with_windows_hint:
+        "Applies only to the installed Windows app (ignored in portable and dev builds).",
+      auto_update: "Update the app automatically",
+      auto_update_hint:
+        "When enabled, checks and downloads new versions in the background to install on exit or in one click.",
+    },
     /** Títulos das páginas que vieram do EE2. */
     page: {
       language: "Language and site",
