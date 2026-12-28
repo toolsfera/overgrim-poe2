@@ -267,10 +267,10 @@ const now = computed(() => steps.value[steps.value.length - 1]);
 const locked = computed(() =>
   Boolean(
     now.value?.corrupted ||
-      (lastCaptured.value?.id === open.value?.id &&
-        (lastCaptured.value.item.isMirrored ||
-          lastCaptured.value.item.isSanctified ||
-          lastCaptured.value.item.isUnmodifiable)),
+    (lastCaptured.value?.id === open.value?.id &&
+      (lastCaptured.value.item.isMirrored ||
+        lastCaptured.value.item.isSanctified ||
+        lastCaptured.value.item.isUnmodifiable)),
   ),
 );
 const toIndex = computed(() => pinned.value ?? steps.value.length - 1);

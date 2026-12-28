@@ -58,7 +58,9 @@ describe("formatCompareValue and formatCompareDelta", () => {
 
   it("formata valores com unidade, presente e vazio", () => {
     expect(formatCompareValue(15, true, "%", num, "Presente")).toBe("15%");
-    expect(formatCompareValue(2.5, true, "%/s", num, "Presente")).toBe("2.5%/s");
+    expect(formatCompareValue(2.5, true, "%/s", num, "Presente")).toBe(
+      "2.5%/s",
+    );
     expect(formatCompareValue(40, true, "/s", num, "Presente")).toBe("40/s");
     expect(formatCompareValue(2, true, "level", num, "Presente")).toBe("+2");
     expect(formatCompareValue(66, true, "", num, "Presente")).toBe("66");

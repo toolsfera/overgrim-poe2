@@ -258,12 +258,18 @@ function replay(
         lastCombat = entry.event;
       }
     }
-    return { entry, inSafeZone: Boolean(currentZone && SAFE_ZONE.test(currentZone)) };
+    return {
+      entry,
+      inSafeZone: Boolean(currentZone && SAFE_ZONE.test(currentZone)),
+    };
   });
   const picked = lastCombat ?? lastAny;
   if (picked) {
     if (!campaignLive.charName) setCharacter(picked.charName);
-    if (campaignLive.charLevel === 0 && picked.charName === campaignLive.charName) {
+    if (
+      campaignLive.charLevel === 0 &&
+      picked.charName === campaignLive.charName
+    ) {
       campaignLive.charClass = picked.charClass;
       campaignLive.charLevel = picked.level;
     }
@@ -300,7 +306,11 @@ function replay(
       if (findArea(d, event.zone)) {
         areaId = event.zone;
         areaLevel = event.areaLevel;
-        furthestArea = furtherArea(d.areas, furthestArea || undefined, event.zone);
+        furthestArea = furtherArea(
+          d.areas,
+          furthestArea || undefined,
+          event.zone,
+        );
       }
       if (!campaignLive.seen) enterZone(event.zone, event.areaLevel);
     }
@@ -318,7 +328,11 @@ function replay(
       if (!findArea(d, event.zone)) continue;
       areaId = event.zone;
       areaLevel = event.areaLevel;
-      furthestArea = furtherArea(d.areas, furthestArea || undefined, event.zone);
+      furthestArea = furtherArea(
+        d.areas,
+        furthestArea || undefined,
+        event.zone,
+      );
     }
   }
   if (furthestArea) reachArea(d, furthestArea);

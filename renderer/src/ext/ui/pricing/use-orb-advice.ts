@@ -39,9 +39,9 @@ export function useOrbAdvice(item: () => ParsedItem) {
     const current = item();
     return Boolean(
       current.isCorrupted ||
-        current.isMirrored ||
-        current.isSanctified ||
-        current.isUnmodifiable,
+      current.isMirrored ||
+      current.isSanctified ||
+      current.isUnmodifiable,
     );
   });
   const advice = computed<OrbAdvice | undefined>(() =>

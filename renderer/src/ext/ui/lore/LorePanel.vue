@@ -139,7 +139,9 @@
                   />
                 </div>
                 <LoreText
-                  :text="full ? text(place.text) : text(place.summary ?? place.text)"
+                  :text="
+                    full ? text(place.text) : text(place.summary ?? place.text)
+                  "
                 />
               </li>
             </ul>

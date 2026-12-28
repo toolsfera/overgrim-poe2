@@ -10,8 +10,8 @@
         "src/ext/ui/pricing",
         "src/web/price-check"
       ],
-      "takenAt": "2026-12-27",
-      "print": "8bd5f81d35c3a1b7"
+      "takenAt": "2026-12-28",
+      "print": "ef74129d3fd57bce"
     },
     "telas/build": {
       "sources": [
@@ -62,8 +62,8 @@
         "src/ext/ui/dock",
         "public/ext-data/endgame/endgame.json"
       ],
-      "takenAt": "2026-12-27",
-      "print": "627c51dc65c10635"
+      "takenAt": "2026-12-28",
+      "print": "5e967abed4d41cc5"
     },
     "mods": {
       "sources": [
@@ -94,8 +94,8 @@
         "src/web/price-check",
         "public/ext-data/crafting/mod-tiers.json"
       ],
-      "takenAt": "2026-12-27",
-      "print": "5129bcef5b73d3f0"
+      "takenAt": "2026-12-28",
+      "print": "49378b6a814b23d8"
     }
   }
 }
