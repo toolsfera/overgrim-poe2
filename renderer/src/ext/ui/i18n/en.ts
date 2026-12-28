@@ -1437,6 +1437,7 @@ export const en = {
       "Only act 1 opens by itself. Turn the game log on in the Campaign now window so the story can follow you.",
     hint_waiting: "Enter a campaign area so the story can follow you.",
     hint_reached: "No spoilers: open up to {0}.",
+    hint_by_level: "Unlocked through Act {act} from character level {level}.",
     act_locked: "You have not reached this act yet.",
     already_passed: "I am past this, show it",
     characters: "Characters",

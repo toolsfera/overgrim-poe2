@@ -62,6 +62,19 @@ export function furtherProgress(a: LoreProgress, b: LoreProgress) {
   return b.index > a.index ? b : a;
 }
 
+/** Progresso aproximado pelo nível do personagem quando o log ainda não leu nenhuma área. */
+export function progressForLevel(
+  areas: CampaignArea[],
+  level: number,
+): LoreProgress {
+  if (level <= 0 || !areas.length) return NO_PROGRESS;
+  let index = -1;
+  for (let i = 0; i < areas.length; i++) {
+    if (areas[i].level > 0 && areas[i].level <= level) index = i;
+  }
+  return index < 0 ? NO_PROGRESS : { act: areas[index].act, index };
+}
+
 /** O ato 1 e a introdução estão sempre abertos: são o começo do jogo. */
 export function isActOpen(act: number, progress: LoreProgress): boolean {
   return act <= Math.max(1, progress.act);

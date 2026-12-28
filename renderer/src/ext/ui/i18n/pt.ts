@@ -1445,6 +1445,7 @@ export const pt: ExtMessages = {
     hint_waiting:
       "Entre numa área da campanha para a história acompanhar você.",
     hint_reached: "Sem spoilers: aberta até {0}.",
+    hint_by_level: "Aberto até o Ato {act} pelo nível {level} do personagem.",
     act_locked: "Você ainda não chegou neste ato.",
     already_passed: "Já passei daqui, mostrar",
     characters: "Personagens",

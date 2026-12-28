@@ -192,7 +192,13 @@ const LOG_LINE =
  * O que o personagem já fez antes de o app abrir, pelo log do jogo: chefes, recompensas e a área
  * em que ele está. Não mexe no que o jogador marcou ou desmarcou.
  */
+let historyLoaded = false;
+let historyInFlight = false;
+const SAFE_ZONE = /town|hideout/i;
+
 export function loadCampaignHistory(): void {
+  if (historyInFlight || (historyLoaded && campaignLive.areaId)) return;
+  historyInFlight = true;
   queue = queue
     .then(async () => {
       const response = await fetchCampaignLog();
@@ -221,9 +227,15 @@ export function loadCampaignHistory(): void {
         ];
       });
       const d = await ensureData();
-      if (d) replay(d, log);
+      if (d) {
+        replay(d, log);
+        historyLoaded = true;
+      }
     })
-    .catch(() => undefined);
+    .catch(() => undefined)
+    .finally(() => {
+      historyInFlight = false;
+    });
 }
 
 /** Recompensas que o histórico já encontrou, para duas linhas iguais não caírem na mesma. */
@@ -235,18 +247,51 @@ function replay(
 ): void {
   const last = log[log.length - 1]?.event;
   if (!tracker || !last) return;
-  for (const { event } of [...log].reverse()) {
-    if (event.type !== "level-up") continue;
-    if (!campaignLive.charName) setCharacter(event.charName);
-    break;
+  let currentZone = "";
+  let lastAny: Extract<ClientLogEvent, { type: "level-up" }> | undefined;
+  let lastCombat: Extract<ClientLogEvent, { type: "level-up" }> | undefined;
+  const tagged = log.map((entry) => {
+    if (entry.event.type === "load-zone") currentZone = entry.event.zone;
+    if (entry.event.type === "level-up") {
+      lastAny = entry.event;
+      if (!currentZone || !SAFE_ZONE.test(currentZone)) {
+        lastCombat = entry.event;
+      }
+    }
+    return { entry, inSafeZone: Boolean(currentZone && SAFE_ZONE.test(currentZone)) };
+  });
+  const picked = lastCombat ?? lastAny;
+  if (picked) {
+    if (!campaignLive.charName) setCharacter(picked.charName);
+    if (campaignLive.charLevel === 0 && picked.charName === campaignLive.charName) {
+      campaignLive.charClass = picked.charClass;
+      campaignLive.charLevel = picked.level;
+    }
   }
+  const filteredLog = tagged
+    .filter(({ entry, inSafeZone }) => {
+      if (
+        entry.event.type === "level-up" &&
+        inSafeZone &&
+        campaignLive.charName &&
+        entry.event.charName !== campaignLive.charName
+      ) {
+        return false;
+      }
+      return true;
+    })
+    .map(({ entry }) => entry);
   const touched = new Set([
     ...takenSet(),
     ...Object.keys(campaignLive.fights[campaignLive.charName] ?? {}),
   ]);
   let areaId = "";
   let areaLevel = 0;
-  for (const { text, event } of ofCharacter(log, campaignLive.charName)) {
+  let furthestArea = "";
+  for (const { text, event } of ofCharacter(
+    filteredLog,
+    campaignLive.charName,
+  )) {
     for (const result of tracker.feed(event, text)) {
       if (!touched.has(sightKey(result.area, result.sight))) markFight(result);
     }
@@ -255,6 +300,7 @@ function replay(
       if (findArea(d, event.zone)) {
         areaId = event.zone;
         areaLevel = event.areaLevel;
+        furthestArea = furtherArea(d.areas, furthestArea || undefined, event.zone);
       }
       if (!campaignLive.seen) enterZone(event.zone, event.areaLevel);
     }
@@ -265,11 +311,21 @@ function replay(
     replayed.add(rewardKey(reward));
     if (!touched.has(rewardKey(reward))) setRewardTaken(reward, true);
   }
+  if (!areaId) {
+    // Generating level sempre vem do cliente local: serve de reserva se o nome não casou.
+    for (const { event } of log) {
+      if (event.type !== "load-zone") continue;
+      if (!findArea(d, event.zone)) continue;
+      areaId = event.zone;
+      areaLevel = event.areaLevel;
+      furthestArea = furtherArea(d.areas, furthestArea || undefined, event.zone);
+    }
+  }
+  if (furthestArea) reachArea(d, furthestArea);
   // Uma área nova que chegou enquanto o histórico era lido vale mais que ele.
   if (areaId && !campaignLive.areaId) {
     campaignLive.areaId = areaId;
     campaignLive.areaLevel = areaLevel;
-    reachArea(d, areaId);
   }
   countedUntil = { ts: last.ts, ms: last.ms };
 }
@@ -321,6 +377,12 @@ export function handleCampaignLogEvent(e: ClientLogEvent, text = ""): void {
       };
       break;
     case "level-up":
+      if (
+        SAFE_ZONE.test(campaignLive.zone) &&
+        campaignLive.charName &&
+        e.charName !== campaignLive.charName
+      )
+        break;
       campaignLive.seen = true;
       setCharacter(e.charName);
       campaignLive.charClass = e.charClass;
@@ -343,6 +405,27 @@ export function handleCampaignLogEvent(e: ClientLogEvent, text = ""): void {
     default:
       break;
   }
+}
+
+/** Para os testes: permite rodar loadCampaignHistory de novo com outro log. */
+export function resetCampaignHistoryForTest(): void {
+  historyLoaded = false;
+  historyInFlight = false;
+  countedUntil = { ts: 0, ms: 0 };
+  replayed.clear();
+  campaignLive.seen = false;
+  campaignLive.zone = "";
+  campaignLive.areaId = "";
+  campaignLive.areaLevel = 0;
+  campaignLive.fightLevel = 0;
+  campaignLive.charName = "";
+  campaignLive.charClass = "";
+  campaignLive.charLevel = 0;
+  campaignLive.taken = {};
+  campaignLive.fights = {};
+  campaignLive.deaths = {};
+  campaignLive.lastAuto = "";
+  campaignLive.furthest = {};
 }
 
 /** Para a vitrine e os testes: põe o estado como se o log tivesse dito isso. */

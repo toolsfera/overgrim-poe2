@@ -37,6 +37,20 @@ describe("lastLevelUp", () => {
     expect(lastLevelUp(text)?.name).toBe("Real");
   });
 
+  it("prefere quem subiu de nível em combate sobre outro jogador na cidade", () => {
+    const text = [
+      '2026/12/27 23:00:00 100 abcdef [DEBUG Client 1] Generating level 53 area "G4_11_1b" with seed 1',
+      LINE("Efermuswitch (Lich) chegou ao nível 57"),
+      '2026/12/27 23:57:00 200 abcdef [DEBUG Client 1] Generating level 60 area "G5_town" with seed 1',
+      LINE("Thouki (Artista Marcial) chegou ao nível 63"),
+    ].join("\n");
+    expect(lastLevelUp(text)).toEqual({
+      name: "Efermuswitch",
+      className: "Lich",
+      level: 57,
+    });
+  });
+
   it("sem subida de nível, null", () => {
     expect(lastLevelUp(LINE("You have entered Clearfell."))).toBeNull();
   });

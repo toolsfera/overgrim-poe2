@@ -194,7 +194,9 @@ import {
   furtherProgress,
   isActOpen,
   isCharacterOpen,
+  NO_PROGRESS,
   progressAt,
+  progressForLevel,
   progressThroughAct,
   type LoreProgress,
 } from "../../core/lore/unlock";
@@ -203,9 +205,13 @@ import {
   loadCampaign,
   loadLore,
 } from "../../adapters/ext-data/load-crafting-data";
+import { selectedBuild } from "../build-checker/selected-build";
 import { gameLocale } from "../game-names";
 import { localize, useExtI18n } from "../i18n";
-import { campaignLive as live } from "../reference/campaign-live";
+import {
+  campaignLive as live,
+  loadCampaignHistory,
+} from "../reference/campaign-live";
 import LorePortrait from "./LorePortrait.vue";
 import LoreText from "./LoreText.vue";
 import Poe1Overview from "./Poe1Overview.vue";
@@ -247,6 +253,7 @@ export default defineComponent({
     const areaNames = ref<SightsByArea>(new Map());
     const error = ref<string | null>(null);
 
+    if (!live.seen && !live.areaId) loadCampaignHistory();
     Promise.all([loadLore(), loadCampaign()])
       .then(([l, c]) => {
         if (l.isErr()) error.value = l.error;
@@ -288,21 +295,40 @@ export default defineComponent({
         progressAt(areas.value, live.areaId),
       ),
     );
+    const fallbackLevel = computed(
+      () => live.charLevel || selectedBuild.value?.character.level || 0,
+    );
+    const levelProgress = computed((): LoreProgress =>
+      logProgress.value.index >= 0
+        ? NO_PROGRESS
+        : progressForLevel(areas.value, fallbackLevel.value),
+    );
+    const effectiveProgress = computed((): LoreProgress =>
+      furtherProgress(logProgress.value, levelProgress.value),
+    );
     const progress = computed((): LoreProgress => {
       if (state.spoilers) return ALL_PROGRESS;
       return state.openedThrough
         ? furtherProgress(
-            logProgress.value,
+            effectiveProgress.value,
             progressThroughAct(areas.value, state.openedThrough),
           )
-        : logProgress.value;
+        : effectiveProgress.value;
     });
 
     const limitHint = computed(() => {
       if (state.spoilers) return t("lore.hint_spoilers");
-      const reached = areas.value[progress.value.index];
-      if (reached)
-        return t("lore.hint_reached", [areaLabel(reached.id, reached.name)]);
+      if (logProgress.value.index >= 0 || state.openedThrough) {
+        const reached = areas.value[progress.value.index];
+        if (reached)
+          return t("lore.hint_reached", [areaLabel(reached.id, reached.name)]);
+      }
+      if (levelProgress.value.index >= 0) {
+        return t("lore.hint_by_level", {
+          level: fallbackLevel.value,
+          act: levelProgress.value.act,
+        });
+      }
       return AppConfig().readClientLog
         ? t("lore.hint_waiting")
         : t("lore.hint_log_off");
@@ -373,7 +399,7 @@ export default defineComponent({
     /** Sem escolha, abre no ato em que o personagem está. */
     const picked = ref<number | null>(null);
     const act = computed(() => {
-      const wanted = picked.value ?? Math.max(1, logProgress.value.act);
+      const wanted = picked.value ?? Math.max(1, effectiveProgress.value.act);
       return acts.value.find((a) => a.act === wanted) ?? acts.value[0];
     });
     const poe1 = computed(() => picked.value === POE1);
