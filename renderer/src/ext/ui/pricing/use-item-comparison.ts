@@ -29,7 +29,13 @@ import { placeOf } from "../build-checker/item-place-store";
 import { selectedBuild } from "../build-checker/selected-build";
 import { wearItem } from "../build-checker/worn-gear-store";
 import { formatNumber, useExtI18n } from "../i18n";
-import { usePriorityLabel } from "./priority-label";
+import {
+  formatCompareDelta,
+  formatCompareValue,
+  plainPriority,
+  priorityUnit,
+  usePriorityLabel,
+} from "./priority-label";
 
 /** Um dos lugares em que a peça cabe, para o jogador ver (e escolher) qual sai. */
 export interface ReplacePlace {
@@ -257,17 +263,28 @@ export function useItemComparison(item: () => ParsedItem) {
         const hasCurrent = present(currentMods);
         const hasCandidate = present(candidateMods.value);
         const diff = Math.round((candidate - current) * 10) / 10;
-        const display = (value: number, hasStat: boolean) =>
-          value ? num(value) : hasStat ? t("quality.compare.present") : "—";
+        const unit = priorityUnit(priority);
         return {
           key: priority.template,
           rank: fromGuide.value ? priority.rank : undefined,
-          label: priorityLabel(priority),
+          label: plainPriority(priorityLabel(priority)),
           hasCurrent,
           hasCandidate,
-          current: display(current, hasCurrent),
-          candidate: display(candidate, hasCandidate),
-          delta: diff ? `${diff > 0 ? "+" : ""}${num(diff)}` : "",
+          current: formatCompareValue(
+            current,
+            hasCurrent,
+            unit,
+            num,
+            t("quality.compare.present"),
+          ),
+          candidate: formatCompareValue(
+            candidate,
+            hasCandidate,
+            unit,
+            num,
+            t("quality.compare.present"),
+          ),
+          delta: formatCompareDelta(diff, unit, num),
           direction: Math.sign(diff),
         };
       });

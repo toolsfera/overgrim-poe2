@@ -36,13 +36,23 @@
     },
     {
       "type": "fixed",
-      "pt": "Antes e depois mostra aviso claro quando nada mudou (inclusive quando só corrompeu) e exibe selo e recado de corrompido ou travado sem o aviso de orbe.",
-      "en": "Before and after shows a clear note when nothing changed (including corrupted-only) and shows a Corrupted/locked notice without the orb prompt."
+      "pt": "Antes e depois avisa quando nada mudou (ou só corrompeu) e exibe selo de corrompido ou travado sem pedir orbe.",
+      "en": "Before and after warns when nothing changed (including corrupted-only) and shows a locked badge without the orb prompt."
     },
     {
       "type": "fixed",
       "pt": "14 itens únicos que estavam sem nome nos dados (como Chifres de Brynden) agora são reconhecidos em todos os idiomas.",
       "en": "14 previously nameless unique items (including Horns of Brynden) are now recognized in all languages."
+    },
+    {
+      "type": "fixed",
+      "pt": "História não trava os Atos 2 a 6 quando outro jogador upa na cidade, mantém a área mais adiantada e usa o nível como reserva.",
+      "en": "Lore no longer locks Acts 2-6 when another player levels in town, keeps the furthest area, and falls back to character level."
+    },
+    {
+      "type": "changed",
+      "pt": "Comparação com o guia mostra unidades (%, /s, +N) e rótulos naturais sem o # cru.",
+      "en": "Guide comparison now shows explicit units (%, /s, +N) and clean stat labels without raw # placeholders."
     }
   ]
 }

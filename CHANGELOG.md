@@ -13,6 +13,8 @@ All notable changes to Overgrim. The base app changes are in the
 - Lore: stacked characters, bosses, and places in full-width horizontal grids and stacked place titles above their descriptions.
 - Before and after: show a clear note (including corrupted-only) instead of an empty Before/After table when no mods or values changed, and show a clear Corrupted/locked notice without the orb prompt on corrupted or locked items.
 - Item recognition: fixed 14 previously nameless unique items (including Horns of Brynden / Chifres de Brynden) across all 10 languages so they are no longer reported as unknown items.
+- Lore progress: ignore other players' level-ups in towns/hideouts so they no longer reset the active character or lock Acts 2–6, keep the furthest campaign area on replay, fall back to character level when the log has no campaign area yet, and ensure `apt-data/csv-data/client-log.ndjson` is created and awaited before writing.
+- Guide comparison: show explicit units (`%`, `%/s`, `/s`, `+N`) on values and deltas, and clean stat labels without raw `#` placeholders in Portuguese and English.
 
 ## 0.1.1
 
