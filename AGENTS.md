@@ -14,6 +14,7 @@
   Use `npm run dev -- zero` para a primeira abertura e `npm run dev -- upgrade "pasta do backup"` para migração.
   O roteiro fica em `npm run dev -- --help` e em [DEVELOPING.md](DEVELOPING.md#how-to-develop).
   Quando o dono preferir operar o desktop, indique o comando, o caminho do checkout e os passos no jogo.
+- **Overlay em dev (uma vez só, ao terminar):** não fique abrindo e fechando o app durante as edições. Quando terminar todas as alterações, garanta o app aberto a partir da pasta principal (`npm run dev` — reiniciando uma única vez se já estava rodando e o HMR recarregou ou quebrou o overlay) e confira nos processos e no log do Electron que o overlay abriu corretamente e sem erros de console (`Overlay console:error`, além do `DEV MODE` esperado).
 - **Durante o trabalho**, só os testes do que mudou: `npx vitest run <pasta ou nome>` (`docs/dev/FLUXO.md`, passo 3).
 - **Ao fechar a implementação**, uma vez, da pasta `renderer`: `npx vitest run`, `npx vitest run --root ../tests/main-ext`,
   `npm run check-types`, `npx eslint src/ext --ext .ts,.vue`.

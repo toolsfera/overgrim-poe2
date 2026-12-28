@@ -62,6 +62,7 @@ depois quem envia (o app).
   vira versão de verdade quando o dono clica em **Publish release**. Sem a linha em `next.json`, o CI recusa o pull
   request. Mudança que o jogador não percebe leva `Novidade: nenhuma` numa linha do commit.
 - **Nunca** mude a versão em `main/package.json` à mão. O teste falha.
+- **Overlay em dev:** não fique abrindo e fechando o app durante as edições. Ao terminar todas as alterações, garanta o app rodando da pasta principal (`npm run dev`, reiniciando uma única vez se o HMR tiver recarregado ou quebrado o overlay) e confira no log e nos processos se o overlay abriu corretamente, sem erros de console.
 
 ### Testes
 
