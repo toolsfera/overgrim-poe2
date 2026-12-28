@@ -19,35 +19,32 @@
               }}
             </span>
             <span class="map-session__tools">
-              <button
+              <ExtButton
                 v-if="session.segment"
-                type="button"
-                class="map-session__icon"
-                :title="t('map_session.pause')"
-                :aria-label="t('map_session.pause')"
+                small
+                icon-only
+                variant="ghost"
+                icon="pause"
+                :label="t('map_session.pause')"
                 @click="pauseMapSession"
-              >
-                <ExtIcon name="pause" />
-              </button>
-              <button
+              />
+              <ExtButton
                 v-else
-                type="button"
-                class="map-session__icon"
-                :title="t('map_session.resume')"
-                :aria-label="t('map_session.resume')"
+                small
+                icon-only
+                variant="ghost"
+                icon="play"
+                :label="t('map_session.resume')"
                 @click="resumeMapSession"
-              >
-                <ExtIcon name="play" />
-              </button>
-              <button
-                type="button"
-                class="map-session__icon"
-                :title="t('map_session.finish')"
-                :aria-label="t('map_session.finish')"
+              />
+              <ExtButton
+                small
+                icon-only
+                variant="ghost"
+                icon="flag"
+                :label="t('map_session.finish')"
                 @click="finishMapSession"
-              >
-                <ExtIcon name="flag" />
-              </button>
+              />
             </span>
           </template>
         </header>
@@ -181,16 +178,16 @@
               </p>
             </Transition>
             <template v-if="session.segment">
-              <button
+              <ExtButton
                 v-if="!manualOpen"
-                type="button"
-                class="map-session__icon map-session__manual"
-                :title="t('map_session.add_map')"
-                :aria-label="t('map_session.add_map')"
+                small
+                icon-only
+                variant="ghost"
+                icon="plus"
+                class="map-session__manual"
+                :label="t('map_session.add_map')"
                 @click="manualOpen = true"
-              >
-                <ExtIcon name="plus" />
-              </button>
+              />
               <form
                 v-else
                 class="map-session__inline"
@@ -208,15 +205,14 @@
                   icon="play"
                   :label="t('map_session.go')"
                 />
-                <button
-                  type="button"
-                  class="map-session__icon"
-                  :title="t('map_session.cancel')"
-                  :aria-label="t('map_session.cancel')"
+                <ExtButton
+                  small
+                  icon-only
+                  variant="ghost"
+                  icon="close"
+                  :label="t('map_session.cancel')"
                   @click="manualOpen = false"
-                >
-                  <ExtIcon name="close" />
-                </button>
+                />
               </form>
             </template>
           </div>
@@ -298,24 +294,22 @@
                 <template
                   v-if="map.outcome === 'pending' && map.id !== currentMap?.id"
                 >
-                  <button
-                    type="button"
-                    class="map-session__icon"
-                    :title="t('map_session.complete_map')"
-                    :aria-label="t('map_session.complete_map')"
+                  <ExtButton
+                    small
+                    icon-only
+                    variant="ghost"
+                    icon="check"
+                    :label="t('map_session.complete_map')"
                     @click="markMapOutcome(map.id, 'completed')"
-                  >
-                    <ExtIcon name="check" />
-                  </button>
-                  <button
-                    type="button"
-                    class="map-session__icon"
-                    :title="t('map_session.fail_map')"
-                    :aria-label="t('map_session.fail_map')"
+                  />
+                  <ExtButton
+                    small
+                    icon-only
+                    variant="ghost"
+                    icon="close"
+                    :label="t('map_session.fail_map')"
                     @click="markMapOutcome(map.id, 'failed')"
-                  >
-                    <ExtIcon name="close" />
-                  </button>
+                  />
                 </template>
                 <small>{{ duration(visitTime(map)) }}</small>
               </li>
@@ -556,21 +550,6 @@ function addValue(field: "loot" | "cost") {
 }
 .map-session__dot[data-recording="true"] {
   background: var(--ext-verdict-run);
-}
-.map-session__icon {
-  display: inline-grid;
-  place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  color: var(--ext-gold);
-  background: var(--ext-panel-raised);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-  cursor: pointer;
-}
-.map-session__icon:hover {
-  color: var(--ext-ink);
-  border-color: var(--ext-gold);
 }
 .map-session__notice,
 .map-session small,

@@ -58,15 +58,14 @@
       <div v-if="chats.length" class="ext-context-ai__history">
         <div class="ext-context-ai__history-head">
           <span>{{ t("context_ai.history") }}</span>
-          <button
-            type="button"
-            class="ext-context-ai__clear"
-            :title="t('context_ai.history_clear')"
-            :aria-label="t('context_ai.history_clear')"
+          <ExtButton
+            small
+            icon-only
+            variant="ghost"
+            icon="trash"
+            :label="t('context_ai.history_clear')"
             @click="clear"
-          >
-            <ExtIcon name="trash" />
-          </button>
+          />
         </div>
         <ul>
           <li v-for="chat in chats" :key="chat.at">
@@ -267,15 +266,6 @@ async function ask(question: string) {
   color: var(--ext-muted);
   font-size: 0.8125rem;
 }
-.ext-context-ai__clear {
-  padding: var(--ext-space-1);
-  background: transparent;
-  color: var(--ext-muted);
-  cursor: pointer;
-}
-.ext-context-ai__clear:hover {
-  color: var(--ext-verdict-skip);
-}
 .ext-context-ai__history ul {
   display: grid;
   gap: 2px;
@@ -298,7 +288,7 @@ async function ask(question: string) {
 }
 .ext-context-ai__history li button:hover:not(:disabled),
 .ext-context-ai__history li button[data-active="true"] {
-  background: rgb(255 255 255 / 0.04);
+  background: var(--ext-hover);
   color: var(--ext-gold);
 }
 .ext-context-ai__history-question {

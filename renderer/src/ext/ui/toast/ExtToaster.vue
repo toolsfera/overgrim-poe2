@@ -24,14 +24,14 @@
           :label="t('undo.button')"
           @click="undo(toast)"
         />
-        <button
-          type="button"
-          class="ext-toast__close"
-          :aria-label="t('toast.close')"
+        <ExtButton
+          small
+          icon-only
+          variant="ghost"
+          icon="close"
+          :label="t('toast.close')"
           @click="dismissToast(toast.id)"
-        >
-          <ExtIcon name="close" />
-        </button>
+        />
         <span
           v-if="toast.undo"
           class="ext-toast__time"
@@ -151,19 +151,6 @@ const ICONS: Record<ToastSeverity, IconName> = {
   color: var(--ext-muted);
   font-size: 0.8125rem;
   line-height: 1.125rem;
-}
-.ext-toast__close {
-  display: grid;
-  place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: var(--ext-radius);
-  color: var(--ext-muted);
-  font-size: 0.75rem;
-}
-.ext-toast__close:hover {
-  background: var(--ext-panel-raised);
-  color: var(--ext-ink);
 }
 
 /* Entra deslizando da direita, sai sumindo. */

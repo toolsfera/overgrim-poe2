@@ -45,7 +45,7 @@ const show = computed(() => {
   height: 0.5rem;
   margin-left: 0.375rem;
   border-radius: 9999px;
-  background: #fb923c; /* orange-400 */
+  background: var(--ext-verdict-caution);
   vertical-align: middle;
   align-self: center; /* dentro de rótulos flex (ui-checkbox) */
   cursor: help;

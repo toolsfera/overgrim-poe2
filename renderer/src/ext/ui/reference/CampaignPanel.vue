@@ -495,7 +495,7 @@ export default defineComponent({
 }
 .ext-camp__stat {
   margin-left: var(--ext-space-2);
-  color: #8888ff;
+  color: var(--ext-rarity-magic);
 }
 .ext-camp__stat + .ext-camp__stat::before {
   content: ", ";
@@ -504,7 +504,7 @@ export default defineComponent({
 .ext-camp__option {
   flex-basis: 100%;
   padding-left: var(--ext-space-3);
-  color: #8888ff;
+  color: var(--ext-rarity-magic);
 }
 .ext-camp__en {
   margin-left: var(--ext-space-1);

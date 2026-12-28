@@ -191,7 +191,7 @@ function openBaseMods() {
   line-height: 1.35;
 }
 .ext-tiers__label :deep(.ext-mod-val) {
-  color: #f6dfae;
+  color: color-mix(in srgb, var(--ext-gold) 55%, var(--ext-ink));
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }

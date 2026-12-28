@@ -62,17 +62,14 @@
           :label="t(results ? 'next_upgrade.again' : 'next_upgrade.search')"
           @click="search"
         />
-        <a
+        <ExtButton
           v-if="tradeUrl"
+          small
           :href="tradeUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="ext-link"
-          :title="t('next_upgrade.open_site_hint')"
-        >
-          {{ t("next_upgrade.open_site") }}
-          <ExtIcon name="external" />
-        </a>
+          icon="external"
+          :hint="t('next_upgrade.open_site_hint')"
+          :label="t('next_upgrade.open_site')"
+        />
       </div>
       <p v-if="!league" class="ext-next-upgrade__muted">
         {{ t("upgrade.no_league") }}
@@ -481,12 +478,6 @@ function rowOf(result: PricingResult): ResultRow {
   align-items: center;
   justify-content: space-between;
   gap: var(--ext-space-2);
-}
-.ext-next-upgrade__actions .ext-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--ext-space-1);
-  font-size: 0.8125rem;
 }
 /* O Ctrl+D não rola: a lista rola sozinha para não empurrar os filtros para fora. */
 .ext-next-upgrade__list {

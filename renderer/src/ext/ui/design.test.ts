@@ -168,4 +168,27 @@ describe("padrão visual", () => {
       rows: "linhas",
     });
   });
+
+  it("botão usa ExtButton, não classe ext-button na mão", () => {
+    expect(
+      offenders(
+        (code) => /class="[^"]*\bext-button\b/.test(code),
+        ["./components/ExtButton.vue"],
+      ),
+    ).toEqual([]);
+  });
+
+  it("estilo do addon não usa @apply do Tailwind", () => {
+    expect(offenders((code) => /@apply\b/.test(code))).toEqual([]);
+  });
+
+  it("não usa token inexistente nem cor fixa antiga de botão/mod", () => {
+    expect(
+      offenders((code) =>
+        /--ext-accent\b|#(?:e2b768|f6dfae|8888ff|fb923c)\b|rgb\(226 183 104/i.test(
+          code,
+        ),
+      ),
+    ).toEqual([]);
+  });
 });

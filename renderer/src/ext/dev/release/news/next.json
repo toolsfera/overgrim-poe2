@@ -63,6 +63,11 @@
       "type": "changed",
       "pt": "Botão Ir ao refúgio padronizado na skin ativa, ações alinhadas nas buscas e aviso compacto no modal de compra.",
       "en": "Standardized Go to hideout button to follow the active skin, aligned trade actions, and compacted the dialog toggle."
+    },
+    {
+      "type": "changed",
+      "pt": "Padronização visual: diálogos, botões de ícone e cores de mods agora seguem a skin ativa, com testes de padrão.",
+      "en": "UI standardization: dialogs, icon buttons and mod value colors now follow the active skin, guarded by design tests."
     }
   ]
 }

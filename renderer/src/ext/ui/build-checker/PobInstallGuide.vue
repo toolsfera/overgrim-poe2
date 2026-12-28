@@ -7,15 +7,12 @@
       </li>
     </ol>
     <div>
-      <a
-        class="ext-button ext-button--primary"
+      <ExtButton
+        variant="primary"
         :href="POB_DOWNLOAD"
-        target="_blank"
-        rel="noopener"
-      >
-        <ExtIcon name="external" />
-        {{ t("build_checker.pob_install.download") }}
-      </a>
+        icon="external"
+        :label="t('build_checker.pob_install.download')"
+      />
       <ExtButton
         icon="refresh"
         :loading="looking"
@@ -31,7 +28,7 @@
 
 <script setup lang="ts">
 import { ref } from "vue";
-import { ExtButton, ExtIcon } from "../components";
+import { ExtButton } from "../components";
 import { useExtI18n } from "../i18n";
 import { POB_DOWNLOAD, pobStatus, refreshPobStatus } from "./pob-app-store";
 

@@ -316,7 +316,7 @@ function onMinimap(field: "size" | "color" | "shape", e: Event) {
 }
 .lf-visual__preset:hover,
 .lf-visual__preset:focus-visible {
-  outline: 2px solid var(--ext-accent, #fff);
+  outline: 2px solid var(--ext-gold);
   outline-offset: 1px;
 }
 .lf-visual__color {

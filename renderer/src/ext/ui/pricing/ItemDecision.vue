@@ -19,21 +19,19 @@
     />
     <ItemImpact :item="item" class="ext-decision__gain" />
     <CompactToggle class="ext-decision__toggle" />
-    <button
-      type="button"
+    <ExtButton
+      icon-only
+      variant="ghost"
+      icon="close"
       class="ext-decision__close"
-      :title="t('toast.close')"
-      :aria-label="t('toast.close')"
+      :label="t('toast.close')"
       @click="emit('close')"
-    >
-      <ExtIcon name="close" />
-    </button>
+    />
   </header>
 </template>
 
 <script setup lang="ts">
-import ExtBadge from "../components/ExtBadge.vue";
-import ExtIcon from "../components/ExtIcon.vue";
+import { ExtBadge, ExtButton } from "../components";
 import { computed } from "vue";
 import type { ParsedItem } from "@/parser";
 import { itemDecision } from "../../core/pricing/item-decision";
@@ -185,18 +183,5 @@ const full = computed(() => [action.value, why.value].join(": "));
 }
 [data-compact="true"] > .ext-decision__gain {
   --gain-align: start;
-}
-.ext-decision__close {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: var(--ext-radius);
-  color: var(--ext-muted);
-}
-.ext-decision__close:hover {
-  background: var(--ext-panel-raised);
-  color: var(--ext-ink);
 }
 </style>

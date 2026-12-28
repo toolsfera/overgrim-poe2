@@ -109,7 +109,7 @@ const { t } = useExtI18n();
 }
 /* Mods que o item checado tem: fundo aceso e contorno, além do ✓. */
 .ext-mods-row--item > summary {
-  background: rgb(226 183 104 / 0.1);
+  background: var(--ext-hover);
   box-shadow: inset 0 0 0 1px var(--ext-gold);
 }
 .ext-mods-row__rank {
@@ -173,7 +173,7 @@ const { t } = useExtI18n();
 }
 /* Valores do mod mais claros e quentes que o texto, para bater o olho no quanto dá. */
 .ext-mods-row :deep(.ext-mod-val) {
-  color: #f6dfae;
+  color: color-mix(in srgb, var(--ext-gold) 55%, var(--ext-ink));
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }

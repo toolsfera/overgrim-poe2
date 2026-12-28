@@ -110,20 +110,18 @@
           </li>
         </ul>
       </section>
-      <button
+      <ExtButton
         v-if="compact && relevant.hidden"
-        type="button"
-        class="ext-button ext-button--sm ext-quality__more"
+        small
+        class="ext-quality__more"
         :aria-expanded="showAll"
-        @click="showAll = !showAll"
-      >
-        {{
+        :label="
           showAll
-            ? t("compact.fewer_mods")
-            : t("compact.more_mods", { n: relevant.hidden }, relevant.hidden)
-        }}
-        <ExtIcon name="chevron-down" class="ext-chevron" />
-      </button>
+            ? t('compact.fewer_mods')
+            : t('compact.more_mods', { n: relevant.hidden }, relevant.hidden)
+        "
+        @click="showAll = !showAll"
+      />
       <p v-if="build && !rows.length" class="ext-quality__muted">
         {{ t("quality.no_mods") }}
       </p>
@@ -236,7 +234,7 @@
 </template>
 
 <script setup lang="ts">
-import ExtIcon from "../components/ExtIcon.vue";
+import { ExtButton, ExtIcon } from "../components";
 import { computed, onMounted, shallowRef, watch } from "vue";
 import { ItemRarity, type ParsedItem } from "@/parser";
 import { AppConfig } from "@/web/Config";
