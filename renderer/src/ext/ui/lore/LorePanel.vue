@@ -66,6 +66,7 @@
                 :class="{ 'ext-lore__card--here': c.here }"
               >
                 <LorePortrait
+                  :id="c.id"
                   class="ext-lore__portrait"
                   :name="c.shown"
                   :act="c.act"
