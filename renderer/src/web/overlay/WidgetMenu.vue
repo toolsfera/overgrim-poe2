@@ -4,19 +4,32 @@
     edit-mode="inline"
     :hideable="false"
     :removable="false"
-    move-handles="corners"
+    :move-handles="v3Topbar ? 'none' : 'corners'"
     v-slot="{ isEditing }"
   >
     <!-- [ext] Menu no visual do addon: widgets por categoria e catálogo para adicionar. -->
     <ExtFrame>
-      <div class="ext-theme ext-menu">
+      <div
+        class="ext-theme ext-menu"
+        :class="{
+          'ext-menu--v3': v3Topbar,
+          'ext-menu--compact': v3Topbar && !layoutSpec.showMenuLabels,
+        }"
+      >
         <div class="ext-menu__bar">
-          <MenuBrand :vertical="multiline" />
+          <MenuBrand
+            :vertical="!v3Topbar && multiline"
+            :compact="v3Topbar && layoutSpec.tier === 'notebook'"
+          />
           <div ref="groupList" class="ext-menu__groups">
             <ExtWell
               v-for="group in widgetGroups"
               :key="group.category"
-              :title="t(`ext.widget_menu.categories.${group.category}`)"
+              :title="
+                v3Topbar && !layoutSpec.showMenuLabels
+                  ? ''
+                  : t(`ext.widget_menu.categories.${group.category}`)
+              "
               :data-tour="group.category"
             >
               <div class="ext-menu__icons">
@@ -96,8 +109,28 @@
               @click="adding = !adding"
             />
           </div>
+          <div v-if="v3Topbar" class="ext-menu__v3-end">
+            <ExtButton
+              v-if="showStepChip"
+              small
+              :variant="stepChipOpen ? 'primary' : 'default'"
+              :label="t('ext.side_panel.step_chip', [stepCount])"
+              @click="stepChipOpen = !stepChipOpen"
+            />
+            <MenuExtras
+              :vertical="false"
+              :show-label="layoutSpec.showMenuLabels"
+            />
+            <ExtSlot
+              button
+              :image="settingsArt"
+              icon="settings"
+              :label="t('ext.decisor.settings')"
+              @click="openSettings"
+            />
+          </div>
           <!-- [ext] atalhos do addon numa coluna só deles, fora da fila de janelas -->
-          <MenuExtras :vertical="multiline" />
+          <MenuExtras v-else :vertical="multiline" />
         </div>
         <!-- [ext] O campo de colar item do EE2 saiu: o preço abre pelo atalho. -->
       </div>
@@ -130,10 +163,19 @@ import {
   PropType,
   computed,
   inject,
+  onBeforeUnmount,
   onMounted,
   ref,
   watch,
 } from "vue";
+import { getAddonSettings } from "@/ext/adapters/ee2-config/addon-settings"; // [ext]
+import { overlayLayoutFor } from "@/ext/core/layout/overlay-layout"; // [ext]
+import {
+  currentStep,
+  stepReady,
+} from "@/ext/ui/build-checker/stage-step-store"; // [ext]
+import { isDockableType } from "@/ext/ui/dock/dock-store"; // [ext]
+import { stepChipOpen } from "@/ext/ui/dock/side-store"; // [ext]
 import { useOpenWidget } from "@/ext/ui/composables/use-open-widget"; // [ext]
 import { useDialog } from "@/ext/ui/composables/use-dialog"; // [ext]
 import { useLeaveOverlay } from "@/ext/ui/composables/use-leave-overlay"; // [ext]
@@ -163,7 +205,7 @@ import { widgetCategory } from "@/ext/ui/dock/widget-categories"; // [ext]
 import PinnedPicker from "@/ext/ui/hud/PinnedPicker.vue"; // [ext]
 import { isPinKind, isPinned, pinWidget } from "@/ext/ui/hud/pinned-widgets"; // [ext]
 import WidgetCatalog from "@/ext/ui/dock/WidgetCatalog.vue"; // [ext]
-import { ExtFrame, ExtSlot, ExtWell } from "@/ext/ui/components"; // [ext]
+import { ExtButton, ExtFrame, ExtSlot, ExtWell } from "@/ext/ui/components"; // [ext]
 
 /** [ext] Folga entre o que abre e a borda da tela. */
 const POP_GAP_PX = 16;
@@ -197,6 +239,7 @@ export default defineComponent({
     UiToggle,
     WidgetCatalog,
     PinnedPicker,
+    ExtButton,
     ExtFrame,
     ExtSlot,
     ExtWell,
@@ -211,11 +254,28 @@ export default defineComponent({
     const wm = inject<WidgetManager>("wm")!;
     const { t } = useI18nNs("widget_menu");
 
+    const v3Topbar = computed(() => getAddonSettings(AppConfig()).layout.dock);
+    const screen = ref({
+      width: window.innerWidth,
+      height: window.innerHeight,
+    });
+    const onResize = () => {
+      screen.value = { width: window.innerWidth, height: window.innerHeight };
+    };
+    const layoutSpec = computed(() => overlayLayoutFor(screen.value));
+    const showStepChip = computed(
+      () =>
+        v3Topbar.value && stepReady.value && !layoutSpec.value.showStepInline,
+    );
+    const stepCount = computed(() => currentStep.value?.changes?.length ?? 0);
+    const settingsArt = computed(() => widgetImage("settings"));
+
     const widgets = computed(() => {
       return wm.widgets.value
         .filter(
           (widget) =>
             !widget.wmFlags.includes("menu::skip") &&
+            (!v3Topbar.value || isDockableType(widget.wmType)) &&
             (props.config.alwaysShow ||
               widget.wmWants === "hide" ||
               isPinKind(widget)), // [ext] os fixos ficam sempre no menu,
@@ -315,7 +375,11 @@ export default defineComponent({
       },
       { flush: "sync" },
     );
-    onMounted(placePop);
+    onMounted(() => {
+      window.addEventListener("resize", onResize);
+      placePop();
+    });
+    onBeforeUnmount(() => window.removeEventListener("resize", onResize));
     function closePop() {
       adding.value = false;
       pinning.value = false;
@@ -339,6 +403,16 @@ export default defineComponent({
 
     return {
       t,
+      v3Topbar,
+      layoutSpec,
+      showStepChip,
+      stepChipOpen,
+      stepCount,
+      settingsArt,
+      openSettings() {
+        const settings = wm.widgets.value.find((w) => w.wmType === "settings");
+        if (settings) wm.show(settings.wmId);
+      },
       groupList,
       multiline,
       widgets,
@@ -407,6 +481,32 @@ export default defineComponent({
   border: var(--ext-frame);
   border-radius: var(--ext-radius);
   background: var(--ext-panel-surface);
+}
+.ext-menu--v3 {
+  max-width: calc(100vw - 2 * var(--ext-edge, 0px));
+  width: fit-content;
+}
+.ext-menu--v3 .ext-menu__bar {
+  align-items: center;
+  padding: var(--ext-space-2) var(--ext-space-3);
+}
+.ext-menu--v3 .ext-menu__groups {
+  flex: 0 1 auto;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+.ext-menu--v3 .ext-menu__add {
+  align-self: center;
+  margin-bottom: 0;
+}
+.ext-menu--compact .ext-menu__bar {
+  padding: var(--ext-space-1) var(--ext-space-2);
+}
+.ext-menu__v3-end {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ext-space-2);
 }
 .ext-menu__groups {
   display: flex;
@@ -494,6 +594,19 @@ export default defineComponent({
 </style>
 
 <style>
+/* [ext] No modo V3, o menu fica preso no topo à esquerda com largura natural (sem faixa vazia). */
+#overlay-window [data-wm-type="menu"]:has(.ext-menu--v3) {
+  top: var(--ext-edge, 0px) !important;
+  left: var(--ext-edge, 0px) !important;
+  right: auto !important;
+  transform: none !important;
+  max-width: calc(100vw - 2 * var(--ext-edge, 0px)) !important;
+  width: fit-content !important;
+}
+#overlay-window [data-wm-type="menu"]:has(.ext-menu--v3) > .ext-frame {
+  width: fit-content;
+  max-width: 100%;
+}
 /* [ext] Com o catálogo aberto, tudo menos o menu escurece, e nada sai do lugar. */
 .ext-menu-shade {
   position: absolute;

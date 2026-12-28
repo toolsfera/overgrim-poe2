@@ -2,7 +2,10 @@
   <div
     id="overlay-window"
     class="relative isolate h-full w-full overflow-hidden"
-    :style="{ '--game-panel': poePanelWidth.toFixed(4) + 'px' }"
+    :style="{
+      '--game-panel': poePanelWidth.toFixed(4) + 'px',
+      '--ext-edge': `${edgePadding()}px`,
+    }"
   >
     <!-- <div style="border: 4px solid red; top: 0; left: 0; height: 100%; width: 100%; position: absolute;"></div> -->
     <!-- [ext] z-index: abaixo do que fica por trás das janelas (BEHIND) -->
@@ -22,6 +25,8 @@
     <!-- [ext] com as configurações abertas o painel some (v-show guarda o estado das abas) -->
     <div v-show="!arranging">
       <ext-dock v-if="!settingsWindow" />
+      <ext-side-panel v-if="!settingsWindow" />
+      <ext-decisor-bar v-if="!settingsWindow" />
     </div>
     <!-- [ext] avisos curtos no canto direito ("Configurações salvas") -->
     <ext-toaster />
@@ -103,6 +108,8 @@ import DevWidget from "./DevWidget.vue";
 // [ext] escuta o atalho da busca geral do addon
 import ExtOverlayHooks from "@/ext/ui/lookup/ExtOverlayHooks";
 import ExtDock from "@/ext/ui/dock/ExtDock.vue";
+import ExtSidePanel from "@/ext/ui/dock/ExtSidePanel.vue"; // [ext]
+import ExtDecisorBar from "@/ext/ui/dock/ExtDecisorBar.vue"; // [ext]
 import { overlayOpenedByHotkey } from "@/ext/ui/dock/dock-store"; // [ext]
 import BuildStepCard from "@/ext/ui/build-checker/BuildStepCard.vue"; // [ext]
 import { stepPushed } from "@/ext/ui/build-checker/stage-step-store"; // [ext]
@@ -112,6 +119,7 @@ import { xpEditing } from "@/ext/ui/leveling/xp-edit-store"; // [ext]
 import ExtToaster from "@/ext/ui/toast/ExtToaster.vue";
 import { toasts } from "@/ext/ui/toast/toast-store"; // [ext]
 import { isHiddenInGame } from "@/ext/ui/hud/game-widgets"; // [ext]
+import { edgePadding } from "@/ext/adapters/ee2-config/addon-settings"; // [ext]
 import HudSwitch from "@/ext/ui/hud/HudSwitch.vue"; // [ext]
 import FirstSteps from "@/ext/ui/welcome/FirstSteps.vue"; // [ext]
 import {
@@ -131,6 +139,8 @@ export default defineComponent({
     DevWidget,
     ExtOverlayHooks,
     ExtDock,
+    ExtSidePanel, // [ext]
+    ExtDecisorBar, // [ext]
     ExtToaster,
     BuildStepCard,
     HudSwitch,
@@ -144,6 +154,7 @@ export default defineComponent({
     const { handleLine } = useClientLog();
 
     const active = shallowRef(!Host.isElectron);
+    if (!Host.isElectron) overlayOpenedByHotkey.value = true; // [ext] prévia no navegador mostra o overlay completo
     const gameFocused = shallowRef(false);
     const hideUI = shallowRef(false);
     const showEditingNotification = shallowRef(false);
@@ -507,6 +518,7 @@ export default defineComponent({
 
     return {
       t,
+      edgePadding,
       poePanelWidth,
       overlayBackground,
       widgets: computed(() => AppConfig().widgets),

@@ -5,6 +5,11 @@
   },
   "changes": [
     {
+      "type": "added",
+      "pt": "Novo layout V3 do overlay: menu horizontal no topo, coluna lateral dedicada e barra O Decisor no rodapé com atalhos de HUD.",
+      "en": "New V3 overlay layout: horizontal top menu, dedicated side column, and The Decider footer bar with HUD shortcuts."
+    },
+    {
       "type": "fixed",
       "pt": "Troque o formato da faixa de XP na aba Experiência ou no canto do widget.",
       "en": "Switch the XP bar format in Experience settings or in the widget header."

@@ -19,6 +19,7 @@ All notable changes to Overgrim. The base app changes are in the [Exiled Exchang
 - UI standardization: migrated `UnsavedDialog` off Tailwind `@apply` to skin tokens and `<ExtButton>`, converted raw icon/button elements in `PobInstallGuide`, `ItemQuality`, `CompactToggle`, `ItemDecision`, `ExtToaster`, `WidgetMapSession`, `GuideUpgradeSearch`, and `ContextualAi` to `<ExtButton>`, replaced hardcoded colors (`UnsavedDot`, `ModGroupRow`, `ModTiers`, `CampaignPanel`, `VisualEditor`) with skin tokens, and added guardrails in `design.test.ts`.
 - Startup and updates: added `Start with Windows` and `Update the app automatically` switches in Addon settings, both off by default (`autoUpdate` disables automatic checks/downloads/install-on-quit until enabled; manual check remains available).
 - Layout: pinned in-game HUD widgets (such as Gem swaps, XP strip, or pinned Notes) are now excluded from the window magnet / Organize windows obstacles and sit dimmed behind the overlay when it is open.
+- Overlay V3: comfortable 4-zone layout with horizontal top menu bar (labels and build-step row on 1080p+, compact single line on 1680 and notebooks), dedicated side column for companion widgets, and The Decider footer bar with grouped miniatures and HUD shortcuts.
 
 ## 0.1.1
 

@@ -101,6 +101,7 @@ import {
   UNDOCKED_FLAG,
   stripBox,
 } from "./dock-store";
+import { decisorHeight, sideColumnWidth } from "./side-store";
 import { MENU_SELECTOR, XP_SELECTOR } from "./beside-menu";
 import DockTabs from "./DockTabs.vue";
 import { WIDGET_TYPE_ICONS, widgetImage } from "./widget-icons";
@@ -303,25 +304,43 @@ const pos = computed(() => dragPos.value ?? layout.value.dockPos);
 const screen = ref({ width: window.innerWidth, height: window.innerHeight });
 const readScreen = () =>
   (screen.value = { width: window.innerWidth, height: window.innerHeight });
-/** Preso e sem largura escolhida: toda a largura que as janelas soltas deixam. */
+/** Preso e sem largura escolhida: toda a largura que as janelas soltas e a coluna lateral deixam. */
 const space = computed(() =>
   layout.value.dockFill && !pos.value && dragWidth.value == null
-    ? dockSpace({
-        side: layout.value.dockSide,
-        screen: {
-          width: screen.value.width - 2 * edgePadding(),
-          height: screen.value.height - 2 * edgePadding(),
-        },
-        minWidth: (tabWidth.value / 100) * screen.value.width,
-        menuBottom: Math.max(0, menuBottom.value - edgePadding()),
-        ...looseLayout.value,
-      })
+    ? (() => {
+        const innerW = screen.value.width - 2 * edgePadding();
+        const sideReserve = sideColumnWidth.value
+          ? sideColumnWidth.value + 8
+          : 0;
+        const availW = Math.max(240, innerW - sideReserve);
+        const raw = dockSpace({
+          side: layout.value.dockSide,
+          screen: {
+            width: availW,
+            height: screen.value.height - 2 * edgePadding(),
+          },
+          minWidth: Math.min(
+            (tabWidth.value / 100) * screen.value.width,
+            availW,
+          ),
+          menuBottom: Math.max(0, menuBottom.value - edgePadding()),
+          ...(sideReserve ? { windows: [], band: 0 } : looseLayout.value),
+        });
+        return {
+          ...raw,
+          left:
+            layout.value.dockSide === "right"
+              ? raw.left + sideReserve
+              : raw.left,
+        };
+      })()
     : null,
 );
 
 const dockStyle = computed(() => {
   const style: Record<string, string> = { width: `${width.value}vw` };
   const edge = edgePadding();
+  const bottomEdge = edge + (decisorHeight.value ? decisorHeight.value + 6 : 0);
   if (space.value) {
     style.width = `${space.value.width}px`;
     style.left = `${space.value.left + edge}px`;
@@ -332,7 +351,7 @@ const dockStyle = computed(() => {
     // Nem fica por baixo do menu, onde a barra de arrastar sumiria.
     const top = `max(min(${pos.value.y}vh, ${100 - DOCK_HEIGHT}vh), ${menuBottom.value ? Math.ceil(menuBottom.value) + 6 : 0}px)`;
     style.top = top;
-    style.height = `min(${DOCK_HEIGHT}vh, calc(100vh - ${top} - 0.5rem))`;
+    style.height = `min(${DOCK_HEIGHT}vh, calc(100vh - ${top} - ${bottomEdge}px))`;
   } else {
     const top = space.value
       ? space.value.top + edge
@@ -340,7 +359,7 @@ const dockStyle = computed(() => {
         ? menuBottom.value + 6
         : edge;
     style.top = `${Math.ceil(top)}px`;
-    style.bottom = `${edge}px`;
+    style.bottom = `${bottomEdge}px`;
   }
   return style;
 });
@@ -440,6 +459,8 @@ watch(
     edgePadding(),
     visible.value,
     stripBox.value,
+    decisorHeight.value,
+    sideColumnWidth.value,
     (
       wm.widgets.value.find((w) => w.wmType === "menu") as
         WidgetMenu | undefined

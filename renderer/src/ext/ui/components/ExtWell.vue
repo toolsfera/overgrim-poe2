@@ -1,8 +1,11 @@
 <template>
   <component :is="tag" class="ext-well">
-    <component :is="tag === 'section' ? 'h3' : 'span'" class="ext-caption">{{
-      title
-    }}</component>
+    <component
+      :is="tag === 'section' ? 'h3' : 'span'"
+      v-if="title"
+      class="ext-caption"
+      >{{ title }}</component
+    >
     <slot />
   </component>
 </template>

@@ -3,7 +3,10 @@
     v-if="visible"
     ref="root"
     class="ext-theme ext-hud"
-    :style="{ left: `${left}px`, bottom: `${edgePadding()}px` }"
+    :style="{
+      left: `${left}px`,
+      bottom: `${edgePadding() + (movingHud && decisorHeight ? decisorHeight + 8 : 0)}px`,
+    }"
   >
     <ExtSlot
       button
@@ -48,12 +51,17 @@ import {
   watch,
 } from "vue";
 import type { Anchor, Widget, WidgetManager } from "@/web/overlay/interfaces";
-import { edgePadding } from "../../adapters/ee2-config/addon-settings";
+import { AppConfig } from "@/web/Config";
+import {
+  edgePadding,
+  getAddonSettings,
+} from "../../adapters/ee2-config/addon-settings";
 import { skinIconUrl } from "../../core/skins/skins";
 import { ExtButton, ExtSlot } from "../components";
 import { useDialog } from "../composables/use-dialog";
 import { useLeaveOverlay } from "../composables/use-leave-overlay";
 import { overlayOpenedByHotkey } from "../dock/dock-store";
+import { decisorHeight } from "../dock/side-store";
 import { useExtI18n } from "../i18n";
 import { xpEditing } from "../leveling/xp-edit-store";
 import { activeSkinId } from "../theme/use-skin";
@@ -81,7 +89,10 @@ const visible = computed(
     !xpEditing.value &&
     !wm.widgets.value.some(
       (w) => w.wmZorder === "exclusive" && w.wmWants === "show",
-    ),
+    ) &&
+    (!getAddonSettings(AppConfig()).layout.dock ||
+      onlyFixed.value ||
+      movingHud.value),
 );
 const anyFixed = computed(() => wm.widgets.value.some(staysInGame));
 

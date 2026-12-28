@@ -1,10 +1,13 @@
 <template>
   <!-- Quem é o app: o ícone, igual em todas as skins, o nome e a versão dos dados do jogo. -->
-  <div class="ext-brand" :class="{ 'ext-brand--tall': vertical }">
+  <div
+    class="ext-brand"
+    :class="{ 'ext-brand--tall': vertical, 'ext-brand--compact': compact }"
+  >
     <img class="ext-brand__logo" src="/images/ext/app-icon.webp" alt="" />
     <div>
       <strong class="ext-brand__name">{{ APP_NAME }}</strong>
-      <span>Path of Exile 2</span>
+      <span v-if="!compact">Path of Exile 2</span>
       <span v-if="vertical">Overlay by Toolsfera</span>
     </div>
     <div v-if="vertical && data" class="ext-brand__data">
@@ -55,7 +58,7 @@ import { selectedBuild } from "../build-checker/selected-build";
 import { useOpenWidget } from "../composables/use-open-widget";
 import { useExtI18n } from "../i18n";
 
-defineProps<{ vertical?: boolean }>();
+defineProps<{ vertical?: boolean; compact?: boolean }>();
 const { t } = useExtI18n();
 const data = computed(() => gameData.value?.using.game);
 /** Os dados trocaram desde a última vez: o link chama atenção até a pessoa abrir. */
@@ -92,6 +95,17 @@ const followed = computed(() => {
 .ext-brand--tall {
   flex-direction: column;
   text-align: center;
+}
+.ext-brand--compact {
+  width: auto;
+  gap: var(--ext-space-1);
+}
+.ext-brand--compact .ext-brand__logo {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+.ext-brand--compact .ext-brand__name {
+  font-size: 1rem;
 }
 .ext-brand__logo {
   width: 2.75rem;

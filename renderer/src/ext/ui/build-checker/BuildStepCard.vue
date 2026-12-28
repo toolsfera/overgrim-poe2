@@ -2,6 +2,7 @@
   <aside
     v-if="stepReady"
     v-show="visible"
+    ref="aside"
     class="ext-theme ext-appear ext-step"
     :style="stripStyle"
     role="status"
@@ -127,12 +128,15 @@ import {
   h,
   inject,
   onBeforeUnmount,
+  onMounted,
   ref,
   watch,
   watchEffect,
 } from "vue";
 import { AppConfig } from "@/web/Config";
 import type { WidgetManager } from "@/web/overlay/interfaces";
+import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
+import { overlayLayoutFor } from "../../core/layout/overlay-layout";
 import {
   englishGemName,
   gemIcon,
@@ -144,7 +148,10 @@ import { pobApp } from "../../adapters/host/build-files-client";
 import { SNOOZE_HOURS } from "../../core/build-plan/stage-notice";
 import type { StepChange } from "../../core/build-plan/stage-step";
 import { ExtButton, ExtFrame, ExtIcon } from "../components";
+import { useDialog } from "../composables/use-dialog";
+import { useLeaveOverlay } from "../composables/use-leave-overlay";
 import { overlayOpenedByHotkey, stripBox } from "../dock/dock-store";
+import { stepChipOpen } from "../dock/side-store";
 import { useMenuStrip } from "../dock/use-menu-strip";
 import { useExtI18n } from "../i18n";
 import RespecNodes from "./RespecNodes.vue";
@@ -189,15 +196,53 @@ watch([busy, open], ([isBusy, isOpen]) => {
   if (isBusy || isOpen) stepPushed.value = false;
   if (isOpen) checkSnooze();
 });
-const visible = computed(
-  () =>
-    stepReady.value &&
-    !busy.value &&
-    (stepPushed.value || (open.value && !stepSnoozed.value)),
+const v3Active = computed(() => getAddonSettings(AppConfig()).layout.dock);
+const screenSize = ref({
+  width: window.innerWidth,
+  height: window.innerHeight,
+});
+const onResize = () => {
+  screenSize.value = { width: window.innerWidth, height: window.innerHeight };
+};
+onMounted(() => window.addEventListener("resize", onResize));
+const layoutSpec = computed(() => overlayLayoutFor(screenSize.value));
+useLeaveOverlay(() => (stepChipOpen.value = false));
+useDialog(
+  () => stepChipOpen.value,
+  () => (stepChipOpen.value = false),
 );
+const visible = computed(() => {
+  if (!stepReady.value || busy.value) return false;
+  if (stepPushed.value) return true;
+  if (!open.value || stepSnoozed.value) return false;
+  if (v3Active.value && !layoutSpec.value.showStepInline) {
+    return stepChipOpen.value;
+  }
+  return true;
+});
 const overlayKey = computed(() => AppConfig().overlayKey);
 /** A faixa ao lado do menu do overlay, da altura dele. */
 const strip = useMenuStrip(visible);
+const aside = ref<HTMLElement | null>(null);
+const measuredHeight = ref(0);
+const heightObserver = new ResizeObserver(() => {
+  if (aside.value && visible.value) {
+    measuredHeight.value = Math.ceil(
+      aside.value.getBoundingClientRect().height,
+    );
+  }
+});
+watch(
+  [aside, visible],
+  ([el, isVis]) => {
+    heightObserver.disconnect();
+    if (el && isVis) {
+      heightObserver.observe(el);
+      measuredHeight.value = Math.ceil(el.getBoundingClientRect().height);
+    }
+  },
+  { flush: "post" },
+);
 const stripStyle = computed(() => {
   const { left, top, width, height } = strip.value;
   return {
@@ -210,10 +255,19 @@ const stripStyle = computed(() => {
 watchEffect(() => {
   const { left, top, width, height } = strip.value;
   stripBox.value = visible.value
-    ? { left, right: left + width, top, bottom: top + height }
+    ? {
+        left,
+        right: left + width,
+        top,
+        bottom: top + Math.max(height, measuredHeight.value),
+      }
     : null;
 });
-onBeforeUnmount(() => (stripBox.value = null));
+onBeforeUnmount(() => {
+  window.removeEventListener("resize", onResize);
+  heightObserver.disconnect();
+  stripBox.value = null;
+});
 const range = computed(() => ({
   min: currentStep.value?.min ?? 0,
   max: currentStep.value?.max ?? 0,

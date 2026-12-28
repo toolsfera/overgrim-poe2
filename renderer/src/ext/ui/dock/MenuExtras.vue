@@ -2,7 +2,7 @@
   <ExtWell
     class="ext-extras"
     :class="{ 'ext-extras--vertical': vertical }"
-    :title="t('widget_menu.shortcuts')"
+    :title="showLabel ? t('widget_menu.shortcuts') : ''"
   >
     <div class="ext-extras__slots">
       <ExtSlot
@@ -55,10 +55,14 @@ import SupportDialog from "../support/SupportDialog.vue";
 import { startTour } from "../tour/tour-store";
 
 /** No fim do menu, do tamanho dos outros grupos: arrumar as janelas, o tour, falar com a gente e o apoio. */
-defineProps<{
-  /** O menu tem mais de uma linha: os atalhos viram uma coluna da altura dele. */
-  vertical: boolean;
-}>();
+withDefaults(
+  defineProps<{
+    /** O menu tem mais de uma linha: os atalhos viram uma coluna da altura dele. */
+    vertical: boolean;
+    showLabel?: boolean;
+  }>(),
+  { showLabel: true },
+);
 const { t } = useExtI18n();
 
 const supporting = ref(false);

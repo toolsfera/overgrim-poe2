@@ -7,6 +7,14 @@
       </div>
     </Teleport>
   </div>
+  <!-- [ext] Widget de apoio com o modo V3 ligado: o conteúdo vai para a coluna lateral. -->
+  <div v-else-if="sided">
+    <Teleport :to="sidePanel ?? 'body'" :disabled="!sidePanel">
+      <div v-show="activeSideId === config.wmId" class="ext-sided">
+        <slot :isEditing="sideEditingId === config.wmId" :isMoving="false" />
+      </div>
+    </Teleport>
+  </div>
   <div v-else @mousedown="handleMouseDown">
     <div
       ref="widgetEl"
@@ -194,6 +202,16 @@ import {
   overlayOpenedByHotkey,
   redockWidget,
 } from "@/ext/ui/dock/dock-store"; // [ext]
+import {
+  activeSideId,
+  canReside,
+  isWidgetSided,
+  resideWidget,
+  sideEditingId,
+  sideMeta,
+  sidePanel,
+} from "@/ext/ui/dock/side-store"; // [ext]
+import { watch } from "vue"; // [ext]
 
 import {
   BEHIND,
@@ -270,13 +288,52 @@ export default defineComponent({
   setup(props) {
     const wm = inject<WidgetManager>("wm")!;
 
-    // [ext] Painel com abas: a moldura e as opções flutuantes não aparecem lá dentro.
+    // [ext] Painel com abas ou coluna lateral: a moldura e as opções flutuantes não aparecem lá dentro.
     const docked = computed(() => isWidgetDocked(props.config));
-    provide(DOCKED_KEY, docked);
-    const redockable = computed(() => canRedock(props.config));
+    const sided = computed(() => isWidgetSided(props.config));
+    const inPanel = computed(() => docked.value || sided.value);
+    provide(DOCKED_KEY, inPanel);
+    const redockable = computed(
+      () => canRedock(props.config) || canReside(props.config),
+    );
+    watch(
+      () => [sided.value, props.config.wmId, props.editMode, props.removable],
+      ([isSided]) => {
+        if (!isSided) return;
+        const prev = sideMeta.value[props.config.wmId];
+        if (
+          prev &&
+          prev.editMode === props.editMode &&
+          prev.removable === props.removable
+        ) {
+          return;
+        }
+        sideMeta.value = {
+          ...sideMeta.value,
+          [props.config.wmId]: {
+            editMode: props.editMode,
+            removable: props.removable,
+          },
+        };
+      },
+      { immediate: true },
+    );
+    onUnmounted(() => {
+      if (props.config.wmId in sideMeta.value) {
+        const next = Object.fromEntries(
+          Object.entries(sideMeta.value).filter(
+            ([id]) => Number(id) !== props.config.wmId,
+          ),
+        );
+        sideMeta.value = next;
+      }
+      if (sideEditingId.value === props.config.wmId) {
+        sideEditingId.value = null;
+      }
+    });
     // [ext] abriu por cima de outra janela: vai para o vão livre mais perto
     const widgetEl = ref<HTMLElement | null>(null);
-    const magnet = useWindowMagnet(() => props.config, widgetEl, docked);
+    const magnet = useWindowMagnet(() => props.config, widgetEl, inPanel);
     // [ext] arrasta pela borda ou, no modo de mover, por qualquer ponto
     const movable = computed(() => props.moveHandles !== "none");
     const {
@@ -437,7 +494,7 @@ export default defineComponent({
     const actionCount = computed(
       () =>
         [
-          canRedock(props.config),
+          redockable.value,
           props.hideable,
           canEdit.value,
           props.moveHandles !== "none",
@@ -502,7 +559,10 @@ export default defineComponent({
     const hintLabel = computed(() => {
       const key = hint.value;
       if (!key) return null;
-      if (key === "redock") return t("ext.dock.redock");
+      if (key === "redock")
+        return t(
+          canReside(props.config) ? "ext.side_panel.redock" : "ext.dock.redock",
+        );
       const on =
         (key === "edit" && isEditing.value) ||
         (key === "delete" && isRemoving.value);
@@ -513,9 +573,17 @@ export default defineComponent({
       t,
       magnet,
       docked,
+      sided,
+      sidePanel,
+      activeSideId,
+      sideEditingId,
       redockable,
       redock() {
-        redockWidget(wm.setFlag, props.config.wmId);
+        if (canReside(props.config)) {
+          resideWidget(wm.setFlag, props.config.wmId);
+        } else {
+          redockWidget(wm.setFlag, props.config.wmId);
+        }
       },
       dockPanel,
       activeDockId,
