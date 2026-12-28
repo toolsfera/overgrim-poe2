@@ -74,6 +74,20 @@ O botão principal tem a altura do nível 2, com 1rem dos lados e letra de 1rem.
   defesas longe do alvo, barra âmbar no resto a trocar, e o que está bom recua com `--ext-dim`. "Buscar no
   mercado" é um botão comum, na linha do título.
 
+## Tamanhos de tela
+
+O overlay cobre do 4K ao notebook. A escala vertical já sai de `renderer/src/ext/core/layout/screen-scale.ts` (`ROOMY_HEIGHT = 850`, `MIN_SCALE = 0.85`), que encolhe letras e controles abaixo de `850px` de altura. As faixas abaixo orientam a largura das colunas e o colapso de barras em CSS px (já considerando o DPI do Windows):
+
+| Faixa | Física | Windows (DPI) | CSS px útil | Regra de layout |
+| --- | --- | --- | --- | --- |
+| 4K | 3840×2160 | 150%–200% (ou 100%) | 2560×1440 / 1920×1080 (ou 3840×2160) | Folga ampla. Limitar `max-width` da coluna direita (~`440–480px`) e dos grupos do rodapé para nada esticar pela tela inteira. |
+| Quad HD | 2560×1440 | 100%–125% | 2560×1440 / 2048×1152 | Modo confortável completo: topo, painel principal, coluna direita e rodapé com respiro. |
+| Full HD | 1920×1080 | 100% | 1920×1080 | Referência principal de desenho e capturas. Comporta as 4 zonas (topo em 1 ou 2 linhas, painel à esquerda, coluna direita ~`420–440px`, barra inferior). |
+| 1680 | 1680×1080 / 1680×1050 | 100% | 1680×1080 / 1680×1050 | 240 px mais estreito que Full HD. Topo compacto em 1 linha (esconde rótulos secundários se faltar largura) e coluna direita em ~`380–400px` para preservar o painel principal (~`1240px`). |
+| Notebooks | 1920×1080 (@125% / @150%) e HD | 100%–150% | 1536×864, 1366×768, 1280×720 | `scaleFor(height)` reduz até `0.85` abaixo de `850px` de altura. Topo e rodapé sempre em 1 linha compacta (etapa da build vira chip único, sem 2ª faixa fixa). Em largura `<= 1400px`, coluna direita estreita (~`340–360px`) ou alternável sobre o painel quando uma tabela larga (Bases, Augments, Mercado) estiver aberta; grupos do rodapé em pílulas compactas (ícone + título, sem subtítulo). |
+
+Toda tela nova ou rearranjo de overlay deve ser revisado ao menos em `1920×1080`, `1680×1080` e um viewport de notebook (`1366×768` ou `1536×864`).
+
 ## Regras
 
 - Melhorar o desenho **nunca tira informação**: comparações, motivos e alternativas ficam. O usuário
