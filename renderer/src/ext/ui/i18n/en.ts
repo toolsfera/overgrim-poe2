@@ -1144,6 +1144,8 @@ export const en = {
       log: "Reading the game",
       windows: "Windows",
       open_item: "Open the item on a site",
+      item_hotkeys_note:
+        "These fields set keyboard shortcuts used in game while hovering over an item. Click a field and press a key combination; press Backspace to clear.",
       find_item: "Find in stash",
       open_coe: "Open the base on Craft of Exile",
       open_filterblade: "Open on FilterBlade",

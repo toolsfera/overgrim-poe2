@@ -1,5 +1,6 @@
 <template>
   <div class="ext-theme ext-settings">
+    <ExtNote :text="t('ext.settings.page.item_hotkeys_note')" />
     <ExtSection :title="t('ext.settings.page.open_item')">
       <div class="ext-settings__row">
         <label
@@ -71,7 +72,7 @@ import { configProp, configModelValue, findWidget } from "../settings/utils.js";
 import type { ItemCheckWidget } from "./widget.js";
 import { isFieldDirty } from "@/ext/ui/settings/unsaved/unsaved-store"; // [ext]
 
-import { ExtSection, ExtSelect } from "@/ext/ui/components"; // [ext]
+import { ExtNote, ExtSection, ExtSelect } from "@/ext/ui/components"; // [ext]
 import HotkeyInput from "../settings/HotkeyInput.vue";
 
 const props = defineProps(configProp());

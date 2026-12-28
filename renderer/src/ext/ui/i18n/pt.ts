@@ -1147,6 +1147,8 @@ export const pt: ExtMessages = {
       log: "Leitura do jogo",
       windows: "Janelas",
       open_item: "Abrir o item num site",
+      item_hotkeys_note:
+        "Estes campos definem atalhos de teclado usados no jogo com o mouse sobre um item. Clique num campo e pressione a combinação desejada; Backspace limpa o atalho.",
       find_item: "Achar no baú",
       open_coe: "Abrir a base no Craft of Exile",
       open_filterblade: "Abrir no FilterBlade",
