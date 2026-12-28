@@ -134,17 +134,15 @@
                 :token="row.hideoutToken"
                 class="ext-next-upgrade__buy"
               />
-              <a
+              <ExtButton
                 v-else-if="row.buyUrl"
+                small
                 :href="row.buyUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="ext-link ext-next-upgrade__buy"
-                :title="t('next_upgrade.buy_title')"
-              >
-                {{ t("next_upgrade.buy") }}
-                <ExtIcon name="external" />
-              </a>
+                icon="external"
+                class="ext-next-upgrade__buy"
+                :hint="t('next_upgrade.buy_title')"
+                :label="t('next_upgrade.buy')"
+              />
             </p>
           </li>
         </ol>
@@ -503,6 +501,7 @@ function rowOf(result: PricingResult): ResultRow {
 .ext-next-upgrade__meta {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--ext-space-1) var(--ext-space-3);
   margin: 0;
   color: var(--ext-muted);
@@ -556,9 +555,5 @@ function rowOf(result: PricingResult): ResultRow {
 }
 .ext-next-upgrade__buy {
   margin-inline-start: auto;
-}
-.ext-next-upgrade__buy i {
-  margin-inline-start: 0.375rem;
-  font-size: 0.85em;
 }
 </style>

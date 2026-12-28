@@ -15,6 +15,8 @@ All notable changes to Overgrim. The base app changes are in the
 - Item recognition: fixed 14 previously nameless unique items (including Horns of Brynden / Chifres de Brynden) across all 10 languages so they are no longer reported as unknown items.
 - Lore progress: ignore other players' level-ups in towns/hideouts so they no longer reset the active character or lock Acts 2–6, keep the furthest campaign area on replay, fall back to character level when the log has no campaign area yet, and ensure `apt-data/csv-data/client-log.ndjson` is created and awaited before writing.
 - Guide comparison: show explicit units (`%`, `%/s`, `/s`, `+N`) on values and deltas, and clean stat labels without raw `#` placeholders in Portuguese and English.
+- Lore portraits: added the 9 approved silhouette cards (`512×768` WebP) as local fallback when a character has no wiki portrait or fails to load.
+- Hideout travel button: converted `HideoutTravelButton` to `<ExtButton>` inheriting the active skin (no hardcoded colors), unified the fallback buy action in Guide Upgrade search, and made the toggle hint in Trade dialog compact once enabled.
 
 ## 0.1.1
 

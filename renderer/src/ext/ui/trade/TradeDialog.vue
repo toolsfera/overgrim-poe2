@@ -30,10 +30,12 @@
         </header>
 
         <div class="ext-trade__travel">
-          <ExtSwitch v-model="travelOn">{{
-            t("trade_dialog.travel")
-          }}</ExtSwitch>
-          <span>{{ t("trade_dialog.travel_hint") }}</span>
+          <ExtSwitch
+            v-model="travelOn"
+            :title="t('trade_dialog.travel_hint')"
+            >{{ t("trade_dialog.travel") }}</ExtSwitch
+          >
+          <span v-if="!travelOn">{{ t("trade_dialog.travel_hint") }}</span>
         </div>
 
         <GuideUpgradeSearch

@@ -53,6 +53,16 @@
       "type": "changed",
       "pt": "Comparação com o guia mostra unidades (%, /s, +N) e rótulos naturais sem o # cru.",
       "en": "Guide comparison now shows explicit units (%, /s, +N) and clean stat labels without raw # placeholders."
+    },
+    {
+      "type": "added",
+      "pt": "História exibe os 9 cards de silhueta aprovados como reserva quando falta o retrato da wiki.",
+      "en": "Lore displays the 9 approved silhouette cards as fallback when a wiki portrait is missing."
+    },
+    {
+      "type": "changed",
+      "pt": "Botão Ir ao refúgio padronizado na skin ativa, ações alinhadas nas buscas e aviso compacto no modal de compra.",
+      "en": "Standardized Go to hideout button to follow the active skin, aligned trade actions, and compacted the dialog toggle."
     }
   ]
 }
