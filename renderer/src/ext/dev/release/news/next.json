@@ -73,6 +73,11 @@
       "type": "added",
       "pt": "Opções para abrir com o Windows e ativar atualização automática nas configurações (ambas vêm desligadas).",
       "en": "Added settings switches to start with Windows and enable automatic updates (both off by default)."
+    },
+    {
+      "type": "fixed",
+      "pt": "Organizar janelas agora ignora os widgets fixos do jogo, que ficam esmaecidos atrás do overlay sem quebrar o encaixe.",
+      "en": "Organize windows now ignores pinned in-game HUD widgets, which dim behind the overlay without breaking window layout."
     }
   ]
 }

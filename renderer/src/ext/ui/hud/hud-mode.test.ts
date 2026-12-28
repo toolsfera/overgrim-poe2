@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { hudLeft, isOffGame, OFF_GAME_FLAG, staysInGame } from "./hud-mode";
+import {
+  hudLeft,
+  isHudLayer,
+  isOffGame,
+  OFF_GAME_FLAG,
+  shouldDimHudWidget,
+  staysInGame,
+} from "./hud-mode";
 
 const widget = {
   wmWants: "show" as const,
@@ -57,5 +64,46 @@ describe("lugar do botão de trocar o HUD", () => {
 
   it("com a linha cheia, volta para o canto", () => {
     expect(hudLeft(own, screen, 0, [box(0, 990)])).toBe(0);
+  });
+});
+
+describe("separação em 2 níveis (HUD vs overlay)", () => {
+  it("marca apenas widgets fixos do jogo como camada HUD", () => {
+    expect(isHudLayer({ ...widget, wmType: "ext-gem-steps" })).toBe(true);
+    expect(isHudLayer({ ...widget, wmType: "experience-tracker" })).toBe(true);
+    expect(isHudLayer({ ...widget, wmType: "notepad" })).toBe(true);
+
+    expect(isHudLayer({ ...widget, wmType: "menu" })).toBe(false);
+    expect(
+      isHudLayer({
+        ...widget,
+        wmType: "notepad",
+        wmFlags: ["invisible-on-blur"],
+      }),
+    ).toBe(false);
+    expect(
+      isHudLayer({ ...widget, wmType: "ext-gem-steps", wmWants: "hide" }),
+    ).toBe(false);
+    expect(
+      isHudLayer({ ...widget, wmType: "price-check", wmZorder: "exclusive" }),
+    ).toBe(false);
+  });
+
+  it("esmaece o HUD só com o overlay aberto fora dos modos de ajuste", () => {
+    const base = {
+      isHud: true,
+      overlayOpen: true,
+      onlyFixed: false,
+      movingHud: false,
+      dragging: false,
+      editing: false,
+    };
+    expect(shouldDimHudWidget(base)).toBe(true);
+    expect(shouldDimHudWidget({ ...base, isHud: false })).toBe(false);
+    expect(shouldDimHudWidget({ ...base, overlayOpen: false })).toBe(false);
+    expect(shouldDimHudWidget({ ...base, onlyFixed: true })).toBe(false);
+    expect(shouldDimHudWidget({ ...base, movingHud: true })).toBe(false);
+    expect(shouldDimHudWidget({ ...base, dragging: true })).toBe(false);
+    expect(shouldDimHudWidget({ ...base, editing: true })).toBe(false);
   });
 });

@@ -12,9 +12,14 @@
       ref="widgetEl"
       data-wm-widget
       :data-wm-type="config.wmType"
+      :data-ext-hud="hudLayer ? '' : undefined"
       :class="[
         $style.widget,
-        { 'opacity-75': dragging, [$style.off]: offGame },
+        {
+          'opacity-75': dragging,
+          [$style.off]: offGame,
+          [$style.hudDimmed]: hudDimmed,
+        },
       ]"
       :data-ext-fit="
         magnet.spot.value ? (magnet.spot.value.fill ? 'fill' : '') : undefined
@@ -186,14 +191,18 @@ import {
   dockPanel,
   DOCKED_KEY,
   isWidgetDocked,
+  overlayOpenedByHotkey,
   redockWidget,
 } from "@/ext/ui/dock/dock-store"; // [ext]
 
 import {
+  BEHIND,
+  isHudLayer,
   isOffGame,
   movingHud,
   OFF_GAME_FLAG,
   onlyFixed,
+  shouldDimHudWidget,
   staysInGame,
 } from "@/ext/ui/hud/hud-mode"; // [ext]
 import { useWidgetDrag } from "@/ext/ui/layout/widget-drag"; // [ext]
@@ -294,6 +303,20 @@ export default defineComponent({
     });
     onUnmounted(() => sizeObserver.disconnect());
 
+    const isEditing = ref(false);
+    // [ext] Camada fixa do jogo: fica atrás e esmaecida enquanto o overlay está aberto.
+    const hudLayer = computed(() => isHudLayer(props.config));
+    const hudDimmed = computed(() =>
+      shouldDimHudWidget({
+        isHud: hudLayer.value,
+        overlayOpen: overlayOpenedByHotkey.value,
+        onlyFixed: onlyFixed.value,
+        movingHud: movingHud.value,
+        dragging: dragging.value,
+        editing: isEditing.value,
+      }),
+    );
+
     const widgetPosition = computed(() => {
       const { anchor, wmZorder, wmType } = props.config;
       // [ext] respiro até a borda do monitor; o que fica sobre o jogo não sai do lugar
@@ -382,7 +405,11 @@ export default defineComponent({
         "max-width": within(max.w),
         "max-height": within(max.h),
         "transform": translate,
-        "z-index": typeof wmZorder === "number" ? wmZorder : undefined,
+        "z-index": hudDimmed.value
+          ? BEHIND
+          : typeof wmZorder === "number"
+            ? wmZorder
+            : undefined,
       };
     });
 
@@ -456,7 +483,6 @@ export default defineComponent({
       () => (movingHud.value || onlyFixed.value) && staysInGame(props.config),
     );
 
-    const isEditing = ref(false);
     const { startRemoveTimer, cancelRemoveTimer, isRemoving } = useRemovable(
       () => {
         wm.remove(props.config.wmId);
@@ -495,6 +521,8 @@ export default defineComponent({
       activeDockId,
       movable,
       movingHud,
+      hudLayer,
+      hudDimmed,
       offGame,
       eyeShown,
       toggleInGame() {
@@ -789,6 +817,17 @@ export default defineComponent({
 /* Escondido no jogo: apagado, menos o olho que o traz de volta. */
 .off > :first-child {
   opacity: 0.3;
+}
+
+/* [ext] Camada fixa do jogo atrás do overlay: esmaecida, sem disputar foco com as janelas. */
+.hudDimmed {
+  opacity: 0.22;
+  transition: opacity 150ms ease;
+
+  &:hover,
+  &:focus-within {
+    opacity: 0.92;
+  }
 }
 
 .eye {

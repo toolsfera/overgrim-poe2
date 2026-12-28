@@ -204,6 +204,8 @@ function readScreen() {
       observer.observe(el);
     }
     if (IGNORED.has(el.dataset.wmType ?? "")) continue;
+    // [ext] Camada fixa do jogo (HUD) não ocupa vaga nem quebra o Organizar janelas do overlay.
+    if (el.hasAttribute("data-ext-hud")) continue;
     if (ordered.some((w) => w.el === el)) continue;
     const rect = el.getBoundingClientRect();
     if (!rect.width || !rect.height) continue;
