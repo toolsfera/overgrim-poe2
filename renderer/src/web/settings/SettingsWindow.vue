@@ -570,8 +570,6 @@ function flatJoin<T, J>(arr: T[][], joinEl: () => J) {
   max-height: 38rem;
   overflow: hidden;
   @apply bg-gray-800;
-  /* [ext] a mesma moldura das janelas do addon */
-  border: 1px solid var(--ext-bronze);
 
   &:global {
     animation-name: slideInDown;
