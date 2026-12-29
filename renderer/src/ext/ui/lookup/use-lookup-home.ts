@@ -21,9 +21,10 @@ export function useLookupHome(rows: Readonly<Ref<LookupRow[]>>) {
     keys.flatMap((key) => byKey.value.get(key) ?? []);
 
   const recentKeys = useToolStorage<string[]>("lookup-recent", []);
-  const recent = computed(() =>
-    pick(Array.isArray(recentKeys.value) ? recentKeys.value : []),
-  );
+  /** O arquivo do perfil pode ter vindo estragado ou de outra versão. */
+  const savedKeys = (): string[] =>
+    Array.isArray(recentKeys.value) ? recentKeys.value : [];
+  const recent = computed(() => pick(savedKeys()));
   const fromBuild = computed(() => {
     const build = selectedBuild.value;
     if (!build) return [];
@@ -53,7 +54,7 @@ export function useLookupHome(rows: Readonly<Ref<LookupRow[]>>) {
     const key = `${row.kind}:${row.id}`;
     recentKeys.value = [
       key,
-      ...(recentKeys.value ?? []).filter((other) => other !== key),
+      ...savedKeys().filter((other) => other !== key),
     ].slice(0, MAX_RECENT);
   }
 
