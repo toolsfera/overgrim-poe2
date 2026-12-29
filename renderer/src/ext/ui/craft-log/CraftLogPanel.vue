@@ -3,7 +3,7 @@
     class="ext-theme ext-craftlog"
     :class="{ 'ext-craftlog--embedded': embedded }"
   >
-    <ColumnTitle v-if="embedded" id="craft" inset>
+    <ColumnTitle v-if="embedded" id="craft">
       <ExtTabs
         v-if="steps.length > 1"
         :model-value="pinned === null ? view : null"

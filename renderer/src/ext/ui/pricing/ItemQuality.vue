@@ -1055,6 +1055,7 @@ function reasonNote(reason: Exclude<FitReason, { kind: "priority" }>): Note {
   --gain-align: start;
 }
 .ext-quality--embedded {
+  gap: var(--ext-space-3);
   padding: 0;
   background: none;
 }
@@ -1084,12 +1085,15 @@ function reasonNote(reason: Exclude<FitReason, { kind: "priority" }>): Note {
 .ext-quality__group {
   display: flex;
   flex-direction: column;
-  gap: var(--ext-space-2);
+  gap: var(--ext-space-3);
+  padding: var(--ext-pad-part);
+  border-radius: var(--ext-radius);
+  background: var(--ext-surface);
 }
 .ext-quality__details-body {
   display: flex;
   flex-direction: column;
-  gap: var(--ext-space-2);
+  gap: var(--ext-space-3);
 }
 
 .ext-quality__group-title {
@@ -1098,7 +1102,7 @@ function reasonNote(reason: Exclude<FitReason, { kind: "priority" }>): Note {
   gap: var(--ext-space-2);
   margin: 0;
   color: var(--ext-muted);
-  font: 0.875rem var(--ext-font-display);
+  font: var(--ext-text-lg) var(--ext-font-display);
 }
 [data-group="useful"] .ext-quality__group-title,
 [data-group="useful"] .ext-quality__mark,
@@ -1111,7 +1115,7 @@ function reasonNote(reason: Exclude<FitReason, { kind: "priority" }>): Note {
 .ext-quality__list {
   display: flex;
   flex-direction: column;
-  gap: var(--ext-space-2);
+  gap: var(--ext-space-3);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1119,10 +1123,9 @@ function reasonNote(reason: Exclude<FitReason, { kind: "priority" }>): Note {
 .ext-quality__row {
   display: flex;
   align-items: baseline;
-  gap: var(--ext-space-2);
-  padding: 0.125rem 0;
-  font-size: 0.875rem;
-  line-height: 1.35;
+  gap: var(--ext-space-3);
+  font-size: 0.9375rem;
+  line-height: 1.4;
 }
 [data-group="maybe"] :is(.ext-quality__group-title, .ext-quality__mark) {
   color: var(--ext-verdict-caution);
@@ -1166,7 +1169,7 @@ function reasonNote(reason: Exclude<FitReason, { kind: "priority" }>): Note {
 }
 /* Sem tier conhecido, guarda o lugar da nota: os números do guia ficam em coluna. */
 .ext-quality__rank:last-child {
-  margin-right: calc(5.5rem + var(--ext-space-2));
+  margin-right: calc(5.5rem + var(--ext-space-3));
 }
 .ext-quality__more {
   align-self: start;
@@ -1224,8 +1227,9 @@ function reasonNote(reason: Exclude<FitReason, { kind: "priority" }>): Note {
   overflow-x: auto;
 }
 .ext-quality__detail {
-  padding: var(--ext-space-2);
-  background: var(--ext-panel-raised);
+  padding: var(--ext-pad-part);
+  border-radius: var(--ext-radius);
+  background: var(--ext-surface);
 }
 .ext-quality__detail-control {
   display: inline-flex;

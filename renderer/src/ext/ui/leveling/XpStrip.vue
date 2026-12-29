@@ -110,9 +110,9 @@ const cells = computed(() => xpRuler(props.level, props.area));
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
-  gap: var(--ext-space-2) var(--ext-space-3);
-  min-width: 21rem;
-  padding: var(--ext-space-2) var(--ext-space-3);
+  gap: var(--ext-space-2) var(--ext-space-4);
+  min-width: 22rem;
+  padding: var(--ext-space-3) var(--ext-space-4);
   border: var(--ext-frame);
   border-radius: var(--ext-radius);
   background: var(--ext-panel-surface);
@@ -129,13 +129,13 @@ const cells = computed(() => xpRuler(props.level, props.area));
   --tone: var(--ext-verdict-skip);
 }
 .ext-xp__art {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 3rem;
+  height: 3rem;
 }
 .ext-xp__main {
   display: flex;
   flex-direction: column;
-  gap: var(--ext-space-1);
+  gap: var(--ext-space-2);
   min-width: 0;
 }
 .ext-xp__row {
@@ -146,12 +146,12 @@ const cells = computed(() => xpRuler(props.level, props.area));
 .ext-xp__value {
   color: var(--tone);
   font-family: var(--ext-font-display);
-  font-size: 1.375rem;
+  font-size: 1.625rem;
   line-height: 1;
 }
 .ext-xp__headline {
   color: var(--ext-ink);
-  font-size: var(--ext-text-sm);
+  font-size: var(--ext-text-md);
 }
 .ext-xp__ruler {
   display: flex;
@@ -161,7 +161,7 @@ const cells = computed(() => xpRuler(props.level, props.area));
 }
 .ext-xp__cell {
   flex: 1;
-  height: 0.375rem;
+  height: 0.5rem;
   background: var(--ext-line);
 }
 .ext-xp__cell[data-good] {
@@ -174,14 +174,14 @@ const cells = computed(() => xpRuler(props.level, props.area));
 }
 .ext-xp__facts {
   align-items: center;
-  gap: var(--ext-space-3);
+  gap: var(--ext-space-4);
   color: var(--ext-muted);
   font-size: var(--ext-text-sm);
 }
 .ext-xp__level {
   display: inline-flex;
   align-items: center;
-  gap: var(--ext-space-1);
+  gap: var(--ext-space-2);
   min-height: var(--ext-control-sm);
 }
 .ext-xp__level strong {

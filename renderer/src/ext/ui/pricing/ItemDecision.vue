@@ -4,6 +4,7 @@
     :data-tone="decision?.tone"
     :data-compact="compact"
   >
+    <img v-if="image" :src="image" class="ext-decision__art" alt="" />
     <ItemTitle v-if="item.rarity" :item="item" class="ext-decision__item" />
     <h3 v-else class="ext-decision__name">{{ item.info.name }}</h3>
     <p v-if="decision" class="ext-decision__text" role="status" :title="full">
@@ -47,7 +48,8 @@
 <script setup lang="ts">
 import { ExtBadge, ExtButton, ExtIcon } from "../components";
 import { computed } from "vue";
-import type { ParsedItem } from "@/parser";
+import { ItemRarity, type ParsedItem } from "@/parser";
+import { itemIcon, uniqueIcon } from "../../adapters/ee2-data/crafting-text";
 import { itemDecision } from "../../core/pricing/item-decision";
 import { selectedBuild } from "../build-checker/selected-build";
 import { staleGameData } from "../game-data/game-data-store";
@@ -59,7 +61,7 @@ import ItemTitle from "./ItemTitle.vue";
 import { useJointView } from "./joint-view";
 
 /** O item e o que fazer com ele, por cima das telas abertas juntas. */
-defineProps<{
+const props = defineProps<{
   item: ParsedItem;
   /** Janela estreita: o nome em cima, a resposta embaixo. */
   compact?: boolean;
@@ -67,6 +69,12 @@ defineProps<{
 const emit = defineEmits<{ (e: "close"): void }>();
 const { t } = useExtI18n();
 const joint = useJointView();
+const image = computed(() => {
+  const { info, rarity } = props.item;
+  return rarity === ItemRarity.Unique
+    ? uniqueIcon(info.refName)
+    : itemIcon(info.refName);
+});
 
 const decision = computed(() =>
   itemDecision({
@@ -119,13 +127,17 @@ const explain = computed(() => joint?.answer.value?.explain);
   --tone: var(--ext-verdict-caution);
   display: flex;
   align-items: center;
-  gap: var(--ext-space-4);
+  gap: var(--ext-space-3) var(--ext-space-4);
+  box-sizing: border-box;
+  /* Quem dá a largura da janela são as colunas, e não a frase da resposta. */
+  width: 0;
+  min-width: 100%;
   height: 100%;
-  padding: 0 var(--ext-space-3);
+  padding: 0 var(--ext-space-4);
   background: linear-gradient(
     90deg,
-    color-mix(in srgb, var(--tone) 16%, var(--ext-bg)) 0%,
-    var(--ext-bg) 58%
+    color-mix(in srgb, var(--tone) 20%, var(--ext-bg)) 0%,
+    var(--ext-bg) 70%
   );
   color: var(--ext-ink);
   font-family: var(--ext-font-body);
@@ -135,6 +147,12 @@ const explain = computed(() => joint?.answer.value?.explain);
 }
 .ext-decision[data-tone="no"] {
   --tone: var(--ext-verdict-skip);
+}
+.ext-decision__art {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  object-fit: contain;
 }
 .ext-decision__item.ext-item-title {
   flex: 0 1 auto;
@@ -153,7 +171,9 @@ const explain = computed(() => joint?.answer.value?.explain);
   display: flex;
   flex: 1;
   flex-direction: column;
+  gap: var(--ext-space-1);
   min-width: 0;
+  margin-inline-start: var(--ext-space-3);
   line-height: 1.3;
 }
 .ext-decision__action {
@@ -161,7 +181,7 @@ const explain = computed(() => joint?.answer.value?.explain);
   align-items: center;
   gap: 0.4rem;
   color: var(--tone);
-  font: 1.5rem/1.15 var(--ext-font-display);
+  font: 1.75rem/1.15 var(--ext-font-display);
   letter-spacing: 0.03em;
 }
 .ext-decision__ico {
@@ -201,15 +221,14 @@ const explain = computed(() => joint?.answer.value?.explain);
 }
 .ext-decision[data-compact="true"] {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  gap: var(--ext-space-2) 0;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: var(--ext-space-3);
   height: auto;
-  padding: var(--ext-space-2) var(--ext-space-2) var(--ext-space-3)
-    var(--ext-space-4);
+  padding: var(--ext-space-4);
 }
 [data-compact="true"] > .ext-decision__item.ext-item-title,
 [data-compact="true"] > .ext-decision__name {
-  grid-area: 1 / 1;
+  grid-area: 1 / 2;
   max-width: none;
 }
 .ext-decision__name {
@@ -217,10 +236,10 @@ const explain = computed(() => joint?.answer.value?.explain);
   font: 1rem var(--ext-font-display);
 }
 [data-compact="true"] > .ext-decision__toggle {
-  grid-area: 1 / 2;
+  grid-area: 1 / 3;
 }
 [data-compact="true"] > .ext-decision__close {
-  grid-area: 1 / 3;
+  grid-area: 1 / 4;
 }
 [data-compact="true"] > :is(.ext-decision__text, .ext-decision__gain) {
   grid-column: 1 / -1;

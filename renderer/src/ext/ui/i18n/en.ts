@@ -728,7 +728,7 @@ export const en = {
         missed_before: "Rewards from earlier acts not marked: {0}.",
         auto: "Marked from the game log: {0}.",
         open_guide: "Open the campaign guide",
-        foot: "Mark what you already took. When the game writes the bonus to the log, the addon marks it on its own. Marks are saved per character.",
+        foot: "Tick what you already have. What shows up in the game log ticks itself. Kept per character.",
       },
     },
     bases: {

@@ -31,10 +31,9 @@ const { options, templateId, pickTemplate } = useModGuide(() => undefined);
 .ext-template {
   display: grid;
   gap: var(--ext-space-2);
-  padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-line);
+  padding: var(--ext-pad-part);
   border-radius: var(--ext-radius);
-  background: var(--ext-well);
+  background: var(--ext-surface);
 }
 .ext-template__pick {
   display: flex;
@@ -44,6 +43,8 @@ const { options, templateId, pickTemplate } = useModGuide(() => undefined);
   gap: var(--ext-space-2) var(--ext-space-3);
 }
 .ext-template b {
+  color: var(--ext-gold);
+  font-weight: normal;
   font: 1.125rem/1.3 var(--ext-font-display);
 }
 .ext-template p {

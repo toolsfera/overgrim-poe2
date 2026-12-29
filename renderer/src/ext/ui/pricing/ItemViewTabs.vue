@@ -25,7 +25,7 @@ const { t } = useExtI18n();
 
 <style scoped>
 .ext-view-tabs {
-  padding: var(--ext-space-2);
-  background: var(--ext-panel);
+  padding: var(--ext-space-3) var(--ext-space-4) 0;
+  background: var(--ext-panel-surface);
 }
 </style>

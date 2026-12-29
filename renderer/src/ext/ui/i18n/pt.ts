@@ -729,7 +729,7 @@ export const pt: ExtMessages = {
         missed_before: "Recompensas de atos anteriores sem marcar: {0}.",
         auto: "Marcada pelo log do jogo: {0}.",
         open_guide: "Abrir o guia da campanha",
-        foot: "Marque o que já pegou. Quando o jogo escreve o bônus no log, o addon marca sozinho. As marcas ficam guardadas por personagem.",
+        foot: "Marque o que já pegou. O que sai no log do jogo se marca sozinho. Fica guardado por personagem.",
       },
     },
     bases: {

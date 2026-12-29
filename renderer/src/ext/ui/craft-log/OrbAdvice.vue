@@ -72,8 +72,12 @@ const tone = computed(() => (advice.value ? TONE[advice.value] : "warn"));
 .ext-orb {
   --tone: var(--ext-verdict-run);
   display: grid;
-  gap: var(--ext-space-1);
+  gap: var(--ext-space-2);
+  padding: var(--ext-pad-part);
+  border-radius: var(--ext-radius);
+  background: var(--ext-surface);
   font-size: var(--ext-text-md);
+  line-height: 1.5;
 }
 .ext-orb[data-tone="warn"] {
   --tone: var(--ext-verdict-caution);
@@ -83,7 +87,7 @@ const tone = computed(() => (advice.value ? TONE[advice.value] : "warn"));
 }
 .ext-orb h4 {
   color: var(--tone);
-  font: 1rem var(--ext-font-display);
+  font: var(--ext-text-lg) var(--ext-font-display);
 }
 .ext-orb h4 i {
   margin-inline-end: var(--ext-space-2);

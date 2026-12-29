@@ -6,8 +6,6 @@
     <!-- Fixa o item e abre a Oficina com ele escolhido; já fixado, só abre. -->
     <ExtButton
       v-if="candidate"
-      small
-      variant="ghost"
       class="ext-item-tools__pin"
       :data-pinned="pinned"
       :hint="t(pinned ? 'upgrade.pinned' : 'upgrade.pin')"
@@ -19,8 +17,6 @@
     <!-- Busca no trade, dentro do overlay, do próximo item para este lugar. -->
     <ExtButton
       v-if="candidate"
-      small
-      variant="ghost"
       class="ext-item-tools__pin"
       :data-pinned="showUpgrade"
       :aria-expanded="showUpgrade"
@@ -32,8 +28,6 @@
     <!-- Simulador de runas, Soul Cores ou catalisadores (só quando a peça aceita). -->
     <ExtButton
       v-if="canEditSockets"
-      small
-      variant="ghost"
       class="ext-item-tools__pin"
       :data-pinned="showSockets"
       :aria-expanded="showSockets"

@@ -3,6 +3,7 @@
     v-if="noUniqueSelection"
     class="layout-column ext-theme ext-price min-h-0"
     :data-compact="compact"
+    :data-beside="joint?.sideBySide.value || undefined"
   >
     <!-- [ext] Cabeçalho da avaliação com a mesma arte da qualidade do item. -->
     <header
@@ -164,7 +165,7 @@ import GemGuide from "@/ext/ui/pricing/GemGuide.vue";
 import CompactPrice from "@/ext/ui/pricing/CompactPrice.vue";
 import ChargedItemReview from "@/ext/ui/pricing/ChargedItemReview.vue";
 import { usePricingMessages } from "@/ext/ui/pricing/pricing-messages";
-import { useJointView } from "@/ext/ui/pricing/joint-view";
+import { publishTo, useJointView } from "@/ext/ui/pricing/joint-view";
 import { isDisposal } from "@/ext/core/pricing/item-decision";
 import { isChargedItem } from "@/ext/adapters/ee2-item/charged-item";
 import { getAddonSettings } from "@/ext/adapters/ee2-config/addon-settings";
@@ -250,6 +251,7 @@ export default defineComponent({
         !doSearch.value &&
         isDisposal(joint.destination.value?.kind),
     );
+    publishTo("searchHidden", () => searchHidden.value);
     const tradeAPI = ref<"trade" | "bulk">("bulk");
 
     // TradeListing.vue OR TradeBulk.vue
@@ -543,17 +545,22 @@ export default defineComponent({
 .ext-price {
   background: var(--ext-panel-surface);
   gap: var(--ext-space-3);
-  padding: var(--ext-space-3);
+  padding: var(--ext-space-4);
   overflow-y: auto;
   overflow-x: hidden;
 }
 .ext-price:not([data-compact="true"]) {
   padding-bottom: 2.5rem;
 }
+/* Ao lado da build, o recuo é o da coluna. */
+.ext-price[data-beside="true"]:not([data-compact="true"]) {
+  padding: 0 var(--ext-space-1) 0 0;
+  background: none;
+}
 .ext-price .ext-price__head {
   --ext-banner: var(--ext-banner-item-quality);
-  margin: calc(-1 * var(--ext-space-3)) calc(-1 * var(--ext-space-3)) 0;
-  padding-inline: var(--ext-space-3);
+  margin: calc(-1 * var(--ext-space-4)) calc(-1 * var(--ext-space-4)) 0;
+  padding-inline: var(--ext-space-4);
 }
 .ext-price__title.ext-item-title {
   margin: 0;

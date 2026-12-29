@@ -3,7 +3,7 @@
     <MapCheck v-if="isWaystone(item) && maps" :item="item" :config="maps" />
     <template v-else>
       <section class="ext-side__cell ext-side__cell--build">
-        <ColumnTitle id="build" inset>
+        <ColumnTitle id="build">
           <div v-if="selectedBuild" class="ext-side__utility">
             <PobActions
               small
@@ -30,8 +30,9 @@
         <ItemQuality v-else :item="item" embedded :open-compare="!hasSteps" />
       </section>
       <section
-        class="ext-side__cell ext-side__cell--craft"
-        :class="{ 'ext-side__cell--half': hasSteps }"
+        v-if="!craftBelowPrice"
+        class="ext-side__cell"
+        :class="{ 'ext-side__cell--first': hasSteps }"
       >
         <CraftLogPanel embedded />
       </section>
@@ -59,6 +60,7 @@ import {
 import CraftLogPanel from "../craft-log/CraftLogPanel.vue";
 import ChargedItemReview from "./ChargedItemReview.vue";
 import ColumnTitle from "./ColumnTitle.vue";
+import { useJointView } from "./joint-view";
 import ItemQuality from "./ItemQuality.vue";
 import { isWaystone } from "./use-item-views";
 
@@ -78,7 +80,11 @@ const maps = computed(
         ItemCheckWidget | undefined
     )?.maps,
 );
-/** Sem passos ainda, só cabe o conselho do orbe: o quadro fica pequeno. */
+const joint = useJointView();
+const craftBelowPrice = computed(
+  () => !!joint?.sideBySide.value && !!joint.searchHidden.value,
+);
+/** Com passos, a pessoa está no meio do craft. */
 const hasSteps = computed(
   () =>
     (craftHistory.value.find((h) => h.id === openCraftId.value)?.steps.length ??
@@ -87,36 +93,28 @@ const hasSteps = computed(
 </script>
 
 <style scoped>
+/* Uma rolagem só para a coluna inteira. */
 .ext-side {
   display: flex;
   flex-direction: column;
-  gap: var(--ext-space-3);
-  height: 100%;
-  padding: var(--ext-space-2);
-  background: var(--ext-bg);
+  gap: var(--ext-space-5);
+  box-sizing: border-box;
+  min-height: 0;
+  padding: var(--ext-space-4);
+  overflow-y: auto;
+  background: var(--ext-panel-surface);
   color: var(--ext-ink);
   font-family: var(--ext-font-body);
 }
 .ext-side__cell {
-  overflow-y: auto;
-  padding: var(--ext-space-3);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-  background: var(--ext-panel-surface);
-  box-shadow: var(--ext-shadow);
-}
-/* Ocupa o que o quadro de baixo deixar; assim a coluna vai até o fim da tela. */
-.ext-side__cell--build {
-  flex: 1 1 0;
-  min-height: 0;
-  padding-bottom: 2.5rem;
-}
-.ext-side__cell--craft {
+  display: flex;
   flex: none;
-  max-height: 50%;
+  flex-direction: column;
+  gap: var(--ext-space-3);
 }
-.ext-side__cell--half {
-  flex-basis: 50%;
+/* No meio do craft, o que o último orbe mudou vem antes. */
+.ext-side__cell--first {
+  order: -1;
 }
 .ext-side__utility :deep(button) {
   border-color: transparent;

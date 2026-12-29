@@ -63,9 +63,9 @@ const emit = defineEmits<{ (e: "pick"): void }>();
 .ext-gemrow {
   display: flex;
   align-items: center;
-  gap: var(--ext-space-2);
+  gap: var(--ext-space-3);
   min-height: 2.5rem;
-  padding: 2px var(--ext-space-3);
+  padding: var(--ext-space-2) var(--ext-space-3);
 }
 .ext-gemrow[data-size="big"] {
   min-height: 3.5rem;

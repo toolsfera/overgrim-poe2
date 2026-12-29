@@ -39,17 +39,18 @@ const { t } = useExtI18n();
 .ext-replace {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-  gap: var(--ext-space-2);
+  gap: var(--ext-space-3);
 }
 .ext-replace__place {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-content: start;
   align-items: center;
-  gap: var(--ext-space-1) var(--ext-space-2);
-  padding: var(--ext-space-2);
-  border: 1px solid var(--ext-line);
+  gap: var(--ext-space-2) var(--ext-space-3);
+  padding: var(--ext-space-3) var(--ext-space-4);
+  border: 1px solid transparent;
   border-radius: var(--ext-radius);
+  background: var(--ext-surface);
   color: var(--ext-muted);
   font-size: var(--ext-text-sm);
   text-align: start;
@@ -63,8 +64,8 @@ const { t } = useExtI18n();
   color: var(--ext-ink);
 }
 .ext-replace__place img {
-  width: 2rem;
-  height: 2rem;
+  width: 2.5rem;
+  height: 2.5rem;
   object-fit: contain;
 }
 .ext-replace__text {

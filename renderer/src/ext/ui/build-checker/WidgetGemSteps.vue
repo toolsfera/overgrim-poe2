@@ -598,7 +598,7 @@ export default defineComponent({
   width: max-content;
   min-width: min(30rem, 90vw);
   max-width: min(44rem, 92vw);
-  padding: var(--ext-pad-box);
+  padding: var(--ext-space-4);
   border-radius: var(--ext-radius);
   background: var(--ext-panel-surface);
   font-size: var(--ext-text-sm);

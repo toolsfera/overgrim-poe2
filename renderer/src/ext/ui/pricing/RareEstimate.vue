@@ -209,10 +209,13 @@ const reaction = computed(() =>
 
 <style scoped>
 .ext-rare {
-  padding: var(--ext-pad-box);
+  display: grid;
+  gap: var(--ext-space-3);
+  padding: var(--ext-pad-part);
   border-radius: var(--ext-radius);
-  background: var(--ext-panel-raised);
+  background: var(--ext-surface);
   font-size: 0.875rem;
+  line-height: 1.5;
 }
 .ext-rare__head {
   display: grid;
@@ -252,7 +255,7 @@ const reaction = computed(() =>
   color: var(--ext-verdict-run);
 }
 .ext-rare__reasons {
-  margin: var(--ext-space-1) 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -260,11 +263,8 @@ const reaction = computed(() =>
   line-height: 1.4;
 }
 .ext-rare__muted {
-  margin: var(--ext-space-1) 0 0;
+  margin: 0;
   color: var(--ext-muted);
   font-size: 0.8125rem;
-}
-.ext-rare > .ext-rare__muted:first-child {
-  margin-top: 0;
 }
 </style>

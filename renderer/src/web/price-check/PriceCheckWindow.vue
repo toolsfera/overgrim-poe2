@@ -16,7 +16,10 @@
     <ExtFrame
       corners-only
       class="ext-pc-frame pointer-events-auto shrink-0"
-      :class="{ 'ext-pc-frame--compact': compact }"
+      :class="{
+        'ext-pc-frame--compact': compact,
+        'ext-pc-frame--fit': framedSell,
+      }"
       :style="{
         maxWidth: isBrowserShown
           ? undefined
@@ -203,6 +206,12 @@
                     :advanced-check="advancedCheck"
                     :compact="compact"
                   />
+                  <!-- [ext] com a busca recolhida, o craft ocupa o lugar dela -->
+                  <craft-log-panel
+                    v-if="framedSell && joint.searchHidden.value"
+                    embedded
+                    class="ext-pc-craft"
+                  />
                   <item-side
                     v-if="tabbed"
                     v-show="itemTab === 'side'"
@@ -226,7 +235,7 @@
           <!-- [ext] serve para a build e antes/depois, empilhados ao lado do preço -->
           <item-side
             v-if="halfRem && item?.isOk() && !isBrowserShown"
-            class="h-full min-w-0 shrink-0"
+            class="min-w-0 shrink-0"
             :style="{ width: halfWidth }"
             :item="item.value"
           />
@@ -303,6 +312,7 @@ import { PRICE_ONLY_TARGET } from "@/ext/adapters/host/price-only-hotkey"; // [e
 import { COMPACT_REM, isCompact } from "@/ext/ui/pricing/compact-mode"; // [ext]
 import CompactToggle from "@/ext/ui/pricing/CompactToggle.vue"; // [ext]
 import ColumnTitle from "@/ext/ui/pricing/ColumnTitle.vue"; // [ext]
+import CraftLogPanel from "@/ext/ui/craft-log/CraftLogPanel.vue"; // [ext]
 import ItemCompact from "@/ext/ui/pricing/ItemCompact.vue"; // [ext]
 import ItemDecision from "@/ext/ui/pricing/ItemDecision.vue"; // [ext]
 import { createJointView, JOINT_VIEW } from "@/ext/ui/pricing/joint-view"; // [ext]
@@ -316,7 +326,7 @@ import ExtFrame from "@/ext/ui/components/ExtFrame.vue"; // [ext]
 /** [ext] Largura da janela, usada no template e na área que segue o mouse. */
 const WINDOW_WIDTH_REM = PRICE_REM;
 /** [ext] Faixa do item e da decisão, com as telas abertas juntas. */
-const DECISION_HEIGHT = "4rem";
+const DECISION_HEIGHT = "5.25rem";
 
 type ParseError = {
   name: string;
@@ -382,6 +392,7 @@ export default defineComponent({
     UiPopover,
     ReloadTradeData,
     ColumnTitle,
+    CraftLogPanel,
     ItemSide,
     ItemDecision,
     ItemCompact,
@@ -586,13 +597,11 @@ export default defineComponent({
         !!item.value?.isOk() &&
         !isWaystone(item.value.value as ParsedItem),
     );
-    provide(
-      JOINT_VIEW,
-      createJointView(
-        computed(() => showDecision.value || compact.value),
-        computed(() => showDecision.value && itemViews.halfRem.value !== null),
-      ),
+    const joint = createJointView(
+      computed(() => showDecision.value || compact.value),
+      computed(() => showDecision.value && itemViews.halfRem.value !== null),
     );
+    provide(JOINT_VIEW, joint);
 
     watch(isBrowserShown, (isShown) => {
       if (isShown) {
@@ -652,6 +661,7 @@ export default defineComponent({
       halfRem: itemViews.halfRem, // [ext]
       halfWidth, // [ext]
       framedSell, // [ext]
+      joint, // [ext]
       showDecision, // [ext]
       DECISION_HEIGHT, // [ext]
       tabbed: itemViews.tabbed, // [ext]
@@ -689,6 +699,12 @@ export default defineComponent({
   max-height: 100%;
   align-self: flex-start;
 }
+/* Com a build ao lado, a janela vai só até onde o conteúdo vai. */
+.ext-pc-frame--fit {
+  height: auto;
+  max-height: 100%;
+  align-self: flex-start;
+}
 .ext-pc-shell {
   display: flex;
   flex-direction: column;
@@ -704,12 +720,11 @@ export default defineComponent({
   min-width: 0;
 }
 .ext-pc-body--framed {
-  background: var(--ext-bg);
+  max-height: calc(100vh - v-bind(DECISION_HEIGHT) - 20px);
+  background: var(--ext-panel-surface);
 }
 .ext-pc-sell--framed {
-  padding: var(--ext-space-2) calc(var(--ext-space-3) - var(--ext-space-2))
-    var(--ext-space-2) var(--ext-space-2);
-  background: var(--ext-bg);
+  background: var(--ext-panel-surface);
 }
 .ext-pc-sell-inner {
   display: flex;
@@ -718,11 +733,12 @@ export default defineComponent({
   min-height: 0;
 }
 .ext-pc-sell-card {
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-  background: var(--ext-panel-surface);
-  box-shadow: var(--ext-shadow);
-  overflow: hidden;
+  gap: var(--ext-space-3);
+  padding: var(--ext-space-4) 0 var(--ext-space-4) var(--ext-space-4);
+}
+.ext-pc-craft {
+  flex: none;
+  margin-top: var(--ext-space-5);
 }
 .ext-pc-sell__utility {
   display: inline-flex;
