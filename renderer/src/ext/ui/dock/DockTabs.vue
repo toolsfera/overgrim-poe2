@@ -236,7 +236,7 @@ onBeforeUnmount(() => {
   color: var(--ext-muted);
 }
 .ext-dtabs__tab[data-on] {
-  border-color: var(--ext-bronze);
+  border-color: var(--ext-edge-on);
   background: var(--ext-panel);
   color: var(--ext-gold);
 }
@@ -306,7 +306,7 @@ onBeforeUnmount(() => {
 }
 .ext-dtabs__more:hover,
 .ext-dtabs__more[aria-expanded="true"] {
-  border-color: var(--ext-bronze);
+  border-color: var(--ext-edge-on);
   background: var(--ext-panel-raised);
   color: var(--ext-gold);
 }
@@ -321,7 +321,7 @@ onBeforeUnmount(() => {
   max-height: 72vh;
   padding: var(--ext-space-4) var(--ext-space-5) var(--ext-space-5);
   overflow-y: auto;
-  border: 1px solid var(--ext-bronze);
+  border: 1px solid var(--ext-edge);
   border-radius: var(--ext-radius);
   background: var(--ext-panel);
   box-shadow: 0 16px 40px rgb(0 0 0 / 0.85);
@@ -363,7 +363,7 @@ onBeforeUnmount(() => {
   background: var(--ext-surface);
 }
 .ext-dtabs__row:hover {
-  border-color: var(--ext-bronze);
+  border-color: var(--ext-edge-on);
 }
 .ext-dtabs__row[data-closed]:not(:hover, :focus-within) > .ext-dtabs__pick {
   opacity: var(--ext-dim);

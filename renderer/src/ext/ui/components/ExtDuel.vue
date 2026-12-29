@@ -157,7 +157,7 @@ const sides = computed(() => [
   height: 2.5rem;
   margin: -1.25rem 0 -1.25rem
     calc(var(--ext-space-4) + var(--ext-duel-art, 5rem) / 2 - 1.25rem);
-  border: 1px solid var(--ext-bronze);
+  border: 1px solid var(--ext-edge);
   border-radius: 50%;
   background: var(--ext-bg);
   color: var(--ext-gold);

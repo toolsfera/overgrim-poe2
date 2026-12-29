@@ -386,11 +386,11 @@ watch(
   min-height: var(--ext-control);
 }
 .ext-decisor__view:hover {
-  border-color: var(--ext-bronze);
+  border-color: var(--ext-edge-on);
   color: var(--ext-ink);
 }
 .ext-decisor__view--active {
-  border-color: var(--ext-glow);
+  border-color: var(--ext-edge-on);
   background: color-mix(in srgb, var(--ext-glow) 16%, var(--ext-panel-raised));
   color: var(--ext-gold);
 }
@@ -433,7 +433,7 @@ watch(
   width: min(36rem, 72vw);
   max-height: var(--pop-room);
   overflow-y: auto;
-  border: 1px solid var(--ext-bronze);
+  border: 1px solid var(--ext-edge);
   border-radius: var(--ext-radius);
   background: var(--ext-panel-surface);
   box-shadow: 0 10px 24px rgb(0 0 0 / 0.7);

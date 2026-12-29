@@ -81,7 +81,7 @@ watch(unsavedDialogOpen, (open) => {
 .unsaved-dialog {
   width: min(26rem, calc(100% - 2rem));
   padding: var(--ext-space-4);
-  border: 1px solid var(--ext-bronze);
+  border: 1px solid var(--ext-edge);
   border-radius: var(--ext-radius);
   background: var(--ext-panel-surface);
   color: var(--ext-ink);

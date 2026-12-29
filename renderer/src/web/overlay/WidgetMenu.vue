@@ -657,7 +657,7 @@ export default defineComponent({
   display: grid;
 }
 .ext-menu__remove:hover {
-  border-color: var(--ext-verdict-skip);
+  border-color: var(--ext-edge-on);
   color: var(--ext-verdict-skip);
 }
 .ext-menu__slot--confirm .ext-menu__remove {
@@ -679,7 +679,7 @@ export default defineComponent({
   width: min(56rem, 70vw);
   max-height: var(--pop-room);
   overflow-y: auto;
-  border: 1px solid var(--ext-bronze);
+  border: 1px solid var(--ext-edge);
   border-radius: var(--ext-radius);
   background: var(--ext-panel-surface);
   box-shadow: 0 10px 24px rgb(0 0 0 / 0.7);

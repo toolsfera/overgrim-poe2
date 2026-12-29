@@ -348,7 +348,7 @@ function appearanceChanged(key: keyof AppearanceSettings): boolean {
   align-self: flex-start;
   margin-top: var(--ext-space-1);
   padding: var(--ext-pad-chip);
-  border: 1px solid var(--ext-bronze);
+  border: 1px solid var(--ext-edge);
   border-radius: var(--ext-radius);
   background: var(--ext-panel);
 }
@@ -378,13 +378,13 @@ function appearanceChanged(key: keyof AppearanceSettings): boolean {
   background: var(--ext-field);
 }
 .ext-skins__monitor > span {
-  border: 1px solid var(--ext-bronze);
+  border: 1px solid var(--ext-edge);
   background: var(--ext-panel);
 }
 .ext-skins__preview {
   position: relative;
   overflow: hidden;
-  border: 1px solid var(--ext-bronze);
+  border: 1px solid var(--ext-edge);
   border-radius: var(--ext-radius);
   background: var(--ext-bg);
 }
@@ -510,7 +510,7 @@ function appearanceChanged(key: keyof AppearanceSettings): boolean {
   pointer-events: none;
 }
 .ext-skins__card:hover {
-  border-color: var(--ext-bronze);
+  border-color: var(--ext-edge-on);
 }
 .ext-skins__card--active {
   border-color: var(--ext-gold);

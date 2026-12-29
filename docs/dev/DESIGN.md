@@ -83,7 +83,7 @@ na lista `finds` da página dela. Cada seção grava só o que é dela, por `use
 | `ghost`       | Atalho e utilidade: ícone de linha, atualizar, fechar, limpar                    | À vontade           |
 | `danger`      | Apaga algo de verdade                                                            | Só na confirmação   |
 
-A cor da skin (`--ext-bronze`) aparece no mouse, na escolhida e no `primary`. Se tudo tem contorno, nada chama.
+**Contorno fino é sempre claro:** `--ext-edge` parado e `--ext-edge-on` sob o mouse e na escolhida, também na moldura das janelas. A cor da skin (`--ext-bronze`) só entra em fundo; vermelho em volta é só aviso de erro. Se tudo tem contorno, nada chama.
 A peça "Botão principal" das skins desenha o `cta`.
 
 ## Peças com opções
@@ -129,6 +129,7 @@ O `cta` tem a altura do nível 2, com 1rem dos lados e letra de 1rem. A letra da
 - **Item que dá para comprar ou fazer:** `ExtOffer`. Preço e carrinho ficam presos na ponta da linha, nunca soltos ao lado do nome.
 - **Ordinal:** a fonte do jogo não tem `º` nem `ª`, e o sinal some. Escreva "4 encaixes" ou "quarto".
 - **Nome do jogo, um só:** o nome aparece como a pessoa o vê no jogo, sem o inglês ao lado nem na dica. Quem decide é `adapters/ee2-data/shown-names.ts`, pelas opções do jogo; a busca continua achando pelos dois.
+- **Abas ou lado a lado:** aba quando se vê uma parte por vez (Ctrl+D, Endgame); lado a lado quando se compara. Botão que abre conteúdo no fim de uma coluna que rola esconde o que abriu: use aba no alto.
 - **Loader:** `ExtLoader`, sempre no centro do espaço onde aparece, na largura e na altura. O que já está na tela fica enquanto atualiza.
 - **Anúncios iguais:** o que varia vira coluna (`core/trade/listing-columns.ts`), com o melhor valor em destaque; o que é igual em todos aparece uma vez.
 - **Cuidado numa linha:** `ExtAlertIcon`, um ícone amarelo com o motivo na dica. Nada de frase colorida no meio da lista.
@@ -146,14 +147,14 @@ O `cta` tem a altura do nível 2, com 1rem dos lados e letra de 1rem. A letra da
   loot → Build): um cartão comprido por grupo e todas as peças que couberem, clicáveis, as vestidas
   primeiro. Com o mouse em cima, as que sobraram abrem por cima do conteúdo, cada uma embaixo do
   cartão do grupo dela, que cresce como uma caixa só (borda grossa só embaixo); a fileira não se mexe.
-- **Mouse em cima e escolhida:** o mouse muda só a borda, em bronze. Borda e texto dourados são só da
+- **Mouse em cima e escolhida:** o mouse muda só a borda, para `--ext-edge-on`. Borda e texto dourados são só da
   escolhida (`.ext-piece`, `.ext-chip`).
 - **Escolher um item, gema ou busca:** `.ext-chip`, ícone e nome.
 - **Perguntar à IA:** `ContextualAi`. O botão é um `ExtButton` sem margem: o espaço em volta e o que
   acontece com a linha quando ela abre são da tela que o usa.
 - **Comparar ganhos:** `build-checker/ImpactRow.vue`: arte, nome, a porcentagem escrita e um traço fino
   embaixo com o tamanho do ganho, sempre nas mesmas colunas. Dourado soma, vermelho tira. Zero é "não muda o dano", nunca "inútil".
-- **Dica** (`ui/tooltip.ts`): como a do jogo, quase preta, filete fraco, cantos retos e texto no meio. Com mais de 4 linhas, à esquerda. Sobre o jogo ela vem de `data-tip`, nunca de `title`, e abre fora da lista. Cartão que abre com o mouse por cima usa a classe `ext-hover-card`, com o mesmo visual: a moldura colorida da skin (`--ext-frame`) é só das janelas.
+- **Dica** (`ui/tooltip.ts`): como a do jogo, quase preta, filete fraco, cantos retos e texto no meio. Com mais de 4 linhas, à esquerda. Sobre o jogo ela vem de `data-tip`, nunca de `title`, e abre fora da lista. Cartão que abre com o mouse por cima usa a classe `ext-hover-card`, com o mesmo visual: a textura do painel é só das janelas.
 - **Faixa sobre o jogo** (`XpThin`): chefes, raros e depois o resto. Chefe e raro têm retrato, e o nome inteiro enquanto couber; o resto é ícone com cartão no mouse. Nada de
   "…". O olho que esconde fica dentro dela, no elemento com `data-hud-corner`. Na cidade, some o que só vale em combate.
 - **Fixo sobre o jogo:** widget sem a flag `invisible-on-blur`, com `keep-size` e alças

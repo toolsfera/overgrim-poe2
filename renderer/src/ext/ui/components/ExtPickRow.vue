@@ -102,7 +102,7 @@ withDefaults(
   opacity: var(--ext-dim);
 }
 .ext-pick-row:hover {
-  border-color: var(--ext-bronze);
+  border-color: var(--ext-edge-on);
 }
 .ext-pick-row[aria-selected="true"] {
   border-color: var(--ext-gold);

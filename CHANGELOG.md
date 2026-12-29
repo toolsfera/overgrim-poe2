@@ -14,7 +14,7 @@ All notable changes to Overgrim. The base app changes are in the [Exiled Exchang
 - Ctrl+D: once you search, the estimate shrinks to one line and the mods fold when space is short, so many more listings fit.
 - Quick price: main currencies show their price and 7-day change before you search, a pin chooses what stays on screen in-game, and search also finds English names.
 - Experience strip over the game: names are never cut: what does not fit becomes an icon. In town and in your hideout it shrinks to your level, and the hide button sits inside the strip.
-- Tooltips now look like the game's: near black, a thin faint border and centered text. Buttons over the game use them too, beside the list instead of on top of it, in place of the Windows tooltip. The card for bosses, chests and places and the enlarged Story portrait share the same look, without the red frame.
+- Tooltips now look like the game's: near black, a thin faint border and centered text. Buttons over the game use them too, beside the list instead of on top of it, in place of the Windows tooltip. The card for bosses, chests and places and the enlarged Story portrait share the same look.
 - Fixed the title cut at the top of the "Pinned in game" and "All windows" boxes, and the row highlight in Essences spilling over the whole family.
 - Endgame, new "Where to start" tab: seven stages from the first map to picking a mechanic, which map to open now, how to prepare each waystone and how much to risk.
 - Endgame, new "Atlas passives" tab: the whole tree drawn with a numbered route checked against the game's data, what each passive does, which options to pick and where points come from. Tick what you took and it shows the next step.
@@ -28,6 +28,8 @@ All notable changes to Overgrim. The base app changes are in the [Exiled Exchang
 - Opening the app: while your build is being read, the windows show a loader instead of the "bring your build" screen. The loader keeps moving even with Windows animations turned off.
 - Buying: listings of a unique became a table with one column per mod that varies. Sort by any of them, the best value stands out, and mods that are the same in all show once. Going to the hideout now says it needs your trade account, next to the sign in button.
 - Gems over the game: a button opens Path of Building in front of the game (or brings it back), and the build you saved is read as soon as you return.
+- Ctrl+D, build column: what helps, next orb, tiers and the guide comparison are now tabs at the top, always in view, and the list of mods takes about half the height. It opens on the tab you used last.
+- Outlines: thin red lines are gone from windows, boxes, buttons and tabs. They are now a faint light line, brighter under the mouse and on the chosen one. Red around something means only an error.
 - Names follow the game: with the game in Portuguese, the English name no longer shows up beside every item, gem, area and character.
 - New: if you turned on "Show item names in English" or "Show skill names in English" in the game options, the addon follows each one on its own, reads items copied that way and looks for them by the right name. There is a switch for each in Settings, General.
 - Loot filter, new "Sounds" board: each of our sounds with its name, its waveform, a click to hear it and what sets it off in your filter. The style editor shows the waveform too.

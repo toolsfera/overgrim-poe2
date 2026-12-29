@@ -975,7 +975,7 @@ async function openPob() {
 }
 .ext-step__pill:hover,
 .ext-step__pill[data-open] {
-  border-color: var(--ext-bronze);
+  border-color: var(--ext-edge-on);
 }
 .ext-step__pill img {
   width: 1rem;
@@ -998,7 +998,7 @@ async function openPob() {
 }
 .ext-step__more-btn:hover,
 .ext-step__more-btn[data-open] {
-  border-color: var(--ext-bronze);
+  border-color: var(--ext-edge-on);
   color: var(--ext-ink);
 }
 .ext-step__prio {
@@ -1032,7 +1032,7 @@ async function openPob() {
   font-weight: 600;
 }
 .ext-step__prio[data-tone="bad"] {
-  border-color: color-mix(in srgb, var(--ext-verdict-skip) 70%, var(--ext-bg));
+  border-color: var(--ext-edge);
   background: linear-gradient(
     90deg,
     color-mix(in srgb, var(--ext-verdict-skip) 24%, var(--ext-well)),
@@ -1044,11 +1044,7 @@ async function openPob() {
   color: color-mix(in srgb, var(--ext-verdict-skip) 30%, #fff);
 }
 .ext-step__prio[data-tone="low"] {
-  border-color: color-mix(
-    in srgb,
-    var(--ext-verdict-caution) 65%,
-    var(--ext-bg)
-  );
+  border-color: var(--ext-edge);
   background: linear-gradient(
     90deg,
     color-mix(in srgb, var(--ext-verdict-caution) 20%, var(--ext-well)),
@@ -1060,7 +1056,7 @@ async function openPob() {
   color: var(--ext-gold);
 }
 .ext-step__prio:hover {
-  border-color: var(--ext-glow);
+  border-color: var(--ext-edge-on);
 }
 .ext-step__compact-actions {
   display: flex;
@@ -1080,7 +1076,7 @@ async function openPob() {
   width: min(45rem, calc(100vw - 2rem));
   max-height: min(62vh, 30rem);
   overflow-y: auto;
-  border: 1px solid var(--ext-bronze);
+  border: 1px solid var(--ext-edge);
   border-radius: var(--ext-radius);
   background: var(--ext-panel-surface);
   box-shadow: 0 10px 24px rgb(0 0 0 / 0.7);

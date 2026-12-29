@@ -106,6 +106,19 @@ describe("padrão visual", () => {
     expect(offenders(own, OWN_PICKS)).toEqual([]);
   });
 
+  it("contorno fino usa --ext-edge, nunca a cor da skin", () => {
+    const own = (code: string) =>
+      /border[a-z-]*:[^;{}]*var\(--ext-(bronze|glow)\)/.test(
+        code.replace(/\/\*[^]*?\*\//g, ""),
+      );
+    // O aro do loader gira na cor da skin; a legenda dos castelos repete o anel do mapa.
+    const allowed = [
+      "./components/ExtLoader.vue",
+      "./tools/EndgameCastles.vue",
+    ];
+    expect(offenders(own).filter((f) => !allowed.includes(f))).toEqual([]);
+  });
+
   it("caixa usa o respiro do padrão", () => {
     // Fora as janelas sobre o jogo, que são mais apertadas de propósito.
     const outside =

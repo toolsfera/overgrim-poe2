@@ -554,7 +554,7 @@ function menuByType(
   max-width: min(68rem, 94vw);
   max-height: min(46rem, 88vh);
   overflow: hidden;
-  border: 1px solid var(--ext-bronze);
+  border: 1px solid var(--ext-edge);
   border-radius: var(--ext-radius);
   background: var(--ext-panel);
   box-shadow: 0 24px 64px rgb(0 0 0 / 0.8);
@@ -710,7 +710,7 @@ function menuByType(
 
   &:hover {
     color: var(--ext-verdict-skip);
-    border-color: var(--ext-verdict-skip);
+    border-color: var(--ext-edge-on);
   }
 }
 

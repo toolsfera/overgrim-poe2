@@ -175,7 +175,7 @@ function remove(id: number) {
   width: 2rem;
   height: 2rem;
   margin: auto;
-  border: 1px solid var(--ext-bronze);
+  border: 1px solid var(--ext-edge);
   border-radius: var(--ext-radius);
   background: var(--ext-panel);
   color: var(--ext-ink);

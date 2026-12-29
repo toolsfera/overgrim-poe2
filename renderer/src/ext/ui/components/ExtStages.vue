@@ -75,7 +75,7 @@ const emit = defineEmits<{ (e: "update:modelValue", value: number): void }>();
   text-align: start;
 }
 .ext-stages__stage:hover {
-  border-color: var(--ext-bronze);
+  border-color: var(--ext-edge-on);
   color: var(--ext-ink);
 }
 .ext-stages__stage[aria-selected="true"] {

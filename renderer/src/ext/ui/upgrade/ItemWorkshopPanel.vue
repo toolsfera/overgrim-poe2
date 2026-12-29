@@ -601,7 +601,7 @@ const aiContext = computed(() => ({
 .ext-workshop__pips i {
   width: 0.6rem;
   height: 0.6rem;
-  border: 1px solid var(--ext-bronze);
+  border: 1px solid var(--ext-edge);
   border-radius: 50%;
 }
 .ext-workshop__pips i[data-used="true"] {

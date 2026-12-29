@@ -2084,6 +2084,8 @@ export const en = {
       energy_shield: "Maximum Energy Shield (total)",
       mana: "Maximum Mana (total)",
     },
+    tabs: "What to see about this item",
+    mods_tab: "What helps",
     next_title: "Next orb",
     next_more: "Full plan ({count} more steps) in the Workshop: pin the item",
     slots_open: "free: {prefix} prefix, {suffix} suffix",

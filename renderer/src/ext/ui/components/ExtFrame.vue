@@ -265,7 +265,8 @@ export default defineComponent({
   width: 100%;
 }
 .ext-frame {
-  /* Moldura fechada com barras metálicas chanfradas ligando os 4 cantos. */
+  /* Moldura fechada com barras metálicas chanfradas ligando os 4 cantos, no aço da arte. */
+  --rail: color-mix(in srgb, var(--ext-gold) 42%, var(--ext-bg));
   position: relative;
   isolation: isolate;
   width: fit-content;
@@ -278,7 +279,7 @@ export default defineComponent({
   inset: 4px;
   z-index: -1;
   background: color-mix(in srgb, var(--ext-bg) 92%, transparent);
-  border: 1px solid color-mix(in srgb, var(--ext-bronze) 55%, transparent);
+  border: var(--ext-frame);
   box-shadow: 0 8px 32px rgb(0 0 0 / 60%);
 }
 .ext-frame__rail {
@@ -297,15 +298,14 @@ export default defineComponent({
   height: 10px;
   background: linear-gradient(
     to bottom,
-    color-mix(in srgb, var(--ext-gold) 45%, var(--ext-bronze)) 0%,
-    color-mix(in srgb, var(--ext-bronze) 68%, var(--ext-bg)) 22%,
-    color-mix(in srgb, var(--ext-bg) 82%, var(--ext-bronze)) 45%,
+    color-mix(in srgb, var(--ext-gold) 45%, var(--rail)) 0%,
+    color-mix(in srgb, var(--rail) 68%, var(--ext-bg)) 22%,
+    color-mix(in srgb, var(--ext-bg) 82%, var(--rail)) 45%,
     color-mix(in srgb, var(--ext-bg) 90%, #000) 55%,
-    color-mix(in srgb, var(--ext-bronze) 60%, var(--ext-bg)) 80%,
+    color-mix(in srgb, var(--rail) 60%, var(--ext-bg)) 80%,
     color-mix(in srgb, var(--ext-bg) 85%, #000) 100%
   );
-  border-top: 1px solid
-    color-mix(in srgb, var(--ext-gold) 35%, var(--ext-bronze));
+  border-top: 1px solid color-mix(in srgb, var(--ext-gold) 35%, var(--rail));
   border-bottom: 1px solid rgb(0 0 0 / 90%);
 }
 .ext-frame__rail--top {
@@ -322,15 +322,14 @@ export default defineComponent({
   width: 10px;
   background: linear-gradient(
     to right,
-    color-mix(in srgb, var(--ext-gold) 42%, var(--ext-bronze)) 0%,
-    color-mix(in srgb, var(--ext-bronze) 65%, var(--ext-bg)) 22%,
-    color-mix(in srgb, var(--ext-bg) 82%, var(--ext-bronze)) 45%,
+    color-mix(in srgb, var(--ext-gold) 42%, var(--rail)) 0%,
+    color-mix(in srgb, var(--rail) 65%, var(--ext-bg)) 22%,
+    color-mix(in srgb, var(--ext-bg) 82%, var(--rail)) 45%,
     color-mix(in srgb, var(--ext-bg) 90%, #000) 55%,
-    color-mix(in srgb, var(--ext-bronze) 58%, var(--ext-bg)) 80%,
+    color-mix(in srgb, var(--rail) 58%, var(--ext-bg)) 80%,
     color-mix(in srgb, var(--ext-bg) 85%, #000) 100%
   );
-  border-left: 1px solid
-    color-mix(in srgb, var(--ext-gold) 32%, var(--ext-bronze));
+  border-left: 1px solid color-mix(in srgb, var(--ext-gold) 32%, var(--rail));
   border-right: 1px solid rgb(0 0 0 / 90%);
 }
 .ext-frame__rail--left {

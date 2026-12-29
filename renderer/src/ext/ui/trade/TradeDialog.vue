@@ -169,7 +169,7 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKey, true));
   max-width: calc(100vw - 2rem);
   max-height: calc(100vh - 4rem);
   overflow: hidden;
-  border: 1px solid var(--ext-bronze);
+  border: 1px solid var(--ext-edge);
   border-radius: var(--ext-radius);
   outline: 0;
   background: var(--ext-panel-surface);

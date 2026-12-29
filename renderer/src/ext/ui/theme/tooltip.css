@@ -1,11 +1,11 @@
 /*
  * Tudo o que abre com o mouse por cima e some sozinho: a dica e os cartões (`ext-hover-card`).
- * Como as dicas do jogo: quase pretas, um filete fraco e claro, cantos retos. A moldura
- * colorida da skin é só das janelas.
+ * Como as dicas do jogo: quase pretas, um filete fraco e claro, cantos retos. A textura
+ * do painel é só das janelas.
  */
 .tippy-box[data-theme~="ext-tooltip"],
 .ext-hover-card {
-  border: 1px solid color-mix(in srgb, var(--ext-gold, #ebb964) 32%, #000);
+  border: 1px solid var(--ext-edge, #4e4d4c);
   border-radius: 0;
   background: rgb(4 4 3 / 94%);
   box-shadow: 0 6px 18px rgb(0 0 0 / 60%);

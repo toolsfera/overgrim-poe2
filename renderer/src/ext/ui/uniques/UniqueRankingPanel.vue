@@ -638,7 +638,7 @@ export default defineComponent({
   color: var(--ext-gold);
 }
 .ext-ur__tier--B {
-  border-color: var(--ext-bronze);
+  border-color: var(--ext-edge);
   color: var(--ext-ink);
 }
 .ext-ur__tier--D {

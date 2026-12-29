@@ -56,7 +56,7 @@ const { t } = useExtI18n();
   text-align: start;
 }
 .ext-replace__place:hover {
-  border-color: var(--ext-bronze);
+  border-color: var(--ext-edge-on);
 }
 .ext-replace__place[aria-pressed="true"] {
   border-color: var(--ext-gold);

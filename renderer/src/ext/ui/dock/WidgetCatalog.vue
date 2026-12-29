@@ -160,7 +160,7 @@ onMounted(() => {
 .ext-catalog__name {
   margin: 0 0 var(--ext-space-1);
   padding-bottom: 2px;
-  border-bottom: 1px solid var(--ext-bronze);
+  border-bottom: 1px solid var(--ext-edge);
   color: var(--ext-gold);
   font-family: var(--ext-font-display);
   font-size: var(--ext-text-md);

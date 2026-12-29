@@ -1168,7 +1168,7 @@ export default defineComponent({
   gap: 6px;
   height: 24px;
   padding: 0 8px;
-  border: 1px solid var(--ext-bronze);
+  border: 1px solid var(--ext-edge);
   border-radius: var(--ext-radius);
   background: var(--ext-panel);
   color: var(--ext-gold);

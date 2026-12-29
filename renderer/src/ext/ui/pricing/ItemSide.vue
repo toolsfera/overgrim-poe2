@@ -28,7 +28,7 @@
             v-if="isChargedItem(item) && !item.isUnidentified"
             :item="item"
           />
-          <ItemQuality v-else :item="item" embedded :open-compare="!hasSteps" />
+          <ItemQuality v-else :item="item" embedded />
         </div>
       </section>
       <CraftLogPanel embedded class="ext-side__pane--craft" />
@@ -43,7 +43,6 @@ import type { ItemCheckWidget } from "@/web/item-check/widget";
 import MapCheck from "@/web/map-check/MapCheck.vue";
 import type { WidgetManager } from "@/web/overlay/interfaces";
 import { isChargedItem } from "../../adapters/ee2-item/charged-item";
-import { craftHistory, openCraftId } from "../craft-log/craft-log-store";
 import { ExtBadge } from "../components";
 import { useExtI18n } from "../i18n";
 import { useModGuide } from "../build-checker/mod-guide";
@@ -75,12 +74,6 @@ const maps = computed(
       wm.widgets.value.find((w) => w.wmType === "item-check") as
         ItemCheckWidget | undefined
     )?.maps,
-);
-/** Com passos, a pessoa está no meio do craft. */
-const hasSteps = computed(
-  () =>
-    (craftHistory.value.find((h) => h.id === openCraftId.value)?.steps.length ??
-      0) > 1,
 );
 </script>
 

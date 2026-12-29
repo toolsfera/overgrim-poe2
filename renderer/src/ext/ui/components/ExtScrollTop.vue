@@ -114,7 +114,7 @@ onBeforeUnmount(() => {
   width: 32px;
   height: 32px;
   place-items: center;
-  border: 1px solid var(--ext-bronze);
+  border: 1px solid var(--ext-edge);
   border-radius: var(--ext-radius);
   background: var(--ext-panel-raised);
   box-shadow: 0 2px 8px rgb(0 0 0 / 60%);

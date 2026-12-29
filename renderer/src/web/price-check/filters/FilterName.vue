@@ -160,7 +160,7 @@ export default defineComponent({
   border-color: var(--ext-gold);
 }
 .filter-name__corrupt[data-corrupted="true"] {
-  border-color: color-mix(in srgb, var(--ext-verdict-skip) 55%, transparent);
+  border-color: var(--ext-edge);
   background: color-mix(in srgb, var(--ext-verdict-skip) 10%, var(--ext-well));
   color: var(--ext-verdict-skip);
 }

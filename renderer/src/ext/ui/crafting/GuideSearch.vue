@@ -145,7 +145,7 @@ export default defineComponent({
 }
 .ext-gsearch__apply--on {
   color: var(--ext-gold);
-  box-shadow: inset 0 -2px 0 var(--ext-bronze);
+  box-shadow: inset 0 -2px 0 var(--ext-gold);
 }
 .ext-gsearch__remove {
   border-left: 1px solid var(--ext-line);

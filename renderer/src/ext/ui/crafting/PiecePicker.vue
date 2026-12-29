@@ -278,7 +278,7 @@ const wraps = computed(
   padding: var(--ext-space-1) var(--ext-space-2);
   border: 1px solid var(--ext-line);
   border-top: none;
-  border-bottom: 2px solid var(--ext-bronze);
+  border-bottom: 2px solid var(--ext-edge);
   border-radius: 0 0 var(--ext-radius) var(--ext-radius);
   background: var(--ext-panel);
   box-shadow: 0 10px 14px rgb(0 0 0 / 0.6);

@@ -100,7 +100,13 @@
   --ext-control-sm-text: 0.8125rem;
 
   /* --- Superfícies, derivadas da paleta --- */
-  --ext-frame: 1px solid var(--ext-bronze);
+  /*
+   * Todo contorno fino é claro e fraco, como o das dicas do jogo; sob o mouse e no escolhido,
+   * mais forte. A cor da skin fica no fundo, nunca numa linha: vermelho em volta é só erro.
+   */
+  --ext-edge: color-mix(in srgb, var(--ext-gold) 32%, #000);
+  --ext-edge-on: color-mix(in srgb, var(--ext-gold) 62%, #000);
+  --ext-frame: 1px solid var(--ext-edge);
   --ext-hairline: 1px solid var(--ext-line);
   /* Contorno do botão comum: visível, sem disputar com a escolhida nem com a ação da tela. */
   --ext-button-line: color-mix(

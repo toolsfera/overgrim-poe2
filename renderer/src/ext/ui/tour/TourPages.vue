@@ -63,7 +63,7 @@ const chapters = computed(() => {
   /* Dos lados, o lugar dos botões do canto de baixo. */
   max-width: calc(100vw - 17rem);
   padding: var(--ext-pad-row);
-  border: 1px solid var(--ext-bronze);
+  border: 1px solid var(--ext-edge);
   border-radius: var(--ext-radius);
   background: var(--ext-panel-surface);
   transform: translateX(-50%);
@@ -99,7 +99,7 @@ const chapters = computed(() => {
   opacity: 0.5;
 }
 .ext-tpages button:hover {
-  border-color: var(--ext-bronze);
+  border-color: var(--ext-edge-on);
 }
 .ext-tpages [aria-current] {
   border-color: var(--ext-gold);

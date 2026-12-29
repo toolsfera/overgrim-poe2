@@ -56,66 +56,74 @@
         :equipped="equippedName"
       />
       <p v-if="guideNote" class="ext-quality__muted">{{ guideNote }}</p>
-      <!-- Os mods primeiro, uma linha cada: serve ou não, lugar no guia e nota do tier. -->
-      <section
-        v-for="group in shownGroups"
-        :key="group.id"
-        class="ext-quality__group"
-        :data-group="group.id"
-      >
-        <h4 v-if="group.title && !compact" class="ext-quality__group-title">
-          {{ group.title }}
-          <span class="ext-quality__count">{{ group.rows.length }}</span>
-        </h4>
-        <ul class="ext-quality__list">
-          <li
-            v-for="row in group.rows"
-            :key="row.key"
-            class="ext-quality__row"
-            :title="compact ? rowHint(row) : undefined"
-          >
-            <ExtIcon
-              :class="{ 'ext-quality__ok': row.fits }"
-              :name="
-                row.fits ? 'check' : group.id === 'maybe' ? 'plus' : 'minus'
-              "
-              v-if="group.id !== 'all'"
-              class="ext-quality__mark"
-            />
-            <span class="ext-quality__mod">
-              <ModValueText :text="row.label" />
-              <span v-if="row.kind" class="ext-quality__kind">{{
-                row.kind
-              }}</span>
-              <span
-                v-for="note in compact ? [] : row.notes"
-                :key="note.text"
-                class="ext-quality__note"
-                :title="note.title"
-                >{{ note.text }}</span
-              >
-            </span>
-            <span
-              v-if="row.rank && !compact"
-              class="ext-quality__rank"
-              :title="rankHint(row.rank)"
-              >{{
-                t(
-                  modGuide?.kind === "template"
-                    ? "quality.template.rank"
-                    : "quality.guide_rank",
-                  { rank: row.rank },
-                )
-              }}</span
+      <!-- Uma parte por vez, com as abas sempre à vista: nada fica escondido no fim da coluna. -->
+      <ExtTabs
+        v-if="tabs.length > 1"
+        nav
+        class="ext-quality__tabs"
+        :model-value="tab"
+        :tabs="tabs"
+        :label="t('quality.tabs')"
+        @update:model-value="savedTab = $event"
+      />
+      <!-- Os mods, uma linha cada: serve ou não, lugar no guia e nota do tier. -->
+      <div v-if="tab === 'mods'" class="ext-quality__groups">
+        <section
+          v-for="group in shownGroups"
+          :key="group.id"
+          class="ext-quality__group"
+          :data-group="group.id"
+        >
+          <h4 v-if="group.title && !compact" class="ext-quality__group-title">
+            {{ group.title }}
+            <span class="ext-quality__count">{{ group.rows.length }}</span>
+          </h4>
+          <ul class="ext-quality__list">
+            <li
+              v-for="row in group.rows"
+              :key="row.key"
+              class="ext-quality__row"
+              :title="compact ? rowHint(row) : undefined"
             >
-            <ExtFilterTierBadge
-              v-if="row.tiers.length"
-              :rows="row.tiers"
-              stacked
-            />
-          </li>
-        </ul>
-      </section>
+              <ExtIcon
+                :class="{ 'ext-quality__ok': row.fits }"
+                :name="
+                  row.fits ? 'check' : group.id === 'maybe' ? 'plus' : 'minus'
+                "
+                v-if="group.id !== 'all'"
+                class="ext-quality__mark"
+              />
+              <span class="ext-quality__mod">
+                <ModValueText :text="row.label" />
+                <span v-if="row.kind" class="ext-quality__kind">{{
+                  row.kind
+                }}</span>
+                <span
+                  v-for="note in compact ? [] : row.notes"
+                  :key="note.text"
+                  class="ext-quality__note"
+                  :title="note.title"
+                  >{{ note.text }}</span
+                >
+              </span>
+              <span
+                v-if="row.rank && !compact"
+                class="ext-quality__rank"
+                :title="rankHint(row.rank)"
+                >{{
+                  t(
+                    modGuide?.kind === "template"
+                      ? "quality.template.rank"
+                      : "quality.guide_rank",
+                    { rank: row.rank },
+                  )
+                }}</span
+              >
+              <ExtFilterTierBadge v-if="row.tiers.length" :rows="row.tiers" />
+            </li>
+          </ul>
+        </section>
+      </div>
       <ExtButton
         v-if="compact && relevant.hidden"
         small
@@ -128,40 +136,15 @@
         "
         @click="showAll = !showAll"
       />
-      <p v-if="build && !rows.length" class="ext-quality__muted">
+      <p
+        v-if="tab === 'mods' && build && !rows.length"
+        class="ext-quality__muted"
+      >
         {{ t("quality.no_mods") }}
       </p>
 
-      <div
-        v-if="detailOptions.length && !compact"
-        class="ext-quality__detail-controls"
-      >
-        <button
-          v-for="detail in detailOptions"
-          :id="`item-quality-${detail.id}`"
-          :key="detail.id"
-          type="button"
-          class="ext-quality__detail-control"
-          :aria-expanded="openDetail === detail.id"
-          aria-controls="item-quality-detail"
-          @click="selectedDetail = openDetail === detail.id ? null : detail.id"
-        >
-          {{ detail.label }}
-          <ExtIcon name="chevron-down" class="ext-chevron" />
-        </button>
-      </div>
-
-      <section
-        v-if="detailOptions.length && !compact"
-        v-show="openDetail"
-        id="item-quality-detail"
-        class="ext-quality__detail"
-        :aria-labelledby="openDetail ? `item-quality-${openDetail}` : undefined"
-      >
-        <div
-          v-if="openDetail === 'next' && next"
-          class="ext-quality__details-body"
-        >
+      <section v-if="tab !== 'mods'" class="ext-quality__detail">
+        <div v-if="tab === 'next' && next" class="ext-quality__details-body">
           <p v-if="openSlots" class="ext-quality__muted">{{ openSlots }}</p>
           <p class="ext-quality__next">
             <img v-if="next.icon" :src="next.icon" alt="" />
@@ -200,17 +183,9 @@
           </p>
         </div>
 
-        <ModTiers
-          v-else-if="openDetail === 'tiers'"
-          :item="item"
-          force
-          embedded
-        />
+        <ModTiers v-else-if="tab === 'tiers'" :item="item" force embedded />
 
-        <div
-          v-else-if="openDetail === 'compare'"
-          class="ext-quality__details-body"
-        >
+        <div v-else-if="tab === 'compare'" class="ext-quality__details-body">
           <div class="ext-quality__compare-meta">
             <p v-if="compareHeaderText" class="ext-quality__muted">
               {{ compareHeaderText }}
@@ -244,7 +219,7 @@
 </template>
 
 <script setup lang="ts">
-import { ExtBadge, ExtButton, ExtIcon } from "../components";
+import { ExtBadge, ExtButton, ExtIcon, ExtTabs } from "../components";
 import { computed, onMounted, shallowRef, watch } from "vue";
 import { ItemRarity, type ParsedItem } from "@/parser";
 import { AppConfig } from "@/web/Config";
@@ -294,6 +269,7 @@ import {
   loadModTiers,
   loadOmens,
 } from "../../adapters/ext-data/load-crafting-data";
+import { useToolStorage } from "../../adapters/host/tool-storage";
 import { useGuidePiece } from "./use-guide-piece";
 import { useModGuide } from "../build-checker/mod-guide";
 import { selectedBuild, selectedPlan } from "../build-checker/selected-build";
@@ -323,8 +299,6 @@ const props = defineProps<{
   item: ParsedItem;
   /** Ao lado do preço: sem nome, valor, potencial e atalhos, que os vizinhos já mostram. */
   embedded?: boolean;
-  /** Há espaço de sobra: a comparação com o guia já abre. */
-  openCompare?: boolean;
   /** Só a resposta e os mods que importam. */
   compact?: boolean;
 }>();
@@ -955,21 +929,23 @@ const nextText = computed(() =>
       )
     : next.value?.text,
 );
-const detailOptions = computed(() =>
+type Tab = "mods" | "next" | "tiers" | "compare";
+const tabs = computed(() =>
   (
     [
+      { value: "mods", label: t("quality.mods_tab"), available: true },
       {
-        id: "next",
+        value: "next",
         label: t("quality.next_title"),
         available: Boolean(next.value),
       },
       {
-        id: "tiers",
+        value: "tiers",
         label: t("quality.tiers_details"),
         available: Boolean(tierRows.value.length || tierError.value),
       },
       {
-        id: "compare",
+        value: "compare",
         label: t(
           fromGuide.value || guideBase.value || guideUnique.value
             ? "quality.compare.guide_title"
@@ -978,22 +954,15 @@ const detailOptions = computed(() =>
         available: active.value,
       },
     ] as const
-  ).filter((detail) => detail.available),
+  ).filter(({ available }) => available && !props.compact),
 );
-type Detail = (typeof detailOptions.value)[number]["id"];
-const selectedDetail = shallowRef<Detail | null>();
-const openDetail = computed(() => {
-  const selected = selectedDetail.value;
-  if (
-    selected === null ||
-    (selected && detailOptions.value.some((detail) => detail.id === selected))
-  ) {
-    return selected;
-  }
-  return active.value && (!props.embedded || props.openCompare)
-    ? "compare"
-    : null;
-});
+/** Fica a aba da última vez; se o item não a tem, os mods. */
+const savedTab = useToolStorage<Tab>("item-quality-tab", "mods");
+const tab = computed<Tab>(() =>
+  tabs.value.some(({ value }) => value === savedTab.value)
+    ? savedTab.value
+    : "mods",
+);
 const moreSteps = computed(
   () => diagnosis.value.advice.length + diagnosis.value.later.length - 1,
 );
@@ -1082,13 +1051,31 @@ function reasonNote(reason: Exclude<FitReason, { kind: "priority" }>): Note {
 .ext-quality__guide-base .ext-quality__ok {
   color: var(--ext-verdict-run);
 }
+/* Presas no alto da coluna: a aba aberta e as outras continuam à vista ao rolar. */
+.ext-quality__tabs {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--ext-panel);
+}
+.ext-quality--embedded .ext-quality__tabs {
+  top: calc(-1 * var(--ext-space-4));
+  margin-top: calc(-1 * var(--ext-space-2));
+  padding-block: var(--ext-space-2);
+}
+/* Um quadro só para os grupos: o respiro separa, sem gastar a altura de quatro caixas. */
+.ext-quality__groups {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ext-space-3);
+  padding: var(--ext-pad-box);
+  border-radius: var(--ext-radius);
+  background: var(--ext-surface);
+}
 .ext-quality__group {
   display: flex;
   flex-direction: column;
-  gap: var(--ext-space-3);
-  padding: var(--ext-pad-part);
-  border-radius: var(--ext-radius);
-  background: var(--ext-surface);
+  gap: var(--ext-space-1);
 }
 .ext-quality__details-body {
   display: flex;
@@ -1102,7 +1089,7 @@ function reasonNote(reason: Exclude<FitReason, { kind: "priority" }>): Note {
   gap: var(--ext-space-2);
   margin: 0;
   color: var(--ext-muted);
-  font: var(--ext-text-lg) var(--ext-font-display);
+  font: var(--ext-text-md) var(--ext-font-display);
 }
 [data-group="useful"] .ext-quality__group-title,
 [data-group="useful"] .ext-quality__mark,
@@ -1115,7 +1102,7 @@ function reasonNote(reason: Exclude<FitReason, { kind: "priority" }>): Note {
 .ext-quality__list {
   display: flex;
   flex-direction: column;
-  gap: var(--ext-space-3);
+  gap: var(--ext-space-1);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1124,8 +1111,8 @@ function reasonNote(reason: Exclude<FitReason, { kind: "priority" }>): Note {
   display: flex;
   align-items: baseline;
   gap: var(--ext-space-3);
-  font-size: 0.9375rem;
-  line-height: 1.4;
+  font-size: 0.875rem;
+  line-height: 1.35;
 }
 [data-group="maybe"] :is(.ext-quality__group-title, .ext-quality__mark) {
   color: var(--ext-verdict-caution);
@@ -1153,9 +1140,9 @@ function reasonNote(reason: Exclude<FitReason, { kind: "priority" }>): Note {
   font-size: 0.75rem;
 }
 .ext-quality__note {
-  display: block;
+  margin-left: var(--ext-space-2);
   color: var(--ext-muted);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
 }
 .ext-quality__note[title] {
   cursor: help;
@@ -1221,41 +1208,10 @@ function reasonNote(reason: Exclude<FitReason, { kind: "priority" }>): Note {
   object-fit: contain;
 }
 
-.ext-quality__detail-controls {
-  display: flex;
-  gap: var(--ext-space-2);
-  overflow-x: auto;
-}
 .ext-quality__detail {
   padding: var(--ext-pad-part);
   border-radius: var(--ext-radius);
   background: var(--ext-surface);
-}
-.ext-quality__detail-control {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  gap: var(--ext-space-2);
-  min-height: var(--ext-control);
-  padding: 0 var(--ext-control-pad);
-  border: 1px solid var(--ext-button-line);
-  border-radius: var(--ext-radius);
-  color: var(--ext-muted);
-  font-size: var(--ext-control-text);
-  white-space: nowrap;
-}
-.ext-quality__detail-control:hover {
-  border-color: var(--ext-bronze);
-  color: var(--ext-ink);
-}
-.ext-quality__detail-control[aria-expanded="true"] {
-  border-color: var(--ext-bronze);
-  background: var(--ext-panel-raised);
-  color: var(--ext-gold);
-}
-.ext-quality__detail-control:focus-visible {
-  outline: 2px solid var(--ext-gold);
-  outline-offset: -2px;
 }
 .ext-quality__compare-meta {
   display: flex;

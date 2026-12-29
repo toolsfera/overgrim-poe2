@@ -55,7 +55,7 @@
   text-align: start;
 }
 button.ext-float__row:hover {
-  border-color: var(--ext-bronze);
+  border-color: var(--ext-edge-on);
   background: var(--ext-well);
 }
 .ext-float__name {

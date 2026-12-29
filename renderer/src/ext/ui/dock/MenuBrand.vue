@@ -213,9 +213,9 @@ const followed = computed(() => {
   background: linear-gradient(
     180deg,
     transparent,
-    var(--ext-bronze) 28%,
-    var(--ext-glow) 50%,
-    var(--ext-bronze) 72%,
+    var(--ext-edge) 28%,
+    var(--ext-edge-on) 50%,
+    var(--ext-edge) 72%,
     transparent
   );
 }

@@ -77,7 +77,7 @@
 }
 .ext-input:hover:not(:disabled),
 .ext-select:hover:not(:disabled) {
-  border-color: var(--ext-bronze);
+  border-color: var(--ext-edge-on);
 }
 .ext-input:focus,
 .ext-select:focus {
@@ -196,7 +196,7 @@ textarea.ext-input {
     background-color 120ms;
 }
 .ext-button:hover:not(:disabled) {
-  border-color: var(--ext-bronze);
+  border-color: var(--ext-edge-on);
   color: var(--ext-gold);
 }
 .ext-button:active:not(:disabled) {
@@ -204,7 +204,7 @@ textarea.ext-input {
   box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.6);
 }
 .ext-button--primary {
-  border-color: var(--ext-bronze);
+  border-color: var(--ext-edge-on);
   background: color-mix(in srgb, var(--ext-bronze) 20%, var(--ext-panel));
   color: var(--ext-gold);
 }
@@ -237,15 +237,10 @@ textarea.ext-input {
   color: var(--ext-gold);
 }
 .ext-button--danger {
-  border-color: color-mix(
-    in srgb,
-    var(--ext-verdict-skip) 65%,
-    var(--ext-line)
-  );
   color: var(--ext-verdict-skip);
 }
 .ext-button--danger:hover:not(:disabled) {
-  border-color: var(--ext-verdict-skip);
+  background: color-mix(in srgb, var(--ext-verdict-skip) 16%, var(--ext-panel));
   color: var(--ext-ink);
 }
 .ext-button[aria-pressed="true"],
@@ -258,7 +253,7 @@ textarea.ext-input {
   padding: 0;
   color: var(--ext-gold);
   text-decoration: underline;
-  text-decoration-color: var(--ext-bronze);
+  text-decoration-color: var(--ext-edge);
   text-underline-offset: 2px;
   cursor: pointer;
 }
@@ -431,7 +426,7 @@ textarea.ext-input {
 }
 .ext-tabs__tab[aria-selected="true"],
 .ext-tabs__tab[aria-checked="true"] {
-  border-color: var(--ext-bronze);
+  border-color: var(--ext-edge-on);
   background: var(--ext-selected);
   color: var(--ext-gold);
 }
@@ -454,12 +449,12 @@ textarea.ext-input {
   font-size: var(--ext-nav-text);
 }
 .ext-tabs--nav > .ext-tabs__tab:hover:not(:disabled) {
-  border-color: var(--ext-bronze);
+  border-color: var(--ext-edge-on);
   color: var(--ext-ink);
 }
 .ext-tabs--nav > .ext-tabs__tab[aria-selected="true"],
 .ext-tabs--nav > .ext-tabs__tab[aria-checked="true"] {
-  border-color: var(--ext-bronze);
+  border-color: var(--ext-edge-on);
   background: var(--ext-panel-raised);
   box-shadow: inset 0 -2px 0 var(--ext-gold);
   color: var(--ext-gold);
@@ -479,9 +474,9 @@ textarea.ext-input {
   align-items: center;
   gap: var(--ext-space-1);
   padding: 0 0.375rem;
-  border: 1px solid color-mix(in srgb, var(--ext-tone) 55%, transparent);
+  border: 1px solid transparent;
   border-radius: var(--ext-radius);
-  background: color-mix(in srgb, var(--ext-tone) 12%, transparent);
+  background: color-mix(in srgb, var(--ext-tone) 16%, transparent);
   color: var(--ext-tone);
   font-size: var(--ext-text-xs);
   line-height: 1.5;
@@ -596,7 +591,7 @@ textarea.ext-input {
 }
 button.ext-slot:hover:not(:disabled),
 :is(a, button):hover > .ext-slot {
-  border-color: var(--ext-bronze);
+  border-color: var(--ext-edge-on);
 }
 .ext-slot--on {
   border-color: var(--ext-gold);
@@ -762,7 +757,7 @@ button.ext-slot:hover:not(:disabled),
   border-radius: var(--ext-radius);
 }
 .btn:hover:not(:disabled) {
-  border-color: var(--ext-bronze);
+  border-color: var(--ext-edge-on);
   color: var(--ext-gold);
 }
 
@@ -779,19 +774,19 @@ button.ext-slot:hover:not(:disabled),
 }
 .tippy-box.tippy-box[data-theme~="light"][data-placement^="top"]
   > .tippy-arrow::before {
-  border-top-color: var(--ext-bronze);
+  border-top-color: var(--ext-edge);
 }
 .tippy-box.tippy-box[data-theme~="light"][data-placement^="bottom"]
   > .tippy-arrow::before {
-  border-bottom-color: var(--ext-bronze);
+  border-bottom-color: var(--ext-edge);
 }
 .tippy-box.tippy-box[data-theme~="light"][data-placement^="left"]
   > .tippy-arrow::before {
-  border-left-color: var(--ext-bronze);
+  border-left-color: var(--ext-edge);
 }
 .tippy-box.tippy-box[data-theme~="light"][data-placement^="right"]
   > .tippy-arrow::before {
-  border-right-color: var(--ext-bronze);
+  border-right-color: var(--ext-edge);
 }
 
 /* Janela solta que o ímã pôs num vão menor que ela: a moldura e o conteúdo encolhem juntos. */
@@ -823,7 +818,7 @@ button.ext-slot:hover:not(:disabled),
   z-index: 998;
   padding: var(--ext-space-3) var(--ext-space-4);
   transform: translateX(-50%);
-  border: 1px solid var(--ext-bronze);
+  border: 1px solid var(--ext-edge);
   border-radius: var(--ext-radius);
   background: var(--ext-panel-surface);
   box-shadow: 0 6px 20px rgb(0 0 0 / 55%);
@@ -882,7 +877,7 @@ button.ext-slot:hover:not(:disabled),
 }
 /* O mouse muda só a borda: dourado é da escolhida, e ela ganha mesmo com o mouse em cima. */
 .ext-theme .ext-piece:hover:where(:not(:disabled)) {
-  border-color: var(--ext-bronze);
+  border-color: var(--ext-edge-on);
 }
 .ext-theme .ext-piece:is([aria-pressed="true"], [aria-checked="true"]) {
   border-color: var(--ext-gold);
@@ -950,7 +945,7 @@ button.ext-slot:hover:not(:disabled),
   text-align: start;
 }
 .ext-chip:hover {
-  border-color: var(--ext-bronze);
+  border-color: var(--ext-edge-on);
 }
 .ext-chip[aria-pressed="true"] {
   border-color: var(--ext-gold);

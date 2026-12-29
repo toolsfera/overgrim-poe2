@@ -158,7 +158,7 @@ function save() {
   align-items: end;
   gap: var(--ext-space-2) var(--ext-space-3);
   padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-bronze);
+  border: 1px solid var(--ext-edge);
   border-radius: var(--ext-radius);
   background: var(--ext-well);
 }

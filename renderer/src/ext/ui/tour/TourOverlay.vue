@@ -395,7 +395,7 @@ const tip = computed(() => withKeys("tip"));
   width: 33rem;
   max-width: calc(100vw - 2rem);
   padding: var(--ext-space-5);
-  border: 1px solid var(--ext-bronze);
+  border: 1px solid var(--ext-edge);
   border-radius: var(--ext-radius);
   background: var(--ext-panel-surface);
   color: var(--ext-ink);

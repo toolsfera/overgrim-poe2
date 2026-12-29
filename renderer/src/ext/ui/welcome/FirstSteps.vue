@@ -167,7 +167,7 @@ onBeforeUnmount(() => {
   box-sizing: border-box;
   max-width: 62rem;
   padding: var(--ext-pad-part);
-  border: 1px solid var(--ext-bronze);
+  border: 1px solid var(--ext-edge);
   border-radius: var(--ext-radius);
   background: var(--ext-panel-surface);
   color: var(--ext-ink);

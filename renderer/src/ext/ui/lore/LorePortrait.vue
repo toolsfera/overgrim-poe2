@@ -125,7 +125,7 @@ function show() {
   height: 100%;
   object-fit: cover;
   object-position: top;
-  border: 1px solid var(--ext-bronze);
+  border: 1px solid var(--ext-edge);
   border-radius: var(--ext-radius);
   background: var(--ext-well);
 }

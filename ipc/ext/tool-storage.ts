@@ -18,6 +18,7 @@ export const TOOL_STORAGE_KEYS = [
   "gem-overlay-mode",
   "gem-overlay-skills-anchor",
   "gem-overlay-expanded",
+  "item-quality-tab",
   "build-steps",
   "sight-updates",
   "lookup-recent",

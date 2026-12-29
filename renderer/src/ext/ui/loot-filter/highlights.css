@@ -64,7 +64,7 @@
   cursor: pointer;
 }
 .hl-item--pick:hover {
-  border-color: var(--ext-bronze);
+  border-color: var(--ext-edge-on);
 }
 .hl-item--pick[data-on] {
   border-color: var(--ext-gold);

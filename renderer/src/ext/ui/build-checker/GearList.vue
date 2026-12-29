@@ -93,7 +93,7 @@ const showsMods = ({ row, unique }: GearPiece) =>
   opacity: var(--ext-dim);
 }
 .ext-gear__pick:hover {
-  border-color: var(--ext-bronze);
+  border-color: var(--ext-edge-on);
 }
 .ext-gear__pick[aria-selected="true"] {
   border-color: var(--ext-gold);

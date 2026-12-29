@@ -28,7 +28,7 @@
   display: grid;
   gap: var(--ext-space-1);
   padding: var(--ext-space-2);
-  border: 1px solid var(--ext-bronze);
+  border: 1px solid var(--ext-edge);
   background: var(--ext-panel-raised);
 }
 .ext-tools-box h3 {

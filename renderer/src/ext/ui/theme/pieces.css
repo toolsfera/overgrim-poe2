@@ -429,11 +429,6 @@
     );
   }
   :scope .ext-defences .ext-stat[data-tone="bad"] {
-    border-color: color-mix(
-      in srgb,
-      var(--ext-verdict-skip) 38%,
-      var(--ext-line)
-    );
     background: color-mix(
       in srgb,
       var(--ext-verdict-skip) 12%,

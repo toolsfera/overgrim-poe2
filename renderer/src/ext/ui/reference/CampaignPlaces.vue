@@ -63,7 +63,7 @@ const { t } = useExtI18n();
   background: var(--ext-well);
 }
 .ext-places :deep(.ext-sight:hover) {
-  border-color: var(--ext-bronze);
+  border-color: var(--ext-edge-on);
 }
 .ext-places :deep(.ext-sight[data-state="done"]) {
   border-color: color-mix(in srgb, var(--ext-verdict-run) 45%, transparent);

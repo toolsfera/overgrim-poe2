@@ -97,9 +97,9 @@ const ICON: Record<AnswerTone, IconName> = {
 [data-quiet="true"] .ext-answer__head {
   align-items: center;
   padding: 0.45rem 0.65rem;
-  border: 1px solid color-mix(in srgb, var(--tone) 50%, transparent);
+  border: 1px solid var(--ext-edge);
   border-radius: var(--ext-radius);
-  background: color-mix(in srgb, var(--tone) 8%, var(--ext-well));
+  background: color-mix(in srgb, var(--tone) 12%, var(--ext-well));
   color: var(--ext-gold);
   font: 600 0.9375rem/1.3 var(--ext-font-body);
 }
