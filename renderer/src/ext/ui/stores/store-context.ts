@@ -1,5 +1,5 @@
 import { watch } from "vue";
-import { AppConfig } from "@/web/Config";
+import { AppConfig } from "../../adapters/ee2/config";
 import { selectedBuildKey } from "../build-checker/selected-build";
 import { campaignLive } from "../reference/campaign-live";
 import { resetExtStores, type ExtStoreScope } from "./define-ext-store";

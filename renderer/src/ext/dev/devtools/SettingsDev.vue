@@ -147,6 +147,13 @@
         <pre>{{ report.text }}</pre>
       </ExtFold>
     </ExtSection>
+
+    <ExtSection
+      title="Estado das telas"
+      intro="Uma linha por store. Personagem, liga e build zeram sozinhos na troca; o que está no perfil fica."
+    >
+      <StoreList />
+    </ExtSection>
   </div>
 </template>
 
@@ -182,6 +189,7 @@ import {
   type JobAnswer,
 } from "./dev-client";
 import type { CommandInfo, JobStatus } from "./job";
+import StoreList from "./StoreList.vue";
 import { byUrgency, type Status, type Version } from "./status-view.mjs";
 
 /** A situação do projeto e os comandos de quem desenvolve. Nada daqui vai no app instalado. */
