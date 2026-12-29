@@ -208,25 +208,3 @@ export function buildTrendChart(
     singlePoint: ordered.length === 1,
   };
 }
-
-/** Pontos do traço num quadro de `width` × `height`; vazio com menos de duas horas. */
-export function trendPoints(
-  { quotes }: PairTrend,
-  width: number,
-  height: number,
-): string {
-  const rates = quotes.map((quote) => quote.rate).reverse();
-  if (rates.length < 2) return "";
-  const min = Math.min(...rates);
-  const span = Math.max(...rates) - min;
-  const margin = height / 10;
-  return rates
-    .map((rate, i) => {
-      const x = (i / (rates.length - 1)) * width;
-      const y = span
-        ? height - margin - ((rate - min) / span) * (height - 2 * margin)
-        : height / 2;
-      return `${x.toFixed(2)},${y.toFixed(2)}`;
-    })
-    .join(" ");
-}

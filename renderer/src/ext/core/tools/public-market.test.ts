@@ -3,7 +3,6 @@ import {
   buildTrendChart,
   exchangeQuote,
   pairTrend,
-  trendPoints,
   type ExchangeHour,
 } from "./public-market";
 
@@ -132,13 +131,11 @@ describe("pairTrend", () => {
     expect(trend.latest.rate).toBe(300);
     expect(trend.quotes).toHaveLength(2);
     expect(trend.change).toBeCloseTo(0.5);
-    expect(trendPoints(trend, 100, 40)).toBe("0.00,36.00 100.00,4.00");
   });
 
-  it("uma hora só não tem variação nem traço; par igual ou ausente não existe", () => {
+  it("uma hora só não tem variação; par igual ou ausente não existe", () => {
     const trend = pairTrend([hours[0]], "Standard", "divine", "exalted")!;
     expect(trend.change).toBeNull();
-    expect(trendPoints(trend, 100, 40)).toBe("");
     expect(pairTrend(hours, "Standard", "divine", "divine")).toBeNull();
     expect(pairTrend(hours, "Hardcore", "divine", "exalted")).toBeNull();
   });

@@ -16,17 +16,7 @@
     </div>
     <component :is="current" v-else-if="sourceDoc" />
 
-    <!-- Meu filtro tem o próprio botão de salvar; Testar não muda nada. -->
-    <template
-      v-if="
-        sourceDoc &&
-        !loading &&
-        !loadError &&
-        active !== 'home' &&
-        active !== 'simulate'
-      "
-      #footer
-    >
+    <template v-if="sourceDoc && !loading && !loadError" #footer>
       <HighlightSaveBar />
     </template>
   </ToolPanel>

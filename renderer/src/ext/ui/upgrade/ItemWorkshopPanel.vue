@@ -1,26 +1,15 @@
 <template>
   <div class="ext-workshop">
     <!-- A resposta curta primeiro: vale mexer nesta peça? -->
-    <section class="ext-workshop__verdict" :data-verdict="verdict">
-      <ExtSlot size="3.5rem" :image="icon" icon="armour" />
-      <div>
-        <div class="ext-workshop__name">
-          <h3>{{ slotName ?? candidate.name }}</h3>
-          <ExtBadge
-            v-if="state"
-            :tone="state.tone"
-            :label="t(`build_checker.gear.state.${state.gear}`)"
-          />
-        </div>
-        <strong v-if="slotName">{{ candidate.name }}</strong>
-        <p>{{ t(`upgrade.workshop.verdict.${verdict}`, { useful, total }) }}</p>
-      </div>
-      <div class="ext-workshop__verdict-actions">
+    <ExtSheetHead
+      :image="icon"
+      :title="slotName ?? candidate.name"
+      :note="slotName ? candidate.name : undefined"
+    >
+      <template #actions>
         <ExtButton
           icon="buy"
-          :variant="
-            verdict === 'replace' || verdict === 'behind' ? 'cta' : 'default'
-          "
+          :variant="skip ? 'cta' : 'default'"
           :label="t('build_checker.gear.buy')"
           :hint="t('build_checker.gear.buy_hint')"
           @click="
@@ -38,11 +27,19 @@
           :hint="t('reference.bases.mods_hint')"
           @click="openMods"
         />
-      </div>
-    </section>
+      </template>
+    </ExtSheetHead>
+    <div class="ext-part ext-workshop__verdict">
+      <p>
+        <strong v-if="state" :data-tone="state.tone"
+          >{{ t(`build_checker.gear.state.${state.gear}`) }}.</strong
+        >
+        {{ t(`upgrade.workshop.verdict.${verdict}`, { useful, total }) }}
+      </p>
+    </div>
 
-    <div class="ext-workshop__cols">
-      <section>
+    <div class="ext-parts">
+      <section class="ext-part" data-tone="mine">
         <h4>{{ t("upgrade.workshop.look") }}</h4>
         <!-- Afixos: quantos de cada lado, em pontos (cheio = ocupado). -->
         <div v-if="diagnosis.prefixes.max" class="ext-workshop__affixes">
@@ -93,11 +90,8 @@
         </p>
       </section>
 
-      <section v-if="build">
-        <h4
-          :data-lack="missing.length > 0"
-          :title="t('build_checker.crit_guide_hint')"
-        >
+      <section v-if="build" class="ext-part" data-tone="goal">
+        <h4 :title="t('build_checker.crit_guide_hint')">
           {{ t("build_checker.crit_guide_missing", [missing.length]) }}
         </h4>
         <ul v-if="missing.length" class="ext-workshop__mods">
@@ -118,19 +112,15 @@
           {{ t("upgrade.workshop.nothing_missing") }}
         </p>
       </section>
-      <p v-else class="ext-workshop__muted">
+      <p v-else class="ext-part ext-workshop__muted">
         {{ t("upgrade.workshop.no_build") }}
       </p>
     </div>
 
-    <component
-      :is="skip && steps.length ? ExtFold : 'div'"
-      :open="skip ? false : undefined"
-      :label="skip ? t('upgrade.workshop.plan_anyway') : undefined"
-    >
-      <h3 v-if="!skip || !steps.length" class="ext-workshop__title">
+    <section class="ext-part" data-tone="soft">
+      <h4>
         {{ t(skip ? "upgrade.workshop.plan_anyway" : "upgrade.workshop.plan") }}
-      </h3>
+      </h4>
       <p v-if="!steps.length" class="ext-workshop__muted">
         {{ t("upgrade.workshop.plan_empty") }}
       </p>
@@ -143,7 +133,9 @@
           :data-later="step.later"
           :title="step.later ? t('upgrade.workshop.later_hint') : undefined"
         >
-          <ExtSlot size="2.5rem" :image="step.icon" icon="craft" />
+          <b>{{ index + 1 }}</b>
+          <img v-if="step.icon" :src="step.icon" alt="" />
+          <span v-else />
           <div class="ext-workshop__step-body">
             <span
               v-if="index === nextIndex && !skip"
@@ -213,44 +205,46 @@
           </div>
         </li>
       </ol>
-    </component>
-    <p v-if="spent" class="ext-workshop__spent">
-      {{ t("upgrade.workshop.spent") }}
-      <PriceTag :amount="spent" currency="exalted" />
-    </p>
-
-    <!-- Todos os métodos, como no Craft of Exile: riscado = não funciona agora. -->
-    <ExtFold :label="t('upgrade.workshop.options')">
-      <p class="ext-workshop__muted">
-        {{ t("upgrade.workshop.options_hint") }}
+      <p v-if="spent" class="ext-workshop__spent">
+        {{ t("upgrade.workshop.spent") }}
+        <PriceTag :amount="spent" currency="exalted" />
       </p>
-      <ul class="ext-workshop__options">
-        <li
-          v-for="option in options"
-          :key="option.id"
-          :data-blocked="option.blocked"
-          :data-plan="option.plan"
-          :title="option.title"
-        >
-          <img v-if="option.icon" :src="option.icon" alt="" />
-          <span>{{ option.name }}</span>
-        </li>
-      </ul>
-    </ExtFold>
+    </section>
 
-    <ExtFold
-      v-if="socketItem"
-      :label="pricingMsg.workshop_runes_title"
-      class="ext-workshop__runes"
-    >
-      <SocketSimulator :item="socketItem" />
-    </ExtFold>
+    <div class="ext-part">
+      <!-- Todos os métodos, como no Craft of Exile: riscado = não funciona agora. -->
+      <ExtFold :label="t('upgrade.workshop.options')">
+        <p class="ext-workshop__muted">
+          {{ t("upgrade.workshop.options_hint") }}
+        </p>
+        <ul class="ext-workshop__options">
+          <li
+            v-for="option in options"
+            :key="option.id"
+            :data-blocked="option.blocked"
+            :data-plan="option.plan"
+            :title="option.title"
+          >
+            <img v-if="option.icon" :src="option.icon" alt="" />
+            <span>{{ option.name }}</span>
+          </li>
+        </ul>
+      </ExtFold>
 
-    <ContextualAi
-      topic="workshop"
-      :context="aiContext"
-      :subject="candidate.name"
-    />
+      <ExtFold
+        v-if="socketItem"
+        :label="pricingMsg.workshop_runes_title"
+        class="ext-workshop__runes"
+      >
+        <SocketSimulator :item="socketItem" />
+      </ExtFold>
+
+      <ContextualAi
+        topic="workshop"
+        :context="aiContext"
+        :subject="candidate.name"
+      />
+    </div>
   </div>
 </template>
 
@@ -293,7 +287,7 @@ import {
   ExtFold,
   ExtIcon,
   ExtInput,
-  ExtSlot,
+  ExtSheetHead,
 } from "../components";
 
 type StateView = {
@@ -528,68 +522,26 @@ const aiContext = computed(() => ({
 
 <style scoped>
 .ext-workshop {
-  display: grid;
-  gap: var(--ext-space-4);
+  align-content: start;
 }
 .ext-workshop__verdict {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--ext-space-4);
-  padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
+  padding-top: 0;
+  font-size: var(--ext-text-lg);
 }
-.ext-workshop__verdict > div:nth-child(2) {
-  display: grid;
-  flex: 1 1 18rem;
-  gap: var(--ext-space-1);
+.ext-workshop__verdict strong {
+  font-weight: 600;
 }
-.ext-workshop__name {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--ext-space-3);
+.ext-workshop__verdict [data-tone="bad"] {
+  color: var(--ext-verdict-skip);
 }
-.ext-workshop__name h3,
-.ext-workshop__title {
-  margin: 0;
-  color: var(--ext-gold);
-  font: normal 1.375rem var(--ext-font-display);
+.ext-workshop__verdict [data-tone="warn"] {
+  color: var(--ext-verdict-caution);
 }
-.ext-workshop__title {
-  margin-top: var(--ext-space-2);
-  font-size: 1.125rem;
+.ext-workshop__verdict [data-tone="good"] {
+  color: var(--ext-verdict-run);
 }
-.ext-workshop__verdict p,
 .ext-workshop__ok {
   margin: 0;
-}
-.ext-workshop__verdict-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--ext-space-2);
-}
-.ext-workshop__cols {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-  gap: var(--ext-space-3);
-}
-/* As mesmas caixas de "Falta" e "Já tem" do Verificador. */
-.ext-workshop__cols > section {
-  padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
-}
-.ext-workshop__cols h4 {
-  margin: 0 0 var(--ext-space-3);
-  color: var(--ext-ink);
-  font: normal var(--ext-text-box) var(--ext-font-display);
-}
-.ext-workshop__cols h4[data-lack="true"] {
-  color: var(--ext-verdict-skip);
 }
 .ext-workshop__now {
   color: var(--ext-gold);
@@ -631,7 +583,6 @@ const aiContext = computed(() => ({
   flex-wrap: wrap;
   align-items: center;
   gap: var(--ext-space-3);
-  margin-bottom: var(--ext-space-3);
 }
 .ext-workshop__affix {
   display: inline-flex;
@@ -743,15 +694,27 @@ const aiContext = computed(() => ({
 }
 .ext-workshop__steps > li {
   display: grid;
-  grid-template-columns: 2.5rem 1fr auto;
-  gap: var(--ext-space-3);
-  padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-line);
+  grid-template-columns: 1.5rem 2.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--ext-space-3) var(--ext-space-4);
+  padding: var(--ext-space-3);
   border-radius: var(--ext-radius);
-  background: var(--ext-well);
+}
+.ext-workshop__steps > li:nth-child(odd) {
+  background: color-mix(in srgb, var(--ext-bg) 35%, transparent);
+}
+.ext-workshop__steps > li > b {
+  color: var(--ext-gold);
+  font: normal 1.375rem/1 var(--ext-font-display);
+  text-align: center;
+}
+.ext-workshop__steps > li > img {
+  width: 2.25rem;
+  height: 2.25rem;
+  object-fit: contain;
 }
 .ext-workshop__steps > li[data-next="true"] {
-  border-color: var(--ext-gold);
+  background: var(--ext-selected);
 }
 .ext-workshop__steps > li[data-later="true"] {
   opacity: var(--ext-dim);

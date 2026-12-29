@@ -11,7 +11,7 @@
     <img v-if="image" :src="image" alt="" draggable="false" />
     <span>
       <strong>{{ name }}</strong>
-      <small v-if="note">{{ note }}</small>
+      <small v-if="note" :data-tone="tone">{{ note }}</small>
     </span>
     <slot name="end" />
   </button>
@@ -30,8 +30,16 @@ withDefaults(
     /** Já está bom ou não pesa: recua até o mouse passar. */
     quiet?: boolean;
     hint?: string;
+    /** A cor da nota, quando ela é um veredito. */
+    tone?: "good" | "warn" | "bad";
   }>(),
-  { note: undefined, image: undefined, rank: undefined, hint: undefined },
+  {
+    note: undefined,
+    image: undefined,
+    rank: undefined,
+    hint: undefined,
+    tone: undefined,
+  },
 );
 </script>
 
@@ -77,6 +85,18 @@ withDefaults(
   display: block;
   color: var(--ext-muted);
   font-size: var(--ext-text-sm);
+}
+.ext-pick-row [data-tone="good"] {
+  color: var(--ext-verdict-run);
+}
+.ext-pick-row [data-tone="warn"] {
+  color: var(--ext-verdict-caution);
+}
+.ext-pick-row [data-tone="bad"] {
+  color: var(--ext-verdict-skip);
+}
+.ext-pick-row:disabled {
+  opacity: var(--ext-dim);
 }
 .ext-pick-row[data-quiet]:not(:hover, :focus-visible, [aria-selected="true"]) {
   opacity: var(--ext-dim);

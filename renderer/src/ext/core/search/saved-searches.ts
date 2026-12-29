@@ -1,6 +1,7 @@
 import {
   GAME_SEARCH_LIMITS,
   type BuilderTerm,
+  type GameSearchPlace,
   type SavedGameSearch,
 } from "../settings/addon-settings";
 
@@ -12,7 +13,12 @@ export type { SavedGameSearch };
  */
 export function saveGameSearch(
   list: SavedGameSearch[],
-  entry: { name: string; text: string; terms?: BuilderTerm[] },
+  entry: {
+    name: string;
+    text: string;
+    terms?: BuilderTerm[];
+    place?: GameSearchPlace;
+  },
 ): SavedGameSearch[] {
   const name = entry.name.trim().slice(0, GAME_SEARCH_LIMITS.name);
   const text = entry.text.trim().slice(0, GAME_SEARCH_LIMITS.text);
@@ -28,6 +34,7 @@ export function saveGameSearch(
       .slice(0, GAME_SEARCH_LIMITS.terms)
       .map((t) => ({ ...t }));
   }
+  if (entry.place) saved.place = entry.place;
   if (at >= 0) return list.map((s, i) => (i === at ? saved : s));
   if (list.length >= GAME_SEARCH_LIMITS.saved) return list;
   return [...list, saved];

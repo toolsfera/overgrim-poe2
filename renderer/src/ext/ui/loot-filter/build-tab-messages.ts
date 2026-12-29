@@ -1,6 +1,12 @@
 /** Textos da aba Build do filtro de loot. */
 export const lootFilterBuildEn = {
   title: "Filter for my build",
+  fast: "The fastest way",
+  use_title: "Filter for the build you already loaded",
+  level: "level {0}",
+  weapons_note: "Rares of other weapons disappear in endgame.",
+  defences_note: "Rares of other defences disappear in endgame.",
+  options: "What happens to the rest",
   intro:
     "Has the last word on ordinary gear. Pricey items, your highlights, valuable bases and your changes in Customize always win.",
   use: "Use the loaded build",
@@ -54,6 +60,12 @@ export const lootFilterBuildEn = {
 
 export const lootFilterBuildPt: typeof lootFilterBuildEn = {
   title: "Filtro para a minha build",
+  fast: "O mais rápido",
+  use_title: "Filtrar pela build que você já carregou",
+  level: "nível {0}",
+  weapons_note: "Raros de outras armas somem no endgame.",
+  defences_note: "Raros de outra defesa somem no endgame.",
+  options: "O que muda no chão",
   intro:
     "Decide por último, e só sobre equipamento comum. Itens caros, seus destaques, bases de valor e o que você mudou em Personalizar sempre valem mais.",
   use: "Usar a build carregada",

@@ -214,7 +214,12 @@ function reset() {
 
 <style scoped>
 .ext-lf-tier {
+  container-type: inline-size;
   padding: var(--ext-space-2);
+  border-radius: var(--ext-radius);
+}
+.ext-lf-tier:nth-child(odd) {
+  background: color-mix(in srgb, var(--ext-ink) 3%, transparent);
 }
 .ext-lf-tier--disabled .ext-lf-tier__rule {
   color: var(--ext-dim);
@@ -222,7 +227,7 @@ function reset() {
 .ext-lf-tier__head {
   display: flex;
   align-items: center;
-  gap: var(--ext-space-2);
+  gap: var(--ext-space-3);
 }
 .ext-lf-tier__check {
   display: inline-flex;
@@ -239,6 +244,33 @@ function reset() {
 }
 .ext-lf-tier__rule small {
   color: var(--ext-muted);
+}
+/* Estreita, a regra desce: o nome do item não encurta para ela caber. */
+@container (max-width: 40rem) {
+  .ext-lf-tier__head {
+    flex-wrap: wrap;
+  }
+  .ext-lf-tier__head > .ext-lf-tier__preview {
+    flex: 1 1 60%;
+  }
+  .ext-lf-tier__head > .ext-lf-tier__rule {
+    flex: 1 0 100%;
+    order: 1;
+    padding-inline-start: calc(1.25rem + var(--ext-space-3));
+    color: var(--ext-muted);
+  }
+}
+@container (max-width: 28rem) {
+  .ext-lf-tier__head > .ext-lf-tier__preview {
+    flex: 1 0 100%;
+    order: 1;
+  }
+  .ext-lf-tier__head > .ext-lf-tier__check {
+    margin-inline-end: auto;
+  }
+  .ext-lf-tier__head > .ext-lf-tier__rule {
+    padding: 0;
+  }
 }
 .ext-lf-tier__changed {
   flex: none;

@@ -99,6 +99,9 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.hl-body > .hl-detail {
+  white-space: normal;
+}
 .hl-detail {
   color: var(--ext-muted);
   font-size: 0.85em;

@@ -820,6 +820,23 @@ export const en = {
     },
   },
   game_search: {
+    way_has: "What the waystone has",
+    way_has_note: "Tick only what matters. With nothing ticked, anything goes.",
+    saved_start: "Build a search and keep it here",
+    hotkey: "Hotkey",
+    vendor_groups: {
+      survive: "To survive",
+      resistances: "Resistances",
+      damage: "To hit harder",
+      levels: "Skill levels",
+      other: "Other",
+    },
+    place: {
+      label: "Where it is used",
+      waystone: "Waystones",
+      vendor: "Vendor and stash",
+      builder: "Built from scratch",
+    },
     name: "Game search",
     intro:
       "Tick what you are looking for and paste the result into the stash or vendor search box.",
@@ -879,6 +896,13 @@ export const en = {
     hotkey_input_hint: "Click and press the key; Backspace clears it.",
     hotkey_repeated: "Hotkey used twice",
     builder: {
+      drag: "Drag to another column",
+      drop: "Drag a term here",
+      role_notes: {
+        all: "All at the same time",
+        any: "One of them is enough",
+        none: "Leaves the search",
+      },
       title: "Build from scratch",
       hint: "Find a game mod or write some text, then say if the item must, may or must not have it.",
       find_stat: "Find a game mod (e.g. maximum life)",
@@ -911,6 +935,12 @@ export const en = {
       },
     },
     tester: {
+      your_item: "Your item",
+      term: "Term",
+      where: "What it found",
+      answer: "The answer",
+      waiting:
+        "Type the search and paste the item: this shows whether it lights up and why.",
       title: "Test",
       hint: "Copy the item in game (Ctrl+C) and paste it below to see if the search highlights it. This is a simulation: the game has the final word.",
       search: "Search",
@@ -2672,9 +2702,6 @@ export const en = {
   castles_legend: {
     attack: "Under attack",
     moon: "Blood Moon",
-  },
-  filter_preview: {
-    toggle: "Compare all 7 strictness levels",
   },
   essences_priority: {
     filter_slot: "Focus priority slot ({0})",

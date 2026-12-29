@@ -9,6 +9,9 @@ All notable changes to Overgrim. The base app changes are in the [Exiled Exchang
 - Gems, Bases, Mods by base, Runes, Essences, Omens, Unique ranking and Search everything: search first, a leaner table and a sheet beside it with everything about the chosen row. In narrow windows the sheet slides up from the bottom.
 - Gems: filter by the gems your build or guide uses, and see where each one goes. Omens: filter by prefix, suffix or removal, with when and how to use each one.
 - Castles: a larger map with the castle under attack already open beside it.
+- Item Workshop and Exchange Favorites: pick on the left, read on the right. The craft steps are always open, and the rate, the converter and a full-width chart share one screen.
+- Loot filter: the ground preview stays in view while you change the filter, Customize picks one group at a time with Show all and Hide all, and Test puts the answer first.
+- Game search: every option is grouped by purpose, the finished text and Paste in game stay in the footer, saved searches show where they are used, and the builder has one column for must have, may have and must not have.
 - Endgame bosses and mechanics: a list on the left with the full sheet on the right, and the total cost of the entry keys.
 - Campaign: what you left behind is always open, and All acts lists only the areas with permanent bonuses until you ask for the rest.
 - Build Checker: your piece and the guide's now face each other, each with its own mods below it, and the sheet stays next to the list in small windows.

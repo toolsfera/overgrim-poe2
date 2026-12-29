@@ -100,7 +100,7 @@ describe("useToolStorage", () => {
     );
   });
 
-  it("migra estado local não-padrão para o servidor quando GET retorna 404", async () => {
+  it("migra estado local não-padrão para o servidor quando ainda não há arquivo", async () => {
     const storage = createMemoryStorage();
     storage.setItem(
       "overgrim:exchange-favorites",
@@ -109,7 +109,7 @@ describe("useToolStorage", () => {
     stubHttpWindow(storage);
     const fetchMock = vi
       .fn()
-      .mockResolvedValueOnce(new Response(null, { status: 404 }))
+      .mockResolvedValueOnce(new Response(null, { status: 204 }))
       .mockResolvedValueOnce(new Response(null, { status: 204 }));
     vi.stubGlobal("fetch", fetchMock);
 

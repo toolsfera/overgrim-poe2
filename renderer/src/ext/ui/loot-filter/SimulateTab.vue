@@ -1,49 +1,80 @@
 <template>
-  <div class="lf-test" @paste="onPaste">
-    <p class="lf-test__muted">{{ t("loot_filter_tabs.simulate.intro") }}</p>
-    <ExtInput
-      v-model="query"
-      type="search"
-      class="lf-test__search"
-      :placeholder="t('loot_filter_tabs.simulate.search')"
-      :aria-label="t('loot_filter_tabs.simulate.search')"
-    />
-    <div v-if="query.trim()" class="lf-test__chips">
-      <button
-        v-for="option in found"
-        :key="option.id"
-        type="button"
-        class="ext-chip"
-        @click="choose(option)"
+  <ExtPickSheet ref="layout" class="lf-test" @paste="onPaste">
+    <template #list>
+      <div class="ext-pick-group">
+        <h3>{{ t("loot_filter_tabs.simulate.what") }}</h3>
+        <ExtInput
+          v-model="query"
+          type="search"
+          :placeholder="t('loot_filter_tabs.simulate.search')"
+          :aria-label="t('loot_filter_tabs.simulate.search')"
+        />
+        <div
+          class="ext-pick-group__rows"
+          role="listbox"
+          :aria-label="t('loot_filter_tabs.simulate.what')"
+        >
+          <ExtPickRow
+            v-for="option in query.trim() ? found : samples"
+            :key="option.id"
+            :image="option.icon"
+            :name="option.name"
+            :note="query.trim() ? option.english : undefined"
+            :selected="option.id === chosen?.id"
+            @click="choose(option)"
+          />
+        </div>
+        <p v-if="query.trim() && !found.length">
+          {{ t("guides.no_results", [query.trim()]) }}
+        </p>
+        <p>{{ t("loot_filter_tabs.simulate.paste_hint") }}</p>
+        <p v-if="error" class="lf-test__error" role="alert">{{ error }}</p>
+      </div>
+    </template>
+    <!-- A resposta antes da explicação: aparece ou não, por quê, e como fica no chão. -->
+    <div v-if="item && result">
+      <ExtSheetHead
+        :image="chosen?.icon ?? itemIcon(item.baseType)"
+        :title="chosen?.name ?? groundName"
+        :note="
+          decided
+            ? t('loot_filter_tabs.simulate.because', { rule: decided })
+            : t('loot_filter_tabs.simulate.no_rule')
+        "
       >
-        <img v-if="option.icon" :src="option.icon" alt="" />
-        <span :data-unique="option.kind === 'unique' || undefined">
-          {{ option.name }}
-          <small v-if="option.english">{{ option.english }}</small>
-        </span>
-      </button>
-      <p v-if="!found.length" class="lf-test__muted">
-        {{ t("guides.no_results", [query.trim()]) }}
-      </p>
-    </div>
-    <div v-else class="lf-test__chips">
-      <button
-        v-for="option in samples"
-        :key="option.id"
-        type="button"
-        class="ext-chip"
-        :aria-pressed="option.id === chosen?.id"
-        @click="choose(option)"
-      >
-        <img v-if="option.icon" :src="option.icon" alt="" />
-        <span :data-unique="option.kind === 'unique' || undefined">{{
-          option.name
-        }}</span>
-      </button>
-    </div>
-
-    <template v-if="item && result">
-      <div class="lf-test__settings">
+        <template #title>
+          <span class="lf-test__answer" :data-hidden="hidden">
+            <ExtIcon :name="hidden ? 'eye-off' : 'eye'" />
+            {{
+              t(
+                hidden
+                  ? "loot_filter_tabs.simulate.hide"
+                  : result.action === "Minimal"
+                    ? "loot_filter_tabs.simulate.minimal"
+                    : "loot_filter_tabs.simulate.show",
+              )
+            }}
+          </span>
+        </template>
+        <template #actions>
+          <ExtButton
+            v-if="canChange"
+            :icon="hidden ? 'eye' : 'eye-off'"
+            :label="
+              t(
+                hidden
+                  ? 'loot_filter_tabs.simulate.always_show'
+                  : 'loot_filter_tabs.simulate.always_hide',
+              )
+            "
+            :hint="
+              t('loot_filter_tabs.simulate.change_hint', { rule: decided })
+            "
+            @click="toggleRule"
+          />
+        </template>
+      </ExtSheetHead>
+      <div class="ext-part lf-test__settings">
         <label v-if="chosen?.kind === 'gear'">
           <span>{{ t("loot_filter_tabs.simulate.rarity") }}</span>
           <ExtTabs v-model="rarity" :tabs="rarityTabs" />
@@ -64,7 +95,6 @@
         </label>
       </div>
 
-      <!-- O chão do jogo com o rótulo como ele cai: a resposta antes da explicação. -->
       <div class="lf-test__ground" :data-hidden="hidden">
         <ItemLabel
           v-if="!hidden"
@@ -78,51 +108,15 @@
         </span>
       </div>
 
-      <section class="lf-test__answer">
-        <div>
-          <h4 :data-hidden="hidden">
-            <ExtIcon :name="hidden ? 'eye-off' : 'eye'" />
-            {{
-              t(
-                hidden
-                  ? "loot_filter_tabs.simulate.hide"
-                  : result.action === "Minimal"
-                    ? "loot_filter_tabs.simulate.minimal"
-                    : "loot_filter_tabs.simulate.show",
-              )
-            }}
-          </h4>
-          <p class="lf-test__muted">
-            {{
-              decided
-                ? t("loot_filter_tabs.simulate.because", { rule: decided })
-                : t("loot_filter_tabs.simulate.no_rule")
-            }}
-          </p>
-          <!-- Com som, feixe ou ícone, ele se destaca de longe: mostra quais. -->
-          <ItemLabel
-            v-if="!hidden && hasMarks"
-            :visuals="result.visuals"
-            :text="groundName"
-            :sound-type="result.decidedBy?.type"
-          />
-        </div>
-        <ExtButton
-          v-if="canChange"
-          :icon="hidden ? 'eye' : 'eye-off'"
-          :label="
-            t(
-              hidden
-                ? 'loot_filter_tabs.simulate.always_show'
-                : 'loot_filter_tabs.simulate.always_hide',
-            )
-          "
-          :hint="t('loot_filter_tabs.simulate.change_hint', { rule: decided })"
-          @click="toggleRule"
+      <div v-if="!hidden && hasMarks" class="ext-part">
+        <!-- Com som, feixe ou ícone, ele se destaca de longe: mostra quais. -->
+        <ItemLabel
+          :visuals="result.visuals"
+          :text="groundName"
+          :sound-type="result.decidedBy?.type"
         />
-      </section>
-
-      <section class="lf-test__levels">
+      </div>
+      <section class="ext-part">
         <h4>{{ t("loot_filter_tabs.simulate.by_level") }}</h4>
         <div class="ext-theme ext-pieces">
           <button
@@ -157,7 +151,6 @@
           </button>
         </div>
       </section>
-
       <ExtNote
         v-if="result.unevaluated.length"
         tone="warn"
@@ -167,15 +160,12 @@
           })
         "
       />
-    </template>
-
-    <p v-if="error" class="lf-test__error" role="alert">{{ error }}</p>
-    <ExtNote :text="t('loot_filter_tabs.simulate.paste_hint')" />
-  </div>
+    </div>
+  </ExtPickSheet>
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, ref, useTemplateRef } from "vue";
 import { parseClipboard } from "@/parser";
 import { searchTerms } from "../../core/crafting/guide-search";
 import { catalogTier, sectionTitles } from "../../core/loot-filter/catalog";
@@ -189,7 +179,17 @@ import {
 } from "../../core/loot-filter/types";
 import { localizedBaseName } from "../../adapters/ee2-data/weapon-class";
 import { toFilterItem } from "../../adapters/ee2-item/loot-filter-item";
-import { ExtButton, ExtIcon, ExtInput, ExtNote, ExtTabs } from "../components";
+import { itemIcon } from "../../adapters/ee2-data/crafting-text";
+import {
+  ExtButton,
+  ExtIcon,
+  ExtInput,
+  ExtNote,
+  ExtPickRow,
+  ExtPickSheet,
+  ExtSheetHead,
+  ExtTabs,
+} from "../components";
 import { useExtI18n } from "../i18n";
 import { campaignLive } from "../reference/campaign-live";
 import { useWornPieces } from "../reference/use-worn-bases";
@@ -258,11 +258,13 @@ const areaLevel = ref(
   campaignLive.fightLevel > 0 ? campaignLive.fightLevel : PREVIEW_AREA_LEVEL,
 );
 
+const layout = useTemplateRef("layout");
 function choose(drop: TestDrop) {
   picked.value = drop;
   pasted.value = undefined;
   query.value = "";
   error.value = "";
+  return layout.value?.reveal();
 }
 
 const rarityTabs = computed(() =>
@@ -394,38 +396,18 @@ function onPaste(event: ClipboardEvent) {
 </script>
 
 <style scoped>
-.lf-test {
-  display: grid;
-  gap: var(--ext-space-3);
+.lf-test__answer {
+  color: var(--ext-verdict-run);
 }
-.lf-test p,
-.lf-test h4 {
-  margin: 0;
-}
-.lf-test__muted {
-  color: var(--ext-muted);
-  font-size: 0.8125rem;
+.lf-test__answer[data-hidden="true"] {
+  color: var(--ext-verdict-skip);
 }
 .lf-test__error {
   color: var(--ext-verdict-skip);
 }
-.lf-test__search {
-  width: 100%;
-  font-size: 1rem;
-}
-.lf-test__chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--ext-space-2);
-}
-.lf-test__chips small {
-  color: var(--ext-muted);
-}
-.lf-test__chips [data-unique] {
-  color: var(--ext-rarity-unique);
-}
 .lf-test__settings {
   display: flex;
+  padding-top: 0;
   flex-wrap: wrap;
   gap: var(--ext-space-3) var(--ext-space-4);
 }
@@ -444,8 +426,6 @@ function onPaste(event: ClipboardEvent) {
   display: grid;
   place-items: center;
   min-height: 9rem;
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
   background: #251913 url("/images/ext/loot-filter/preview-scene.webp") center
     52% / cover;
   --ground-label-max: 1.25rem;
@@ -458,28 +438,6 @@ function onPaste(event: ClipboardEvent) {
   border-radius: var(--ext-radius);
   background: rgb(0 0 0 / 60%);
   color: var(--ext-muted);
-}
-.lf-test__answer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--ext-space-3);
-}
-.lf-test__answer > div {
-  display: grid;
-  flex: 1 1 20rem;
-  gap: var(--ext-space-1);
-}
-.lf-test h4 {
-  color: var(--ext-gold);
-  font: normal var(--ext-text-box) var(--ext-font-display);
-}
-.lf-test__answer h4 {
-  color: var(--ext-verdict-run);
-}
-.lf-test__answer h4[data-hidden="true"] {
-  color: var(--ext-verdict-skip);
 }
 .lf-test__levels [data-hidden="true"] > .ext-piece__art {
   opacity: 0.4;

@@ -183,7 +183,12 @@ async function handle(
     if (isToolStorageKey(key)) {
       if (req.method === "GET") {
         const stored = await deps.toolStorage.read(key);
-        sendJson(res, stored ? 200 : 404, stored ?? { error: "not-found" });
+        if (stored) sendJson(res, 200, stored);
+        else {
+          // Nada salvo ainda é o normal: um 404 encheria o console de erro falso.
+          res.statusCode = 204;
+          res.end();
+        }
         return;
       }
       if (req.method === "PUT") {

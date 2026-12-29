@@ -180,6 +180,7 @@ function exampleName(item: { baseType: string; uniqueName?: string }) {
   font-size: var(--ext-text-sm);
 }
 .lf-preview {
+  container-type: inline-size;
   display: grid;
   gap: var(--ext-space-2);
   margin: 0;
@@ -215,6 +216,13 @@ function exampleName(item: { baseType: string; uniqueName?: string }) {
     52% / cover;
   list-style: none;
   --ground-label-max: clamp(11px, 1.6vw, 16px);
+}
+/* Ao lado das opções o chão é estreito: o nome do item cabe inteiro. */
+@container (max-width: 32rem) {
+  .lf-preview__scene {
+    padding-inline: var(--ext-space-2);
+    --ground-label-max: 13px;
+  }
 }
 .lf-preview__scene li {
   min-width: 0;

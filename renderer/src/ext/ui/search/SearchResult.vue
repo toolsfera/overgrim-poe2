@@ -1,5 +1,5 @@
 <template>
-  <!-- Preso no pé da janela: o texto muda à vista enquanto a pessoa marca as opções. -->
+  <!-- No rodapé da janela: o texto muda à vista enquanto a pessoa marca as opções. -->
   <div class="ext-sr">
     <p v-if="!text" class="ext-sr__muted">{{ t("game_search.empty") }}</p>
     <template v-else>
@@ -14,26 +14,6 @@
       </div>
       <p v-if="tooLong" class="ext-sr__over">{{ t("game_search.too_long") }}</p>
       <div class="ext-sr__bar">
-        <ExtButton
-          variant="cta"
-          icon="paste"
-          :hint="t('game_search.paste_hint')"
-          :label="t('game_search.paste')"
-          @click="paste"
-        />
-        <ExtButton
-          variant="ghost"
-          :icon="copied ? 'check' : 'copy'"
-          :label="copied ? t('game_search.copied') : t('game_search.copy')"
-          @click="copy"
-        />
-        <ExtButton
-          variant="ghost"
-          icon="test"
-          :hint="t('game_search.test_hint')"
-          :label="t('game_search.test')"
-          @click="$emit('test', text)"
-        />
         <form v-if="saving" class="ext-sr__save" @submit.prevent="save">
           <ExtInput
             ref="nameField"
@@ -57,6 +37,26 @@
           icon="bookmark"
           :label="t('game_search.save')"
           @click="startSaving"
+        />
+        <ExtButton
+          variant="ghost"
+          icon="test"
+          :hint="t('game_search.test_hint')"
+          :label="t('game_search.test')"
+          @click="$emit('test', text)"
+        />
+        <ExtButton
+          variant="ghost"
+          :icon="copied ? 'check' : 'copy'"
+          :label="copied ? t('game_search.copied') : t('game_search.copy')"
+          @click="copy"
+        />
+        <ExtButton
+          variant="cta"
+          icon="paste"
+          :hint="t('game_search.paste_hint')"
+          :label="t('game_search.paste')"
+          @click="paste"
         />
       </div>
     </template>
@@ -128,15 +128,12 @@ export default defineComponent({
 
 <style scoped>
 .ext-sr {
-  position: sticky;
-  bottom: 0;
-  z-index: 2;
-  margin-top: var(--ext-space-3);
-  padding: var(--ext-pad-row);
-  background: var(--ext-panel-raised);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-  box-shadow: 0 -0.5rem 1rem rgb(0 0 0 / 0.35);
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ext-space-2) var(--ext-space-4);
+  min-width: 0;
 }
 .ext-sr__muted {
   margin: 0;
@@ -144,6 +141,7 @@ export default defineComponent({
 }
 .ext-sr__text {
   display: flex;
+  flex: 1 1 22rem;
   align-items: flex-start;
   gap: var(--ext-space-3);
 }
@@ -163,7 +161,7 @@ export default defineComponent({
   align-items: center;
   flex-wrap: wrap;
   gap: var(--ext-space-2);
-  margin-top: var(--ext-space-2);
+  margin-inline-start: auto;
 }
 .ext-sr__length {
   color: var(--ext-muted);
@@ -175,14 +173,14 @@ export default defineComponent({
   color: var(--ext-verdict-skip);
 }
 .ext-sr__over {
-  margin: var(--ext-space-1) 0 0;
+  flex-basis: 100%;
+  margin: 0;
   font-size: 0.8125rem;
 }
 .ext-sr__save {
   display: inline-flex;
   align-items: center;
   gap: var(--ext-space-2);
-  margin-left: auto;
 }
 .ext-sr__name {
   width: 14rem;

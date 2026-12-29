@@ -30,7 +30,6 @@ const OWN_PICKS = [
   "./pricing/ReplacePicker.vue",
   "./pricing/SocketSimulator.vue",
   "./settings/SettingsSkins.vue",
-  "./tools/CurrencyExchange.vue",
   "./tools/EndgameCastles.vue",
 ];
 

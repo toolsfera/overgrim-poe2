@@ -23,23 +23,25 @@
     <ExtNote v-else-if="!blocks" :text="t('game_search.loading')" />
 
     <template v-if="blocks">
-      <section v-if="tab === 'saved'" class="ext-gs__block">
-        <SavedGameSearches
-          :saved="gameSearch.saved"
-          :hotkeys-enabled="gameSearch.hotkeysEnabled"
-          @paste="paste"
-          @copy="copy"
-          @test="test"
-          @edit="edit"
-          @remove="remove"
-          @hotkey="setHotkey"
-          @toggle-hotkeys="toggleHotkeys"
-          @build="tab = 'waystone'"
-        />
-      </section>
+      <SavedGameSearches
+        v-if="tab === 'saved'"
+        :saved="gameSearch.saved"
+        :hotkeys-enabled="gameSearch.hotkeysEnabled"
+        @paste="paste"
+        @copy="copy"
+        @test="test"
+        @edit="edit"
+        @remove="remove"
+        @hotkey="setHotkey"
+        @toggle-hotkeys="toggleHotkeys"
+        @build="tab = $event"
+      />
 
-      <section v-else-if="tab === 'waystone'" class="ext-gs__block">
-        <div class="ext-gs__box">
+      <template v-else-if="tab === 'waystone'">
+        <ExtBand
+          :title="t('game_search.way_has')"
+          :note="t('game_search.way_has_note')"
+        >
           <div class="ext-gs__options">
             <div class="ext-gs__tier" :data-on="way.tierOn">
               <ExtCheckbox v-model="way.tierOn" class="ext-gs__tier-check">{{
@@ -75,21 +77,20 @@
               percent
             />
           </div>
-          <div class="ext-gs__choice">
-            <span>{{ t("game_search.corrupted.label") }}</span>
-            <ExtTabs
-              v-model="way.corrupted"
-              :tabs="corruptedChoices"
-              :label="t('game_search.corrupted.label')"
-            />
-          </div>
-        </div>
-
-        <div v-if="dangers.length" class="ext-gs__box ext-gs__dangers">
-          <div class="ext-gs__dangers-head">
-            <h3 class="ext-gs__subtitle">
-              {{ t("game_search.exclude", [excludedCount, dangers.length]) }}
-            </h3>
+        </ExtBand>
+        <ExtBand :title="t('game_search.corrupted.label')">
+          <ExtTabs
+            v-model="way.corrupted"
+            :tabs="corruptedChoices"
+            :label="t('game_search.corrupted.label')"
+          />
+        </ExtBand>
+        <ExtBand
+          v-if="dangers.length"
+          :title="t('game_search.exclude', [excludedCount, dangers.length])"
+          :note="t('game_search.exclude_hint')"
+        >
+          <div class="ext-gs__actions">
             <ExtButton
               small
               :label="t('game_search.exclude_strong')"
@@ -102,7 +103,6 @@
               @click="way.exclude = []"
             />
           </div>
-          <ExtNote :text="t('game_search.exclude_hint')" />
           <component
             :is="group.strong ? 'div' : 'ExtFold'"
             v-for="group in dangerGroups"
@@ -135,21 +135,19 @@
               </li>
             </ul>
           </component>
-        </div>
-        <SearchResult
-          :text="waystoneSearch"
-          :limit="blocks.maxLength"
-          @save="save"
-          @test="test"
-        />
-      </section>
+        </ExtBand>
+      </template>
 
-      <section v-else-if="tab === 'vendor'" class="ext-gs__block">
-        <div class="ext-gs__box">
-          <ExtNote :text="t('game_search.vendor_hint')" />
+      <template v-else-if="tab === 'vendor'">
+        <ExtNote :text="t('game_search.vendor_hint')" />
+        <ExtBand
+          v-for="group in vendorGroups"
+          :key="group.id"
+          :title="t(`game_search.vendor_groups.${group.id}`)"
+        >
           <div class="ext-gs__options">
             <SearchOptionRow
-              v-for="row in vendorRows"
+              v-for="row in group.rows"
               :key="row.id"
               v-model:on="vendor.rows[row.id].on"
               v-model:min="vendor.rows[row.id].min"
@@ -157,41 +155,35 @@
               :percent="row.percent"
             />
           </div>
-          <div class="ext-gs__choice">
-            <span>{{ t("game_search.mode.label") }}</span>
-            <ExtTabs
-              v-model="vendor.mode"
-              :tabs="modeChoices"
-              :label="t('game_search.mode.label')"
-            />
-          </div>
-        </div>
-        <SearchResult
-          :text="vendorSearch"
-          :limit="blocks.maxLength"
-          @save="save"
-          @test="test"
-        />
-      </section>
+        </ExtBand>
+        <ExtBand :title="t('game_search.mode.label')">
+          <ExtTabs
+            v-model="vendor.mode"
+            :tabs="modeChoices"
+            :label="t('game_search.mode.label')"
+          />
+        </ExtBand>
+      </template>
 
-      <section v-else-if="tab === 'builder'" class="ext-gs__block">
-        <SearchBuilder
-          v-model:terms="builderTerms"
-          :limit="blocks.maxLength"
-          :name="editingName"
-          @save="save"
-          @test="test"
-        />
-      </section>
+      <SearchBuilder
+        v-else-if="tab === 'builder'"
+        v-model:terms="builderTerms"
+      />
 
       <!-- Escondido em vez de removido: o item colado continua lá ao voltar. -->
-      <section v-show="tab === 'tester'" class="ext-gs__block">
-        <SearchTester v-model:search="testerSearch" />
-      </section>
+      <SearchTester v-show="tab === 'tester'" v-model:search="testerSearch" />
 
-      <ExtNote
-        class="ext-gs__language"
-        :text="t('game_search.language_note')"
+      <ExtNote :text="t('game_search.language_note')" />
+    </template>
+
+    <template v-if="blocks && result !== undefined" #footer>
+      <SearchResult
+        :key="tab"
+        :text="result"
+        :limit="blocks.maxLength"
+        :name="tab === 'builder' ? editingName : ''"
+        @save="save"
+        @test="test"
       />
     </template>
   </ExtWidgetLayout>
@@ -216,7 +208,9 @@ import {
   setGameSearchHotkey,
   type SavedGameSearch,
 } from "../../core/search/saved-searches";
+import type { GameSearchPlace } from "@ipc/ext/addon-settings";
 import type { BuilderTerm } from "../../core/search/builder";
+import { builderText } from "./builder-text";
 import { buildDangerRules } from "../../core/waystone/evaluate-waystone";
 import { selectActivePresets } from "../../core/waystone/settings";
 import type { WaystonePreset } from "../../core/waystone/types";
@@ -239,6 +233,7 @@ import SearchResult from "./SearchResult.vue";
 import SearchTester from "./SearchTester.vue";
 import {
   ExtBadge,
+  ExtBand,
   ExtBanner,
   ExtButton,
   ExtCheckbox,
@@ -252,6 +247,14 @@ import {
 type Corrupted = "any" | "yes" | "no";
 type Section = "saved" | "waystone" | "vendor" | "builder" | "tester";
 
+const VENDOR_GROUPS: Record<string, string[]> = {
+  survive: ["life", "es", "mana", "spirit"],
+  resistances: ["fireRes", "coldRes", "lightningRes", "chaosRes", "allRes"],
+  damage: ["physical", "spellDamage", "attackSpeed", "castSpeed"],
+  levels: ["spellLevels", "projectileLevels", "meleeLevels", "minionLevels"],
+  other: ["movement", "rarity"],
+};
+
 /**
  * Gerador de busca do jogo: monta o texto da caixa de busca da stash e do
  * vendedor a partir dos textos do jogo no idioma dos dados do EE2. Pedras-guia
@@ -263,6 +266,7 @@ export default defineComponent({
     ExtWidgetLayout,
     ExtFold,
     ExtBadge,
+    ExtBand,
     ExtBanner,
     ExtButton,
     ExtCheckbox,
@@ -472,6 +476,21 @@ export default defineComponent({
       });
     });
 
+    /** Os mods pelo que fazem pela pessoa; o que os dados trouxerem de novo cai em "Outros". */
+    const vendorGroups = computed(() => {
+      const known = Object.values(VENDOR_GROUPS).flat();
+      return Object.entries(VENDOR_GROUPS)
+        .map(([id, ids]) => ({
+          id,
+          rows: vendorRows.value.filter(
+            (row) =>
+              ids.includes(row.id) ||
+              (id === "other" && !known.includes(row.id)),
+          ),
+        }))
+        .filter((group) => group.rows.length);
+    });
+
     const vendorSearch = computed(() =>
       buildSearch({
         mode: vendor.mode,
@@ -534,12 +553,26 @@ export default defineComponent({
       })),
     );
 
-    function save(payload: {
-      name: string;
-      text: string;
-      terms?: BuilderTerm[];
-    }) {
-      update((g) => ({ ...g, saved: saveGameSearch(g.saved, payload) }));
+    /** O texto pronto da aba aberta; Salvas e Testar não montam nada. */
+    const result = computed(() => {
+      switch (tab.value) {
+        case "waystone":
+          return waystoneSearch.value;
+        case "vendor":
+          return vendorSearch.value;
+        case "builder":
+          return builderText(builderTerms.value);
+        default:
+          return undefined;
+      }
+    });
+    function save(payload: { name: string; text: string }) {
+      const place = tab.value as GameSearchPlace;
+      const terms = place === "builder" ? builderTerms.value : undefined;
+      update((g) => ({
+        ...g,
+        saved: saveGameSearch(g.saved, { ...payload, place, terms }),
+      }));
       showToast({
         summary: t("toast.search_saved"),
         detail: payload.name.trim(),
@@ -567,9 +600,8 @@ export default defineComponent({
       excludeStrong,
       excludedCount,
       toggleExclude,
-      waystoneSearch,
-      vendorRows,
-      vendorSearch,
+      vendorGroups,
+      result,
       gameSearch,
       builderTerms,
       editingName,
@@ -609,24 +641,13 @@ export default defineComponent({
   color: var(--ext-ink);
   font-size: 0.875rem;
 }
-.ext-gs__box {
-  padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
-}
-.ext-gs__subtitle {
-  margin: 0;
-  color: var(--ext-gold);
-  font: normal var(--ext-text-box) var(--ext-font-display);
-}
 /* Colunas de cima para baixo: as linhas do mesmo assunto ficam juntas. */
 .ext-gs__options {
   columns: 2 20rem;
   column-gap: var(--ext-space-4);
 }
 .ext-gs__options > * {
-  margin-bottom: var(--ext-space-1);
+  margin-bottom: var(--ext-space-2);
 }
 .ext-gs__tier {
   display: flex;
@@ -650,28 +671,6 @@ export default defineComponent({
 .ext-gs__unit {
   width: 0.875rem;
 }
-.ext-gs__choice {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--ext-space-2) var(--ext-space-3);
-  margin-top: var(--ext-space-3);
-}
-.ext-gs__dangers {
-  margin-top: var(--ext-space-3);
-}
-.ext-gs__dangers-head {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--ext-space-2);
-}
-.ext-gs__dangers-head > :first-child {
-  margin-right: auto;
-}
-.ext-gs__danger-group {
-  margin-top: var(--ext-space-2);
-}
 .ext-gs__list {
   margin: var(--ext-space-1) 0 0;
   padding: 0;
@@ -683,7 +682,9 @@ export default defineComponent({
   break-inside: avoid;
   margin-bottom: var(--ext-space-2);
 }
-.ext-gs__language {
-  margin-top: var(--ext-space-3);
+.ext-gs__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ext-space-2);
 }
 </style>

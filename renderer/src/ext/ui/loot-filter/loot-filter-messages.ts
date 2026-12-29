@@ -3,11 +3,10 @@ export const lootFilterEn = {
   shows_more: "Shows almost everything",
   shows_less: "Only the valuable",
   look_title: "Colours, letters and sounds",
-  more: "File name, copy and restore",
+  strictness_note: "From loosest to strictest.",
+  look_note: "Looks only: it does not change what drops.",
+  file: "File",
   state_saved: "Saved at {0}. Click ↻ in the game to use it.",
-  state_blocked: "Windows blocked the saving. See how to fix it below.",
-  state_auto: "Saves itself at every change.",
-  state_idle: "Your changes only reach the game after saving.",
   title: "Loot Filter",
   tab_home: "My filter",
   tab_customize: "Customize",
@@ -55,6 +54,14 @@ export const lootFilterEn = {
       resale: "Resale",
       market: "Pricey items",
     },
+    view_notes: {
+      list: "What your filter highlights",
+      curation: "AI reads the filter and suggests",
+      build: "Bases your guide uses",
+      craft: "Bases for crafting",
+      resale: "Bases that sell",
+      market: "What is worth most today",
+    },
     select_all: "Select all available",
     select_one: "Select {name}",
     unavailable: "This filter version has no compatible ordinary gear rules.",
@@ -72,7 +79,7 @@ export const lootFilterEn = {
     edit: "Edit",
     remove: "Remove",
     remove_item: "Remove highlight for {name}",
-    add_from: "Add from:",
+    add_from: "Add from",
     enable: "Highlight these bases in the game",
     saved: "Equipment bases",
     saved_note:
@@ -81,15 +88,14 @@ export const lootFilterEn = {
     manual: "Add base",
     close_form: "Close",
     empty:
-      "Your list is empty. Bring drops from one of the sources above or add a base by hand.",
+      "Your list is empty. Bring drops from one of the sources in the list or add a base by hand.",
     empty_build: "Bring from my build",
     empty_market: "See pricey items",
     save_help:
       "Save your changes, then click ↻ next to the filter in the game.",
-    saved_help: "Saved. In the game, click ↻ next to the filter to load it.",
     autosave_help:
       "Changes save on their own. In the game, click ↻ next to the filter to load them.",
-    save_failed: "The filter was not saved. The Home tab shows why.",
+    save_failed: "The filter was not saved. The My filter tab shows why.",
   },
   look: {
     edit_all: "Customize all",
@@ -120,8 +126,6 @@ export const lootFilterEn = {
     applied_count:
       "One drop added to your list. | {n} drops added to your list.",
     saved: "Highlighted drops",
-    saved_help:
-      "This is how they drop in the game. Hover an item to change its look or remove it.",
     unavailable: "Not in effect: this filter has no rule for it",
     group: {
       currency: "Currency",
@@ -267,11 +271,10 @@ export const lootFilterPt: typeof lootFilterEn = {
   shows_more: "Mostra quase tudo",
   shows_less: "Só o que vale muito",
   look_title: "Cores, letras e sons",
-  more: "Nome do arquivo, copiar e restaurar",
+  strictness_note: "Do mais solto ao mais rígido.",
+  look_note: "Só a aparência: não muda o que cai.",
+  file: "Arquivo",
   state_saved: "Salvo às {0}. Clique em ↻ no jogo para usar.",
-  state_blocked: "O Windows bloqueou a gravação. Veja abaixo como resolver.",
-  state_auto: "Salva sozinho a cada mudança.",
-  state_idle: "As mudanças só chegam ao jogo depois de salvar.",
   title: "Filtro de loot",
   tab_home: "Meu filtro",
   tab_customize: "Personalizar",
@@ -319,6 +322,14 @@ export const lootFilterPt: typeof lootFilterEn = {
       resale: "Revenda",
       market: "Itens caros",
     },
+    view_notes: {
+      list: "O que o seu filtro destaca",
+      curation: "A IA lê o filtro e sugere",
+      build: "Bases que o guia usa",
+      craft: "Bases para craftar",
+      resale: "Bases que vendem",
+      market: "O que mais vale hoje",
+    },
     select_all: "Marcar todos os disponíveis",
     select_one: "Marcar {name}",
     unavailable:
@@ -337,7 +348,7 @@ export const lootFilterPt: typeof lootFilterEn = {
     edit: "Editar",
     remove: "Remover",
     remove_item: "Remover destaque de {name}",
-    add_from: "Trazer de:",
+    add_from: "Trazer de",
     enable: "Destacar estas bases no jogo",
     saved: "Bases de equipamento",
     saved_note:
@@ -346,14 +357,13 @@ export const lootFilterPt: typeof lootFilterEn = {
     manual: "Adicionar base",
     close_form: "Fechar",
     empty:
-      "Sua lista está vazia. Traga drops de uma das fontes acima ou adicione uma base à mão.",
+      "Sua lista está vazia. Traga drops de uma das fontes da lista ou adicione uma base à mão.",
     empty_build: "Trazer da minha build",
     empty_market: "Ver itens caros",
     save_help: "Salve as mudanças e, no jogo, clique em ↻ ao lado do filtro.",
-    saved_help: "Salvo. No jogo, clique em ↻ ao lado do filtro para carregar.",
     autosave_help:
       "As mudanças são salvas sozinhas. No jogo, clique em ↻ ao lado do filtro para carregar.",
-    save_failed: "O filtro não foi salvo. A aba Início mostra o motivo.",
+    save_failed: "O filtro não foi salvo. A aba Meu filtro mostra o motivo.",
   },
   look: {
     edit_all: "Personalizar todos",
@@ -384,8 +394,6 @@ export const lootFilterPt: typeof lootFilterEn = {
     applied_count:
       "Um drop entrou na sua lista. | {n} drops entraram na sua lista.",
     saved: "Drops destacados",
-    saved_help:
-      "É assim que caem no jogo. Passe o mouse num item para mudar só ele ou tirar da lista.",
     unavailable: "Sem efeito: este filtro não tem regra para ele",
     group: {
       currency: "Moedas",

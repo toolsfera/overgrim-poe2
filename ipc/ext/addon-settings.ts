@@ -173,6 +173,10 @@ export interface LookupSettings {
   hotkey: string | null;
 }
 
+/** De que aba a busca saiu: diz onde ela serve. */
+export const GAME_SEARCH_PLACES = ["waystone", "vendor", "builder"] as const;
+export type GameSearchPlace = (typeof GAME_SEARCH_PLACES)[number];
+
 export interface SavedGameSearch {
   name: string;
   text: string;
@@ -180,6 +184,8 @@ export interface SavedGameSearch {
   hotkey: string | null;
   /** Termos do montador, quando a busca saiu dele, para editar depois. */
   terms?: BuilderTerm[];
+  /** As guardadas antes de existir este campo não têm. */
+  place?: GameSearchPlace;
 }
 
 /**
@@ -658,6 +664,8 @@ function readGameSearches(raw: unknown): SavedGameSearch[] {
     const saved: SavedGameSearch = { name, text, hotkey };
     const terms = readBuilderTerms(entry.terms);
     if (terms.length) saved.terms = terms;
+    const place = GAME_SEARCH_PLACES.find((id) => id === entry.place);
+    if (place) saved.place = place;
     out.push(saved);
     if (out.length >= GAME_SEARCH_LIMITS.saved) break;
   }

@@ -1,60 +1,69 @@
 <template>
-  <section class="hl">
-    <div class="hl-head">
-      <div>
-        <h3 class="hl-title">{{ t("loot_filter_build.title") }}</h3>
-        <p class="hl-note">{{ t("loot_filter_build.intro") }}</p>
-      </div>
-      <span v-if="inSync" class="hl-detail"
-        ><ExtIcon name="check" />{{ t("loot_filter_build.in_sync") }}</span
-      >
+  <ExtNow
+    v-if="loaded"
+    :eyebrow="t(inSync ? 'loot_filter_build.title' : 'loot_filter_build.fast')"
+    :title="
+      t(inSync ? 'loot_filter_build.in_sync' : 'loot_filter_build.use_title')
+    "
+    :note="summary"
+  >
+    <template #actions>
       <ExtButton
-        v-else-if="loaded"
+        v-if="!inSync"
+        variant="primary"
         icon="person"
         :label="t('loot_filter_build.use')"
         @click="useBuild"
       />
-    </div>
-    <p v-if="!loaded && !picked" class="hl-note" role="status">
-      {{ t("loot_filter_build.none") }}
-    </p>
-
-    <fieldset class="lf-build__set">
-      <legend>{{ t("loot_filter_build.weapons") }}</legend>
-      <PiecePicker
-        multi
-        class="ext-theme"
-        :groups="weaponGroups"
-        :selected="weapons"
-        @pick="weapons = toggled(weapons, $event)"
+      <ExtButton
+        v-if="build"
+        :label="t('loot_filter_build.clear')"
+        @click="setBuildFilter()"
       />
-    </fieldset>
-    <fieldset class="lf-build__set">
-      <legend>{{ t("loot_filter_build.defences") }}</legend>
-      <div class="ext-theme ext-pieces lf-build__defences">
-        <button
-          v-for="d in BUILD_DEFENCES"
-          :key="d"
-          type="button"
-          class="ext-piece"
-          :aria-pressed="defences.includes(d)"
-          @click="defences = toggled(defences, d)"
-        >
-          <ExtSlot
-            size="2.5rem"
-            :icon="DEFENCE_ICONS[d]"
-            :active="defences.includes(d)"
-          />
-          <span>{{ t(`loot_filter_build.defence.${d}`) }}</span>
-        </button>
-      </div>
-    </fieldset>
+    </template>
+  </ExtNow>
+  <ExtNote v-else-if="!picked" :text="t('loot_filter_build.none')" />
 
-    <p v-if="!picked" class="hl-note">
-      {{ t("loot_filter_build.pick_first") }}
-    </p>
-    <ul v-else class="lf-build__options">
-      <li>
+  <ExtBand
+    :title="t('loot_filter_build.weapons')"
+    :note="t('loot_filter_build.weapons_note')"
+  >
+    <PiecePicker
+      multi
+      class="ext-theme"
+      :groups="weaponGroups"
+      :selected="weapons"
+      @pick="weapons = toggled(weapons, $event)"
+    />
+  </ExtBand>
+  <ExtBand
+    :title="t('loot_filter_build.defences')"
+    :note="t('loot_filter_build.defences_note')"
+  >
+    <div class="ext-theme ext-pieces lf-build__defences">
+      <button
+        v-for="d in BUILD_DEFENCES"
+        :key="d"
+        type="button"
+        class="ext-piece"
+        :aria-pressed="defences.includes(d)"
+        @click="defences = toggled(defences, d)"
+      >
+        <ExtSlot
+          size="2.5rem"
+          :icon="DEFENCE_ICONS[d]"
+          :active="defences.includes(d)"
+        />
+        <span>{{ t(`loot_filter_build.defence.${d}`) }}</span>
+      </button>
+    </div>
+  </ExtBand>
+  <ExtBand
+    :title="t('loot_filter_build.options')"
+    :note="picked ? undefined : t('loot_filter_build.pick_first')"
+  >
+    <template v-if="picked">
+      <div>
         <div class="lf-build__row">
           <ExtSwitch v-model="showRares">{{
             t("loot_filter_build.show_rares")
@@ -77,8 +86,8 @@
             loading="lazy"
           />
         </div>
-      </li>
-      <li>
+      </div>
+      <div>
         <ExtSwitch v-model="showUniques" :disabled="!uniques.length">{{
           t("loot_filter_build.show_uniques")
         }}</ExtSwitch>
@@ -92,20 +101,22 @@
             }}
           </span>
         </div>
-      </li>
-      <li>
+      </div>
+      <div>
         <ExtSwitch v-model="hideUnused">{{
           t("loot_filter_build.hide_unused")
         }}</ExtSwitch>
         <p class="hl-note">{{ t("loot_filter_build.hide_note") }}</p>
-      </li>
-    </ul>
-    <div v-if="build">
-      <ExtButton @click="setBuildFilter()">{{
-        t("loot_filter_build.clear")
-      }}</ExtButton>
-    </div>
-  </section>
+      </div>
+    </template>
+    <p class="hl-note">{{ t("loot_filter_build.intro") }}</p>
+  </ExtBand>
+  <div v-if="build && !loaded">
+    <ExtButton
+      :label="t('loot_filter_build.clear')"
+      @click="setBuildFilter()"
+    />
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -141,8 +152,10 @@ import {
   sourceDoc,
 } from "./loot-filter-store";
 import {
+  ExtBand,
   ExtButton,
-  ExtIcon,
+  ExtNote,
+  ExtNow,
   ExtSelect,
   ExtSlot,
   ExtSwitch,
@@ -164,6 +177,23 @@ const inSync = computed(() => {
   return (
     !!loaded.value && !!build.value && key(loaded.value) === key(build.value)
   );
+});
+
+/** "Lich, nível 62: Cetros, Escudos de Brasão, Armadura". */
+const summary = computed(() => {
+  const character = selectedBuild.value?.character;
+  if (!character || !loaded.value) return undefined;
+  const who = [
+    character.ascendancy ?? character.className,
+    t("loot_filter_build.level", [character.level]),
+  ].filter(Boolean);
+  const gear = [
+    ...(loaded.value.weaponClasses ?? []).map(className),
+    ...(loaded.value.defences ?? []).map((d) =>
+      t(`loot_filter_build.defence.${d}`),
+    ),
+  ];
+  return `${who.join(", ")}: ${gear.join(", ")}`;
 });
 
 /** Traz a build e, na primeira vez, liga o que muda menos a tela do jogo. */
@@ -306,24 +336,8 @@ const uniques = computed(() =>
 
 <style scoped src="./highlights.css"></style>
 <style scoped>
-.lf-build__set {
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-.lf-build__set legend {
-  margin-bottom: var(--ext-space-2);
-  color: var(--ext-ink);
-}
 .ext-pieces.lf-build__defences {
   grid-template-columns: repeat(3, minmax(0, 9rem));
-}
-.lf-build__options {
-  display: grid;
-  gap: var(--ext-space-4);
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 .lf-build__row,
 .lf-build__strip {

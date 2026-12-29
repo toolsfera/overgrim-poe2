@@ -7,7 +7,6 @@ export const upgradeEn = {
     no_worn: "Load your build to see the pieces you wear here.",
     pin_hint:
       "To bring any other item here: hover it in the game, press Ctrl+D and click the pin.",
-    pin_tip_title: "Tip",
     pin_hint_before: "To bring any item from the game: hover it, press",
     pin_hint_after: "and click the pin.",
     no_build: "Load a build to see what the piece is missing.",
@@ -165,7 +164,6 @@ export const upgradePt: typeof upgradeEn = {
     no_worn: "Carregue a sua build para ver aqui as peças que você usa.",
     pin_hint:
       "Para trazer outro item: passe o mouse nele no jogo, aperte Ctrl+D e clique no alfinete.",
-    pin_tip_title: "Dica",
     pin_hint_before:
       "Para trazer qualquer item do jogo: passe o mouse sobre ele, aperte",
     pin_hint_after: "e clique no alfinete.",

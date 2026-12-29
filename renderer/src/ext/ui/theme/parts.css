@@ -74,6 +74,7 @@
 /* Um grupo de opções na lista do `ExtPickSheet`. Quando a lista vem em cima da ficha, usa a largura. */
 .ext-pick-group {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--ext-space-2);
   padding: var(--ext-space-4) var(--ext-space-3);
 }

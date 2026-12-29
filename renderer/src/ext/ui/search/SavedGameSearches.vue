@@ -1,37 +1,58 @@
 <template>
-  <section class="ext-sgs">
-    <ExtEmptyState
-      v-if="!saved.length"
-      scene="search"
-      compact
-      :headline="t('empty_state.stash_headline')"
-      :title="t('game_search.saved_empty')"
-    >
+  <ExtNow
+    v-if="!saved.length"
+    :eyebrow="t('empty_state.stash_headline')"
+    :title="t('game_search.saved_start')"
+  >
+    <p>{{ t("game_search.saved_empty") }}</p>
+    <template #actions>
       <ExtButton
-        small
         variant="primary"
-        icon="filter"
+        icon="map"
         :label="t('game_search.waystones')"
-        @click="$emit('build')"
+        @click="$emit('build', 'waystone')"
       />
-    </ExtEmptyState>
-    <template v-else>
-      <div class="ext-sgs__head">
-        <p class="ext-sgs__muted">{{ t("game_search.hotkeys_hint") }}</p>
-        <ExtSwitch
-          class="ext-sgs__switch"
-          :model-value="hotkeysEnabled"
-          @update:model-value="$emit('toggle-hotkeys')"
-          >{{ t("game_search.hotkeys_on") }}</ExtSwitch
-        >
-      </div>
-      <ul class="ext-sgs__list">
-        <li v-for="s in saved" :key="s.name">
-          <div class="ext-sgs__what">
-            <span class="ext-sgs__name">{{ s.name }}</span>
-            <code class="ext-sgs__code" :title="s.text">{{ s.text }}</code>
-          </div>
-          <span class="ext-sgs__hotkey">
+      <ExtButton
+        icon="vendor"
+        :label="t('game_search.vendor')"
+        @click="$emit('build', 'vendor')"
+      />
+      <ExtButton
+        icon="craft"
+        :label="t('game_search.builder.title')"
+        @click="$emit('build', 'builder')"
+      />
+    </template>
+  </ExtNow>
+  <template v-else>
+    <div class="ext-part ext-sgs__head" data-tone="goal">
+      <p>{{ t("game_search.hotkeys_hint") }}</p>
+      <ExtSwitch
+        :model-value="hotkeysEnabled"
+        @update:model-value="$emit('toggle-hotkeys')"
+        >{{ t("game_search.hotkeys_on") }}</ExtSwitch
+      >
+    </div>
+    <table class="ext-table ext-table--stack ext-sgs__table">
+      <thead>
+        <tr>
+          <th>{{ t("game_search.tester.search") }}</th>
+          <th>{{ t("game_search.builder.kinds.text") }}</th>
+          <th>{{ t("game_search.place.label") }}</th>
+          <th>{{ t("game_search.hotkey") }}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="s in saved" :key="s.name">
+          <th scope="row">{{ s.name }}</th>
+          <td :data-label="t('game_search.builder.kinds.text')">
+            <code class="ext-sgs__code">{{ s.text }}</code>
+          </td>
+          <td :data-label="t('game_search.place.label')">
+            {{ s.place ? t(`game_search.place.${s.place}`) : "–" }}
+          </td>
+          <td :data-label="t('game_search.hotkey')">
             <HotkeyInput
               :model-value="s.hotkey"
               class="ext-sgs__key"
@@ -45,54 +66,57 @@
               class="ext-sgs__warn"
               >{{ t("game_search.hotkey_repeated") }}</span
             >
-          </span>
-          <span class="ext-sgs__actions">
-            <ExtButton
-              icon="paste"
-              :hint="t('game_search.paste_hint')"
-              :label="t('game_search.paste')"
-              @click="$emit('paste', s.text)"
-            />
-            <ExtButton
-              variant="ghost"
-              icon="copy"
-              icon-only
-              :label="t('game_search.copy')"
-              @click="$emit('copy', s.text)"
-            />
-            <ExtButton
-              variant="ghost"
-              icon="test"
-              icon-only
-              :label="t('game_search.test')"
-              :hint="t('game_search.test_hint')"
-              @click="$emit('test', s.text)"
-            />
-            <ExtButton
-              variant="ghost"
-              icon="edit"
-              icon-only
-              :disabled="!s.terms"
-              :label="t('game_search.edit')"
-              :hint="
-                s.terms
-                  ? t('game_search.edit')
-                  : t('game_search.edit_only_built')
-              "
-              @click="$emit('edit', s)"
-            />
-            <ExtButton
-              variant="ghost"
-              icon="trash"
-              icon-only
-              :label="t('game_search.remove')"
-              @click="$emit('remove', s.name)"
-            />
-          </span>
-        </li>
-      </ul>
-    </template>
-  </section>
+          </td>
+          <td>
+            <span class="ext-sgs__actions">
+              <ExtButton
+                variant="primary"
+                icon="paste"
+                :hint="t('game_search.paste_hint')"
+                :label="t('game_search.paste')"
+                @click="$emit('paste', s.text)"
+              />
+              <ExtButton
+                variant="ghost"
+                icon="copy"
+                icon-only
+                :label="t('game_search.copy')"
+                @click="$emit('copy', s.text)"
+              />
+              <ExtButton
+                variant="ghost"
+                icon="test"
+                icon-only
+                :label="t('game_search.test')"
+                :hint="t('game_search.test_hint')"
+                @click="$emit('test', s.text)"
+              />
+              <ExtButton
+                variant="ghost"
+                icon="edit"
+                icon-only
+                :disabled="!s.terms"
+                :label="t('game_search.edit')"
+                :hint="
+                  s.terms
+                    ? t('game_search.edit')
+                    : t('game_search.edit_only_built')
+                "
+                @click="$emit('edit', s)"
+              />
+              <ExtButton
+                variant="ghost"
+                icon="trash"
+                icon-only
+                :label="t('game_search.remove')"
+                @click="$emit('remove', s.name)"
+              />
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </template>
 </template>
 
 <script lang="ts">
@@ -103,12 +127,12 @@ import {
   type SavedGameSearch,
 } from "../../core/search/saved-searches";
 import { useExtI18n } from "../i18n";
-import { ExtButton, ExtEmptyState, ExtSwitch } from "../components";
+import { ExtButton, ExtNow, ExtSwitch } from "../components";
 
 /** Lista das buscas salvas: colar, copiar, testar, editar, apagar e atalho de cada uma. */
 export default defineComponent({
   name: "ExtSavedGameSearches",
-  components: { ExtButton, ExtEmptyState, ExtSwitch, HotkeyInput },
+  components: { ExtButton, ExtNow, ExtSwitch, HotkeyInput },
   props: {
     saved: { type: Array as PropType<SavedGameSearch[]>, required: true },
     hotkeysEnabled: { type: Boolean, required: true },
@@ -133,65 +157,25 @@ export default defineComponent({
 <style scoped>
 .ext-sgs__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--ext-space-3);
-}
-.ext-sgs__muted {
-  margin: var(--ext-space-1) 0;
-  color: var(--ext-muted);
-  font-size: 0.8125rem;
-}
-.ext-sgs__empty {
-  padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-line);
   border-radius: var(--ext-radius);
-  background: var(--ext-well);
-  font-size: 0.875rem;
 }
-.ext-sgs__list {
-  display: grid;
-  gap: var(--ext-space-1);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.ext-sgs__list li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 9rem auto;
-  align-items: center;
-  gap: var(--ext-space-3);
-  padding: var(--ext-pad-row);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
-}
-.ext-sgs__switch {
-  flex: none;
-}
-.ext-sgs__what {
-  display: grid;
-  min-width: 0;
-}
-.ext-sgs__name {
-  color: var(--ext-ink);
+.ext-sgs__table :is(th, td) {
+  padding-block: var(--ext-space-2);
 }
 .ext-sgs__code {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
   color: var(--ext-muted);
   font-family: ui-monospace, Consolas, monospace;
-  font-size: 0.8125rem;
-}
-.ext-sgs__hotkey {
-  display: flex;
-  flex-direction: column;
+  font-size: var(--ext-text-sm);
+  overflow-wrap: anywhere;
 }
 /* O campo do EE2 ganha a cara dos campos do addon. */
 .ext-sgs__key {
-  width: 100%;
-  padding: 0.125rem var(--ext-space-1);
+  width: 9rem;
+  padding: 0.25rem var(--ext-space-1);
   background: var(--ext-bg);
   border: 1px solid var(--ext-field-line);
   border-radius: var(--ext-radius);

@@ -822,6 +822,23 @@ export const pt: ExtMessages = {
     },
   },
   game_search: {
+    way_has: "O que a pedra tem",
+    way_has_note: "Marque só o que importa. Sem nada marcado, tudo serve.",
+    saved_start: "Monte uma busca e guarde aqui",
+    hotkey: "Atalho",
+    vendor_groups: {
+      survive: "Para sobreviver",
+      resistances: "Resistências",
+      damage: "Para bater mais",
+      levels: "Níveis de habilidade",
+      other: "Outros",
+    },
+    place: {
+      label: "Onde usa",
+      waystone: "Pedras-guia",
+      vendor: "Vendedor e baú",
+      builder: "Montada do zero",
+    },
     name: "Busca do jogo",
     intro:
       "Marque o que você procura e cole o resultado na caixa de busca do baú ou do vendedor.",
@@ -881,6 +898,13 @@ export const pt: ExtMessages = {
     hotkey_input_hint: "Clique e aperte a tecla; Backspace tira o atalho.",
     hotkey_repeated: "Atalho repetido",
     builder: {
+      drag: "Arraste para outra coluna",
+      drop: "Arraste um termo para cá",
+      role_notes: {
+        all: "Todos ao mesmo tempo",
+        any: "Basta um deles",
+        none: "Some da busca",
+      },
       title: "Montar do zero",
       hint: "Procure um mod do jogo ou escreva um texto e diga se o item precisa ter, pode ter ou não pode ter.",
       find_stat: "Procurar mod do jogo (ex.: vida máxima)",
@@ -890,7 +914,7 @@ export const pt: ExtMessages = {
       role: "Papel do termo",
       roles: {
         all: "Precisa ter",
-        any: "Um destes",
+        any: "Pode ter",
         none: "Não pode ter",
       },
       kinds: {
@@ -913,8 +937,14 @@ export const pt: ExtMessages = {
       },
     },
     tester: {
+      your_item: "Seu item",
+      term: "Termo",
+      where: "O que ele achou",
+      answer: "A resposta",
+      waiting:
+        "Escreva a busca e cole o item: aqui aparece se ele acende e por quê.",
       title: "Testar",
-      hint: "Copie o item no jogo (Ctrl+C) e cole abaixo para ver se a busca o destaca. É uma simulação: no fim, quem decide é o jogo.",
+      hint: "Copie o item no jogo (Ctrl+C) e cole aqui para ver se a busca o destaca. É uma simulação: no fim, quem decide é o jogo.",
       search: "Busca",
       item: "Texto do item",
       item_placeholder: "Cole aqui o item copiado com Ctrl+C",
@@ -2675,9 +2705,6 @@ export const pt: ExtMessages = {
   castles_legend: {
     attack: "Sob ataque",
     moon: "Lua de Sangue",
-  },
-  filter_preview: {
-    toggle: "Comparar os 7 níveis de rigorosidade",
   },
   essences_priority: {
     filter_slot: "Focar peça prioritária ({0})",

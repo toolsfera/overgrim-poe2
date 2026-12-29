@@ -24,7 +24,7 @@ beforeEach(() => {
     }
     return Promise.resolve(
       files[key] === undefined
-        ? new Response("", { status: 404 })
+        ? new Response(null, { status: 204 })
         : new Response(`{"value":${files[key]}}`),
     );
   });

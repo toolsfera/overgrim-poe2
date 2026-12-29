@@ -49,6 +49,7 @@ defineExpose({ reveal });
 }
 .ext-pick-sheet__sheet {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-width: 0;
 }
 /* Em px para não depender do tamanho da letra. */

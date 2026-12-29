@@ -1,73 +1,94 @@
 <template>
-  <div class="ext-theme ext-lf-customize">
-    <ExtInput
-      v-model="query"
-      type="search"
-      :placeholder="t('loot_filter_tabs.customize.search')"
-      :aria-label="t('loot_filter_tabs.customize.search_hint')"
-    />
-
-    <p v-if="loading" class="ext-lf-customize__muted">
-      {{ t("loot_filter_tabs.customize.loading") }}
-    </p>
-    <p v-else-if="!catalog.length" class="ext-lf-customize__muted">
-      {{ t("loot_filter_tabs.customize.not_loaded") }}
-    </p>
-    <p v-else-if="!sections.length" class="ext-lf-customize__muted">
-      {{ t("loot_filter_tabs.customize.no_results", { query: query.trim() }) }}
-    </p>
-
-    <section v-for="section in sections" :key="section.code" class="ext-lf-sec">
-      <button
-        type="button"
-        class="ext-lf-sec__head"
-        :aria-expanded="isOpen(section.code)"
-        :title="
-          isOpen(section.code)
-            ? t('loot_filter_tabs.customize.collapse_section')
-            : t('loot_filter_tabs.customize.expand_section')
-        "
-        @click="toggle(section.code)"
-      >
-        <ExtIcon name="chevron-down" class="ext-chevron" />
-        <span class="ext-lf-sec__art" aria-hidden="true">
-          <img v-for="src in section.art" :key="src" :src="src" alt="" />
-        </span>
-        <span class="ext-lf-sec__summary">
-          <span class="ext-lf-sec__title">{{ sectionTitle(section) }}</span>
-          <span v-if="section.examples" class="ext-lf-sec__examples">
-            {{
-              t("loot_filter_tabs.customize.examples", {
-                names: section.examples,
-              })
-            }}
-          </span>
-        </span>
-        <span class="ext-lf-sec__count">
-          {{ t("loot_filter_tabs.customize.tiers", { n: tierCount(section) }) }}
-        </span>
-      </button>
-      <template v-if="isOpen(section.code)">
+  <ExtPickSheet v-if="current" ref="layout" class="ext-theme">
+    <template #list>
+      <div class="ext-pick-group">
+        <ExtInput
+          v-model="query"
+          type="search"
+          :placeholder="t('loot_filter_tabs.customize.search')"
+          :aria-label="t('loot_filter_tabs.customize.search_hint')"
+        />
         <div
-          v-for="type in section.types"
-          :key="type.type"
-          class="ext-list ext-lf-type"
+          class="ext-pick-group__rows ext-lf-customize__list"
+          role="listbox"
+          :aria-label="t('loot_filter.tab_customize')"
+        >
+          <ExtPickRow
+            v-for="section in sections"
+            :key="section.code"
+            :image="section.art[0]"
+            :name="sectionTitle(section)"
+            :note="
+              t('loot_filter_tabs.customize.tiers', { n: tierCount(section) })
+            "
+            :selected="section.code === current.code"
+            @click="pick(section.code)"
+          />
+        </div>
+      </div>
+    </template>
+    <div>
+      <ExtSheetHead
+        :title="sectionTitle(current)"
+        :note="
+          current.examples &&
+          t('loot_filter_tabs.customize.examples', { names: current.examples })
+        "
+      >
+        <template #actions>
+          <ExtButton
+            icon="eye"
+            :label="t('loot_filter_tabs.customize.show_all')"
+            @click="showAll(true)"
+          />
+          <ExtButton
+            icon="eye-off"
+            :label="t('loot_filter_tabs.customize.hide_all')"
+            @click="showAll(false)"
+          />
+        </template>
+      </ExtSheetHead>
+      <div class="ext-part">
+        <div
+          v-for="type in current.types"
+          :key="`${current.code}|${type.type}`"
+          class="ext-lf-customize__type"
         >
           <TierRow
             v-for="tier in type.tiers"
             :key="tier.key"
             :tier="tier"
             :wanted="wantedBase(tier)"
-            :siblings="siblingsOf(section.code, type.type)"
+            :siblings="siblingsOf(current.code, type.type)"
           />
         </div>
-      </template>
-    </section>
-  </div>
+      </div>
+    </div>
+  </ExtPickSheet>
+  <template v-else>
+    <ExtInput
+      v-if="catalog.length"
+      v-model="query"
+      type="search"
+      :placeholder="t('loot_filter_tabs.customize.search')"
+      :aria-label="t('loot_filter_tabs.customize.search_hint')"
+    />
+    <ExtNote
+      :text="
+        loading
+          ? t('loot_filter_tabs.customize.loading')
+          : catalog.length
+            ? t('loot_filter_tabs.customize.no_results', {
+                query: query.trim(),
+              })
+            : t('loot_filter_tabs.customize.not_loaded')
+      "
+    />
+  </template>
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref } from "vue";
+import { computed, ref, useTemplateRef } from "vue";
 import {
   localizedBaseName,
   sampleBaseOfClass,
@@ -80,17 +101,26 @@ import type {
 import { useExtI18n } from "../i18n";
 import { filterSections } from "./filter-classes";
 import { useTierLabel } from "./tier-label";
-import { catalog, loading } from "./loot-filter-store";
+import { offerUndo } from "../toast/toast-store";
+import {
+  catalog,
+  loading,
+  setTiersOverrides,
+  setTiersVisible,
+} from "./loot-filter-store";
 import TierRow from "./TierRow.vue";
-import { ExtIcon, ExtInput } from "../components";
+import {
+  ExtButton,
+  ExtInput,
+  ExtNote,
+  ExtPickRow,
+  ExtPickSheet,
+  ExtSheetHead,
+} from "../components";
 
 const { t, locale } = useExtI18n();
 
 const query = ref("");
-/** Seções abertas à mão (sem busca). */
-const opened = reactive(new Set<string>());
-
-const searching = computed(() => query.value.trim().length > 0);
 
 const labelOf = useTierLabel();
 function sectionTitle({ code, title }: CatalogSection): string {
@@ -170,21 +200,31 @@ const sections = computed(() => {
     const names = [...new Set([...matches, ...examples, ...extra])].slice(0, 3);
     return {
       ...section,
-      examples: names.map(localizedBaseName).join(" · "),
+      examples: names.map(localizedBaseName).join(", "),
       // Versões do mesmo orbe (Maior, Perfeito) dividem a arte: o desenho entra uma vez só.
       art: [...new Set(names.flatMap((name) => itemIcon(name) ?? []))],
     };
   });
 });
 
-function isOpen(code: string): boolean {
-  return searching.value || opened.has(code);
+/** Um grupo por vez; o que a busca tirou da lista dá lugar ao primeiro que ficou. */
+const picked = ref("");
+const current = computed(
+  () =>
+    sections.value.find(({ code }) => code === picked.value) ??
+    sections.value[0],
+);
+const layout = useTemplateRef("layout");
+function pick(code: string) {
+  picked.value = code;
+  return layout.value?.reveal();
 }
-
-function toggle(code: string) {
-  if (searching.value) return;
-  if (opened.has(code)) opened.delete(code);
-  else opened.add(code);
+function showAll(visible: boolean) {
+  const before = setTiersVisible(
+    current.value.types.flatMap(({ tiers }) => tiers.map(({ key }) => key)),
+    visible,
+  );
+  offerUndo("rules", () => setTiersOverrides(before));
 }
 
 function tierCount(section: CatalogSection): number {
@@ -199,65 +239,16 @@ function siblingsOf(code: string, typeName: string): CatalogTier[] {
 </script>
 
 <style scoped>
-.ext-lf-customize {
-  display: flex;
-  flex-direction: column;
-  gap: var(--ext-space-2);
+/* São muitos grupos: em cima da ficha, a lista rola dentro dela para a ficha não sumir. */
+@container (max-width: 559px) {
+  .ext-lf-customize__list {
+    max-height: 18rem;
+    overflow-y: auto;
+  }
 }
-.ext-lf-customize__muted {
-  color: var(--ext-muted);
-  margin: 0;
-}
-.ext-lf-sec__head {
-  display: flex;
-  align-items: center;
-  gap: var(--ext-space-2);
-  width: 100%;
-  padding: var(--ext-pad-row);
-  background: var(--ext-well);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-  color: var(--ext-ink);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.ext-lf-sec__head:hover {
-  border-color: var(--ext-bronze);
-}
-/* Largura fixa: os títulos ficam alinhados com uma ou três artes. */
-.ext-lf-sec__art {
-  display: flex;
-  flex: none;
-  justify-content: center;
-  width: 8.5rem;
-}
-.ext-lf-sec__art img {
-  width: 2.75rem;
-  height: 2.75rem;
-  object-fit: contain;
-}
-.ext-lf-sec__summary {
-  flex: 1;
+.ext-lf-customize__type {
   display: grid;
-  min-width: 0;
-  gap: 0.125rem;
-}
-.ext-lf-sec__title {
-  font-family: var(--ext-font-display);
-  color: var(--ext-gold);
-}
-.ext-lf-sec__examples {
-  color: var(--ext-muted);
-  font-size: 0.85em;
-  overflow-wrap: anywhere;
-}
-.ext-lf-sec__count {
-  flex: none;
-  color: var(--ext-muted);
-  font-size: 0.85em;
-}
-.ext-lf-type {
-  padding: var(--ext-space-2) 0 0 var(--ext-space-3);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ext-space-1);
 }
 </style>

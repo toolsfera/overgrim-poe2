@@ -8,7 +8,7 @@ export async function readToolFile(
   key: ToolStorageKey,
 ): Promise<{ value: unknown } | null> {
   const response = await fetch(`${TOOL_STORAGE_ROUTE}${key}`, { headers });
-  if (response.status === 404) return null;
+  if (response.status === 204) return null;
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   return (await response.json()) as { value: unknown };
 }

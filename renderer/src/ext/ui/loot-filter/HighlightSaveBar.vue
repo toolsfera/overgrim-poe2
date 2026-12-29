@@ -1,11 +1,14 @@
 <template>
   <div class="lf-savebar" role="status">
-    <span>{{ message }}</span>
+    <span :data-state="saveState.kind"
+      ><strong>{{ filterName.trim() }}.filter</strong> {{ message }}</span
+    >
     <ExtButton
       v-if="!autoSave"
       variant="cta"
       icon="save"
-      :disabled="saveState.kind === 'saving'"
+      :disabled="!nameOk"
+      :loading="saveState.kind === 'saving'"
       @click="saveToGame()"
       :label="
         t(
@@ -21,17 +24,29 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { useExtI18n } from "../i18n";
-import { autoSave, saveState, saveToGame } from "./loot-filter-store";
+import { isValidFilterName } from "@ipc/ext/loot-filter";
+import {
+  autoSave,
+  filterName,
+  saveState,
+  saveToGame,
+} from "./loot-filter-store";
 import { ExtButton } from "../components";
 
 const { t } = useExtI18n();
+/** O arquivo no jogo: é a única coisa que precisa de um clique a cada mudança. */
+const nameOk = computed(() => isValidFilterName(filterName.value.trim()));
 const message = computed(() => {
   const { kind } = saveState.value;
   if (kind === "error" || kind === "blocked")
     return t("loot_filter.highlights.save_failed");
-  if (autoSave.value) return t("loot_filter.highlights.autosave_help");
-  if (kind === "saved") return t("loot_filter.highlights.saved_help");
-  return t("loot_filter.highlights.save_help");
+  if (saveState.value.kind === "saved")
+    return t("loot_filter.state_saved", [
+      saveState.value.at.toLocaleTimeString([], { timeStyle: "short" }),
+    ]);
+  return t(
+    `loot_filter.highlights.${autoSave.value ? "autosave_help" : "save_help"}`,
+  );
 });
 </script>
 
@@ -44,6 +59,15 @@ const message = computed(() => {
   flex: 1;
   gap: var(--ext-space-2) var(--ext-space-3);
   color: var(--ext-muted);
-  font-size: 0.9em;
+}
+.lf-savebar strong {
+  color: var(--ext-ink);
+  font-weight: 600;
+}
+.lf-savebar :is([data-state="error"], [data-state="blocked"]) {
+  color: var(--ext-verdict-skip);
+}
+.lf-savebar [data-state="saved"] strong {
+  color: var(--ext-verdict-run);
 }
 </style>

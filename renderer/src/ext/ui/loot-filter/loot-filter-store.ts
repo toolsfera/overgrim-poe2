@@ -236,6 +236,23 @@ export function setTierOverride(key: string, patch: TierOverride) {
   update({ tiers: { ...overrides.value.tiers, [key]: next } });
 }
 
+/** Mostra ou esconde várias regras de uma vez; devolve os ajustes de antes, para desfazer. */
+export function setTiersVisible(keys: readonly string[], visible: boolean) {
+  const before = overrides.value.tiers;
+  update({
+    tiers: {
+      ...before,
+      ...Object.fromEntries(
+        keys.map((key) => [key, { ...before[key], visible }]),
+      ),
+    },
+  });
+  return before;
+}
+export function setTiersOverrides(tiers: Record<string, TierOverride>) {
+  update({ tiers });
+}
+
 /** O visual sem um campo; vazio vira `undefined`, para não guardar um ajuste que não muda nada. */
 function withoutField(
   visuals: VisualOverride | undefined,

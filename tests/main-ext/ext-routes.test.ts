@@ -147,13 +147,13 @@ describe("rota de IA", () => {
 describe("tool storage", () => {
   const clientHeaders = { [EXT_CLIENT_HEADER]: "1" };
 
-  it("retorna 404 quando a chave ainda não foi salva", async () => {
+  it("responde sem conteúdo quando a chave ainda não foi salva", async () => {
     tempDir = await mkdtemp(path.join(tmpdir(), "ext-tool-storage-"));
     const base = await start({}, undefined, new ToolStorage(tempDir));
     const res = await fetch(`${base}${TOOL_STORAGE_ROUTE}craft-recipes`, {
       headers: clientHeaders,
     });
-    expect(res.status).toBe(404);
+    expect(res.status).toBe(204);
   });
 
   it("persiste JSON válido e sobrevive à reinicialização em outra porta", async () => {
