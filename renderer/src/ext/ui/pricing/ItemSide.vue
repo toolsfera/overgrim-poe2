@@ -60,7 +60,7 @@ import { isWaystone } from "./use-item-views";
 
 /**
  * Ao lado do preço, dois quadros: o item serve para a build (em cima, com ao menos 60% da altura) e
- * vale gastar mais um orbe (preso embaixo, só do tamanho que precisar).
+ * vale gastar mais um orbe (preso embaixo da tela, só do tamanho que precisar).
  * Nome, valor e atalhos ficam só na janela de preço.
  */
 defineProps<{ item: ParsedItem }>();

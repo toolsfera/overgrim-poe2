@@ -2092,8 +2092,8 @@ export const en = {
     slots_full: "no free affix",
     tiers_details: "Tiers and rolls",
     reason: {
-      res: "{element} resistance: {missing}% below the cap",
-      chaos: "Chaos resistance at {value}%; target {target}%",
+      res: "{missing}% below the cap",
+      chaos: "you have {value}%, target {target}%",
       pool: "The build needs Life or Energy Shield",
       spirit: "{missing} Spirit short",
       gem_level: "Raises the level of: {gems}",

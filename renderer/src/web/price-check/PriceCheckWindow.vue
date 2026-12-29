@@ -18,7 +18,6 @@
       class="ext-pc-frame pointer-events-auto shrink-0"
       :class="{
         'ext-pc-frame--compact': compact,
-        'ext-pc-frame--fit': framedSell,
       }"
       :style="{
         maxWidth: isBrowserShown
@@ -688,12 +687,6 @@ export default defineComponent({
   max-height: 100%;
   align-self: flex-start;
 }
-/* Com a build ao lado, a janela vai só até onde o conteúdo vai. */
-.ext-pc-frame--fit {
-  height: auto;
-  max-height: 100%;
-  align-self: flex-start;
-}
 .ext-pc-shell {
   display: flex;
   flex-direction: column;
@@ -717,7 +710,6 @@ export default defineComponent({
   background: var(--ext-bg);
 }
 .ext-pc-shell--framed > .ext-pc-body {
-  flex: 0 1 auto;
   gap: var(--ext-space-3);
 }
 /* Vai até embaixo mesmo com pouco a dizer sobre o preço. */

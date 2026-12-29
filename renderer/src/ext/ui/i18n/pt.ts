@@ -2095,8 +2095,8 @@ export const pt: ExtMessages = {
     slots_full: "sem afixo livre",
     tiers_details: "Tiers e valores",
     reason: {
-      res: "Resistência a {element}: faltam {missing}% para o máximo",
-      chaos: "Resistência a caos em {value}%; alvo {target}%",
+      res: "faltam {missing}% para o máximo",
+      chaos: "você tem {value}%, alvo {target}%",
       pool: "Falta vida/ES na build",
       spirit: "Faltam {missing} de Espírito",
       gem_level: "Sobe o nível de: {gems}",

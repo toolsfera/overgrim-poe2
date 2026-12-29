@@ -35,7 +35,7 @@ Uma janela nova começa por um destes. Misturar dois numa tela só, apenas em ab
 - **Aba e conteúdo são uma peça só:** a cor da aba escolhida continua numa faixa por cima do conteúdo (`BuildCheckerReport.vue`).
 - **`ExtNow` é um só por tela.** Leva o próximo passo, onde se está ou o que falta.
 - **Quadros da mesma janela** (Ctrl+D): cada um com `ColumnTitle` numa faixa cheia, sobre o fundo escuro, com um vão entre eles. O preço
-  desce a altura toda à esquerda, porque os anúncios precisam dela; à direita, a build em cima (60% ou mais) e o craft embaixo.
+  desce a altura toda à esquerda, porque os anúncios precisam dela; à direita, a build em cima (60% ou mais) e o craft preso embaixo. A janela ocupa a altura toda da tela.
 - **Anúncios primeiro** (Ctrl+D, depois da busca): a estimativa vira uma linha e, se não couberem uns 15 anúncios, os mods recolhem.
 - **Janela com `ExtBanner`:** o recuo é `--ext-window-pad`, o mesmo que o cabeçalho sangra. Com outro, o título sai cortado.
 - **Etapas de um caminho** (atos, capítulos): `ExtStages` no alto, com o nome ou o progresso de cada uma.

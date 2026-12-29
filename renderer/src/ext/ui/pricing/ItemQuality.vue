@@ -78,9 +78,17 @@
             {{ group.title }}
             <span class="ext-quality__count">{{ group.rows.length }}</span>
           </h4>
-          <ul class="ext-quality__list">
+          <p v-if="group.line" class="ext-quality__unused">{{ group.line }}</p>
+          <ul
+            v-for="part in group.line ? [] : group.parts"
+            :key="part.rows[0].key"
+            class="ext-quality__list"
+          >
+            <li v-if="part.shared" class="ext-quality__shared">
+              {{ part.shared }}
+            </li>
             <li
-              v-for="row in group.rows"
+              v-for="row in part.rows"
               :key="row.key"
               class="ext-quality__row"
               :title="compact ? rowHint(row) : undefined"
@@ -99,7 +107,7 @@
                   row.kind
                 }}</span>
                 <span
-                  v-for="note in compact ? [] : row.notes"
+                  v-for="note in compact || part.shared ? [] : row.notes"
                   :key="note.text"
                   class="ext-quality__note"
                   :title="note.title"
@@ -143,6 +151,38 @@
         {{ t("quality.no_mods") }}
       </p>
 
+      <!-- O que o guia pede, contra a peça em uso: completa a lista de cima. -->
+      <section
+        v-if="tab === 'mods' && active && !compact"
+        class="ext-quality__detail ext-quality__details-body"
+      >
+        <h4 class="ext-quality__group-title">{{ compareTitle }}</h4>
+        <div class="ext-quality__compare-meta">
+          <p v-if="compareHeaderText" class="ext-quality__muted">
+            {{ compareHeaderText }}
+          </p>
+          <ExtIcon
+            name="info"
+            class="ext-quality__info"
+            role="img"
+            :data-tooltip-title="t('quality.compare.short_title')"
+            :title="t('quality.compare.note')"
+            :aria-label="t('quality.compare.note')"
+          />
+          <ExtBadge
+            v-if="guideCoverage"
+            :tone="guideCoverageTone"
+            :label="guideCoverage"
+            class="ext-quality__coverage"
+          />
+        </div>
+        <p v-if="guideBaseText && !baseSaid" class="ext-quality__guide-base">
+          <ExtIcon v-if="isGuideBase" name="check" class="ext-quality__ok" />
+          <span>{{ guideBaseText }}</span>
+        </p>
+        <ItemCompare :rows="comparisonRows" :from-guide="fromGuide" />
+      </section>
+
       <section v-if="tab !== 'mods'" class="ext-quality__detail">
         <div v-if="tab === 'next' && next" class="ext-quality__details-body">
           <p v-if="openSlots" class="ext-quality__muted">{{ openSlots }}</p>
@@ -184,33 +224,6 @@
         </div>
 
         <ModTiers v-else-if="tab === 'tiers'" :item="item" force embedded />
-
-        <div v-else-if="tab === 'compare'" class="ext-quality__details-body">
-          <div class="ext-quality__compare-meta">
-            <p v-if="compareHeaderText" class="ext-quality__muted">
-              {{ compareHeaderText }}
-            </p>
-            <ExtIcon
-              name="info"
-              class="ext-quality__info"
-              role="img"
-              :data-tooltip-title="t('quality.compare.short_title')"
-              :title="t('quality.compare.note')"
-              :aria-label="t('quality.compare.note')"
-            />
-            <ExtBadge
-              v-if="guideCoverage"
-              :tone="guideCoverageTone"
-              :label="guideCoverage"
-              class="ext-quality__coverage"
-            />
-          </div>
-          <p v-if="guideBaseText" class="ext-quality__guide-base">
-            <ExtIcon v-if="isGuideBase" name="check" class="ext-quality__ok" />
-            <span>{{ guideBaseText }}</span>
-          </p>
-          <ItemCompare :rows="comparisonRows" :from-guide="fromGuide" />
-        </div>
       </section>
     </template>
 
@@ -518,7 +531,8 @@ const rows = computed<Row[]>(() => {
         fromBase: mod.info.type === ModifierType.Skill,
         tiers: tiersOf([mod]).filter((row) => row.rank),
       };
-    });
+    })
+    .filter((row) => row.label.trim());
 });
 
 /** Lugar do mod na lista de prioridades do guia (1 = o mais importante). */
@@ -660,8 +674,36 @@ watch(
   () => props.item,
   () => (showAll.value = false),
 );
+type GroupRow = (typeof groups.value)[number]["rows"][number];
+/** O mesmo motivo em vários mods aparece uma vez, em cima deles. */
+function partsOf(id: string, rows: GroupRow[]) {
+  if (id !== "maybe" || props.compact) return [{ shared: "", rows }];
+  const byNote = new Map<string, GroupRow[]>();
+  for (const row of rows) {
+    const note = row.notes.map(({ text }) => text).join(". ");
+    byNote.set(note, [...(byNote.get(note) ?? []), row]);
+  }
+  return [...byNote].map(([note, same]) => ({
+    shared: same.length > 1 ? note : "",
+    rows: same,
+  }));
+}
 const shownGroups = computed(() =>
-  props.compact && !showAll.value ? relevant.value.groups : groups.value,
+  (props.compact && !showAll.value ? relevant.value.groups : groups.value).map(
+    (group) => ({
+      ...group,
+      parts: partsOf(group.id, group.rows),
+      // O que não serve só precisa do nome: a nota do tier está em "Tiers e valores".
+      line:
+        group.id === "useless" && !props.compact
+          ? group.rows.map((row) => row.label).join("; ")
+          : "",
+    }),
+  ),
+);
+/** A lista já diz que a base é a do guia. */
+const baseSaid = computed(
+  () => isGuideBase.value && groups.value.some((group) => group.id === "base"),
 );
 /** Numa linha só, o lugar no guia e o motivo vão para a dica. */
 const rowHint = (row: { rank?: number; notes: Note[] }) =>
@@ -929,7 +971,7 @@ const nextText = computed(() =>
       )
     : next.value?.text,
 );
-type Tab = "mods" | "next" | "tiers" | "compare";
+type Tab = "mods" | "next" | "tiers";
 const tabs = computed(() =>
   (
     [
@@ -944,17 +986,15 @@ const tabs = computed(() =>
         label: t("quality.tiers_details"),
         available: Boolean(tierRows.value.length || tierError.value),
       },
-      {
-        value: "compare",
-        label: t(
-          fromGuide.value || guideBase.value || guideUnique.value
-            ? "quality.compare.guide_title"
-            : "quality.compare.short_title",
-        ),
-        available: active.value,
-      },
     ] as const
   ).filter(({ available }) => available && !props.compact),
+);
+const compareTitle = computed(() =>
+  t(
+    fromGuide.value || guideBase.value || guideUnique.value
+      ? "quality.compare.guide_title"
+      : "quality.compare.short_title",
+  ),
 );
 /** Fica a aba da última vez; se o item não a tem, os mods. */
 const savedTab = useToolStorage<Tab>("item-quality-tab", "mods");
@@ -980,12 +1020,7 @@ const GEMS_SHOWN = 2;
 function reasonNote(reason: Exclude<FitReason, { kind: "priority" }>): Note {
   switch (reason.kind) {
     case "res":
-      return {
-        text: t("quality.reason.res", {
-          element: t(`build_checker.report.element.${reason.element}`),
-          missing: reason.missing,
-        }),
-      };
+      return { text: t("quality.reason.res", { missing: reason.missing }) };
     case "chaos":
       return {
         text: t("quality.reason.chaos", {
@@ -1119,6 +1154,16 @@ function reasonNote(reason: Exclude<FitReason, { kind: "priority" }>): Note {
 }
 [data-group="useless"] .ext-quality__row {
   color: var(--ext-muted);
+}
+.ext-quality__list + .ext-quality__list {
+  margin-top: var(--ext-space-2);
+}
+.ext-quality__unused,
+.ext-quality__shared {
+  margin: 0;
+  color: var(--ext-muted);
+  font-size: 0.8125rem;
+  line-height: 1.4;
 }
 .ext-quality__mark {
   flex: none;
