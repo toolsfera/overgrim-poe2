@@ -15,7 +15,7 @@
       <p v-if="tooLong" class="ext-sr__over">{{ t("game_search.too_long") }}</p>
       <div class="ext-sr__bar">
         <ExtButton
-          variant="primary"
+          variant="cta"
           icon="paste"
           :hint="t('game_search.paste_hint')"
           :label="t('game_search.paste')"

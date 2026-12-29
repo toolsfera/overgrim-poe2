@@ -158,7 +158,7 @@
         @click="finish(true)"
       />
       <ExtButton
-        variant="primary"
+        variant="cta"
         :label="t(step === 3 ? 'welcome.finish' : 'welcome.next')"
         @click="step === 3 ? finish(false) : step++"
       />

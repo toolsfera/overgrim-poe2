@@ -52,7 +52,7 @@
           <ExtButton
             v-if="openWidget"
             small
-            variant="primary"
+            variant="cta"
             icon="person"
             :label="t('upgrade.checker')"
             @click="openWidget('ext-build-checker')"

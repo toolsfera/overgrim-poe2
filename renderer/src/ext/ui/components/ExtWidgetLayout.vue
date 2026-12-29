@@ -1,12 +1,12 @@
 <template>
-  <div class="ext-widget-layout">
+  <div class="ext-widget-layout" :data-aside="$slots.aside && aside">
     <div v-if="$slots.header" class="ext-widget-layout__header">
       <slot name="header" />
     </div>
-    <div
-      class="ext-widget-layout__body"
-      :class="{ 'ext-widget-layout__body--split': $slots.aside }"
-    >
+    <div v-if="$slots.toolbar" class="ext-widget-layout__toolbar">
+      <slot name="toolbar" />
+    </div>
+    <div class="ext-widget-layout__body">
       <div class="ext-widget-layout__main">
         <slot />
       </div>
@@ -20,11 +20,33 @@
   </div>
 </template>
 
+<script setup lang="ts">
+/**
+ * O lugar de cada coisa numa janela, de cima para baixo:
+ * - `header`: que janela é esta e de quem são os dados, com os atalhos dela à direita;
+ * - `toolbar`: o que muda o conteúdo (peça, abas, filtros, busca);
+ * - corpo: a decisão e o conteúdo;
+ * - `aside`: o que se consulta enquanto lê o corpo;
+ * - `footer`: só controles, sempre à vista. Dica fica no fim do corpo, junto do assunto.
+ *
+ * Vai na raiz da janela, com a classe dela: quem rola continua sendo a janela, então cabeçalho de
+ * tabela preso e botão de voltar ao topo funcionam como sempre.
+ */
+withDefaults(
+  defineProps<{
+    /** Em janela estreita, a lateral vem antes do corpo (números de contexto) ou depois (detalhe). */
+    aside?: "before" | "after";
+  }>(),
+  { aside: "after" },
+);
+</script>
+
 <style scoped>
 .ext-widget-layout {
   display: grid;
   grid-template:
     "header" auto
+    "toolbar" auto
     "body" 1fr
     "footer" auto / minmax(0, 1fr);
   min-width: 0;
@@ -34,6 +56,13 @@
   grid-area: header;
   min-width: 0;
 }
+.ext-widget-layout__toolbar {
+  grid-area: toolbar;
+  display: grid;
+  gap: var(--ext-space-2);
+  min-width: 0;
+  padding-bottom: var(--ext-space-3);
+}
 .ext-widget-layout__body {
   grid-area: body;
   display: grid;
@@ -41,17 +70,45 @@
   align-content: start;
   gap: var(--ext-space-4);
 }
-.ext-widget-layout__main,
+.ext-widget-layout__main {
+  display: grid;
+  align-content: start;
+  gap: var(--ext-space-3);
+  min-width: 0;
+}
 .ext-widget-layout__aside {
   min-width: 0;
 }
+.ext-widget-layout[data-aside="before"] .ext-widget-layout__aside {
+  order: -1;
+}
+/* Cobre o respiro da janela, para o conteúdo não aparecer embaixo dele ao rolar. */
 .ext-widget-layout__footer {
   grid-area: footer;
+  position: sticky;
+  bottom: calc(-1 * var(--ext-layout-pad, var(--ext-space-3)));
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ext-space-2);
   min-width: 0;
+  margin: var(--ext-space-3) calc(-1 * var(--ext-space-3))
+    calc(-1 * var(--ext-space-3));
+  padding: var(--ext-space-2) var(--ext-space-3);
+  background: color-mix(in srgb, var(--ext-bg) 60%, var(--ext-panel));
+  box-shadow: 0 -0.5rem 0.75rem -0.5rem rgb(0 0 0 / 0.6);
 }
-@container widget-layout (min-width: 52rem) {
-  .ext-widget-layout__body--split {
-    grid-template-columns: minmax(0, 1fr) minmax(14rem, 28%);
+/* No painel com abas quem rola é o corpo dele, sem respiro. */
+:global(.ext-dock__body .ext-widget-layout__footer) {
+  --ext-layout-pad: 0px;
+}
+@container widget-layout (min-width: 64rem) {
+  .ext-widget-layout[data-aside] .ext-widget-layout__body {
+    grid-template-columns: minmax(0, 1fr) var(--ext-aside, 18rem);
+  }
+  .ext-widget-layout[data-aside] .ext-widget-layout__aside {
+    order: 0;
   }
 }
 </style>

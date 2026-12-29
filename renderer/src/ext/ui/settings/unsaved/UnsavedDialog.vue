@@ -32,7 +32,7 @@
           @click="answerUnsaved('discard')"
         />
         <ExtButton
-          variant="primary"
+          variant="cta"
           :label="t('unsaved.save')"
           @click="answerUnsaved('save')"
         />
@@ -61,7 +61,7 @@ watch(unsavedDialogOpen, (open) => {
   if (open) {
     nextTick(() => {
       dialogEl.value
-        ?.querySelector<HTMLButtonElement>(".ext-button--primary")
+        ?.querySelector<HTMLButtonElement>(".ext-button--cta")
         ?.focus();
     });
   }

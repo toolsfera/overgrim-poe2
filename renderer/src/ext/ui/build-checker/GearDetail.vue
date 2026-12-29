@@ -10,7 +10,8 @@
       <!-- A busca só sai com o clique: cada uma conta no limite do site. -->
       <ExtButton
         v-if="category"
-        icon="buy"
+        variant="cta"
+        icon="search"
         class="ext-piece-view__search"
         :label="t('build_checker.gear.search')"
         :hint="t('build_checker.gear.buy_hint')"
@@ -597,12 +598,9 @@ function openWorkshop() {
   --state: var(--ext-verdict-caution);
   container-type: inline-size;
   display: grid;
-  gap: calc(var(--ext-space-4) * 1.5);
+  gap: var(--ext-space-4);
   min-width: 0;
-  padding: clamp(1rem, 2cqi, 1.625rem);
-  border: var(--ext-report-hairline);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
+  padding: var(--ext-space-1) var(--ext-space-2) var(--ext-space-2);
 }
 .ext-piece-view[data-gear="empty"],
 .ext-piece-view[data-gear="replace"] {
@@ -621,14 +619,15 @@ function openWorkshop() {
   color: var(--ext-gold);
   font: normal var(--ext-text-hero) var(--ext-font-display);
 }
+/* O nome da seção só localiza; quem fala é o conteúdo dela. */
 .ext-piece-view h4 {
-  margin-bottom: var(--ext-space-3);
-  color: var(--ext-ink);
-  font: normal var(--ext-text-box) var(--ext-font-display);
+  margin-bottom: var(--ext-space-2);
+  color: var(--ext-muted);
+  font: normal var(--ext-text-md) var(--ext-font-display);
 }
 .ext-piece-view h5 {
   color: var(--ext-ink);
-  font: normal var(--ext-text-box) var(--ext-font-display);
+  font: normal var(--ext-text-lg) var(--ext-font-display);
 }
 .ext-piece-view small {
   display: block;
@@ -669,13 +668,8 @@ function openWorkshop() {
 .ext-piece-view__item {
   height: 100%;
   padding: var(--ext-pad-box);
-  border: var(--ext-report-hairline);
   border-radius: var(--ext-radius);
   background: var(--ext-well);
-}
-.ext-piece-view__item h4 {
-  color: var(--ext-ink);
-  font-size: 0.9375rem;
 }
 .ext-piece-view__item > div {
   display: flex;
@@ -719,7 +713,6 @@ function openWorkshop() {
   align-content: start;
   gap: var(--ext-space-3);
   padding: var(--ext-pad-box);
-  border: var(--ext-report-hairline);
   border-radius: var(--ext-radius);
   background: var(--ext-well);
 }
@@ -728,10 +721,6 @@ function openWorkshop() {
 }
 .ext-piece-view__mods [data-kind="have"] {
   --side: var(--ext-verdict-run);
-}
-.ext-piece-view__mods > [data-kind] {
-  border: 0;
-  background: color-mix(in srgb, var(--side) 4%, var(--ext-well));
 }
 .ext-piece-view__mods h5 {
   color: var(--side);
@@ -749,7 +738,11 @@ function openWorkshop() {
   display: flex;
   align-items: baseline;
   gap: var(--ext-space-2);
-  font-size: 1rem;
+  font-size: 0.9375rem;
+}
+/* O que já tem recua: o que falta é o que se procura. */
+.ext-piece-view__mods [data-kind="have"] li {
+  color: var(--ext-muted);
 }
 /* A ordem de importância do guia. */
 .ext-piece-view__mods b {
@@ -772,18 +765,13 @@ function openWorkshop() {
   gap: var(--ext-space-2);
   min-width: 0;
   padding: var(--ext-space-3);
-  border: 0;
 }
 .ext-piece-view__options h5 {
   font-size: var(--ext-text-lg);
 }
 .ext-piece-view .ext-piece-view__options-toggle {
   width: 100%;
-  margin-top: var(--ext-space-2);
-  background: color-mix(in srgb, var(--ext-field) 50%, #000);
-}
-.ext-piece-view .ext-piece-view__options-toggle:hover {
-  background: var(--ext-field);
+  margin-top: var(--ext-space-1);
 }
 .ext-piece-view__options p {
   color: var(--ext-muted);
@@ -831,7 +819,6 @@ function openWorkshop() {
   flex-wrap: wrap;
   gap: var(--ext-space-1);
 }
-/* O único dourado cheio da tela: é o que se faz depois de olhar a peça. */
 .ext-piece-view .ext-piece-view__search {
   flex: none;
 }
@@ -845,6 +832,10 @@ function openWorkshop() {
   .ext-piece-view__mods {
     grid-auto-columns: minmax(0, 1fr);
     grid-auto-flow: column;
+  }
+  /* Só um dos lados: a lista usa a largura em duas colunas. */
+  .ext-piece-view__mods > :only-child ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @container (min-width: 52rem) {

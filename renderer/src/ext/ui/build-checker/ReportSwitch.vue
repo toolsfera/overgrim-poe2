@@ -17,11 +17,6 @@
           {{ option.note }}
         </small>
       </span>
-      <!-- O lado fechado diz que abre, sem precisar passar o mouse. -->
-      <span v-if="option.value !== modelValue" class="ext-rswitch__go">
-        <span>{{ t("build_checker.open_side") }}</span>
-        <ExtIcon name="arrow-right" />
-      </span>
     </button>
   </div>
 </template>
@@ -33,7 +28,6 @@ export default { name: "ExtReportSwitch" };
 <script setup lang="ts">
 import ExtIcon from "../components/ExtIcon.vue";
 import { widgetImage } from "../dock/widget-icons";
-import { useExtI18n } from "../i18n";
 
 /** Os lados do relatório, com o ícone de cada um e quanto falta. */
 defineProps<{
@@ -47,7 +41,6 @@ defineProps<{
     art: "bases" | "gems" | "impact";
   }>;
 }>();
-const { t } = useExtI18n();
 const emit = defineEmits<{ (e: "update:modelValue", value: string): void }>();
 </script>
 
@@ -55,69 +48,34 @@ const emit = defineEmits<{ (e: "update:modelValue", value: string): void }>();
 .ext-rswitch {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--ext-space-2);
+  gap: var(--ext-space-1);
 }
 .ext-rswitch__option {
   display: flex;
   align-items: center;
   gap: var(--ext-space-2);
   min-width: 0;
-  overflow: hidden;
-  padding: var(--ext-pad-row);
+  padding: var(--ext-space-1) var(--ext-space-3);
   border: 0;
   border-radius: var(--ext-radius) var(--ext-radius) 0 0;
   background: var(--ext-well);
-  color: var(--ext-ink);
+  color: var(--ext-muted);
   text-align: start;
 }
 .ext-rswitch__option img {
   flex: none;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2rem;
+  height: 2rem;
   object-fit: contain;
 }
+/* O nome e quanto falta na mesma linha; sem espaço, um embaixo do outro. */
 .ext-rswitch__label {
-  display: grid;
+  display: flex;
   flex: 1;
-  gap: 2px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--ext-space-3);
   min-width: 0;
-}
-.ext-rswitch__go {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  gap: var(--ext-space-1);
-  margin-inline-start: auto;
-  color: var(--ext-muted);
-  font-family: var(--ext-font-display);
-  font-size: var(--ext-text-sm);
-}
-/* Três lados numa janela estreita: primeiro some o texto, depois a seta, evitando sobreposição. */
-@container (max-width: 68rem) {
-  .ext-rswitch__go > span {
-    display: none;
-  }
-}
-@container (max-width: 48rem) {
-  .ext-rswitch__option {
-    gap: var(--ext-space-1);
-    padding: var(--ext-space-2);
-  }
-  .ext-rswitch__option img {
-    width: 1.75rem;
-    height: 1.75rem;
-  }
-  .ext-rswitch__go {
-    display: none;
-  }
-}
-@container (max-width: 29rem) {
-  .ext-rswitch__option img {
-    display: none;
-  }
-}
-.ext-rswitch__option:hover .ext-rswitch__go {
-  color: var(--ext-gold);
 }
 .ext-rswitch__option strong {
   overflow-wrap: anywhere;
@@ -125,18 +83,37 @@ const emit = defineEmits<{ (e: "update:modelValue", value: string): void }>();
 }
 .ext-rswitch__option small {
   overflow-wrap: anywhere;
-  font-size: var(--ext-text-xs);
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
 }
 .ext-rswitch__option small[data-done="true"] {
   color: var(--ext-verdict-run);
 }
 .ext-rswitch__option:hover {
   background: var(--ext-hover);
+  color: var(--ext-ink);
 }
-.ext-rswitch__option[aria-selected="false"] > :is(img, .ext-rswitch__label) {
-  opacity: 0.7;
+.ext-rswitch__option[aria-selected="false"] > img {
+  opacity: var(--ext-dim);
 }
 .ext-rswitch__option[aria-selected="true"] {
   background: var(--ext-report-surface);
+  box-shadow: inset 0 2px 0 var(--ext-gold);
+  color: var(--ext-gold);
+}
+@container (max-width: 48rem) {
+  .ext-rswitch__option {
+    gap: var(--ext-space-1);
+    padding: var(--ext-space-2);
+  }
+  .ext-rswitch__option img {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+@container (max-width: 29rem) {
+  .ext-rswitch__option img {
+    display: none;
+  }
 }
 </style>

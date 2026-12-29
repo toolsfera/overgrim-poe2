@@ -77,7 +77,7 @@
             <ExtButton
               class="map-session__start"
               type="submit"
-              variant="primary"
+              variant="cta"
               icon="play"
               :label="t('map_session.start')"
             />

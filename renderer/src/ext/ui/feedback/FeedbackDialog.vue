@@ -25,7 +25,7 @@
           <div>
             <ExtButton :label="t('feedback.another')" @click="code = ''" />
             <ExtButton
-              variant="primary"
+              variant="cta"
               :label="t('toast.close')"
               @click="emit('close')"
             />
@@ -109,7 +109,7 @@
             </p>
             <ExtButton
               type="submit"
-              variant="primary"
+              variant="cta"
               icon="send"
               :loading="sending"
               :label="t('feedback.send')"

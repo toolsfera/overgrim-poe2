@@ -61,7 +61,7 @@
         />
         <ExtButton
           type="submit"
-          variant="primary"
+          :variant="hasBuild ? 'primary' : 'cta'"
           :loading="busy"
           :disabled="!modelValue || !!guideSite"
           :label="t('build_checker.load_code')"

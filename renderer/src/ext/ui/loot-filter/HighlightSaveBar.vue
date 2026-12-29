@@ -3,7 +3,7 @@
     <span>{{ message }}</span>
     <ExtButton
       v-if="!autoSave"
-      variant="primary"
+      variant="cta"
       icon="save"
       :disabled="saveState.kind === 'saving'"
       @click="saveToGame()"

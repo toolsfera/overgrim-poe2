@@ -43,8 +43,11 @@ withDefaults(
     label?: string;
     icon?: IconName;
     hint?: string;
-    /** `primary` é a ação da janela: uma só por tela. O desenho dela é uma peça (theme/pieces.css). */
-    variant?: "default" | "primary" | "ghost" | "danger";
+    /**
+     * O peso: `cta` é o que se veio fazer na tela, um só (o desenho é uma peça, theme/pieces.css);
+     * `primary`, a ação de uma seção; sem nada, secundário; `ghost`, atalho e utilidade.
+     */
+    variant?: "default" | "cta" | "primary" | "ghost" | "danger";
     small?: boolean;
     iconOnly?: boolean;
     loading?: boolean;

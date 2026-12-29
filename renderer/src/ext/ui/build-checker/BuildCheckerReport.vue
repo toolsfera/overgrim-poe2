@@ -1,47 +1,30 @@
 <template>
   <div class="ext-report">
-    <section v-if="analysis.defences.length" class="ext-report__section">
-      <h3>{{ t("build_checker.defence.title") }}</h3>
-      <DefenceTiles
-        :rows="analysis.defences"
-        :level="analysis.character.level"
-        quiet
-      />
-    </section>
-
-    <section class="ext-report__section">
-      <h3>{{ t("build_checker.report_title") }}</h3>
-      <div>
-        <ReportSwitch v-model="tab" :options="options" />
-        <GearView
-          v-show="tab === 'gear'"
-          :rows="gear"
-          :has-guide="Boolean(analysis.slots)"
-        />
-        <GemView
-          v-show="tab === 'gems'"
-          class="ext-report__panel"
-          ref="gemView"
-          :character="analysis.character"
-          :findings="analysis.findings"
-          :gems="gems"
-          :guide-gems="analysis.guideGems"
-          @pending="gemsPending = $event"
-          @low="gemsLow = $event"
-        />
-        <ImpactView
-          v-show="tab === 'impact'"
-          class="ext-report__panel"
-          ref="impactView"
-          :active="tab === 'impact'"
-          :analysis="analysis"
-          :gems="gems"
-        />
-      </div>
-    </section>
-    <footer v-if="!externalTips && tips.length">
-      <BuildReportTips :notes="tips" />
-    </footer>
+    <ReportSwitch v-model="tab" :options="options" />
+    <GearView
+      v-show="tab === 'gear'"
+      :rows="gear"
+      :has-guide="Boolean(analysis.slots)"
+    />
+    <GemView
+      v-show="tab === 'gems'"
+      class="ext-report__panel"
+      ref="gemView"
+      :character="analysis.character"
+      :findings="analysis.findings"
+      :gems="gems"
+      :guide-gems="analysis.guideGems"
+      @pending="gemsPending = $event"
+      @low="gemsLow = $event"
+    />
+    <ImpactView
+      v-show="tab === 'impact'"
+      class="ext-report__panel"
+      ref="impactView"
+      :active="tab === 'impact'"
+      :analysis="analysis"
+      :gems="gems"
+    />
   </div>
 </template>
 
@@ -70,21 +53,16 @@ import {
   loadGems,
 } from "../../adapters/ext-data/load-crafting-data";
 import { useExtI18n } from "../i18n";
-import BuildReportTips from "./BuildReportTips.vue";
-import DefenceTiles from "./DefenceTiles.vue";
 import GearView from "./GearView.vue";
 import GemView from "./GemView.vue";
 import ImpactView from "./ImpactView.vue";
 import ReportSwitch from "./ReportSwitch.vue";
 
 /**
- * Como o personagem está: as defesas sempre à vista e, em três lados, o equipamento, as gemas e o
- * que mais ajuda cada habilidade. Cada assunto aparece uma vez só.
+ * O que melhorar, em três lados: o equipamento, as gemas e o que mais ajuda cada habilidade. As
+ * defesas ficam na lateral da janela. Cada assunto aparece uma vez só.
  */
-const props = defineProps<{
-  analysis: BuildAnalysis;
-  externalTips?: boolean;
-}>();
+const props = defineProps<{ analysis: BuildAnalysis }>();
 const { t } = useExtI18n();
 
 const bases = ref<BaseItem[]>([]);
@@ -161,22 +139,11 @@ const options = computed(() => {
 
 <style scoped>
 .ext-report {
-  display: flex;
-  flex-direction: column;
-  gap: var(--ext-space-4);
+  min-width: 0;
   container: build-report / inline-size;
   --ext-report-surface: var(--ext-panel-raised);
   --ext-report-hairline: 1px solid
     color-mix(in srgb, var(--ext-line), transparent);
-}
-.ext-report__section {
-  display: grid;
-  gap: var(--ext-space-2);
-}
-.ext-report__section h3 {
-  margin: 0;
-  color: var(--ext-muted);
-  font: normal 0.9375rem var(--ext-font-display);
 }
 .ext-report__panel {
   min-width: 0;

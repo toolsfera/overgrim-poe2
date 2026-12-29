@@ -94,6 +94,12 @@
   /* --- Superfícies, derivadas da paleta --- */
   --ext-frame: 1px solid var(--ext-bronze);
   --ext-hairline: 1px solid var(--ext-line);
+  /* Contorno do botão comum: visível, sem disputar com a escolhida nem com a ação da tela. */
+  --ext-button-line: color-mix(
+    in srgb,
+    var(--ext-field-line) 60%,
+    var(--ext-line)
+  );
   /* Campo e encaixe: rebaixados, mais escuros que o painel. */
   --ext-field: color-mix(in srgb, var(--ext-bg) 82%, #000);
   --ext-well: color-mix(in srgb, var(--ext-bg) 55%, transparent);

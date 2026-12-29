@@ -19,7 +19,7 @@
       </div>
       <div class="lf-file__actions">
         <ExtButton
-          variant="primary"
+          variant="cta"
           icon="save"
           :disabled="!nameOk"
           :loading="saving"

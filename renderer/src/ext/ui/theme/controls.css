@@ -160,6 +160,13 @@ textarea.ext-input {
 }
 
 /* --- Botões ------------------------------------------------------------ */
+/*
+ * Quatro pesos, do mais forte ao mais fraco:
+ *   cta      o que se veio fazer na tela, um só (desenho na peça "Botão principal", pieces.css)
+ *   primary  a ação de uma seção
+ *   padrão   secundário: neutro, sem a cor da skin
+ *   ghost    atalho e utilidade
+ */
 .ext-button {
   display: inline-flex;
   align-items: center;
@@ -168,11 +175,10 @@ textarea.ext-input {
   box-sizing: border-box;
   min-height: var(--ext-control);
   padding: 0.125rem var(--ext-control-pad);
-  border: var(--ext-frame);
+  border: 1px solid var(--ext-button-line);
   border-radius: var(--ext-radius);
-  background: linear-gradient(var(--ext-panel-raised), var(--ext-panel));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
-  color: var(--ext-gold);
+  background: var(--ext-panel-raised);
+  color: var(--ext-ink);
   font-family: var(--ext-font-display);
   font-size: var(--ext-control-text);
   line-height: 1.2;
@@ -185,12 +191,21 @@ textarea.ext-input {
     background-color 120ms;
 }
 .ext-button:hover:not(:disabled) {
-  border-color: var(--ext-gold);
-  color: var(--ext-ink);
+  border-color: var(--ext-bronze);
+  color: var(--ext-gold);
 }
 .ext-button:active:not(:disabled) {
   background: var(--ext-field);
   box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.6);
+}
+.ext-button--primary {
+  border-color: var(--ext-bronze);
+  background: color-mix(in srgb, var(--ext-bronze) 20%, var(--ext-panel));
+  color: var(--ext-gold);
+}
+.ext-button--primary:hover:not(:disabled) {
+  border-color: var(--ext-gold);
+  background: color-mix(in srgb, var(--ext-bronze) 34%, var(--ext-panel));
 }
 .ext-button--sm {
   min-height: var(--ext-control-sm);
@@ -204,7 +219,7 @@ textarea.ext-input {
 .ext-button--icon.ext-button--sm {
   width: var(--ext-control-sm);
 }
-/* Ação secundária: sem fundo, para não competir com a principal. */
+/* Atalho e utilidade: sem caixa até o mouse chegar. */
 .ext-button--ghost {
   border-color: transparent;
   background: none;
@@ -429,17 +444,17 @@ textarea.ext-input {
   gap: var(--ext-space-2);
   min-height: var(--ext-nav);
   padding: 0 var(--ext-nav-pad);
-  border-color: var(--ext-bronze);
-  color: var(--ext-ink);
+  color: var(--ext-muted);
   font-family: var(--ext-font-display);
   font-size: var(--ext-nav-text);
 }
 .ext-tabs--nav > .ext-tabs__tab:hover:not(:disabled) {
-  border-color: var(--ext-gold);
+  border-color: var(--ext-bronze);
+  color: var(--ext-ink);
 }
 .ext-tabs--nav > .ext-tabs__tab[aria-selected="true"],
 .ext-tabs--nav > .ext-tabs__tab[aria-checked="true"] {
-  border-color: var(--ext-gold);
+  border-color: var(--ext-bronze);
   background: var(--ext-panel-raised);
   box-shadow: inset 0 -2px 0 var(--ext-gold);
   color: var(--ext-gold);

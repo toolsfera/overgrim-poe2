@@ -85,7 +85,7 @@
             <button
               @click="save"
               class="ext-button ext-button--sm"
-              :class="{ 'ext-button--primary': hasUnsavedChanges }"
+              :class="{ 'ext-button--cta': hasUnsavedChanges }"
             >
               {{ t("ext.unsaved.button_save") }}
             </button>

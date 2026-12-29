@@ -1,45 +1,38 @@
 <template>
   <Widget :config="config" move-handles="corners">
     <ExtFrame>
-      <ExtWidgetLayout class="ext-theme ext-bc">
+      <ExtWidgetLayout class="ext-theme ext-bc" aside="before">
         <template #header>
-          <header
-            class="ext-banner ext-bc__head"
-            style="--ext-banner: var(--ext-banner-build-checker)"
-          >
-            <h2 class="ext-bc__title">{{ t("build_checker.name") }}</h2>
-            <PobActions
-              secondary
-              :busy="busy"
-              :no-open="!analysis || editing"
-              @refresh="refreshLists"
-            />
-          </header>
+          <ExtBanner art="build-checker" :title="t('build_checker.name')">
+            <!-- Com a build escolhida, o cabeçalho diz qual é; o formulário só abre para trocar. -->
+            <p v-if="analysis" class="ext-bc__who">
+              <strong>{{ t("build_checker.summary", who) }}</strong>
+              <span v-if="analysis.planName">{{
+                t("build_checker.guide_name", [analysis.planName])
+              }}</span>
+              <span v-if="liveNote">{{ liveNote }}</span>
+            </p>
+            <template #actions>
+              <PobActions
+                secondary
+                :busy="busy"
+                :no-open="!analysis || editing"
+                @refresh="refreshLists"
+              />
+              <ExtButton
+                v-if="analysis"
+                icon="tune"
+                :aria-expanded="editing"
+                :label="t('build_checker.change_build')"
+                :data-pending="!hasGuide || undefined"
+                :hint="
+                  hasGuide ? undefined : t('build_checker.start.pending.plan')
+                "
+                @click="editing = !editing"
+              />
+            </template>
+          </ExtBanner>
         </template>
-
-        <!-- Com a build escolhida, uma linha diz qual é; o formulário só abre para trocar. -->
-        <section v-if="analysis" class="ext-bc__chosen">
-          <div>
-            <p class="ext-bc__who">
-              {{ t("build_checker.summary", who) }}
-              <small v-if="liveNote" class="ext-bc__muted">{{
-                liveNote
-              }}</small>
-            </p>
-            <p v-if="analysis.planName" class="ext-bc__muted">
-              {{ t("build_checker.guide_name", [analysis.planName]) }}
-            </p>
-          </div>
-          <ExtButton
-            small
-            icon="tune"
-            :aria-expanded="editing"
-            :label="t('build_checker.change_build')"
-            :data-pending="!hasGuide || undefined"
-            :hint="hasGuide ? undefined : t('build_checker.start.pending.plan')"
-            @click="editing = !editing"
-          />
-        </section>
 
         <p v-if="!logOn" class="ext-bc__live">
           <span>{{ t("build_checker.live.log_off") }}</span>
@@ -186,70 +179,85 @@
           {{ t("build_checker.loading") }}
         </p>
         <p v-for="(e, i) in errors" :key="i" class="ext-bc__error">{{ e }}</p>
-        <p v-if="mismatchText" class="ext-bc__warn" role="status">
-          {{ mismatchText }}
-        </p>
-        <ExtWell
-          v-if="analysis && analysis.worn.length + analysis.swaps.length > 0"
-          class="ext-bc__worn-box"
-          :title="t('build_checker.worn.title')"
-        >
-          <div class="ext-bc__worn">
-            <ul>
-              <li v-for="w in analysis.worn" :key="w.item.slot">
-                <span class="ext-bc__muted">{{
-                  t(`build_checker.slot.${w.item.slot}`)
-                }}</span>
-                <span>{{ w.label }}</span>
-                <ExtButton
-                  icon-only
-                  small
-                  variant="ghost"
-                  icon="undo"
-                  :label="t('build_checker.worn.undo')"
-                  @click="undoWorn(w.item.slot)"
-                />
-              </li>
-              <li v-for="swap in analysis.swaps" :key="swap.at">
-                <span class="ext-bc__muted">{{
-                  t("build_checker.gems.swapped_name")
-                }}</span>
-                <span>{{ swapText(swap) }}</span>
-                <ExtButton
-                  icon-only
-                  small
-                  variant="ghost"
-                  icon="undo"
-                  :label="t('build_checker.gems.swapped_undo')"
-                  @click="undoSwap(swap.at)"
-                />
-              </li>
-            </ul>
-          </div>
-        </ExtWell>
-        <BuildCheckerReport
+        <BuildCheckerReport v-if="analysis" ref="report" :analysis="analysis" />
+        <BuildReportTips
           v-if="analysis"
-          ref="report"
-          :analysis="analysis"
-          external-tips
-          class="ext-bc__report"
+          :notes="[
+            ...(report?.tips ?? []),
+            analysis.worn.length ? t('build_checker.worn.estimate') : '',
+            analysis.swaps.length ? t('build_checker.gems.swapped_note') : '',
+          ]"
         />
+
+        <!-- Quem é o personagem: consulta-se enquanto se lê a peça ou a gema. -->
+        <template v-if="analysis" #aside>
+          <div class="ext-bc__aside">
+            <section v-if="analysis.defences.length">
+              <h3 class="ext-caption">
+                {{ t("build_checker.defence.title") }}
+              </h3>
+              <DefenceTiles
+                :rows="analysis.defences"
+                :level="analysis.character.level"
+              />
+            </section>
+            <ExtNote
+              v-if="mismatchText"
+              callout
+              tone="warn"
+              role="status"
+              :text="mismatchText"
+            />
+            <ExtWell
+              v-if="analysis.worn.length + analysis.swaps.length > 0"
+              :title="t('build_checker.worn.title')"
+            >
+              <div class="ext-bc__worn">
+                <ul>
+                  <li v-for="w in analysis.worn" :key="w.item.slot">
+                    <span class="ext-bc__muted">{{
+                      t(`build_checker.slot.${w.item.slot}`)
+                    }}</span>
+                    <span>{{ w.label }}</span>
+                    <ExtButton
+                      icon-only
+                      small
+                      variant="ghost"
+                      icon="undo"
+                      :label="t('build_checker.worn.undo')"
+                      @click="undoWorn(w.item.slot)"
+                    />
+                  </li>
+                  <li v-for="swap in analysis.swaps" :key="swap.at">
+                    <span class="ext-bc__muted">{{
+                      t("build_checker.gems.swapped_name")
+                    }}</span>
+                    <span>{{ swapText(swap) }}</span>
+                    <ExtButton
+                      icon-only
+                      small
+                      variant="ghost"
+                      icon="undo"
+                      :label="t('build_checker.gems.swapped_undo')"
+                      @click="undoSwap(swap.at)"
+                    />
+                  </li>
+                </ul>
+              </div>
+            </ExtWell>
+          </div>
+        </template>
+
         <template v-if="analysis" #footer>
           <div class="ext-bc__tools">
             <ExtButton
               v-if="openWidget"
+              icon="craft"
               @click="openWidget('ext-upgrade')"
               :label="t('upgrade.name')"
             />
             <ContextualAi topic="build" :context="aiContext" />
           </div>
-          <BuildReportTips
-            :notes="[
-              ...(report?.tips ?? []),
-              analysis.worn.length ? t('build_checker.worn.estimate') : '',
-              analysis.swaps.length ? t('build_checker.gems.swapped_note') : '',
-            ]"
-          />
         </template>
       </ExtWidgetLayout>
     </ExtFrame>
@@ -307,6 +315,7 @@ import { extKey, useExtI18n } from "../i18n";
 import BuildCheckerReport from "./BuildCheckerReport.vue";
 import BuildReportTips from "./BuildReportTips.vue";
 import BuildStart from "./BuildStart.vue";
+import DefenceTiles from "./DefenceTiles.vue";
 import FollowedGuide from "./FollowedGuide.vue";
 import { buildLinkUrl, type BuildCheckerWidget } from "./widget";
 import {
@@ -326,11 +335,13 @@ import { offerUndo } from "../toast/toast-store";
 import { GEM_STEPS_TYPE } from "./use-pinned-gems";
 import { activeDockId, isWidgetDocked } from "../dock/dock-store";
 import {
+  ExtBanner,
   ExtButton,
   ExtField,
   ExtFrame,
   ExtHotkeyLink,
   ExtInput,
+  ExtNote,
   ExtSelect,
   ExtWell,
   ExtWidgetLayout,
@@ -353,11 +364,14 @@ export default defineComponent({
     BuildReportTips,
     BuildStart,
     ContextualAi,
+    DefenceTiles,
+    ExtBanner,
     ExtButton,
     ExtField,
     ExtFrame,
     ExtHotkeyLink,
     ExtInput,
+    ExtNote,
     ExtSelect,
     ExtWell,
     ExtWidgetLayout,
@@ -949,17 +963,6 @@ export default defineComponent({
   border: var(--ext-frame);
   border-radius: var(--ext-radius);
 }
-.ext-bc__head {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-}
-.ext-bc__title {
-  margin: 0;
-  color: var(--ext-gold);
-  font: normal var(--ext-text-title) var(--ext-font-display);
-}
 .ext-bc__file {
   display: flex;
   gap: var(--ext-space-2);
@@ -991,9 +994,6 @@ export default defineComponent({
   align-items: center;
   gap: var(--ext-space-2);
 }
-.ext-bc__worn-box {
-  margin-block: var(--ext-space-3);
-}
 .ext-bc__worn {
   display: flex;
   flex-direction: column;
@@ -1010,7 +1010,7 @@ export default defineComponent({
 }
 .ext-bc__worn li {
   display: grid;
-  grid-template-columns: 8rem minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--ext-space-2);
 }
@@ -1023,32 +1023,26 @@ export default defineComponent({
   color: var(--ext-verdict-skip);
   font-size: 0.875rem;
 }
-/* A build escolhida, numa linha, com o botão que abre o formulário. */
-.ext-bc__chosen {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ext-space-1) var(--ext-space-3);
-  padding-block: var(--ext-space-1);
-}
-.ext-bc__chosen > div {
+.ext-bc__who {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0 var(--ext-space-3);
-  min-width: 0;
-}
-.ext-bc__chosen p {
   margin: 0;
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
 }
-.ext-bc__who {
-  color: var(--ext-gold);
-  font-family: var(--ext-font-display);
+.ext-bc__who strong {
+  color: var(--ext-ink);
+  font: normal var(--ext-text-lg) var(--ext-font-display);
 }
-.ext-bc__who small {
-  margin-left: var(--ext-space-2);
-  font-family: var(--ext-font-body);
+.ext-bc__aside {
+  display: grid;
+  gap: var(--ext-space-3);
+}
+.ext-bc__aside > section {
+  display: grid;
+  gap: var(--ext-space-1);
 }
 .ext-bc__live {
   display: flex;
@@ -1066,10 +1060,11 @@ export default defineComponent({
 }
 .ext-bc__tools {
   display: flex;
+  flex: 1;
   flex-wrap: wrap;
   align-items: flex-start;
   gap: var(--ext-space-2);
-  margin-top: var(--ext-space-4);
+  min-width: 0;
 }
 /* Aberta, a resposta usa o resto da linha e os dois botões continuam lado a lado. */
 .ext-bc__tools > .ext-context-ai[data-open="true"] {
@@ -1084,18 +1079,6 @@ export default defineComponent({
   margin: 0;
   color: var(--ext-muted);
   font-size: 0.8125rem;
-}
-.ext-bc__warn {
-  margin: var(--ext-space-2) 0;
-  padding: var(--ext-pad-row);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
-  color: var(--ext-ink);
-  font-size: 0.875rem;
-}
-.ext-bc__report {
-  margin-top: var(--ext-space-4);
 }
 .ext-bc__file .ext-select {
   flex: 1;

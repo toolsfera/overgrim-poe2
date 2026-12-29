@@ -5,19 +5,19 @@
  * e a que está salva no app não pode entrar nela.
  */
 
-/* --- Botão principal: um por janela (ExtButton variant="primary") ------- */
-.ext-button--primary {
+/* --- Botão principal: um por tela (ExtButton variant="cta") -------------- */
+.ext-button--cta {
   min-height: var(--ext-option);
   padding-inline: var(--ext-space-4);
   font-size: var(--ext-nav-text);
 }
-.ext-button--primary.ext-button--sm {
+.ext-button--cta.ext-button--sm {
   min-height: var(--ext-control);
   padding-inline: var(--ext-space-3);
   font-size: var(--ext-text-md);
 }
 @scope ([data-ext-button="forjado"]) to (:scope .ext-sample) {
-  :scope .ext-button--primary:not(:disabled) {
+  :scope .ext-button--cta:not(:disabled) {
     border-color: var(--ext-gold);
     background: linear-gradient(
       color-mix(in srgb, var(--ext-gold) 26%, var(--ext-panel)),
@@ -30,7 +30,7 @@
   }
 }
 @scope ([data-ext-button="forjado"]) to (:scope .ext-sample) {
-  :scope .ext-button--primary:hover:not(:disabled) {
+  :scope .ext-button--cta:hover:not(:disabled) {
     background: linear-gradient(
       color-mix(in srgb, var(--ext-gold) 40%, var(--ext-panel)),
       color-mix(in srgb, var(--ext-gold) 16%, var(--ext-bg))
@@ -39,7 +39,7 @@
   }
 }
 @scope ([data-ext-button="ouro"], [data-ext-button="lamina"]) to (:scope .ext-sample) {
-  :scope .ext-button--primary:not(:disabled) {
+  :scope .ext-button--cta:not(:disabled) {
     border-color: color-mix(in srgb, var(--ext-gold) 60%, #fff);
     background: linear-gradient(
       color-mix(in srgb, var(--ext-gold) 82%, #fff),
@@ -49,7 +49,7 @@
   }
 }
 @scope ([data-ext-button="lamina"]) to (:scope .ext-sample) {
-  :scope .ext-button--primary:not(:disabled) {
+  :scope .ext-button--cta:not(:disabled) {
     padding-inline: 1.625rem;
     border-color: transparent;
     clip-path: polygon(
@@ -63,12 +63,12 @@
   }
 }
 @scope ([data-ext-button="ouro"], [data-ext-button="lamina"]) to (:scope .ext-sample) {
-  :scope .ext-button--primary:hover:not(:disabled) {
+  :scope .ext-button--cta:hover:not(:disabled) {
     background: color-mix(in srgb, var(--ext-gold) 75%, #fff);
   }
 }
 @scope ([data-ext-button="brasa"]) to (:scope .ext-sample) {
-  :scope .ext-button--primary:not(:disabled) {
+  :scope .ext-button--cta:not(:disabled) {
     border-color: color-mix(in srgb, var(--ext-glow) 60%, #fff);
     background: linear-gradient(
       color-mix(in srgb, var(--ext-glow) 72%, #000),
@@ -78,7 +78,7 @@
   }
 }
 @scope ([data-ext-button="brasa"]) to (:scope .ext-sample) {
-  :scope .ext-button--primary:hover:not(:disabled) {
+  :scope .ext-button--cta:hover:not(:disabled) {
     background: color-mix(in srgb, var(--ext-glow) 78%, #000);
   }
 }
@@ -175,7 +175,7 @@
 @scope ([data-ext-gear="grade"]) to (:scope .ext-sample) {
   :scope .ext-gear .ext-gear__list {
     grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-    gap: var(--ext-space-2);
+    gap: var(--ext-space-1);
   }
 }
 @scope ([data-ext-gear="grade"]) to (:scope .ext-sample) {
@@ -196,7 +196,7 @@
 }
 @scope ([data-ext-gear="grade"]) to (:scope .ext-sample) {
   :scope .ext-gear__pick .ext-slot {
-    --ext-slot-size: 3.5rem !important;
+    --ext-slot-size: 2.75rem !important;
     border-color: transparent;
     background: none;
     box-shadow: none;
@@ -211,7 +211,7 @@
 @scope ([data-ext-gear="grade"]) to (:scope .ext-sample) {
   :scope .ext-gear .ext-gear__state {
     justify-self: stretch;
-    padding-bottom: var(--ext-space-2);
+    padding-bottom: var(--ext-space-1);
   }
 }
 

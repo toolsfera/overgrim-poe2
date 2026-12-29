@@ -4,7 +4,7 @@
   </div>
   <div v-else-if="id === 'button'" class="ext-psample__line">
     <ExtButton
-      variant="primary"
+      variant="cta"
       icon="search"
       :label="t('settings.pieces.sample_button')"
     />

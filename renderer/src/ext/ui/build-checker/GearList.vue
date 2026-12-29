@@ -67,23 +67,23 @@ const showsMods = ({ row, unique }: GearPiece) =>
   list-style: none;
 }
 .ext-gear__pick {
-  --state: var(--ext-verdict-caution);
+  --state: var(--ext-muted);
   --surface: var(--ext-well);
   display: flex;
   align-items: center;
   gap: var(--ext-space-3);
   width: 100%;
   padding: var(--ext-pad-chip);
-  border: none;
+  border: 1px solid transparent;
   border-radius: var(--ext-radius);
   background: var(--surface);
   text-align: start;
 }
+/* Cor só nas três que vêm primeiro: com todas acesas, nenhuma chama. */
 .ext-gear__pick[data-urgent] {
   --state: var(--ext-verdict-skip);
-  --surface: color-mix(in srgb, var(--state) 8%, var(--ext-well));
+  --surface: color-mix(in srgb, var(--state) 9%, var(--ext-well));
 }
-/* Os estados continuam escritos; a seleção usa o fundo da peça. */
 .ext-gear__pick[data-gear="good"]:not(
     :hover,
     :focus-visible,
@@ -92,30 +92,32 @@ const showsMods = ({ row, unique }: GearPiece) =>
   opacity: var(--ext-dim);
 }
 .ext-gear__pick:hover {
-  background: color-mix(in srgb, var(--ext-gold) 7%, var(--surface));
+  border-color: var(--ext-bronze);
 }
 .ext-gear__pick[aria-selected="true"] {
+  border-color: var(--ext-gold);
   background: var(--ext-selected);
 }
 .ext-gear__names {
   display: grid;
   flex: 1;
   min-width: 0;
-  line-height: 1.35;
+  line-height: 1.3;
 }
+/* O lugar é o que se procura na lista; o nome da base só confirma. */
 .ext-gear__names small {
+  color: var(--ext-ink);
+  font-size: 0.9375rem;
+}
+.ext-gear__names > span {
   color: var(--ext-muted);
   font-size: 0.8125rem;
 }
 .ext-gear__state {
-  color: var(--ext-muted);
+  color: var(--state);
   font-size: 0.8125rem;
 }
-.ext-gear__pick:is([data-gear="empty"], [data-gear="replace"])
-  .ext-gear__state {
-  color: var(--state);
-}
-[data-unique] {
+.ext-gear__names > [data-unique] {
   color: var(--ext-rarity-unique);
 }
 </style>

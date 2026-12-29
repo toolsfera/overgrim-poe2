@@ -5,7 +5,7 @@
       {{ t("language.wrong.text", { game: name(language), now: name(now) }) }}
     </p>
     <ExtButton
-      variant="primary"
+      variant="cta"
       icon="refresh"
       :label="t('language.wrong.use', [name(language)])"
       @click="use"
