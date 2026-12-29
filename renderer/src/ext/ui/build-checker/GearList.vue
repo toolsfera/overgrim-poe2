@@ -62,8 +62,9 @@ const showsMods = ({ row, unique }: GearPiece) =>
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
   gap: var(--ext-space-1);
+  align-content: start;
   margin: 0;
-  padding: 0;
+  padding: var(--ext-space-3);
   list-style: none;
 }
 .ext-gear__pick {

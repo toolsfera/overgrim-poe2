@@ -19,92 +19,92 @@
       />
     </header>
 
-    <!-- O que visto e o que o guia veste, lado a lado. -->
-    <div class="ext-piece-view__versus">
-      <section class="ext-piece-view__item">
-        <header>
-          <h4>{{ t("build_checker.gear.mine") }}</h4>
-        </header>
-        <div>
-          <ExtSlot size="4.5rem" :image="piece.icon" icon="armour" />
-          <span>
+    <!-- A minha peça contra a do guia, cada uma com os mods do lado dela. -->
+    <div class="ext-duel">
+      <section class="ext-duel__side">
+        <div class="ext-duel__piece">
+          <img v-if="piece.icon" :src="piece.icon" alt="" />
+          <ExtSlot v-else size="4.5rem" icon="armour" />
+          <div>
+            <h4>{{ t("build_checker.gear.mine") }}</h4>
             <strong :data-unique="piece.unique || undefined">{{
               piece.name
             }}</strong>
             <small v-if="mineNote">{{ mineNote }}</small>
-          </span>
+          </div>
         </div>
-      </section>
-      <ExtIcon name="arrow-right" />
-      <section class="ext-piece-view__item" data-goal>
-        <!-- Na linha do título, para o texto da peça ficar com a largura toda. -->
-        <header>
-          <h4>{{ t("build_checker.gear.guide") }}</h4>
-          <span v-if="goal?.same" class="ext-piece-view__ok">
-            <ExtIcon name="check" />
-            {{ t("build_checker.gear.same") }}
-          </span>
-          <BuyButton
-            v-else-if="goal && !goal.outgrown"
-            :item="goal.ref"
-            :kind="goal.unique ? 'unique' : 'base'"
-            :label="t('build_checker.gear.buy_unique')"
-          />
-        </header>
-        <div v-if="goal">
-          <ExtSlot size="4.5rem" :image="goal.icon" icon="armour" />
-          <span>
-            <strong :data-unique="goal.unique || undefined">{{
-              goal.name
-            }}</strong>
-            <small v-if="goal.note">{{ goal.note }}</small>
-            <small v-if="goal.warn" class="ext-piece-view__warn">{{
-              goal.warn
-            }}</small>
-          </span>
-        </div>
-        <p v-else>
-          {{
-            t(
-              hasGuide
-                ? "build_checker.gear.guide_any"
-                : "build_checker.gear.guide_none",
-            )
-          }}
-        </p>
-      </section>
-    </div>
-
-    <section v-if="lacking.length || having.length">
-      <h4>{{ t("build_checker.gear.look") }}</h4>
-      <div class="ext-piece-view__mods">
-        <div v-if="lacking.length" data-kind="lack">
-          <h5>{{ t("build_checker.gear.lack", [lacking.length]) }}</h5>
-          <ol>
-            <li v-for="mod in lacking" :key="mod.rank">
-              <b :title="t('build_checker.gear.rank_hint', [mod.rank])">{{
-                mod.rank
-              }}</b>
-              {{ mod.label }}
-            </li>
-          </ol>
-        </div>
-        <div v-if="having.length" data-kind="have">
-          <h5>{{ t("build_checker.gear.have", [having.length]) }}</h5>
+        <template v-if="having.length">
+          <h5 data-kind="have">
+            {{ t("build_checker.gear.have", [having.length]) }}
+          </h5>
           <ol>
             <li v-for="mod in having" :key="mod.rank">
               <b :title="t('build_checker.gear.rank_hint', [mod.rank])">{{
                 mod.rank
               }}</b>
-              {{ mod.label }}
+              <span>{{ mod.label }}</span>
             </li>
           </ol>
-        </div>
-      </div>
-    </section>
+        </template>
+      </section>
 
-    <section>
-      <h4>{{ t("build_checker.gear.alternatives") }}</h4>
+      <span class="ext-duel__seam" :data-same="goal?.same || undefined">
+        <ExtIcon :name="goal?.same ? 'check' : 'arrow-right'" />
+      </span>
+
+      <section class="ext-duel__side" data-goal>
+        <div class="ext-duel__piece">
+          <img v-if="goal?.icon" :src="goal.icon" alt="" />
+          <ExtSlot v-else size="4.5rem" icon="armour" />
+          <div>
+            <h4>{{ t("build_checker.gear.guide") }}</h4>
+            <template v-if="goal">
+              <strong :data-unique="goal.unique || undefined">{{
+                goal.name
+              }}</strong>
+              <small v-if="goal.note">{{ goal.note }}</small>
+              <small v-if="goal.warn" class="ext-duel__warn">{{
+                goal.warn
+              }}</small>
+              <small v-if="goal.same" class="ext-duel__ok">{{
+                t("build_checker.gear.same")
+              }}</small>
+              <BuyButton
+                v-else-if="!goal.outgrown"
+                :item="goal.ref"
+                :kind="goal.unique ? 'unique' : 'base'"
+                :label="t('build_checker.gear.buy_unique')"
+              />
+            </template>
+            <small v-else>{{
+              t(
+                hasGuide
+                  ? "build_checker.gear.guide_any"
+                  : "build_checker.gear.guide_none",
+              )
+            }}</small>
+          </div>
+        </div>
+        <template v-if="lacking.length">
+          <h5 data-kind="lack">
+            {{ t("build_checker.gear.lack", [lacking.length]) }}
+          </h5>
+          <ol>
+            <li v-for="mod in lacking" :key="mod.rank">
+              <b :title="t('build_checker.gear.rank_hint', [mod.rank])">{{
+                mod.rank
+              }}</b>
+              <span>{{ mod.label }}</span>
+            </li>
+          </ol>
+        </template>
+      </section>
+    </div>
+
+    <section
+      class="ext-piece-view__meanwhile"
+      :aria-label="t('build_checker.gear.alternatives')"
+    >
       <div
         :id="alternativesId"
         ref="alternativesPanel"
@@ -250,7 +250,11 @@
       />
     </section>
 
-    <section v-if="category && searches" ref="market">
+    <section
+      v-if="category && searches"
+      ref="market"
+      class="ext-piece-view__market"
+    >
       <h4>{{ t("build_checker.gear.market") }}</h4>
       <GuideUpgradeSearch :key="searches" auto :category="category" />
     </section>
@@ -594,36 +598,25 @@ function openWorkshop() {
 </script>
 
 <style scoped>
+/* Uma superfície só, de ponta a ponta: as partes se separam pelo tom, sem caixa solta. */
 .ext-piece-view {
-  --state: var(--ext-verdict-caution);
   container-type: inline-size;
+  align-content: start;
   display: grid;
-  gap: var(--ext-space-4);
   min-width: 0;
-  padding: var(--ext-space-1) var(--ext-space-2) var(--ext-space-2);
+  background: color-mix(in srgb, var(--ext-bg) 72%, var(--ext-panel));
 }
-.ext-piece-view[data-gear="empty"],
-.ext-piece-view[data-gear="replace"] {
-  --state: var(--ext-verdict-skip);
-}
-.ext-piece-view[data-gear="good"] {
-  --state: var(--ext-verdict-run);
-}
-.ext-piece-view h3,
-.ext-piece-view h4,
-.ext-piece-view h5,
-.ext-piece-view p {
+.ext-piece-view :is(h3, h4, h5, p) {
   margin: 0;
 }
 .ext-piece-view h3 {
+  flex: none;
   color: var(--ext-gold);
   font: normal var(--ext-text-hero) var(--ext-font-display);
 }
-/* O nome da seção só localiza; quem fala é o conteúdo dela. */
 .ext-piece-view h4 {
-  margin-bottom: var(--ext-space-2);
   color: var(--ext-muted);
-  font: normal var(--ext-text-md) var(--ext-font-display);
+  font: normal var(--ext-text-sm) var(--ext-font-body);
 }
 .ext-piece-view h5 {
   color: var(--ext-ink);
@@ -633,8 +626,9 @@ function openWorkshop() {
   display: block;
   color: var(--ext-muted);
   font-size: 0.875rem;
-  line-height: 1.5;
   font-weight: normal;
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 .ext-piece-view [data-unique] {
   color: var(--ext-rarity-unique);
@@ -644,88 +638,145 @@ function openWorkshop() {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--ext-space-2) var(--ext-space-3);
+  padding: var(--ext-pad-box);
 }
 /* O motivo tem espaço para quebrar antes de disputar largura com a busca. */
 .ext-piece-view__head p {
   flex: 1 1 15rem;
   font-size: 1rem;
 }
-.ext-piece-view__head h3 {
+.ext-piece-view__search {
   flex: none;
 }
-
-.ext-piece-view__versus {
-  display: grid;
-  align-items: center;
-  gap: var(--ext-space-3);
-}
-.ext-piece-view__versus > i {
-  color: var(--ext-gold);
-  font-size: 1.25rem;
-  text-align: center;
-  transform: rotate(90deg);
-}
-.ext-piece-view__item {
-  height: 100%;
+.ext-piece-view__market {
   padding: var(--ext-pad-box);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
 }
-.ext-piece-view__item > div {
+
+/* --- Duelo --- */
+.ext-duel {
+  position: relative;
+  display: grid;
+}
+.ext-duel__side {
+  display: grid;
+  align-content: start;
+  gap: var(--ext-space-2);
+  min-width: 0;
+  padding: var(--ext-pad-box);
+}
+/* Empilhado, a emenda cai no eixo das artes: cada lado abre espaço para ela não cobrir texto. */
+.ext-duel__side:not([data-goal]) {
+  padding-block-end: 1.75rem;
+}
+.ext-duel__side[data-goal] {
+  padding-block-start: 1.75rem;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ext-bronze) 20%, transparent),
+    transparent 85%
+  );
+}
+.ext-duel__piece {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--ext-space-4);
 }
-.ext-piece-view__item > div > span:not(.ext-slot) {
+.ext-duel__piece > div {
   flex: 1;
   min-width: 0;
 }
-.ext-piece-view__item strong {
+.ext-duel__piece > div > .ext-buy {
+  margin-top: var(--ext-space-1);
+}
+/* As artes do jogo são escuras: clareia para a peça sair do fundo. */
+.ext-duel__piece > img {
+  flex: none;
+  width: 5rem;
+  height: 5rem;
+  object-fit: contain;
+  filter: brightness(1.35) drop-shadow(0 4px 10px rgb(0 0 0 / 0.8));
+}
+.ext-duel__piece strong {
+  color: var(--ext-ink);
   font-size: 1.125rem;
 }
-.ext-piece-view .ext-piece-view__warn {
+.ext-piece-view .ext-duel__warn {
   color: var(--ext-verdict-caution);
 }
-.ext-piece-view__item header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ext-space-2);
-  min-height: 1.75rem;
-  margin-bottom: var(--ext-space-2);
-}
-.ext-piece-view__item header h4 {
-  margin: 0;
-}
-.ext-piece-view__ok {
+.ext-piece-view .ext-duel__ok {
   color: var(--ext-verdict-run);
+}
+.ext-duel h5[data-kind="have"] {
+  color: var(--ext-verdict-run);
+}
+.ext-duel h5[data-kind="lack"] {
+  color: var(--ext-verdict-skip);
+}
+.ext-duel ol {
+  display: grid;
+  gap: var(--ext-space-1);
+  margin: 0;
+  padding: 0;
   font-size: 0.9375rem;
+  list-style: none;
+}
+.ext-duel li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--ext-space-2);
+}
+/* A ordem de importância do guia. */
+.ext-duel li b {
+  flex: none;
+  width: 1rem;
+  color: var(--ext-muted);
+  font-weight: normal;
+  text-align: center;
+}
+.ext-duel__seam {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: -1.25rem 0 -1.25rem calc(var(--ext-space-3) + 1.25rem);
+  border: 1px solid var(--ext-bronze);
+  border-radius: 50%;
+  background: var(--ext-bg);
+  color: var(--ext-gold);
+}
+.ext-duel__seam:not([data-same]) .ext-icon {
+  transform: rotate(90deg);
+}
+.ext-duel__seam[data-same] {
+  border-color: var(--ext-verdict-run);
+  color: var(--ext-verdict-run);
 }
 
-.ext-piece-view__mods,
+/* --- O que serve enquanto isso --- */
+.ext-piece-view__meanwhile {
+  background: color-mix(in srgb, var(--ext-ink) 4%, transparent);
+}
 .ext-piece-view__options {
   display: grid;
-  gap: var(--ext-space-3);
+  align-items: start;
+  gap: var(--ext-space-4);
+  padding: var(--ext-pad-box);
 }
-.ext-piece-view__mods > div,
+.ext-piece-view__options[data-expanded="true"] {
+  max-block-size: 26rem;
+  overflow: auto;
+}
 .ext-piece-view__options > div {
   display: grid;
   align-content: start;
-  gap: var(--ext-space-3);
-  padding: var(--ext-pad-box);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
+  gap: var(--ext-space-2);
+  min-width: 0;
 }
-.ext-piece-view__mods [data-kind="lack"] {
-  --side: var(--ext-verdict-skip);
+.ext-piece-view__options h5 {
+  color: var(--ext-muted);
+  font-size: var(--ext-text-md);
 }
-.ext-piece-view__mods [data-kind="have"] {
-  --side: var(--ext-verdict-run);
-}
-.ext-piece-view__mods h5 {
-  color: var(--side);
-}
-.ext-piece-view__mods ol,
 .ext-piece-view__options ul {
   display: grid;
   align-content: start;
@@ -734,44 +785,8 @@ function openWorkshop() {
   padding: 0;
   list-style: none;
 }
-.ext-piece-view__mods li {
-  display: flex;
-  align-items: baseline;
-  gap: var(--ext-space-2);
-  font-size: 0.9375rem;
-}
-/* O que já tem recua: o que falta é o que se procura. */
-.ext-piece-view__mods [data-kind="have"] li {
-  color: var(--ext-muted);
-}
-/* A ordem de importância do guia. */
-.ext-piece-view__mods b {
-  flex: none;
-  width: 1rem;
-  color: var(--side);
-  font-weight: normal;
-  text-align: center;
-}
-.ext-piece-view__options {
-  align-items: start;
-  gap: var(--ext-space-2);
-  max-block-size: 14rem;
-  overflow: auto;
-}
-.ext-piece-view__options[data-expanded="true"] {
-  max-block-size: 26rem;
-}
-.ext-piece-view__options > div {
-  gap: var(--ext-space-2);
-  min-width: 0;
-  padding: var(--ext-space-3);
-}
-.ext-piece-view__options h5 {
-  font-size: var(--ext-text-lg);
-}
 .ext-piece-view .ext-piece-view__options-toggle {
   width: 100%;
-  margin-top: var(--ext-space-1);
 }
 .ext-piece-view__options p {
   color: var(--ext-muted);
@@ -819,26 +834,48 @@ function openWorkshop() {
   flex-wrap: wrap;
   gap: var(--ext-space-1);
 }
-.ext-piece-view .ext-piece-view__search {
-  flex: none;
-}
+/* Com largura, frente a frente: a minha se lê de fora para dentro e as artes se encontram no meio. */
 @container (min-width: 44rem) {
-  .ext-piece-view__versus {
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  }
-  .ext-piece-view__versus > i {
-    transform: none;
-  }
-  .ext-piece-view__mods {
-    grid-auto-columns: minmax(0, 1fr);
-    grid-auto-flow: column;
-  }
-  /* Só um dos lados: a lista usa a largura em duas colunas. */
-  .ext-piece-view__mods > :only-child ol {
+  .ext-duel {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
-@container (min-width: 44rem) {
+  .ext-duel__side:not([data-goal]) {
+    padding: var(--ext-space-4) 2.75rem var(--ext-space-4) var(--ext-space-4);
+    background: linear-gradient(
+      90deg,
+      transparent 40%,
+      color-mix(in srgb, var(--ext-ink) 5%, transparent)
+    );
+    text-align: end;
+  }
+  .ext-duel__side[data-goal] {
+    padding: var(--ext-space-4) var(--ext-space-4) var(--ext-space-4) 2.75rem;
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--ext-bronze) 22%, transparent),
+      transparent 75%
+    );
+  }
+  .ext-duel__piece {
+    min-height: 6.5rem;
+  }
+  .ext-duel__piece > img {
+    width: 6.5rem;
+    height: 6.5rem;
+  }
+  .ext-duel__side:not([data-goal]) :is(.ext-duel__piece, li) {
+    flex-direction: row-reverse;
+  }
+  .ext-duel__seam {
+    position: absolute;
+    top: calc(var(--ext-space-4) + 3.25rem);
+    left: 50%;
+    margin: 0;
+    transform: translate(-50%, -50%);
+  }
+  .ext-duel__seam:not([data-same]) .ext-icon {
+    transform: none;
+  }
   .ext-piece-view__options {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

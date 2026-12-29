@@ -21,8 +21,8 @@
     },
     {
       "type": "changed",
-      "pt": "Verificador de build com gemas em colunas, fontes dos mods ao passar o mouse e opção de tentar de novo se o PoB travar.",
-      "en": "Build Checker has responsive gem columns, mod sources on hover, and a retry when the PoB engine stalls."
+      "pt": "Verificador de build: sua peça frente a frente com a do guia, gemas em colunas, fontes dos mods e nova tentativa se o PoB travar.",
+      "en": "Build Checker: your piece facing the guide's, gems in columns, mod sources on hover, and a retry when the PoB engine stalls."
     },
     {
       "type": "added",

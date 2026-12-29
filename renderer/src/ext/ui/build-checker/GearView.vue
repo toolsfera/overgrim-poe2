@@ -3,12 +3,12 @@
     <p v-if="!hasGuide" class="ext-gear__muted">
       {{ t("build_checker.gear.no_guide") }}
     </p>
-    <div class="ext-gear__cols">
+    <div ref="cols" class="ext-gear__cols">
       <GearList
         :pieces="pieces"
         :urgent="urgent"
         :selected="current?.row.slot"
-        @pick="selected = $event"
+        @pick="pick"
       />
       <GearDetail
         v-if="current"
@@ -30,7 +30,7 @@ export default { name: "ExtGearView" };
 </script>
 
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, nextTick, useTemplateRef } from "vue";
 import {
   urgentSlots,
   type GearRow,
@@ -77,12 +77,25 @@ const current = computed(
     pieces.value.find(({ row }) => row.slot === selected.value) ??
     pieces.value[0],
 );
+
+const cols = useTemplateRef("cols");
+/** Com a ficha embaixo da lista, a escolha leva até ela; lado a lado, nada se mexe. */
+async function pick(slot: EquipmentSlot) {
+  selected.value = slot;
+  await nextTick();
+  const [list, sheet] = cols.value?.children ?? [];
+  if (
+    sheet &&
+    sheet.getBoundingClientRect().top >= list.getBoundingClientRect().bottom
+  )
+    sheet.scrollIntoView({ block: "start" });
+}
 </script>
 
 <style scoped>
 .ext-gear {
   container-type: inline-size;
-  padding: var(--ext-space-3);
+  overflow: hidden;
   border-radius: 0 0 var(--ext-radius) var(--ext-radius);
   background: var(--ext-report-surface);
 }
@@ -94,7 +107,5 @@ const current = computed(
 }
 .ext-gear__cols {
   display: grid;
-  align-items: start;
-  gap: var(--ext-space-4);
 }
 </style>

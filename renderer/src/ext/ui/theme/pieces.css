@@ -218,19 +218,19 @@
 @container (min-width: 52rem) {
   @scope ([data-ext-gear="lista"]) to (:scope .ext-sample) {
     :scope .ext-gear .ext-gear__cols {
-      grid-template-columns: 21rem minmax(0, 1fr);
+      grid-template-columns: 22.5rem minmax(0, 1fr);
     }
     :scope .ext-gear .ext-gear__list {
       grid-template-columns: 1fr;
     }
   }
 }
-/* Em notebooks e telas intermediárias (em px para não depender do scaleFor):
+/* Em notebooks, telas intermediárias e janela solta (em px para não depender do scaleFor):
    coluna estreita preservando espaço amplo para o detalhe da peça. */
-@container (min-width: 700px) and (max-width: 1079px) {
+@container (min-width: 560px) and (max-width: 1079px) {
   @scope ([data-ext-gear="grade"]) to (:scope .ext-sample) {
     :scope .ext-gear .ext-gear__cols {
-      grid-template-columns: 14.5rem minmax(0, 1fr);
+      grid-template-columns: clamp(14rem, 28cqi, 16rem) minmax(0, 1fr);
     }
     :scope .ext-gear .ext-gear__list {
       grid-template-columns: 1fr;
@@ -250,10 +250,44 @@
       padding: 0;
     }
     :scope .ext-gear .ext-gear__state {
+      /* "Dá para melhorar" quebra em duas linhas em vez de cobrir o nome. */
+      max-width: 4.5rem;
       padding: 0;
+      text-align: end;
     }
     :scope .ext-gear .ext-gear__mods {
       display: none;
+    }
+  }
+}
+/* Sem largura para a ficha ao lado, as dez peças viram linhas baixas: a ficha fica logo embaixo. */
+@container (max-width: 559px) {
+  @scope ([data-ext-gear="grade"]) to (:scope .ext-sample) {
+    :scope .ext-gear .ext-gear__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: var(--ext-space-2);
+    }
+    :scope .ext-gear .ext-gear__pick {
+      grid-template: "arte nome" auto "arte estado" auto / auto minmax(0, 1fr);
+      align-content: center;
+      justify-items: start;
+      column-gap: var(--ext-space-2);
+      height: 100%;
+      padding: 2px var(--ext-space-2);
+      text-align: start;
+    }
+    :scope .ext-gear__pick .ext-slot {
+      --ext-slot-size: 2rem !important;
+      grid-area: arte;
+      align-self: center;
+    }
+    :scope .ext-gear .ext-gear__names {
+      grid-area: nome;
+      padding: 0;
+    }
+    :scope .ext-gear .ext-gear__state {
+      grid-area: estado;
+      padding: 0;
     }
   }
 }
@@ -261,7 +295,7 @@
   /* Duas colunas ao lado: as dez peças e os detalhes da escolhida cabem juntos. */
   @scope ([data-ext-gear="grade"]) to (:scope .ext-sample) {
     :scope .ext-gear .ext-gear__cols {
-      grid-template-columns: 27rem minmax(0, 1fr);
+      grid-template-columns: 28.5rem minmax(0, 1fr);
     }
     :scope .ext-gear .ext-gear__list {
       grid-template-columns: 1fr 1fr;
