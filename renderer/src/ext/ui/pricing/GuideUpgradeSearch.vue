@@ -7,7 +7,7 @@
     <p v-if="!build" class="ext-next-upgrade__muted">
       {{ t("next_upgrade.no_build") }}
     </p>
-    <p v-else-if="!category" class="ext-next-upgrade__muted">
+    <p v-else-if="!tradeCategory" class="ext-next-upgrade__muted">
       {{ t("next_upgrade.no_slot") }}
     </p>
     <template v-else>
@@ -97,57 +97,7 @@
           :options="sortOptions"
           @sort="sortBy"
         />
-        <ol class="ext-next-upgrade__list">
-          <li v-for="row in sorted" :key="row.id">
-            <div class="ext-next-upgrade__head">
-              <img v-if="row.icon" :src="row.icon" alt="" />
-              <span class="ext-next-upgrade__name"
-                >{{ row.name
-                }}<small v-for="part in row.meta" :key="part">{{
-                  part
-                }}</small></span
-              >
-              <AppBadge
-                :tone="row.useful ? 'good' : 'muted'"
-                :label="t('next_upgrade.useful', { n: row.useful })"
-                :hint="t('next_upgrade.useful_hint')"
-              />
-              <PriceTag
-                class="ext-next-upgrade__price"
-                :amount="row.amount"
-                :currency="row.currency"
-              />
-              <HideoutTravelButton
-                v-if="travelEnabled && row.hideoutToken"
-                :id="row.id"
-                :token="row.hideoutToken"
-              />
-              <AppButton
-                v-else-if="row.buyUrl"
-                small
-                :href="row.buyUrl"
-                icon="external"
-                :hint="t('next_upgrade.buy_title')"
-                :label="t('next_upgrade.buy')"
-              />
-            </div>
-            <ul class="ext-next-upgrade__mods">
-              <li
-                v-for="(mod, i) in row.mods"
-                :key="i"
-                :data-dim="!mod.reasons.length"
-              >
-                <span>{{ mod.text }}</span>
-                <AppBadge
-                  v-for="(reason, j) in mod.reasons"
-                  :key="j"
-                  :tone="reason.kind === 'priority' ? 'gold' : 'muted'"
-                  :label="reasonText(reason)"
-                />
-              </li>
-            </ul>
-          </li>
-        </ol>
+        <UpgradeResultList :rows="sorted" />
         <AppButton
           v-if="pendingIds.length"
           small
@@ -169,48 +119,16 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted } from "vue";
-import { pseudoStatByRef } from "@/assets/data";
 import type { BaseType } from "@/assets/data";
 import type { ItemCategory } from "@/parser";
-import {
-  CATEGORY_TO_TRADE_ID,
-  type PricingResult,
-} from "../../adapters/ee2/trade";
-import { priorityTradeId } from "../../adapters/ee2-data/trade-stat-id";
-import {
-  skillBaseFor,
-  uniqueForTrade,
-} from "../../adapters/ee2-data/skill-base";
-import { tradeLineRef } from "../../adapters/ee2-data/trade-stat-ref";
-import {
-  guideBaseFor,
-  guidePrioritiesFor,
-  guideUniqueFor,
-} from "../../adapters/ee2-item/item-slot";
-import { fitWeight } from "../../core/build-checker/build-fit";
-import {
-  guideUpgradeQuery,
-  listingQuery,
-  topUpgradeStats,
-  upgradeMinMatches,
-  upgradeSteps,
-  type UpgradeStrictness,
-} from "../../core/build-checker/guide-upgrade";
-import { upgradeTargets } from "../../core/build-checker/upgrade-search";
-import { selectedBuild } from "../build-checker/selected-build";
-import { useFitBuild } from "../build-checker/use-fit-build";
 import { useExtI18n } from "../i18n";
-import { useWorkshopSteps } from "../upgrade/workshop-steps";
 import { travelEnabled } from "./hideout-travel";
 import HideoutNotice from "./HideoutNotice.vue";
-import HideoutTravelButton from "./HideoutTravelButton.vue";
-import PriceTag from "./PriceTag.vue";
-import { plainPriority, usePriorityLabel } from "./priority-label";
-import { useTradeSearch } from "../trade/use-trade-search";
-import { AppBadge, AppButton, AppIcon, AppSort } from "../components";
-import { useSort } from "../composables/sort";
-import { listingDivines } from "../../adapters/ee2-data/listing-value";
+import UpgradeResultList from "./UpgradeResultList.vue";
+import { AppButton, AppIcon, AppSort } from "../components";
+import { useUpgradeCriteria } from "./use-upgrade-criteria";
+import { useUpgradeRows } from "./use-upgrade-rows";
+import { useUpgradeTrade } from "./use-upgrade-trade";
 
 /**
  * Próximo upgrade do lugar deste item, buscado no trade sem sair do overlay: mesmo
@@ -226,203 +144,37 @@ const props = defineProps<{
 }>();
 
 const { t } = useExtI18n();
-const priorityLabel = usePriorityLabel();
-const { reasonText } = useWorkshopSteps();
-
-const build = selectedBuild;
-const category = computed(() =>
-  props.category ? CATEGORY_TO_TRADE_ID.get(props.category) : undefined,
-);
-
-/** Stats do guia que o trade conhece; sem guia, as lacunas da build. */
-const guideStats = computed(() =>
-  guidePrioritiesFor(props.category, build.value?.slots).flatMap((p) => {
-    const id = priorityTradeId(p);
-    return id
-      ? [{ id, rank: p.rank, label: plainPriority(priorityLabel(p)) }]
-      : [];
-  }),
-);
-const fromGuide = computed(() => guideStats.value.length > 0);
-const gapStats = computed(() =>
-  build.value
-    ? upgradeTargets(build.value.findings, build.value.character.stats).flatMap(
-        (target, index) => {
-          const id = pseudoStatByRef(target.ref)?.trade.ids.pseudo?.[0];
-          return id
-            ? [
-                {
-                  id,
-                  rank: index + 1,
-                  label: t(`upgrade.references.${target.id}`),
-                },
-              ]
-            : [];
-        },
-      )
-    : [],
-);
-const stats = computed(() => {
-  const all = fromGuide.value ? guideStats.value : gapStats.value;
-  const top = new Set(topUpgradeStats(all).map((s) => s.id));
-  const seen = new Set<string>();
-  return all.filter((s) => {
-    if (!top.has(s.id) || seen.has(s.id)) return false;
-    seen.add(s.id);
-    return true;
-  });
+const criteria = useUpgradeCriteria({
+  category: () => props.category,
+  info: () => props.info,
 });
-const minMatches = computed(() => upgradeMinMatches(stats.value.length));
-
-/** Única que o guia pede para o lugar: a busca vira por ela. */
-const uniqueTarget = computed(() => {
-  const name = guideUniqueFor(props.category, build.value?.slots);
-  return name ? uniqueForTrade(name) : undefined;
-});
-
-/** Base que concede uma habilidade da build: trocar de base perderia a habilidade. */
-const skillBase = computed(() =>
-  skillBaseFor(guideBaseFor(props.category, build.value?.slots), props.info),
-);
-
-const searchInput = computed(() => ({
-  category: category.value,
-  uniqueName: uniqueTarget.value?.trade,
-  baseType: skillBase.value?.trade,
-  level: build.value?.character.level,
-  stats: stats.value,
-}));
-/** Do mais exigente ao mais solto; a única do guia é uma busca só. */
-const steps = computed<UpgradeStrictness[]>(() =>
-  uniqueTarget.value ? ["loose"] : upgradeSteps(stats.value.length),
-);
-interface ResultRow {
-  id: string;
-  name: string;
-  icon?: string;
-  amount: number;
-  currency: string;
-  itemLevel?: number;
-  indexedAt: number;
-  /** Mods do anúncio com a ref do EE2 (pelo id do trade), para as regras da build. */
-  mods: Array<{ text: string; ref?: string }>;
-  meta: string[];
-  /** O site do trade só com este anúncio, para comprar por lá. */
-  buyUrl?: string;
-  /** Código da viagem ao refúgio; só vem com o jogador logado no trade. */
-  hideoutToken?: string;
-}
+const {
+  build,
+  category: tradeCategory,
+  fromGuide,
+  stats,
+  minMatches,
+  uniqueTarget,
+  skillBase,
+} = criteria;
 const {
   league,
   loading,
   loadingMore,
   error,
   total,
-  used,
-  rows: results,
-  pending: pendingIds,
+  results,
+  pendingIds,
   signedIn,
-  siteFor,
   tradeUrl,
+  usedStep,
   search,
   loadMore,
-} = useTradeSearch(
-  () => steps.value.map((step) => guideUpgradeQuery(searchInput.value, step)),
-  rowOf,
+} = useUpgradeTrade(criteria, () => !!props.auto);
+const { sort, sorted, sortBy, sortOptions } = useUpgradeRows(
+  results,
+  () => props.category,
 );
-/** Exigência da busca que trouxe resultado. */
-const usedStep = computed(() =>
-  used.value === undefined ? undefined : steps.value[used.value],
-);
-onMounted(() => {
-  if (props.auto) search().catch(() => undefined);
-});
-
-/** Mesmas regras do Ctrl+E: prioridade do guia, lacunas da build, nível de gemas. */
-const { reasonsFor } = useFitBuild(() => props.category);
-
-/** Os mods que servem primeiro, com o motivo; os sem uso ficam apagados. */
-const shown = computed(() =>
-  (results.value ?? []).map((row) => {
-    const mods = row.mods
-      .map((mod) => ({
-        text: mod.text,
-        reasons: mod.ref ? reasonsFor(mod.text, [mod.ref]) : [],
-      }))
-      .sort(
-        (a, b) => Number(b.reasons.length > 0) - Number(a.reasons.length > 0),
-      );
-    const fit = mods.reduce((sum, mod) => sum + fitWeight(mod.reasons), 0);
-    const divines = listingDivines(row.amount, row.currency);
-    return {
-      ...row,
-      mods,
-      useful: mods.filter((mod) => mod.reasons.length).length,
-      fit,
-      divines,
-      value: divines && fit ? fit / divines : undefined,
-    };
-  }),
-);
-
-const { sort, sorted, sortBy } = useSort(
-  shown,
-  {
-    price: { value: (row) => row.divines },
-    fit: { value: (row) => row.fit, first: "desc" },
-    value: { value: (row) => row.value, first: "desc" },
-    level: { value: (row) => row.itemLevel, first: "desc" },
-    listed: { value: (row) => row.indexedAt, first: "desc" },
-  },
-  { key: "price", direction: "asc" },
-);
-const sortOptions = computed(() =>
-  (["price", "fit", "value", "level", "listed"] as const).map((key) => ({
-    key,
-    label: t(`next_upgrade.sort.${key}`),
-    hint: t(`next_upgrade.sort_hint.${key}`),
-  })),
-);
-
-function rowOf(result: PricingResult): ResultRow {
-  const display = result.displayItem;
-  const mods = [
-    ...(display?.implicitMods ?? []),
-    ...(display?.fracturedMods ?? []),
-    ...(display?.explicitMods ?? []),
-    ...(display?.desecratedMods ?? []),
-  ].map((line) => ({
-    text: line.text,
-    ref: tradeLineRef(line.hash, line.text),
-  }));
-  return {
-    id: result.id,
-    name: display?.title.join(" ") ?? "?",
-    icon: display?.icon?.url,
-    amount: result.priceAmount,
-    currency: result.priceCurrency,
-    itemLevel: Number(result.itemLevel) || undefined,
-    indexedAt: result.indexedAt,
-    mods,
-    hideoutToken: result.hideoutToken,
-    buyUrl: result.accountName
-      ? siteFor(
-          listingQuery({
-            category: category.value,
-            account: result.accountName,
-            itemLevel: Number(result.itemLevel) || undefined,
-          }),
-        )
-      : undefined,
-    meta: [
-      result.itemLevel
-        ? t("next_upgrade.item_level", { level: result.itemLevel })
-        : "",
-      result.relativeDate,
-      result.accountName,
-    ].filter(Boolean),
-  };
-}
 </script>
 
 <style scoped>
@@ -488,68 +240,6 @@ function rowOf(result: PricingResult): ResultRow {
   align-items: center;
   justify-content: space-between;
   gap: var(--ext-space-2);
-}
-/* O Ctrl+D não rola: a lista rola sozinha para não empurrar os filtros para fora. */
-.ext-next-upgrade__list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--ext-space-2);
-  max-height: min(24rem, 40vh);
-  margin: 0;
-  padding: 0 var(--ext-space-2) 0 0;
-  overflow-y: auto;
-  list-style: none;
-}
-.ext-next-upgrade__list > li {
-  display: flex;
-  flex-direction: column;
-  gap: var(--ext-space-2);
-  padding: var(--ext-space-3);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
-}
-.ext-next-upgrade__head {
-  display: flex;
-  align-items: center;
-  gap: var(--ext-space-3);
-}
-.ext-next-upgrade__head img {
-  width: 1.75rem;
-  height: 1.75rem;
-  object-fit: contain;
-}
-.ext-next-upgrade__name {
-  flex: 1;
-  min-width: 0;
-  color: var(--ext-rarity-rare);
-}
-.ext-next-upgrade__name small {
-  margin-inline-start: var(--ext-space-2);
-  color: var(--ext-muted);
-  font-size: var(--ext-text-xs);
-}
-.ext-next-upgrade__price {
-  color: var(--ext-gold);
-  font-size: var(--ext-text-lg);
-  font-weight: 600;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-.ext-next-upgrade__mods {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  color: var(--ext-rarity-magic);
-  font-size: 0.8125rem;
-}
-.ext-next-upgrade__mods li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 2px var(--ext-space-1);
-}
-.ext-next-upgrade__mods li[data-dim="true"] {
-  opacity: var(--ext-dim);
 }
 /* Na caixa de compra quem rola é ela, e o título já está no alto. */
 .ext-next-upgrade[data-dialog] {

@@ -1,0 +1,26 @@
+/* Regras que a janela do item usa em mais de uma parte; cada parte carrega a sua cópia com `scoped`. */
+.ext-quality__muted {
+  margin: 0;
+  color: var(--ext-muted);
+  font-size: 0.8125rem;
+  font-weight: normal;
+}
+.ext-quality__details-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ext-space-3);
+}
+
+.ext-quality__group-title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--ext-space-2);
+  margin: 0;
+  color: var(--ext-muted);
+  font: var(--ext-text-md) var(--ext-font-display);
+}
+.ext-quality__detail {
+  padding: var(--ext-pad-part);
+  border-radius: var(--ext-radius);
+  background: var(--ext-surface);
+}
