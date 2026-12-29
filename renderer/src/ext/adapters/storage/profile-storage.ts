@@ -15,6 +15,7 @@ const PROFILE_KEYS = [
   "app-notices",
   "game-data",
   "feedback-draft",
+  "side-pinned",
 ] as const satisfies ToolStorageKey[];
 type ProfileKey = (typeof PROFILE_KEYS)[number];
 

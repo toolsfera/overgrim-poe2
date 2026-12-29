@@ -1,6 +1,10 @@
-import { profileStorage, type KeyStorage } from "./profile-storage";
+import {
+  profileStorage,
+  storageName,
+  type KeyStorage,
+} from "./profile-storage";
 
-const STORAGE_KEY = "ext-side-pinned";
+const STORAGE_KEY = storageName("side-pinned");
 
 /** A coluna lateral fica aberta mesmo vazia. */
 export function loadSidePinned(

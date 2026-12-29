@@ -11,7 +11,7 @@ import {
   type FeedbackDraft,
 } from "../../ipc/ext/feedback";
 import { LogFiles } from "../../main/src/ext/feedback/log-files";
-import { Feedback } from "../../main/src/ext/feedback/routes";
+import { Feedback } from "../../main/src/ext/feedback/feedback";
 
 const ID = "0b9f2d3e-1111-4222-8333-444455556666";
 const SCREEN = { character: "", appLanguage: "pt" };

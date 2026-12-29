@@ -36,6 +36,7 @@ export const TOOL_STORAGE_KEYS = [
   "app-notices",
   "game-data",
   "feedback-draft",
+  "side-pinned",
 ] as const;
 export type ToolStorageKey = (typeof TOOL_STORAGE_KEYS)[number];
 
