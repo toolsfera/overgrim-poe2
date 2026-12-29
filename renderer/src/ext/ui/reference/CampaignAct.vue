@@ -13,8 +13,14 @@
       <li
         v-for="row in shown"
         :key="row.area.id"
-        :data-here="row.area.id === here || undefined"
+        :data-state="stateOf(row)"
+        :data-slim="!row.places.length || undefined"
       >
+        <span class="ext-act__node" aria-hidden="true"
+          ><ExtIcon
+            v-if="NODE_ICON[stateOf(row)]"
+            :name="NODE_ICON[stateOf(row)]!"
+        /></span>
         <div>
           <strong>{{ row.name }}</strong>
           <small>{{ facts(row) }}</small>
@@ -53,12 +59,13 @@ export default { name: "ExtCampaignAct" };
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import SightUpdatePanel from "../area/SightUpdatePanel.vue";
-import { ExtBadge, ExtBand, ExtButton } from "../components";
+import { ExtBadge, ExtBand, ExtButton, ExtIcon } from "../components";
+import type { IconName } from "../icons/icons";
 import { useExtI18n } from "../i18n";
 import type { AreaRow } from "./campaign-areas";
 import CampaignPlaces from "./CampaignPlaces.vue";
 
-/** Um ato: as áreas na ordem, com o que há em cada uma. */
+/** Um ato: o caminho pelas áreas, na ordem, com o que há em cada uma. */
 const props = defineProps<{
   act: {
     act: number;
@@ -83,6 +90,17 @@ const rest = computed(() => props.act.areas.length - bonus.value.length);
 const shown = computed(() =>
   props.brief && !all.value ? bonus.value : props.act.areas,
 );
+type AreaState = "here" | "done" | "open";
+const NODE_ICON: Partial<Record<AreaState, IconName>> = {
+  here: "pin",
+  done: "check",
+};
+function stateOf({ area, places }: AreaRow): AreaState {
+  if (area.id === props.here) return "here";
+  return places.length && places.every(({ row }) => row.state === "done")
+    ? "done"
+    : "open";
+}
 const facts = ({ area }: AreaRow) =>
   [
     area.town && t("reference.campaign.town"),
@@ -101,18 +119,72 @@ const facts = ({ area }: AreaRow) =>
   list-style: none;
 }
 .ext-act > li {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: 1.5rem minmax(0, 1fr);
   align-items: center;
-  gap: var(--ext-space-2) var(--ext-space-4);
+  gap: var(--ext-space-2) var(--ext-space-3);
   padding: var(--ext-space-3);
   border-radius: var(--ext-radius);
 }
-.ext-act > li:nth-child(odd) {
-  background: color-mix(in srgb, var(--ext-ink) 4%, transparent);
+.ext-act > li > :last-child {
+  grid-column: 2;
 }
-.ext-act > li[data-here] {
+.ext-act > li[data-slim] {
+  padding-block: var(--ext-space-1);
+}
+.ext-act > li[data-state="here"] {
   background: var(--ext-selected);
+}
+/* A linha do caminho passa por trás dos pontos, de uma área à outra. */
+.ext-act > li::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--ext-space-3) + 0.75rem - 1px);
+  width: 2px;
+  background: var(--ext-line);
+  content: "";
+}
+.ext-act > li:first-child::before {
+  top: 50%;
+}
+.ext-act > li:last-child::before {
+  bottom: 50%;
+}
+.ext-act__node {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid var(--ext-field-line);
+  border-radius: 50%;
+  background: var(--ext-bg);
+  font-size: 0.75rem;
+}
+[data-state]:not([data-state="open"]) > .ext-act__node {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+[data-state="here"] > .ext-act__node {
+  border-color: var(--ext-gold);
+  color: var(--ext-gold);
+}
+[data-state="done"] > .ext-act__node {
+  border-color: var(--ext-verdict-run);
+  color: var(--ext-verdict-run);
+}
+.ext-act
+  > li[data-state="done"]:not(:hover, :focus-within)
+  > :not(.ext-act__node) {
+  opacity: var(--ext-dim);
+}
+.ext-act > li[data-slim] strong {
+  color: var(--ext-muted);
+  font-size: var(--ext-text-md);
+  font-weight: normal;
 }
 .ext-act strong {
   display: block;
@@ -136,7 +208,10 @@ const facts = ({ area }: AreaRow) =>
 }
 @container (min-width: 38rem) {
   .ext-act > li {
-    grid-template-columns: 14rem minmax(0, 1fr);
+    grid-template-columns: 1.5rem 13rem minmax(0, 1fr);
+  }
+  .ext-act > li > :last-child {
+    grid-column: 3;
   }
 }
 </style>

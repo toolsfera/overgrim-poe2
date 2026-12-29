@@ -32,9 +32,15 @@
             v-for="tier in group.tiers"
             :key="tier.id"
             :data-off="!tier.fits || undefined"
+            :data-on="tier.id === best?.id"
           >
             <th scope="row">T{{ tier.rank }}</th>
-            <td><ModValueText :text="tier.text" /></td>
+            <td>
+              <ModValueText :text="tier.text" />
+              <small v-if="tier.id === best?.id">{{
+                t("crafting.mods.best_now")
+              }}</small>
+            </td>
             <td class="ext-table__num">{{ tier.level }}</td>
           </tr>
         </tbody>
@@ -52,6 +58,7 @@ export default { name: "ExtModSheet" };
 </script>
 
 <script setup lang="ts">
+import { computed } from "vue";
 import { ExtIcon, ExtSheetHead } from "../components";
 import { useExtI18n } from "../i18n";
 import BuildHint from "../missing/BuildHint.vue";
@@ -59,13 +66,18 @@ import type { ModGroupView } from "./ModGroupRow.vue";
 import ModValueText from "./ModValueText";
 
 /** O mod escolhido: se o guia o quer e todos os tiers, com os que o nível do item já deixa sair. */
-defineProps<{ group: ModGroupView }>();
+const props = defineProps<{ group: ModGroupView }>();
 const { t } = useExtI18n();
+/** Do melhor ao pior: o primeiro que o nível do item permite. */
+const best = computed(() => props.group.tiers.find((tier) => tier.fits));
 </script>
 
 <style scoped>
 .ext-mods-sheet [data-off] {
   opacity: var(--ext-dim);
+}
+.ext-mods-sheet td > small {
+  display: block;
 }
 .ext-mods-sheet small {
   color: var(--ext-muted);

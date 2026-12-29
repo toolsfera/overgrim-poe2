@@ -165,7 +165,7 @@ import GemGuide from "@/ext/ui/pricing/GemGuide.vue";
 import CompactPrice from "@/ext/ui/pricing/CompactPrice.vue";
 import ChargedItemReview from "@/ext/ui/pricing/ChargedItemReview.vue";
 import { usePricingMessages } from "@/ext/ui/pricing/pricing-messages";
-import { publishTo, useJointView } from "@/ext/ui/pricing/joint-view";
+import { useJointView } from "@/ext/ui/pricing/joint-view";
 import { isDisposal } from "@/ext/core/pricing/item-decision";
 import { isChargedItem } from "@/ext/adapters/ee2-item/charged-item";
 import { getAddonSettings } from "@/ext/adapters/ee2-config/addon-settings";
@@ -251,7 +251,6 @@ export default defineComponent({
         !doSearch.value &&
         isDisposal(joint.destination.value?.kind),
     );
-    publishTo("searchHidden", () => searchHidden.value);
     const tradeAPI = ref<"trade" | "bulk">("bulk");
 
     // TradeListing.vue OR TradeBulk.vue

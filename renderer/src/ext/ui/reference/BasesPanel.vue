@@ -102,6 +102,26 @@
         @remove="toggleFilterBase"
       />
 
+      <!-- A pergunta da janela: qual é a sua e qual vem depois. -->
+      <ExtDuel
+        v-if="mine"
+        class="ext-part ext-bases__mine"
+        :mine="mine.piece"
+        :goal="mine.goal"
+        :same="!mine.next"
+      >
+        <template v-if="mine.next?.missing" #goal-note>
+          <small class="ext-bases__warn">{{ mine.next.missing }}</small>
+        </template>
+        <template v-if="mine.next" #goal-end>
+          <BuyButton
+            :item="mine.next.ref"
+            kind="base"
+            :label="t('reference.bases.buy')"
+          />
+        </template>
+      </ExtDuel>
+
       <ExtEmptyState
         v-if="!rows.length"
         scene="craft"
@@ -215,6 +235,12 @@
                     >{{ d.min }}–{{ d.max }}</span
                   >
                 </template>
+                <span
+                  v-else-if="row.fill[s]"
+                  class="ext-bases__bar"
+                  :style="{ '--fill': row.fill[s] }"
+                  >{{ row.values[s] }}</span
+                >
                 <template v-else>{{ row.values[s] }}</template>
               </td>
               <td
@@ -260,21 +286,6 @@
                 .join(', ')
             "
           />
-          <div v-if="detail.yours" class="ext-bases__versus">
-            <div class="ext-part" data-tone="mine">
-              <h4>{{ t("reference.bases.detail_yours") }}</h4>
-              <img :src="detail.yours.icon" alt="" />
-              <span>{{ detail.yours.name }}</span>
-              <small v-if="!detail.lines.length">{{
-                detail.yours.stats
-              }}</small>
-            </div>
-            <div class="ext-part" data-tone="goal">
-              <h4>{{ t("reference.bases.detail_this") }}</h4>
-              <img :src="detail.icon" alt="" />
-              <span>{{ detail.label }}</span>
-            </div>
-          </div>
           <section v-if="detail.lines.length" class="ext-part">
             <table class="ext-table">
               <thead v-if="detail.yours">
@@ -327,35 +338,6 @@
             </p>
           </section>
           <BuildHint what="bases" />
-          <section
-            v-if="mine"
-            class="ext-part"
-            :data-tone="mine.next?.missing ? 'care' : 'soft'"
-          >
-            <template v-if="mine.next">
-              <h4>
-                {{ mine.next.title }}
-                <small>{{ mine.title }}: {{ mine.name }}</small>
-              </h4>
-              <p>
-                <button
-                  type="button"
-                  class="ext-link"
-                  @click="opened = mine.next.ref"
-                >
-                  {{ mine.next.name }}
-                </button>
-                {{ mine.next.stats }}
-              </p>
-              <p v-if="mine.next.missing">
-                <ExtIcon name="warning" /><span>{{ mine.next.missing }}</span>
-              </p>
-            </template>
-            <h4 v-else>
-              {{ mine.note }}
-              <small>{{ mine.title }}: {{ mine.name }}</small>
-            </h4>
-          </section>
           <div class="ext-part ext-bases__detail-act">
             <BuyButton
               :item="detail.base.name"
@@ -425,6 +407,7 @@ import {
   ExtBanner,
   ExtButton,
   ExtCatalog,
+  ExtDuel,
   ExtEmptyState,
   ExtIcon,
   ExtSheetHead,
@@ -447,6 +430,13 @@ const PROFILE_STATS: Record<string, BaseStat> = {
   "Mana": "mana",
 };
 
+/** Os números que se comparam pelo tamanho: levam uma barra embaixo. */
+const BAR_STATS = new Set<BaseStat>([
+  "dps",
+  "armour",
+  "evasion",
+  "energyShield",
+]);
 /** Quantos números cabem na tabela da janela estreita. */
 const MAIN_COLUMNS = 1;
 
@@ -463,6 +453,7 @@ export default defineComponent({
     ExtBanner,
     ExtButton,
     ExtCatalog,
+    ExtDuel,
     ExtEmptyState,
     ExtSheetHead,
     ExtSwitch,
@@ -592,6 +583,7 @@ export default defineComponent({
       return ofClass.value.filter(
         (base) =>
           base.name === current.value?.name ||
+          base.name === mine.value?.next?.ref ||
           ((state.runic || !isRunicVariant(base.name)) &&
             (!profile.value || base.subType === profile.value) &&
             (!character || canWear(base, character)) &&
@@ -608,10 +600,6 @@ export default defineComponent({
       }
     }
 
-    const both = (name: string) => {
-      const local = localItemName(name);
-      return local === name ? local : `${local} (${name})`;
-    };
     function statsText(base: BaseItem): string {
       const parts = (["dps", "armour", "evasion", "energyShield"] as const)
         .filter((k) => base.stats[k] !== undefined)
@@ -634,31 +622,43 @@ export default defineComponent({
       if (!row?.current) return undefined;
       const best = row.better[0];
       const next = best ?? row.next;
-      return {
-        title: t("reference.bases.yours", {
+      const piece = {
+        label: t("reference.bases.yours", {
           slot: t(`build_checker.slot.${row.slot}`),
         }),
-        name: both(row.current.name),
-        icon: itemIcon(row.current.name),
-        stats: statsText(row.current),
-        note: t(
-          row.state === "implicit"
-            ? "reference.bases.implicit_only"
-            : "reference.bases.already_best",
-        ),
-        next: next && {
-          ref: next.base.name,
-          now: Boolean(best),
-          title: best
+        name: localItemName(row.current.name),
+        image: itemIcon(row.current.name),
+        note: statsText(row.current),
+      };
+      if (!next)
+        return {
+          piece,
+          goal: {
+            ...piece,
+            label: "",
+            note: t(
+              row.state === "implicit"
+                ? "reference.bases.implicit_only"
+                : "reference.bases.already_best",
+            ),
+          },
+        };
+      return {
+        piece,
+        goal: {
+          label: best
             ? t(
                 row.otherProfile
                   ? "reference.bases.best_guide"
                   : "reference.bases.best_now",
               )
             : t("reference.bases.best_later", [next.base.level]),
-          name: both(next.base.name),
-          icon: itemIcon(next.base.name),
-          stats: statsText(next.base),
+          name: localItemName(next.base.name),
+          image: itemIcon(next.base.name),
+          note: statsText(next.base),
+        },
+        next: {
+          ref: next.base.name,
           missing: best ? missingText(best) : "",
         },
       };
@@ -729,12 +729,6 @@ export default defineComponent({
         diffText: `${diff > 0 ? "+" : diff < 0 ? "−" : ""}${Math.abs(diff)}%`,
       };
     }
-    const isBetter = (base: BaseItem) =>
-      build.value !== null &&
-      base.subType === current.value?.subType &&
-      canWear(base, build.value) &&
-      diffOf(base).diff > 0;
-
     const terms = computed(() => searchTerms(query.value));
     const rows = computed(() => {
       const label = (b: BaseItem) => localItemName(b.name);
@@ -755,13 +749,18 @@ export default defineComponent({
                 base.stats[s] !== undefined &&
                 best.value.get(s) === base.stats[s],
             ),
+            fill: Object.fromEntries(
+              columns.value
+                .filter((s) => BAR_STATS.has(s) && best.value.get(s))
+                .map((s) => [s, (base.stats[s] ?? 0) / best.value.get(s)!]),
+            ) as Partial<Record<BaseStat, number>>,
             implicits,
             hasMods: modBases.value.has(base.name),
             craftingPriority: community.value?.ranks.get(base.name),
             tag:
               current.value?.name === base.name
                 ? ("current" as const)
-                : isBetter(base)
+                : base.name === mine.value?.next?.ref
                   ? ("better" as const)
                   : null,
             ...diffOf(base),
@@ -796,11 +795,7 @@ export default defineComponent({
           : undefined;
       return {
         ...row,
-        yours: yours && {
-          name: localItemName(yours.name),
-          icon: itemIcon(yours.name),
-          stats: statsText(yours),
-        },
+        yours: Boolean(yours),
         lines: columns.value
           .filter(
             (stat) =>
@@ -1131,23 +1126,24 @@ export default defineComponent({
     display: none;
   }
 }
-.ext-bases__versus {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  text-align: center;
+.ext-bases__mine {
+  --ext-duel-art-wide: 4.5rem;
+  display: block;
+  padding: 0;
+  overflow: hidden;
 }
-.ext-bases__versus > .ext-part {
-  justify-items: center;
+.ext-bases__warn {
+  color: var(--ext-verdict-caution);
 }
-.ext-bases__versus img {
-  width: 4rem;
-  height: 4.5rem;
-  object-fit: contain;
-  filter: brightness(1.25);
-}
-.ext-bases__versus small {
-  color: var(--ext-muted);
-  font-size: var(--ext-text-sm);
+/* A barra diz o tamanho antes de ler o número. */
+.ext-bases__bar {
+  display: inline-block;
+  min-width: 5.5rem;
+  padding-bottom: 5px;
+  background: linear-gradient(
+      color-mix(in srgb, var(--ext-gold) 40%, transparent) 0 0
+    )
+    right bottom / calc(var(--fill) * 100%) 3px no-repeat;
 }
 .ext-bases__detail-act {
   display: flex;

@@ -43,29 +43,26 @@
     :note="t('reference.campaign.overview.behind_hint')"
   >
     <ul class="ext-over__behind">
-      <ExtStepRow
-        v-for="row in behind"
-        :key="row.key"
-        :title="row.text"
-        :note="row.quest"
-      >
-        <template #side>
-          <button
-            type="button"
-            class="ext-over__area"
-            :title="t('reference.campaign.overview.find', [row.area])"
-            @click="emit('find', row.search)"
-          >
-            {{ row.area }}
-          </button>
-        </template>
-        <template #end>
-          <ExtTick
-            :label="t('reference.campaign.now.mark', [row.quest])"
-            @click="setRewardTaken(row.reward, true)"
-          />
-        </template>
-      </ExtStepRow>
+      <li v-for="row in behind" :key="row.key">
+        <ExtTick
+          :label="t('reference.campaign.now.mark', [row.quest])"
+          @click="setRewardTaken(row.reward, true)"
+        />
+        <div>
+          <strong>{{ row.text }}</strong>
+          <small>
+            {{ row.quest }},
+            <button
+              type="button"
+              class="ext-link"
+              :title="t('reference.campaign.overview.find', [row.area])"
+              @click="emit('find', row.search)"
+            >
+              {{ row.area }}
+            </button>
+          </small>
+        </div>
+      </li>
     </ul>
     <ExtButton
       v-if="view.behind.length > LIMIT"
@@ -101,7 +98,6 @@ import {
   ExtButton,
   ExtFigures,
   ExtNow,
-  ExtStepRow,
   ExtTick,
 } from "../components";
 import { logOn } from "../missing/game-log";
@@ -127,7 +123,7 @@ const { t } = useExtI18n();
 const { areaText, questText, bonusText } = useCampaignNames();
 
 /** Mostra poucos bônus esquecidos por padrão para a tabela caber na primeira dobra. */
-const LIMIT = 3;
+const LIMIT = 6;
 const all = ref(false);
 
 const sourceBadge = computed(() => {
@@ -193,18 +189,39 @@ const behind = computed(() =>
 }
 .ext-over__behind {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--ext-space-2);
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.ext-over__area {
-  color: var(--ext-muted);
-  text-align: start;
+.ext-over__behind > li {
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-3);
+  padding: var(--ext-space-3);
+  border-radius: var(--ext-radius);
+  background: color-mix(in srgb, var(--ext-ink) 4%, transparent);
 }
-.ext-over__area:hover {
-  color: var(--ext-gold);
-  text-decoration: underline;
+.ext-over__behind strong {
+  display: block;
+  color: var(--ext-ink);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.ext-over__behind small {
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
+}
+@container (min-width: 38rem) {
+  .ext-over__behind {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (min-width: 64rem) {
+  .ext-over__behind {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 .ext-over__more {
   justify-self: start;

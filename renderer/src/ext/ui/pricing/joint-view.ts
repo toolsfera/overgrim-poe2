@@ -36,8 +36,6 @@ export interface JointView {
   >;
   orb: ShallowRef<OrbAdvice | undefined>;
   destination: ShallowRef<Destination | undefined>;
-  /** A busca está recolhida: sobra lugar embaixo do preço, e o craft vai para lá. */
-  searchHidden: ShallowRef<boolean | undefined>;
 }
 
 export const JOINT_VIEW: InjectionKey<JointView> = Symbol("ext-joint-view");
@@ -52,7 +50,6 @@ export function createJointView(
     answer: shallowRef(),
     orb: shallowRef(),
     destination: shallowRef(),
-    searchHidden: shallowRef(),
   };
 }
 
@@ -62,9 +59,10 @@ export const useJointView = () => inject(JOINT_VIEW, null);
 const owners = new WeakMap<object, symbol>();
 
 /** Publica a conclusão de uma tela enquanto ela existir. */
-export function publishTo<
-  K extends "answer" | "orb" | "destination" | "searchHidden",
->(key: K, value: () => JointView[K]["value"]): void {
+export function publishTo<K extends "answer" | "orb" | "destination">(
+  key: K,
+  value: () => JointView[K]["value"],
+): void {
   const joint = useJointView();
   if (!joint) return;
   const target = joint[key] as ShallowRef<JointView[K]["value"]>;

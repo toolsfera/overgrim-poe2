@@ -19,6 +19,7 @@
         @piece="pickPiece"
       />
 
+      <!-- A peça e o nível do item: os dois decidem tudo o que vem embaixo. -->
       <div class="ext-filters">
         <ExtTabs
           v-if="pools.length > 1"
@@ -27,9 +28,8 @@
           :label="t('reference.bases.profile')"
           @update:model-value="pickPool"
         />
-        <!-- O nível do item decide o que pode sair: atalhos compactos ao lado do campo. -->
         <div class="ext-mods__levels">
-          <span>{{ t("crafting.mods.item_level") }}</span>
+          {{ t("crafting.mods.item_level") }}
           <button
             v-for="lt in levelTabs"
             :key="lt.value"
@@ -51,12 +51,6 @@
           />
         </div>
       </div>
-
-      <p v-if="state.fromItem" class="ext-mods__from">
-        <img v-if="baseIcon" :src="baseIcon" alt="" />
-        {{ t("crafting.mods.from_item", { base: baseName, level }) }}
-      </p>
-
       <div class="ext-filters">
         <ExtTabs
           :model-value="activeTheme"
@@ -64,9 +58,7 @@
           :label="t('crafting.mods.theme_label')"
           @update:model-value="theme = $event"
         />
-        <span class="ext-total">{{
-          t("crafting.mods.total", [resultCount])
-        }}</span>
+        <span class="ext-total">{{ headNote }}</span>
       </div>
     </template>
 
@@ -91,9 +83,10 @@
       </ExtEmptyState>
       <ExtCatalog v-else v-model:open="open">
         <div class="ext-mods__cols">
-          <section v-for="col in columns" :key="col.id">
+          <section v-for="col in columns" :key="col.id" class="ext-part">
             <h3 class="ext-mods__subtitle">
               {{ col.title }}
+              <small>{{ col.groups.length }}</small>
               <ExtIcon
                 name="info"
                 role="img"
@@ -182,7 +175,6 @@ import {
   type ModTheme,
 } from "../../core/crafting/base-pools";
 import { priorityFor } from "../../core/build-plan/slot-priorities";
-import { itemIcon } from "../../adapters/ee2-data/crafting-text";
 import { guidePrioritiesFor } from "../../adapters/ee2-item/item-slot";
 import { selectedBuild } from "../build-checker/selected-build";
 import { useOpenWidget } from "../composables/use-open-widget";
@@ -376,7 +368,7 @@ export default defineComponent({
           rank,
           total: g.tiers.length,
         }),
-        rankShort: `T${rank}/${g.tiers.length}`,
+        icon: THEME_ICONS[modTheme(g.tiers[0].text)],
         lockedLabel: t("crafting.mods.from_level", [
           g.tiers[g.tiers.length - 1].level,
         ]),
@@ -475,6 +467,19 @@ export default defineComponent({
       (g) => `${g.side}:${g.key}`,
     );
 
+    const headNote = computed(() =>
+      state.fromItem
+        ? t("crafting.mods.from_item", {
+            base: localItemName(state.base),
+            level: level.value,
+          })
+        : t("crafting.mods.head_note", {
+            prefixes: columns.value[0].groups.length,
+            suffixes: columns.value[1].groups.length,
+            level: level.value,
+          }),
+    );
+
     const openWidget = useOpenWidget();
     function openBases() {
       showBases(itemClass.value);
@@ -506,8 +511,7 @@ export default defineComponent({
       resultCount,
       level,
       terms,
-      baseName: computed(() => localItemName(state.base)),
-      baseIcon: computed(() => itemIcon(state.base)),
+      headNote,
       openWidget,
       openBases,
     };
@@ -522,9 +526,16 @@ export default defineComponent({
   font-size: 0.875rem;
 }
 .ext-mods__subtitle {
-  margin: 0 0 var(--ext-space-3);
+  display: flex;
+  align-items: baseline;
+  gap: var(--ext-space-2);
+  margin: 0;
   color: var(--ext-gold);
-  font: normal var(--ext-text-box) var(--ext-font-display);
+  font: normal var(--ext-text-title) var(--ext-font-display);
+}
+.ext-mods__subtitle small {
+  color: var(--ext-muted);
+  font-size: var(--ext-text-md);
 }
 .ext-mods__muted {
   margin: var(--ext-space-1) 0;
@@ -536,16 +547,11 @@ export default defineComponent({
 }
 .ext-mods__levels {
   display: flex;
-  align-items: center;
-  gap: var(--ext-space-2);
-  color: var(--ext-muted);
-  font-size: 0.8125rem;
-}
-.ext-mods__levels {
-  display: flex;
   flex-wrap: wrap;
+  margin-inline-start: auto;
   align-items: center;
-  gap: var(--ext-space-1);
+  gap: var(--ext-space-1) var(--ext-space-2);
+  color: var(--ext-muted);
 }
 .ext-mods__lvl-chip {
   height: var(--ext-control);
@@ -556,18 +562,6 @@ export default defineComponent({
 .ext-mods__level {
   width: 4.5rem;
 }
-.ext-mods__from {
-  display: flex;
-  align-items: center;
-  gap: var(--ext-space-2);
-  margin: 0;
-  color: var(--ext-gold);
-}
-.ext-mods__from img {
-  width: 2rem;
-  height: 2rem;
-  object-fit: contain;
-}
 .ext-mods__subtitle i {
   color: var(--ext-muted);
   font-size: 0.8125rem;
@@ -575,12 +569,15 @@ export default defineComponent({
 .ext-mods__cols {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-  gap: var(--ext-space-4);
-  margin-top: var(--ext-space-2);
+  align-items: start;
+  gap: var(--ext-space-3);
+}
+.ext-mods__cols > section {
+  border-radius: var(--ext-radius);
+  background: var(--ext-surface);
 }
 .ext-mods__list {
   display: grid;
-  gap: var(--ext-space-1);
 }
 .ext-mods__locked {
   margin-top: var(--ext-space-2);

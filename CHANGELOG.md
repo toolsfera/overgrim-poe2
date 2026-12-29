@@ -5,6 +5,12 @@ All notable changes to Overgrim. The base app changes are in the [Exiled Exchang
 ## Unreleased
 
 - Windows: one structure for every panel window (header, filters, body, side column and a footer that stays in view), four button weights with a single highlighted action per screen, and neutral secondary buttons.
+- Story: chapters with their names at the top, larger portraits on real cards, and a faceless figure in place of the crest until a portrait loads. A portrait that loaded or failed is not requested again.
+- Campaign: each act shows how much is done, areas follow a path with your position marked, and what you left behind became cards to tick off.
+- Bases: your base and the next one face each other at the top, and numbers carry a bar to compare at a glance.
+- Mods by base: every mod shows its subject and a ladder with the tiers your item level already allows.
+- Map check: a proper table with Warn, Deadly and Good columns always in view, and filters by what you marked.
+- Ctrl+D: price, build and craft are three separate panels with their own title bars. The craft status stays pinned at the bottom across the whole window: what to do now on the left, what the last orb changed on the right.
 - Windows list: tabs keep their place, and "More" opens every window by subject, always in the same order, with the closed ones dimmed and one click away.
 - Top bar: open windows get a line below the icon instead of a box around it, and every group fits on notebook screens.
 - Buying: the market box shows the price first and one line per listing, and the Build Checker market search now opens in it instead of at the bottom of the page.

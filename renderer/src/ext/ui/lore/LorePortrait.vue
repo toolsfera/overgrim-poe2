@@ -9,12 +9,14 @@
     @focus="show"
     @blur="spot = null"
   >
-    <LoreCrest :name="name" :act="act" class="ext-portrait__fallback" />
+    <!-- A figura sem rosto fica até o retrato chegar, ou no lugar dele quando não há. -->
+    <img v-if="!loaded" :src="UNKNOWN" alt="" class="ext-portrait__unknown" />
     <img
       v-if="shownSrc"
       :src="shownSrc"
       :alt="name"
-      :class="{ 'ext-portrait__img--ready': loaded }"
+      class="ext-portrait__img"
+      :data-ready="loaded || undefined"
       loading="lazy"
       referrerpolicy="no-referrer"
       @load="onImageLoad"
@@ -35,8 +37,11 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from "vue";
-import LoreCrest from "./LoreCrest.vue";
+import { computed, ref } from "vue";
+import { portraitLoad, setPortraitLoad } from "./portrait-loads";
+
+const LORE_ART = `${import.meta.env.BASE_URL}images/ext/lore/`;
+const UNKNOWN = `${LORE_ART}unknown.webp`;
 
 const LOCAL_SILHOUETTES = new Set([
   "servi",
@@ -54,52 +59,34 @@ const LOCAL_SILHOUETTES = new Set([
 const props = defineProps<{
   id?: string;
   name: string;
-  act: number;
-  image: string;
+  image?: string;
 }>();
 
 const root = ref<HTMLElement | null>(null);
-const wikiBroken = ref(false);
-const localBroken = ref(false);
-const loaded = ref(false);
 const spot = ref<Record<string, string> | null>(null);
-
-watch(
-  () => [props.id, props.image],
-  () => {
-    wikiBroken.value = false;
-    localBroken.value = false;
-    loaded.value = false;
-  },
-);
 
 const localSrc = computed(() =>
   props.id && LOCAL_SILHOUETTES.has(props.id)
-    ? `${import.meta.env.BASE_URL}images/ext/lore/${props.id}.webp`
+    ? `${LORE_ART}${props.id}.webp`
     : "",
 );
-const shownSrc = computed(() =>
-  props.image && !wikiBroken.value
-    ? props.image
-    : !localBroken.value
-      ? localSrc.value
-      : "",
+/** O retrato da wiki; sem ele, a silhueta daquele personagem. */
+const shownSrc = computed(
+  () =>
+    [props.image, localSrc.value].find(
+      (src) => src && portraitLoad(src) !== "broken",
+    ) ?? "",
 );
+const loaded = computed(() => portraitLoad(shownSrc.value) === "ready");
 const isSilhouette = computed(() =>
   Boolean(shownSrc.value && shownSrc.value === localSrc.value),
 );
 
-function onImageLoad(e: Event) {
-  const img = e.target as HTMLImageElement | null;
-  if (img && img.naturalWidth > 0) loaded.value = true;
-  else onImageError();
+function onImageLoad(event: Event) {
+  const { naturalWidth } = event.target as HTMLImageElement;
+  setPortraitLoad(shownSrc.value, naturalWidth > 0 ? "ready" : "broken");
 }
-
-function onImageError() {
-  loaded.value = false;
-  if (props.image && !wikiBroken.value) wikiBroken.value = true;
-  else localBroken.value = true;
-}
+const onImageError = () => setPortraitLoad(shownSrc.value, "broken");
 
 /** Espaço reservado para a imagem grande e a legenda; em rem, segue o tamanho da fonte. */
 const ROOM_REM = { width: 24, height: 34 };
@@ -129,10 +116,6 @@ function show() {
   overflow: hidden;
   border-radius: var(--ext-radius);
 }
-.ext-portrait__fallback {
-  width: 100%;
-  height: 100%;
-}
 .ext-portrait > img {
   position: absolute;
   inset: 0;
@@ -144,11 +127,12 @@ function show() {
   border: 1px solid var(--ext-bronze);
   border-radius: var(--ext-radius);
   background: var(--ext-well);
-  opacity: 0;
-  transition: opacity 160ms ease;
 }
-.ext-portrait > img.ext-portrait__img--ready {
-  opacity: 1;
+.ext-portrait > .ext-portrait__unknown {
+  border-color: var(--ext-line);
+}
+.ext-portrait__img:not([data-ready]) {
+  opacity: 0;
 }
 .ext-portrait--card {
   aspect-ratio: 2 / 3;

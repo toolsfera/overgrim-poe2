@@ -30,10 +30,13 @@ Uma janela nova começa por um destes. Misturar dois numa tela só, apenas em ab
 
 - **Superfície:** cada parte é um `.ext-part` (ou uma das peças acima) com `--ext-surface`, `--ext-pad-part` e `--ext-space-3` entre
   uma e outra. `data-tone="mine|goal|care|soft"` diz de quem é a parte. Sem contorno e sem linha.
-- **Respiro da janela:** `--ext-window-pad` em volta de tudo e `--ext-space-3` depois do cabeçalho. O número que resume a tela (as defesas,
+- **Respiro da janela:** `--ext-frame-pad` da moldura pintada até o conteúdo, `--ext-window-pad` em volta da janela e `--ext-space-3` depois do cabeçalho. O número que resume a tela (as defesas,
   no Verificador) fica no alto, de ponta a ponta, não na lateral.
 - **Aba e conteúdo são uma peça só:** a cor da aba escolhida continua numa faixa por cima do conteúdo (`BuildCheckerReport.vue`).
 - **`ExtNow` é um só por tela.** Leva o próximo passo, onde se está ou o que falta.
+- **Quadros da mesma janela** (Ctrl+D): cada um com `ColumnTitle` numa faixa cheia, sobre o fundo escuro, com um vão entre eles. A leitura
+  vai em Z: a resposta no alto à esquerda, o que se faz e o resultado embaixo, até o canto direito.
+- **Etapas de um caminho** (atos, capítulos): `ExtStages` no alto, com o nome ou o progresso de cada uma.
 - **Poucos números que contam a história:** `ExtFigures`. Rótulo e valor em lista: `ExtFacts`.
 - **Tabela em janela estreita:** `ext-table--stack`, com `data-label` em cada célula.
 
@@ -146,6 +149,8 @@ O `cta` tem a altura do nível 2, com 1rem dos lados e letra de 1rem. A letra da
 - **Ícone que clica:** a área é toda a folga em volta dele, nunca só o desenho (`ExtOffer`, `ExtTick`, X das abas).
 - **Janelas abertas** (`dock/DockTabs.vue`): cada aba guarda o lugar dela. "Mais N" abre todas por assunto, na ordem do menu,
   com as fechadas apagadas, e some ao escolher.
+- **Marcar uma opção por linha:** uma coluna por opção, com o nome no alto e o botão sempre à vista (`map-check/settings-maps.vue`).
+- **Imagem que vem de fora:** guarde se ela carregou ou falhou (`lore/portrait-loads.ts`) e mostre uma arte neutra enquanto isso.
 - **Comprar:** sempre na caixa de `trade/TradeDialog.vue` (`openTradeDialog`), nunca no meio da página. O preço vem primeiro na linha.
 - **Ação de um item fica à vista.** Botão que só aparece com o mouse em cima parece que não existe.
 - **Abrir mais:** `ExtFold`, nunca `<details>` direto.

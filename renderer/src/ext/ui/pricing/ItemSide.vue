@@ -2,7 +2,7 @@
   <div class="ext-theme ext-side">
     <MapCheck v-if="isWaystone(item) && maps" :item="item" :config="maps" />
     <template v-else>
-      <section class="ext-side__cell ext-side__cell--build">
+      <section class="ext-side__pane ext-side__pane--build">
         <ColumnTitle id="build">
           <div v-if="selectedBuild" class="ext-side__utility">
             <PobActions
@@ -23,19 +23,20 @@
             "
           />
         </ColumnTitle>
-        <ChargedItemReview
-          v-if="isChargedItem(item) && !item.isUnidentified"
-          :item="item"
-        />
-        <ItemQuality v-else :item="item" embedded :open-compare="!hasSteps" />
+        <div class="ext-side__body">
+          <ChargedItemReview
+            v-if="isChargedItem(item) && !item.isUnidentified"
+            :item="item"
+          />
+          <ItemQuality v-else :item="item" embedded :open-compare="!hasSteps" />
+        </div>
       </section>
-      <section
-        v-if="!craftBelowPrice"
-        class="ext-side__cell"
-        :class="{ 'ext-side__cell--first': hasSteps }"
-      >
-        <CraftLogPanel embedded />
-      </section>
+      <!-- Lado a lado com o preço, o craft fica embaixo dos dois (PriceCheckWindow). -->
+      <CraftLogPanel
+        v-if="!joint?.sideBySide.value"
+        embedded
+        class="ext-side__pane--craft"
+      />
     </template>
   </div>
 </template>
@@ -60,16 +61,17 @@ import {
 import CraftLogPanel from "../craft-log/CraftLogPanel.vue";
 import ChargedItemReview from "./ChargedItemReview.vue";
 import ColumnTitle from "./ColumnTitle.vue";
-import { useJointView } from "./joint-view";
 import ItemQuality from "./ItemQuality.vue";
+import { useJointView } from "./joint-view";
 import { isWaystone } from "./use-item-views";
 
 /**
- * Ao lado do preço, cada quadro com uma pergunta: serve para a build (em cima) e vale
- * gastar mais um orbe (embaixo). Nome, valor e atalhos ficam só na janela de preço.
+ * Ao lado do preço: o item serve para a build? Em abas, sem o preço do lado, o craft vem embaixo.
+ * Nome, valor e atalhos ficam só na janela de preço.
  */
 defineProps<{ item: ParsedItem }>();
 const { t } = useExtI18n();
+const joint = useJointView();
 /** Sem build, o guia ou modelo que marca os mods. */
 const { guide } = useModGuide(() => undefined);
 const wm = inject<WidgetManager>("wm")!;
@@ -80,10 +82,6 @@ const maps = computed(
         ItemCheckWidget | undefined
     )?.maps,
 );
-const joint = useJointView();
-const craftBelowPrice = computed(
-  () => !!joint?.sideBySide.value && !!joint.searchHidden.value,
-);
 /** Com passos, a pessoa está no meio do craft. */
 const hasSteps = computed(
   () =>
@@ -93,28 +91,30 @@ const hasSteps = computed(
 </script>
 
 <style scoped>
-/* Uma rolagem só para a coluna inteira. */
 .ext-side {
   display: flex;
   flex-direction: column;
-  gap: var(--ext-space-5);
-  box-sizing: border-box;
+  gap: var(--ext-space-3);
   min-height: 0;
-  padding: var(--ext-space-4);
-  overflow-y: auto;
-  background: var(--ext-panel-surface);
+  background: var(--ext-bg);
   color: var(--ext-ink);
   font-family: var(--ext-font-body);
 }
-.ext-side__cell {
+.ext-side__pane {
   display: flex;
-  flex: none;
+  flex: 1 1 auto;
   flex-direction: column;
-  gap: var(--ext-space-3);
+  min-height: 0;
+  background: var(--ext-panel-surface);
 }
-/* No meio do craft, o que o último orbe mudou vem antes. */
-.ext-side__cell--first {
-  order: -1;
+.ext-side__body {
+  flex: 0 1 auto;
+  min-height: 0;
+  padding: var(--ext-space-4);
+  overflow-y: auto;
+}
+.ext-side__pane--craft {
+  max-height: 40%;
 }
 .ext-side__utility :deep(button) {
   border-color: transparent;

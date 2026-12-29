@@ -26,7 +26,7 @@
           : 'calc(100vw - var(--game-panel, 0px))',
       }"
     >
-      <div class="ext-pc-shell">
+      <div class="ext-pc-shell" :class="{ 'ext-pc-shell--framed': framedSell }">
         <!-- [ext] item e decisão por cima das duas metades -->
         <item-decision
           v-if="showDecision && item?.isOk()"
@@ -35,7 +35,7 @@
           :item="item.value"
           @close="closePriceCheck"
         />
-        <div class="ext-pc-body" :class="{ 'ext-pc-body--framed': framedSell }">
+        <div class="ext-pc-body">
           <!-- [ext] mais larga que no EE2 (28.75rem): a coluna do vendedor cabe nos anúncios -->
           <div
             id="price-window"
@@ -52,10 +52,7 @@
                 : {}),
             }"
           >
-            <div
-              class="ext-pc-sell-inner"
-              :class="{ 'ext-pc-sell-card': framedSell }"
-            >
+            <div class="ext-pc-sell-inner">
               <!-- [ext] a mesma faixa das partes ao lado, na mesma altura -->
               <column-title v-if="framedSell" id="sell">
                 <div class="ext-pc-sell__utility">
@@ -153,7 +150,7 @@
               </AppTitleBar>
               <div
                 class="layout-column min-h-0 grow"
-                :class="{ 'bg-gray-800': !framedSell }"
+                :class="framedSell ? 'ext-pc-sell__body' : 'bg-gray-800'"
               >
                 <background-info />
                 <check-position-circle
@@ -206,12 +203,6 @@
                     :advanced-check="advancedCheck"
                     :compact="compact"
                   />
-                  <!-- [ext] com a busca recolhida, o craft ocupa o lugar dela -->
-                  <craft-log-panel
-                    v-if="framedSell && joint.searchHidden.value"
-                    embedded
-                    class="ext-pc-craft"
-                  />
                   <item-side
                     v-if="tabbed"
                     v-show="itemTab === 'side'"
@@ -240,6 +231,12 @@
             :item="item.value"
           />
         </div>
+        <!-- [ext] preso embaixo, na largura das duas colunas -->
+        <craft-log-panel
+          v-if="framedSell && showDecision"
+          embedded
+          class="ext-pc-craft"
+        />
       </div>
     </ExtFrame>
     <webview
@@ -310,9 +307,9 @@ import ReloadTradeData from "./fallback/ReloadTradeData.vue";
 import { PRICE_REM } from "@/ext/core/pricing/item-columns"; // [ext]
 import { PRICE_ONLY_TARGET } from "@/ext/adapters/host/price-only-hotkey"; // [ext]
 import { COMPACT_REM, isCompact } from "@/ext/ui/pricing/compact-mode"; // [ext]
+import CraftLogPanel from "@/ext/ui/craft-log/CraftLogPanel.vue"; // [ext]
 import CompactToggle from "@/ext/ui/pricing/CompactToggle.vue"; // [ext]
 import ColumnTitle from "@/ext/ui/pricing/ColumnTitle.vue"; // [ext]
-import CraftLogPanel from "@/ext/ui/craft-log/CraftLogPanel.vue"; // [ext]
 import ItemCompact from "@/ext/ui/pricing/ItemCompact.vue"; // [ext]
 import ItemDecision from "@/ext/ui/pricing/ItemDecision.vue"; // [ext]
 import { createJointView, JOINT_VIEW } from "@/ext/ui/pricing/joint-view"; // [ext]
@@ -392,11 +389,11 @@ export default defineComponent({
     UiPopover,
     ReloadTradeData,
     ColumnTitle,
-    CraftLogPanel,
     ItemSide,
     ItemDecision,
     ItemCompact,
     CompactToggle,
+    CraftLogPanel,
     ItemViewTabs,
     WrongLanguage, // [ext]
   },
@@ -563,7 +560,7 @@ export default defineComponent({
     // [ext]
     const halfWidth = computed(
       () =>
-        `min(${itemViews.halfRem.value ?? 0}rem, calc((100vw - var(--game-panel, 0px) - 20px) / 2))`,
+        `min(${itemViews.halfRem.value ?? 0}rem, calc((100vw - var(--game-panel, 0px) - 20px - 0.75rem) / 2))`,
     );
     const framedSell = computed(() =>
       Boolean(
@@ -719,11 +716,26 @@ export default defineComponent({
   min-height: 0;
   min-width: 0;
 }
-.ext-pc-body--framed {
-  max-height: calc(100vh - v-bind(DECISION_HEIGHT) - 20px);
-  background: var(--ext-panel-surface);
+/* [ext] Três quadros sobre o fundo escuro: o vão entre eles diz onde um acaba e o outro começa. */
+.ext-pc-shell--framed {
+  --pc-room: calc(100vh - 20px);
+  gap: var(--ext-space-3);
+  max-height: var(--pc-room);
+  background: var(--ext-bg);
 }
+.ext-pc-shell--framed > .ext-pc-body {
+  flex: 0 1 auto;
+  gap: var(--ext-space-3);
+}
+/* Nunca mais que 40% do que sobra embaixo da decisão: a build fica com o resto. */
+.ext-pc-craft {
+  flex: none;
+  max-height: calc((var(--pc-room) - v-bind(DECISION_HEIGHT)) * 0.4);
+}
+/* Os dois quadros de cima terminam juntos, mesmo com pouco a dizer sobre o preço. */
 .ext-pc-sell--framed {
+  align-self: stretch;
+  height: auto;
   background: var(--ext-panel-surface);
 }
 .ext-pc-sell-inner {
@@ -732,13 +744,12 @@ export default defineComponent({
   flex: 1;
   min-height: 0;
 }
-.ext-pc-sell-card {
-  gap: var(--ext-space-3);
-  padding: var(--ext-space-4) 0 var(--ext-space-4) var(--ext-space-4);
-}
-.ext-pc-craft {
-  flex: none;
-  margin-top: var(--ext-space-5);
+/* A lista de anúncios rola aqui dentro e nada dela passa para o quadro de baixo. */
+.ext-pc-sell__body {
+  position: relative;
+  overflow: hidden;
+  padding: var(--ext-space-4) var(--ext-space-3) var(--ext-space-4)
+    var(--ext-space-4);
 }
 .ext-pc-sell__utility {
   display: inline-flex;

@@ -8,13 +8,7 @@
       'ext-mods-row--item': group.onItem,
     }"
   >
-    <span
-      class="ext-mods-row__rank"
-      :title="group.available ? group.rankLabel : group.lockedLabel"
-    >
-      <template v-if="group.available">{{ group.rankShort }}</template>
-      <ExtIcon name="lock" v-else />
-    </span>
+    <ExtIcon :name="group.icon" class="ext-mods-row__theme" />
     <span class="ext-mods-row__text">
       <ExtIcon
         name="check"
@@ -35,17 +29,28 @@
         t("crafting.mods.untranslated")
       }}</span>
     </span>
-    <span class="ext-mods-row__meta">
-      <span v-if="group.onItem" class="ext-mods-row__badge">{{
-        t("crafting.mods.on_item")
-      }}</span>
-      <template v-if="!group.available">{{ group.lockedLabel }}</template>
+    <span
+      class="ext-mods-row__tier"
+      :title="group.available ? group.rankLabel : group.lockedLabel"
+    >
+      <template v-if="group.available">
+        <!-- Um degrau por tier, do pior ao melhor: acesos são os que este nível já deixa sair. -->
+        <span class="ext-mods-row__steps" aria-hidden="true">
+          <i v-for="tier in steps" :key="tier.id" :data-on="tier.fits" />
+        </span>
+        <b>T{{ best }}</b>
+      </template>
+      <template v-else
+        ><ExtIcon name="lock" /> {{ group.lockedLabel }}</template
+      >
     </span>
   </button>
 </template>
 
 <script setup lang="ts">
+import { computed } from "vue";
 import { useExtI18n } from "../i18n";
+import type { IconName } from "../icons/icons";
 import { ExtBadge, ExtIcon } from "../components";
 import ModValueText from "./ModValueText";
 
@@ -56,8 +61,8 @@ export interface ModGroupView {
   translated: boolean;
   /** "T5 de 7", para a dica. */
   rankLabel: string;
-  /** "T5/7", no selo à esquerda. */
-  rankShort: string;
+  /** O desenho do assunto do mod. */
+  icon: IconName;
   /** "a partir do nível 68", para os que ainda não saem. */
   lockedLabel: string;
   onItem: boolean;
@@ -74,18 +79,21 @@ export interface ModGroupView {
 }
 
 /** Um mod da lista: o melhor tier que já sai e o texto dele. Os outros tiers ficam na ficha. */
-defineProps<{ group: ModGroupView; selected?: boolean }>();
+const props = defineProps<{ group: ModGroupView; selected?: boolean }>();
 const { t } = useExtI18n();
+const steps = computed(() => [...props.group.tiers].reverse());
+const best = computed(() => props.group.tiers.find((tier) => tier.fits)?.rank);
 </script>
 
 <style scoped>
 .ext-mods-row {
   display: grid;
-  grid-template-columns: 3.25rem minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: var(--ext-space-2);
+  grid-template-columns: 1.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--ext-space-3);
   width: 100%;
-  padding: var(--ext-space-2);
+  min-height: 2.5rem;
+  padding: var(--ext-space-2) var(--ext-space-3);
   border-radius: var(--ext-radius);
   color: var(--ext-ink);
   line-height: 1.45;
@@ -105,18 +113,38 @@ const { t } = useExtI18n();
   background: var(--ext-hover);
   box-shadow: inset 0 0 0 1px var(--ext-gold);
 }
-.ext-mods-row__rank {
-  justify-self: start;
-  padding: 0 0.375rem;
-  border: 1px solid var(--ext-line);
-  border-radius: 3px;
-  color: var(--ext-gold);
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
+.ext-mods-row__theme {
+  color: var(--ext-muted);
+  font-size: 1rem;
+}
+.ext-mods-row__tier {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ext-space-2);
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
   white-space: nowrap;
 }
-.ext-mods-row--off .ext-mods-row__rank {
-  color: var(--ext-muted);
+.ext-mods-row__tier b {
+  min-width: 1.75rem;
+  color: var(--ext-gold);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+.ext-mods-row__steps {
+  display: inline-flex;
+  gap: 2px;
+}
+.ext-mods-row__steps i {
+  width: 4px;
+  height: 0.875rem;
+  background: var(--ext-field-line);
+  opacity: 0.45;
+}
+.ext-mods-row__steps i[data-on="true"] {
+  background: var(--ext-gold);
+  opacity: 0.85;
 }
 .ext-mods-row__check {
   margin-right: var(--ext-space-2);
@@ -129,18 +157,6 @@ const { t } = useExtI18n();
   margin-left: var(--ext-space-1);
   color: var(--ext-muted);
   font-size: 0.75rem;
-}
-.ext-mods-row__meta {
-  display: inline-flex;
-  gap: var(--ext-space-2);
-  align-items: baseline;
-  white-space: nowrap;
-  color: var(--ext-muted);
-  font-size: 0.8125rem;
-  font-variant-numeric: tabular-nums;
-}
-.ext-mods-row__badge {
-  color: var(--ext-gold);
 }
 .ext-mods-row[aria-current] {
   background: var(--ext-selected);

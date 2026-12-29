@@ -217,6 +217,9 @@ export const pt: ExtMessages = {
       col_tier: "Tier",
       col_value: "Valor",
       off_hint: "Os apagados pedem um item de nível maior.",
+      best_now: "o melhor que já pode sair",
+      head_note:
+        "{prefixes} prefixos e {suffixes} sufixos podem sair num item de nível {level}",
       name: "Mods por base",
       item_level: "Nível do item",
       locked: "Liberam em níveis mais altos ({n})",
@@ -759,7 +762,7 @@ export const pt: ExtMessages = {
       diff: "Contra a sua",
       diff_hint:
         "Quanto a base tem a mais ou a menos de defesa ou DPS que a sua",
-      tag: { current: "Sua base", better: "Melhor" },
+      tag: { current: "Sua base", better: "A próxima" },
       base: "Base",
       level: "Nível",
       requires: "Requer",
@@ -1613,6 +1616,7 @@ export const pt: ExtMessages = {
     hint_reached: "Sem spoilers: aberta até {0}.",
     hint_by_level: "Aberto até o Ato {act} pelo nível {level} do personagem.",
     act_locked: "Você ainda não chegou neste ato.",
+    chapter_locked: "Ainda por vir",
     already_passed: "Já passei daqui, mostrar",
     characters: "Personagens",
     bosses: "Chefes",
@@ -1632,6 +1636,7 @@ export const pt: ExtMessages = {
     poe1: {
       tab: "PoE 1",
       tab_hint: "O que aconteceu no primeiro jogo, para quem não jogou",
+      chapter: "O primeiro jogo",
       hint: "O primeiro jogo, para quem não jogou. Conta o final dele.",
       essentials: "O mínimo para entender o PoE 2",
       essentials_hint: "Comece por aqui",
@@ -2744,6 +2749,16 @@ export const pt: ExtMessages = {
       data: "Dados e jogo",
       advanced: "Ajuda e sobre",
     },
+  },
+  map_mods: {
+    filter: "Mostrar",
+    all: "Todos",
+    warn: "Avisar",
+    warn_hint: "Avisar: o mod aparece em laranja",
+    deadly: "Mortal",
+    deadly_hint: "Mortal: o mod aparece em vermelho",
+    good: "Bom",
+    good_hint: "Bom: o mod aparece em verde",
   },
   maps_outdated: {
     title: "Revisar regras antigas ({0})",

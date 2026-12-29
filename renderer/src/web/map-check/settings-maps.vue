@@ -10,12 +10,17 @@
           type="search"
           :placeholder="t('Search') + '...'"
         />
-        <ExtSwitch v-model="onlySelected" :label="t(':search_selected')" />
         <ExtSwitch v-model="showNewStats"
           >{{ t(":new_mods_icon")
           }}<unsaved-dot :obj="widget.maps" k="showNewStats"
         /></ExtSwitch>
       </div>
+      <!-- [ext] o que já foi marcado, por decisão -->
+      <ExtTabs
+        v-model="only"
+        :tabs="filters"
+        :label="t('ext.map_mods.filter')"
+      />
       <ExtFold
         v-if="outdatedEntries.length"
         :label="t('ext.maps_outdated.title', [outdatedEntries.length])"
@@ -57,43 +62,29 @@
           </li>
         </ul>
       </ExtFold>
-      <div class="flex items-baseline py-1 shadow">
-        <div class="flex-1 px-2 leading-none">
-          {{ t(":search_stat_col", [filteredStats.length]) }}
+      <!-- [ext] tabela: uma coluna por decisão, com o nome dela no alto -->
+      <div class="ext-mapmods">
+        <div class="ext-mapmods__head">
+          <span>{{ t(":search_stat_col", [filteredStats.length]) }}</span>
+          <span v-for="option in MAP_DECISIONS" :key="option.id">
+            {{ t(`ext.map_mods.${option.key}`) }}
+          </span>
         </div>
-        <div
-          class="flex items-center gap-x-1 text-center"
-          style="padding-right: calc(0.875rem + 2.35rem)"
+        <VirtualScroll
+          class="ext-mapmods__rows"
+          :items="rows"
+          :item-height="ROW_REM * fontSize"
+          v-slot="props"
         >
-          <!-- [ext] dicas dos ícones -->
-          <i
-            class="fas fa-exclamation-triangle w-8 bg-orange-600 py-1"
-            :title="t('ext.tooltips.map_warning')"
-          ></i>
-          <i
-            class="fas fa-skull-crossbones w-8 bg-red-700 py-1"
-            :title="t('ext.tooltips.map_deadly')"
-          ></i>
-          <i
-            class="fas fa-check w-8 bg-green-700 py-1"
-            :title="t('ext.tooltips.map_good')"
-          ></i>
-        </div>
+          <SettingsMatcherEntry
+            :style="{ position: 'absolute', top: `${props.top}px` }"
+            :data-stripe="props.item.odd || undefined"
+            :matcher="props.item.stat"
+            :selected-stats="selectedStats"
+            :profile="profile"
+          />
+        </VirtualScroll>
       </div>
-      <VirtualScroll
-        class="flex-1"
-        style="overflow-y: scroll"
-        :items="filteredStats"
-        :item-height="2 * fontSize"
-        v-slot="props"
-      >
-        <SettingsMatcherEntry
-          :style="{ position: 'absolute', top: `${props.top}px` }"
-          :matcher="props.item"
-          :selected-stats="selectedStats"
-          :profile="profile"
-        />
-      </VirtualScroll>
     </ExtSection>
   </div>
 </template>
@@ -159,7 +150,9 @@ import {
   ExtInput,
   ExtSection,
   ExtSwitch,
+  ExtTabs,
 } from "@/ext/ui/components"; // [ext]
+import { MAP_DECISIONS } from "@/ext/ui/settings/map-decisions"; // [ext]
 import VirtualScroll from "@/web/ui/VirtualScroll.vue";
 import SettingsMatcherEntry from "./SettingsMatcherEntry.vue";
 
@@ -169,15 +162,14 @@ const widget = computed(() =>
   findWidget<ItemCheckWidget>("item-check", props.config)!,
 );
 
-const selectedProfileMatchers = computed(() => {
-  const { profile } = widget.value.maps;
-  const matchers = new Set<string>();
-  for (const entry of widget.value.maps.selectedStats) {
-    if (decisionHasColor(entry.decision, profile)) {
-      matchers.add(entry.matcher);
-    }
-  }
-  return matchers;
+/** [ext] A decisão de cada mod marcado neste perfil. */
+const decided = computed(() => {
+  const { profile, selectedStats } = widget.value.maps;
+  return new Map(
+    selectedStats
+      .filter(({ decision }) => decisionHasColor(decision, profile))
+      .map(({ matcher, decision }) => [matcher, decision[profile - 1]]),
+  );
 });
 
 const normalizeMatcher = (s: string) =>
@@ -235,21 +227,40 @@ function restoreOutdated() {
 
 const areaStatsDb = computed(() => findAllAreaMods());
 const search = ref("");
-const onlySelected = ref(false);
+/** [ext] Só os mods com esta decisão; nulo são todos. */
+const only = ref<string | null>(null);
+const filters = computed(() => [
+  {
+    value: null,
+    label: t("ext.map_mods.all"),
+    count: areaStatsDb.value.length,
+  },
+  ...MAP_DECISIONS.map(({ id, key, icon }) => ({
+    value: id,
+    label: t(`ext.map_mods.${key}`),
+    icon,
+    count: areaStatsDb.value.filter(
+      ({ matchStr }) => decided.value.get(matchStr) === id,
+    ).length,
+  })),
+]);
 const filteredStats = computed<StatMatcher[]>(() => {
   const q = search.value.toLowerCase().split(" ");
 
   const filtered = areaStatsDb.value.filter((stat) => {
     const searchStr = stat.matchStr.toLowerCase();
     if (!q.every((part) => searchStr.includes(part))) return false;
-    if (onlySelected.value) {
-      return selectedProfileMatchers.value.has(stat.matchStr);
-    }
-    return true;
+    return !only.value || decided.value.get(stat.matchStr) === only.value;
   });
 
   return filtered;
 });
+
+/** [ext] Altura da linha, em rem. */
+const ROW_REM = 2.5;
+const rows = computed(() =>
+  filteredStats.value.map((stat, index) => ({ stat, odd: index % 2 === 0 })),
+);
 
 const selectedStats = computed(() => widget.value.maps.selectedStats);
 const profile = computed(() => widget.value.maps.profile);
@@ -257,3 +268,41 @@ const fontSize = computed(() => props.config.fontSize);
 const showNewStats = configModelValue(() => widget.value.maps, "showNewStats");
 const { t } = useI18nNs("map_check");
 </script>
+
+<style scoped>
+/* [ext] */
+.ext-mapmods {
+  --ext-mapmods-cols: minmax(0, 1fr) repeat(3, 5rem);
+  --ext-mapmods-row: calc(v-bind(ROW_REM) * 1rem);
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--ext-line);
+  border-radius: var(--ext-radius);
+}
+.ext-mapmods__head {
+  display: grid;
+  grid-template-columns: var(--ext-mapmods-cols);
+  align-items: center;
+  min-height: 2.25rem;
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+  background: var(--ext-panel-raised);
+  color: var(--ext-muted);
+  text-align: center;
+}
+.ext-mapmods__head::-webkit-scrollbar-track,
+.ext-mapmods__head::-webkit-scrollbar-thumb {
+  background: none;
+}
+.ext-mapmods__head > :first-child {
+  padding-inline: var(--ext-space-3);
+  text-align: start;
+}
+.ext-mapmods__rows {
+  flex: 1;
+  overflow-y: scroll !important;
+}
+</style>

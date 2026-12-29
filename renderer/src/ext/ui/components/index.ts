@@ -27,6 +27,7 @@ export { default as ExtSection } from "./ExtSection.vue";
 export { default as ExtSelect } from "./ExtSelect.vue";
 export { default as ExtSheetHead } from "./ExtSheetHead.vue";
 export { default as ExtSlot } from "./ExtSlot.vue";
+export { default as ExtStages } from "./ExtStages.vue";
 export { default as ExtSort } from "./ExtSort.vue";
 export { default as ExtSortHeader } from "./ExtSortHeader.vue";
 export { default as ExtStat } from "./ExtStat.vue";

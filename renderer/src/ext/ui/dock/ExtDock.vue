@@ -601,7 +601,7 @@ watch(
   display: flex;
   align-items: flex-end;
   gap: var(--ext-space-1);
-  padding: var(--ext-space-3) var(--ext-space-3) 0;
+  padding: var(--ext-frame-pad) var(--ext-window-pad) 0;
   border-bottom: 1px solid var(--ext-line);
 }
 .ext-dock__action {

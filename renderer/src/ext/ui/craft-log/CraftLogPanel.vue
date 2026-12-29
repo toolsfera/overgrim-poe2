@@ -13,179 +13,199 @@
     </ColumnTitle>
     <ExtBanner v-else compact art="upgrade" :title="t('craft_log.name')" />
 
-    <ExtNote v-if="simpleCopy" tone="warn" :text="t('craft_log.simple_copy')" />
-
-    <ExtEmptyState
-      v-if="!open"
-      scene="craft"
-      compact
-      :headline="t('empty_state.craft_log_headline')"
-      :title="t('craft_log.empty_title')"
-    >
-      <ol class="ext-craftlog__how">
-        <li v-for="n in 3" :key="n">
-          {{ t(`craft_log.how.${n}`, { key: hotkey }) }}
-        </li>
-      </ol>
-      <ExtButton
-        v-if="!embedded && hasSettings"
-        small
-        variant="primary"
-        icon="settings"
-        :label="t('empty_state.craft_log_set_hotkey')"
-        @click="openSettings"
+    <div class="ext-craftlog__body">
+      <ExtNote
+        v-if="simpleCopy"
+        tone="warn"
+        :text="t('craft_log.simple_copy')"
       />
-    </ExtEmptyState>
 
-    <template v-else>
-      <div v-if="!embedded" class="ext-craftlog__item">
-        <ExtSlot size="2.5rem" :image="itemIcon(now.base)" />
-        <ExtSelect
-          v-model="openCraftId"
-          class="ext-craftlog__pick"
-          :aria-label="t('craft_log.item')"
-          :options="itemOptions"
-        />
-        <ExtButton
-          icon-only
-          variant="ghost"
-          icon="trash"
-          :label="t('craft_log.forget')"
-          @click="forgetCraft(open.id)"
-        />
-      </div>
-
-      <OrbAdvice
-        v-if="pinned === null && lastCaptured?.id === open.id"
-        :item="lastCaptured.item"
-      />
-      <template v-if="open.steps.length < 2">
-        <div v-if="now.corrupted" class="ext-craftlog__head">
-          <ExtBadge tone="bad" :label="t('craft_log.corrupted')" />
-        </div>
-        <ExtNote
-          :text="
-            now.corrupted
-              ? t('craft_log.locked_corrupted')
-              : locked
-                ? t('craft_log.not_craftable')
-                : t('craft_log.first', { key: hotkey })
-          "
-        />
-      </template>
-      <template v-else>
-        <ExtTabs
-          v-if="!embedded"
-          :model-value="pinned === null ? view : null"
-          :tabs="viewTabs"
-          @update:model-value="showView"
-        />
-
-        <div class="ext-craftlog__head">
-          <ExtBadge
-            v-if="actionName"
-            tone="gold"
-            :label="actionName"
-            :hint="t('craft_log.probably')"
-          />
-          <ExtBadge
-            v-if="diff.rarity"
-            :label="`${t(`craft_log.rarity.${diff.rarity.before}`)} → ${t(`craft_log.rarity.${diff.rarity.after}`)}`"
-          />
-          <ExtBadge
-            v-if="diff.corrupted"
-            tone="bad"
-            :label="t('craft_log.corrupted')"
-          />
-          <ExtBadge
-            v-if="verdict"
-            :tone="
-              verdict === 'better'
-                ? 'good'
-                : verdict === 'worse'
-                  ? 'bad'
-                  : 'muted'
-            "
-            :label="t(`craft_log.verdict.${verdict}`)"
-          />
-        </div>
-
-        <table v-if="changes.length" class="ext-craftlog__table">
-          <thead>
-            <tr>
-              <th>{{ t("craft_log.before") }}</th>
-              <th>{{ t("craft_log.after") }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="(row, i) in changes" :key="i" :data-kind="row.kind">
-              <td>
-                <span v-if="row.before" class="ext-line">
-                  <ExtIcon name="minus" v-if="row.kind === 'removed'" />
-                  {{ row.before }}
-                </span>
-              </td>
-              <td>
-                <span v-if="row.after" class="ext-line">
-                  <ExtIcon
-                    :data-dir="
-                      row.kind !== 'added' &&
-                      ((row.delta ?? 0) < 0 ? 'down' : 'up')
-                    "
-                    :name="
-                      row.kind === 'added'
-                        ? 'plus'
-                        : (row.delta ?? 0) < 0
-                          ? 'arrow-down'
-                          : 'arrow-up'
-                    "
-                  />
-                  {{ row.after }}
-                </span>
-                <ExtBadge
-                  v-if="row.reason"
-                  :tone="row.kind === 'removed' ? 'bad' : 'good'"
-                  :label="row.reason"
-                />
-              </td>
-            </tr>
-          </tbody>
-        </table>
-        <ExtNote
-          v-else
-          :text="
-            diff.corrupted
-              ? t('craft_log.no_changes_corrupted')
-              : t('craft_log.no_changes')
-          "
-        />
-        <ExtFold
-          v-if="kept.length"
-          class="ext-craftlog__kept"
-          :label="t('craft_log.unchanged', { n: kept.length }, kept.length)"
-        >
-          <ul>
-            <li v-for="label in kept" :key="label">{{ label }}</li>
-          </ul>
-        </ExtFold>
-        <ExtNote v-if="!fitBuild" :text="t('craft_log.no_build')" />
-
-        <ol class="ext-craftlog__steps" :aria-label="t('craft_log.timeline')">
-          <li v-for="step in timeline" :key="step.index">
-            <button
-              type="button"
-              class="ext-tabs__tab"
-              :aria-selected="step.index === toIndex && view === 'last'"
-              :disabled="step.index === 0"
-              @click="pinned = step.index"
-            >
-              {{ step.label }}
-              <span class="ext-tabs__count">{{ step.time }}</span>
-            </button>
+      <ExtEmptyState
+        v-if="!open"
+        scene="craft"
+        compact
+        :headline="t('empty_state.craft_log_headline')"
+        :title="t('craft_log.empty_title')"
+      >
+        <ol class="ext-craftlog__how">
+          <li v-for="n in 3" :key="n">
+            {{ t(`craft_log.how.${n}`, { key: hotkey }) }}
           </li>
         </ol>
+        <ExtButton
+          v-if="!embedded && hasSettings"
+          small
+          variant="primary"
+          icon="settings"
+          :label="t('empty_state.craft_log_set_hotkey')"
+          @click="openSettings"
+        />
+      </ExtEmptyState>
+
+      <template v-else>
+        <div v-if="!embedded" class="ext-craftlog__item">
+          <ExtSlot size="2.5rem" :image="itemIcon(now.base)" />
+          <ExtSelect
+            v-model="openCraftId"
+            class="ext-craftlog__pick"
+            :aria-label="t('craft_log.item')"
+            :options="itemOptions"
+          />
+          <ExtButton
+            icon-only
+            variant="ghost"
+            icon="trash"
+            :label="t('craft_log.forget')"
+            @click="forgetCraft(open.id)"
+          />
+        </div>
+
+        <!-- O que fazer agora de um lado; o que o último orbe mudou, do outro. -->
+        <div class="ext-craftlog__cols">
+          <OrbAdvice
+            v-if="pinned === null && lastCaptured?.id === open.id"
+            :item="lastCaptured.item"
+          />
+          <div class="ext-craftlog__changes">
+            <template v-if="open.steps.length < 2">
+              <div v-if="now.corrupted" class="ext-craftlog__head">
+                <ExtBadge tone="bad" :label="t('craft_log.corrupted')" />
+              </div>
+              <ExtNote
+                :text="
+                  now.corrupted
+                    ? t('craft_log.locked_corrupted')
+                    : locked
+                      ? t('craft_log.not_craftable')
+                      : t('craft_log.first', { key: hotkey })
+                "
+              />
+            </template>
+            <template v-else>
+              <ExtTabs
+                v-if="!embedded"
+                :model-value="pinned === null ? view : null"
+                :tabs="viewTabs"
+                @update:model-value="showView"
+              />
+
+              <div class="ext-craftlog__head">
+                <ExtBadge
+                  v-if="actionName"
+                  tone="gold"
+                  :label="actionName"
+                  :hint="t('craft_log.probably')"
+                />
+                <ExtBadge
+                  v-if="diff.rarity"
+                  :label="`${t(`craft_log.rarity.${diff.rarity.before}`)} → ${t(`craft_log.rarity.${diff.rarity.after}`)}`"
+                />
+                <ExtBadge
+                  v-if="diff.corrupted"
+                  tone="bad"
+                  :label="t('craft_log.corrupted')"
+                />
+                <ExtBadge
+                  v-if="verdict"
+                  :tone="
+                    verdict === 'better'
+                      ? 'good'
+                      : verdict === 'worse'
+                        ? 'bad'
+                        : 'muted'
+                  "
+                  :label="t(`craft_log.verdict.${verdict}`)"
+                />
+              </div>
+
+              <table v-if="changes.length" class="ext-craftlog__table">
+                <thead>
+                  <tr>
+                    <th>{{ t("craft_log.before") }}</th>
+                    <th>{{ t("craft_log.after") }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    v-for="(row, i) in changes"
+                    :key="i"
+                    :data-kind="row.kind"
+                  >
+                    <td>
+                      <span v-if="row.before" class="ext-line">
+                        <ExtIcon name="minus" v-if="row.kind === 'removed'" />
+                        {{ row.before }}
+                      </span>
+                    </td>
+                    <td>
+                      <span v-if="row.after" class="ext-line">
+                        <ExtIcon
+                          :data-dir="
+                            row.kind !== 'added' &&
+                            ((row.delta ?? 0) < 0 ? 'down' : 'up')
+                          "
+                          :name="
+                            row.kind === 'added'
+                              ? 'plus'
+                              : (row.delta ?? 0) < 0
+                                ? 'arrow-down'
+                                : 'arrow-up'
+                          "
+                        />
+                        {{ row.after }}
+                      </span>
+                      <ExtBadge
+                        v-if="row.reason"
+                        :tone="row.kind === 'removed' ? 'bad' : 'good'"
+                        :label="row.reason"
+                      />
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <ExtNote
+                v-else
+                :text="
+                  diff.corrupted
+                    ? t('craft_log.no_changes_corrupted')
+                    : t('craft_log.no_changes')
+                "
+              />
+              <ExtFold
+                v-if="kept.length"
+                class="ext-craftlog__kept"
+                :label="
+                  t('craft_log.unchanged', { n: kept.length }, kept.length)
+                "
+              >
+                <ul>
+                  <li v-for="label in kept" :key="label">{{ label }}</li>
+                </ul>
+              </ExtFold>
+              <ExtNote v-if="!fitBuild" :text="t('craft_log.no_build')" />
+
+              <ol
+                class="ext-craftlog__steps"
+                :aria-label="t('craft_log.timeline')"
+              >
+                <li v-for="step in timeline" :key="step.index">
+                  <button
+                    type="button"
+                    class="ext-tabs__tab"
+                    :aria-selected="step.index === toIndex && view === 'last'"
+                    :disabled="step.index === 0"
+                    @click="pinned = step.index"
+                  >
+                    {{ step.label }}
+                    <span class="ext-tabs__count">{{ step.time }}</span>
+                  </button>
+                </li>
+              </ol>
+            </template>
+          </div>
+        </div>
       </template>
-    </template>
+    </div>
   </section>
 </template>
 
@@ -402,12 +422,37 @@ const timeline = computed(() =>
   background: var(--ext-panel-surface);
   font-size: var(--ext-text-md);
 }
+.ext-craftlog__body,
+.ext-craftlog__changes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--ext-space-3);
+}
+.ext-craftlog__cols {
+  display: grid;
+  gap: var(--ext-space-4);
+}
+/* Na janela do item é um quadro como os outros: a faixa fica, o corpo rola. */
 .ext-craftlog--embedded {
+  gap: 0;
   width: auto;
   max-height: none;
+  min-height: 0;
   padding: 0;
-  overflow: visible;
-  background: none;
+  overflow: hidden;
+}
+.ext-craftlog--embedded > .ext-craftlog__body {
+  container-type: inline-size;
+  min-height: 0;
+  padding: var(--ext-space-4);
+  overflow-y: auto;
+}
+@container (min-width: 50rem) {
+  .ext-craftlog__cols:has(> .ext-orb) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+  }
 }
 .ext-craftlog__how {
   margin: 0;

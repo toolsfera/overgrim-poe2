@@ -25,14 +25,18 @@ const { t } = useExtI18n();
 </script>
 
 <style scoped>
+/* Uma faixa cheia: diz onde cada quadro começa e continua à vista quando ele rola. */
 .ext-coltitle {
   display: flex;
+  flex: none;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--ext-space-1) var(--ext-space-3);
   box-sizing: border-box;
-  min-height: var(--ext-control);
+  min-height: 2.75rem;
+  padding: var(--ext-space-1) var(--ext-space-4);
+  background: var(--ext-panel-raised);
   font-family: var(--ext-font-body);
 }
 /* O nome e a pergunta na mesma linha: o título localiza, não disputa com a resposta. */

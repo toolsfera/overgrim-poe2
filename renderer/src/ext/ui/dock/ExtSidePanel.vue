@@ -502,7 +502,7 @@ watch(
   display: flex;
   align-items: center;
   gap: var(--ext-space-2);
-  padding: var(--ext-space-3);
+  padding: var(--ext-frame-pad);
   border-bottom: 1px solid var(--ext-line);
   background: var(--ext-well);
   overflow-x: auto;
@@ -560,7 +560,7 @@ watch(
   display: flex;
   align-items: center;
   gap: var(--ext-space-2);
-  padding: var(--ext-space-3);
+  padding: var(--ext-space-3) var(--ext-frame-pad);
   border-bottom: 1px solid var(--ext-line);
   background: linear-gradient(
     90deg,

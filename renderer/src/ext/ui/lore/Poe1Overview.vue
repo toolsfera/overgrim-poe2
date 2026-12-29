@@ -38,17 +38,12 @@
           <h4>{{ t("lore.poe1.people") }}</h4>
           <ul class="ext-poe1__people">
             <li v-for="person in data.people" :key="person.id">
-              <div class="ext-poe1__crest">
-                <LoreCrest :name="person.name" :act="0" />
-              </div>
-              <div>
-                <strong>{{
-                  (gameLocale() === "pt" && person.namePt) || person.name
-                }}</strong>
-                <small>{{ text(person.role) }}</small>
-                <LoreText :text="text(person.summary)" />
-                <LoreText v-if="full" :text="text(person.details)" />
-              </div>
+              <strong>{{
+                (gameLocale() === "pt" && person.namePt) || person.name
+              }}</strong>
+              <small>{{ text(person.role) }}</small>
+              <LoreText :text="text(person.summary)" />
+              <LoreText v-if="full" :text="text(person.details)" />
             </li>
           </ul>
         </section>
@@ -65,7 +60,6 @@ import { loadPoe1Lore } from "../../adapters/ext-data/load-crafting-data";
 import { ExtIcon, ExtNote, ExtNow } from "../components";
 import { gameLocale } from "../game-names";
 import { localize, useExtI18n } from "../i18n";
-import LoreCrest from "./LoreCrest.vue";
 import LoreText from "./LoreText.vue";
 
 /** O primeiro jogo para quem não jogou: o mínimo, a linha do tempo e quem é quem. */
@@ -149,14 +143,6 @@ const text = (v: LocalizedText) => localize(v, locale.value);
   margin-top: var(--ext-space-1);
   color: var(--ext-muted);
   font-size: var(--ext-text-sm);
-}
-.ext-poe1__people li {
-  display: flex;
-  gap: var(--ext-space-3);
-}
-.ext-poe1__crest {
-  flex: none;
-  width: 2.75rem;
 }
 @container (min-width: 58rem) {
   .ext-poe1__cols {

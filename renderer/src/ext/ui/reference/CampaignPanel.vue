@@ -9,11 +9,10 @@
     </template>
 
     <template v-if="data && !error" #toolbar>
-      <ExtTabs
-        v-if="actTabs.length > 2"
+      <ExtStages
+        v-if="allActs.length > 1"
         v-model="selectedAct"
-        nav
-        :tabs="actTabs"
+        :stages="stages"
         :label="t('reference.campaign.name')"
       />
       <div class="ext-camp__filters">
@@ -105,8 +104,8 @@ import {
   ExtEmptyState,
   ExtLoader,
   ExtNote,
+  ExtStages,
   ExtSwitch,
-  ExtTabs,
   ExtWidgetLayout,
 } from "../components";
 
@@ -123,8 +122,8 @@ export default defineComponent({
     ExtEmptyState,
     ExtLoader,
     ExtNote,
+    ExtStages,
     ExtSwitch,
-    ExtTabs,
     GuideSearch,
   },
   setup() {
@@ -147,6 +146,11 @@ export default defineComponent({
     const hereId = computed(() =>
       data.value && campaignLive.areaId
         ? findArea(data.value, campaignLive.areaId)?.id
+        : undefined,
+    );
+    const hereAct = computed(() =>
+      data.value && hereId.value
+        ? findArea(data.value, hereId.value)?.act
         : undefined,
     );
     /** Uma área (ou batalha da liga) com tudo o que há nela. */
@@ -235,11 +239,14 @@ export default defineComponent({
       },
       { immediate: true },
     );
-    const actTabs = computed(() => [
-      ...allActs.value.map((act) => ({
-        value: act.act,
-        label: t("reference.campaign.act", [act.act]),
-        count: act.total - act.done || undefined,
+    const stages = computed(() => [
+      ...allActs.value.map(({ act, done, total }) => ({
+        value: act,
+        label: t("reference.campaign.act", [act]),
+        note: t("reference.campaign.progress", [done, total]),
+        progress: done / (total || 1),
+        icon: act === hereAct.value ? ("pin" as const) : undefined,
+        hint: act === hereAct.value ? t("reference.campaign.here") : undefined,
       })),
       { value: 0, label: t("reference.campaign.overview.all_acts") },
     ]);
@@ -349,13 +356,13 @@ export default defineComponent({
       acts,
       brief,
       selectedAct,
-      actTabs,
       root,
       aiContext,
       resultCount,
       allActs,
       goToAct,
       hereId,
+      stages,
     };
   },
 });

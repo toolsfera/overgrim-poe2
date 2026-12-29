@@ -338,7 +338,7 @@ watch(
   gap: var(--ext-space-3);
   width: auto;
   max-width: 100%;
-  padding: var(--ext-space-2) var(--ext-space-3);
+  padding: var(--ext-space-3) var(--ext-frame-pad);
   background: var(--ext-panel-surface);
   border: var(--ext-frame);
   border-radius: var(--ext-radius);

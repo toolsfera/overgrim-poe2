@@ -53,7 +53,20 @@ const { t } = useExtI18n();
 .ext-places {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--ext-space-2) var(--ext-space-4);
+  gap: var(--ext-space-2);
+}
+/* Cada lugar é um botão: um clique marca como feito. */
+.ext-places :deep(.ext-sight) {
+  padding: 2px var(--ext-space-2) 2px 2px;
+  border: 1px solid var(--ext-line);
+  border-radius: var(--ext-radius);
+  background: var(--ext-well);
+}
+.ext-places :deep(.ext-sight:hover) {
+  border-color: var(--ext-bronze);
+}
+.ext-places :deep(.ext-sight[data-state="done"]) {
+  border-color: color-mix(in srgb, var(--ext-verdict-run) 45%, transparent);
 }
 .ext-places__place {
   display: flex;

@@ -1,8 +1,6 @@
 <template>
-  <div :class="$style['row']">
-    <div
-      class="flex flex-1 items-center gap-x-1 overflow-hidden whitespace-nowrap px-2"
-    >
+  <div class="ext-mapmods__row" :data-set="removable() || undefined">
+    <div class="ext-mapmods__name">
       <span
         v-if="matcher.tag === StatTag.Outdated"
         :class="[$style['tag'], $style['tag-outdated']]"
@@ -21,55 +19,28 @@
       <span class="truncate">{{ matcher.matchStr }}</span>
       <unsaved-dot :dirty="decisionDirty" />
     </div>
-    <div
-      class="flex items-baseline gap-x-4"
-      :class="{ [$style['controls-auto-hide']]: !removable() }"
+    <!-- [ext] um botão por coluna, sempre à vista; clicar no que está aceso apaga -->
+    <button
+      v-for="option in MAP_DECISIONS"
+      :key="option.id"
+      type="button"
+      class="ext-mapmods__pick"
+      :data-kind="option.key"
+      :aria-pressed="decision === option.id"
+      :title="t(`ext.map_mods.${option.key}_hint`)"
+      :aria-label="t(`ext.map_mods.${option.key}_hint`)"
+      @click="decision = decision === option.id ? '-' : option.id"
     >
-      <!-- [ext] dicas dos ícones -->
-      <ui-radio
-        v-model="decision"
-        value="w"
-        class="p-1"
-        :title="t('ext.tooltips.map_warning')"
-      />
-      <ui-radio
-        v-model="decision"
-        value="d"
-        class="p-1"
-        :title="t('ext.tooltips.map_deadly')"
-      />
-      <ui-radio
-        v-model="decision"
-        value="g"
-        class="p-1"
-        :title="t('ext.tooltips.map_good')"
-      />
-      <button
-        v-if="removable()"
-        @click="remove"
-        class="mx-1 flex items-center py-1"
-        :class="{ 'text-red-400': matcher.tag === StatTag.Outdated }"
-        :title="removeTip"
-        :aria-label="removeTip"
-      >
-        <i
-          class="w-4"
-          :class="
-            matcher.tag === StatTag.Outdated
-              ? 'fas fa-trash-alt'
-              : 'fas fa-times'
-          "
-        ></i>
-      </button>
-      <div v-else class="w-6" />
-    </div>
+      <span><ExtIcon :name="option.icon" /></span>
+    </button>
   </div>
 </template>
 
 <script lang="ts">
 import { defineComponent, computed, PropType } from "vue";
 import { useI18n } from "vue-i18n";
-import UiRadio from "@/web/ui/UiRadio.vue";
+import { ExtIcon } from "@/ext/ui/components"; // [ext]
+import { MAP_DECISIONS } from "@/ext/ui/settings/map-decisions"; // [ext]
 import {
   StatMatcher,
   StatTag,
@@ -81,7 +52,7 @@ import { originalOf } from "@/ext/ui/settings/unsaved/unsaved-store"; // [ext]
 
 export default defineComponent({
   emits: [],
-  components: { UiRadio },
+  components: { ExtIcon },
   props: {
     matcher: {
       type: Object as PropType<StatMatcher>,
@@ -137,12 +108,6 @@ export default defineComponent({
       return (old ? old.decision[props.profile - 1] : "-") !== decision.value;
     });
 
-    function remove() {
-      if (entry.value) {
-        decision.value = "---";
-      }
-    }
-
     return {
       t,
       entry,
@@ -150,40 +115,15 @@ export default defineComponent({
       removable() {
         return decisionHasColor(entry.value?.decision ?? "---", props.profile);
       },
-      // [ext] dica do botão de remover
-      removeTip: computed(() =>
-        t(
-          props.matcher.tag === StatTag.Outdated
-            ? "ext.tooltips.map_remove_outdated"
-            : "ext.tooltips.map_remove",
-        ),
-      ),
-      remove,
       decisionDirty, // [ext]
       StatTag,
+      MAP_DECISIONS, // [ext]
     };
   },
 });
 </script>
 
 <style lang="postcss" module>
-.row {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  @apply h-8;
-  cursor: default;
-  line-height: 1;
-}
-
-.row:hover {
-  @apply bg-gray-700;
-}
-
-.row:not(:hover) .controls-auto-hide {
-  display: none !important;
-}
-
 .tag {
   @apply px-1;
   @apply rounded;
@@ -197,5 +137,68 @@ export default defineComponent({
 }
 .tag-outdated {
   @apply bg-red-400 text-black;
+}
+</style>
+
+<style scoped>
+/* [ext] As mesmas colunas do cabeçalho (settings-maps.vue). */
+.ext-mapmods__row {
+  display: grid;
+  grid-template-columns: var(--ext-mapmods-cols);
+  align-items: stretch;
+  width: 100%;
+  height: var(--ext-mapmods-row);
+  color: var(--ext-muted);
+  line-height: 1.2;
+}
+.ext-mapmods__row[data-stripe] {
+  background: color-mix(in srgb, var(--ext-ink) 4%, transparent);
+}
+.ext-mapmods__row:hover {
+  background: var(--ext-hover);
+  color: var(--ext-ink);
+}
+.ext-mapmods__row[data-set] {
+  color: var(--ext-ink);
+}
+.ext-mapmods__name {
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-1);
+  min-width: 0;
+  padding-inline: var(--ext-space-3);
+  white-space: nowrap;
+}
+/* A célula inteira clica; o quadrado mostra o estado. */
+.ext-mapmods__pick {
+  display: grid;
+  place-items: center;
+}
+.ext-mapmods__pick > span {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--ext-field-line);
+  border-radius: var(--ext-radius);
+  color: color-mix(in srgb, var(--ext-muted) 55%, transparent);
+}
+.ext-mapmods__pick {
+  --tone: var(--ext-verdict-caution);
+}
+.ext-mapmods__pick[data-kind="deadly"] {
+  --tone: var(--ext-verdict-skip);
+}
+.ext-mapmods__pick[data-kind="good"] {
+  --tone: var(--ext-verdict-run);
+}
+.ext-mapmods__pick:is(:hover, :focus-visible) > span {
+  border-color: var(--tone);
+  color: var(--tone);
+}
+.ext-mapmods__pick[aria-pressed="true"] > span {
+  border-color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 85%, #000);
+  color: var(--ext-bg);
 }
 </style>

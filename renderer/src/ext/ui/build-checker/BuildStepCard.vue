@@ -940,7 +940,7 @@ async function openPob() {
   align-items: center;
   gap: var(--ext-space-4);
   width: 100%;
-  padding: var(--ext-space-2) var(--ext-space-4);
+  padding: var(--ext-space-3) var(--ext-window-pad);
   border: var(--ext-frame);
   border-radius: var(--ext-radius);
   background: var(--ext-panel-surface);
