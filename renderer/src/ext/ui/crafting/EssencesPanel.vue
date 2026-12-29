@@ -53,12 +53,12 @@
       />
     </ExtEmptyState>
 
-    <p v-if="error" class="ext-ess__error">
-      {{ t("crafting.essences.load_error", [error]) }}
-    </p>
-    <p v-else-if="slow" class="ext-ess__muted">
-      {{ t("crafting.essences.loading") }}
-    </p>
+    <AppAsyncState
+      :status="status"
+      :label="t('crafting.essences.loading')"
+      :failure="t('crafting.essences.load_error', [error])"
+      @retry="retry"
+    />
 
     <ExtCatalog v-if="slot && families.length" v-model:open="open">
       <table class="ext-table ext-table--stack ext-ess__table">
@@ -282,7 +282,8 @@ import {
   itemIcon,
   localItemName,
 } from "../../adapters/ee2-data/crafting-text";
-import { useSlowFlag } from "../composables/use-slow-flag";
+import AppAsyncState from "../components/feedback/AppAsyncState.vue";
+import { useAsyncState } from "../composables/use-async-state";
 import { useExtI18n } from "../i18n";
 import { selectedBuild } from "../build-checker/selected-build";
 import GameDataStale from "../game-data/GameDataStale.vue";
@@ -301,24 +302,13 @@ import {
 } from "../components";
 
 /** Os dados das essências são fixos: carregam uma vez para todas as janelas. */
-const essences = ref<Essence[]>([]);
-const error = ref<string | null>(null);
-const pending = ref(true);
-let started = false;
-
-function ensureLoaded() {
-  if (started) return;
-  started = true;
-  loadEssences()
-    .then((result) =>
-      result.match(
-        (value) => (essences.value = value),
-        (e) => (error.value = e),
-      ),
-    )
-    .catch((e: unknown) => (error.value = String(e)))
-    .finally(() => (pending.value = false));
-}
+const {
+  data: essences,
+  error,
+  status,
+  start,
+  retry,
+} = useAsyncState<Essence[]>(loadEssences, []);
 
 /**
  * Guia de essências numa tabela só, sem seletor: cada linha é uma essência
@@ -328,6 +318,7 @@ function ensureLoaded() {
 export default defineComponent({
   name: "ExtEssencesPanel",
   components: {
+    AppAsyncState,
     ExtWidgetLayout,
     GameDataStale,
     ExtBanner,
@@ -342,8 +333,7 @@ export default defineComponent({
   },
   setup() {
     const { t } = useExtI18n();
-    const slow = useSlowFlag(pending);
-    ensureLoaded();
+    start();
 
     /** A peça escolhida: sobra a coluna do grupo dela e só o que funciona nela. */
     const slot = ref<EssenceSlot | "">("");
@@ -524,7 +514,8 @@ export default defineComponent({
       slotGroups,
       groups,
       error,
-      slow,
+      status,
+      retry,
       rows,
       allRows,
       query,
@@ -554,10 +545,6 @@ export default defineComponent({
   height: var(--ext-control);
   padding: 0 var(--ext-control-sm-pad);
   font-size: var(--ext-control-sm-text);
-}
-.ext-ess__error {
-  color: var(--ext-verdict-skip);
-  font-size: 0.875rem;
 }
 .ext-ess__table {
   table-layout: fixed;

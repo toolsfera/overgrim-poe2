@@ -18,12 +18,12 @@
       </p>
     </template>
 
-    <p v-if="error" class="ext-aug__error">
-      {{ t("crafting.augments.load_error", [error]) }}
-    </p>
-    <p v-else-if="slow" class="ext-aug__muted">
-      {{ t("crafting.augments.loading") }}
-    </p>
+    <AppAsyncState
+      :status="status"
+      :label="t('crafting.augments.loading')"
+      :failure="t('crafting.augments.load_error', [error])"
+      @retry="retry"
+    />
     <ExtEmptyState
       v-if="total && !shown"
       scene="craft"
@@ -192,7 +192,8 @@ import {
   localItemName,
   translateStatLines,
 } from "../../adapters/ee2-data/crafting-text";
-import { useSlowFlag } from "../composables/use-slow-flag";
+import AppAsyncState from "../components/feedback/AppAsyncState.vue";
+import { useAsyncState } from "../composables/use-async-state";
 import { useExtI18n } from "../i18n";
 import GameDataStale from "../game-data/GameDataStale.vue";
 import PriceCell from "../trade/PriceCell.vue";
@@ -221,24 +222,13 @@ const SECTION_HINTS = new Set<AugmentSectionId>([
 ]);
 
 /** Os dados são fixos: carregam uma vez para todas as janelas. */
-const augments = ref<Augment[]>([]);
-const error = ref<string | null>(null);
-const pending = ref(true);
-let started = false;
-
-function ensureLoaded() {
-  if (started) return;
-  started = true;
-  loadAugments()
-    .then((result) =>
-      result.match(
-        (value) => (augments.value = value),
-        (e) => (error.value = e),
-      ),
-    )
-    .catch((e: unknown) => (error.value = String(e)))
-    .finally(() => (pending.value = false));
-}
+const {
+  data: augments,
+  error,
+  status,
+  start,
+  retry,
+} = useAsyncState<Augment[]>(loadAugments, []);
 
 /**
  * Guia de runas, núcleos de alma e ídolos numa tabela só: cada linha é um
@@ -248,6 +238,7 @@ function ensureLoaded() {
 export default defineComponent({
   name: "ExtAugmentsPanel",
   components: {
+    AppAsyncState,
     ExtWidgetLayout,
     GameDataStale,
     AugmentLines,
@@ -263,9 +254,8 @@ export default defineComponent({
   },
   setup() {
     const { t, locale } = useExtI18n();
-    const slow = useSlowFlag(pending);
     const ninja = usePoeninja();
-    ensureLoaded();
+    start();
     ninja.queuePricesFetch();
 
     function divines(name: string): number | undefined {
@@ -467,7 +457,8 @@ export default defineComponent({
       slotGroups,
       groups,
       error,
-      slow,
+      status,
+      retry,
       sections,
       query,
       total,
@@ -488,10 +479,6 @@ export default defineComponent({
   font-size: 0.8125rem;
   font-weight: normal;
   font-family: var(--ext-font-body);
-}
-.ext-aug__error {
-  color: var(--ext-verdict-skip);
-  font-size: 0.875rem;
 }
 .ext-aug__table {
   table-layout: fixed;

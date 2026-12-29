@@ -20,12 +20,12 @@
       </div>
     </template>
 
-    <p v-if="error" class="ext-omen__error">
-      {{ t("crafting.omens.load_error", [error]) }}
-    </p>
-    <p v-else-if="slow" class="ext-omen__muted">
-      {{ t("crafting.omens.loading") }}
-    </p>
+    <AppAsyncState
+      :status="status"
+      :label="t('crafting.omens.loading')"
+      :failure="t('crafting.omens.load_error', [error])"
+      @retry="retry"
+    />
 
     <ExtEmptyState
       v-if="total && !shown"
@@ -151,7 +151,8 @@ import {
   loadOmens,
 } from "../../adapters/ext-data/load-crafting-data";
 import { itemIcon, localItemName } from "../../adapters/ee2-data/crafting-text";
-import { useSlowFlag } from "../composables/use-slow-flag";
+import AppAsyncState from "../components/feedback/AppAsyncState.vue";
+import { useAsyncState } from "../composables/use-async-state";
 import { gameLocale } from "../game-names";
 import { useExtI18n } from "../i18n";
 import GameDataStale from "../game-data/GameDataStale.vue";
@@ -173,27 +174,28 @@ import {
 import { useSort } from "../composables/sort";
 
 /** Os dados dos presságios são fixos: carregam uma vez para todas as janelas. */
-const omens = ref<Omen[]>([]);
-const translations = ref<OmenTranslations>({});
-const error = ref<string | null>(null);
-const pending = ref(true);
-let started = false;
-
-function ensureLoaded() {
-  if (started) return;
-  started = true;
-  Promise.all([loadOmens(), loadOmenTranslations()])
-    .then(([list, pt]) => {
-      list.match(
-        (value) => (omens.value = value),
-        (e) => (error.value = e),
-      );
-      // Sem tradução o guia segue em inglês.
-      pt.map((value) => (translations.value = value));
-    })
-    .catch((e: unknown) => (error.value = String(e)))
-    .finally(() => (pending.value = false));
-}
+const {
+  data: guide,
+  error,
+  status,
+  start,
+  retry,
+} = useAsyncState(
+  async () => {
+    const [list, translations] = await Promise.all([
+      loadOmens(),
+      loadOmenTranslations(),
+    ]);
+    // Sem tradução o guia segue em inglês.
+    return list.map((omens) => ({
+      omens,
+      translations: translations.unwrapOr({}),
+    }));
+  },
+  { omens: [] as Omen[], translations: {} as OmenTranslations },
+);
+const omens = computed(() => guide.value.omens);
+const translations = computed(() => guide.value.translations);
 
 /**
  * Guia de presságios numa tabela só, agrupado pela moeda ou mecânica que cada
@@ -202,6 +204,7 @@ function ensureLoaded() {
 export default defineComponent({
   name: "ExtOmensPanel",
   components: {
+    AppAsyncState,
     ExtWidgetLayout,
     GameDataStale,
     ExtBanner,
@@ -218,9 +221,8 @@ export default defineComponent({
   },
   setup() {
     const { t } = useExtI18n();
-    const slow = useSlowFlag(pending);
     const ninja = usePoeninja();
-    ensureLoaded();
+    start();
     // Mesmo pedido de preços que o price check faz (com o cache do EE2).
     ninja.queuePricesFetch();
 
@@ -344,7 +346,8 @@ export default defineComponent({
       ariaSort,
       ordered,
       error,
-      slow,
+      status,
+      retry,
       sections,
       query,
       total,
@@ -363,10 +366,6 @@ export default defineComponent({
   margin: var(--ext-space-1) 0;
   color: var(--ext-muted);
   font-size: 0.8125rem;
-}
-.ext-omen__error {
-  color: var(--ext-verdict-skip);
-  font-size: 0.875rem;
 }
 .ext-omen__table {
   table-layout: fixed;
