@@ -1,24 +1,17 @@
 <template>
-  <div class="ext-theme ext-aug">
-    <ExtBanner
-      art="augments"
-      :title="t('crafting.augments.name')"
-      :intro="t('crafting.augments.intro')"
-    />
-    <GameDataStale />
-    <GuideSearch
-      v-if="total"
-      v-model="query"
-      guide="augments"
-      :results="shown"
-      class="ext-aug__search"
-    />
-    <SlotFilter
-      v-if="total"
-      v-model="slot"
-      :groups="slotGroups"
-      class="ext-aug__slots"
-    />
+  <ExtWidgetLayout class="ext-theme ext-aug">
+    <template #header>
+      <ExtBanner
+        art="augments"
+        :title="t('crafting.augments.name')"
+        :intro="t('crafting.augments.intro')"
+      />
+      <GameDataStale />
+    </template>
+    <template v-if="total" #toolbar>
+      <GuideSearch v-model="query" guide="augments" :results="shown" />
+      <SlotFilter v-model="slot" :groups="slotGroups" />
+    </template>
 
     <p v-if="error" class="ext-aug__error">
       {{ t("crafting.augments.load_error", [error]) }}
@@ -162,7 +155,7 @@
       {{ t("crafting.augments.price_note") }}
       {{ t("crafting.augments.source") }}
     </p>
-  </div>
+  </ExtWidgetLayout>
 </template>
 
 <script lang="ts">
@@ -206,6 +199,7 @@ import {
   ExtButton,
   ExtEmptyState,
   ExtSortHeader,
+  ExtWidgetLayout,
 } from "../components";
 import { useSort } from "../composables/sort";
 
@@ -246,6 +240,7 @@ function ensureLoaded() {
 export default defineComponent({
   name: "ExtAugmentsPanel",
   components: {
+    ExtWidgetLayout,
     GameDataStale,
     ExtBanner,
     ExtButton,
@@ -464,9 +459,6 @@ export default defineComponent({
   font-size: 0.8125rem;
   font-weight: normal;
   font-family: var(--ext-font-body);
-}
-.ext-aug__search {
-  margin-top: var(--ext-space-2);
 }
 .ext-aug__error {
   color: var(--ext-verdict-skip);

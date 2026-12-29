@@ -19,7 +19,7 @@
         <ExtButton
           icon="buy"
           :variant="
-            verdict === 'replace' || verdict === 'behind' ? 'primary' : 'ghost'
+            verdict === 'replace' || verdict === 'behind' ? 'cta' : 'default'
           "
           :label="t('build_checker.gear.buy')"
           :hint="t('build_checker.gear.buy_hint')"
@@ -33,7 +33,6 @@
         />
         <ExtButton
           v-if="openWidget && candidate.diagnosis?.base"
-          variant="ghost"
           icon="list"
           :label="t('upgrade.workshop.see_mods')"
           :hint="t('reference.bases.mods_hint')"

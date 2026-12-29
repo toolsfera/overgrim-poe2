@@ -1,23 +1,70 @@
 <template>
-  <div class="ext-theme ext-bases">
-    <ExtBanner
-      art="bases"
-      :title="t('reference.bases.name')"
-      :intro="t('reference.bases.intro')"
-    />
-    <GameDataStale />
+  <ExtWidgetLayout class="ext-theme ext-bases">
+    <template #header>
+      <ExtBanner
+        art="bases"
+        :title="t('reference.bases.name')"
+        :intro="t('reference.bases.intro')"
+      />
+      <GameDataStale />
+    </template>
 
-    <p v-if="error" class="ext-bases__error">
-      {{ t("reference.load_error", [error]) }}
-    </p>
-    <template v-else-if="all.length">
+    <template v-if="all.length && !error" #toolbar>
       <ItemClassPicker
         :model-value="state.itemClass"
         :base="piece?.base"
         @update:model-value="pickClass"
         @piece="piece = $event"
       />
+      <div class="ext-bases__controls">
+        <ExtTabs
+          v-if="profiles.length > 1"
+          :model-value="profile"
+          :tabs="profileTabs"
+          :label="t('reference.bases.profile')"
+          @update:model-value="state.profile = $event"
+        />
+        <ExtSwitch
+          v-if="build"
+          v-model="state.forBuild"
+          class="ext-bases__check"
+          :title="wearHint"
+          >{{ t("reference.bases.for_build", [build.level]) }}</ExtSwitch
+        >
+        <ExtButton
+          small
+          variant="ghost"
+          icon="tune"
+          :aria-expanded="state.more"
+          :label="t('reference.bases.more')"
+          @click="toggleMore"
+        />
+        <GuideSearch v-model="query" guide="bases" :results="rows.length" />
+      </div>
+      <div v-if="state.more" class="ext-bases__controls ext-bases__more">
+        <ExtSwitch class="ext-bases__check" v-model="state.runic">{{
+          t("reference.bases.runic", [runicCount])
+        }}</ExtSwitch>
+        <ExtSwitch
+          class="ext-bases__check"
+          v-model="state.communityOnly"
+          :disabled="!community"
+          >{{ t("reference.bases.crafting.community_only") }}</ExtSwitch
+        >
+        <ExtButton
+          small
+          :aria-expanded="state.editingFilter"
+          @click="state.editingFilter = !state.editingFilter"
+          icon="filter"
+          :label="t('reference.bases.crafting.filter')"
+        />
+      </div>
+    </template>
 
+    <p v-if="error" class="ext-bases__error">
+      {{ t("reference.load_error", [error]) }}
+    </p>
+    <template v-else-if="all.length">
       <!-- A peça da pessoa e o próximo passo, antes da tabela inteira. -->
       <section v-if="mine" class="ext-bases__mine">
         <div class="ext-bases__side">
@@ -46,50 +93,6 @@
         <span v-else class="ext-bases__muted-cell">{{ mine.note }}</span>
       </section>
 
-      <div class="ext-bases__controls">
-        <ExtTabs
-          v-if="profiles.length > 1"
-          :model-value="profile"
-          :tabs="profileTabs"
-          :label="t('reference.bases.profile')"
-          @update:model-value="state.profile = $event"
-        />
-        <ExtSwitch
-          v-if="build"
-          v-model="state.forBuild"
-          class="ext-bases__check"
-          :title="wearHint"
-          >{{ t("reference.bases.for_build", [build.level]) }}</ExtSwitch
-        >
-        <ExtButton
-          small
-          variant="ghost"
-          icon="tune"
-          :aria-expanded="state.more"
-          :label="t('reference.bases.more')"
-          @click="toggleMore"
-        />
-      </div>
-      <div v-if="state.more" class="ext-bases__controls ext-bases__more">
-        <ExtSwitch class="ext-bases__check" v-model="state.runic">{{
-          t("reference.bases.runic", [runicCount])
-        }}</ExtSwitch>
-        <ExtSwitch
-          class="ext-bases__check"
-          v-model="state.communityOnly"
-          :disabled="!community"
-          >{{ t("reference.bases.crafting.community_only") }}</ExtSwitch
-        >
-        <ExtButton
-          small
-          :aria-expanded="state.editingFilter"
-          @click="state.editingFilter = !state.editingFilter"
-          icon="filter"
-          :label="t('reference.bases.crafting.filter')"
-        />
-      </div>
-
-      <GuideSearch v-model="query" guide="bases" :results="rows.length" />
       <p
         v-if="community && (state.communityOnly || state.editingFilter)"
         class="ext-bases__muted"
@@ -287,81 +290,84 @@
             </tr>
           </tbody>
         </table>
-        <!-- A base escolhida, com a arte grande e a conta contra a sua. -->
-        <aside v-if="detail" class="ext-bases__detail">
-          <div class="ext-bases__side">
-            <ExtSlot size="6rem" :image="detail.icon" icon="armour" />
-            <span>
-              <strong class="ext-bases__title">{{ detail.label }}</strong>
-              <span
-                v-if="detail.label !== detail.base.name"
-                class="ext-bases__muted-cell"
-                >{{ detail.base.name }}</span
-              >
-              <span class="ext-bases__muted-cell">{{
-                t("reference.bases.detail_level", [
-                  detail.base.level,
-                  detail.requirements,
-                ])
-              }}</span>
-            </span>
-          </div>
-          <table class="ext-table">
-            <thead v-if="detail.versus">
-              <tr>
-                <th></th>
-                <th class="ext-table__num">
-                  {{ t("reference.bases.detail_this") }}
-                </th>
-                <th class="ext-table__num">
-                  {{ t("reference.bases.detail_yours") }}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="line in detail.lines" :key="line.stat">
-                <th scope="row">
-                  {{ t(`reference.bases.stat.${line.stat}`) }}
-                </th>
-                <td
-                  class="ext-table__num"
-                  :class="{
-                    'ext-bases__up': line.sign > 0,
-                    'ext-bases__down': line.sign < 0,
-                  }"
-                >
-                  {{ line.value }}
-                </td>
-                <td
-                  v-if="detail.versus"
-                  class="ext-table__num ext-bases__muted-cell"
-                >
-                  {{ line.yours }}
-                </td>
-              </tr>
-            </tbody>
-          </table>
-          <p v-for="(line, i) in detail.implicits" :key="i">{{ line.text }}</p>
-          <div class="ext-bases__detail-act">
-            <BuyButton
-              :item="detail.base.name"
-              kind="base"
-              :label="t('reference.bases.buy')"
-            />
-            <ExtButton
-              v-if="detail.hasMods"
-              small
-              icon="list"
-              :label="t('reference.bases.mods')"
-              :hint="t('reference.bases.mods_hint')"
-              @click="openMods(detail.base.name)"
-            />
-          </div>
-        </aside>
       </div>
     </template>
     <p v-else class="ext-bases__muted">{{ t("reference.loading") }}</p>
-  </div>
+
+    <template v-if="detail && rows.length" #aside>
+      <!-- A base escolhida, com a arte grande e a conta contra a sua. -->
+      <section class="ext-bases__detail">
+        <div class="ext-bases__side">
+          <ExtSlot size="6rem" :image="detail.icon" icon="armour" />
+          <span>
+            <strong class="ext-bases__title">{{ detail.label }}</strong>
+            <span
+              v-if="detail.label !== detail.base.name"
+              class="ext-bases__muted-cell"
+              >{{ detail.base.name }}</span
+            >
+            <span class="ext-bases__muted-cell">{{
+              t("reference.bases.detail_level", [
+                detail.base.level,
+                detail.requirements,
+              ])
+            }}</span>
+          </span>
+        </div>
+        <table class="ext-table">
+          <thead v-if="detail.versus">
+            <tr>
+              <th></th>
+              <th class="ext-table__num">
+                {{ t("reference.bases.detail_this") }}
+              </th>
+              <th class="ext-table__num">
+                {{ t("reference.bases.detail_yours") }}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="line in detail.lines" :key="line.stat">
+              <th scope="row">
+                {{ t(`reference.bases.stat.${line.stat}`) }}
+              </th>
+              <td
+                class="ext-table__num"
+                :class="{
+                  'ext-bases__up': line.sign > 0,
+                  'ext-bases__down': line.sign < 0,
+                }"
+              >
+                {{ line.value }}
+              </td>
+              <td
+                v-if="detail.versus"
+                class="ext-table__num ext-bases__muted-cell"
+              >
+                {{ line.yours }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p v-for="(line, i) in detail.implicits" :key="i">{{ line.text }}</p>
+        <div class="ext-bases__detail-act">
+          <BuyButton
+            :item="detail.base.name"
+            kind="base"
+            :label="t('reference.bases.buy')"
+          />
+          <ExtButton
+            v-if="detail.hasMods"
+            small
+            icon="list"
+            :label="t('reference.bases.mods')"
+            :hint="t('reference.bases.mods_hint')"
+            @click="openMods(detail.base.name)"
+          />
+        </div>
+      </section>
+    </template>
+  </ExtWidgetLayout>
 </template>
 
 <script lang="ts">
@@ -414,6 +420,7 @@ import {
   ExtSlot,
   ExtSwitch,
   ExtTabs,
+  ExtWidgetLayout,
 } from "../components";
 import BuyButton from "../trade/BuyButton.vue";
 import ItemClassPicker from "./ItemClassPicker.vue";
@@ -434,6 +441,7 @@ const PROFILE_STATS: Record<string, BaseStat> = {
 export default defineComponent({
   name: "ExtBasesPanel",
   components: {
+    ExtWidgetLayout,
     GameDataStale,
     ExtIcon,
     BuyButton,
@@ -980,7 +988,7 @@ export default defineComponent({
 
 <style scoped>
 .ext-bases {
-  container-type: inline-size;
+  --ext-aside: 20rem;
   padding: var(--ext-space-3);
   background: var(--ext-panel-surface);
   font-size: 0.875rem;
@@ -990,9 +998,7 @@ export default defineComponent({
   flex-wrap: wrap;
   align-items: center;
   gap: var(--ext-space-3) var(--ext-space-4);
-  margin: var(--ext-space-3) 0;
   padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-bronze);
   border-radius: var(--ext-radius);
   background: var(--ext-well);
 }
@@ -1043,6 +1049,9 @@ export default defineComponent({
 }
 .ext-bases__error {
   color: var(--ext-verdict-skip);
+}
+.ext-bases__controls > :deep(.ext-gsearch) {
+  flex: 1 1 20rem;
 }
 .ext-bases__controls {
   display: flex;
@@ -1123,17 +1132,10 @@ export default defineComponent({
 .ext-bases__muted-cell {
   color: var(--ext-muted);
 }
-.ext-bases__layout {
-  display: grid;
-  align-items: start;
-  gap: var(--ext-space-3);
-}
 .ext-bases__detail {
   display: none;
-  margin-top: var(--ext-space-2);
   gap: var(--ext-space-3);
   padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-bronze);
   border-radius: var(--ext-radius);
   background: var(--ext-well);
 }
@@ -1157,18 +1159,13 @@ export default defineComponent({
   display: none;
 }
 /* Com espaço, a ficha fica ao lado e acompanha a rolagem. */
-@container (min-width: 72rem) {
-  .ext-bases__layout {
-    grid-template-columns: minmax(0, 1fr) 20rem;
-  }
+@container widget-layout (min-width: 64rem) {
   /* Tabela com muitas colunas: o implícito fica só na ficha, senão ela passa por baixo dela. */
   .ext-bases__layout--many
     :is(.ext-bases__implicit, .ext-bases__implicit-head) {
     display: none;
   }
   .ext-bases__detail {
-    position: sticky;
-    top: calc(var(--ext-sticky-top) + var(--ext-space-2));
     display: grid;
   }
 }

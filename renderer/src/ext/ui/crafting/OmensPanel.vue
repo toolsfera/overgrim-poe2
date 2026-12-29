@@ -1,18 +1,16 @@
 <template>
-  <div class="ext-theme ext-omen">
-    <ExtBanner
-      art="omens"
-      :title="t('crafting.omens.name')"
-      :intro="t('crafting.omens.intro')"
-    />
-    <GameDataStale />
-    <GuideSearch
-      v-if="total"
-      v-model="query"
-      guide="omens"
-      :results="shown"
-      class="ext-omen__search"
-    />
+  <ExtWidgetLayout class="ext-theme ext-omen">
+    <template #header>
+      <ExtBanner
+        art="omens"
+        :title="t('crafting.omens.name')"
+        :intro="t('crafting.omens.intro')"
+      />
+      <GameDataStale />
+    </template>
+    <template v-if="total" #toolbar>
+      <GuideSearch v-model="query" guide="omens" :results="shown" />
+    </template>
 
     <p v-if="error" class="ext-omen__error">
       {{ t("crafting.omens.load_error", [error]) }}
@@ -122,7 +120,7 @@
     <p v-if="sections.length" class="ext-omen__muted ext-omen__foot">
       {{ t("crafting.omens.price_note") }} {{ t("crafting.omens.source") }}
     </p>
-  </div>
+  </ExtWidgetLayout>
 </template>
 
 <script lang="ts">
@@ -157,6 +155,7 @@ import {
   ExtButton,
   ExtEmptyState,
   ExtSortHeader,
+  ExtWidgetLayout,
 } from "../components";
 import { useSort } from "../composables/sort";
 
@@ -190,6 +189,7 @@ function ensureLoaded() {
 export default defineComponent({
   name: "ExtOmensPanel",
   components: {
+    ExtWidgetLayout,
     GameDataStale,
     ExtBanner,
     ExtButton,
@@ -311,9 +311,6 @@ export default defineComponent({
   margin: var(--ext-space-1) 0;
   color: var(--ext-muted);
   font-size: 0.8125rem;
-}
-.ext-omen__search {
-  margin-top: var(--ext-space-2);
 }
 .ext-omen__error {
   color: var(--ext-verdict-skip);

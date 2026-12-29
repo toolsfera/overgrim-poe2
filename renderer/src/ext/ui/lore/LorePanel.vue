@@ -1,19 +1,14 @@
 <template>
-  <div class="ext-theme ext-lore">
-    <ExtBanner
-      art="lore"
-      :title="t('lore.name')"
-      :intro="poe1 ? t('lore.poe1.hint') : limitHint"
-    />
+  <ExtWidgetLayout class="ext-theme ext-lore">
+    <template #header>
+      <ExtBanner
+        art="lore"
+        :title="t('lore.name')"
+        :intro="poe1 ? t('lore.poe1.hint') : limitHint"
+      />
+    </template>
 
-    <ExtNote v-if="error" tone="bad">
-      {{ t("reference.load_error", [error]) }}
-    </ExtNote>
-    <ExtNote
-      v-else-if="!lore || !campaign || !act"
-      :text="t('reference.loading')"
-    />
-    <template v-else>
+    <template v-if="!error && lore && campaign && act" #toolbar>
       <div class="ext-lore__bar">
         <ExtTabs
           :model-value="poe1 ? POE1 : act.act"
@@ -29,7 +24,16 @@
           :label="t('lore.depth.label')"
         />
       </div>
+    </template>
 
+    <ExtNote v-if="error" tone="bad">
+      {{ t("reference.load_error", [error]) }}
+    </ExtNote>
+    <ExtNote
+      v-else-if="!lore || !campaign || !act"
+      :text="t('reference.loading')"
+    />
+    <template v-else>
       <Poe1Overview v-if="poe1" :full="full" />
       <ExtEmptyState
         v-else-if="!act.open"
@@ -171,16 +175,16 @@
         </p>
       </template>
 
-      <ExtSwitch
-        v-if="!poe1"
-        v-model="state.spoilers"
-        class="ext-lore__spoilers"
-        >{{ t("lore.spoilers") }}</ExtSwitch
-      >
-      <ContextualAi topic="lore" :context="aiContext" class="ext-lore__ai" />
       <ExtNote class="ext-lore__credit" :text="t('lore.credit')" />
     </template>
-  </div>
+
+    <template v-if="!error && lore && campaign && act" #footer>
+      <ExtSwitch v-if="!poe1" v-model="state.spoilers">{{
+        t("lore.spoilers")
+      }}</ExtSwitch>
+      <ContextualAi topic="lore" :context="aiContext" />
+    </template>
+  </ExtWidgetLayout>
 </template>
 
 <script lang="ts">
@@ -233,6 +237,7 @@ import {
   ExtNote,
   ExtSwitch,
   ExtTabs,
+  ExtWidgetLayout,
 } from "../components";
 import { loreState as state } from "./lore-store";
 
@@ -243,6 +248,7 @@ const POE1 = 0;
 export default defineComponent({
   name: "ExtLorePanel",
   components: {
+    ExtWidgetLayout,
     ExtIcon,
     ContextualAi,
     ExtBadge,
@@ -519,13 +525,9 @@ export default defineComponent({
   flex-wrap: wrap;
   align-items: center;
   gap: var(--ext-space-2) var(--ext-space-4);
-  margin-top: var(--ext-space-3);
 }
 .ext-lore__depth {
   margin-left: auto;
-}
-.ext-lore__spoilers {
-  margin-top: var(--ext-space-4);
 }
 .ext-lore__closed {
   display: grid;
@@ -548,11 +550,11 @@ export default defineComponent({
   color: var(--ext-muted);
   font-style: italic;
 }
-.ext-lore > :deep(.ext-lore-text) {
+.ext-lore :deep(.ext-lore-text) {
   max-width: 66ch;
 }
 .ext-lore__act-title {
-  margin: var(--ext-space-3) 0 var(--ext-space-1);
+  margin: 0;
   color: var(--ext-gold);
   font: normal var(--ext-text-hero) var(--ext-font-display);
 }
@@ -663,9 +665,6 @@ export default defineComponent({
   margin: var(--ext-space-3) 0 0;
   color: var(--ext-muted);
   font-size: 0.8125rem;
-}
-.ext-lore__ai {
-  margin-top: var(--ext-space-2);
 }
 .ext-lore__credit {
   margin-top: var(--ext-space-3);

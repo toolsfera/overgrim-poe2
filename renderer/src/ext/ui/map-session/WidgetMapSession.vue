@@ -1,14 +1,10 @@
 <template>
   <Widget :config="config" move-handles="corners">
     <ExtFrame>
-      <section class="ext-theme map-session">
-        <header
-          class="ext-banner map-session__head"
-          style="--ext-banner: var(--ext-banner-map-session)"
-        >
-          <h2>{{ t("map_session.name") }}</h2>
-          <template v-if="session">
-            <span class="map-session__status">
+      <ExtWidgetLayout class="ext-theme map-session">
+        <template #header>
+          <ExtBanner art="map-session" :title="t('map_session.name')">
+            <span v-if="session" class="map-session__status">
               <span
                 class="map-session__dot"
                 :data-recording="!!session.segment"
@@ -18,71 +14,22 @@
                 t(session.segment ? "map_session.active" : "map_session.paused")
               }}
             </span>
-            <span class="map-session__tools">
-              <ExtButton
-                v-if="session.segment"
-                small
-                icon-only
-                variant="ghost"
-                icon="pause"
-                :label="t('map_session.pause')"
-                @click="pauseMapSession"
-              />
-              <ExtButton
-                v-else
-                small
-                icon-only
-                variant="ghost"
-                icon="play"
-                :label="t('map_session.resume')"
-                @click="resumeMapSession"
-              />
-              <ExtButton
-                small
-                icon-only
-                variant="ghost"
-                icon="flag"
-                :label="t('map_session.finish')"
-                @click="finishMapSession"
-              />
-            </span>
-          </template>
-        </header>
+          </ExtBanner>
+        </template>
 
         <div v-if="!logOn" class="map-session__notice">
           <p>{{ t("map_session.log_off") }}</p>
           <ExtButton @click="enableLog" :label="t('map_session.enable_log')" />
         </div>
 
-        <form
+        <ExtEmptyState
           v-if="!session"
           class="map-session__empty"
-          @submit.prevent="start"
-        >
-          <ExtEmptyState
-            scene="session"
-            compact
-            :headline="t('empty_state.map_session_headline')"
-            :title="t('map_session.empty')"
-          >
-            <ExtField
-              class="map-session__currency"
-              :label="t('map_session.currency')"
-            >
-              <ExtSelect v-model="currency">
-                <option value="exalted">{{ t("map_session.exalted") }}</option>
-                <option value="divine">{{ t("map_session.divine") }}</option>
-              </ExtSelect>
-            </ExtField>
-            <ExtButton
-              class="map-session__start"
-              type="submit"
-              variant="cta"
-              icon="play"
-              :label="t('map_session.start')"
-            />
-          </ExtEmptyState>
-        </form>
+          scene="session"
+          compact
+          :headline="t('empty_state.map_session_headline')"
+          :title="t('map_session.empty')"
+        />
 
         <template v-else-if="totals">
           <div class="map-session__hero">
@@ -338,7 +285,54 @@
           :history="mapSessions.history"
         />
         <SessionIntro v-else-if="!session" />
-      </section>
+
+        <!-- Só controles, na mesma linha com e sem sessão. -->
+        <template #footer>
+          <template v-if="session">
+            <span class="map-session__status">{{
+              t(`map_session.${session.currency}`)
+            }}</span>
+            <span class="map-session__tools">
+              <ExtButton
+                :variant="session.segment ? 'default' : 'primary'"
+                :icon="session.segment ? 'pause' : 'play'"
+                :label="
+                  t(
+                    session.segment
+                      ? 'map_session.pause'
+                      : 'map_session.resume',
+                  )
+                "
+                @click="
+                  session.segment ? pauseMapSession() : resumeMapSession()
+                "
+              />
+              <ExtButton
+                icon="flag"
+                :label="t('map_session.finish')"
+                @click="finishMapSession"
+              />
+            </span>
+          </template>
+          <template v-else>
+            <ExtSelect
+              v-model="currency"
+              :title="t('map_session.currency')"
+              :aria-label="t('map_session.currency')"
+            >
+              <option value="exalted">{{ t("map_session.exalted") }}</option>
+              <option value="divine">{{ t("map_session.divine") }}</option>
+            </ExtSelect>
+            <ExtButton
+              class="map-session__tools"
+              variant="cta"
+              icon="play"
+              :label="t('map_session.start')"
+              @click="start"
+            />
+          </template>
+        </template>
+      </ExtWidgetLayout>
     </ExtFrame>
   </Widget>
 </template>
@@ -388,14 +382,15 @@ import {
   startMapSession,
 } from "./map-session-store";
 import {
+  ExtBanner,
   ExtButton,
   ExtEmptyState,
-  ExtField,
   ExtFold,
   ExtFrame,
   ExtIcon,
   ExtInput,
   ExtSelect,
+  ExtWidgetLayout,
 } from "../components";
 
 const props = defineProps<{ config: WidgetConfig & { anchor: Anchor } }>();
@@ -506,8 +501,6 @@ function addValue(field: "loot" | "cost") {
 
 <style scoped>
 .map-session {
-  display: grid;
-  gap: var(--ext-space-3);
   width: min(29rem, 92vw);
   max-height: 82vh;
   overflow-y: auto;
@@ -515,17 +508,6 @@ function addValue(field: "loot" | "cost") {
   background: var(--ext-panel-surface);
   border: var(--ext-frame);
 }
-/* A sobra de altura da aba vai para o último bloco. */
-.ext-docked .map-session {
-  display: flex;
-  flex-direction: column;
-}
-.map-session h2 {
-  color: var(--ext-gold);
-  margin-right: auto;
-  font: normal var(--ext-text-title) var(--ext-font-display);
-}
-.map-session__head,
 .map-session__status,
 .map-session__tools,
 .map-session__actions,
@@ -542,10 +524,8 @@ function addValue(field: "loot" | "cost") {
 .map-session__status {
   color: var(--ext-muted);
 }
-.map-session__head {
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: space-between;
+.map-session__tools {
+  margin-inline-start: auto;
 }
 .map-session__dot {
   width: 0.5rem;
@@ -560,60 +540,8 @@ function addValue(field: "loot" | "cost") {
 .map-session small,
 .map-session dt,
 .map-session__label,
-.map-session__idle,
-.map-session__empty p {
+.map-session__idle {
   color: var(--ext-muted);
-}
-.map-session__empty {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  gap: var(--ext-space-3);
-  padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-bronze);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
-}
-/* No painel sobra lugar: a caixa de começar mostra a pintura da aba inteira. */
-.ext-docked .map-session__empty {
-  align-content: end;
-  min-height: 17rem;
-  background:
-    linear-gradient(
-      to right,
-      var(--ext-well) 30%,
-      color-mix(in srgb, var(--ext-well) 25%, transparent)
-    ),
-    var(--ext-banner-map-session) right 30% / auto 135% no-repeat,
-    var(--ext-well);
-}
-.ext-docked .map-session__empty p {
-  flex-basis: 100%;
-  font-size: 1.25rem;
-  color: var(--ext-ink);
-}
-.ext-docked .map-session__empty img {
-  display: none;
-}
-.map-session__empty img {
-  align-self: center;
-  width: 4.5rem;
-  height: 4.5rem;
-  object-fit: contain;
-}
-.map-session__empty p {
-  flex: 1 1 14rem;
-  align-self: center;
-  margin: 0;
-  font-size: 1rem;
-}
-.map-session__currency {
-  flex: 1 1 12rem;
-  max-width: 20rem;
-}
-.map-session__start {
-  padding: var(--ext-space-2) var(--ext-space-3);
-  font-size: 1.1rem;
 }
 .map-session .ext-icon {
   margin-right: var(--ext-space-1);

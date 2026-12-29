@@ -838,7 +838,7 @@ function openWorkshop() {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@container (min-width: 52rem) {
+@container (min-width: 44rem) {
   .ext-piece-view__options {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

@@ -235,6 +235,26 @@
     :scope .ext-gear .ext-gear__list {
       grid-template-columns: 1fr;
     }
+    /* Numa coluna só, dez cartões empurram a ficha: cada peça vira uma linha. */
+    :scope .ext-gear .ext-gear__pick {
+      display: flex;
+      gap: var(--ext-space-2);
+      padding: 2px var(--ext-space-2);
+      text-align: start;
+    }
+    :scope .ext-gear__pick .ext-slot {
+      --ext-slot-size: 2rem !important;
+    }
+    :scope .ext-gear .ext-gear__names {
+      align-self: center;
+      padding: 0;
+    }
+    :scope .ext-gear .ext-gear__state {
+      padding: 0;
+    }
+    :scope .ext-gear .ext-gear__mods {
+      display: none;
+    }
   }
 }
 @container (min-width: 1080px) {

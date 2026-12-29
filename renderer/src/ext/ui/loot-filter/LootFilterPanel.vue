@@ -1,6 +1,8 @@
 <template>
   <ToolPanel :title="t('loot_filter.title')" banner="loot-filter">
-    <ExtTabs v-model="active" nav :tabs="tabItems" />
+    <template #toolbar>
+      <ExtTabs v-model="active" nav :tabs="tabItems" />
+    </template>
     <p v-if="loading" class="lf-muted" role="status">
       {{ t("loot_filter.loading") }}
     </p>
@@ -12,10 +14,20 @@
         }}</ExtButton
       >
     </div>
-    <template v-else-if="sourceDoc">
-      <component :is="current" />
-      <!-- Meu filtro tem o próprio botão de salvar; Testar não muda nada. -->
-      <HighlightSaveBar v-if="active !== 'home' && active !== 'simulate'" />
+    <component :is="current" v-else-if="sourceDoc" />
+
+    <!-- Meu filtro tem o próprio botão de salvar; Testar não muda nada. -->
+    <template
+      v-if="
+        sourceDoc &&
+        !loading &&
+        !loadError &&
+        active !== 'home' &&
+        active !== 'simulate'
+      "
+      #footer
+    >
+      <HighlightSaveBar />
     </template>
   </ToolPanel>
 </template>

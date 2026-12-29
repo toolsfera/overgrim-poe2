@@ -1,16 +1,15 @@
 <template>
-  <div class="ext-theme ext-gems">
-    <ExtBanner
-      art="gems"
-      :title="t('reference.gems.name')"
-      :intro="t('reference.gems.intro')"
-    />
-    <GameDataStale />
+  <ExtWidgetLayout class="ext-theme ext-gems">
+    <template #header>
+      <ExtBanner
+        art="gems"
+        :title="t('reference.gems.name')"
+        :intro="t('reference.gems.intro')"
+      />
+      <GameDataStale />
+    </template>
 
-    <p v-if="error" class="ext-gems__error">
-      {{ t("reference.load_error", [error]) }}
-    </p>
-    <template v-else-if="all.length">
+    <template v-if="all.length && !error" #toolbar>
       <div class="ext-gems__controls">
         <ExtTabs
           :model-value="skillFilter ? 'support' : state.kind"
@@ -23,6 +22,7 @@
           :tabs="attributeTabs"
           :label="t('reference.gems.attribute')"
         />
+        <GuideSearch v-model="query" guide="gems" :results="rows.length" />
       </div>
 
       <p v-if="skillFilter" class="ext-gems__for">
@@ -37,9 +37,12 @@
           {{ t("reference.gems.clear_supports_for") }}
         </button>
       </p>
+    </template>
 
-      <GuideSearch v-model="query" guide="gems" :results="rows.length" />
-
+    <p v-if="error" class="ext-gems__error">
+      {{ t("reference.load_error", [error]) }}
+    </p>
+    <template v-else-if="all.length">
       <ExtEmptyState
         v-if="!rows.length"
         scene="gems"
@@ -160,7 +163,7 @@
       />
     </template>
     <p v-else class="ext-gems__muted">{{ t("reference.loading") }}</p>
-  </div>
+  </ExtWidgetLayout>
 </template>
 
 <script lang="ts">
@@ -202,6 +205,7 @@ import {
   ExtButton,
   ExtEmptyState,
   ExtSortHeader,
+  ExtWidgetLayout,
 } from "../components";
 import { useSort } from "../composables/sort";
 
@@ -218,6 +222,7 @@ const ATTRIBUTE_COLOR: Record<GemAttribute, string> = {
 export default defineComponent({
   name: "ExtGemsPanel",
   components: {
+    ExtWidgetLayout,
     GameDataStale,
     ExtTabs,
     PriceCell,
@@ -384,14 +389,16 @@ export default defineComponent({
   display: flex;
   align-items: baseline;
   gap: var(--ext-space-2);
-  margin: var(--ext-space-2) 0 0;
+  margin: 0;
   color: var(--ext-gold);
+}
+.ext-gems__controls > :deep(.ext-gsearch) {
+  flex: 1 1 20rem;
 }
 .ext-gems__controls {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--ext-space-4);
-  margin: var(--ext-space-2) 0;
+  gap: var(--ext-space-2) var(--ext-space-4);
 }
 .ext-gems__label {
   color: var(--gem-color, var(--ext-ink));

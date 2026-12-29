@@ -1,21 +1,14 @@
 <template>
-  <div class="ext-theme ext-ur">
-    <ExtBanner
-      art="unique-ranking"
-      :title="t('uniques.name')"
-      :intro="t('uniques.intro')"
-    />
+  <ExtWidgetLayout class="ext-theme ext-ur">
+    <template #header>
+      <ExtBanner
+        art="unique-ranking"
+        :title="t('uniques.name')"
+        :intro="t('uniques.intro')"
+      />
+    </template>
 
-    <p v-if="error" class="ext-ur__error">
-      {{ t("uniques.load_error", [error]) }}
-    </p>
-    <p v-else-if="slow" class="ext-ur__muted">{{ t("uniques.loading") }}</p>
-
-    <template v-if="ranking && snapshot">
-      <p v-if="!usesLive && otherLeague" class="ext-ur__warn">
-        {{ t("uniques.other_league", { league: snapshot.league }) }}
-      </p>
-
+    <template v-if="ranking && snapshot" #toolbar>
       <div class="ext-ur__filters">
         <ExtTabs v-model="view" nav :tabs="viewTabs" />
         <GuideSearch
@@ -47,11 +40,23 @@
           </button>
         </div>
       </div>
+    </template>
+
+    <p v-if="error" class="ext-ur__error">
+      {{ t("uniques.load_error", [error]) }}
+    </p>
+    <p v-else-if="slow" class="ext-ur__muted">{{ t("uniques.loading") }}</p>
+
+    <template v-if="ranking && snapshot">
+      <p v-if="!usesLive && otherLeague" class="ext-ur__warn">
+        {{ t("uniques.other_league", { league: snapshot.league }) }}
+      </p>
+
       <p v-if="view === 'build'" class="ext-ur__muted">
         {{ t("uniques.view_hint.build") }}
       </p>
 
-      <div v-if="rows.length" class="ext-ur__layout">
+      <template v-if="rows.length">
         <table class="ext-table ext-ur__table">
           <thead>
             <tr>
@@ -148,10 +153,7 @@
             </template>
           </tbody>
         </table>
-        <aside v-if="shown" class="ext-ur__detail">
-          <UniqueDetail :key="shown.name" :row="shown" />
-        </aside>
-      </div>
+      </template>
       <ExtEmptyState
         v-else
         scene="uniques"
@@ -193,7 +195,11 @@
         <p class="ext-ur__unpriced-list">{{ unpriced.join(", ") }}</p>
       </ExtFold>
     </template>
-  </div>
+
+    <template v-if="shown && rows.length" #aside>
+      <UniqueDetail :key="shown.name" :row="shown" class="ext-ur__detail" />
+    </template>
+  </ExtWidgetLayout>
 </template>
 
 <script lang="ts">
@@ -238,6 +244,7 @@ import {
   ExtSlot,
   ExtSortHeader,
   ExtTabs,
+  ExtWidgetLayout,
 } from "../components";
 import { useSort } from "../composables/sort";
 
@@ -291,6 +298,7 @@ function fold(text: string): string {
 export default defineComponent({
   name: "ExtUniqueRankingPanel",
   components: {
+    ExtWidgetLayout,
     ExtFold,
     ExtIcon,
     ExtBadge,
@@ -608,7 +616,7 @@ export default defineComponent({
 .ext-ur {
   padding: var(--ext-space-3);
   background: var(--ext-panel-surface);
-  container-type: inline-size;
+  --ext-aside: 22rem;
 }
 .ext-ur__muted {
   margin: var(--ext-space-2) 0;
@@ -629,7 +637,6 @@ export default defineComponent({
   flex-wrap: wrap;
   align-items: center;
   gap: var(--ext-space-2) var(--ext-space-4);
-  margin: var(--ext-space-2) 0;
 }
 .ext-ur__filters :deep(.ext-gsearch) {
   flex: 1 1 14rem;
@@ -646,12 +653,7 @@ export default defineComponent({
   font-size: var(--ext-control-sm-text);
   font-variant-numeric: tabular-nums;
 }
-.ext-ur__layout {
-  display: grid;
-  align-items: start;
-  gap: var(--ext-space-4);
-}
-.ext-ur__detail {
+.ext-ur .ext-ur__detail {
   display: none;
 }
 .ext-ur__table th:first-child {
@@ -724,14 +726,9 @@ export default defineComponent({
   line-height: 1.5;
 }
 /* Com espaço, a ficha fica ao lado e acompanha a rolagem; a lista não pula ao clicar. */
-@container (min-width: 52rem) {
-  .ext-ur__layout {
-    grid-template-columns: minmax(0, 1fr) 24rem;
-  }
-  .ext-ur__detail {
-    position: sticky;
-    top: calc(var(--ext-sticky-top) + var(--ext-space-2));
-    display: block;
+@container widget-layout (min-width: 64rem) {
+  .ext-ur .ext-ur__detail {
+    display: grid;
   }
   .ext-ur__inline {
     display: none;

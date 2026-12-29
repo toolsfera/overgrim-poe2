@@ -1,42 +1,36 @@
 <template>
-  <div class="ext-theme ext-ess">
-    <ExtBanner
-      art="essences"
-      :title="t('crafting.essences.name')"
-      :intro="t('crafting.essences.intro')"
-    />
-    <GameDataStale />
-    <GuideSearch
-      v-if="allRows.length"
-      v-model="query"
-      guide="essences"
-      :results="rows.length"
-      class="ext-ess__search"
-    />
-    <button
-      v-if="prioritySlot"
-      type="button"
-      class="ext-chip ext-ess__prio"
-      :aria-pressed="slot === prioritySlot.essenceSlot"
-      @click="
-        slot = slot === prioritySlot.essenceSlot ? '' : prioritySlot.essenceSlot
-      "
-    >
-      {{
-        t(
-          slot === prioritySlot.essenceSlot
-            ? "essences_priority.all_slots"
-            : "essences_priority.filter_slot",
-          [t(`build_checker.slot.${prioritySlot.gearSlot}`)],
-        )
-      }}
-    </button>
-    <SlotFilter
-      v-if="allRows.length"
-      v-model="slot"
-      :groups="slotGroups"
-      class="ext-ess__slots"
-    />
+  <ExtWidgetLayout class="ext-theme ext-ess">
+    <template #header>
+      <ExtBanner
+        art="essences"
+        :title="t('crafting.essences.name')"
+        :intro="t('crafting.essences.intro')"
+      />
+      <GameDataStale />
+    </template>
+    <template v-if="allRows.length" #toolbar>
+      <GuideSearch v-model="query" guide="essences" :results="rows.length" />
+      <button
+        v-if="prioritySlot"
+        type="button"
+        class="ext-chip ext-ess__prio"
+        :aria-pressed="slot === prioritySlot.essenceSlot"
+        @click="
+          slot =
+            slot === prioritySlot.essenceSlot ? '' : prioritySlot.essenceSlot
+        "
+      >
+        {{
+          t(
+            slot === prioritySlot.essenceSlot
+              ? "essences_priority.all_slots"
+              : "essences_priority.filter_slot",
+            [t(`build_checker.slot.${prioritySlot.gearSlot}`)],
+          )
+        }}
+      </button>
+      <SlotFilter v-model="slot" :groups="slotGroups" />
+    </template>
 
     <ExtEmptyState
       v-if="allRows.length && !rows.length"
@@ -159,7 +153,7 @@
     <p v-if="allRows.length" class="ext-ess__muted ext-ess__foot">
       {{ t("crafting.essences.how") }} {{ t("crafting.essences.source") }}
     </p>
-  </div>
+  </ExtWidgetLayout>
 </template>
 
 <script lang="ts">
@@ -194,7 +188,12 @@ import GameDataStale from "../game-data/GameDataStale.vue";
 import PriceCell from "../trade/PriceCell.vue";
 import GuideSearch from "./GuideSearch.vue";
 import SlotFilter from "./SlotFilter.vue";
-import { ExtBanner, ExtButton, ExtEmptyState } from "../components";
+import {
+  ExtBanner,
+  ExtButton,
+  ExtEmptyState,
+  ExtWidgetLayout,
+} from "../components";
 
 /** Os dados das essências são fixos: carregam uma vez para todas as janelas. */
 const essences = ref<Essence[]>([]);
@@ -224,6 +223,7 @@ function ensureLoaded() {
 export default defineComponent({
   name: "ExtEssencesPanel",
   components: {
+    ExtWidgetLayout,
     GameDataStale,
     ExtBanner,
     ExtButton,
@@ -388,11 +388,8 @@ export default defineComponent({
   font-size: 0.8125rem;
   font-weight: normal;
 }
-.ext-ess__search {
-  margin-top: var(--ext-space-2);
-}
 .ext-ess__prio {
-  margin-top: var(--ext-space-2);
+  justify-self: start;
   height: var(--ext-control);
   padding: 0 var(--ext-control-sm-pad);
   font-size: var(--ext-control-sm-text);

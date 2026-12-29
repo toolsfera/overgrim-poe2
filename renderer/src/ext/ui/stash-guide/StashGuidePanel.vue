@@ -1,5 +1,13 @@
 <template>
   <ToolPanel :title="t('stash_guide.title')" banner="game-search">
+    <template v-if="data && !error" #toolbar>
+      <ExtTabs
+        v-model="state.tab"
+        nav
+        :tabs="tabs"
+        :label="t('stash_guide.title')"
+      />
+    </template>
     <template v-if="openWidget" #actions>
       <ExtButton
         icon="filter"
@@ -13,12 +21,6 @@
       :text="t('reference.load_error', [error])"
     />
     <template v-else-if="data">
-      <ExtTabs
-        v-model="state.tab"
-        nav
-        :tabs="tabs"
-        :label="t('stash_guide.title')"
-      />
       <StashBuy v-if="state.tab === 'buy'" :data="data" />
       <StashLayouts v-else-if="state.tab === 'layouts'" :data="data" />
       <section v-else class="ext-stashg-affinity">

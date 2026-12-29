@@ -35,6 +35,16 @@ const OWN_PICKS = [
   "./uniques/UniqueRankingPanel.vue",
 ];
 
+/** Janelas do painel com estrutura própria. */
+const OWN_LAYOUT = [
+  // Campanha ao vivo e Antes e depois: um cartão pequeno, só com o conteúdo.
+  "./reference/WidgetCampaignNow.vue",
+  "./craft-log/WidgetCraftLog.vue",
+  // Fixos sobre o jogo.
+  "./build-checker/WidgetGemSteps.vue",
+  "./leveling/WidgetXpTracker.vue",
+];
+
 const offenders = (test: (code: string) => boolean, allowed: string[] = []) =>
   Object.keys(files).filter((f) => !allowed.includes(f) && test(files[f]));
 
@@ -202,5 +212,33 @@ describe("padrão visual", () => {
 
   it("não usa <hr> para separar contextos", () => {
     expect(offenders((code) => /<hr\b/i.test(code))).toEqual([]);
+  });
+
+  it("janela do painel usa ExtWidgetLayout", () => {
+    // A própria janela, ou o painel que ela mostra.
+    const usesLayout = (path: string) => {
+      const code = files[path];
+      if (/<(?:ExtWidgetLayout|ToolPanel)\b/.test(code)) return true;
+      const folder = path.slice(0, path.lastIndexOf("/") + 1);
+      return [...code.matchAll(/from "\.\/(\w+\.vue)"/g)].some(([, name]) =>
+        /<(?:ExtWidgetLayout|ToolPanel)\b/.test(files[folder + name] ?? ""),
+      );
+    };
+    const windows = Object.keys(files).filter(
+      (path) =>
+        /\/Widget\w+\.vue$/.test(path) &&
+        /ExtFrame|createToolWidget/.test(files[path]) &&
+        !OWN_LAYOUT.includes(path),
+    );
+    expect(windows.length).toBeGreaterThan(15);
+    expect(windows.filter((path) => !usesLayout(path))).toEqual([]);
+  });
+
+  it("um botão de destaque por tela", () => {
+    // Alternativas que nunca aparecem juntas contam uma vez cada; por isso a lista curta.
+    const TWO_STEPS = ["./feedback/FeedbackDialog.vue"];
+    const many = (code: string) =>
+      [...code.matchAll(/variant="cta"/g)].length > 1;
+    expect(offenders(many, TWO_STEPS)).toEqual([]);
   });
 });

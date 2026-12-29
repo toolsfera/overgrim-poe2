@@ -1,5 +1,5 @@
 <template>
-  <footer class="lf-savebar" role="status">
+  <div class="lf-savebar" role="status">
     <span>{{ message }}</span>
     <ExtButton
       v-if="!autoSave"
@@ -15,7 +15,7 @@
         )
       "
     />
-  </footer>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -41,15 +41,8 @@ const message = computed(() => {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  flex: 1;
   gap: var(--ext-space-2) var(--ext-space-3);
-  position: sticky;
-  bottom: 0;
-  z-index: 2;
-  padding: var(--ext-pad-row);
-  border: 1px solid var(--ext-bronze);
-  border-radius: var(--ext-radius);
-  background: var(--ext-panel-raised);
-  box-shadow: 0 -0.5rem 1rem rgb(0 0 0 / 0.35);
   color: var(--ext-muted);
   font-size: 0.9em;
 }

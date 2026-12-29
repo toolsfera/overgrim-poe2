@@ -134,7 +134,7 @@ export default defineComponent({
   margin-top: var(--ext-space-3);
   padding: var(--ext-pad-row);
   background: var(--ext-panel-raised);
-  border: 1px solid var(--ext-bronze);
+  border: 1px solid var(--ext-line);
   border-radius: var(--ext-radius);
   box-shadow: 0 -0.5rem 1rem rgb(0 0 0 / 0.35);
 }

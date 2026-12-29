@@ -126,7 +126,7 @@ const matches = computed(() =>
   gap: var(--ext-space-3);
   align-content: start;
   padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-bronze);
+  border: 1px solid var(--ext-line);
   border-radius: var(--ext-radius);
   background: var(--ext-well);
 }

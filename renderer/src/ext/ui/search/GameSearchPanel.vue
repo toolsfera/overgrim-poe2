@@ -1,10 +1,21 @@
 <template>
-  <div class="ext-theme ext-gs">
-    <ExtBanner
-      art="game-search"
-      :title="t('game_search.name')"
-      :intro="t('game_search.intro')"
-    />
+  <ExtWidgetLayout class="ext-theme ext-gs">
+    <template #header>
+      <ExtBanner
+        art="game-search"
+        :title="t('game_search.name')"
+        :intro="t('game_search.intro')"
+      />
+    </template>
+
+    <template v-if="blocks" #toolbar>
+      <ExtTabs
+        v-model="tab"
+        nav
+        :tabs="sections"
+        :label="t('game_search.name')"
+      />
+    </template>
 
     <ExtNote v-if="error" tone="bad">
       {{ t("game_search.load_error", [error]) }}
@@ -12,14 +23,6 @@
     <ExtNote v-else-if="!blocks" :text="t('game_search.loading')" />
 
     <template v-if="blocks">
-      <ExtTabs
-        v-model="tab"
-        nav
-        class="ext-gs__tabs"
-        :tabs="sections"
-        :label="t('game_search.name')"
-      />
-
       <section v-if="tab === 'saved'" class="ext-gs__block">
         <SavedGameSearches
           :saved="gameSearch.saved"
@@ -191,7 +194,7 @@
         :text="t('game_search.language_note')"
       />
     </template>
-  </div>
+  </ExtWidgetLayout>
 </template>
 
 <script lang="ts">
@@ -243,6 +246,7 @@ import {
   ExtInput,
   ExtNote,
   ExtTabs,
+  ExtWidgetLayout,
 } from "../components";
 
 type Corrupted = "any" | "yes" | "no";
@@ -256,6 +260,7 @@ type Section = "saved" | "waystone" | "vendor" | "builder" | "tester";
 export default defineComponent({
   name: "ExtGameSearchPanel",
   components: {
+    ExtWidgetLayout,
     ExtFold,
     ExtBadge,
     ExtBanner,
@@ -603,12 +608,6 @@ export default defineComponent({
   background: var(--ext-panel-surface);
   color: var(--ext-ink);
   font-size: 0.875rem;
-}
-.ext-gs__tabs {
-  margin-top: var(--ext-space-3);
-}
-.ext-gs__block {
-  margin-top: var(--ext-space-3);
 }
 .ext-gs__box {
   padding: var(--ext-pad-box);

@@ -82,3 +82,11 @@
 .ext-theme .ext-banner:has(> .ext-banner__actions)::before {
   opacity: 0.35;
 }
+/* Janela estreita: as ações descem para baixo do título. */
+@container widget-layout (max-width: 40rem) {
+  .ext-theme .ext-banner > .ext-banner__actions {
+    position: static;
+    flex-basis: 100%;
+    margin-top: var(--ext-space-1);
+  }
+}

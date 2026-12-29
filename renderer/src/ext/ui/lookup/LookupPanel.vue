@@ -1,29 +1,35 @@
 <template>
-  <div class="ext-theme ext-look" @keydown="onKey">
-    <ExtBanner
-      art="lookup"
-      :title="t('lookup.name')"
-      :intro="t('lookup.intro')"
-    >
-      <template #aside>
-        <ExtHotkeyLink :hotkey="hotkey" widget-type="ext-lookup" />
-      </template>
-    </ExtBanner>
+  <ExtWidgetLayout class="ext-theme ext-look" @keydown="onKey">
+    <template #header>
+      <ExtBanner
+        art="lookup"
+        :title="t('lookup.name')"
+        :intro="t('lookup.intro')"
+      >
+        <template #aside>
+          <ExtHotkeyLink :hotkey="hotkey" widget-type="ext-lookup" />
+        </template>
+      </ExtBanner>
+    </template>
 
-    <ExtInput
-      ref="input"
-      v-model="state.query"
-      class="ext-look__input"
-      type="search"
-      :placeholder="t('lookup.placeholder')"
-      :aria-label="t('lookup.placeholder')"
-      role="combobox"
-      aria-autocomplete="list"
-      :aria-expanded="results.length > 0"
-      aria-controls="ext-look-results"
-      :aria-activedescendant="results.length ? `ext-look-${active}` : undefined"
-      autocomplete="off"
-    />
+    <template #toolbar>
+      <ExtInput
+        ref="input"
+        v-model="state.query"
+        class="ext-look__input"
+        type="search"
+        :placeholder="t('lookup.placeholder')"
+        :aria-label="t('lookup.placeholder')"
+        role="combobox"
+        aria-autocomplete="list"
+        :aria-expanded="results.length > 0"
+        aria-controls="ext-look-results"
+        :aria-activedescendant="
+          results.length ? `ext-look-${active}` : undefined
+        "
+        autocomplete="off"
+      />
+    </template>
 
     <p v-if="!ready" class="ext-look__muted">{{ t("reference.loading") }}</p>
 
@@ -178,7 +184,7 @@
         </li>
       </ul>
     </template>
-  </div>
+  </ExtWidgetLayout>
 </template>
 
 <script lang="ts">
@@ -222,6 +228,7 @@ import {
   ExtEmptyState,
   ExtSlot,
   ExtTabs,
+  ExtWidgetLayout,
 } from "../components";
 
 const EXAMPLES = ["mod", "gem", "area", "effect"] as const;
@@ -253,6 +260,7 @@ const PRICE_NS: Partial<Record<LookupKind, "ITEM" | "GEM" | "UNIQUE">> = {
 export default defineComponent({
   name: "ExtLookupPanel",
   components: {
+    ExtWidgetLayout,
     ExtIcon,
     BuyButton,
     ExtBanner,
@@ -424,7 +432,6 @@ export default defineComponent({
 }
 .ext-look__input {
   width: 100%;
-  margin: var(--ext-space-3) 0;
   font-size: 1.125rem;
 }
 .ext-look__start {
@@ -475,9 +482,9 @@ export default defineComponent({
   text-align: start;
 }
 /* Na aba, os guias crescem até o fim dela e mostram a pintura de cada um. */
-.ext-docked .ext-look {
-  display: flex;
-  flex-direction: column;
+.ext-docked .ext-look :deep(.ext-widget-layout__body),
+.ext-docked .ext-look :deep(.ext-widget-layout__main) {
+  align-content: stretch;
 }
 .ext-docked .ext-look__start {
   flex: 1;

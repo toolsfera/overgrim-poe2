@@ -6,6 +6,21 @@
   "changes": [
     {
       "type": "changed",
+      "pt": "Janelas com leitura mais clara: cada coisa no seu lugar, um só botão em destaque e o rodapé sempre à vista.",
+      "en": "Clearer windows: a place for everything, a single highlighted button and a footer that stays in view."
+    },
+    {
+      "type": "changed",
+      "pt": "Trocas de gemas mostram primeiro a gema que entra, igual no Verificador, na lista fixa, no Modo Corte e no Ctrl+D.",
+      "en": "Gem swaps show the gem to put in first, the same way in the Build Checker, pinned list, Cut mode and Ctrl+D."
+    },
+    {
+      "type": "fixed",
+      "pt": "Ctrl+D diz a resposta uma vez só, não corta mais a coluna da build e mostra os números dos filtros inteiros.",
+      "en": "Ctrl+D gives the verdict once, no longer clips the build column and shows full filter numbers."
+    },
+    {
+      "type": "changed",
       "pt": "Verificador de build com gemas em colunas, fontes dos mods ao passar o mouse e opção de tentar de novo se o PoB travar.",
       "en": "Build Checker has responsive gem columns, mod sources on hover, and a retry when the PoB engine stalls."
     },
@@ -41,13 +56,8 @@
     },
     {
       "type": "added",
-      "pt": "História expandida: 33 novos personagens e chefes nos Atos 2 a 6, retratos conferidos e resumo rápido dos lugares.",
-      "en": "Lore expanded: 33 new characters and bosses across Acts 2-6, verified portraits and quick summaries for places."
-    },
-    {
-      "type": "fixed",
-      "pt": "História organizada em faixas horizontais de largura inteira, com título e descrição empilhados nos lugares.",
-      "en": "Lore arranged in full-width horizontal rows, with stacked title and description on place cards."
+      "pt": "História expandida: 33 novos personagens e chefes nos Atos 2 a 6, resumo rápido dos lugares e cartões em faixas largas.",
+      "en": "Lore expanded: 33 new characters and bosses across Acts 2-6, quick place summaries and full-width card rows."
     },
     {
       "type": "fixed",

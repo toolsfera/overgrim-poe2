@@ -1,49 +1,83 @@
 <template>
   <Widget :config="config" move-handles="corners">
     <ExtFrame>
-      <section class="ext-theme ext-upgrade">
-        <ExtBanner
-          art="upgrade"
-          :title="t('upgrade.name')"
-          :intro="t('upgrade.workshop.intro')"
-        />
+      <ExtWidgetLayout class="ext-theme ext-upgrade">
+        <template #header>
+          <ExtBanner
+            art="upgrade"
+            :title="t('upgrade.name')"
+            :intro="t('upgrade.workshop.intro')"
+          />
+        </template>
 
-        <!-- O que a pessoa veste já está aqui; do jogo, qualquer peça entra pelo Ctrl+D. -->
-        <span v-if="worn.length" class="ext-upgrade__muted">{{
-          t("item_picker.worn")
-        }}</span>
-        <div v-if="worn.length" class="ext-pieces">
-          <button
-            v-for="piece in worn"
-            :key="piece.slot"
-            type="button"
-            class="ext-upgrade__pick ext-piece"
-            :aria-pressed="piece.candidate?.id === selected?.id"
-            :title="pieceHint(piece)"
-            :disabled="!piece.candidate"
-            @click="piece.candidate && choose(piece.candidate.id)"
-          >
-            <ExtSlot
-              size="2.75rem"
-              :image="piece.icon"
-              icon="armour"
-              :active="
-                piece.candidate !== undefined &&
-                piece.candidate.id === selected?.id
-              "
-            />
-            <span>{{ piece.slotName }}</span>
+        <template v-if="worn.length || upgradeCandidates.length" #toolbar>
+          <template v-if="worn.length">
+            <!-- O que a pessoa veste já está aqui; do jogo, qualquer peça entra pelo Ctrl+D. -->
+            <span class="ext-upgrade__muted">{{ t("item_picker.worn") }}</span>
+            <div class="ext-pieces">
+              <button
+                v-for="piece in worn"
+                :key="piece.slot"
+                type="button"
+                class="ext-upgrade__pick ext-piece"
+                :aria-pressed="piece.candidate?.id === selected?.id"
+                :title="pieceHint(piece)"
+                :disabled="!piece.candidate"
+                @click="piece.candidate && choose(piece.candidate.id)"
+              >
+                <ExtSlot
+                  size="2.75rem"
+                  :image="piece.icon"
+                  icon="armour"
+                  :active="
+                    piece.candidate !== undefined &&
+                    piece.candidate.id === selected?.id
+                  "
+                />
+                <span>{{ piece.slotName }}</span>
+                <span
+                  class="ext-piece__state"
+                  :data-tone="TONE[piece.gear ?? 'good']"
+                  >{{
+                    piece.gear
+                      ? t(`build_checker.gear.state.${piece.gear}`)
+                      : "–"
+                  }}</span
+                >
+              </button>
+            </div>
+          </template>
+          <div v-if="upgradeCandidates.length" class="ext-upgrade__pinned">
+            <span class="ext-upgrade__muted">{{
+              t("upgrade.workshop.pick")
+            }}</span>
             <span
-              class="ext-piece__state"
-              :data-tone="TONE[piece.gear ?? 'good']"
-              >{{
-                piece.gear ? t(`build_checker.gear.state.${piece.gear}`) : "–"
-              }}</span
+              v-for="candidate in upgradeCandidates"
+              :key="candidate.id"
+              class="ext-upgrade__pin"
+              :data-active="candidate.id === selected?.id"
             >
-          </button>
-        </div>
+              <button type="button" @click="choose(candidate.id)">
+                <img v-if="iconOf(candidate)" :src="iconOf(candidate)" alt="" />
+                {{ candidate.name }}
+                <small v-if="candidate.level !== null">{{
+                  t("upgrade.inspected", [candidate.level])
+                }}</small>
+              </button>
+              <ExtButton
+                icon-only
+                small
+                variant="ghost"
+                icon="close"
+                :label="t('upgrade.workshop.remove_pick', [candidate.name])"
+                @click="removeUpgradeCandidate(candidate.id)"
+              />
+            </span>
+          </div>
+        </template>
+
         <ExtEmptyState
-          v-else
+          v-if="!worn.length"
           scene="craft"
           compact
           :headline="t('empty_state.default_headline')"
@@ -58,46 +92,6 @@
             @click="openWidget('ext-build-checker')"
           />
         </ExtEmptyState>
-
-        <div v-if="upgradeCandidates.length" class="ext-upgrade__pinned">
-          <span class="ext-upgrade__muted">{{
-            t("upgrade.workshop.pick")
-          }}</span>
-          <span
-            v-for="candidate in upgradeCandidates"
-            :key="candidate.id"
-            class="ext-upgrade__pin"
-            :data-active="candidate.id === selected?.id"
-          >
-            <button type="button" @click="choose(candidate.id)">
-              <img v-if="iconOf(candidate)" :src="iconOf(candidate)" alt="" />
-              {{ candidate.name }}
-              <small v-if="candidate.level !== null">{{
-                t("upgrade.inspected", [candidate.level])
-              }}</small>
-            </button>
-            <ExtButton
-              icon-only
-              small
-              variant="ghost"
-              icon="close"
-              :label="t('upgrade.workshop.remove_pick', [candidate.name])"
-              @click="removeUpgradeCandidate(candidate.id)"
-            />
-          </span>
-        </div>
-        <ExtNote
-          v-else
-          callout
-          tone="tip"
-          icon="tip"
-          :title="t('upgrade.workshop.pin_tip_title')"
-          class="ext-upgrade__tip"
-        >
-          {{ t("upgrade.workshop.pin_hint_before") }}
-          <kbd>Ctrl+D</kbd>
-          {{ t("upgrade.workshop.pin_hint_after") }}
-        </ExtNote>
 
         <template v-if="selected">
           <ItemWorkshopPanel
@@ -114,7 +108,19 @@
             {{ t("upgrade.workshop.repin") }}
           </p>
         </template>
-      </section>
+        <ExtNote
+          v-if="!upgradeCandidates.length"
+          callout
+          tone="tip"
+          icon="tip"
+          :title="t('upgrade.workshop.pin_tip_title')"
+          class="ext-upgrade__tip"
+        >
+          {{ t("upgrade.workshop.pin_hint_before") }}
+          <kbd>Ctrl+D</kbd>
+          {{ t("upgrade.workshop.pin_hint_after") }}
+        </ExtNote>
+      </ExtWidgetLayout>
     </ExtFrame>
   </Widget>
 </template>
@@ -150,6 +156,7 @@ import {
   ExtFrame,
   ExtNote,
   ExtSlot,
+  ExtWidgetLayout,
 } from "../components";
 
 /** Do que mais precisa de troca ao que já está bom. */
@@ -169,6 +176,7 @@ export default defineComponent({
     trNameKey: extKey("upgrade.name"),
   } satisfies WidgetSpec,
   components: {
+    ExtWidgetLayout,
     ExtBanner,
     ExtButton,
     ExtEmptyState,
@@ -272,9 +280,6 @@ export default defineComponent({
 
 <style scoped>
 .ext-upgrade {
-  display: grid;
-  gap: var(--ext-space-3);
-  align-content: start;
   width: min(60rem, 94vw);
   max-height: 84vh;
   overflow: auto;

@@ -4,6 +4,12 @@ All notable changes to Overgrim. The base app changes are in the [Exiled Exchang
 
 ## Unreleased
 
+- Windows: one structure for every panel window (header, filters, body, side column and a footer that stays in view), four button weights with a single highlighted action per screen, and neutral secondary buttons.
+- Build Checker: defences moved to a side column, only the three most urgent pieces use color, and the piece, what it lacks and the market search fit without scrolling.
+- Gems: the gem to put in comes first on every gem screen (Gems tab, pinned list, Cut mode and Ctrl+D), and Cut mode fits the screen.
+- Price check: the verdict shows once at the top, the build column is no longer clipped on the right, and filter numbers are no longer cut off.
+- Map Session: currency and the start, pause and finish buttons stay in the footer.
+- Fixed Cut mode getting stuck after restarting the app, support results from another skill replacing the current ones, and Ctrl+D failing when the clipboard held unreadable content.
 - Build Checker: responsive gem columns, mod sources on hover, compact gear alternatives, and a retry when the PoB engine stalls.
 - Find the XP bar format at the top of Experience settings or switch it from the widget header.
 - Show Edit only on widgets with an editor.

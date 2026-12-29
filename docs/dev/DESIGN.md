@@ -2,6 +2,34 @@
 
 Uma tela nova se monta com as peças abaixo. O que muda entre telas é o conteúdo, não o desenho.
 
+## Estrutura da janela
+
+Toda janela do painel usa `ExtWidgetLayout` na raiz, com a classe dela. Cada coisa tem um lugar:
+
+| Lugar | O que vai | Nunca |
+| --- | --- | --- |
+| `header` | `ExtBanner` com o nome, de quem são os dados e, em `actions`, os atalhos da janela | Aviso longo, segundo título |
+| `toolbar` | O que muda o conteúdo: peça, abas, filtros e busca, na mesma fileira quando couber | Texto de explicação |
+| corpo | A decisão primeiro, depois o conteúdo. Dicas e fontes no fim | Título que repete a aba |
+| `aside` | O que se consulta enquanto lê: defesas, ficha do escolhido. `aside="before"` sobe em janela estreita | Ação principal |
+| `footer` | Só controles, presos à vista | Dicas |
+
+A lateral abre a partir de 64rem de largura da janela. Ferramentas usam `ToolPanel`, que já traz tudo isso.
+Caixa dentro de caixa: no máximo um fundo por nível, sem contorno. O contorno marca a escolhida ou um aviso.
+
+## Peso dos botões
+
+| Peso | Uso | Quantos |
+| --- | --- | --- |
+| `cta` | O que se veio fazer na tela: buscar no mercado, salvar no jogo, iniciar a sessão | Um à vista por tela |
+| `primary` | A ação de uma seção: comprar a base da ficha, fixar na tela, copiar o nome | Um por seção |
+| sem `variant` | Secundário: abre, troca, volta. Neutro, sem a cor da skin | À vontade |
+| `ghost` | Atalho e utilidade: ícone de linha, atualizar, fechar, limpar | À vontade |
+| `danger` | Apaga algo de verdade | Só na confirmação |
+
+A cor da skin (`--ext-bronze`) aparece no mouse, na escolhida e no `primary`. Se tudo tem contorno, nada chama.
+A peça "Botão principal" das skins desenha o `cta`.
+
 ## Peças com opções
 
 `ipc/ext/pieces.ts` lista as peças que o usuário troca em Configurações → Skins → Peças: ícones,
@@ -24,18 +52,19 @@ Cada nível é menor que o de cima. Os números ficam só em `theme/tokens.css`;
 | Título da tela | | | 1.25rem | `--ext-text-title` |
 | Título de seção ou caixa | | | 1.125rem | `--ext-text-box` |
 | 1. Aba de tela (`<ExtTabs nav>`) | 2.25rem | 0.875rem | 1rem | `--ext-nav*` |
-| 2. Opção (`ExtTabs`), etiqueta e botão principal | 2rem | 0.75rem | 0.875rem | `--ext-option*` |
+| 2. Opção (`ExtTabs`), etiqueta e botão `cta` | 2rem | 0.75rem | 0.875rem | `--ext-option*` |
 | 3. Botão, campo e lista suspensa | 1.75rem | 0.625rem | 0.875rem | `--ext-control*` |
 | 4. Pequeno (`sm`) e opções nas janelas soltas | 1.5rem | 0.5rem | 0.8125rem | `--ext-control-sm*` |
 
-O botão principal tem a altura do nível 2, com 1rem dos lados e letra de 1rem. A letra das opções é igual
+O `cta` tem a altura do nível 2, com 1rem dos lados e letra de 1rem. A letra das opções é igual
 à dos botões porque é a comum, que já parece maior que o versalete.
 
 ## O que usar
 
 - **Ícone:** `<ExtIcon name="..." />`. Glifo novo entra em `ui/icons/glyphs.ts`, nos dois estilos. Os ícones de fonte das telas do EE2 são trocados por fora,
   em `ui/icons/ee2-icons.ts`.
-- **Botão:** `ExtButton`. `variant="primary"` é a ação da janela, uma só por tela.
+- **Botão:** `ExtButton`, com os pesos acima.
+- **Troca de gema:** `GemSwapLine` com os textos de `use-gem-line.ts`. A gema que entra vem primeiro e é o texto forte. Copiar é `GemCopyButton`.
 - **Tabela:** `<table class="ext-table">` (`theme/table.css`). Número e preço levam `ext-table__num`,
   título de grupo `ext-table__group`, linha escolhida `data-on`. Preço sempre na última coluna.
 - **Trocar de tela dentro da janela:** `<ExtTabs nav>`, o mais forte.
@@ -85,13 +114,13 @@ O botão principal tem a altura do nível 2, com 1rem dos lados e letra de 1rem.
   quando, nunca como padrão de toda lista vazia.
 - **Altura uniforme na mesma barra:** controles, pílulas, chips e botões na mesma faixa horizontal dividem o mesmo
   token oficial de altura (`--ext-control` ou `--ext-control-sm`) — nunca misture alturas soltas nem deixe
-  `variant="primary"` mais alto que os irmãos numa faixa.
+  `variant="cta"` mais alto que os irmãos numa faixa: ali ele vai com `small`.
 - **Detalhes por grupo e gemas agrupadas:** numa faixa de resumo, o clique em cada grupo abre o popover daquele
   grupo logo abaixo dele (com fundo escurecido), e listas de gemas agrupam suportes sob a habilidade mãe seguindo
   `GemStepsList.vue` / `GemView.vue`.
-- **Urgência (Verificador):** a cor cobre o cartão. Vermelho em no máximo três peças (`urgentSlots`) e nas
-  defesas longe do alvo, barra âmbar no resto a trocar, e o que está bom recua com `--ext-dim`. "Buscar no
-  mercado" é um botão comum, na linha do título.
+- **Urgência (Verificador):** cor só nas três peças que vêm primeiro (`urgentSlots`) e nas defesas abaixo do
+  alvo. As outras dizem "Trocar" em texto neutro, e o que está bom recua com `--ext-dim`.
+- **Resposta (Ctrl+D):** o veredito aparece uma vez, na faixa do topo. As colunas só trazem o motivo.
 
 ## Tamanhos de tela
 

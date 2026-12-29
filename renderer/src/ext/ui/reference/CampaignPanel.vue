@@ -1,21 +1,18 @@
 <template>
-  <div ref="root" class="ext-theme ext-camp">
-    <ExtBanner
-      art="campaign"
-      :title="t('reference.campaign.name')"
-      :intro="t('reference.campaign.intro')"
-    />
+  <ExtWidgetLayout class="ext-theme ext-camp" ref="root">
+    <template #header>
+      <ExtBanner
+        art="campaign"
+        :title="t('reference.campaign.name')"
+        :intro="t('reference.campaign.intro')"
+      />
+    </template>
 
-    <p v-if="error" class="ext-camp__error">
-      {{ t("reference.load_error", [error]) }}
-    </p>
-    <template v-else-if="data">
-      <CampaignOverview :data="data" :acts="allActs" @find="query = $event" />
+    <template v-if="data && !error" #toolbar>
       <ExtTabs
         v-if="actTabs.length > 2"
         v-model="selectedAct"
         nav
-        class="ext-camp__tabs"
         :tabs="actTabs"
         :label="t('reference.campaign.name')"
       />
@@ -27,9 +24,14 @@
         <ExtSwitch v-model="state.onlyMissing"
           ><span>{{ t("reference.campaign.only_missing") }}</span></ExtSwitch
         >
-        <ContextualAi topic="campaign" :context="aiContext" />
       </div>
+    </template>
 
+    <p v-if="error" class="ext-camp__error">
+      {{ t("reference.load_error", [error]) }}
+    </p>
+    <template v-else-if="data">
+      <CampaignOverview :data="data" :acts="allActs" @find="query = $event" />
       <ExtEmptyState
         v-if="!acts.length"
         scene="search"
@@ -161,7 +163,11 @@
       </p>
     </template>
     <ExtLoader v-else :label="t('reference.loading')" />
-  </div>
+
+    <template v-if="data && !error" #footer>
+      <ContextualAi topic="campaign" :context="aiContext" />
+    </template>
+  </ExtWidgetLayout>
 </template>
 
 <script lang="ts">
@@ -201,6 +207,7 @@ import {
   ExtLoader,
   ExtSwitch,
   ExtTabs,
+  ExtWidgetLayout,
 } from "../components";
 
 /** Várias linhas de uma recompensa numa frase só, no idioma do jogo. */
@@ -223,6 +230,7 @@ function rewardView(r: QuestReward) {
 export default defineComponent({
   name: "ExtCampaignPanel",
   components: {
+    ExtWidgetLayout,
     CampaignOverview,
     ContextualAi,
     ExtBanner,
@@ -384,7 +392,7 @@ export default defineComponent({
       selectedAct.value = act;
       state.focusAct = act;
     }
-    const root = ref<HTMLElement | null>(null);
+    const root = ref<InstanceType<typeof ExtWidgetLayout> | null>(null);
     watch(
       () => [state.focusAct, allActs.value.length] as const,
       async ([act, loaded]) => {
@@ -392,7 +400,7 @@ export default defineComponent({
         selectedAct.value = act;
         state.focusAct = 0;
         await nextTick();
-        root.value
+        (root.value?.$el as HTMLElement | undefined)
           ?.querySelector(`[data-act="${act}"]`)
           ?.scrollIntoView({ block: "start" });
       },
@@ -480,25 +488,15 @@ export default defineComponent({
 .ext-camp__error {
   color: var(--ext-verdict-skip);
 }
-.ext-camp__tabs {
-  margin-bottom: var(--ext-space-2);
-}
 .ext-camp__filters {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--ext-space-2) var(--ext-space-3);
-  margin-bottom: var(--ext-space-2);
 }
 .ext-camp__filters > :first-child {
   flex: 1 1 16rem;
   max-width: 28rem;
-}
-.ext-camp__filters > .ext-context-ai {
-  margin-left: auto;
-}
-.ext-camp__filters > .ext-context-ai[data-open="true"] {
-  flex-basis: 100%;
 }
 .ext-camp__act {
   margin-top: var(--ext-space-3);

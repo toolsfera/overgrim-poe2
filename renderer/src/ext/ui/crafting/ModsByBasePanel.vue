@@ -1,16 +1,15 @@
 <template>
-  <div class="ext-theme ext-mods">
-    <ExtBanner
-      art="mods-by-base"
-      :title="t('crafting.mods.name')"
-      :intro="t('crafting.mods.intro')"
-    />
-    <GameDataStale />
+  <ExtWidgetLayout class="ext-theme ext-mods">
+    <template #header>
+      <ExtBanner
+        art="mods-by-base"
+        :title="t('crafting.mods.name')"
+        :intro="t('crafting.mods.intro')"
+      />
+      <GameDataStale />
+    </template>
 
-    <p v-if="error" class="ext-mods__error">
-      {{ t("crafting.mods.load_error", [error]) }}
-    </p>
-    <template v-else-if="data">
+    <template v-if="data && !error" #toolbar>
       <ItemClassPicker
         :model-value="itemClass"
         :base="state.base"
@@ -64,17 +63,14 @@
           :label="t('crafting.mods.theme_label')"
           @update:model-value="theme = $event"
         />
-        <ExtButton
-          v-if="openWidget"
-          small
-          variant="ghost"
-          icon="table"
-          :label="t('crafting.mods.open_bases')"
-          @click="openBases"
-        />
+        <GuideSearch v-model="query" guide="mods" :results="resultCount" />
       </div>
-      <GuideSearch v-model="query" guide="mods" :results="resultCount" />
+    </template>
 
+    <p v-if="error" class="ext-mods__error">
+      {{ t("crafting.mods.load_error", [error]) }}
+    </p>
+    <template v-else-if="data">
       <ExtEmptyState
         v-if="!resultCount && query.trim()"
         scene="craft"
@@ -126,7 +122,15 @@
         </section>
       </div>
     </template>
-  </div>
+
+    <template v-if="openWidget && data" #footer>
+      <ExtButton
+        icon="table"
+        :label="t('crafting.mods.open_bases')"
+        @click="openBases"
+      />
+    </template>
+  </ExtWidgetLayout>
 </template>
 
 <script lang="ts">
@@ -180,6 +184,7 @@ import {
   ExtIcon,
   ExtInput,
   ExtTabs,
+  ExtWidgetLayout,
 } from "../components";
 
 /** Níveis em que tiers importantes abrem; acima do último não abre mais nenhum. */
@@ -206,6 +211,7 @@ const THEME_ICONS: Record<ModTheme, IconName> = {
 export default defineComponent({
   name: "ExtModsByBasePanel",
   components: {
+    ExtWidgetLayout,
     GameDataStale,
     ExtEmptyState,
     ExtFold,
@@ -494,12 +500,14 @@ export default defineComponent({
 .ext-mods__error {
   color: var(--ext-verdict-skip);
 }
+.ext-mods__controls > :deep(.ext-gsearch) {
+  flex: 1 1 20rem;
+}
 .ext-mods__controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--ext-space-2) var(--ext-space-4);
-  margin: var(--ext-space-3) 0;
 }
 .ext-mods__levels {
   display: flex;

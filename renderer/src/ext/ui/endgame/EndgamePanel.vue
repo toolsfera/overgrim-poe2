@@ -1,18 +1,20 @@
 <template>
   <ToolPanel :title="t('endgame.title')" banner="map-session">
-    <GameDataStale />
-    <ExtNote
-      v-if="error"
-      tone="bad"
-      :text="t('reference.load_error', [error])"
-    />
-    <template v-else-if="data">
+    <template v-if="data && !error" #toolbar>
       <ExtTabs
         v-model="state.tab"
         nav
         :tabs="tabs"
         :label="t('endgame.title')"
       />
+    </template>
+    <template #notice><GameDataStale /></template>
+    <ExtNote
+      v-if="error"
+      tone="bad"
+      :text="t('reference.load_error', [error])"
+    />
+    <template v-else-if="data">
       <EndgameObjectives
         v-if="state.tab === 'objectives'"
         :objectives="data.objectives"

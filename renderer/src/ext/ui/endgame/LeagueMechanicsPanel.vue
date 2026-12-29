@@ -1,12 +1,6 @@
 <template>
   <ToolPanel :title="t('league_mechanics.title')" banner="endgame-castles">
-    <GameDataStale />
-    <ExtNote
-      v-if="error"
-      tone="bad"
-      :text="t('reference.load_error', [error])"
-    />
-    <template v-else-if="data && mechanic">
+    <template v-if="data && mechanic && !error" #toolbar>
       <ArtPicker
         v-model="state.mechanic"
         :label="t('league_mechanics.main')"
@@ -31,7 +25,14 @@
           {{ name(extra.name) }}
         </button>
       </div>
-
+    </template>
+    <template #notice><GameDataStale /></template>
+    <ExtNote
+      v-if="error"
+      tone="bad"
+      :text="t('reference.load_error', [error])"
+    />
+    <template v-else-if="data && mechanic">
       <article class="ext-sheet">
         <header class="ext-sheet__head">
           <img :src="endgameArt(mechanic.id)" alt="" />

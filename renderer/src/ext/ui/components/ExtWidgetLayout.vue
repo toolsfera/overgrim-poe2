@@ -59,6 +59,7 @@ withDefaults(
 .ext-widget-layout__toolbar {
   grid-area: toolbar;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--ext-space-2);
   min-width: 0;
   padding-bottom: var(--ext-space-3);
@@ -72,6 +73,7 @@ withDefaults(
 }
 .ext-widget-layout__main {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: var(--ext-space-3);
   min-width: 0;
@@ -99,6 +101,10 @@ withDefaults(
   background: color-mix(in srgb, var(--ext-bg) 60%, var(--ext-panel));
   box-shadow: 0 -0.5rem 0.75rem -0.5rem rgb(0 0 0 / 0.6);
 }
+/* Sem nada dentro, como a IA desligada, não sobra uma faixa vazia. */
+.ext-widget-layout__footer:empty {
+  display: none;
+}
 /* No painel com abas quem rola é o corpo dele, sem respiro. */
 :global(.ext-dock__body .ext-widget-layout__footer) {
   --ext-layout-pad: 0px;
@@ -109,6 +115,11 @@ withDefaults(
   }
   .ext-widget-layout[data-aside] .ext-widget-layout__aside {
     order: 0;
+  }
+  /* A lateral acompanha a leitura do corpo. */
+  .ext-widget-layout__aside > :slotted(*) {
+    position: sticky;
+    top: calc(var(--ext-sticky-top) + var(--ext-space-2));
   }
 }
 </style>
