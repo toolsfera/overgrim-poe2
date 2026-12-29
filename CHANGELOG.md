@@ -5,6 +5,7 @@ All notable changes to Overgrim. The base app changes are in the [Exiled Exchang
 ## Unreleased
 
 - Windows: one structure for every panel window (header, filters, body, side column and a footer that stays in view), four button weights with a single highlighted action per screen, and neutral secondary buttons.
+- Settings: every page has a title and one line saying what it is for, the Addon page was split by subject (Windows, Waystones, AI, General, Price check and About), and the search now finds the option inside the page. The settings window from the tray fills its whole space.
 - Ctrl+D: the answer comes first with the item art, each part breathes, crafting advice sits under the price when the search is closed, and the window is only as tall as its content instead of covering the screen.
 - Campaign now, Experience and Gem swaps over the game: clearer order, larger numbers and more room between rows.
 - Contact form: larger choices for bug, suggestion or praise, one question per band, errors next to the field, the send button always in view and a code you can copy at the end. Support uses the same box.

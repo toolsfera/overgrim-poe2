@@ -23,7 +23,7 @@
             />
           </div>
           <div :class="$style['nav-scroll']">
-            <template v-for="(item, idx) of menuItems">
+            <template v-for="item of menuItems">
               <div
                 v-if="item.type === 'heading'"
                 :key="`h-${item.name}`"
@@ -32,7 +32,7 @@
                 {{ item.name }}
               </div>
               <button
-                v-else-if="item.type === 'menu-item'"
+                v-else
                 :key="item.name"
                 type="button"
                 @click="item.select"
@@ -42,13 +42,14 @@
                 ]"
               >
                 <ExtIcon :name="item.icon" :class="$style['menu-icon']" />
-                <span>{{ item.name }}</span>
+                <span
+                  >{{ item.name }}
+                  <!-- [ext] a opção que a busca achou dentro da página -->
+                  <small v-for="found in item.found" :key="found">{{
+                    found
+                  }}</small></span
+                >
               </button>
-              <div
-                v-else
-                :key="`s-${idx}`"
-                class="mx-2 my-1 border-b border-gray-800"
-              />
             </template>
           </div>
           <button
@@ -59,9 +60,18 @@
             {{ t("app.quit") }}
           </button>
         </aside>
-        <div class="layout-column grow bg-gray-900 text-gray-100">
-          <div class="grow overflow-y-auto rounded-tl bg-gray-800">
-            <!-- [ext] key: desfazer remonta a página (algumas guardam cópias locais) -->
+        <div class="ext-theme layout-column min-w-0 grow">
+          <div ref="pageBody" :class="$style.page">
+            <!-- [ext] título e uma frase em toda página; `key` do conteúdo: desfazer remonta a página -->
+            <header v-if="configClone" :class="$style['page-head']">
+              <ExtIcon :name="pageInfo?.icon ?? 'layers'" />
+              <div>
+                <h1>{{ pageTitle }}</h1>
+                <p v-if="pageInfo">
+                  {{ t(`ext.settings.pages.${pageInfo.id}`) }}
+                </p>
+              </div>
+            </header>
             <component
               v-if="configClone"
               :key="revision"
@@ -71,28 +81,17 @@
               v-bind="addonTarget"
             />
           </div>
-          <div
-            class="flex items-center justify-end gap-x-2 border-t border-gray-700 bg-gray-900 p-2"
-          >
+          <footer :class="$style.foot">
             <!-- [ext] aviso de alterações não salvas -->
-            <span
-              v-if="hasUnsavedChanges"
-              class="mr-auto flex items-center gap-x-2 text-orange-300"
-            >
+            <span v-if="hasUnsavedChanges" :class="$style.unsaved">
               <unsaved-dot dirty class="!ml-0" />
               {{ t("ext.unsaved.footer") }}
             </span>
-            <button
-              @click="save"
-              class="ext-button ext-button--sm"
-              :class="{ 'ext-button--cta': hasUnsavedChanges }"
-            >
-              {{ t("ext.unsaved.button_save") }}
-            </button>
             <!-- [ext] Com alterações, Cancelar desfaz (a janela fica aberta); sem elas, o botão fecha. -->
             <button
+              type="button"
+              class="ext-button"
               @click="hasUnsavedChanges ? cancel() : close()"
-              class="ext-button ext-button--sm ext-button--ghost"
             >
               {{
                 t(
@@ -102,7 +101,15 @@
                 )
               }}
             </button>
-          </div>
+            <button
+              type="button"
+              class="ext-button"
+              :class="{ 'ext-button--cta': hasUnsavedChanges }"
+              @click="save"
+            >
+              {{ t("ext.unsaved.button_save") }}
+            </button>
+          </footer>
         </div>
       </div>
       <UnsavedDialog />
@@ -154,7 +161,10 @@ import SettingsLibrary from "../library/settings-library.vue";
 import { APP_NAME, UPSTREAM_NAME } from "@ipc/ext/brand";
 import { ExtIcon } from "@/ext/ui/components";
 import type { IconName } from "@/ext/ui/icons/icons";
-import SettingsAddon from "@/ext/ui/settings/SettingsAddon.vue";
+import SettingsAi from "@/ext/ui/settings/SettingsAi.vue";
+import SettingsLayout from "@/ext/ui/settings/SettingsLayout.vue";
+import SettingsWaystone from "@/ext/ui/settings/SettingsWaystone.vue";
+import { SETTINGS_PAGES } from "@/ext/ui/settings/settings-pages";
 import {
   aiSettingFromFlag,
   type AiSetting,
@@ -219,7 +229,7 @@ export default defineComponent({
     const selectedComponent = shallowRef<Component>(SettingsHotkeys);
     const aiTarget = shallowRef<AiSetting>(); // [ext]
     const addonTarget = computed(() =>
-      selectedComponent.value === SettingsAddon
+      selectedComponent.value === SettingsAi
         ? { aiTarget: aiTarget.value }
         : {},
     );
@@ -258,12 +268,12 @@ export default defineComponent({
     watch(
       () => props.config.wmFlags,
       (wmFlags) => {
-        // [ext] Um aviso de IA abre o campo correspondente no Addon.
+        // [ext] Um aviso de IA abre o campo correspondente na página IA.
         for (const flag of wmFlags) {
           const target = aiSettingFromFlag(flag);
           if (!target) continue;
           selectedWmId.value = null;
-          selectedComponent.value = SettingsAddon;
+          selectedComponent.value = SettingsAi;
           aiTarget.value = target;
           wm.setFlag(props.config.wmId, flag, false);
           return;
@@ -341,22 +351,31 @@ export default defineComponent({
             icon: IconName;
             select: () => void;
             isSelected: boolean;
+            found: string[]; // [ext]
           }
-        | { type: "separator" }
       > = [];
       for (const group of groups) {
         const matched = group.pages
           .map((component) => ({
             name: t(component.name!),
-            icon: PAGE_ICONS.get(component) ?? "layers",
+            icon: SETTINGS_PAGES[component.name!]?.icon ?? "layers",
             select() {
               aiTarget.value = undefined; // [ext]
               selectedComponent.value = component;
             },
             isSelected: selectedComponent.value === component,
+            // [ext] a busca acha também as opções de dentro da página
+            found: q
+              ? (SETTINGS_PAGES[component.name!]?.finds ?? [])
+                  .map((key) => t(key))
+                  .filter((label) => foldText(label).includes(q))
+              : [],
             type: "menu-item" as const,
           }))
-          .filter((item) => !q || foldText(item.name).includes(q));
+          .filter(
+            (item) =>
+              !q || item.found.length || foldText(item.name).includes(q),
+          );
         if (!matched.length) continue;
         if (group.labelKey) {
           out.push({ type: "heading", name: t(group.labelKey) });
@@ -365,6 +384,10 @@ export default defineComponent({
       }
       return out;
     });
+
+    // [ext] cada página começa do alto
+    const pageBody = shallowRef<HTMLElement | null>(null);
+    watch(selectedComponent, () => pageBody.value?.scrollTo(0, 0));
 
     function applyConfig() {
       updateConfig(configClone.value!);
@@ -463,6 +486,9 @@ export default defineComponent({
       },
       navQuery,
       menuItems,
+      pageBody, // [ext]
+      pageInfo: computed(() => SETTINGS_PAGES[selectedComponent.value.name!]), // [ext]
+      pageTitle: computed(() => t(selectedComponent.value.name!)), // [ext]
       selectedComponent,
       configClone,
       configWidget,
@@ -470,20 +496,6 @@ export default defineComponent({
     };
   },
 });
-
-const PAGE_ICONS = new Map<Component, IconName>([
-  [SettingsHotkeys, "key"],
-  [SettingsGeneral, "settings"],
-  [SettingsChat, "chat"],
-  [SettingsLeveling, "gauge"],
-  [SettingsSkins, "palette"],
-  [SettingsAddon, "tune"],
-  [SettingsPricecheck, "coins"],
-  [SettingsMaps, "map"],
-  [SettingsHelp, "question"],
-  [SettingsDebug, "warning"],
-  [SettingsAbout, "info"],
-]);
 
 function widgetMenu(type?: string) {
   // [ext] só widgets com editor têm uma página aqui
@@ -493,8 +505,7 @@ function widgetMenu(type?: string) {
     case "timer":
       return [[SettingsStopwatch]];
     case "item-check":
-      // [ext] SettingsAddon: presets de waystone ficam perto do map-check
-      return [[SettingsHotkeys, SettingsMaps, SettingsAddon]];
+      return [[SettingsHotkeys, SettingsMaps, SettingsWaystone]]; // [ext]
     case "price-check":
       return [[SettingsPricecheck]];
     case "item-search":
@@ -514,15 +525,15 @@ function menuByType(
   return [
     {
       labelKey: "ext.settings_nav.groups.usage",
-      pages: [SettingsHotkeys, SettingsGeneral, SettingsChat, SettingsLeveling],
+      pages: [SettingsHotkeys, SettingsGeneral, SettingsChat],
     },
     {
       labelKey: "ext.settings_nav.groups.appearance",
-      pages: [SettingsSkins, SettingsAddon],
+      pages: [SettingsSkins, SettingsLayout, SettingsLeveling],
     },
     {
       labelKey: "ext.settings_nav.groups.data",
-      pages: [SettingsPricecheck, SettingsMaps],
+      pages: [SettingsPricecheck, SettingsMaps, SettingsWaystone, SettingsAi],
     },
     {
       labelKey: "ext.settings_nav.groups.advanced",
@@ -574,27 +585,12 @@ function menuByType(
 }
 
 .heading {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0.95rem 0.5rem 0.25rem 0.35rem;
-  padding: 0;
-  color: color-mix(in srgb, var(--ext-muted) 62%, var(--ext-bg));
-  font-family: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  margin: 1.25rem 0.5rem 0.25rem 0.75rem;
+  color: var(--ext-gold);
+  font: normal var(--ext-text-lg) var(--ext-font-display);
   pointer-events: none;
   user-select: none;
   cursor: default;
-}
-.heading::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--ext-line);
-  opacity: 0.55;
 }
 .heading:first-child {
   margin-top: 0.25rem;
@@ -632,6 +628,63 @@ function menuByType(
     color: var(--ext-gold);
     box-shadow: inset 2px 0 0 var(--ext-gold);
   }
+}
+
+.menu-item small {
+  display: block;
+  color: var(--ext-muted);
+  font-size: var(--ext-text-xs);
+  line-height: 1.35;
+}
+
+/* [ext] a página: título, conteúdo que rola e rodapé que fica */
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--ext-panel-surface);
+}
+.page-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ext-space-4);
+  padding: var(--ext-space-5) var(--ext-space-5) var(--ext-space-2);
+}
+.page-head > :first-child {
+  flex: none;
+  width: 2.25rem;
+  color: var(--ext-gold);
+  font-size: 1.75rem;
+  text-align: center;
+}
+.page-head h1 {
+  margin: 0;
+  color: var(--ext-gold);
+  font: normal 1.5rem / 1.2 var(--ext-font-display);
+}
+.page-head p {
+  margin: var(--ext-space-1) 0 0;
+  color: var(--ext-muted);
+  line-height: 1.5;
+}
+.foot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ext-space-2);
+  padding: var(--ext-space-3) var(--ext-space-5);
+  background: var(--ext-well);
+}
+.unsaved {
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-2);
+  margin-right: auto;
+  color: var(--ext-verdict-caution);
 }
 
 .menu-icon {

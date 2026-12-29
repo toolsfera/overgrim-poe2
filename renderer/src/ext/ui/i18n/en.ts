@@ -1070,7 +1070,7 @@ export const en = {
       download: "Official page",
       done: "I installed it",
       not_yet:
-        "Still not found. If you use the portable version, set its builds folder in Settings → Addon.",
+        "Still not found. If you use the portable version, set its builds folder in Settings → General.",
     },
     pob_app: {
       open: "Open PoB",
@@ -1200,7 +1200,7 @@ export const en = {
     loading: "Loading…",
     errors: {
       "folder-not-found":
-        "Folder not found: {folder}. Set it in Settings → Addon.",
+        "Folder not found: {folder}. Set it in Settings → General.",
       "invalid-file": "The file could not be opened.",
       "too-large": "The file is too large.",
       "read-failed": "Could not read the file: {detail}",
@@ -1234,7 +1234,6 @@ export const en = {
     },
   },
   settings: {
-    name: "Addon",
     app: {
       title: "Startup and updates",
       start_with_windows: "Start with Windows",
@@ -1244,8 +1243,38 @@ export const en = {
       auto_update_hint:
         "When enabled, checks and downloads new versions in the background to install on exit or in one click.",
     },
+    /** The line under the title of each page. */
+    pages: {
+      hotkeys: "Click a field and press the key. Backspace clears it.",
+      general: "Language, startup, game files and the overlay.",
+      chat: "One key writes a command in the game chat.",
+      skins: "How the app looks: theme, frames and the shape of each piece.",
+      layout: "Where the windows open and what happens to the game.",
+      xp: "The strip that says whether the area still gives good experience.",
+      price:
+        "What shows up when you check an item and how the price search works.",
+      maps: "Which map mods deserve a warning.",
+      waystone: "What makes a waystone dangerous for your build.",
+      ai: "Optional. Uses an assistant installed on your PC (Claude, Gemini or Codex) to answer questions and translate notes.",
+      help: "The tips that show up when you check a price.",
+      debug: "To find out why something did not work.",
+      about: "Version, updates, contact and where the data comes from.",
+    },
     /** Títulos das páginas que vieram do EE2. */
     page: {
+      commands: "Commands",
+      record: "Record",
+      tips: "Tips",
+      map_mods: "Map mods",
+      map_mods_intro: "For each mod: warn, treat as deadly or as good.",
+      trade_load: "Requests to the trade site",
+      trade_load_intro:
+        "More requests give a more accurate price, but the site limits how many you can make.",
+      fine: "Fine tuning",
+      read_log: "Read the game log",
+      read_log_hint:
+        "It is Client.txt, a file the game writes on your computer. Area, level and deaths come from it. Nothing leaves your PC.",
+      contact: "Links and contact",
       language: "Language and site",
       game_files: "Game files",
       overlay: "Overlay",
@@ -1308,9 +1337,9 @@ export const en = {
     },
     skins: {
       name: "Skins",
-      title: "Appearance & Skins",
+      title: "Theme",
       intro:
-        "Choose the addon visual theme: swaps color palette, 18 banners, icons, ornate frames, and all 6 themed memes. The example changes right away; the app only changes when you save.",
+        "The sample changes right away. The app only changes when you save.",
       ornate_frames: "Use painted ornate frames on floating windows",
       ornate_frames_hint:
         "Displays corner plates, crest, side strips, and footer from the active skin. When off, falls back to the light SVG frame.",
@@ -1391,6 +1420,7 @@ export const en = {
     },
     waystone: {
       title: "Waystones",
+      presets: "Presets",
       intro: "Pick the presets that match your build's damage and defense.",
       overrides: "Your changes per mod",
       overrides_intro:
@@ -1414,6 +1444,8 @@ export const en = {
       results: "Showing {shown} of {total}. Refine the search to see the rest.",
     },
     layout: {
+      name: "Windows",
+      game: "With the game",
       title: "Tabbed panel",
       intro:
         "Large windows (build checker, mods by base, gems…) open together in a side panel, one tab each.",
@@ -1432,7 +1464,8 @@ export const en = {
         "Sends Esc to the game when the overlay opens and another when you go back to it. Only pauses in solo play. With the inventory or another panel open, Esc closes that panel instead of pausing.",
     },
     price_check: {
-      title: "Price check",
+      view: "What shows up on the item",
+      view_intro: "Applies to Ctrl+D and the other item keys.",
       compact:
         "Compact mode for Ctrl+D and Alt+D: the call, the mods that matter and the price",
       ninja: "Show poe.ninja quick price and history",
@@ -1457,9 +1490,11 @@ export const en = {
       game_folder_hint: "Leave empty to use the game's default folder.",
     },
     ai: {
-      title: "AI (optional)",
-      intro:
-        "Uses an AI assistant installed on your PC (Claude, Gemini or Codex) to answer questions and translate notes. Pick a preset; the fields below are only for fine-tuning.",
+      name: "AI",
+      use: "Use AI",
+      fine: "Fine tuning",
+      fine_intro: "Only change it if the preset does not work for you.",
+      test_title: "Test",
       enabled: "Use AI",
       model_preset: "Model preset",
       custom_model: "Custom configuration",
@@ -2070,6 +2105,14 @@ export const en = {
     back: "Keep editing",
   },
   xp: {
+    strip: "Strip",
+    how: "How the math works",
+    how_loss:
+      "If your level is far above or far below the area level, monsters give less experience.",
+    how_target:
+      "The safe range is 3 levels, plus 1 for every 16 levels you have. The green squares on the strip are the areas inside it.",
+    how_limit:
+      "Above level 95, or in areas above 70, the number may not be exact.",
     settings_name: "Experience",
     format: "XP bar format",
     format_full: "Full panel",

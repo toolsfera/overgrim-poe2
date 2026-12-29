@@ -27,6 +27,7 @@
         </div>
       </div>
     </ExtSection>
+    <AppStartSection :config="config" />
     <ExtSection :title="t('ext.settings.page.game_files')">
       <ExtField
         :label="t('settings.poe_log_file')"
@@ -48,12 +49,16 @@
       </ExtField>
       <div class="ext-settings__switches">
         <ExtSwitch v-model="readClientLog"
-          >{{ t(":read_client_log")
-          }}<unsaved-dot :obj="config" k="readClientLog"
-        /></ExtSwitch>
+          ><span
+            >{{ t("ext.settings.page.read_log")
+            }}<unsaved-dot :obj="config" k="readClientLog" /><small>{{
+              t("ext.settings.page.read_log_hint")
+            }}</small></span
+          ></ExtSwitch
+        >
       </div>
-      <p class="ext-settings__hint">{{ t(":client_log_explain") }}</p>
     </ExtSection>
+    <BuildFoldersSection :config="config" />
     <ExtSection :title="t('ext.settings.page.overlay')">
       <ExtField
         :label="t(':font_size')"
@@ -102,11 +107,14 @@
           }}<unsaved-dot :obj="config" k="overlayAlwaysClose"
         /></ExtSwitch>
         <ExtSwitch v-model="hideOverlayOnBlur"
-          >{{ t(":hide_overlay_on_blur")
-          }}<unsaved-dot :obj="config" k="hideOverlayOnBlur"
-        /></ExtSwitch>
+          ><span
+            >{{ t(":hide_overlay_on_blur")
+            }}<unsaved-dot :obj="config" k="hideOverlayOnBlur" /><small>{{
+              t(":hide_overlay_on_blur_hint")
+            }}</small></span
+          ></ExtSwitch
+        >
       </div>
-      <p class="ext-settings__hint">{{ t(":hide_overlay_on_blur_hint") }}</p>
       <ExtField
         :label="t(':window_title')"
         :hint="t('Restart required')"
@@ -149,10 +157,14 @@ import {
   ExtSwitch,
 } from "@/ext/ui/components"; // [ext]
 import LanguageSettings from "@/ext/ui/language/LanguageSettings.vue"; // [ext]
+import AppStartSection from "@/ext/ui/settings/AppStartSection.vue"; // [ext]
+import BuildFoldersSection from "@/ext/ui/settings/BuildFoldersSection.vue"; // [ext]
 
 export default defineComponent({
   name: "settings.general",
   components: {
+    AppStartSection,
+    BuildFoldersSection,
     LanguageSettings,
     UiRadio,
     ExtField,

@@ -49,6 +49,7 @@
         <ExtInput v-model="accountName" />
       </ExtField>
     </ExtSection>
+    <PriceViewSection :config="config" />
     <ExtSection :title="t('ext.settings.page.search')">
       <div class="ext-settings__choice">
         <span
@@ -196,7 +197,10 @@
         </div>
       </div>
     </ExtSection>
-    <ExtSection :title="t(':warn_expensive')">
+    <ExtSection
+      :title="t('ext.settings.page.trade_load')"
+      :intro="t('ext.settings.page.trade_load_intro')"
+    >
       <div class="ext-settings__switches">
         <ExtSwitch
           :model-value="collapseListings === 'app'"
@@ -240,7 +244,7 @@
         >
       </ExtField>
     </ExtSection>
-    <ExtFold :label="t(':warn_advanced')">
+    <ExtSection :title="t('ext.settings.page.fine')">
       <ExtField
         :label="t(':initial_delay')"
         :dirty="isFieldDirty(priceWidget, 'initialDelay')"
@@ -280,7 +284,7 @@
             /></div
         ></template>
       </div>
-    </ExtFold>
+    </ExtSection>
   </div>
 </template>
 
@@ -291,7 +295,6 @@ import UiRadio from "@/web/ui/UiRadio.vue";
 import {
   ExtButton,
   ExtField,
-  ExtFold,
   ExtInput,
   ExtNote,
   ExtSection,
@@ -308,6 +311,7 @@ import OnlineFilterCore from "./trade/OnlineFilterCore.vue";
 import { ItemFilters } from "./filters/interfaces.js";
 import { AUGMENT_DATA_BY_AUGMENT } from "@/assets/data/index.js";
 import { isFieldDirty } from "@/ext/ui/settings/unsaved/unsaved-store"; // [ext]
+import PriceViewSection from "@/ext/ui/settings/PriceViewSection.vue"; // [ext]
 
 export default defineComponent({
   name: "price_check.name",
@@ -316,9 +320,9 @@ export default defineComponent({
     UiErrorBox,
     UiItemImg,
     OnlineFilterCore,
+    PriceViewSection,
     ExtButton,
     ExtField,
-    ExtFold,
     ExtInput,
     ExtNote,
     ExtSection,

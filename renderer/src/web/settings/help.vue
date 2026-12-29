@@ -1,6 +1,6 @@
 <template>
   <div class="ext-theme ext-settings">
-    <ExtSection :title="t('settings.help')">
+    <ExtSection :title="t('ext.settings.page.tips')">
       <ExtField :label="t(':show_tips_frequency')"
         ><ExtSelect
           v-model="tipsFrequency"

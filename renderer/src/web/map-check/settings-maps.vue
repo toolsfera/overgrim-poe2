@@ -1,6 +1,9 @@
 <template>
   <div class="ext-theme ext-settings ext-settings--fill">
-    <ExtSection :title="t('map_check.name')">
+    <ExtSection
+      :title="t('ext.settings.page.map_mods')"
+      :intro="t('ext.settings.page.map_mods_intro')"
+    >
       <div class="ext-settings__options">
         <ExtInput
           v-model="search"

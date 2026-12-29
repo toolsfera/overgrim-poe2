@@ -1,6 +1,5 @@
 <template>
   <div class="ext-theme ext-settings">
-    <ExtNote :text="t('settings.clear_hotkey')" />
     <HotkeysGeneric :hotkeys="hotkeys" :repeated="repeated" />
     <ExtSection :title="t('ext.settings.page.find_item')">
       <SettingsHotkey :schema="stashSearchSchema" :repeated="repeated" />
@@ -63,7 +62,7 @@ import { ItemCheckWidget } from "../item-check/widget.js";
 
 import UiRadio from "@/web/ui/UiRadio.vue";
 // [ext]
-import { ExtNote, ExtSection, ExtSelect } from "@/ext/ui/components";
+import { ExtSection, ExtSelect } from "@/ext/ui/components";
 import { isFieldDirty } from "@/ext/ui/settings/unsaved/unsaved-store";
 import { getAddonSettings } from "@/ext/adapters/ee2-config/addon-settings";
 import { repeatedConfigHotkeys } from "@/ext/adapters/ee2-config/config-hotkeys";

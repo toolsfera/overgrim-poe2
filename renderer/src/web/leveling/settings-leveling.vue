@@ -1,10 +1,7 @@
 <template>
   <div class="ext-theme ext-settings">
-    <ExtSection
-      :title="t(':exp_tracking')"
-      :intro="t(':exp_tracking_help_tldr')"
-    >
-      <!-- [ext] A mesma escolha que aparece no widget, aqui junto às demais preferências. -->
+    <!-- [ext] a escolha primeiro; a conta, só para quem quiser saber -->
+    <ExtSection :title="t('ext.xp.strip')">
       <ExtField
         :label="t('ext.xp.format')"
         :hint="t('ext.xp.format_hint')"
@@ -17,10 +14,12 @@
           >{{ t(":show_exp") }}<unsaved-dot :obj="xpWidget" k="showExp"
         /></ExtSwitch>
       </div>
-      <p class="ext-settings__hint">{{ t(":exp_astrict") }}</p>
-      <p class="ext-settings__hint">{{ t(":exp_tracking_help") }}</p>
+    </ExtSection>
+    <ExtSection :title="t('ext.xp.how')">
+      <p>{{ t("ext.xp.how_loss") }}</p>
+      <p>{{ t("ext.xp.how_target") }}</p>
       <p class="ext-settings__hint">
-        {{ t(":exp_inspire") }}
+        {{ t("ext.xp.how_limit") }} {{ t(":exp_inspire") }}
         <a
           class="ext-link"
           href="https://github.com/JusKillmeQik/PoE-Leveling-Guide?tab=readme-ov-file#experience-tracker"

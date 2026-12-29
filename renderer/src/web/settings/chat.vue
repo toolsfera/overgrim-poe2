@@ -1,6 +1,6 @@
 <template>
   <div class="ext-theme ext-settings">
-    <ExtSection :title="t('settings.chat')">
+    <ExtSection :title="t('ext.settings.page.commands')">
       <div
         v-for="(command, idx) in commands"
         :key="idx"

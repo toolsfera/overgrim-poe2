@@ -21,7 +21,7 @@
     <p v-else>{{ buildError }}</p>
   </div>
   <div v-else-if="view === 'settings'" class="bench__settings">
-    <SettingsAddon :config="appConfig" />
+    <SettingsLayout :config="appConfig" />
     <pre>{{
       JSON.stringify(
         {
@@ -57,7 +57,7 @@ import type { MapCheckConfig } from "@/web/map-check/common";
 import { defaultConfig } from "@/web/Config";
 import WaystoneVerdict from "../ui/waystone/WaystoneVerdict.vue";
 import RareEstimate from "../ui/pricing/RareEstimate.vue";
-import SettingsAddon from "../ui/settings/SettingsAddon.vue";
+import SettingsLayout from "../ui/settings/SettingsLayout.vue";
 import BuildCheckerReport from "../ui/build-checker/BuildCheckerReport.vue";
 import {
   analyzeBuild,

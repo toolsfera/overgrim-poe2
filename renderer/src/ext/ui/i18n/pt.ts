@@ -1073,7 +1073,7 @@ export const pt: ExtMessages = {
       download: "Página oficial",
       done: "Já instalei",
       not_yet:
-        "Ainda não encontrei. Se você usa a versão portátil, diga a pasta de builds dela em Configurações → Addon.",
+        "Ainda não encontrei. Se você usa a versão portátil, diga a pasta de builds dela em Configurações → Geral.",
     },
     pob_app: {
       open: "Abrir PoB",
@@ -1201,7 +1201,7 @@ export const pt: ExtMessages = {
     loading: "Carregando…",
     errors: {
       "folder-not-found":
-        "Pasta não encontrada: {folder}. Ajuste em Configurações → Addon.",
+        "Pasta não encontrada: {folder}. Ajuste em Configurações → Geral.",
       "invalid-file": "Não foi possível abrir o arquivo.",
       "too-large": "O arquivo é grande demais.",
       "read-failed": "Não foi possível ler o arquivo: {detail}",
@@ -1235,7 +1235,6 @@ export const pt: ExtMessages = {
     },
   },
   settings: {
-    name: "Addon",
     app: {
       title: "Inicialização e atualizações",
       start_with_windows: "Abrir com o Windows",
@@ -1245,8 +1244,37 @@ export const pt: ExtMessages = {
       auto_update_hint:
         "Quando ligado, verifica e baixa novas versões em segundo plano para instalar ao sair ou com um clique.",
     },
+    /** A frase embaixo do título de cada página. */
+    pages: {
+      hotkeys: "Clique num campo e aperte a tecla. Backspace limpa.",
+      general: "Idioma, inicialização, arquivos do jogo e o overlay.",
+      chat: "Uma tecla escreve um comando no chat do jogo.",
+      skins: "A cara do app: tema, molduras e o desenho de cada peça.",
+      layout: "Onde as janelas abrem e o que acontece com o jogo.",
+      xp: "A faixa que diz se a área ainda dá boa experiência.",
+      price: "O que aparece ao olhar um item e como a busca de preço funciona.",
+      maps: "Quais mods de mapa merecem aviso.",
+      waystone: "O que torna uma pedra-guia perigosa para a sua build.",
+      ai: "Opcional. Usa um assistente instalado no seu PC (Claude, Gemini ou Codex) para responder perguntas e traduzir notas.",
+      help: "As dicas que aparecem ao olhar um preço.",
+      debug: "Para descobrir por que algo não funcionou.",
+      about: "Versão, atualizações, contato e de onde vêm os dados.",
+    },
     /** Títulos das páginas que vieram do EE2. */
     page: {
+      commands: "Comandos",
+      record: "Registro",
+      tips: "Dicas",
+      map_mods: "Mods de mapa",
+      map_mods_intro: "Para cada mod: avisar, tratar como mortal ou como bom.",
+      trade_load: "Consultas ao site do trade",
+      trade_load_intro:
+        "Mais consultas dão um preço mais certo, mas o site limita quantas você faz.",
+      fine: "Ajustes finos",
+      read_log: "Ler o log do jogo",
+      read_log_hint:
+        "É o Client.txt, um arquivo que o jogo escreve no seu computador. Dele saem a área, o nível e as mortes. Nada sai daqui.",
+      contact: "Links e contato",
       language: "Idioma e site",
       game_files: "Arquivos do jogo",
       overlay: "Overlay",
@@ -1309,9 +1337,8 @@ export const pt: ExtMessages = {
     },
     skins: {
       name: "Skins",
-      title: "Aparência e Skins",
-      intro:
-        "Escolha o tema visual do addon: troca paleta de cores, 18 banners, ícones, molduras ornamentais e os 6 memes temáticos. O exemplo muda na hora; o app só muda ao salvar.",
+      title: "Tema",
+      intro: "O exemplo muda na hora. O app só muda quando você salva.",
       ornate_frames: "Usar molduras ornamentais pintadas nas janelas soltas",
       ornate_frames_hint:
         "Exibe cantos, brasão, laterais e rodapé da skin selecionada. Desligado, usa o contorno SVG leve.",
@@ -1392,6 +1419,7 @@ export const pt: ExtMessages = {
     },
     waystone: {
       title: "Pedras-guia",
+      presets: "Presets",
       intro:
         "Escolha os presets que combinam com o dano e a defesa da sua build.",
       overrides: "Suas mudanças por mod",
@@ -1417,6 +1445,8 @@ export const pt: ExtMessages = {
       results: "Mostrando {shown} de {total}. Refine a busca para ver o resto.",
     },
     layout: {
+      name: "Janelas",
+      game: "Com o jogo",
       title: "Painel com abas",
       intro:
         "As janelas grandes (verificador de build, mods por base, gemas…) abrem juntas num painel na lateral, uma aba para cada.",
@@ -1435,7 +1465,8 @@ export const pt: ExtMessages = {
         "Manda um Esc ao jogo ao abrir o overlay e outro ao voltar para ele. Só pausa jogando solo. Com o inventário ou outro painel aberto, o Esc fecha o painel em vez de pausar.",
     },
     price_check: {
-      title: "Preço",
+      view: "O que aparece no item",
+      view_intro: "Vale para o Ctrl+D e as outras teclas de item.",
       compact:
         "Modo compacto no Ctrl+D e no Alt+D: a decisão, os mods que importam e o preço",
       ninja: "Mostrar preço rápido e histórico do poe.ninja",
@@ -1461,9 +1492,11 @@ export const pt: ExtMessages = {
       game_folder_hint: "Deixe vazio para usar a pasta padrão do jogo.",
     },
     ai: {
-      title: "IA (opcional)",
-      intro:
-        "Usa um assistente de IA instalado no seu PC (Claude, Gemini ou Codex) para responder perguntas e traduzir notas. Escolha um preset; os campos abaixo são só para ajuste fino.",
+      name: "IA",
+      use: "Usar a IA",
+      fine: "Ajuste fino",
+      fine_intro: "Só mexa se o preset não servir.",
+      test_title: "Testar",
       enabled: "Usar IA",
       model_preset: "Preset de modelo",
       custom_model: "Configuração personalizada",
@@ -2075,6 +2108,14 @@ export const pt: ExtMessages = {
     back: "Continuar editando",
   },
   xp: {
+    strip: "Faixa",
+    how: "Como a conta funciona",
+    how_loss:
+      "Se o seu nível passa muito do nível da área, ou fica muito abaixo, os monstros dão menos experiência.",
+    how_target:
+      "A folga é de 3 níveis, mais 1 a cada 16 níveis seus. Os quadrados verdes da faixa são as áreas dentro dela.",
+    how_limit:
+      "Acima do nível 95, ou em áreas acima do 70, o número pode não ser exato.",
     settings_name: "Experiência",
     format: "Formato da faixa",
     format_full: "Painel completo",

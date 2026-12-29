@@ -231,7 +231,7 @@
             {{ t(entry) }}
           </li>
           <li class="bg-gray-700 px-4 py-1 text-gray-100">
-            {{ t("ext.settings.name") }}
+            {{ t("ext.settings.layout.name") }}
           </li>
         </ul>
         <div class="showcase__settings-body min-h-0 flex-1 overflow-hidden p-4">
@@ -248,7 +248,7 @@
             v-else-if="settingsPage"
             :config="appConfig"
           />
-          <SettingsAddon v-else :config="appConfig" />
+          <SettingsLayout v-else :config="appConfig" />
         </div>
       </div>
     </div>
@@ -269,7 +269,7 @@ import { findWidget } from "@/web/settings/utils";
 import { setWaystoneSettings } from "../../adapters/ee2-config/waystone-settings";
 import type { MapCheckConfig } from "@/web/map-check/common";
 import MapCheck from "@/web/map-check/MapCheck.vue";
-import SettingsAddon from "../../ui/settings/SettingsAddon.vue";
+import SettingsLayout from "../../ui/settings/SettingsLayout.vue";
 import BuildTab from "../../ui/loot-filter/BuildTab.vue";
 import CustomizeTab from "../../ui/loot-filter/CustomizeTab.vue";
 import HomeTab from "../../ui/loot-filter/HomeTab.vue";

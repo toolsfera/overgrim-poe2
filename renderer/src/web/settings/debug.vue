@@ -1,6 +1,6 @@
 <template>
   <div class="ext-theme ext-settings ext-settings--fill">
-    <ExtSection :title="t('settings.debug')">
+    <ExtSection :title="t('ext.settings.page.record')">
       <div class="ext-settings__switches">
         <ExtSwitch v-model="logKeys"
           >{{ t("settings.debug_hotkeys")
