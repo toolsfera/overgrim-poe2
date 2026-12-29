@@ -1,15 +1,21 @@
 import { shallowRef } from "vue";
 import { pobApp } from "../../adapters/host/build-files-client";
+import { defineExtStore } from "../stores/define-ext-store";
 
 /** Página oficial, com o instalador e a versão portátil. */
 export const POB_DOWNLOAD =
   "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases/latest";
 
-/** O PoB instalado: onde está e se está aberto. `null` fora do Windows, sem botão. */
-export const pobStatus = shallowRef<{
-  exe: string | null;
-  running: boolean;
-} | null>(null);
+export const { pobStatus } = defineExtStore("pob-app", {
+  scope: "app",
+  state: () => ({
+    /** O PoB instalado: onde está e se está aberto. `null` fora do Windows, sem botão. */
+    pobStatus: shallowRef<{
+      exe: string | null;
+      running: boolean;
+    } | null>(null),
+  }),
+});
 
 export async function refreshPobStatus(): Promise<void> {
   const res = await pobApp("status");

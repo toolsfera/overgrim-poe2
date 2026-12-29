@@ -7,6 +7,7 @@ import {
 import { supportIdOf } from "../../core/build-checker/guide-hints";
 import { offerUndo, UNDO_MS } from "../toast/toast-store";
 import { selectedBuild, selectedBuildKey } from "./selected-build";
+import { defineExtStore } from "../stores/define-ext-store";
 
 /** "Já troquei": as trocas de gemas feitas no jogo, de cada build, até o PoB trazer dados novos. */
 const stored = useToolStorage<Record<string, DoneSwap[]>>("gem-swaps", {});
@@ -56,12 +57,21 @@ function markSwap({ skill, put, take }: SwapMark): void {
  * Marcadas há menos de 5 segundos. A linha continua no lugar, com "Desfazer" onde estava o
  * quadradinho: se ela sumisse na hora, a lista subiria e o próximo clique cairia em outra troca.
  */
-const pending = reactive(
-  new Map<
-    string,
-    { commit: () => void; timer: ReturnType<typeof setTimeout> }
-  >(),
-);
+const { pending } = defineExtStore("gem-swaps", {
+  scope: "session",
+  state: () => ({
+    pending: reactive(
+      new Map<
+        string,
+        { commit: () => void; timer: ReturnType<typeof setTimeout> }
+      >(),
+    ),
+  }),
+  onReset: () => {
+    for (const { timer } of pending.values()) clearTimeout(timer);
+  },
+  stored: ["gem-swaps"],
+});
 const idOf = ({ skill, put, take }: SwapMark) =>
   JSON.stringify([selectedBuildKey.value, skill, put, take]);
 export const isSwapPending = (mark: SwapMark) => pending.has(idOf(mark));

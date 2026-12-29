@@ -80,10 +80,13 @@ describe("defineExtStore", () => {
 
   it("chama onReset só no escopo dela, ainda com o estado antigo", () => {
     const seen = vi.fn();
-    const { open } = defineExtStore("test-hook", {
+    const open = ref(false);
+    defineExtStore("test-hook", {
       scope: "character",
-      state: () => ({ open: ref(false) }),
-      onReset: () => seen(open.value),
+      state: () => ({ open }),
+      onReset: () => {
+        seen(open.value);
+      },
     });
     open.value = true;
     resetExtStores("build");

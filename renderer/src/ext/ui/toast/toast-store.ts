@@ -1,5 +1,6 @@
 import { shallowRef } from "vue";
 import type { UndoKind } from "./undo-messages";
+import { defineExtStore } from "../stores/define-ext-store";
 
 /** Avisos curtos no canto superior direito ("Configurações salvas" etc.). */
 export type ToastSeverity = "success" | "info" | "warn" | "error";
@@ -16,9 +17,16 @@ export interface Toast {
 const DEFAULT_LIFE_MS = 3000;
 const MAX_TOASTS = 4;
 
-export const toasts = shallowRef<Toast[]>([]);
 let nextId = 0;
 const timers = new Map<number, ReturnType<typeof setTimeout>>();
+export const { toasts } = defineExtStore("toast", {
+  scope: "session",
+  state: () => ({ toasts: shallowRef<Toast[]>([]) }),
+  onReset: () => {
+    for (const timer of timers.values()) clearTimeout(timer);
+    timers.clear();
+  },
+});
 
 export function showToast(
   toast: Omit<Toast, "id" | "severity"> & {

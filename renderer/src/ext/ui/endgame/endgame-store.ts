@@ -4,6 +4,7 @@ import {
   loadEndgameProgress,
   saveEndgameProgress,
 } from "../../adapters/storage/endgame-progress";
+import { defineExtStore } from "../stores/define-ext-store";
 
 export const ENDGAME_TABS = [
   "start",
@@ -16,10 +17,15 @@ export const ENDGAME_TABS = [
 export type EndgameTab = (typeof ENDGAME_TABS)[number];
 
 /** O que estava aberto, mantido entre aberturas da janela; outra tela pode escolher o chefe. */
-export const endgameState = reactive({
-  tab: "start" as EndgameTab,
-  boss: "arbiter-ash",
-  mechanic: "conquerors",
+export const { endgameState } = defineExtStore("endgame", {
+  scope: "session",
+  state: () => ({
+    endgameState: reactive({
+      tab: "start" as EndgameTab,
+      boss: "arbiter-ash",
+      mechanic: "conquerors",
+    }),
+  }),
 });
 
 const saved = reactive({ marks: loadEndgameProgress() });

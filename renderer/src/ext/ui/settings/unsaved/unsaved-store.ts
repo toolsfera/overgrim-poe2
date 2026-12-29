@@ -9,6 +9,7 @@ import {
   setWaystoneSettings,
 } from "../../../adapters/ee2-config/waystone-settings";
 import type { MapCheckConfig } from "@/web/map-check/common";
+import { defineExtStore } from "../../stores/define-ext-store";
 
 /**
  * Alterações não salvas da janela de configurações.
@@ -21,8 +22,17 @@ import type { MapCheckConfig } from "@/web/map-check/common";
 
 type Tracking = { clone: Config; snapshotJson: string };
 
-const tracking = shallowRef<Tracking | null>(null);
 let originals = new WeakMap<object, object>();
+const { tracking, pendingChoice } = defineExtStore("unsaved", {
+  scope: "session",
+  state: () => ({
+    tracking: shallowRef<Tracking | null>(null),
+    pendingChoice: shallowRef<((choice: UnsavedChoice) => void) | null>(null),
+  }),
+  onReset: () => {
+    originals = new WeakMap();
+  },
+});
 
 /** Começa (ou recomeça, depois de salvar) a comparar `clone` com o estado atual dele. */
 export function startTracking(clone: Config): void {
@@ -134,10 +144,6 @@ function normalizeExtSettings(config: Config): void {
 // --- Diálogo -------------------------------------------------------------------
 
 export type UnsavedChoice = "save" | "discard" | "back";
-
-const pendingChoice = shallowRef<((choice: UnsavedChoice) => void) | null>(
-  null,
-);
 
 export const unsavedDialogOpen = computed(() => pendingChoice.value !== null);
 

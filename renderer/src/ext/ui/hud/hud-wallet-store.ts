@@ -1,11 +1,17 @@
 import { computed, ref } from "vue";
 import { computeHudWallet, type HudRect } from "../../core/layout/hud-wallet";
+import { defineExtStore } from "../stores/define-ext-store";
 
-const rects = ref<Record<number, HudRect>>({});
-const walletOrder = ref<number[]>([]);
-const screenHeight = ref(
-  typeof window === "undefined" ? 1080 : window.innerHeight,
-);
+const { rects, walletOrder, screenHeight } = defineExtStore("hud-wallet", {
+  scope: "app",
+  state: () => ({
+    rects: ref<Record<number, HudRect>>({}),
+    walletOrder: ref<number[]>([]),
+    screenHeight: ref(
+      typeof window === "undefined" ? 1080 : window.innerHeight,
+    ),
+  }),
+});
 
 if (typeof window !== "undefined") {
   window.addEventListener("resize", () => {

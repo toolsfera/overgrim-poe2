@@ -52,6 +52,7 @@ import type {
   TierOverride,
   VisualOverride,
 } from "../../core/loot-filter/types";
+import { defineExtStore } from "../stores/define-ext-store";
 
 export const DEFAULT_FILTER_NAME = "Overgrim";
 
@@ -79,9 +80,21 @@ export const filterName = computed({
   set: (name: string) => update({ name }),
 });
 
-const source = shallowRef<LoadedSource | null>(null);
-export const loading = shallowRef(false);
-export const loadError = shallowRef<string | null>(null);
+let autoSaveTimer: ReturnType<typeof setTimeout> | undefined;
+const store = defineExtStore("loot-filter", {
+  scope: "app",
+  state: () => ({
+    source: shallowRef<LoadedSource | null>(null),
+    loading: shallowRef(false),
+    loadError: shallowRef<string | null>(null),
+    /** Resultado da última gravação, manual ou automática, para a tela mostrar. */
+    saveState: shallowRef<SaveState>({ kind: "idle" }),
+  }),
+  onReset: () => clearTimeout(autoSaveTimer),
+  stored: ["loot-filter"],
+});
+const { source } = store;
+export const { loading, loadError, saveState } = store;
 
 /** Filtro SOFT do estilo, como veio (sem rigor nem ajustes). */
 export const sourceDoc = computed(() => source.value?.doc ?? null);
@@ -410,15 +423,12 @@ export function resetAll() {
   offerUndo("filter", () => (overrides.value = before));
 }
 
-/** Resultado da última gravação, manual ou automática, para a tela mostrar. */
 export type SaveState =
   | { kind: "idle" }
   | { kind: "saving"; auto: boolean }
   | { kind: "saved"; path: string; at: Date; auto: boolean }
   | { kind: "blocked"; folder: string; appPath: string }
   | { kind: "error"; code: string };
-
-export const saveState = shallowRef<SaveState>({ kind: "idle" });
 
 /** Grava no jogo e atualiza `saveState`. */
 export async function saveToGame(auto = false): Promise<void> {
@@ -481,7 +491,6 @@ export const autoSave = computed({
 });
 
 export const AUTO_SAVE_DELAY_MS = 1000;
-let autoSaveTimer: ReturnType<typeof setTimeout> | undefined;
 
 // Grava 1 s depois da última mudança. Ignora a primeira carga da base (texto vazio
 // antes), para abrir o widget não regravar o arquivo do jogo.

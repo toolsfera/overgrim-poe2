@@ -6,9 +6,15 @@ import { placeWorn, type WornItem } from "../../core/build-checker/worn-gear";
 import type { EquipmentSlot } from "../../core/build-checker/types";
 import { offerUndo, showToast } from "../toast/toast-store";
 import { selectedBuild, selectedBuildKey } from "./selected-build";
+import { defineExtStore } from "../stores/define-ext-store";
 
 /** Peças trocadas de cada build (arquivo do PoB, link ou código colado). */
 const stored = useToolStorage<Record<string, WornItem[]>>("worn-gear", {});
+defineExtStore("worn-gear", {
+  scope: "build",
+  state: () => ({}),
+  stored: ["worn-gear"],
+});
 
 function isWorn(value: unknown): value is WornItem {
   const w = value as Partial<WornItem> | null;

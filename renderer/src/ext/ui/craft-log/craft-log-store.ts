@@ -10,6 +10,7 @@ import {
   recordSnapshot,
   type CraftHistory,
 } from "../../core/crafting/item-diff";
+import { defineExtStore } from "../stores/define-ext-store";
 
 const stored = useToolStorage<CraftHistory[]>("craft-log", []);
 
@@ -27,17 +28,21 @@ function isHistory(value: unknown): value is CraftHistory {
 export const craftHistory = computed(() =>
   Array.isArray(stored.value) ? stored.value.filter(isHistory) : [],
 );
-/** Peça aberta no painel; copiar outra troca para ela. */
-export const openCraftId = ref<number | null>(null);
-
-/** O item inteiro da última captura; só na memória, para o conselho do próximo orbe. */
-export const lastCaptured = shallowRef<{
-  id: number;
-  item: ParsedItem;
-} | null>(null);
-
-/** O último item veio do Ctrl+C simples, que não traz os mods. */
-export const simpleCopy = ref(false);
+export const { openCraftId, lastCaptured, simpleCopy } = defineExtStore(
+  "craft-log",
+  {
+    scope: "session",
+    state: () => ({
+      /** Peça aberta no painel; copiar outra troca para ela. */
+      openCraftId: ref<number | null>(null),
+      /** O item inteiro da última captura; só na memória, para o conselho do próximo orbe. */
+      lastCaptured: shallowRef<{ id: number; item: ParsedItem } | null>(null),
+      /** O último item veio do Ctrl+C simples, que não traz os mods. */
+      simpleCopy: ref(false),
+    }),
+    stored: ["craft-log"],
+  },
+);
 
 /**
  * Guarda o item copiado como um passo (ou abre o histórico dele). Só recebe o que veio de um

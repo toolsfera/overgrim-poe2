@@ -15,6 +15,7 @@ import { toggleGameWidgets } from "../hud/game-widgets";
 import { searchForBuild } from "../search/search-for-build";
 import { useLeaveOverlay } from "../composables/use-leave-overlay";
 import { xpEditing } from "../leveling/xp-edit-store";
+import { watchStoreContext } from "../stores/store-context";
 import { useOpenWidget } from "../composables/use-open-widget";
 import { noteFirstStep } from "../welcome/first-steps-store";
 import { lookupState } from "./lookup-store";
@@ -31,6 +32,7 @@ export default defineComponent({
     const { t } = useExtI18n();
     useLeaveOverlay(() => (xpEditing.value = false));
     usePathStageNotice();
+    watchStoreContext();
     const controller = MainProcess.onEvent(
       "MAIN->CLIENT::widget-action",
       (e) => {

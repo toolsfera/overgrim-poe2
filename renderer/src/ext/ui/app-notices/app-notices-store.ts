@@ -5,12 +5,22 @@ import {
   loadDismissedNotices,
   saveDismissedNotices,
 } from "../../adapters/storage/app-notices-dismissed";
+import { defineExtStore } from "../stores/define-ext-store";
 
 const REFRESH_MS = 30 * 60 * 1000;
 const ORDER: AppNoticeLevel[] = ["urgent", "attention", "info"];
 
-const notices = shallowRef<AppNotice[]>([]);
-const dismissed = ref(loadDismissedNotices());
+let askedAt = 0;
+const { notices, dismissed } = defineExtStore("app-notices", {
+  scope: "app",
+  state: () => ({
+    notices: shallowRef<AppNotice[]>([]),
+    dismissed: ref(loadDismissedNotices()),
+  }),
+  onReset: () => {
+    askedAt = 0;
+  },
+});
 
 /** Um por vez, o mais urgente primeiro. */
 export const currentAppNotice = computed(
@@ -21,7 +31,6 @@ export const currentAppNotice = computed(
     null,
 );
 
-let askedAt = 0;
 async function refresh(): Promise<void> {
   if (Date.now() - askedAt < REFRESH_MS) return;
   askedAt = Date.now();

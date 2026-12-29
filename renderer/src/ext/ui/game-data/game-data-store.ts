@@ -14,13 +14,25 @@ import {
   loadGameDataSeen,
   saveGameDataSeen,
 } from "../../adapters/storage/game-data-seen";
+import { defineExtStore } from "../stores/define-ext-store";
 
 /** Reler a versão instalada custa pouco, mas não precisa ser a cada abertura do overlay. */
 const REFRESH_MS = 10 * 60 * 1000;
 
-export const gameData = shallowRef<GameDataStatus | null>(null);
-export const gameDataBusy = ref(false);
-const seen = reactive(loadGameDataSeen());
+let askedAt = 0;
+const store = defineExtStore("game-data", {
+  scope: "app",
+  state: () => ({
+    gameData: shallowRef<GameDataStatus | null>(null),
+    gameDataBusy: ref(false),
+    seen: reactive(loadGameDataSeen()),
+  }),
+  onReset: () => {
+    askedAt = 0;
+  },
+});
+const { seen } = store;
+export const { gameData, gameDataBusy } = store;
 
 export const currentNotice = computed(() =>
   gameData.value ? gameDataNotice(gameData.value, seen) : null,
@@ -35,7 +47,6 @@ export const staleGameData = computed(() => {
   return game ? { game, data: gameData.value!.using.game } : null;
 });
 
-let askedAt = 0;
 export async function refreshGameData(force = false): Promise<void> {
   if (!force && Date.now() - askedAt < REFRESH_MS) return;
   askedAt = Date.now();

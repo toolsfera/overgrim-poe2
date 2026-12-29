@@ -2,6 +2,7 @@ import { computed } from "vue";
 import { useToolStorage } from "../../adapters/host/tool-storage";
 import { offerUndo } from "../toast/toast-store";
 import { selectedBuildKey } from "./selected-build";
+import { defineExtStore } from "../stores/define-ext-store";
 
 /**
  * Skills fora do guia que a pessoa escolheu "Aceitar e manter", guardadas por build.
@@ -10,6 +11,11 @@ const stored = useToolStorage<Record<string, string[]>>(
   "accepted-outside-skills",
   {},
 );
+defineExtStore("accepted-outside", {
+  scope: "build",
+  state: () => ({}),
+  stored: ["accepted-outside-skills"],
+});
 
 function listOf(key: string): string[] {
   const raw: unknown = stored.value?.[key];

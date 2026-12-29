@@ -7,12 +7,18 @@ import {
 import { useToolStorage } from "../../adapters/host/tool-storage";
 import { selectedBuild, selectedPlan } from "../build-checker/selected-build";
 import { firstStepRows } from "../../core/onboarding/first-steps";
+import { defineExtStore } from "../stores/define-ext-store";
 
 /** O que só se sabe na hora em que acontece; o resto sai do estado do app. */
 const stored = useToolStorage<{ price?: boolean; filter?: boolean }>(
   "first-steps",
   {},
 );
+defineExtStore("first-steps", {
+  scope: "app",
+  state: () => ({}),
+  stored: ["first-steps"],
+});
 
 export const firstStepsOn = computed(
   () => getAddonSettings(AppConfig()).firstSteps,

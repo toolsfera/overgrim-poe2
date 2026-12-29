@@ -4,8 +4,14 @@ import {
   itemPlace,
   type ItemPlace,
 } from "../../core/build-checker/cursor-place";
+import { defineExtStore } from "../stores/define-ext-store";
 
-const last = shallowRef<{ text: string; place?: ItemPlace }>();
+const { last } = defineExtStore("item-place", {
+  scope: "character",
+  state: () => ({
+    last: shallowRef<{ text: string; place?: ItemPlace }>(),
+  }),
+});
 
 /** Guarda onde estava o item copiado; um item vindo da busca do app não está em lugar nenhum. */
 export function noteItemPlace(

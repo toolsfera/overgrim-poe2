@@ -2,9 +2,14 @@ import { ref, shallowRef } from "vue";
 import { AppConfig } from "@/web/Config";
 import type { Widget, WidgetManager } from "@/web/overlay/interfaces";
 import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
+import {
+  loadSidePinned,
+  saveSidePinned,
+} from "../../adapters/storage/side-pinned";
 import { isHudLayer } from "../hud/hud-mode";
 import { isSideWidgetType } from "./decisor-groups";
 import { overlayOpenedByHotkey, UNDOCKED_FLAG } from "./dock-store";
+import { defineExtStore } from "../stores/define-ext-store";
 
 type SideCandidate = Pick<
   Widget,
@@ -16,45 +21,44 @@ export interface SideMeta {
   removable?: boolean;
 }
 
-/** Corpo da coluna lateral, onde o widget ativo é teleportado. */
-export const sidePanel = shallowRef<HTMLElement | null>(null);
-/** Widget lateral focado na coluna. */
-export const activeSideId = ref<number | null>(null);
-/** Quando true, a coluna lateral está recolhida (ex.: clique na miniatura ativa ou tela estreita). */
-export const sideCollapsed = ref(false);
-const PIN_STORAGE_KEY = "ext-side-pinned";
-function readSidePinned(): boolean {
-  try {
-    return (
-      typeof localStorage !== "undefined" &&
-      localStorage.getItem(PIN_STORAGE_KEY) === "1"
-    );
-  } catch {
-    return false;
-  }
-}
-/** Mantém a coluna lateral aberta mesmo quando o widget está vazio. */
-export const sidePinned = ref(readSidePinned());
+export const {
+  sidePanel,
+  activeSideId,
+  sideCollapsed,
+  sidePinned,
+  sideEditingId,
+  decisorHeight,
+  sideColumnWidth,
+  stepChipOpen,
+  sideMeta,
+} = defineExtStore("side", {
+  scope: "app",
+  state: () => ({
+    /** Corpo da coluna lateral, onde o widget ativo é teleportado. */
+    sidePanel: shallowRef<HTMLElement | null>(null),
+    /** Widget lateral focado na coluna. */
+    activeSideId: ref<number | null>(null),
+    /** Quando true, a coluna lateral está recolhida (ex.: clique na miniatura ativa ou tela estreita). */
+    sideCollapsed: ref(false),
+    /** Mantém a coluna lateral aberta mesmo quando o widget está vazio. */
+    sidePinned: ref(loadSidePinned()),
+    /** Widget lateral com edição inline ligada pelo cabeçalho da coluna. */
+    sideEditingId: ref<number | null>(null),
+    /** Altura medida da barra inferior O Decisor, em px (0 = escondida). */
+    decisorHeight: ref(0),
+    /** Largura medida da coluna lateral quando visível, em px (0 = recolhida/vazia). */
+    sideColumnWidth: ref(0),
+    /** Abre ou fecha a faixa da Etapa da build quando ela está recolhida em chip (1680 e notebooks). */
+    stepChipOpen: ref(false),
+    /** Metadados dos widgets atualmente montados na coluna lateral. */
+    sideMeta: ref<Record<number, SideMeta>>({}),
+  }),
+});
+
 export function setSidePinned(pinned: boolean): void {
   sidePinned.value = pinned;
-  try {
-    if (typeof localStorage !== "undefined") {
-      localStorage.setItem(PIN_STORAGE_KEY, pinned ? "1" : "0");
-    }
-  } catch {
-    // ignore storage errors
-  }
+  saveSidePinned(pinned);
 }
-/** Widget lateral com edição inline ligada pelo cabeçalho da coluna. */
-export const sideEditingId = ref<number | null>(null);
-/** Altura medida da barra inferior O Decisor, em px (0 = escondida). */
-export const decisorHeight = ref(0);
-/** Largura medida da coluna lateral quando visível, em px (0 = recolhida/vazia). */
-export const sideColumnWidth = ref(0);
-/** Abre ou fecha a faixa da Etapa da build quando ela está recolhida em chip (1680 e notebooks). */
-export const stepChipOpen = ref(false);
-/** Metadados dos widgets atualmente montados na coluna lateral. */
-export const sideMeta = ref<Record<number, SideMeta>>({});
 
 function isAllowedInSide(widget: SideCandidate): boolean {
   return (

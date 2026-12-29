@@ -7,10 +7,17 @@ import {
 import { useModGuide } from "./mod-guide";
 import { campaignLive } from "../reference/campaign-live";
 import { selectedBuild, selectedPlan } from "./selected-build";
+import { defineExtStore } from "../stores/define-ext-store";
 
 /** Os caminhos são fixos: carregam uma vez para todas as janelas. */
-const paths = shallowRef<Record<string, BuildPath>>({});
 let started = false;
+const { paths } = defineExtStore("build-path", {
+  scope: "app",
+  state: () => ({ paths: shallowRef<Record<string, BuildPath>>({}) }),
+  onReset: () => {
+    started = false;
+  },
+});
 
 /** O caminho do modelo escolhido e a etapa do nível lido do jogo (`undefined` sem nível). */
 export function useBuildPath() {

@@ -19,17 +19,27 @@ import {
   type MapSession,
   type SessionCurrency,
 } from "../../core/reference/map-session";
+import { defineExtStore } from "../stores/define-ext-store";
 
 const saved = useToolStorage<MapSessionStorage>("map-session", {
   active: null,
   history: [],
 });
-const data = shallowRef(normalizeMapSessions(saved.value));
-export const mapSessions = readonly(data);
 let currentArea: LoadZoneEvent | null = null;
 let character = "";
 let lastLog: ClientLogEvent | null = null;
 let saving = false;
+const { data } = defineExtStore("map-session", {
+  scope: "session",
+  state: () => ({ data: shallowRef(normalizeMapSessions(saved.value)) }),
+  onReset: () => {
+    currentArea = null;
+    character = "";
+    lastLog = null;
+  },
+  stored: ["map-session"],
+});
+export const mapSessions = readonly(data);
 watch(
   saved,
   (value) => {

@@ -26,6 +26,7 @@ import {
   selectedBuildKey,
   selectedPlan,
 } from "./selected-build";
+import { defineExtStore } from "../stores/define-ext-store";
 
 interface StepChoices extends StageNoticeMemory {
   /** Começo da etapa que o jogador já marcou como feita. */
@@ -59,12 +60,24 @@ function save(patch: Partial<StepChoices>) {
   ]);
 }
 
-/** Última subida de nível do log, para antes da primeira desta sessão. */
-const loggedLevel = ref<{
-  name: string;
-  className: string;
-  level: number;
-} | null>(null);
+const store = defineExtStore("stage-step", {
+  scope: "character",
+  state: () => ({
+    /** Última subida de nível do log, para antes da primeira desta sessão. */
+    loggedLevel: ref<{
+      name: string;
+      className: string;
+      level: number;
+    } | null>(null),
+    /** O aviso apareceu sozinho por cima do jogo, por alguns segundos. */
+    stepPushed: ref(false),
+    /** Conferido ao abrir o overlay: ninguém fica olhando o aviso voltar. */
+    checkedAt: ref(Date.now()),
+  }),
+  stored: ["build-steps"],
+});
+const { loggedLevel, checkedAt } = store;
+export const { stepPushed } = store;
 const live = computed(() =>
   campaignLive.charLevel > 0
     ? {
@@ -126,16 +139,12 @@ export const currentRespec = computed(() => {
 });
 
 const inTown = computed(() => /town|hideout/i.test(campaignLive.zone));
-/** O aviso apareceu sozinho por cima do jogo, por alguns segundos. */
-export const stepPushed = ref(false);
 export const stepReady = computed(
   () => !!(currentStep.value || currentRespec.value) && inTown.value,
 );
 const stage = computed(() =>
   stageId(currentStep.value?.min, currentRespec.value?.atLevel),
 );
-/** Conferido ao abrir o overlay: ninguém fica olhando o aviso voltar. */
-const checkedAt = ref(Date.now());
 export const checkSnooze = () => (checkedAt.value = Date.now());
 export const stepSnoozed = computed(() =>
   isSnoozed(choices.value, stage.value, checkedAt.value),
