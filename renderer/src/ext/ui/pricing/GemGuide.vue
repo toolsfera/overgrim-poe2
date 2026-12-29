@@ -100,9 +100,9 @@ const props = defineProps<{ item: ParsedItem }>();
 
 const { t } = useExtI18n();
 const tagName = useGemTagName();
-const { cutText } = useGemCut();
+const { groups } = useGemCut();
 const openWidget = useOpenWidget();
-const { gainOf, roleOf } = useGemLine();
+const { gainOf, roleOf, shortLevel } = useGemLine();
 
 const uncut = computed(() => parseUncutGem(props.item));
 const isGem = computed(
@@ -182,24 +182,28 @@ const suggestions = computed<Suggestion[]>(() => {
       return {
         key: `${index}-${s.gemRef}-${s.skillName}`,
         cutName: localGemName(gemToCut(s.gemRef)),
-        cutText: cut?.tier ? cutText(cut) : "",
+        cutText: cut?.tier
+          ? [shortLevel(cut.tier), groups(cut)].filter(Boolean).join(" · ")
+          : "",
         line: {
           name: localGemName(s.gemRef),
           english: englishGemName(s.gemRef),
           icon: gemIcon(s.gemRef) ?? genericGemIcon(s.kind === "support"),
-          why: [
-            action,
+          why:
             s.kind === "support"
-              ? t("build_checker.gems.guide.for_skill", { skill: s.skillName })
-              : "",
-            s.replacesRef
-              ? t("build_checker.gems.guide.replaces", [
-                  localGemName(s.replacesRef),
-                ])
-              : "",
-          ]
-            .filter(Boolean)
-            .join(" "),
+              ? [
+                  t("build_checker.gems.guide.for_skill", {
+                    skill: s.skillName,
+                  }),
+                  s.replacesRef
+                    ? t("build_checker.gems.guide.replaces", [
+                        localGemName(s.replacesRef),
+                      ])
+                    : "",
+                ]
+                  .filter(Boolean)
+                  .join(", ")
+              : action,
           gain: gainOf(s.gain),
           ...roleOf(s.role, s.gain),
           flags: [],
@@ -293,18 +297,13 @@ const answer = computed<Answer | undefined>(() => {
   return {
     tone: "good",
     icon: "check",
-    title: t("build_checker.gems.guide.ready_needed"),
-    detail: [
-      t(`build_checker.gems.action.${hint.action}`),
-      t("build_checker.gems.guide.for_skill", { skill }),
-      hint.replacesRef
-        ? t("build_checker.gems.guide.replaces", [
-            localGemName(hint.replacesRef),
-          ])
-        : "",
-    ]
-      .filter(Boolean)
-      .join(" "),
+    title: t("build_checker.gems.guide.ready_needed", { skill }),
+    detail:
+      hint.replacesRef &&
+      t(
+        `build_checker.gems.guide.${hint.action === "upgrade" ? "upgrade" : "swap"}`,
+        [localGemName(hint.replacesRef)],
+      ),
     gain: gainOf(hint.gain),
   };
 });
