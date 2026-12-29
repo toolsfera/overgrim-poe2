@@ -2430,8 +2430,7 @@ export const pt: ExtMessages = {
       "Carregue sua build no Verificador de build para saber se melhorou.",
     unchanged: "{n} mod igual | {n} mods iguais",
     no_changes: "Nada mudou nos mods nem nos valores desta peça.",
-    no_changes_corrupted:
-      "Só corrompeu — nada mudou nos mods nem nos encaixes.",
+    no_changes_corrupted: "Só corrompeu: nada mudou nos mods nem nos encaixes.",
     timeline: "Passos",
     start: "Começo",
     current: "Agora",
@@ -2480,7 +2479,7 @@ export const pt: ExtMessages = {
       },
       "worn-full": {
         title: "Peça em uso (afixos cheios)",
-        why: "Esta já é a sua peça equipada. Mexer nos mods agora exige Anulação ou Caos (arriscado) — ou siga o acabamento abaixo.",
+        why: "Esta já é a sua peça equipada. Mexer nos mods agora exige Anulação ou Caos (arriscado). O mais seguro é seguir o acabamento abaixo.",
       },
       "other_piece": "O guia usa {type} aqui. Gaste pouco nesta peça.",
       "odds": ". Dos {total} tipos de mod possíveis, {useful} ajudam a build.",

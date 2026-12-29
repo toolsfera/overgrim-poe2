@@ -81,12 +81,12 @@ export const PRICING_MESSAGES = {
       desecrate: "Considerar mod profanado (Abismo) se ainda faltar um ajuste",
       vaal_title: "Orbe Vaal (risco alto)",
       vaal_body:
-        "Pode dar encaixe extra, implícito/encantamento ou melhorar tiers — mas trava a peça e pode piorar. Use Presságio da Corrupção se quiser evitar resultado neutro.",
+        "Pode dar encaixe extra, implícito/encantamento ou melhorar tiers, mas trava a peça e pode piorar. Use Presságio da Corrupção se quiser evitar resultado neutro.",
     },
     tier: {
       best: "Melhor tier deste mod ({total} no total).",
-      worst: "Tier {rank} de {total} — pior tier deste mod (T1 é o melhor).",
-      mid: "Tier {rank} de {total} — {above} acima deste (T1 é o melhor).",
+      worst: "Tier {rank} de {total}: pior tier deste mod (T1 é o melhor).",
+      mid: "Tier {rank} de {total}: {above} acima deste (T1 é o melhor).",
       one_above: "1 tier acima",
       many_above: "{n} tiers acima",
       cap: "Nível do item já permite o melhor tier (T{rank}).",
@@ -175,12 +175,12 @@ export const PRICING_MESSAGES = {
         "Consider a desecrated mod (Abyss) if the item still lacks one",
       vaal_title: "Vaal Orb (high risk)",
       vaal_body:
-        "Can add a socket, implicit/enchant, or boost tiers — but locks the item and can brick it. Pair with Omen of Corruption to avoid a no-effect outcome.",
+        "Can add a socket, implicit/enchant, or boost tiers, but locks the item and can brick it. Pair with Omen of Corruption to avoid a no-effect outcome.",
     },
     tier: {
       best: "Best tier for this mod ({total} total).",
-      worst: "Tier {rank} of {total} — lowest tier for this mod (T1 is best).",
-      mid: "Tier {rank} of {total} — {above} (T1 is best).",
+      worst: "Tier {rank} of {total}: lowest tier for this mod (T1 is best).",
+      mid: "Tier {rank} of {total}: {above} (T1 is best).",
       one_above: "1 tier above",
       many_above: "{n} tiers above",
       cap: "Item level already allows the highest reachable tier (T{rank}).",

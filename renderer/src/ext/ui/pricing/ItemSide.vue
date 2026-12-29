@@ -31,12 +31,7 @@
           <ItemQuality v-else :item="item" embedded :open-compare="!hasSteps" />
         </div>
       </section>
-      <!-- Lado a lado com o preço, o craft fica embaixo dos dois (PriceCheckWindow). -->
-      <CraftLogPanel
-        v-if="!joint?.sideBySide.value"
-        embedded
-        class="ext-side__pane--craft"
-      />
+      <CraftLogPanel embedded class="ext-side__pane--craft" />
     </template>
   </div>
 </template>
@@ -62,16 +57,15 @@ import CraftLogPanel from "../craft-log/CraftLogPanel.vue";
 import ChargedItemReview from "./ChargedItemReview.vue";
 import ColumnTitle from "./ColumnTitle.vue";
 import ItemQuality from "./ItemQuality.vue";
-import { useJointView } from "./joint-view";
 import { isWaystone } from "./use-item-views";
 
 /**
- * Ao lado do preço: o item serve para a build? Em abas, sem o preço do lado, o craft vem embaixo.
+ * Ao lado do preço, dois quadros: o item serve para a build (em cima, com ao menos 60% da altura) e
+ * vale gastar mais um orbe (preso embaixo, só do tamanho que precisar).
  * Nome, valor e atalhos ficam só na janela de preço.
  */
 defineProps<{ item: ParsedItem }>();
 const { t } = useExtI18n();
-const joint = useJointView();
 /** Sem build, o guia ou modelo que marca os mods. */
 const { guide } = useModGuide(() => undefined);
 const wm = inject<WidgetManager>("wm")!;
@@ -114,7 +108,8 @@ const hasSteps = computed(
   overflow-y: auto;
 }
 .ext-side__pane--craft {
-  max-height: 40%;
+  flex: none;
+  max-height: calc(var(--ext-side-room, 90vh) * 0.4);
 }
 .ext-side__utility :deep(button) {
   border-color: transparent;

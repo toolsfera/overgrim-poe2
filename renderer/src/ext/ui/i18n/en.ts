@@ -2429,7 +2429,7 @@ export const en = {
     no_build: "Load your build in the Build checker to know if it got better.",
     unchanged: "{n} mod unchanged | {n} mods unchanged",
     no_changes: "No mods or values changed on this item.",
-    no_changes_corrupted: "Corrupted only — no mods or sockets changed.",
+    no_changes_corrupted: "Corrupted only: no mods or sockets changed.",
     timeline: "Steps",
     start: "Start",
     current: "Now",
@@ -2478,7 +2478,7 @@ export const en = {
       },
       "worn-full": {
         title: "Equipped piece (full affixes)",
-        why: "This is already your equipped piece. Changing mods now takes Annul or Chaos (risky) — or finish it with the endgame steps below.",
+        why: "This is already your equipped piece. Changing mods now takes Annul or Chaos (risky). The safer path is finishing it with the steps below.",
       },
       "other_piece": "The guide uses {type} here. Spend little on this piece.",
       "odds": ". Of {total} possible mod types, {useful} help the build.",

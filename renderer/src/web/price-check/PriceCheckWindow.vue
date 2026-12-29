@@ -231,12 +231,6 @@
             :item="item.value"
           />
         </div>
-        <!-- [ext] preso embaixo, na largura das duas colunas -->
-        <craft-log-panel
-          v-if="framedSell && showDecision"
-          embedded
-          class="ext-pc-craft"
-        />
       </div>
     </ExtFrame>
     <webview
@@ -307,7 +301,6 @@ import ReloadTradeData from "./fallback/ReloadTradeData.vue";
 import { PRICE_REM } from "@/ext/core/pricing/item-columns"; // [ext]
 import { PRICE_ONLY_TARGET } from "@/ext/adapters/host/price-only-hotkey"; // [ext]
 import { COMPACT_REM, isCompact } from "@/ext/ui/pricing/compact-mode"; // [ext]
-import CraftLogPanel from "@/ext/ui/craft-log/CraftLogPanel.vue"; // [ext]
 import CompactToggle from "@/ext/ui/pricing/CompactToggle.vue"; // [ext]
 import ColumnTitle from "@/ext/ui/pricing/ColumnTitle.vue"; // [ext]
 import ItemCompact from "@/ext/ui/pricing/ItemCompact.vue"; // [ext]
@@ -393,7 +386,6 @@ export default defineComponent({
     ItemDecision,
     ItemCompact,
     CompactToggle,
-    CraftLogPanel,
     ItemViewTabs,
     WrongLanguage, // [ext]
   },
@@ -716,23 +708,19 @@ export default defineComponent({
   min-height: 0;
   min-width: 0;
 }
-/* [ext] Três quadros sobre o fundo escuro: o vão entre eles diz onde um acaba e o outro começa. */
+/* [ext] Três quadros sobre o fundo escuro, com um vão entre eles: o preço desce a altura toda, para
+   os anúncios caberem, e ao lado ficam a build em cima e o craft embaixo (ItemSide). */
 .ext-pc-shell--framed {
-  --pc-room: calc(100vh - 20px);
+  --ext-side-room: calc(100vh - v-bind(DECISION_HEIGHT) - 20px - 0.75rem);
   gap: var(--ext-space-3);
-  max-height: var(--pc-room);
+  max-height: calc(100vh - 20px);
   background: var(--ext-bg);
 }
 .ext-pc-shell--framed > .ext-pc-body {
   flex: 0 1 auto;
   gap: var(--ext-space-3);
 }
-/* Nunca mais que 40% do que sobra embaixo da decisão: a build fica com o resto. */
-.ext-pc-craft {
-  flex: none;
-  max-height: calc((var(--pc-room) - v-bind(DECISION_HEIGHT)) * 0.4);
-}
-/* Os dois quadros de cima terminam juntos, mesmo com pouco a dizer sobre o preço. */
+/* Vai até embaixo mesmo com pouco a dizer sobre o preço. */
 .ext-pc-sell--framed {
   align-self: stretch;
   height: auto;
@@ -744,7 +732,7 @@ export default defineComponent({
   flex: 1;
   min-height: 0;
 }
-/* A lista de anúncios rola aqui dentro e nada dela passa para o quadro de baixo. */
+/* A lista de anúncios rola aqui dentro e nada dela sai do quadro. */
 .ext-pc-sell__body {
   position: relative;
   overflow: hidden;

@@ -34,8 +34,8 @@ Uma janela nova começa por um destes. Misturar dois numa tela só, apenas em ab
   no Verificador) fica no alto, de ponta a ponta, não na lateral.
 - **Aba e conteúdo são uma peça só:** a cor da aba escolhida continua numa faixa por cima do conteúdo (`BuildCheckerReport.vue`).
 - **`ExtNow` é um só por tela.** Leva o próximo passo, onde se está ou o que falta.
-- **Quadros da mesma janela** (Ctrl+D): cada um com `ColumnTitle` numa faixa cheia, sobre o fundo escuro, com um vão entre eles. A leitura
-  vai em Z: a resposta no alto à esquerda, o que se faz e o resultado embaixo, até o canto direito.
+- **Quadros da mesma janela** (Ctrl+D): cada um com `ColumnTitle` numa faixa cheia, sobre o fundo escuro, com um vão entre eles. O preço
+  desce a altura toda à esquerda, porque os anúncios precisam dela; à direita, a build em cima (60% ou mais) e o craft embaixo.
 - **Etapas de um caminho** (atos, capítulos): `ExtStages` no alto, com o nome ou o progresso de cada uma.
 - **Poucos números que contam a história:** `ExtFigures`. Rótulo e valor em lista: `ExtFacts`.
 - **Tabela em janela estreita:** `ext-table--stack`, com `data-label` em cada célula.
