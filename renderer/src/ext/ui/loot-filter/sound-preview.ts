@@ -1,12 +1,10 @@
 // Prévia dos sons de alerta do filtro. Com os sons próprios ligados, toca o mesmo
 // arquivo que o jogo vai tocar; desligados, os sons são do jogo (não vêm com o app) e
 // cada número toca um carrilhão sintetizado, só para distinguir um do outro.
+import { loadSound, SOUNDS_URL } from "../../adapters/ext-data/load-sound";
 import { shallowRef } from "vue";
 import { customSoundFile } from "../../core/loot-filter/custom-sounds";
 import { customSounds } from "./loot-filter-store";
-
-/** Onde o app serve os sons próprios (pasta `public` do renderer). */
-export const SOUNDS_URL = "/ext-data/loot-filter/sounds";
 
 /** O arquivo que está tocando e quanto já tocou, de 0 a 1. */
 export const nowPlaying = shallowRef<{ file: string; progress: number }>();
@@ -84,9 +82,8 @@ const BARS = 40;
 const peaks = new Map<string, Promise<number[]>>();
 
 async function readPeaks(file: string): Promise<number[]> {
-  const res = await fetch(`${SOUNDS_URL}/${file}`);
   const audio = await new OfflineAudioContext(1, 1, 44100).decodeAudioData(
-    await res.arrayBuffer(),
+    await loadSound(file),
   );
   const data = audio.getChannelData(0);
   const size = Math.max(1, Math.floor(data.length / BARS));

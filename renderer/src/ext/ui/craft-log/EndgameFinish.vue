@@ -28,7 +28,7 @@ import type { ParsedItem } from "@/parser";
 import {
   endgameFinishPlan,
   type EndgameFinishKind,
-} from "../../core/crafting/endgame-finish";
+} from "../../adapters/ee2-item/endgame-finish";
 import { AppIcon } from "../components";
 import type { IconName } from "../icons/icons";
 import { usePricingMessages } from "../pricing/pricing-messages";

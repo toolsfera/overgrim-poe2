@@ -4,9 +4,9 @@ import {
   parseWindowAdvice,
   windowAdvicePrompt,
   type WindowEntry,
-} from "./window-advice";
-import { WINDOW_TOPICS } from "./window-topics";
-import { pt } from "../../ui/i18n/pt";
+} from "../../core/ai/window-advice";
+import { WINDOW_TOPICS } from "../../core/ai/window-topics";
+import { pt } from "../i18n/pt";
 
 const about = pt.widget_menu.about as Record<string, string>;
 const entries: WindowEntry[] = Object.keys(WINDOW_TOPICS).map((id) => ({

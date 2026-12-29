@@ -60,4 +60,64 @@ export default defineConfigWithVueTs(
       "@typescript-eslint/consistent-type-assertions": "off",
     },
   },
+
+  // [ext] As camadas do addon: ui → adapters → core (docs/dev/ARCHITECTURE.md, Regras de dependência).
+  {
+    files: ["src/ext/core/**/*.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              regex: "(^|/)(adapters|ui)/|^@/(?!ext/core/)|^(vue|electron)$",
+              message:
+                "O core é TypeScript puro: recebe dados e devolve dados. O que depende do EE2 vai em adapters.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ["src/ext/adapters/**/*.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              regex: "^(\\.\\./)+ui/|^@/ext/ui/",
+              message: "adapters não conhece a tela.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ["src/ext/ui/**/*.{ts,vue}"],
+    ignores: ["**/*.test.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              regex: "^@/web/",
+              message:
+                "A interface fala com o EE2 pela fachada em adapters/ee2.",
+            },
+          ],
+        },
+      ],
+      "no-restricted-globals": [
+        "error",
+        ...["fetch", "localStorage", "sessionStorage"].map((name) => ({
+          name,
+          message: "Rede e disco ficam em adapters.",
+        })),
+      ],
+    },
+  },
 );
