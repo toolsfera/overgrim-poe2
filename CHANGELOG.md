@@ -10,6 +10,7 @@ All notable changes to Overgrim. The base app changes are in the [Exiled Exchang
 - Gems tab and What helps: pick a skill on the left and read it on the right. Both tabs open on the same skill, and its name stays in view.
 - Gems over the game: the pinned list shrinks to the current swap and the next three, and Cut mode groups swaps by the uncut gem you need.
 - Gem swaps show the gem going out pointing at the one going in, free sockets are drawn, and cautions are a yellow icon with the reason on hover.
+- Fixed the button in Game search, Saved, showing an internal code instead of "Waystones".
 - Fixed the gem list asking to put in a support the guide wants and then to take it out again.
 - Price check: the verdict shows once at the top, the build column is no longer clipped on the right, and filter numbers are no longer cut off.
 - Map Session: currency and the start, pause and finish buttons stay in the footer.

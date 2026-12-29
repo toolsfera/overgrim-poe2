@@ -11,7 +11,7 @@
         small
         variant="primary"
         icon="filter"
-        :label="t('game_search.sections.waystone')"
+        :label="t('game_search.waystones')"
         @click="$emit('build')"
       />
     </ExtEmptyState>
