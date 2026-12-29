@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { HostClipboard } from "../../main/src/shortcuts/HostClipboard";
-import { board } from "./electron-stub";
+import { board, clipboard } from "./electron-stub";
 
 const ITEM = "Item Class: Boots\nRarity: Rare";
 const OTHER = "Item Class: Rings\nRarity: Rare";
@@ -25,6 +25,7 @@ beforeEach(() => {
   runOn("win32");
   vi.useFakeTimers();
   board.text = "";
+  board.items = [];
   board.log = [];
 });
 afterEach(() => {
@@ -43,6 +44,29 @@ describe("ler o item com a área de transferência assíncrona", () => {
 
   it("devolve o que a pessoa tinha copiado, se a opção estiver ligada", async () => {
     board.text = "anotação";
+    const read = make(true).readItemText(gameCopies(ITEM));
+    await vi.advanceTimersByTimeAsync(700);
+    expect(await read).toBe(ITEM);
+    expect(board.text).toBe("anotação");
+  });
+
+  it("devolve a imagem que a pessoa tinha copiado", async () => {
+    const image = { types: ["image/png"] };
+    board.items = [image];
+    const read = make(true).readItemText(() => {
+      setTimeout(() => {
+        board.text = ITEM;
+        board.items = [];
+      }, 20);
+    });
+    await vi.advanceTimersByTimeAsync(700);
+    expect(await read).toBe(ITEM);
+    expect(board.items).toEqual([image]);
+  });
+
+  it("conteúdo que o sistema não deixa ler não impede a cópia do item", async () => {
+    board.text = "anotação";
+    vi.spyOn(clipboard, "read").mockRejectedValueOnce(new Error("negado"));
     const read = make(true).readItemText(gameCopies(ITEM));
     await vi.advanceTimersByTimeAsync(700);
     expect(await read).toBe(ITEM);

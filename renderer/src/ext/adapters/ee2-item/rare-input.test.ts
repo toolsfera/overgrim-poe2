@@ -130,4 +130,27 @@ Item Level: 80
       ),
     ).toEqual(["life", "energy shield", "resistance"]);
   });
+
+  it("lê o texto do mod só quando nenhuma tag foi entendida", async () => {
+    const { normalizeRareTags } = await import("./rare-input");
+    const penetration = [
+      {
+        stat: { ref: "Damage Penetrates #% Fire Resistance" },
+        translation: { string: "Damage Penetrates #% Fire Resistance" },
+      },
+    ] as never;
+    expect(normalizeRareTags(["Damage", "Elemental"], penetration)).toEqual([
+      "Damage",
+      "Elemental",
+    ]);
+    expect(normalizeRareTags([], penetration)).toEqual([]);
+    expect(
+      normalizeRareTags([], [
+        {
+          stat: { ref: "+#% to Fire Resistance" },
+          translation: { string: "+#% to Fire Resistance" },
+        },
+      ] as never),
+    ).toEqual(["resistance", "elemental"]);
+  });
 });

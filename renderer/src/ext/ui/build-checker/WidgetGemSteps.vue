@@ -355,7 +355,10 @@ export default defineComponent({
       nextTick(placeButtons).catch(() => undefined);
     }
 
+    /** Trocar de habilidade no meio da conta descarta a resposta da anterior. */
+    let pobRequest = 0;
     async function loadPobSupports(skillId: string, skillRef: string) {
+      const request = ++pobRequest;
       const engineBuild = selectedBuildForEngine.value;
       if (!engineBuild) {
         pobState.value = { loading: false, error: true, items: [] };
@@ -363,6 +366,7 @@ export default defineComponent({
       }
       pobState.value = { loading: true, error: false, items: [] };
       const skillsAnswer = await askPobEngine(engineBuild, { op: "skills" });
+      if (request !== pobRequest) return;
       if (skillsAnswer.isErr()) {
         pobState.value = { loading: false, error: true, items: [] };
         return;
@@ -381,6 +385,7 @@ export default defineComponent({
         op: "supports",
         index: skill.index,
       });
+      if (request !== pobRequest) return;
       if (optionsAnswer.isErr()) {
         pobState.value = { loading: false, error: true, items: [] };
         return;
@@ -498,7 +503,7 @@ export default defineComponent({
         includeWalletTabs: true,
         includeHudActions: true,
         cornerOnlyWhenOff: true,
-        // Todos os widgets ocultos ficam em linha na faixa reservada da barra inferior.
+        // Todos os widgets ocultos ficam em linha na faixa reservada do canto superior direito.
         offCornerRect: () => minimizedSlotFor(GEM_STEPS_TYPE, wm.size.value),
       },
     );

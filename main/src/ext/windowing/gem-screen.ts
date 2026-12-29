@@ -109,7 +109,8 @@ export function watchGemScreen(
 ): { setWatching: (active: boolean) => void; sync: () => void } {
   let watching = false;
   let timer: ReturnType<typeof setInterval> | undefined;
-  let current: "skills" | "cut" = "skills";
+  /** Sem leitura ainda: a primeira sempre avisa, porque a tela guarda o modo da última sessão. */
+  let current: "skills" | "cut" | undefined;
   let nonCutStreak = 0;
 
   const stop = (): void => {
@@ -146,7 +147,7 @@ export function watchGemScreen(
     if (detectGemCuttingScreen(buf, width, height)) {
       nonCutStreak = 0;
       if (current !== "cut") emitScreen("cut");
-    } else if (current === "cut") {
+    } else if (current !== "skills") {
       nonCutStreak++;
       if (nonCutStreak >= LEAVE_CONFIRM_TICKS) {
         nonCutStreak = 0;

@@ -105,6 +105,26 @@ function clientTagMap(): Record<string, string> {
   return map;
 }
 
+/** As tags que dá para ler no texto do mod em inglês. */
+function inferredTags(text: string): string[] {
+  const found: string[] = [];
+  if (/\b(?:attack|cast|movement) speed\b/i.test(text)) found.push("speed");
+  if (/\bcritical\b/i.test(text)) found.push("critical");
+  if (/\b(?:increased .*damage|adds .* damage)\b/i.test(text)) {
+    found.push("damage");
+    if (/\bphysical\b/i.test(text)) found.push("physical");
+  }
+  if (/\bmaximum life\b/i.test(text)) found.push("life");
+  if (/\benergy shield\b/i.test(text)) found.push("energy shield");
+  if (/\bresistance\b/i.test(text) && !/\bpenetrates?\b/i.test(text)) {
+    found.push("resistance");
+    if (/\bchaos\b/i.test(text)) found.push("chaos");
+    if (/\b(?:fire|cold|lightning|elemental)\b/i.test(text))
+      found.push("elemental");
+  }
+  return found;
+}
+
 /**
  * Converte tags localizadas (ex.: PT-BR do cliente) para as chaves canônicas em inglês
  * usadas em `rare-estimate.json`, preservando tags já em inglês e inferindo tags óbvias
@@ -113,8 +133,8 @@ function clientTagMap(): Record<string, string> {
 export function normalizeRareTags(
   rawTags: readonly string[],
   stats: ParsedModifier["stats"],
+  dynamicMap = clientTagMap(),
 ): string[] {
-  const dynamicMap = clientTagMap();
   const out: string[] = [];
   const seen = new Set<string>();
 
@@ -144,23 +164,16 @@ export function normalizeRareTags(
   const combined = stats
     .map((s) => `${s.translation.string} ${s.stat.ref}`)
     .join(" ");
+  const recognized = out.some((tag) =>
+    CANONICAL_TAG_KEYS.has(tag.toLowerCase()),
+  );
+  // Estas duas faltam até no cliente em inglês.
   if (/\blevel of all .*skills?\b/i.test(combined)) pushTag("gem");
   if (/\b(?:minion|allies in your presence)\b/i.test(combined))
     pushTag("minion");
-  if (/\b(?:attack|cast|movement) speed\b/i.test(combined)) pushTag("speed");
-  if (/\bcritical\b/i.test(combined)) pushTag("critical");
-  if (/\b(?:increased .*damage|adds .* damage)\b/i.test(combined)) {
-    pushTag("damage");
-    if (/\bphysical\b/i.test(combined)) pushTag("physical");
-  }
-  if (/\bmaximum life\b/i.test(combined)) pushTag("life");
-  if (/\benergy shield\b/i.test(combined)) pushTag("energy shield");
-  if (/\bresistance\b/i.test(combined)) {
-    pushTag("resistance");
-    if (/\bchaos\b/i.test(combined)) pushTag("chaos");
-    if (/\b(?:fire|cold|lightning|elemental)\b/i.test(combined))
-      pushTag("elemental");
-  }
+  // O jogo já disse do que o mod trata: o texto só completa quando nenhuma tag foi entendida.
+  // Senão "penetra resistência" contaria como resistência.
+  if (!recognized) inferredTags(combined).forEach(pushTag);
 
   return out;
 }
@@ -178,6 +191,7 @@ export function hasModTiers(item: ParsedItem): boolean {
 }
 
 export function rareInputFromItem(item: ParsedItem): RareEstimateInput {
+  const clientTags = clientTagMap();
   return {
     canCraft: !item.isCorrupted && !item.isUnmodifiable,
     slot: itemSlot(item),
@@ -190,7 +204,7 @@ export function rareInputFromItem(item: ParsedItem): RareEstimateInput {
             ? m.info.generation
             : undefined,
         tier: m.info.tier,
-        tags: normalizeRareTags(m.info.tags, m.stats),
+        tags: normalizeRareTags(m.info.tags, m.stats, clientTags),
         label: modLabel(m, itemLines(item)),
       })),
   };

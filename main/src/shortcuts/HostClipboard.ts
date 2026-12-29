@@ -2,11 +2,11 @@ import { clipboard, Clipboard, type ClipboardItem } from "electron";
 import type { Logger } from "../RemoteLogger";
 
 type SavedClipboard =
-  | { kind: "items"; items: ClipboardItem[] }
-  | { kind: "text"; text: string };
+  { kind: "items"; items: ClipboardItem[] } | { kind: "text"; text: string };
 
+/** Um formato que o sistema não deixa ler não pode impedir a cópia do item: vale o texto. */
 async function snapshotClipboard(): Promise<SavedClipboard> {
-  const items = await clipboard.read();
+  const items = await clipboard.read().catch(() => []);
   if (items.length > 0) return { kind: "items", items };
   return { kind: "text", text: await clipboard.readText() };
 }
