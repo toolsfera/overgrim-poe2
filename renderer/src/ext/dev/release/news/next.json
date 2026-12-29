@@ -16,8 +16,8 @@
     },
     {
       "type": "changed",
-      "pt": "Ctrl+D: a resposta com a arte do item no alto, o craft embaixo do preço e uma janela que cobre bem menos do jogo.",
-      "en": "Ctrl+D: the answer with the item art on top, crafting under the price and a window that covers much less of the game."
+      "pt": "Ctrl+D: a resposta com a arte do item no alto, preço de um lado, build e craft do outro, e mais anúncios à vista depois da busca.",
+      "en": "Ctrl+D: the answer with the item art on top, price on one side, build and craft on the other, and more listings in view after a search."
     },
     {
       "type": "changed",
@@ -26,8 +26,8 @@
     },
     {
       "type": "added",
-      "pt": "Overlays fixos em jogo ganharam pílula com ícone e olho unificada e efeito wallet clicável quando empilham.",
-      "en": "Pinned in-game overlays now share an icon + eye toggle pill and a clickable wallet stack when overlapping."
+      "pt": "Faixa de experiência: só o próximo alvo com nome, inteiro, e o resto em ícones. Na cidade ela encolhe, e o botão de esconder fica dentro.",
+      "en": "Experience strip: only the next target is named, in full, and the rest are icons. It shrinks in town, with the hide button inside."
     },
     {
       "type": "added",
@@ -91,8 +91,8 @@
     },
     {
       "type": "changed",
-      "pt": "Padronização visual: diálogos, botões de ícone e cores de mods agora seguem a skin ativa, com testes de padrão.",
-      "en": "UI standardization: dialogs, icon buttons and mod value colors now follow the active skin, guarded by design tests."
+      "pt": "Preço rápido: as moedas principais já abrem com preço e variação, o alfinete escolhe o que vigiar e a busca aceita nomes em inglês.",
+      "en": "Quick price: main currencies open with price and change, a pin picks what to watch, and search also takes English names."
     },
     {
       "type": "added",

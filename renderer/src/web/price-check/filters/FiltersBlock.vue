@@ -360,6 +360,8 @@ export default defineComponent({
     return {
       t,
       statsVisibility,
+      // [ext] a janela do preço recolhe os mods quando faltaria lugar para os anúncios
+      foldStats: () => (statsVisibility.disabled = true),
       showHidden,
       showFilterSources,
       totalSelectedMods: computed(() => {

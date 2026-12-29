@@ -25,7 +25,11 @@ button {
   padding: 3px 8px;
   cursor: pointer;
 }
-button:hover {
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button:hover:enabled {
   border-color: #b388ff;
 }
 input {
@@ -123,6 +127,26 @@ h4 {
 }
 .tree button[data-on] {
   border-color: #b388ff;
+}
+.changes {
+  display: grid;
+  gap: 2px;
+  flex: none;
+  max-height: 120px;
+  overflow-y: auto;
+  color: #ffb74d;
+}
+.changes > div {
+  display: flex;
+  align-items: start;
+  gap: 6px;
+}
+.changes span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.changes button {
+  padding: 0 6px;
 }
 .props {
   display: grid;

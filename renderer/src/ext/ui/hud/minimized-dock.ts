@@ -3,7 +3,7 @@ import { computed, ref } from "vue";
 export const PILL_HEIGHT = 28;
 export const PILL_GAP = 6;
 const TRAY_PAD_X = 5;
-const TRAY_PAD_Y = 3;
+const TRAY_PAD_Y = 1;
 const TRAY_TOP = 10;
 const TRAY_RIGHT = 12;
 

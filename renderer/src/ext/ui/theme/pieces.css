@@ -307,7 +307,7 @@
 @scope ([data-ext-banner="baixo"]) to (:scope .ext-sample) {
   :scope .ext-theme .ext-banner {
     min-height: 3.25rem;
-    padding-block: var(--ext-space-2);
+    padding-block: var(--ext-space-3);
   }
 }
 /* O título e a explicação na mesma linha, com a arte à direita. */

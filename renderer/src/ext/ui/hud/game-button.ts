@@ -18,9 +18,9 @@ const STYLE = `
   button { position: absolute; box-sizing: border-box; display: grid; place-items: center;
     margin: 0; padding: 0; border: 1px solid; border-radius: 3px; cursor: pointer;
     user-select: none; -webkit-user-select: none; }
-  button[data-act="corner"] { display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 0 4px;
-    border-color: transparent; opacity: 0.96; box-shadow: 0 3px 10px rgb(0 0 0 / 0.82);
-    transition: filter 120ms, background 120ms, border-color 120ms; }
+  button[data-act="corner"] { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 4px;
+    border-color: transparent; background: rgb(0 0 0 / 0.01); opacity: 0.85; transition: filter 120ms, opacity 120ms; }
+  button[data-act="corner"] > * { filter: drop-shadow(0 0 2px #000) drop-shadow(0 0 1px #000); }
   button:not([data-act="corner"], [data-act="wallet"], [data-over], [data-undo], :hover) svg { opacity: 0; }
   button[data-undo]::after { content: ""; position: absolute; right: 0; bottom: 0; left: 0; height: 2px;
     background: currentColor; transform-origin: left; animation: time 5s linear forwards; }
@@ -87,6 +87,10 @@ export function useGameButtons(
     const box = widget.value?.getBoundingClientRect();
     if (!box?.width) return null;
     const cWidth = options.cornerWidth?.() ?? CORNER_PX;
+    /** O widget pode dizer onde o olho fica; senão, é no canto de cima, à direita. */
+    const slotEl = widget.value!.querySelector("[data-hud-corner]");
+    watchCornerLine(slotEl?.parentElement ?? null);
+    const slot = slotEl?.getBoundingClientRect();
     const cornerTop =
       box.height < CORNER_PX + 2 * MARGIN_PX
         ? Math.max(0, Math.round(box.top + (box.height - CORNER_PX) / 2))
@@ -94,14 +98,23 @@ export function useGameButtons(
     const customOff = onlyCorner() ? options.offCornerRect?.() : null;
     const corner = customOff
       ? { act: "corner", over: false, ...customOff }
-      : {
-          act: "corner",
-          over: false,
-          left: box.right - cWidth - MARGIN_PX,
-          top: cornerTop,
-          width: cWidth,
-          height: CORNER_PX,
-        };
+      : slot?.width
+        ? {
+            act: "corner",
+            over: false,
+            left: slot.left,
+            top: slot.top,
+            width: slot.width,
+            height: slot.height,
+          }
+        : {
+            act: "corner",
+            over: false,
+            left: box.right - cWidth - MARGIN_PX,
+            top: cornerTop,
+            width: cWidth,
+            height: CORNER_PX,
+          };
     const ticks =
       onlyCorner() || options.noTicks
         ? []
@@ -228,6 +241,14 @@ export function useGameButtons(
   }
 
   const observer = new ResizeObserver(schedulePlace);
+  /** A linha que leva o olho cresce por dentro, sem mudar o tamanho do widget: também conta. */
+  let cornerLine: Element | null = null;
+  function watchCornerLine(line: Element | null) {
+    if (line === cornerLine) return;
+    if (cornerLine) observer.unobserve(cornerLine);
+    if (line) observer.observe(line);
+    cornerLine = line;
+  }
   const styleObserver = new MutationObserver(schedulePlace);
   onMounted(() => {
     if (widget.value) {

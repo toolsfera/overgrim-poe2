@@ -45,8 +45,14 @@
 .ext-table__pick {
   cursor: pointer;
 }
-/* O mouse clareia por cima do que a linha já tem; a escolhida continua a mais forte. */
-.ext-table > tbody > tr:not(.ext-table__group, .ext-table__aside):hover > * {
+/* O mouse clareia por cima do que a linha já tem; a escolhida continua a mais forte. A célula que
+   vale por várias linhas fica de fora: acesa, passaria da linha que está sob o mouse. */
+.ext-table
+  > tbody
+  > tr:not(.ext-table__group, .ext-table__aside):hover:where(
+    :not(:has(> [rowspan]:not([rowspan="1"]):hover))
+  )
+  > :where(:not([rowspan]:not([rowspan="1"]))) {
   background: var(--ext-hover);
 }
 .ext-table

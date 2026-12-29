@@ -3,6 +3,8 @@ import "tippy.js/dist/tippy.css";
 import "./theme/tooltip.css";
 
 const HOVER_DELAY_MS = 220;
+/** Com mais linhas que isto é lista ou conta, não frase. */
+const LONG_LINES = 4;
 
 function normalizeText(value: string | null | undefined): string {
   return (value ?? "").trim().replace(/\s+/g, " ");
@@ -47,6 +49,7 @@ export function installTooltips() {
 
     const body = document.createElement("div");
     body.className = "ext-tooltip__description";
+    if (description.split("\n").length > LONG_LINES) body.dataset.long = "";
     for (const text of description.split(/\n\s*\n/)) {
       const paragraph = document.createElement("p");
       paragraph.textContent = text;

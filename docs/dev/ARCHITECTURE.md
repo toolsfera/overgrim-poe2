@@ -780,7 +780,8 @@ mudaram na fonte.
 
 Botão "Inspecionar" no canto de baixo (ou Ctrl+Shift+X), só com o `dev.cmd` rodando. O mouse mostra classes, medidas, o nível de espaço do
 tema e o arquivo do componente; o clique prende o elemento para mudar classes e valores, nele ou em todos da mesma classe. Nada vai para o
-código: "Copiar mudanças" leva o CSS com o valor de antes. Fica em `renderer/src/ext/dev/inspector`, fora do build.
+código: cada mudança fica guardada neste computador, mesmo se a tela recarregar, e "Copiar mudanças" leva todas num JSON com o
+arquivo, o elemento, o antes e o depois. As de uma classe inteira voltam a valer ao recarregar; as de um elemento só ficam na lista. Fica em `renderer/src/ext/dev/inspector`, fora do build.
 
 ## Aba Desenvolvedor
 

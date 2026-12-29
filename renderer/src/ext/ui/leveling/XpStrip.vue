@@ -29,6 +29,8 @@
           >{{ expText }}</span
         >
         <span class="ext-xp__headline">{{ headline }}</span>
+        <!-- O olho que esconde no jogo entra aqui (Widget.vue). -->
+        <span class="ext-xp__eye" data-hud-corner />
       </div>
       <!-- Régua: um quadrado por nível de área. Verdes rendem bem; o alto é a área atual. -->
       <div
@@ -78,6 +80,7 @@ import { widgetImage } from "../dock/widget-icons";
 import AreaSights from "../area/AreaSights.vue";
 import { useExtI18n } from "../i18n";
 import { xpEditing } from "./xp-edit-store";
+import type { Resting } from "../../core/reference/areas";
 import { useXpView } from "./xp-view";
 
 /** Quanto a área rende de XP, se vale ficar e quais áreas rendem melhor. */
@@ -88,11 +91,12 @@ const props = withDefaults(
     known: boolean;
     /** 0 enquanto o log não disse em que área o personagem está. */
     area: number;
+    resting?: Resting;
     showExp: boolean;
     /** Overlay aberto: o nível pode ser corrigido com o mouse. */
     editable?: boolean;
   }>(),
-  { editable: true },
+  { editable: true, resting: undefined },
 );
 const emit = defineEmits<{
   (e: "level", value: number): void;
@@ -152,6 +156,15 @@ const cells = computed(() => xpRuler(props.level, props.area));
 .ext-xp__headline {
   color: var(--ext-ink);
   font-size: var(--ext-text-md);
+}
+.ext-xp__eye {
+  /* Ícone e olho, do tamanho da pílula da bandeja dos escondidos. */
+  width: 50px;
+  height: 1.5rem;
+  margin-block: -0.25rem;
+  margin-inline-start: auto;
+  align-self: center;
+  anchor-name: --ext-hud-corner;
 }
 .ext-xp__ruler {
   display: flex;

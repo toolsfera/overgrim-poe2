@@ -1,5 +1,9 @@
 <template>
-  <div v-if="visible" class="ext-theme ext-rare">
+  <div
+    v-if="visible"
+    class="ext-theme ext-rare"
+    :data-folded="folded || undefined"
+  >
     <p v-if="loadError" class="ext-rare__muted">
       {{ t("rare_estimate.load_error", [loadError]) }}
     </p>
@@ -30,8 +34,19 @@
         >
           <ExtIcon name="info" />
         </span>
+        <ExtButton
+          v-if="brief"
+          small
+          icon-only
+          variant="ghost"
+          icon="chevron-down"
+          class="ext-rare__open"
+          :label="t(folded ? 'rare_estimate.more' : 'rare_estimate.less')"
+          :aria-expanded="!folded"
+          @click="opened = !opened"
+        />
       </div>
-      <ul v-if="highlights.length && !compact" class="ext-rare__reasons">
+      <ul v-if="highlights.length && !short" class="ext-rare__reasons">
         <li
           v-for="reason in highlights"
           :key="reason.label"
@@ -40,15 +55,12 @@
           {{ reason.label }}
         </li>
       </ul>
-      <FunReaction
-        v-if="reaction && !compact && !isWorn"
-        :reaction="reaction"
-      />
-      <p v-if="openAffixes && !compact" class="ext-rare__muted">
+      <FunReaction v-if="reaction && !short && !isWorn" :reaction="reaction" />
+      <p v-if="openAffixes && !short" class="ext-rare__muted">
         {{ openAffixes }}
       </p>
       <p
-        v-if="estimate.lowItemLevel && openAffixes && !compact"
+        v-if="estimate.lowItemLevel && openAffixes && !short"
         class="ext-rare__muted"
       >
         {{
@@ -58,11 +70,11 @@
           ])
         }}
       </p>
-      <p v-if="combosText && !compact" class="ext-rare__muted">
+      <p v-if="combosText && !short" class="ext-rare__muted">
         {{ combosText }}
       </p>
       <ItemDestination
-        v-if="destination && !isWorn"
+        v-if="destination && !isWorn && !folded"
         :destination="destination"
       />
     </template>
@@ -70,7 +82,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import type { ParsedItem } from "@/parser";
 import { AppConfig } from "@/web/Config";
 import {
@@ -87,7 +99,7 @@ import { loadRareEstimateWeights } from "../../adapters/ext-data/load-rare-estim
 import { useSlowFlag } from "../composables/use-slow-flag";
 import { formatNumber, useExtI18n } from "../i18n";
 import { pickReaction } from "../../core/fun/reactions";
-import { ExtIcon } from "../components";
+import { ExtButton, ExtIcon } from "../components";
 import FunReaction from "../fun/FunReaction.vue";
 import ItemDestination from "./ItemDestination.vue";
 import { useJointView } from "./joint-view";
@@ -103,7 +115,16 @@ const props = defineProps<{
   item: ParsedItem;
   /** Só o veredito: os mods já estão em cima. */
   compact?: boolean;
+  /** Com os anúncios na tela, vira uma linha e deixa o espaço para eles. */
+  brief?: boolean;
 }>();
+const opened = ref(false);
+const folded = computed(() => Boolean(props.brief) && !opened.value);
+const short = computed(() => Boolean(props.compact) || folded.value);
+watch(
+  () => props.brief,
+  () => (opened.value = false),
+);
 
 const { t, locale } = useExtI18n();
 const msg = usePricingMessages();
@@ -244,6 +265,40 @@ const reaction = computed(() =>
 .ext-rare__info:hover,
 .ext-rare__info:focus-visible {
   color: var(--ext-gold);
+}
+/* A flecha só gira: aberta ou fechada, tem o mesmo peso do "i" ao lado. */
+.ext-rare .ext-rare__open {
+  grid-area: open;
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+  color: var(--ext-muted);
+}
+.ext-rare .ext-rare__open:is(:hover, :focus-visible) {
+  color: var(--ext-gold);
+}
+.ext-rare__open :deep(.ext-icon) {
+  transition: rotate 120ms;
+}
+.ext-rare__open[aria-expanded="true"] :deep(.ext-icon) {
+  rotate: 180deg;
+}
+.ext-rare:has(.ext-rare__open) .ext-rare__head {
+  column-gap: var(--ext-space-2);
+  grid-template:
+    "title info open" auto
+    "verdict verdict verdict" auto / 1fr auto auto;
+}
+.ext-rare[data-folded] {
+  padding-block: var(--ext-space-2);
+}
+.ext-rare[data-folded] .ext-rare__head {
+  grid-template: "title verdict info open" auto / auto 1fr auto auto;
+  align-items: center;
+}
+.ext-rare[data-folded] .ext-rare__verdict {
+  margin-inline-start: var(--ext-space-1);
+  font-size: var(--ext-text-box);
 }
 .ext-rare__verdict--vendor {
   color: var(--ext-ink);

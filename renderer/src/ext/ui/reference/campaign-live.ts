@@ -4,6 +4,7 @@ import { levelUpOf } from "@ipc/ext/current-character";
 import { parseClientLogText } from "@/web/client-log/client-log-parser";
 import {
   findArea,
+  restingPlace,
   rewardKey,
   type CampaignData,
   type QuestReward,
@@ -373,7 +374,7 @@ function reachArea(d: CampaignData, zone: string) {
 
 function enterZone(zone: string, level: number): void {
   campaignLive.zone = zone;
-  if (!/town|hideout/i.test(zone)) campaignLive.fightLevel = level;
+  if (!restingPlace(zone)) campaignLive.fightLevel = level;
 }
 
 /** Chamado pelo useClientLog do EE2 a cada evento lido do Client.txt. */

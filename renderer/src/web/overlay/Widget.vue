@@ -764,14 +764,7 @@ export default defineComponent({
     );
     function gameEyeStyle(corner: boolean) {
       if (!corner) return undefined;
-      const c = gameEyeColors.value;
-      return c
-        ? {
-            color: c.gold,
-            borderColor: `color-mix(in srgb, ${c.bronze} 58%, transparent)`,
-            background: c.raised || c.background,
-          }
-        : undefined;
+      return { color: gameEyeColors.value?.gold };
     }
 
     const { startRemoveTimer, cancelRemoveTimer, isRemoving } = useRemovable(
@@ -1219,6 +1212,20 @@ export default defineComponent({
   &:hover {
     background: var(--ext-panel-raised);
   }
+}
+
+/* O widget que reserva um lugar para o olho recebe ele ali, dentro da própria faixa. */
+.widget:has([data-hud-corner]) .eye {
+  position-anchor: --ext-hud-corner;
+  inset: auto;
+  top: anchor(top);
+  left: anchor(left);
+  width: anchor-size(width);
+  min-width: 0;
+  height: anchor-size(height);
+  padding: 0;
+  border-color: transparent;
+  background: none;
 }
 
 .eyeArt {

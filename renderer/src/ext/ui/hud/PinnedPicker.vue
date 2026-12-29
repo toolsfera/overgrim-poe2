@@ -90,20 +90,22 @@ async function set({ type, widget }: Row, on: boolean) {
 
 <style scoped>
 .ext-pins {
-  padding: var(--ext-space-3);
+  display: grid;
+  gap: var(--ext-space-4);
+  padding: var(--ext-window-pad);
 }
 .ext-pins ul {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
-  gap: var(--ext-space-3);
-  margin: var(--ext-space-3) 0;
+  gap: var(--ext-space-4) var(--ext-space-5);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 .ext-pins li {
   display: flex;
   align-items: center;
-  gap: var(--ext-space-2);
+  gap: var(--ext-space-3);
 }
 .ext-pins__text {
   display: grid;

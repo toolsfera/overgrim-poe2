@@ -2,13 +2,15 @@ export const floatingEn = {
   price: {
     title: "Quick price",
     search: "Name of any item",
-    keep: "Keep it in the list",
+    watching: "Watching",
+    main: "Main currency",
+    how: "Pin an item to keep its price on screen while you play.",
+    change: "Change over the last 7 days",
+    keep: "Watch {0} while you play",
     check: "Open the full price check",
     none: "no price",
-    remove: "Remove {0}",
+    remove: "Stop watching {0}",
     clear: "Clear",
-    empty:
-      "Type a name to see the price. Click to keep the item here: the list stays visible while you play.",
   },
   note: {
     name: "Notes",
@@ -50,13 +52,15 @@ export const floatingPt: typeof floatingEn = {
   price: {
     title: "Preço rápido",
     search: "Nome de qualquer item",
-    keep: "Guardar na lista",
+    watching: "Vigiando",
+    main: "Moedas principais",
+    how: "Prenda um item no alfinete para ver o preço dele durante o jogo.",
+    change: "Variação nos últimos 7 dias",
+    keep: "Vigiar {0} durante o jogo",
     check: "Abrir a busca de preço completa",
     none: "sem preço",
-    remove: "Tirar {0}",
+    remove: "Parar de vigiar {0}",
     clear: "Limpar",
-    empty:
-      "Digite um nome para ver o preço. Clique para guardar o item aqui: a lista continua à vista enquanto você joga.",
   },
   note: {
     name: "Bloco de notas",

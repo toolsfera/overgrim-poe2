@@ -1,6 +1,7 @@
 <template>
   <div
     v-if="noUniqueSelection"
+    ref="root"
     class="layout-column ext-theme ext-price min-h-0"
     :data-compact="compact"
     :data-beside="joint?.sideBySide.value || undefined"
@@ -22,7 +23,7 @@
         v-if="isChargedItem(item) && !item.isUnidentified"
         :item="item"
       />
-      <RareEstimate :item="item" :compact="compact" />
+      <RareEstimate :item="item" :compact="compact" :brief="searched" />
       <UniqueRank :item="item" />
       <template v-if="!compact">
         <GemGuide :item="item" />
@@ -133,15 +134,7 @@
 </template>
 
 <script lang="ts">
-import {
-  defineComponent,
-  PropType,
-  watch,
-  ref,
-  nextTick,
-  computed,
-  ComponentPublicInstance,
-} from "vue";
+import { defineComponent, PropType, watch, ref, nextTick, computed } from "vue";
 import { useI18n } from "vue-i18n";
 import { ItemRarity, ItemCategory, ParsedItem } from "@/parser";
 import TradeListing from "./trade/TradeListing.vue";
@@ -166,6 +159,7 @@ import CompactPrice from "@/ext/ui/pricing/CompactPrice.vue";
 import ChargedItemReview from "@/ext/ui/pricing/ChargedItemReview.vue";
 import { usePricingMessages } from "@/ext/ui/pricing/pricing-messages";
 import { useJointView } from "@/ext/ui/pricing/joint-view";
+import { rootFontPx } from "@/ext/ui/layout/screen-scale";
 import { isDisposal } from "@/ext/core/pricing/item-decision";
 import { isChargedItem } from "@/ext/adapters/ee2-item/charged-item";
 import { getAddonSettings } from "@/ext/adapters/ee2-config/addon-settings";
@@ -179,6 +173,9 @@ import { PriceCheckWidget } from "../overlay/interfaces";
 import { useLeagues } from "@/web/background/Leagues";
 import { randomTip, TIP_FREQUENCY_MAP } from "../help/tips";
 import ItemCheckLinks from "../item-check/ItemCheckLinks.vue";
+
+/** [ext] Altura, em rem, para uns 15 anúncios com o cabeçalho deles. */
+const LISTINGS_REM = 28;
 
 let _showSupportLinksCounter = 0;
 let _showTipCounter = 15;
@@ -252,11 +249,33 @@ export default defineComponent({
         isDisposal(joint.destination.value?.kind),
     );
     const tradeAPI = ref<"trade" | "bulk">("bulk");
+    // [ext] Buscou: a estimativa vira uma linha e, se faltar altura, os mods recolhem.
+    const root = ref<HTMLElement | null>(null);
+    const searched = ref(false);
+    watch(
+      () => props.item,
+      () => (searched.value = false),
+    );
+    watch(
+      () => [props.item, doSearch.value],
+      async () => {
+        if (!doSearch.value || props.compact) return;
+        searched.value = true;
+        await nextTick();
+        const top = root.value
+          ?.querySelector(".ext-price__results")
+          ?.getBoundingClientRect().top;
+        const room = LISTINGS_REM * rootFontPx(AppConfig().fontSize);
+        if (top !== undefined && window.innerHeight - top < room)
+          filtersComponent.value?.foldStats();
+      },
+      { immediate: true },
+    );
 
     // TradeListing.vue OR TradeBulk.vue
     const tradeService = ref<{ execSearch(): void } | null>(null);
     // FiltersBlock.vue
-    const filtersComponent = ref<ComponentPublicInstance>(null!);
+    const filtersComponent = ref<InstanceType<typeof FiltersBlock>>(null!);
 
     watch(
       () => props.item,
@@ -502,6 +521,8 @@ export default defineComponent({
     return {
       // [ext]
       msg,
+      root,
+      searched,
       hasActiveSearchFilters,
       activeSearchSummary,
       joint,

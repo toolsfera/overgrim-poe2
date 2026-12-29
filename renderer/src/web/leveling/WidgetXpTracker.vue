@@ -13,6 +13,7 @@
         :level="playerLevel"
         :known="levelKnown"
         :area="area"
+        :resting="resting"
         :show-exp="config.showExp"
         :editable="overlayOpen"
         @level="setLevel"
@@ -23,6 +24,7 @@
         :level="playerLevel"
         :known="levelKnown"
         :area="area"
+        :resting="resting"
         :show-exp="config.showExp"
         :editable="overlayOpen"
         @level="setLevel"
@@ -35,6 +37,7 @@
       :level="playerLevel"
       :known="levelKnown"
       :area="area"
+      :resting="resting"
       @level="setLevel"
     />
   </Widget>
@@ -56,6 +59,7 @@ import { XpWidget } from "./widget";
 import { useClientLog } from "../client-log/client-log";
 import XpStrip from "@/ext/ui/leveling/XpStrip.vue"; // [ext]
 import XpThin from "@/ext/ui/leveling/XpThin.vue"; // [ext]
+import { restingPlace } from "@/ext/core/reference/areas"; // [ext]
 import XpGameButtons from "@/ext/ui/leveling/XpGameButtons.vue"; // [ext]
 import { defaultXpAnchor, setXpFormat } from "@/ext/ui/leveling/xp-format"; // [ext]
 import {
@@ -113,6 +117,7 @@ export default defineComponent({
       levelKnown,
       // O EE2 só sabe a área depois de entrar em outra; aqui o log antigo já conta.
       area: computed(() => campaignLive.fightLevel),
+      resting: computed(() => restingPlace(campaignLive.zone)), // [ext]
       setLevel(level: number) {
         markLevelTyped();
         setPlayerLevel(level);

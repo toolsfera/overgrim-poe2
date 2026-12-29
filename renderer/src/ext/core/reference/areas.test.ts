@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { campaignByAct, parseCampaign, totalQuestPoints } from "./areas";
+import {
+  campaignByAct,
+  parseCampaign,
+  restingPlace,
+  totalQuestPoints,
+} from "./areas";
 
 const JSON_DATA = JSON.stringify({
   areas: [
@@ -68,5 +73,11 @@ describe("campanha", () => {
   it("aponta o campo errado", () => {
     const r = parseCampaign(JSON.stringify({ areas: [{ id: "x" }] }));
     expect(r.isErr() && r.error).toMatchObject({ path: "$.areas[0].name" });
+  });
+
+  it("sabe que na cidade e no refúgio não há combate", () => {
+    expect(restingPlace("g3_town")).toBe("town");
+    expect(restingPlace("HideoutFelled")).toBe("hideout");
+    expect(restingPlace("g3_11")).toBeUndefined();
   });
 });

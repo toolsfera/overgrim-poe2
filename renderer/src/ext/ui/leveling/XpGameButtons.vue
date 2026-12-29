@@ -41,6 +41,7 @@ import { gameWidgetsHidden } from "../hud/game-widgets";
 import { isOffGame } from "../hud/hud-mode";
 import { useExtI18n } from "../i18n";
 import { campaignLive, setMarked } from "../reference/campaign-live";
+import type { Resting } from "../../core/reference/areas";
 import { useXpView } from "./xp-view";
 
 /** Com o overlay fechado, o nível e os lugares da área continuam clicáveis na faixa de experiência. */
@@ -51,6 +52,7 @@ const props = defineProps<{
   level: number;
   known: boolean;
   area: number;
+  resting?: Resting;
 }>();
 const emit = defineEmits<{ (e: "level", value: number): void }>();
 /** `["level", 1]` sobe um nível; `["xp", 0]` só explica o número; o resto é `[lugar, feito]`. */

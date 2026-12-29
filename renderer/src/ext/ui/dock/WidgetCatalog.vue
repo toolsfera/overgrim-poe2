@@ -139,10 +139,10 @@ onMounted(() => {
 
 <style scoped>
 .ext-catalog {
-  padding: var(--ext-space-3);
+  padding: var(--ext-window-pad);
 }
 .ext-catalog__search {
-  margin-top: var(--ext-space-2);
+  margin-top: var(--ext-space-4);
 }
 .ext-catalog__search :deep(.ext-inputbox) {
   width: 100%;
@@ -151,7 +151,7 @@ onMounted(() => {
 .ext-catalog__groups {
   columns: 13.5rem 3;
   column-gap: var(--ext-space-4);
-  margin-top: var(--ext-space-3);
+  margin-top: var(--ext-space-4);
 }
 .ext-catalog__group {
   break-inside: avoid;

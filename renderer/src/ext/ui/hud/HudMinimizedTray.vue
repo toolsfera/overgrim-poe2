@@ -39,10 +39,8 @@ const tray = computed(() =>
   z-index: 1;
   pointer-events: none;
   box-sizing: border-box;
-  border-radius: var(--ext-radius);
-  background: color-mix(in srgb, var(--ext-bg) 78%, transparent);
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--ext-bronze) 36%, transparent),
-    0 4px 14px rgb(0 0 0 / 0.72);
+  /* A mesma moldura da faixa de experiência (leveling/XpThin.vue). */
+  border: 1px solid color-mix(in srgb, var(--ext-gold) 28%, #000);
+  background: rgb(4 4 3 / 0.88);
 }
 </style>

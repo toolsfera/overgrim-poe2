@@ -146,3 +146,11 @@ export function findArea(
 export function rewardKey(r: QuestReward): string {
   return `${r.area}:${r.quest}`;
 }
+
+export type Resting = "town" | "hideout";
+
+/** O id da área, como o log escreve, diz se é cidade ou refúgio. */
+export function restingPlace(zone: string): Resting | undefined {
+  if (/hideout/i.test(zone)) return "hideout";
+  return /town/i.test(zone) ? "town" : undefined;
+}

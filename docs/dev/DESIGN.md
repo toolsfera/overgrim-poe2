@@ -36,8 +36,11 @@ Uma janela nova começa por um destes. Misturar dois numa tela só, apenas em ab
 - **`ExtNow` é um só por tela.** Leva o próximo passo, onde se está ou o que falta.
 - **Quadros da mesma janela** (Ctrl+D): cada um com `ColumnTitle` numa faixa cheia, sobre o fundo escuro, com um vão entre eles. O preço
   desce a altura toda à esquerda, porque os anúncios precisam dela; à direita, a build em cima (60% ou mais) e o craft embaixo.
+- **Anúncios primeiro** (Ctrl+D, depois da busca): a estimativa vira uma linha e, se não couberem uns 15 anúncios, os mods recolhem.
+- **Janela com `ExtBanner`:** o recuo é `--ext-window-pad`, o mesmo que o cabeçalho sangra. Com outro, o título sai cortado.
 - **Etapas de um caminho** (atos, capítulos): `ExtStages` no alto, com o nome ou o progresso de cada uma.
 - **Poucos números que contam a história:** `ExtFigures`. Rótulo e valor em lista: `ExtFacts`.
+- **Célula que vale por várias linhas** (`rowspan`) não acende com o mouse: passaria da linha apontada.
 - **Tabela em janela estreita:** `ext-table--stack`, com `data-label` em cada célula.
 
 ## O que falta para a tela funcionar
@@ -143,6 +146,9 @@ O `cta` tem a altura do nível 2, com 1rem dos lados e letra de 1rem. A letra da
   acontece com a linha quando ela abre são da tela que o usa.
 - **Comparar ganhos:** `build-checker/ImpactRow.vue`: arte, nome, a porcentagem escrita e um traço fino
   embaixo com o tamanho do ganho, sempre nas mesmas colunas. Dourado soma, vermelho tira. Zero é "não muda o dano", nunca "inútil".
+- **Dica** (`ui/tooltip.ts`): como a do jogo, quase preta, filete fraco, cantos retos e texto no meio. Com mais de 4 linhas, à esquerda.
+- **Faixa sobre o jogo** (`XpThin`): um nome só, o do próximo a fazer, e inteiro; o resto é ícone com cartão no mouse. Nada de
+  "…". O olho que esconde fica dentro dela, no elemento com `data-hud-corner`. Na cidade, some o que só vale em combate.
 - **Fixo sobre o jogo:** widget sem a flag `invisible-on-blur`, com `keep-size` e alças
   (`leveling/WidgetXpTracker.vue`, `build-checker/WidgetGemSteps.vue`). Só mostra, porque o mouse passa
   direto para o jogo. O botão do canto (`hud/HudSwitch.vue`) isola esses widgets para arrumar a tela.

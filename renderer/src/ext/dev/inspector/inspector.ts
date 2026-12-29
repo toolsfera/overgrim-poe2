@@ -1,10 +1,11 @@
 import { Host } from "@/web/background/IPC";
-import { changesAsCss, nudge, type StyleChange } from "./css-text";
+import { changesAsJson, nudge, type StyleChange } from "./changes";
 import css from "./inspector.css?inline";
 
 /**
  * Inspetor da tela, só no `npm run dev`: passa o mouse para ver as classes e as medidas, clica para
- * prender e muda valores ali mesmo. Nada é gravado no código: "Copiar mudanças" leva o CSS embora.
+ * prender e muda valores ali mesmo. Nada vai para o código: cada mudança fica guardada neste
+ * computador, até quando a tela recarrega, e "Copiar mudanças" leva todas num JSON.
  */
 const PROPS = [
   "display",
@@ -36,6 +37,8 @@ const MOUSE_EVENTS = [
 ];
 const SPACE_LEVELS = [1, 2, 3, 4, 5];
 const PATH_LEVELS = 6;
+const TEXT_LENGTH = 40;
+const STORE = "overgrim:inspector-changes";
 
 type VueElement = Element & {
   __vueParentComponent?: { type: { __file?: string } };
@@ -69,6 +72,26 @@ function fileOf(el: Element): string {
   return "";
 }
 
+/** O que ficou guardado da última vez; estragado, começa do zero. */
+function savedChanges(): Map<string, StyleChange> {
+  try {
+    return new Map(JSON.parse(localStorage.getItem(STORE) ?? "[]"));
+  } catch {
+    return new Map();
+  }
+}
+/** Os pais mais próximos, de fora para dentro. */
+function parentsOf(el: Element): Element[] {
+  const path: Element[] = [];
+  for (
+    let node = el.parentElement;
+    node && node !== document.body && path.length < PATH_LEVELS;
+    node = node.parentElement
+  )
+    path.unshift(node);
+  return path;
+}
+
 export function installInspector(): void {
   const host = make("div");
   const root = host.attachShadow({ mode: "open" });
@@ -97,10 +120,9 @@ export function installInspector(): void {
   let on = false;
   let picked: Element | null = null;
   let everyone = "";
-  const changes = new Map<string, StyleChange>();
+  const changes = savedChanges();
   /** Dois elementos com as mesmas classes não dividem a mesma mudança. */
-  const ids = new WeakMap<Element, number>();
-  let nextId = 0;
+  const ids = new WeakMap<Element, string>();
   const undo = new Map<string, () => void>();
 
   const isMine = (event: Event) => event.composedPath().includes(host);
@@ -175,32 +197,101 @@ export function installInspector(): void {
     tip.style.top = `${y + 18 + height > innerHeight ? Math.max(4, y - height - 12) : y + 18}px`;
   }
 
-  function writeSheet() {
+  /** Guarda tudo e refaz a folha com as mudanças que valem para uma classe inteira. */
+  function save() {
+    localStorage.setItem(STORE, JSON.stringify([...changes]));
     sheet.textContent = [...changes.values()]
-      .filter(({ selector }) => selector.startsWith("."))
+      .filter(({ everyone: name }) => name)
       .map(
-        ({ selector, prop, value }) =>
-          `${selector} { ${prop}: ${value} !important; }`,
+        ({ everyone: name, prop, value }) =>
+          `.${CSS.escape(name)} { ${prop}: ${value} !important; }`,
       )
       .join("\n");
+    listChanges();
+  }
+
+  /** Anota a mudança; voltar ao valor de antes tira a anotação. */
+  function record(
+    el: Element,
+    name: string,
+    prop: string,
+    before: string,
+    value: string,
+  ): string {
+    if (!ids.has(el)) ids.set(el, crypto.randomUUID());
+    const key = `${name || ids.get(el)}|${prop}`;
+    const old = changes.get(key);
+    const first = old?.before ?? before;
+    if (first === value) changes.delete(key);
+    else
+      changes.set(key, {
+        // A troca de classes muda o nome do elemento: vale o de quando ele foi mexido.
+        selector: old?.selector ?? selectorOf(el),
+        inside: parentsOf(el).map(selectorOf).join(" > "),
+        text: (el.textContent ?? "")
+          .trim()
+          .replace(/\s+/g, " ")
+          .slice(0, TEXT_LENGTH),
+        file: fileOf(el),
+        everyone: name,
+        prop,
+        before: first,
+        value,
+      });
+    return key;
+  }
+
+  function forget(keys: string[]) {
+    for (const key of keys) {
+      undo.get(key)?.();
+      undo.delete(key);
+      changes.delete(key);
+    }
+    save();
+    outline(null);
+    draw();
+  }
+
+  const copy = make("button");
+  const list = make("div", { className: "changes" });
+  copy.addEventListener("click", () => {
+    navigator.clipboard
+      .writeText(
+        changesAsJson(changes.values(), `${innerWidth}x${innerHeight}`),
+      )
+      .then(() => (copy.textContent = `Copiado (${changes.size})`))
+      .catch(() => (copy.textContent = "Não deu para copiar"));
+  });
+  function listChanges() {
+    copy.textContent = `Copiar mudanças (${changes.size})`;
+    copy.disabled = !changes.size;
+    list.replaceChildren(
+      ...[...changes].map(([key, change]) =>
+        make(
+          "div",
+          {},
+          make("span", {
+            textContent: `${change.everyone ? `.${change.everyone}` : change.selector} · ${change.prop}: ${change.before} → ${change.value}`,
+          }),
+          make("button", {
+            textContent: "×",
+            title: "Desfazer esta",
+            onclick: () => forget([key]),
+          }),
+        ),
+      ),
+    );
   }
 
   function change(el: HTMLElement, prop: string, value: string) {
-    if (!ids.has(el)) ids.set(el, nextId++);
-    const selector = everyone ? `.${everyone}` : selectorOf(el);
-    const key = `${everyone || ids.get(el)}|${prop}`;
-    const before =
-      changes.get(key)?.before ?? getComputedStyle(el).getPropertyValue(prop);
-    changes.set(key, { selector, file: fileOf(el), prop, before, value });
-    if (everyone) {
-      undo.set(key, () => undefined);
-      writeSheet();
-    } else {
+    const before = getComputedStyle(el).getPropertyValue(prop);
+    const key = record(el, everyone, prop, before, value);
+    if (!everyone) {
       const old = el.style.getPropertyValue(prop);
       if (!undo.has(key)) undo.set(key, () => el.style.setProperty(prop, old));
       el.style.setProperty(prop, value, "important");
     }
-    outline(el);
+    save();
   }
 
   function valueInput(el: HTMLElement, prop: string) {
@@ -234,8 +325,11 @@ export function installInspector(): void {
     const button = make("button", { textContent: nameOf(el) });
     if (current) button.dataset.on = "";
     button.addEventListener("mouseenter", () => outline(el));
-    button.addEventListener("mouseleave", () => outline(picked));
-    button.addEventListener("click", () => pick(el));
+    button.addEventListener("mouseleave", () => outline(null));
+    button.addEventListener("click", () => {
+      pick(el);
+      outline(null);
+    });
     return button;
   }
 
@@ -244,20 +338,16 @@ export function installInspector(): void {
     if (!(picked instanceof HTMLElement || picked instanceof SVGElement))
       return;
     const el = picked as HTMLElement;
-    const path: Element[] = [];
-    for (
-      let node = el.parentElement;
-      node && node !== document.body && path.length < PATH_LEVELS;
-      node = node.parentElement
-    )
-      path.unshift(node);
-
     const classes = make("input", {
       value: classesOf(el).join(" "),
       spellcheck: false,
     });
     classes.addEventListener("change", () => {
+      const old = el.getAttribute("class") ?? "";
+      const key = record(el, "", "class", old, classes.value);
+      if (!undo.has(key)) undo.set(key, () => el.setAttribute("class", old));
       el.setAttribute("class", classes.value);
+      save();
       draw();
     });
 
@@ -282,12 +372,6 @@ export function installInspector(): void {
 
     const button = (textContent: string, onclick: () => void) =>
       make("button", { textContent, onclick });
-    const copy = button("Copiar mudanças", () => {
-      navigator.clipboard
-        .writeText(changesAsCss([...changes.values()]))
-        .then(() => (copy.textContent = `Copiado (${changes.size})`))
-        .catch(() => (copy.textContent = "Não deu para copiar"));
-    });
 
     panel.replaceChildren(
       make(
@@ -300,24 +384,18 @@ export function installInspector(): void {
         "div",
         { className: "row" },
         copy,
-        button("Desfazer tudo", () => {
-          for (const restore of undo.values()) restore();
-          undo.clear();
-          changes.clear();
-          writeSheet();
-          outline(el);
-          draw();
-        }),
+        button("Desfazer tudo", () => forget([...changes.keys()])),
         button("Trocar de lado", () => {
           panel.dataset.side = panel.dataset.side === "left" ? "right" : "left";
         }),
         button("Soltar", () => pick(null)),
       ),
+      list,
       make("h4", { textContent: "Dentro de" }),
       make(
         "div",
         { className: "tree" },
-        ...path.map((node) => branch(node)),
+        ...parentsOf(el).map((node) => branch(node)),
         branch(el, true),
       ),
       make("h4", { textContent: `Filhos (${el.children.length})` }),
@@ -358,6 +436,8 @@ export function installInspector(): void {
   }
 
   toggle.addEventListener("click", () => turn(!on));
+  // No painel, a pintura cobriria o que se está ajustando.
+  panel.addEventListener("pointerenter", () => outline(null));
   addEventListener(
     "pointermove",
     (event) => {
@@ -400,6 +480,7 @@ export function installInspector(): void {
     },
     true,
   );
+  save();
   // Jogando, com o overlay fechado, o botão não fica na tela.
   Host.onEvent("MAIN->OVERLAY::focus-change", ({ overlay }) => {
     host.hidden = !overlay;

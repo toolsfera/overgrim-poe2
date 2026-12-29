@@ -7,7 +7,7 @@
       v-for="chip in chips"
       :key="chip.key"
       :chip="chip"
-      :label="allNames || chip.main ? chip.shortName : ''"
+      :label="chip.key === next ? chip.shortName : ''"
       :editable="editable"
     />
     <button
@@ -53,8 +53,6 @@ import { areaSights, loadSights } from "./sights-store";
 defineProps<{
   /** Overlay aberto: dá para marcar com o mouse. */
   editable: boolean;
-  /** Nome em todos, não só no chefe e nos baús; sem espaço, terminam em "…". */
-  allNames?: boolean;
 }>();
 const { t, locale } = useExtI18n();
 
@@ -93,6 +91,10 @@ const chips = computed(() => {
     sightState,
   ).map((row) => sightChip(row, t, locale.value));
 });
+/** Só o próximo a fazer tem o nome escrito, inteiro; os outros são ícones com dica. */
+const next = computed(
+  () => chips.value.find((chip) => chip.main && chip.state === "open")?.key,
+);
 /** O cartão que abre com o mouse durante o jogo lê daqui. */
 watchEffect(() => (shownChips.value = chips.value));
 </script>
@@ -100,7 +102,8 @@ watchEffect(() => (shownChips.value = chips.value));
 <style scoped>
 .ext-sights {
   display: flex;
-  /* Uma linha só: o nome comprido encurta em vez de alargar o painel. */
+  /* Não alarga o painel: o que não couber desce de linha. */
+  flex-wrap: wrap;
   width: 0;
   min-width: 100%;
   grid-column: 1 / -1;
@@ -108,6 +111,20 @@ watchEffect(() => (shownChips.value = chips.value));
   gap: var(--ext-space-2);
   padding-bottom: var(--ext-space-2);
   border-bottom: 1px solid var(--ext-line);
+}
+/* O próximo vem primeiro, com o nome; os feitos vão para o fim. */
+.ext-sights > :deep(.ext-sight) {
+  flex: none;
+}
+.ext-sights > :deep(.ext-sight:has(.ext-sight__name)) {
+  order: -1;
+}
+.ext-sights > :deep(.ext-sight:not([data-state="open"])) {
+  order: 1;
+}
+.ext-sights__guide,
+.ext-sights__end {
+  order: 2;
 }
 .ext-sights__guide {
   flex: none;

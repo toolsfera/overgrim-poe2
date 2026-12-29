@@ -544,8 +544,6 @@ export default defineComponent({
         ? corner
           ? {
               color: c.gold,
-              borderColor: `color-mix(in srgb, ${c.bronze} 58%, transparent)`,
-              background: c.raised || c.background,
             }
           : {
               color: c.done,
@@ -624,27 +622,19 @@ export default defineComponent({
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 6px;
+  width: 50px;
   height: var(--ext-control-sm);
-  padding: 0 7px;
-  border: 1px solid color-mix(in srgb, var(--ext-bronze) 42%, transparent);
-  border-radius: var(--ext-radius);
-  background: color-mix(in srgb, var(--ext-panel-raised) 88%, transparent);
   color: var(--ext-gold);
+  opacity: 0.85;
   cursor: pointer;
   transition:
-    background 120ms,
-    border-color 120ms,
+    opacity 120ms,
     filter 120ms;
 }
 .ext-gemw__eye:hover {
-  border-color: var(--ext-bronze);
-  background: color-mix(
-    in srgb,
-    var(--ext-bronze) 22%,
-    var(--ext-panel-raised)
-  );
-  filter: brightness(1.08);
+  opacity: 1;
+  filter: brightness(1.25);
 }
 .ext-gemw__eye-art {
   display: block;

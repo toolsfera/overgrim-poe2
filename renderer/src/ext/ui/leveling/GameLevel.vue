@@ -31,7 +31,7 @@ const up = computed(() => step(1));
 .ext-glevel {
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
+  gap: 2px;
 }
 .ext-glevel strong {
   color: var(--ext-ink);
@@ -43,10 +43,8 @@ const up = computed(() => step(1));
   width: 1.125rem;
   height: 1.125rem;
   place-items: center;
-  border: 1px solid var(--ext-field-line);
-  border-radius: var(--ext-radius);
-  background: var(--ext-field);
-  color: var(--ext-gold);
+  color: var(--ext-muted);
+  font-size: 1.125em;
   font-style: normal;
   line-height: 1;
 }

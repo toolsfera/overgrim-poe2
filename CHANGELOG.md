@@ -11,6 +11,11 @@ All notable changes to Overgrim. The base app changes are in the [Exiled Exchang
 - Mods by base: every mod shows its subject and a ladder with the tiers your item level already allows.
 - Map check: a proper table with Warn, Deadly and Good columns always in view, and filters by what you marked.
 - Ctrl+D: price, build and craft are three separate panels with their own title bars. Price takes the full height on the left, so listings have room; the build sits on the right with the craft status pinned below it, no taller than it needs.
+- Ctrl+D: once you search, the estimate shrinks to one line and the mods fold when space is short, so many more listings fit.
+- Quick price: main currencies show their price and 7-day change before you search, a pin chooses what stays on screen in-game, and search also finds English names.
+- Experience strip over the game: only the next boss or chest has its name, never cut; the rest are icons. In town and in your hideout it shrinks to your level, and the hide button sits inside the strip.
+- Tooltips now look like the game's: near black, a thin faint border and centered text.
+- Fixed the title cut at the top of the "Pinned in game" and "All windows" boxes, and the row highlight in Essences spilling over the whole family.
 - Windows list: tabs keep their place, and "More" opens every window by subject, always in the same order, with the closed ones dimmed and one click away.
 - Top bar: open windows get a line below the icon instead of a box around it, and every group fits on notebook screens.
 - Buying: the market box shows the price first and one line per listing, and the Build Checker market search now opens in it instead of at the bottom of the page.

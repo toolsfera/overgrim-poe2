@@ -57,6 +57,8 @@ export const en = {
     load_error: "Could not load waystone presets: {0}",
   },
   rare_estimate: {
+    more: "Open the estimate",
+    less: "Collapse the estimate",
     title: "Local estimate",
     verdict: {
       vendor: "Low trade value",
@@ -2150,6 +2152,7 @@ export const en = {
     range: "Best: {0} to {1}",
     thin: "Switch to the thin line, above the game's XP bar",
     full: "Back to the full panel",
+    resting: { town: "In town", hideout: "In your hideout" },
     need_level: "Type your level",
     need_area: "Enter an area to see the XP gain",
     advice: {
@@ -2726,9 +2729,6 @@ export const en = {
       "Create ready-made searches to filter your stash in-game with one click.",
     stash_create: "Create search",
     price_headline: "Empty scales.",
-    price_title: "No watched items",
-    price_description:
-      "Search an item above and click it to watch its price in-game.",
     highlights_headline: "No active highlights.",
     uniques_headline: "No unique records.",
     map_session_headline: "No session started.",

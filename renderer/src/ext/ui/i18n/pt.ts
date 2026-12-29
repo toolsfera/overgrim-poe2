@@ -59,6 +59,8 @@ export const pt: ExtMessages = {
     load_error: "Não foi possível carregar os presets de pedra-guia: {0}",
   },
   rare_estimate: {
+    more: "Abrir a estimativa",
+    less: "Recolher a estimativa",
     title: "Estimativa local",
     verdict: {
       vendor: "Pouco valor de troca",
@@ -2153,6 +2155,7 @@ export const pt: ExtMessages = {
     range: "Melhores: {0} a {1}",
     thin: "Trocar para a linha fina, em cima da barra de XP do jogo",
     full: "Voltar ao painel completo",
+    resting: { town: "Na cidade", hideout: "No refúgio" },
     need_level: "Digite seu nível",
     need_area: "Entre numa área para ver o ganho de XP",
     advice: {
@@ -2726,9 +2729,6 @@ export const pt: ExtMessages = {
       "Crie buscas prontas para filtrar seu baú no jogo com um clique.",
     stash_create: "Criar busca",
     price_headline: "Balança vazia.",
-    price_title: "Nenhum item vigiado",
-    price_description:
-      "Procure um item acima e clique nele para acompanhar o preço durante o jogo.",
     highlights_headline: "Nenhum destaque ativo.",
     uniques_headline: "Sem registros únicos.",
     map_session_headline: "Nenhuma sessão iniciada.",

@@ -60,14 +60,6 @@ onBeforeUnmount(() => popup?.destroy());
 </script>
 
 <style scoped>
-:global(
-  .tippy-box[data-theme~="ext-tooltip"][data-theme~="impact-mod-sources"]
-) {
-  border-radius: 0;
-}
-.ext-tooltip__heading {
-  border-bottom-color: rgb(255 255 255 / 4%);
-}
 .ext-impact-sources {
   cursor: help;
 }
@@ -79,7 +71,8 @@ onBeforeUnmount(() => popup?.destroy());
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.3rem 0.9rem;
   margin: 0;
-  padding: 0.5rem 0.7rem;
+  padding: 0.5rem 1rem 0.625rem;
+  text-align: left;
   list-style: none;
 }
 .ext-impact-sources__items li {
