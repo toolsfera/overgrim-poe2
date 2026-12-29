@@ -25,9 +25,7 @@
                 :aria-expanded="editing"
                 :label="t('build_checker.change_build')"
                 :data-pending="!hasGuide || undefined"
-                :hint="
-                  hasGuide ? undefined : t('build_checker.start.no_guide')
-                "
+                :hint="hasGuide ? undefined : t('build_checker.start.no_guide')"
                 @click="editing = !editing"
               />
             </template>

@@ -6,17 +6,18 @@ export const welcomeEn = {
   hotkeys: "Change hotkeys",
   language: {
     title: "Choose the language",
-    other: "Escolha o idioma",
+    intro: "Escolha o idioma",
     app: "Addon language",
-    app_hint: "Texts and explanations.",
+    app_hint: "You can change it later, in Settings.",
     game: "Language of your Path of Exile 2",
-    game_found:
-      "Found in the game's settings. Item names follow it, so it can be different from the addon's.",
+    game_hint: "The addon reads the items in this language.",
+    game_found: "Found in the game settings.",
     game_missing:
-      "The addon needs it to read the items. It can be different from the addon's.",
+      "I did not find it in the game settings. Pick the one you play in.",
   },
   setup: {
     title: "Two settings and you are ready",
+    intro: "The league gives the prices. The log lets the addon follow you.",
     league: "Which league do you play in?",
     league_hint: "Prices come from it.",
     league_error:
@@ -29,6 +30,7 @@ export const welcomeEn = {
     gain_xp: "Whether the area still gives good experience",
     gain_build: "A notice when your level calls for new gems",
     yes: "Yes, read it",
+    yes_hint: "You can turn it off whenever you want.",
     found: "I found the game log.",
     missing: "I did not find the log. Tell me where it is:",
     no: "Not now",
@@ -36,10 +38,14 @@ export const welcomeEn = {
   },
   ready: {
     title: "All set. Open the game.",
-    overlay: "Opens and closes the addon over the game.",
-    price:
-      "With the mouse over an item: what it is worth and whether it fits your build.",
-    tray: "The addon stays on next to the Windows clock.",
+    intro: "Two keys do almost everything.",
+    price: "What is this item worth?",
+    price_text:
+      "With the mouse over it in the game, the price, whether it fits your build and what to do with it show up.",
+    overlay: "Open and close the addon",
+    overlay_text:
+      "All the windows show up over the game. The same key hides them.",
+    next: "The first time you open it, a one-minute tour shows the essentials. The addon stays on next to the Windows clock.",
   },
 };
 export const welcomePt: typeof welcomeEn = {
@@ -50,17 +56,18 @@ export const welcomePt: typeof welcomeEn = {
   hotkeys: "Trocar atalhos",
   language: {
     title: "Escolha o idioma",
-    other: "Choose the language",
+    intro: "Choose the language",
     app: "Idioma do addon",
-    app_hint: "Os textos e as explicações.",
+    app_hint: "Dá para trocar depois, nas Configurações.",
     game: "Idioma do seu Path of Exile 2",
-    game_found:
-      "Encontrei nas configurações do jogo. Os nomes dos itens seguem ele, então pode ser diferente do idioma do addon.",
+    game_hint: "O addon lê os itens nesse idioma.",
+    game_found: "Encontrei nas configurações do jogo.",
     game_missing:
-      "O addon precisa dele para ler os itens. Pode ser diferente do idioma do addon.",
+      "Não achei nas configurações do jogo. Marque o que você usa para jogar.",
   },
   setup: {
     title: "Dois ajustes e está pronto",
+    intro: "A liga dá os preços. O log deixa o addon acompanhar você.",
     league: "Em que liga você joga?",
     league_hint: "Os preços saem dela.",
     league_error:
@@ -73,6 +80,7 @@ export const welcomePt: typeof welcomeEn = {
     gain_xp: "Se a área ainda dá boa experiência",
     gain_build: "Aviso quando o nível pede gema nova",
     yes: "Pode ler",
+    yes_hint: "Você desliga quando quiser.",
     found: "Encontrei o log do jogo.",
     missing: "Não achei o log. Diga onde ele está:",
     no: "Agora não",
@@ -80,9 +88,14 @@ export const welcomePt: typeof welcomeEn = {
   },
   ready: {
     title: "Tudo pronto. Abra o jogo.",
-    overlay: "Abre e fecha o addon por cima do jogo.",
-    price: "Com o mouse num item: quanto vale e se serve na sua build.",
-    tray: "O addon fica ligado ao lado do relógio do Windows.",
+    intro: "Duas teclas fazem quase tudo.",
+    price: "Quanto vale este item?",
+    price_text:
+      "Com o mouse em cima dele no jogo, aparece o preço, se ele serve na sua build e o que fazer com ele.",
+    overlay: "Abrir e fechar o addon",
+    overlay_text:
+      "Todas as janelas aparecem por cima do jogo. A mesma tecla esconde.",
+    next: "Na primeira vez que você abrir, um tour de um minuto mostra o essencial. O addon fica ligado ao lado do relógio do Windows.",
   },
 };
 
@@ -103,7 +116,7 @@ export const firstStepsEn = {
     },
     build: {
       title: "Load your build",
-      text: "Paste the link of the guide you follow",
+      text: "Pick the file or paste the link",
     },
     filter: {
       title: "Choose the loot filter",
@@ -128,7 +141,7 @@ export const firstStepsPt: typeof firstStepsEn = {
     },
     build: {
       title: "Carregar sua build",
-      text: "Cole o link do guia que você segue",
+      text: "Escolha o arquivo ou cole o link",
     },
     filter: {
       title: "Escolher o filtro de loot",

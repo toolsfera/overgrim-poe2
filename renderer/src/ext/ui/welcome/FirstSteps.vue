@@ -27,11 +27,13 @@
         <ExtIcon v-if="row.done" name="check" />
         <ExtButton
           v-else-if="row.id === 'log'"
+          :variant="row.next ? 'primary' : 'default'"
           :label="t('first_steps.turn_on')"
           @click="turnLogOn"
         />
         <ExtButton
           v-else-if="OPENS[row.id]"
+          :variant="row.next ? 'primary' : 'default'"
           :label="t('first_steps.open')"
           @click="openWidget?.(OPENS[row.id]!)"
         />
@@ -164,7 +166,7 @@ onBeforeUnmount(() => {
   z-index: 900;
   box-sizing: border-box;
   max-width: 62rem;
-  padding: var(--ext-space-3) var(--ext-space-4);
+  padding: var(--ext-pad-part);
   border: 1px solid var(--ext-bronze);
   border-radius: var(--ext-radius);
   background: var(--ext-panel-surface);
@@ -175,7 +177,7 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: baseline;
   gap: var(--ext-space-3);
-  margin-bottom: var(--ext-space-3);
+  margin-bottom: var(--ext-space-4);
 }
 .ext-first h2 {
   margin: 0;
@@ -188,7 +190,7 @@ onBeforeUnmount(() => {
 .ext-first ul {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-  gap: var(--ext-space-2);
+  gap: var(--ext-space-3);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -197,18 +199,34 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   gap: var(--ext-space-3);
-  padding: var(--ext-pad-row);
-  border: 1px solid var(--ext-line);
+  padding: var(--ext-space-3) var(--ext-space-4);
   border-radius: var(--ext-radius);
-  background: var(--ext-well);
+  background: var(--ext-surface);
+}
+/* O próximo passo usa o mesmo fundo do "faça agora" das janelas. */
+.ext-first [data-next] {
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--ext-bronze) 30%, transparent),
+      transparent 85%
+    ),
+    var(--ext-surface);
+}
+.ext-first [data-done] > :is(img, div) {
+  opacity: 0.55;
+}
+.ext-first li > .ext-icon {
+  color: var(--ext-verdict-run);
 }
 .ext-first li > img {
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.5rem;
+  height: 2.5rem;
 }
 .ext-first li > div {
   display: grid;
   flex: 1;
+  gap: var(--ext-space-1);
   min-width: 0;
   line-height: 1.4;
 }
@@ -223,24 +241,8 @@ onBeforeUnmount(() => {
   border: 1px solid var(--ext-field-line);
   border-radius: var(--ext-radius);
   background: var(--ext-field);
-  color: var(--ext-gold);
+  color: var(--ext-ink);
   font-family: var(--ext-font-body);
   white-space: nowrap;
-}
-.ext-first li[data-next] {
-  border-color: transparent;
-  background: color-mix(
-    in srgb,
-    var(--ext-verdict-caution) 16%,
-    var(--ext-panel)
-  );
-}
-.ext-first li[data-done] {
-  opacity: var(--ext-dim);
-}
-.ext-first li > .ext-icon {
-  flex: none;
-  color: var(--ext-verdict-run);
-  font-size: 1.25rem;
 }
 </style>

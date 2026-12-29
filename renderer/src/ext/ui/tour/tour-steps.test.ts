@@ -21,3 +21,9 @@ it("toda janela grande tem a sua etapa", () => {
   const opened = TOUR_STEPS.flatMap(({ opens }) => opens ?? []);
   expect(new Set(opened)).toEqual(DOCKABLE_TYPES);
 });
+
+it("o tour que abre sozinho cabe em um minuto e termina na despedida", () => {
+  const core = TOUR_STEPS.filter((step) => step.core).map(({ id }) => id);
+  expect(core.length).toBeLessThanOrEqual(8);
+  expect([core[0], core.at(-1)]).toEqual(["welcome", "done"]);
+});

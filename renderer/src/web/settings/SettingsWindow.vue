@@ -668,6 +668,8 @@ function menuByType(
   transform: none;
   width: 100%;
   height: 100%;
+  max-width: none;
+  max-height: none;
   border: 0;
   border-radius: 0;
   box-shadow: none;

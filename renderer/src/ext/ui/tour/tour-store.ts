@@ -8,7 +8,11 @@ import {
 /** O passo do tour de apresentação; `null` com ele fechado. */
 export const tourStep = ref<number | null>(null);
 
+/** Passa por todas as janelas; sem isto, só pelo essencial. */
+export const tourFull = ref(false);
+
 export function startTour(): void {
+  tourFull.value = false;
   tourStep.value = 0;
 }
 

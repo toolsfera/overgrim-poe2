@@ -16,13 +16,27 @@
       :aria-label="t(`tour.step.${step.id}.title`)"
       :style="cardStyle"
     >
-      <h2>{{ t(`tour.step.${step.id}.title`) }}</h2>
+      <header>
+        <img v-if="image" :src="image" alt="" />
+        <ExtIcon v-else :name="step.icon ?? 'dot'" />
+        <div>
+          <small>{{
+            t("tour.progress", { at: position + 1, total: path.length })
+          }}</small>
+          <h2>{{ t(`tour.step.${step.id}.title`) }}</h2>
+        </div>
+      </header>
       <p>
         <template v-for="(part, i) in text" :key="i">
           <kbd v-if="part.key">{{ part.text }}</kbd>
           <template v-else>{{ part.text }}</template>
         </template>
       </p>
+      <div v-if="step.id === 'price'" class="ext-tour__sample">
+        <strong>{{ t("tour.sample.item") }}</strong>
+        <ExtBadge :label="t('tour.sample.tag')" />
+        <ExtFacts :facts="itemFacts" />
+      </div>
       <p class="ext-tour__tip">
         <ExtIcon name="tip" />
         <span>
@@ -33,12 +47,10 @@
         </span>
       </p>
       <footer>
-        <span class="ext-tour__count">{{
-          t("tour.progress", { at: position + 1, total: path.length })
-        }}</span>
         <ExtButton
           v-if="!last"
           variant="ghost"
+          class="ext-tour__skip"
           :label="t('tour.skip')"
           @click="close"
         />
@@ -48,8 +60,13 @@
           @click="go(-1)"
         />
         <ExtButton
+          v-if="!tourFull && (last || position === 0)"
+          :label="t(last ? 'tour.more' : 'tour.all')"
+          @click="showAll"
+        />
+        <ExtButton
           ref="nextButton"
-          class="ext-tour__next"
+          variant="cta"
           :label="
             t(last ? 'tour.finish' : position ? 'tour.next' : 'tour.start')
           "
@@ -77,7 +94,7 @@ import type { WidgetManager } from "@/web/overlay/interfaces";
 import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
 import { placeCallout } from "../../core/layout/callout";
 import type { Box } from "../../core/layout/free-spot";
-import { ExtButton, ExtIcon } from "../components";
+import { ExtBadge, ExtButton, ExtFacts, ExtIcon } from "../components";
 import {
   activeDockId,
   DOCKABLE_TYPES,
@@ -85,16 +102,17 @@ import {
   overlayOpenedByHotkey,
 } from "../dock/dock-store";
 import { useDialog } from "../composables/use-dialog";
+import { widgetImage } from "../dock/widget-icons";
 import { useExtI18n } from "../i18n";
 import { priceKey } from "./price-key";
 import TourPages from "./TourPages.vue";
 import TourSample from "./TourSample.vue";
 import { inMenu, TOUR_STEPS, type TourStep } from "./tour-steps";
-import { endTour, startTour, tourStep } from "./tour-store";
+import { endTour, startTour, tourFull, tourStep } from "./tour-store";
 
 /**
  * Tour de apresentação: escurece a tela, acende uma parte do addon por vez e explica em poucas
- * linhas. Embaixo, a paginação leva a qualquer etapa. Abre sozinho na primeira vez que o overlay é aberto e, depois, pelo botão do menu.
+ * linhas. Começa curto, só com o essencial; as outras janelas são por escolha. Embaixo, a paginação leva a qualquer etapa. Abre sozinho na primeira vez que o overlay é aberto e, depois, pelo botão do menu.
  */
 const { t } = useExtI18n();
 const wm = inject<WidgetManager>("wm")!;
@@ -110,12 +128,25 @@ const shown = computed(
 );
 
 /** Os passos que existem na tela desta pessoa, decididos ao começar. */
-const path = shallowRef<TourStep[]>([]);
+const steps = shallowRef<TourStep[]>([]);
+const path = computed(() =>
+  tourFull.value ? steps.value : steps.value.filter((s) => s.core),
+);
 const position = computed(() => tourStep.value ?? 0);
 const step = computed(() =>
   tourStep.value === null ? undefined : path.value[tourStep.value],
 );
 const last = computed(() => position.value === path.value.length - 1);
+const image = computed(() => {
+  const type = step.value?.opens ?? step.value?.art;
+  return type && widgetImage(type);
+});
+const itemFacts = computed(() =>
+  (["worth", "build", "craft"] as const).map((id) => ({
+    label: t(`tour.sample.${id}`),
+    value: t(`tour.sample.${id}_value`),
+  })),
+);
 
 const find = (type: string) => wm.widgets.value.find((w) => w.wmType === type);
 
@@ -141,7 +172,7 @@ async function fillNewMenu() {
 async function begin() {
   await fillNewMenu();
   const { layout, craftLog } = getAddonSettings(AppConfig());
-  path.value = TOUR_STEPS.filter(
+  steps.value = TOUR_STEPS.filter(
     (s) => s.needs !== "craft" || craftLog.hotkey,
   ).flatMap((s): TourStep[] => {
     if (!s.opens) return !s.target || rectOf(s.target) ? [s] : [];
@@ -212,6 +243,12 @@ function go(delta: number) {
   const next = tourStep.value + delta;
   if (next >= path.value.length) close();
   else tourStep.value = Math.max(0, next);
+}
+/** No começo, segue por todas as janelas; no fim do tour curto, vai para a primeira que ele não mostrou. */
+function showAll() {
+  const next = last.value ? steps.value.findIndex((s) => !s.core) : 1;
+  tourFull.value = true;
+  tourStep.value = Math.max(1, next);
 }
 function close() {
   restore();
@@ -354,20 +391,55 @@ const tip = computed(() => withKeys("tip"));
   position: absolute;
   box-sizing: border-box;
   display: grid;
-  gap: var(--ext-space-3);
-  width: 31rem;
+  gap: var(--ext-space-4);
+  width: 33rem;
   max-width: calc(100vw - 2rem);
-  padding: var(--ext-space-4);
+  padding: var(--ext-space-5);
   border: 1px solid var(--ext-bronze);
   border-radius: var(--ext-radius);
   background: var(--ext-panel-surface);
   color: var(--ext-ink);
   font-family: var(--ext-font-body);
 }
+.ext-tour__card header {
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-3);
+}
+.ext-tour__card header > img {
+  width: 3rem;
+  height: 3rem;
+}
+.ext-tour__card header > .ext-icon {
+  width: 3rem;
+  color: var(--ext-gold);
+  font-size: 1.75rem;
+  text-align: center;
+}
 .ext-tour__card h2 {
   margin: 0;
   color: var(--ext-gold);
-  font: 1.25rem var(--ext-font-display);
+  font: var(--ext-text-hero) / 1.2 var(--ext-font-display);
+}
+.ext-tour__card small {
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
+}
+.ext-tour__sample {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--ext-space-2) var(--ext-space-3);
+  align-items: center;
+  padding: var(--ext-pad-part);
+  border-radius: var(--ext-radius);
+  background: var(--ext-surface);
+}
+.ext-tour__sample > strong {
+  color: var(--ext-gold);
+  font: var(--ext-text-box) var(--ext-font-display);
+}
+.ext-tour__sample > :last-child {
+  grid-column: 1 / -1;
 }
 .ext-tour__card p {
   margin: 0;
@@ -377,9 +449,6 @@ const tip = computed(() => withKeys("tip"));
 .ext-tour__card .ext-tour__tip {
   display: flex;
   gap: var(--ext-space-2);
-  padding: var(--ext-pad-row);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
   color: var(--ext-muted);
   font-size: 0.9375rem;
 }
@@ -399,13 +468,13 @@ const tip = computed(() => withKeys("tip"));
 }
 .ext-tour__card footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
   gap: var(--ext-space-2);
 }
-.ext-tour__count {
+.ext-tour__skip {
   margin-right: auto;
-  color: var(--ext-muted);
-  font-size: var(--ext-text-sm);
 }
 @media (prefers-reduced-motion: reduce) {
   .ext-tour__spot {

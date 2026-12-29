@@ -7,11 +7,20 @@ export const tourEn = {
   back: "Back",
   skip: "Skip",
   finish: "Finish",
+  all: "Show every window",
+  more: "Show the other windows",
   sample: {
     tag: "Sample",
     area_boss: "Area boss",
     chest: "Chest",
     bonus: "Permanent bonus",
+    item: "Rare Sapphire Ring",
+    worth: "What it is worth",
+    worth_value: "About 12 exalted orbs",
+    build: "In your build",
+    build_value: "It fits: it has life and cold resistance",
+    craft: "What now?",
+    craft_value: "Worth crafting on: two mods still fit",
   },
   chapter: {
     start: "Start",
@@ -27,8 +36,8 @@ export const tourEn = {
   step: {
     welcome: {
       title: "Welcome, exile",
-      text: "This tour shows every window of the addon, one per step. It takes about 3 minutes.",
-      tip: "The bar below has every step: click an icon to skip ahead or go back. The help button in the menu opens it again later.",
+      text: "In one minute you see the essentials: the menu, the price of an item, your build and the loot filter.",
+      tip: "The full tour goes through every window and takes about 3 minutes. The help button in the menu opens it again.",
     },
     menu: {
       title: "It all starts here",
@@ -42,13 +51,13 @@ export const tourEn = {
     },
     checker: {
       title: "Build checker",
-      text: "Compares your character with the guide you follow: gems to swap, weak pieces and defences below target, with the most urgent in red.",
-      tip: "Paste the build link or pick your Path of Building file. When your level calls for new gems or a respec, the notice shows up in towns.",
+      text: "Compares your character with the guide you follow and says what to replace first: gems, weak pieces and defences below target.",
+      tip: "This is where you load your build. No build yet? Pick a type at the end of the screen and see what to look for in each piece.",
     },
     gems: {
       title: "Gems",
-      text: "Every gem in the game, with what it does and the uncut gem level it needs. The colour of the name is its main attribute.",
-      tip: "Click a skill to see the supports that fit it.",
+      text: "Every gem in the game. Click one and the sheet beside it shows what it does and the uncut gem level it needs.",
+      tip: "With your build loaded, you can see only the ones you use and where each one goes.",
     },
     workshop: {
       title: "Item Workshop",
@@ -58,16 +67,16 @@ export const tourEn = {
     bases: {
       title: "Bases",
       text: "Every base of each piece, with defence, damage and requirements.",
-      tip: "Pick the piece at the top. Your base and the next one your level allows come first.",
+      tip: "Click a base: the sheet beside it compares it with yours.",
     },
     mods: {
       title: "Mods by base",
       text: "Which mods each piece can roll and from which item level. What your guide looks for comes first.",
-      tip: "Click a mod to see all of its tiers.",
+      tip: "Click a mod to see all of its tiers in the sheet.",
     },
     essences: {
       title: "Essences",
-      text: "The mod each essence guarantees. It changes with the piece: each row is an essence, each column a group of pieces.",
+      text: "The mod each essence guarantees. It changes with the piece.",
       tip: "Pick a piece at the top to see only what applies to it.",
     },
     augments: {
@@ -77,8 +86,8 @@ export const tourEn = {
     },
     omens: {
       title: "Omens",
-      text: "What each omen changes when you craft, grouped by effect and with the price.",
-      tip: "In the game, right-click activates the omen. It is used up when the effect happens.",
+      text: "What each omen changes when you craft, with the price and when to use it.",
+      tip: "Filter by prefix, suffix or removal. In the game, right-click activates the omen, and it is used up when the effect happens.",
     },
     craft_log: {
       title: "Before and after",
@@ -133,12 +142,12 @@ export const tourEn = {
     endgame: {
       title: "Endgame",
       text: "What to do after the campaign: objectives in order, pinnacle bosses, ascendancy and map tips.",
-      tip: "Tick the objectives you finish. The next step has an amber background.",
+      tip: "The next step sits at the top of the window. Tick the objectives as you finish them.",
     },
     league: {
       title: "League mechanics",
       text: "A sheet for each mechanic: what to do, step by step, and what it drops, with prices.",
-      tip: "Pick the mechanic by its picture, at the top.",
+      tip: "Pick the mechanic in the list: its sheet opens beside it.",
     },
     castles: {
       title: "Castles of Wraeclast",
@@ -182,8 +191,8 @@ export const tourEn = {
     },
     done: {
       title: "Good hunting",
-      text: "To see the tour again, click here any time.",
-      tip: "The bar below takes you straight to the step you forgot.",
+      text: "The First steps card shows what is still missing to get everything out of the addon. To see the tour again, click here.",
+      tip: "The bar below takes you back to any step.",
     },
   },
 };
@@ -197,11 +206,20 @@ export const tourPt: typeof tourEn = {
   back: "Voltar",
   skip: "Pular",
   finish: "Concluir",
+  all: "Ver todas as janelas",
+  more: "Ver as outras janelas",
   sample: {
     tag: "Exemplo",
     area_boss: "Chefe da área",
     chest: "Baú",
     bonus: "Bônus permanente",
+    item: "Anel de Safira raro",
+    worth: "Quanto vale",
+    worth_value: "Cerca de 12 orbes exaltados",
+    build: "Na sua build",
+    build_value: "Serve: tem vida e resistência a frio",
+    craft: "E agora?",
+    craft_value: "Vale continuar: ainda cabem dois mods",
   },
   chapter: {
     start: "Começo",
@@ -217,8 +235,8 @@ export const tourPt: typeof tourEn = {
   step: {
     welcome: {
       title: "Bem-vindo, exilado",
-      text: "Este tour mostra cada janela do addon, uma por etapa. São uns 3 minutos.",
-      tip: "A barra de baixo tem todas as etapas: clique num ícone para pular ou voltar. Dá para rever tudo depois, no botão de ajuda do menu.",
+      text: "Em um minuto você vê o essencial: o menu, o preço de um item, a sua build e o filtro de loot.",
+      tip: "O tour completo passa por todas as janelas e leva uns 3 minutos. Dá para rever no botão de ajuda do menu.",
     },
     menu: {
       title: "Tudo começa aqui",
@@ -232,13 +250,13 @@ export const tourPt: typeof tourEn = {
     },
     checker: {
       title: "Verificador de build",
-      text: "Compara o seu personagem com o guia que você segue: gemas para trocar, peças fracas e defesas abaixo do alvo, com o mais urgente em vermelho.",
-      tip: "Cole o link da build ou escolha o arquivo do Path of Building. Quando o seu nível pede gemas novas ou um respec, o aviso aparece nas cidades.",
+      text: "Compara o seu personagem com o guia que você segue e diz o que trocar primeiro: gemas, peças fracas e defesas abaixo do alvo.",
+      tip: "Aqui se carrega a build. Ainda não tem uma? Escolha um tipo no fim da tela e veja o que procurar em cada peça.",
     },
     gems: {
       title: "Gemas",
-      text: "Todas as gemas do jogo, com o que cada uma faz e o nível da gema bruta que ela pede. A cor do nome é o atributo principal.",
-      tip: "Clique numa habilidade para ver os reforços que combinam com ela.",
+      text: "Todas as gemas do jogo. Clique numa e a ficha ao lado mostra o que ela faz e o nível da gema bruta que ela pede.",
+      tip: "Com a build carregada, dá para ver só as que você usa e onde cada uma entra.",
     },
     workshop: {
       title: "Oficina do Item",
@@ -248,16 +266,16 @@ export const tourPt: typeof tourEn = {
     bases: {
       title: "Bases",
       text: "Todas as bases de cada peça, com defesa, dano e requisitos.",
-      tip: "Escolha a peça em cima. A sua base e a próxima que o seu nível permite vêm primeiro.",
+      tip: "Clique numa base: a ficha ao lado compara com a que você usa.",
     },
     mods: {
       title: "Mods por base",
       text: "Quais mods podem sair em cada peça e a partir de que nível do item. O que o seu guia procura vem primeiro.",
-      tip: "Clique num mod para ver todos os tiers dele.",
+      tip: "Clique num mod para ver na ficha todos os tiers dele.",
     },
     essences: {
       title: "Essências",
-      text: "O mod que cada essência garante. Ele muda conforme a peça: cada linha é uma essência, cada coluna um grupo de peças.",
+      text: "O mod que cada essência garante. Ele muda conforme a peça.",
       tip: "Escolha a peça em cima para ver só o que serve nela.",
     },
     augments: {
@@ -267,8 +285,8 @@ export const tourPt: typeof tourEn = {
     },
     omens: {
       title: "Presságios",
-      text: "O que cada presságio muda no craft, agrupados pelo efeito e com o preço.",
-      tip: "No jogo, o clique direito ativa o presságio. Ele é gasto quando o efeito acontece.",
+      text: "O que cada presságio muda no craft, com o preço e quando usar.",
+      tip: "Filtre por prefixo, sufixo ou remoção. No jogo, o clique direito ativa o presságio, e ele é gasto quando o efeito acontece.",
     },
     craft_log: {
       title: "Antes e depois",
@@ -323,12 +341,12 @@ export const tourPt: typeof tourEn = {
     endgame: {
       title: "Endgame",
       text: "O que fazer depois da campanha: objetivos na ordem, chefes supremos, ascendência e dicas de mapa.",
-      tip: "Marque os objetivos feitos. O próximo passo fica com fundo âmbar.",
+      tip: "O próximo passo fica no alto da janela. Marque os objetivos conforme terminar.",
     },
     league: {
       title: "Mecânicas da liga",
       text: "Uma ficha para cada mecânica: o que fazer, passo a passo, e o que ela dá, com preço.",
-      tip: "Escolha a mecânica pela imagem, em cima.",
+      tip: "Escolha a mecânica na lista: a ficha abre ao lado.",
     },
     castles: {
       title: "Castelos de Wraeclast",
@@ -372,8 +390,8 @@ export const tourPt: typeof tourEn = {
     },
     done: {
       title: "Boa caçada",
-      text: "Para rever o tour, clique aqui quando quiser.",
-      tip: "Pela barra de baixo você vai direto para a etapa que esqueceu.",
+      text: "O cartão Primeiros passos mostra o que ainda falta para o addon render tudo. Para rever o tour, clique aqui.",
+      tip: "Pela barra de baixo você volta a qualquer etapa.",
     },
   },
 };
