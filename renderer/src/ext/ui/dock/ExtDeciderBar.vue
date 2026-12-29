@@ -142,15 +142,8 @@ import {
   ref,
   watch,
 } from "vue";
-import { useI18n } from "vue-i18n";
-import { AppConfig } from "../../adapters/ee2/config";
-import type { Widget, WidgetManager } from "../../adapters/ee2/overlay";
-import { registry } from "../../adapters/ee2/widget-registry";
-import {
-  edgePadding,
-  getAddonSettings,
-} from "../../adapters/ee2-config/addon-settings";
-import { overlayLayoutFor } from "../../core/layout/overlay-layout";
+import type { WidgetManager } from "../../adapters/ee2/overlay";
+import { edgePadding } from "../../adapters/ee2-config/addon-settings";
 import { skinIconUrl } from "../../core/skins/skins";
 import { AppButton, AppWindowFrame, AppIcon, AppItemSlot } from "../components";
 import { useDialog } from "../composables/use-dialog";
@@ -161,54 +154,24 @@ import { isPinKind, isPinned, pinWidget } from "../hud/pinned-widgets";
 import PinnedPicker from "../hud/PinnedPicker.vue";
 import { useExtI18n } from "../i18n";
 import { organizeWindows } from "../layout/window-magnet";
-import { xpEditing } from "../leveling/xp-edit-store";
+import { useOverlayZones } from "../layouts/overlay-zones-context";
 import { activeSkinId } from "../theme/use-skin";
 import { isSideWidgetType } from "./decider-groups";
-import { overlayOpenedByHotkey } from "./dock-store";
 import {
   activeSideId,
   deciderHeight,
   focusSideWidget,
   sideCollapsed,
 } from "./side-store";
-import { isDefaultTitle, WIDGET_TYPE_ICONS, widgetImage } from "./widget-icons";
+import { useWidgetName } from "./use-widget-name";
+import { WIDGET_TYPE_ICONS, widgetImage } from "./widget-icons";
 
 /** Rodapé compacto: troca clara entre as visões do overlay + atalhos dos widgets fixos em jogo. */
 const wm = inject<WidgetManager>("wm")!;
 const { t } = useExtI18n();
-const { t: tGlobal } = useI18n();
+const nameOf = useWidgetName();
 
-const layout = computed(() => getAddonSettings(AppConfig()).layout);
-const screen = ref({ width: window.innerWidth, height: window.innerHeight });
-const readScreen = () =>
-  (screen.value = { width: window.innerWidth, height: window.innerHeight });
-const layoutSpec = computed(() => overlayLayoutFor(screen.value));
-
-const exclusiveOpen = computed(() =>
-  wm.widgets.value.some(
-    (w) => w.wmZorder === "exclusive" && w.wmWants === "show",
-  ),
-);
-const settingsOpen = computed(() =>
-  wm.widgets.value.some((w) => w.wmType === "settings" && w.wmWants === "show"),
-);
-
-const visible = computed(
-  () =>
-    layout.value.dock &&
-    wm.active.value &&
-    overlayOpenedByHotkey.value &&
-    !xpEditing.value &&
-    !settingsOpen.value &&
-    (!exclusiveOpen.value || overlayOpenedByHotkey.value),
-);
-
-function nameOf(type: string, widget?: Widget): string {
-  const spec = registry.widgets.find((w) => w.widget.type === type);
-  const typeName = tGlobal(spec?.widget.trNameKey ?? type);
-  const own = widget?.wmTitle.replace(/^\{icon=[^}]+\}\s*/, "");
-  return own && !isDefaultTitle(type, own) ? own : typeName;
-}
+const { screen, spec: layoutSpec, zonesAllowed: visible } = useOverlayZones();
 
 const availableSideWidgets = computed(() =>
   wm.widgets.value.filter(
@@ -294,14 +257,12 @@ function publishHeight() {
 
 const observer = new ResizeObserver(publishHeight);
 onMounted(() => {
-  window.addEventListener("resize", readScreen);
   if (root.value) observer.observe(root.value);
   nextTick(publishHeight).catch(() => undefined);
 });
 onBeforeUnmount(() => {
   if (publishRaf) cancelAnimationFrame(publishRaf);
   deciderHeight.value = 0;
-  window.removeEventListener("resize", readScreen);
   observer.disconnect();
 });
 watch(

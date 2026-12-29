@@ -2,7 +2,10 @@
   <div
     v-if="error"
     class="ext-theme ext-boundary"
-    :class="{ 'ext-boundary--framed': framed }"
+    :class="{
+      'ext-boundary--framed': framed || zone,
+      'ext-boundary--zone': zone,
+    }"
   >
     <AppCallout callout tone="bad" :title="t('error_boundary.title')">
       {{ t("error_boundary.text") }}
@@ -40,6 +43,8 @@ const props = defineProps<{
   where: string;
   /** Fora do painel não há fundo atrás: o aviso traz o dele. */
   framed?: boolean;
+  /** Uma zona do overlay: o aviso vai para o canto, fora do caminho das outras. */
+  zone?: boolean;
 }>();
 
 const { t } = useExtI18n();
@@ -56,6 +61,12 @@ const reporting = ref(false);
 }
 .ext-boundary--framed {
   background: var(--ext-panel);
+}
+.ext-boundary--zone {
+  position: absolute;
+  bottom: var(--ext-space-5);
+  left: var(--ext-space-5);
+  z-index: 2;
 }
 .ext-boundary__actions {
   display: flex;

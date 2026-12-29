@@ -21,13 +21,8 @@
       :style="{ background: overlayBackground }"
       @click="handleBackgroundClick"
     ></div>
-    <!-- [ext] painel com abas das janelas grandes; antes dos widgets para já existir o destino -->
-    <!-- [ext] com as configurações abertas o painel some (v-show guarda o estado das abas) -->
-    <div v-show="!arranging">
-      <ext-dock v-if="!settingsWindow" />
-      <ext-side-panel v-if="!settingsWindow" />
-    </div>
-    <ext-decider-bar v-if="!settingsWindow" />
+    <!-- [ext] painel, coluna lateral e barra inferior; antes dos widgets para já existir o destino -->
+    <app-overlay-shell v-if="!settingsWindow" :arranging="arranging" />
     <!-- [ext] avisos curtos no canto direito ("Configurações salvas") -->
     <ext-toaster />
     <template v-for="widget of shownWidgets" :key="widget.wmId">
@@ -111,9 +106,7 @@ import { useClientLog } from "@/web/client-log/client-log";
 import DevWidget from "./DevWidget.vue";
 // [ext] escuta o atalho da busca geral do addon
 import ExtOverlayHooks from "@/ext/ui/lookup/ExtOverlayHooks";
-import ExtDock from "@/ext/ui/dock/ExtDock.vue";
-import ExtSidePanel from "@/ext/ui/dock/ExtSidePanel.vue"; // [ext]
-import ExtDeciderBar from "@/ext/ui/dock/ExtDeciderBar.vue"; // [ext]
+import AppOverlayShell from "@/ext/ui/layouts/AppOverlayShell.vue"; // [ext]
 import { overlayOpenedByHotkey } from "@/ext/ui/dock/dock-store"; // [ext]
 import BuildStepCard from "@/ext/ui/build-checker/BuildStepCard.vue"; // [ext]
 import { stepPushed } from "@/ext/ui/build-checker/stage-step-store"; // [ext]
@@ -143,9 +136,7 @@ export default defineComponent({
     LoadingAnimation,
     DevWidget,
     ExtOverlayHooks,
-    ExtDock,
-    ExtSidePanel, // [ext]
-    ExtDeciderBar, // [ext]
+    AppOverlayShell, // [ext]
     ExtToaster,
     BuildStepCard,
     HudSwitch,
