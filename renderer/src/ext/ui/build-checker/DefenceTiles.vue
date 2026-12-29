@@ -83,8 +83,13 @@ const shown = computed(() =>
   grid-template-columns: auto minmax(0, 1fr) auto;
   gap: var(--ext-space-2);
   padding: var(--ext-space-3);
-  border: 0;
+  /* O contorno diz o estado de longe: claro em dia, amarelo quase lá, vermelho faltando. */
+  --edge: var(--tone);
+  border: 1px solid color-mix(in srgb, var(--edge) 10%, transparent);
   background: var(--ext-surface);
+}
+.ext-defences .ext-stat:not([data-tone="low"], [data-tone="bad"]) {
+  --edge: var(--ext-gold);
 }
 .ext-defences .ext-stat :deep(.ext-stat__value) {
   grid-column: auto;

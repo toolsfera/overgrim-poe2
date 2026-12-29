@@ -1071,6 +1071,8 @@ export default defineComponent({
   font: normal var(--ext-text-lg) var(--ext-font-display);
 }
 .ext-bc__self {
+  /* Respiro do título e das abas: as defesas são um bloco à parte. */
+  margin-block: var(--ext-space-3);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--ext-space-3);
