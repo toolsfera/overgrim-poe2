@@ -34,7 +34,8 @@ import { installErrorLog } from "./ext/adapters/host/feedback-client"; // [ext]
   );
   // [ext] Os itens ficam em módulos, fora do estado das telas: outro idioma do jogo pede tela nova.
   watch(
-    () => [AppConfig().language, JSON.stringify(englishNames())] as const,
+    // Uma fonte por valor: uma lista nova a cada leitura contaria como mudança.
+    [() => AppConfig().language, () => JSON.stringify(englishNames())] as const,
     ([language]) => {
       setEnglishNames(englishNames());
       // Na janela própria a pessoa está nas configurações: nada ali mostra item.

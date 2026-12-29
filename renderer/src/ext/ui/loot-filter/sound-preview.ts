@@ -1,11 +1,15 @@
 // Prévia dos sons de alerta do filtro. Com os sons próprios ligados, toca o mesmo
 // arquivo que o jogo vai tocar; desligados, os sons são do jogo (não vêm com o app) e
 // cada número toca um carrilhão sintetizado, só para distinguir um do outro.
+import { shallowRef } from "vue";
 import { customSoundFile } from "../../core/loot-filter/custom-sounds";
 import { customSounds } from "./loot-filter-store";
 
 /** Onde o app serve os sons próprios (pasta `public` do renderer). */
 export const SOUNDS_URL = "/ext-data/loot-filter/sounds";
+
+/** O arquivo que está tocando e quanto já tocou, de 0 a 1. */
+export const nowPlaying = shallowRef<{ file: string; progress: number }>();
 
 let playing: HTMLAudioElement | undefined;
 
@@ -42,15 +46,70 @@ export function playAlertPreview(
 ): void {
   const level = Math.min(1, Math.max(0, volume / 300));
   if (customSounds.value) {
-    playing?.pause();
-    playing = new Audio(`${SOUNDS_URL}/${customSoundFile(id, type)}`);
-    playing.volume = level;
-    playing.play().catch((e: unknown) => {
-      console.warn(`[ext] som ${playing?.src ?? ""} não tocou:`, e);
-    });
+    playFile(customSoundFile(id, type), level);
     return;
   }
   playSynth(id, level);
+}
+
+function playFile(file: string, level: number): void {
+  playing?.pause();
+  const audio = new Audio(`${SOUNDS_URL}/${file}`);
+  playing = audio;
+  audio.volume = level;
+  /** Outro som começou, ou este acabou: a onda deste para. */
+  const follow = () => {
+    if (playing !== audio) return;
+    if (audio.ended || audio.error) {
+      nowPlaying.value = undefined;
+      return;
+    }
+    nowPlaying.value = {
+      file,
+      progress: audio.duration ? audio.currentTime / audio.duration : 0,
+    };
+    requestAnimationFrame(follow);
+  };
+  audio
+    .play()
+    .then(follow)
+    .catch((e: unknown) => {
+      if (playing !== audio) return;
+      nowPlaying.value = undefined;
+      console.warn(`[ext] som ${audio.src} não tocou:`, e);
+    });
+}
+
+const BARS = 40;
+const peaks = new Map<string, Promise<number[]>>();
+
+async function readPeaks(file: string): Promise<number[]> {
+  const res = await fetch(`${SOUNDS_URL}/${file}`);
+  const audio = await new OfflineAudioContext(1, 1, 44100).decodeAudioData(
+    await res.arrayBuffer(),
+  );
+  const data = audio.getChannelData(0);
+  const size = Math.max(1, Math.floor(data.length / BARS));
+  const bars = Array.from({ length: BARS }, (_, i) => {
+    let top = 0;
+    for (let at = i * size; at < (i + 1) * size; at++)
+      top = Math.max(top, Math.abs(data[at] ?? 0));
+    return top;
+  });
+  const loudest = Math.max(...bars) || 1;
+  return bars.map((bar) => bar / loudest);
+}
+
+/** A forma de onda do som, em 40 barras de 0 a 1; lida uma vez por arquivo. */
+export function soundPeaks(file: string): Promise<number[]> {
+  const known = peaks.get(file);
+  if (known) return known;
+  const reading = readPeaks(file).catch(() => {
+    peaks.delete(file);
+    return [];
+  });
+  peaks.set(file, reading);
+  return reading;
 }
 
 function playSynth(id: number, level: number): void {

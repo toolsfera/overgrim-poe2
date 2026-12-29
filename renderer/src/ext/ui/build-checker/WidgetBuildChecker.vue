@@ -44,7 +44,8 @@
           {{ t("build_checker.live.character", liveChar) }}
         </p>
 
-        <FollowedGuide />
+        <!-- Ele diz o que falta: só dá para saber depois de ler. -->
+        <FollowedGuide v-if="!reading" />
         <BuildStart
           v-if="(!analysis && !reading) || editing"
           v-model="code"

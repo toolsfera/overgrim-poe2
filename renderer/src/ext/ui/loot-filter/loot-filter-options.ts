@@ -15,21 +15,6 @@ export const FILTER_COLORS = [
   "Purple",
 ] as const;
 
-export const MINIMAP_SHAPES = [
-  "Circle",
-  "Diamond",
-  "Hexagon",
-  "Square",
-  "Star",
-  "Triangle",
-  "Cross",
-  "Moon",
-  "Raindrop",
-  "Kite",
-  "Pentagon",
-  "UpsideDownHouse",
-] as const;
-
 /** Borda invisível: a linha fica, mas com alfa 0 (vence a borda de blocos com `Continue`). */
 export const NO_BORDER: Rgba = { r: 0, g: 0, b: 0, a: 0 };
 
@@ -151,7 +136,7 @@ export const SHAPE_POINTS: Record<string, string> = {
 
 /** Caminhos (viewBox 12x12) das formas curvas. */
 export const SHAPE_PATHS: Record<string, string> = {
-  Moon: "M8 0.5 A5.5 5.5 0 1 0 8 11.5 A4.4 4.4 0 1 1 8 0.5 Z",
+  Moon: "M9 1.2 A5.5 5.5 0 1 0 9 10.8 A5.2 5.2 0 0 1 9 1.2 Z",
   Raindrop: "M6 0 C6 0 11 5 11 7.5 A5 5 0 0 1 1 7.5 C1 5 6 0 6 0 Z",
 };
 

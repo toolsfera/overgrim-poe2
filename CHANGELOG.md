@@ -30,6 +30,9 @@ All notable changes to Overgrim. The base app changes are in the [Exiled Exchang
 - Gems over the game: a button opens Path of Building in front of the game (or brings it back), and the build you saved is read as soon as you return.
 - Names follow the game: with the game in Portuguese, the English name no longer shows up beside every item, gem, area and character.
 - New: if you turned on "Show item names in English" or "Show skill names in English" in the game options, the addon follows each one on its own, reads items copied that way and looks for them by the right name. There is a switch for each in Settings, General.
+- Loot filter, new "Sounds" board: each of our sounds with its name, its waveform, a click to hear it and what sets it off in your filter. The style editor shows the waveform too.
+- Loot filter, new "Map icons": one shape per subject on the in-game map (omens are a moon, essences a pentagon, runes an upside-down house), and you can change any of them. Colour and size still tell the value. Off by default.
+- Build Checker: a file that never answers becomes a message instead of an endless loader.
 - The loader now always sits in the middle of the space it fills.
 - Loot filter: in My highlights, click an item to change its look, with the remove button always in view, and opening the level comparison no longer pushes the page down.
 - Tables: the row under the mouse and the chosen row now stand out in every skin. Cart, check and close icons also react to a click on the space around them.

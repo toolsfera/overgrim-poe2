@@ -76,8 +76,8 @@
     },
     {
       "type": "changed",
-      "pt": "Comparação com o guia mostra unidades (%, /s, +N) e rótulos naturais sem o # cru.",
-      "en": "Guide comparison now shows explicit units (%, /s, +N) and clean stat labels without raw # placeholders."
+      "pt": "Filtro de loot: ouça cada som e veja o que o dispara, e escolha uma forma no mapa para cada tipo de item.",
+      "en": "Loot filter: hear each sound and see what sets it off, and pick a map shape for each kind of item."
     },
     {
       "type": "added",
@@ -86,13 +86,13 @@
     },
     {
       "type": "changed",
-      "pt": "Botão Ir ao refúgio padronizado na skin ativa, ações alinhadas nas buscas e aviso compacto no modal de compra.",
-      "en": "Standardized Go to hideout button to follow the active skin, aligned trade actions, and compacted the dialog toggle."
+      "pt": "Jogo em português com itens ou habilidades em inglês: o app segue as opções do jogo e mostra os nomes como você os vê lá.",
+      "en": "Game in Portuguese with English item or skill names: the app follows the game options and shows names as you see them there."
     },
     {
       "type": "changed",
-      "pt": "Preço rápido: as moedas principais já abrem com preço e variação, o alfinete escolhe o que vigiar e a busca aceita nomes em inglês.",
-      "en": "Quick price: main currencies open with price and change, a pin picks what to watch, and search also takes English names."
+      "pt": "Compra em tabela, com cada atributo na sua coluna e o melhor em destaque, e Preço rápido com moedas, variação e alfinete.",
+      "en": "Buying as a table, one column per mod with the best one highlighted, and Quick price with currencies, change and pins."
     },
     {
       "type": "added",

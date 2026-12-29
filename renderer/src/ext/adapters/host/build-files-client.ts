@@ -100,6 +100,9 @@ export async function fetchCurrentCharacter(): Promise<
   return await getJson<CurrentCharacterResponse>(CURRENT_CHARACTER_ROUTE);
 }
 
+/** O app responde em milésimos: sem resposta nisto, a tela diz o que houve em vez de girar. */
+const TIMEOUT_MS = 15_000;
+
 async function getJson<T>(
   url: string,
   method: "GET" | "POST" = "GET",
@@ -108,6 +111,7 @@ async function getJson<T>(
     const res = await fetch(url, {
       method,
       headers: { [EXT_CLIENT_HEADER]: "1" },
+      signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     if (!res.ok)
       return err({ kind: "host-unreachable", detail: `HTTP ${res.status}` });

@@ -52,13 +52,9 @@
         </option>
       </ExtSelect>
       <template v-if="visuals.sound">
-        <ExtButton
-          class="lf-visual__play"
-          @click="
-            playAlertPreview(visuals.sound.id, visuals.sound.volume, soundType)
-          "
-          icon="play"
-          icon-only
+        <SoundWave
+          :sound="visuals.sound"
+          :type="soundType"
           :label="t('loot_filter_tabs.editor.play')"
         />
         <span>{{ t("loot_filter_tabs.editor.volume") }}</span>
@@ -144,7 +140,7 @@ import type {
   FilterVisuals,
   VisualOverride,
 } from "../../core/loot-filter/types";
-import { ExtButton, ExtCheckbox, ExtInput, ExtSelect } from "../components";
+import { ExtCheckbox, ExtInput, ExtSelect } from "../components";
 import { useExtI18n } from "../i18n";
 import {
   FILTER_COLORS,
@@ -152,13 +148,13 @@ import {
   isNoBorder,
   LABEL_PRESETS,
   type LabelPreset,
-  MINIMAP_SHAPES,
   NO_BORDER,
   rgbaCss,
   rgbaToHex,
   SOUND_IDS,
 } from "./loot-filter-options";
-import { playAlertPreview } from "./sound-preview";
+import { MINIMAP_SHAPES } from "../../core/loot-filter/map-icons";
+import SoundWave from "./SoundWave.vue";
 
 /** Fonte, cores, som, feixe e ícone de um rótulo: o mesmo editor nos tiers e nos destaques. */
 const props = defineProps<{

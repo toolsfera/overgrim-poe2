@@ -1,3 +1,5 @@
+import type { MapShapes } from "./map-icons";
+
 /** Ação do bloco no `.filter` do PoE2. */
 export type BlockAction = "Show" | "Hide" | "Minimal";
 
@@ -254,6 +256,10 @@ export interface FilterOverrides {
   uniformFont?: boolean;
   /** Sons próprios do app (`CustomAlertSound`) no lugar dos do jogo. Ausente = ligado. */
   customSounds?: boolean;
+  /** Uma forma para cada assunto nas marcas do mapa. Ausente = as do NeverSink. */
+  mapIcons?: boolean;
+  /** As formas que a pessoa trocou nesse conjunto. */
+  mapShapes?: MapShapes;
 }
 
 /** Item como o filtro enxerga (nomes em inglês, como no `.filter`). */

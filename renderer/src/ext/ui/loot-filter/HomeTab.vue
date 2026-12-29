@@ -129,13 +129,31 @@
               }}</ExtSwitch>
               <p class="lf-muted">{{ t("loot_filter.uniform_font_hint") }}</p>
             </div>
-            <div>
-              <ExtSwitch v-model="customSounds">{{
-                t("loot_filter.custom_sounds")
-              }}</ExtSwitch>
-              <p class="lf-muted">{{ t("loot_filter.custom_sounds_hint") }}</p>
-            </div>
           </div>
+        </ExtBand>
+        <ExtBand
+          :title="t('loot_filter.sounds.title')"
+          :note="t('loot_filter.sounds.note')"
+        >
+          <div>
+            <ExtSwitch v-model="customSounds">{{
+              t("loot_filter.custom_sounds")
+            }}</ExtSwitch>
+            <p class="lf-muted">{{ t("loot_filter.custom_sounds_hint") }}</p>
+          </div>
+          <SoundBoard v-if="customSounds" />
+        </ExtBand>
+        <ExtBand
+          :title="t('loot_filter.map_icons.title')"
+          :note="t('loot_filter.map_icons.note')"
+        >
+          <div>
+            <ExtSwitch v-model="mapIcons">{{
+              t("loot_filter.map_icons.on")
+            }}</ExtSwitch>
+            <p class="lf-muted">{{ t("loot_filter.map_icons.on_hint") }}</p>
+          </div>
+          <MapIconsPanel v-if="mapIcons" />
         </ExtBand>
         <ExtBand
           :title="t('loot_filter.file')"
@@ -224,6 +242,8 @@ import {
 import { openFilterFolder } from "../../adapters/host/loot-filter-client";
 import { useExtI18n } from "../i18n";
 import { strictnessImage } from "./loot-filter-options";
+import MapIconsPanel from "./MapIconsPanel.vue";
+import SoundBoard from "./SoundBoard.vue";
 import StrictnessPreview from "./StrictnessPreview.vue";
 import {
   documentAtStrictness,
@@ -239,6 +259,7 @@ import {
   sourceMeta,
   uniformFont,
   customSounds,
+  mapIcons,
 } from "./loot-filter-store";
 import {
   ExtBand,

@@ -61,10 +61,8 @@ function stop() {
   gap: var(--ext-space-3);
   margin-top: var(--ext-space-3);
   padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-bronze);
-  border-inline-start: 4px solid var(--ext-verdict-run);
   border-radius: var(--ext-radius);
-  background: var(--ext-well);
+  background: var(--ext-surface);
 }
 .ext-followed > .ext-icon {
   color: var(--ext-verdict-run);

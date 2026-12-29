@@ -8,50 +8,11 @@
       >{{ text }}</span
     >
     <span v-if="hasMarks && !ground" class="ext-lf-label__marks">
-      <svg
+      <MapGlyph
         v-if="visuals.minimapIcon"
-        class="ext-lf-label__icon"
-        :style="{ '--mark': iconColor }"
-        :width="iconSize"
-        :height="iconSize"
-        viewBox="-1 -1 14 14"
-        role="img"
-        :aria-label="minimapTitle"
-        :title="minimapTitle"
-      >
-        <defs>
-          <radialGradient :id="`${uid}-hl`" cx="35%" cy="28%" r="70%">
-            <stop offset="0" stop-color="#fff" stop-opacity="0.75" />
-            <stop offset="0.45" stop-color="#fff" stop-opacity="0.12" />
-            <stop offset="1" stop-color="#000" stop-opacity="0.35" />
-          </radialGradient>
-        </defs>
-        <g
-          v-for="layer in iconLayers"
-          :key="layer"
-          :fill="layer === 'base' ? iconColor : `url(#${uid}-hl)`"
-          :stroke="layer === 'base' ? 'rgba(0,0,0,0.85)' : 'none'"
-          stroke-width="0.9"
-          stroke-linejoin="round"
-        >
-          <circle
-            v-if="visuals.minimapIcon.shape === 'Circle'"
-            cx="6"
-            cy="6"
-            r="5.5"
-          />
-          <path
-            v-else-if="SHAPE_PATHS[visuals.minimapIcon.shape]"
-            :d="SHAPE_PATHS[visuals.minimapIcon.shape]"
-          />
-          <polygon
-            v-else
-            :points="
-              SHAPE_POINTS[visuals.minimapIcon.shape] ?? SHAPE_POINTS.Square
-            "
-          />
-        </g>
-      </svg>
+        :icon="visuals.minimapIcon"
+        :label="minimapTitle"
+      />
       <svg
         v-if="visuals.effect"
         class="ext-lf-label__beam"
@@ -107,12 +68,8 @@ import ExtIcon from "../components/ExtIcon.vue";
 import { computed } from "vue";
 import type { FilterVisuals } from "../../core/loot-filter/types";
 import { useExtI18n } from "../i18n";
-import {
-  cssColorOf,
-  rgbaCss,
-  SHAPE_PATHS,
-  SHAPE_POINTS,
-} from "./loot-filter-options";
+import { cssColorOf, rgbaCss } from "./loot-filter-options";
+import MapGlyph from "./MapGlyph.vue";
 import { playAlertPreview } from "./sound-preview";
 
 const props = defineProps<{
@@ -128,7 +85,6 @@ const { t } = useExtI18n();
 
 // Ids de gradiente únicos por instância (o SVG inline compartilha o documento).
 const uid = `lf-mark-${++instances}`;
-const iconLayers = ["base", "shine"] as const;
 const hasMarks = computed(
   () =>
     !!(
@@ -161,14 +117,6 @@ const boxStyle = computed(() => {
   if (border) style.border = `1px solid ${border}`;
   return style;
 });
-
-const iconSize = computed(() => {
-  const size = props.visuals.minimapIcon?.size ?? 1;
-  return size === 0 ? 18 : size === 1 ? 15 : 12;
-});
-const iconColor = computed(() =>
-  cssColorOf(props.visuals.minimapIcon?.color ?? ""),
-);
 
 const minimapTitle = computed(() => {
   const icon = props.visuals.minimapIcon;
@@ -235,7 +183,6 @@ const soundTitle = computed(() => {
   border-radius: 2px;
   background: rgb(0 0 0 / 45%);
 }
-.ext-lf-label__icon,
 .ext-lf-label__beam {
   display: block;
   overflow: visible;

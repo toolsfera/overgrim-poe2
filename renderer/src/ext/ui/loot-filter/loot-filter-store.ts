@@ -20,6 +20,12 @@ import {
   listCuratableDrops,
 } from "../../core/loot-filter/curated-drops";
 import { applyOverrides, withBaseMove } from "../../core/loot-filter/customize";
+import {
+  applyMapIcons,
+  SUBJECT_SHAPES,
+  type MapSubject,
+  type MinimapShape,
+} from "../../core/loot-filter/map-icons";
 import { applyUniformFontSize } from "../../core/loot-filter/font-size";
 import {
   DEFAULT_MIN_DIVINE,
@@ -91,7 +97,9 @@ function baselineAtStrictness(level: StrictnessLevel): FilterDocument | null {
   const classes =
     o.build?.hideUnused === false ? [] : (o.build?.weaponClasses ?? []);
   const built = classes.length ? applyBuildAdjust(strict, classes) : strict;
-  return o.uniformFont === false ? built : applyUniformFontSize(built);
+  const sized = o.uniformFont === false ? built : applyUniformFontSize(built);
+  // Antes dos ajustes à mão: a forma escolhida num tier vale mais que a do assunto.
+  return o.mapIcons ? applyMapIcons(sized, o.mapShapes) : sized;
 }
 
 /** Filtro com rigor e build aplicados, antes dos ajustes manuais (referência da aba Personalizar). */
@@ -380,7 +388,15 @@ export const marketMinDivine = computed({
 
 export function resetAll() {
   const before = overrides.value;
-  const { style, name, autoSave, uniformFont, customSounds } = overrides.value;
+  const {
+    style,
+    name,
+    autoSave,
+    uniformFont,
+    customSounds,
+    mapIcons,
+    mapShapes,
+  } = overrides.value;
   overrides.value = {
     ...DEFAULT_OVERRIDES,
     style,
@@ -388,6 +404,8 @@ export function resetAll() {
     autoSave,
     uniformFont,
     customSounds,
+    mapIcons,
+    mapShapes,
   };
   offerUndo("filter", () => (overrides.value = before));
 }
@@ -436,6 +454,19 @@ export const customSounds = computed({
 });
 
 /** Fonte uniforme no jogo: 28, e 36 nos itens mais raros. */
+export const mapIcons = computed({
+  get: () => overrides.value.mapIcons === true,
+  set: (on: boolean) => update({ mapIcons: on }),
+});
+export const mapShapeOf = (subject: MapSubject): MinimapShape =>
+  overrides.value.mapShapes?.[subject] ?? SUBJECT_SHAPES[subject];
+/** Escolher a forma que já é a do conjunto apaga o ajuste. */
+export function setMapShape(subject: MapSubject, shape: MinimapShape) {
+  const shapes = { ...overrides.value.mapShapes, [subject]: shape };
+  if (shape === SUBJECT_SHAPES[subject])
+    Reflect.deleteProperty(shapes, subject);
+  update({ mapShapes: Object.keys(shapes).length ? shapes : undefined });
+}
 export const uniformFont = computed({
   get: () => overrides.value.uniformFont !== false,
   set: (on: boolean) => update({ uniformFont: on }),
