@@ -32,7 +32,6 @@ const OWN_PICKS = [
   "./settings/SettingsSkins.vue",
   "./tools/CurrencyExchange.vue",
   "./tools/EndgameCastles.vue",
-  "./uniques/UniqueRankingPanel.vue",
 ];
 
 /** Janelas do painel com estrutura própria. */
@@ -91,8 +90,7 @@ describe("padrão visual", () => {
         (code) => /<details\b/.test(code),
         [
           "./components/ExtFold.vue",
-          // Linha de mod que abre os tiers, e a conta da janela de preço.
-          "./crafting/ModGroupRow.vue",
+          // A conta da janela de preço.
           "./pricing/ChargedItemReview.vue",
         ],
       ),

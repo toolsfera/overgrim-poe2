@@ -10,7 +10,8 @@
     </template>
 
     <template v-if="all.length && !error" #toolbar>
-      <div class="ext-gems__controls">
+      <GuideSearch v-model="query" guide="gems" :results="rows.length" />
+      <div class="ext-filters">
         <ExtTabs
           :model-value="skillFilter ? 'support' : state.kind"
           :tabs="kindTabs"
@@ -22,7 +23,12 @@
           :tabs="attributeTabs"
           :label="t('reference.gems.attribute')"
         />
-        <GuideSearch v-model="query" guide="gems" :results="rows.length" />
+        <ExtSwitch v-if="inUse.size" v-model="state.mine"
+          ><span>{{ t("reference.gems.mine") }}</span></ExtSwitch
+        >
+        <span class="ext-total">{{
+          t("reference.gems.total", [rows.length])
+        }}</span>
       </div>
 
       <p v-if="skillFilter" class="ext-gems__for">
@@ -58,109 +64,124 @@
           @click="query = ''"
         />
       </ExtEmptyState>
-      <table v-else class="ext-table ext-table--top ext-gems__table">
-        <thead>
-          <tr>
-            <th :aria-sort="ariaSort('name')">
-              <ExtSortHeader
-                :sort="sort"
-                k="name"
-                :label="t('reference.gems.gem')"
-                @sort="sortBy"
-              />
-            </th>
-            <th
-              :aria-sort="ariaSort('tier')"
-              :title="t('reference.gems.cut_hint')"
-            >
-              <ExtSortHeader
-                :sort="sort"
-                k="tier"
-                :label="t('reference.gems.tier')"
-                @sort="sortBy"
-              />
-            </th>
-            <th>{{ t("reference.gems.tags") }}</th>
-            <th>
-              {{ t("reference.gems.description") }}
-            </th>
-            <th class="ext-table__num">
-              {{ t("crafting.augments.col_price") }}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="row in shown" :key="row.gem.name">
-            <th scope="row">
-              <span class="ext-gems__name">
-                <img
-                  v-if="row.icon"
-                  :src="row.icon"
-                  alt=""
-                  class="ext-gems__icon"
-                  :class="{ 'ext-gems__icon--generic': row.genericIcon }"
-                  :title="
-                    row.genericIcon
-                      ? t('reference.gems.generic_icon')
-                      : undefined
-                  "
-                  loading="lazy"
+      <ExtCatalog v-else v-model:open="open">
+        <table class="ext-table ext-gems__table">
+          <thead>
+            <tr>
+              <th :aria-sort="ariaSort('name')">
+                <ExtSortHeader
+                  :sort="sort"
+                  k="name"
+                  :label="t('reference.gems.gem')"
+                  @sort="sortBy"
                 />
-                <span v-else class="ext-gems__icon" aria-hidden="true"></span>
-                <span>
-                  <span
-                    class="ext-gems__label"
-                    :class="
-                      row.attribute && `ext-gems__label--${row.attribute}`
-                    "
-                    >{{ row.label }}</span
-                  >
-                  <span
-                    v-if="row.label !== row.gem.name"
-                    class="ext-gems__en ext-gems__en--block"
-                    >{{ row.gem.name }}</span
-                  >
-                </span>
-              </span>
-            </th>
-            <td class="ext-gems__cut">
-              <template v-if="row.gem.tier">
-                {{ t("reference.gems.cut_level", [row.gem.tier]) }}
-                <span class="ext-gems__en ext-gems__en--block">{{
-                  row.groups
-                }}</span>
-              </template>
-              <span
-                v-else-if="row.cutAs"
-                class="ext-gems__en ext-gems__en--block"
-                >{{ t("reference.gems.cut_as", [row.cutAs]) }}</span
+              </th>
+              <th
+                :aria-sort="ariaSort('tier')"
+                :title="t('reference.gems.cut_hint')"
               >
-              <template v-else>–</template>
-            </td>
-            <td>
-              <span class="ext-gems__kind">{{ row.kind }}</span>
-              <span v-if="row.tags" class="ext-gems__tags">{{ row.tags }}</span>
-              <span v-if="row.weapons" class="ext-gems__weapons">{{
-                t("reference.gems.weapons", [row.weapons])
-              }}</span>
-            </td>
-            <td class="ext-gems__desc" :title="row.description ?? undefined">
-              <span class="ext-gems__desc-clamp">{{
-                row.description ?? "–"
-              }}</span>
-            </td>
-            <td class="ext-table__num">
-              <PriceCell :item="row.gem.name" kind="gem" quiet />
-            </td>
-          </tr>
-        </tbody>
-      </table>
-      <ExtButton
-        v-if="rows.length > limit"
-        class="ext-gems__more"
-        @click="limit += PAGE"
-        :label="t('uniques.show_more', [rows.length - limit])"
-      />
+                <ExtSortHeader
+                  :sort="sort"
+                  k="tier"
+                  :label="t('reference.gems.tier')"
+                  @sort="sortBy"
+                />
+              </th>
+              <th>{{ t("reference.gems.kind") }}</th>
+              <th class="ext-table__num">
+                {{ t("crafting.augments.col_price") }}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="row in shown" :key="row.gem.name" v-bind="rowAttrs(row)">
+              <th scope="row">
+                <span class="ext-cell-name">
+                  <img
+                    v-if="row.icon"
+                    :src="row.icon"
+                    alt=""
+                    :data-generic="row.genericIcon || undefined"
+                    :title="
+                      row.genericIcon
+                        ? t('reference.gems.generic_icon')
+                        : undefined
+                    "
+                    loading="lazy"
+                  />
+                  <span>
+                    <span
+                      class="ext-gems__label"
+                      :data-attr="row.attribute ?? undefined"
+                      >{{ row.label }}</span
+                    >
+                    <small v-if="row.label !== row.gem.name">{{
+                      row.gem.name
+                    }}</small>
+                  </span>
+                </span>
+              </th>
+              <td>
+                <template v-if="row.gem.tier">
+                  {{ t("reference.gems.cut_level", [row.gem.tier]) }}
+                  <small>{{ row.groups }}</small>
+                </template>
+                <small v-else-if="row.cutAs">{{
+                  t("reference.gems.cut_as", [row.cutAs])
+                }}</small>
+                <template v-else>–</template>
+              </td>
+              <td>
+                {{ row.kind }}
+                <small v-if="row.tags">{{ row.tags }}</small>
+              </td>
+              <td class="ext-table__num">
+                <PriceCell :item="row.gem.name" kind="gem" quiet />
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <ExtButton
+          v-if="rows.length > limit"
+          class="ext-gems__more"
+          :label="t('uniques.show_more', [rows.length - limit])"
+          @click="limit += PAGE"
+        />
+        <template v-if="current" #sheet>
+          <ExtSheetHead
+            :image="current.icon"
+            :title="current.label"
+            :note="
+              current.label === current.gem.name ? undefined : current.gem.name
+            "
+          />
+          <section class="ext-part">
+            <ExtFacts :facts="facts" />
+            <p>{{ current.description }}</p>
+          </section>
+          <section
+            v-if="use.length"
+            class="ext-part"
+            :data-tone="inUse.has(current.gem.name) ? 'goal' : 'soft'"
+          >
+            <h4>{{ t("reference.gems.in_build") }}</h4>
+            <p v-for="line in use" :key="line">{{ line }}</p>
+          </section>
+          <div class="ext-part ext-gems__acts">
+            <BuyButton
+              :item="current.gem.name"
+              kind="gem"
+              :label="t('uniques.buy')"
+            />
+            <ExtButton
+              v-if="!current.gem.support && !current.gem.cannotBeSupported"
+              small
+              :label="t('reference.gems.see_supports')"
+              @click="state.supportsFor = current.gem.name"
+            />
+          </div>
+        </template>
+      </ExtCatalog>
     </template>
     <p v-else class="ext-gems__muted">{{ t("reference.loading") }}</p>
   </ExtWidgetLayout>
@@ -192,19 +213,27 @@ import {
   localGemName,
 } from "../../adapters/ee2-data/gem-text";
 import GameDataStale from "../game-data/GameDataStale.vue";
+import { selectedBuild, selectedPlan } from "../build-checker/selected-build";
 import { useExtI18n } from "../i18n";
 import GuideSearch from "../crafting/GuideSearch.vue";
 import { useItemClassName } from "../crafting/item-classes";
 import { gemsState as state } from "./gems-store";
 import { useGemTagName } from "./gem-tags";
 import { useGemCut } from "./gem-cut";
+import BuyButton from "../trade/BuyButton.vue";
 import PriceCell from "../trade/PriceCell.vue";
+import { gemUse } from "./gem-use";
+import { useCatalog } from "../composables/use-catalog";
 import {
   ExtTabs,
   ExtBanner,
   ExtButton,
+  ExtCatalog,
   ExtEmptyState,
+  ExtFacts,
+  ExtSheetHead,
   ExtSortHeader,
+  ExtSwitch,
   ExtWidgetLayout,
 } from "../components";
 import { useSort } from "../composables/sort";
@@ -225,11 +254,16 @@ export default defineComponent({
     ExtWidgetLayout,
     GameDataStale,
     ExtTabs,
+    BuyButton,
     PriceCell,
     ExtBanner,
     ExtButton,
+    ExtCatalog,
     ExtEmptyState,
+    ExtFacts,
+    ExtSheetHead,
     ExtSortHeader,
+    ExtSwitch,
     GuideSearch,
   },
   setup() {
@@ -302,6 +336,10 @@ export default defineComponent({
         : undefined;
     });
 
+    /** Onde a build e o guia usam cada gema, pelo nome em inglês. */
+    const inUse = computed(() =>
+      gemUse(selectedBuild.value?.character, selectedPlan.value),
+    );
     const terms = computed(() => searchTerms(query.value));
     const rows = computed(() => {
       const filter = skillFilter.value;
@@ -312,11 +350,20 @@ export default defineComponent({
         }),
       );
       return views.value.filter(
-        (v) => allowed.has(v.gem) && matchesSearch(v.haystack, terms.value),
+        (v) =>
+          allowed.has(v.gem) &&
+          (!state.mine || !inUse.value.size || inUse.value.has(v.gem.name)) &&
+          matchesSearch(v.haystack, terms.value),
       );
     });
     watch(
-      [query, () => state.kind, () => state.attribute, () => state.supportsFor],
+      [
+        query,
+        () => state.kind,
+        () => state.attribute,
+        () => state.supportsFor,
+        () => state.mine,
+      ],
       () => (limit.value = PAGE),
     );
     const { sort, sorted, sortBy, ariaSort } = useSort(
@@ -328,6 +375,38 @@ export default defineComponent({
       { key: "", direction: "asc" },
     );
     const shown = computed(() => sorted.value.slice(0, limit.value));
+
+    const { current, open, rowAttrs } = useCatalog(shown, (v) => v.gem.name);
+    const facts = computed(() => {
+      const row = current.value;
+      if (!row) return [];
+      const label = (key: string) => t(`reference.gems.${key}`);
+      return [
+        {
+          label: label("tier"),
+          value: row.gem.tier
+            ? [t("reference.gems.cut_level", [row.gem.tier]), row.groups]
+                .filter(Boolean)
+                .join(", ")
+            : row.cutAs && t("reference.gems.cut_as", [row.cutAs]),
+        },
+        { label: label("kind"), value: row.kind },
+        { label: label("tag_list"), value: row.tags },
+        { label: label("needs"), value: row.weapons },
+      ];
+    });
+    /** Sem build nem guia não há o que dizer. */
+    const use = computed(() => {
+      const row = current.value;
+      if (!row || !inUse.value.size) return [];
+      const found = inUse.value.get(row.gem.name);
+      if (!found) return [t("reference.gems.use.none")];
+      return found.map(({ from, skill, level }) =>
+        skill
+          ? t(`reference.gems.use.${from}_support`, [localGemName(skill)])
+          : t(`reference.gems.use.${from}_skill`, [level]),
+      );
+    });
 
     const kindTabs = computed(() =>
       KINDS.map((value) => ({
@@ -360,6 +439,12 @@ export default defineComponent({
       ariaSort,
       shown,
       skillFilter,
+      inUse,
+      current,
+      open,
+      rowAttrs,
+      facts,
+      use,
     };
   },
 });
@@ -371,16 +456,9 @@ export default defineComponent({
   background: var(--ext-panel-surface);
   font-size: 0.875rem;
 }
-.ext-gems__title {
-  margin: 0;
-  font-family: var(--ext-font-display);
-  font-size: 1.125rem;
-  color: var(--ext-gold);
-}
 .ext-gems__muted {
-  margin: var(--ext-space-1) 0;
+  margin: 0;
   color: var(--ext-muted);
-  font-size: 0.8125rem;
 }
 .ext-gems__error {
   color: var(--ext-verdict-skip);
@@ -392,80 +470,31 @@ export default defineComponent({
   margin: 0;
   color: var(--ext-gold);
 }
-.ext-gems__controls > :deep(.ext-gsearch) {
-  flex: 1 1 20rem;
-}
-.ext-gems__controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--ext-space-2) var(--ext-space-4);
-}
-.ext-gems__label {
-  color: var(--gem-color, var(--ext-ink));
-}
-.ext-gems__table tbody th {
-  width: 17rem;
-}
-.ext-gems__cut {
-  min-width: 7rem;
-}
-.ext-gems__name {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--ext-space-2);
-}
-.ext-gems__icon {
-  width: 1.75rem;
-  height: 1.75rem;
-  object-fit: contain;
-  flex: none;
+.ext-gems__table small {
+  display: block;
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
 }
 /* Sem ícone próprio: a gema bruta, apagada para não passar pelo ícone da gema. */
-.ext-gems__icon--generic {
+.ext-gems img[data-generic] {
   opacity: 0.55;
   filter: grayscale(0.4);
 }
-.ext-gems__en {
-  margin-left: var(--ext-space-1);
-  color: var(--ext-muted);
-  font-size: 0.75rem;
-}
-.ext-gems__en--block {
-  display: block;
-  margin-left: 0;
-}
-.ext-gems__kind {
-  display: block;
-  color: var(--ext-gold);
-}
-.ext-gems__tags {
-  display: block;
-}
-.ext-gems__weapons {
-  display: block;
-  color: var(--ext-muted);
-  font-size: 0.8125rem;
-}
-.ext-gems__table td.ext-gems__desc {
-  width: 50%;
-  color: var(--ext-muted);
-}
-.ext-gems__desc-clamp {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-}
 .ext-gems__more {
-  margin-top: var(--ext-space-3);
+  justify-self: center;
 }
-.ext-gems__label--str {
-  --gem-color: #d9645a;
+.ext-gems__acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ext-space-2);
 }
-.ext-gems__label--dex {
-  --gem-color: #7cc46a;
+.ext-gems__label[data-attr="str"] {
+  color: #d9645a;
 }
-.ext-gems__label--int {
-  --gem-color: #7f9fe8;
+.ext-gems__label[data-attr="dex"] {
+  color: #7cc46a;
+}
+.ext-gems__label[data-attr="int"] {
+  color: #7f9fe8;
 }
 </style>

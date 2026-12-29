@@ -9,6 +9,7 @@ import {
   parseOmenTranslations,
   parseOmens,
   type Omen,
+  omenAim,
 } from "./omens";
 
 const read = (file: string) =>
@@ -95,5 +96,24 @@ describe("omenEffect", () => {
       translated: false,
     });
     expect(omenEffect(omen, pt, "en").translated).toBe(true);
+  });
+});
+
+describe("omenAim", () => {
+  it("lê do texto o lado e se põe ou tira", () => {
+    const aim = (text: string) => omenAim({ text });
+    expect(aim("your next Exalted Orb will add only suffix modifiers")).toBe(
+      "suffix",
+    );
+    expect(aim("your next Chaos Orb will remove only prefix modifiers")).toBe(
+      "remove_prefix",
+    );
+    expect(
+      aim("your next Chaos Orb will remove the lowest level modifier"),
+    ).toBe("remove");
+    expect(aim("result in the maximum number of prefix modifiers")).toBe(
+      "most_prefix",
+    );
+    expect(aim("add two random modifiers")).toBeUndefined();
   });
 });

@@ -110,3 +110,39 @@
 .ext-offers > p:first-child {
   margin-top: 0;
 }
+
+/* Linha de filtros da barra de cima, com o total no fim dela. */
+.ext-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ext-space-2) var(--ext-space-4);
+}
+.ext-total {
+  margin-inline-start: auto;
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
+  white-space: nowrap;
+}
+/* Nome de um item na tabela: a arte e, embaixo do nome, o inglês ou o nível. */
+.ext-cell-name {
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-3);
+  line-height: 1.35;
+}
+.ext-cell-name > img {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+}
+/* Sem arte, o nome continua alinhado com os outros. */
+.ext-cell-name:not(:has(> img)) {
+  padding-inline-start: calc(2rem + var(--ext-space-3));
+}
+.ext-cell-name small {
+  display: block;
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
+}

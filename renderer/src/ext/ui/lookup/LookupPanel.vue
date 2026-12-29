@@ -34,54 +34,51 @@
     <p v-if="!ready" class="ext-look__muted">{{ t("reference.loading") }}</p>
 
     <!-- Nada digitado: de onde partir, em vez de uma caixa vazia. -->
-    <div v-else-if="!state.query.trim()" class="ext-look__start">
-      <section v-if="recent.length">
-        <h3>{{ t("lookup.recent") }}</h3>
+    <template v-else-if="!state.query.trim()">
+      <ExtBand v-if="recent.length" :title="t('lookup.recent')">
         <div class="ext-look__chips">
           <button
             v-for="row in recent"
             :key="`${row.kind}:${row.id}`"
             type="button"
-            class="ext-chip"
+            class="ext-look__thing"
             @click="search(row.label)"
           >
             <img v-if="row.icon" :src="row.icon" alt="" />
             {{ row.label }}
           </button>
         </div>
-      </section>
-      <section v-if="fromBuild.length">
-        <h3>{{ t("lookup.from_build") }}</h3>
+      </ExtBand>
+      <ExtBand
+        v-if="fromBuild.length"
+        :title="t('lookup.from_build')"
+        :note="t('lookup.from_build_note')"
+      >
         <div class="ext-look__chips">
           <button
             v-for="row in fromBuild"
             :key="`${row.kind}:${row.id}`"
             type="button"
-            class="ext-chip"
+            class="ext-look__thing"
             @click="search(row.label)"
           >
             <img v-if="row.icon" :src="row.icon" alt="" />
             {{ row.label }}
           </button>
         </div>
-      </section>
-      <section>
-        <h3>{{ t("lookup.try") }}</h3>
-        <div class="ext-look__chips">
-          <button
+      </ExtBand>
+      <ExtBand :title="t('lookup.try')" :note="t('lookup.try_note')">
+        <div class="ext-look__examples">
+          <ExtButton
             v-for="n in EXAMPLES"
             :key="n"
-            type="button"
-            class="ext-chip"
+            icon="search"
+            :label="t(`lookup.example.${n}`)"
             @click="search(t(`lookup.example.${n}`))"
-          >
-            <ExtIcon name="search" />
-            {{ t(`lookup.example.${n}`) }}
-          </button>
+          />
         </div>
-      </section>
-      <section v-if="openWidget" class="ext-look__all">
-        <h3>{{ t("lookup.guides") }}</h3>
+      </ExtBand>
+      <ExtBand v-if="openWidget" :title="t('lookup.guides')">
         <div class="ext-look__guides">
           <button
             v-for="guide in guides"
@@ -98,8 +95,8 @@
             </span>
           </button>
         </div>
-      </section>
-    </div>
+      </ExtBand>
+    </template>
 
     <template v-else>
       <ExtTabs v-if="kindTabs.length > 2" v-model="kind" :tabs="kindTabs" />
@@ -118,71 +115,85 @@
           @click="state.query = ''"
         />
       </ExtEmptyState>
-      <ul
-        v-else
-        id="ext-look-results"
-        class="ext-list ext-look__list"
-        role="listbox"
-      >
-        <li
-          v-for="(row, i) in results"
-          :id="`ext-look-${i}`"
-          :key="`${row.kind}:${row.id}`"
-          role="option"
-          :aria-selected="i === active"
-          class="ext-look__row"
-          @click="active = i"
-          @dblclick="open(row)"
-        >
-          <ExtSlot
-            :size="i === active ? '3.5rem' : '2.5rem'"
-            :image="row.icon"
-            :icon="row.kind === 'area' ? 'map' : 'gem'"
-          />
-          <div class="ext-look__text">
-            <span class="ext-look__label">
-              {{ row.label }}
-              <span v-if="row.label !== row.id" class="ext-look__muted">{{
-                row.id
-              }}</span>
-            </span>
-            <span class="ext-look__muted">
-              {{
-                [t(`lookup.kinds.${row.kind}`), row.detail]
-                  .filter(Boolean)
-                  .join(" · ")
-              }}
-            </span>
-            <!-- A resposta aqui mesmo: só abre outra janela quem quer mais. -->
-            <template v-if="i === active">
-              <ul v-if="lines.length" class="ext-look__lines">
-                <li v-for="line in lines.slice(0, MAX_LINES)" :key="line">
-                  {{ line }}
-                </li>
-                <li v-if="lines.length > MAX_LINES" class="ext-look__muted">
-                  {{ t("lookup.more_lines", [lines.length - MAX_LINES]) }}
-                </li>
-              </ul>
-              <div class="ext-look__actions">
-                <ExtButton
-                  v-if="openWidget"
-                  small
-                  icon="external"
-                  :label="t(`lookup.open.${row.kind}`)"
-                  @click.stop="open(row)"
-                />
-                <BuyButton
-                  v-if="buyKind(row.kind)"
-                  :item="row.id"
-                  :kind="buyKind(row.kind)"
-                  :label="t('build_checker.gear.buy_unique')"
-                />
-              </div>
+      <ExtCatalog v-else v-model:open="sheetOpen">
+        <table class="ext-table ext-look__table">
+          <thead>
+            <tr>
+              <th>{{ t("lookup.col_name") }}</th>
+              <th data-extra>{{ t("lookup.col_kind") }}</th>
+              <th data-extra>{{ t("lookup.col_match") }}</th>
+              <th class="ext-table__num">{{ t("uniques.col_price") }}</th>
+            </tr>
+          </thead>
+          <tbody id="ext-look-results" role="listbox">
+            <tr
+              v-for="(row, i) in results"
+              :id="`ext-look-${i}`"
+              :key="`${row.kind}:${row.id}`"
+              role="option"
+              class="ext-table__pick"
+              :aria-selected="i === active"
+              :data-on="i === active || undefined"
+              @click="choose(i)"
+              @dblclick="open(row)"
+            >
+              <th scope="row">
+                <span class="ext-cell-name">
+                  <img v-if="row.icon" :src="row.icon" alt="" loading="lazy" />
+                  <span>
+                    <span :data-unique="row.kind === 'unique' || undefined">{{
+                      row.label
+                    }}</span>
+                    <small v-if="row.label !== row.id">{{ row.id }}</small>
+                  </span>
+                </span>
+              </th>
+              <td class="ext-look__muted" data-extra>{{ kindOf(row) }}</td>
+              <td data-extra>{{ matchOf(row) }}</td>
+              <td class="ext-table__num">
+                <PriceTag :divines="priceOf(row)" />
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <!-- A resposta aqui mesmo: só abre outra janela quem quer mais. -->
+        <template v-if="current" #sheet>
+          <ExtSheetHead
+            :image="current.icon"
+            :title="current.label"
+            :unique="current.kind === 'unique'"
+            :note="
+              [current.label === current.id ? '' : current.id, kindOf(current)]
+                .filter(Boolean)
+                .join(', ')
+            "
+          >
+            <template v-if="priceOf(current)" #actions>
+              <PriceTag :divines="priceOf(current)" />
             </template>
+          </ExtSheetHead>
+          <section v-if="lines.length" class="ext-part">
+            <ul class="ext-look__lines">
+              <li v-for="line in lines" :key="line">{{ line }}</li>
+            </ul>
+          </section>
+          <div class="ext-part ext-look__actions">
+            <BuyButton
+              v-if="buyKind(current.kind)"
+              :item="current.id"
+              :kind="buyKind(current.kind)"
+              :label="t('build_checker.gear.buy_unique')"
+            />
+            <ExtButton
+              v-if="openWidget"
+              small
+              icon="external"
+              :label="t(`lookup.open.${current.kind}`)"
+              @click="open(current)"
+            />
           </div>
-          <PriceTag :divines="priceOf(row)" class="ext-look__price" />
-        </li>
-      </ul>
+        </template>
+      </ExtCatalog>
     </template>
   </ExtWidgetLayout>
 </template>
@@ -204,6 +215,11 @@ import {
   searchLookup,
   type LookupKind,
 } from "../../core/lookup/lookup";
+import {
+  matchesSearch,
+  searchHaystack,
+  searchTerms,
+} from "../../core/crafting/guide-search";
 import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
 import { uniquesOfBuild } from "../../adapters/ee2-data/build-filter";
 import { priceByName } from "../../adapters/ee2-data/known-uniques";
@@ -220,12 +236,14 @@ import { lookupState as state } from "./lookup-store";
 import PriceTag from "../pricing/PriceTag.vue";
 import BuyButton from "../trade/BuyButton.vue";
 import {
+  ExtBand,
   ExtBanner,
   ExtButton,
+  ExtCatalog,
   ExtHotkeyLink,
-  ExtIcon,
   ExtInput,
   ExtEmptyState,
+  ExtSheetHead,
   ExtSlot,
   ExtTabs,
   ExtWidgetLayout,
@@ -234,7 +252,6 @@ import {
 const EXAMPLES = ["mod", "gem", "area", "effect"] as const;
 const MAX_RECENT = 8;
 const MAX_FROM_BUILD = 12;
-const MAX_LINES = 8;
 const MAX_RESULTS = 30;
 /** Todos os que casam, para contar por tipo; na tela entram só os primeiros. */
 const COUNT_LIMIT = 2000;
@@ -261,13 +278,15 @@ export default defineComponent({
   name: "ExtLookupPanel",
   components: {
     ExtWidgetLayout,
-    ExtIcon,
     BuyButton,
+    ExtBand,
     ExtBanner,
     ExtButton,
+    ExtCatalog,
     ExtEmptyState,
     ExtHotkeyLink,
     ExtInput,
+    ExtSheetHead,
     ExtSlot,
     ExtTabs,
     PriceTag,
@@ -309,7 +328,25 @@ export default defineComponent({
       () => (kind.value = null),
     );
     watch(results, () => (active.value = 0));
-    const lines = computed(() => results.value[active.value]?.lines() ?? []);
+    const current = computed(() => results.value[active.value]);
+    const lines = computed(() => current.value?.lines() ?? []);
+    const sheetOpen = ref(false);
+    function choose(i: number) {
+      active.value = i;
+      sheetOpen.value = true;
+    }
+    const kindOf = (row: LookupRow) =>
+      [t(`lookup.kinds.${row.kind}`), row.detail].filter(Boolean).join(", ");
+    /** Achado pelo que faz, e não pelo nome: a linha do texto que bateu. */
+    function matchOf(row: LookupRow): string {
+      const terms = searchTerms(state.query);
+      if (matchesSearch(searchHaystack([row.label, row.id]), terms)) return "";
+      return (
+        row
+          .lines()
+          .find((line) => matchesSearch(searchHaystack([line]), terms)) ?? ""
+      );
+    }
 
     function focusInput() {
       nextTick(() => {
@@ -404,7 +441,11 @@ export default defineComponent({
       kind,
       kindTabs,
       lines,
-      MAX_LINES,
+      current,
+      sheetOpen,
+      choose,
+      kindOf,
+      matchOf,
       EXAMPLES,
       recent,
       fromBuild,
@@ -428,88 +469,64 @@ export default defineComponent({
 }
 .ext-look__muted {
   color: var(--ext-muted);
-  font-size: 0.8125rem;
 }
 .ext-look__input {
   width: 100%;
   font-size: 1.125rem;
 }
-.ext-look__start {
-  display: grid;
-  gap: var(--ext-space-4);
-}
-.ext-look__start h3 {
-  margin: 0 0 var(--ext-space-2);
-  color: var(--ext-gold);
-  font: normal var(--ext-text-box) var(--ext-font-display);
-}
 .ext-look__chips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: var(--ext-space-2) var(--ext-space-4);
+}
+.ext-look__thing {
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-3);
+  padding: var(--ext-space-1);
+  color: var(--ext-ink);
+  text-align: start;
+}
+.ext-look__thing:hover {
+  background: var(--ext-hover);
+}
+.ext-look__thing img {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+}
+.ext-look__examples,
+.ext-look__actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--ext-space-2);
+}
+.ext-look__guides {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: var(--ext-space-3);
+}
+/* Cada guia mostra a pintura da janela dele. */
+.ext-look__guide {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 6.5rem;
+  align-items: center;
+  gap: var(--ext-space-3);
+  padding: var(--ext-space-3);
+  border: 1px solid transparent;
+  border-radius: var(--ext-radius);
+  background: var(--ext-well);
+  text-align: start;
+  overflow: hidden;
 }
 .ext-look__guide:hover {
   border-color: var(--ext-gold);
   color: var(--ext-gold);
 }
-.ext-look__chip img {
-  width: 1.75rem;
-  height: 1.75rem;
-  object-fit: contain;
-}
-.ext-look__chip i {
-  color: var(--ext-muted);
-  font-size: 0.8125rem;
-}
-.ext-look__guides {
-  display: flex;
-  flex: 1;
-  flex-wrap: wrap;
-  gap: var(--ext-space-2);
-}
-.ext-look__guide {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex: 1 1 13rem;
-  min-height: 4.5rem;
-  align-items: center;
-  gap: var(--ext-space-3);
-  padding: var(--ext-pad-row);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
-  text-align: start;
-}
-/* Na aba, os guias crescem até o fim dela e mostram a pintura de cada um. */
-.ext-docked .ext-look :deep(.ext-widget-layout__body),
-.ext-docked .ext-look :deep(.ext-widget-layout__main) {
-  align-content: stretch;
-}
-.ext-docked .ext-look__start {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-.ext-docked .ext-look__all {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-}
-/* São sete guias: quatro em cima e três embaixo, sem buraco no fim. */
-.ext-docked .ext-look__guides {
-  display: grid;
-  grid-template-rows: repeat(2, minmax(4.5rem, 1fr));
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-}
-.ext-docked .ext-look__guide {
-  grid-column: span 4;
-  overflow: hidden;
-}
-.ext-docked .ext-look__guide:nth-child(-n + 4) {
-  grid-column: span 3;
-}
-.ext-docked .ext-look__guide::before {
+.ext-look__guide::before {
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -520,55 +537,22 @@ export default defineComponent({
 }
 .ext-look__guide > span:last-child {
   display: grid;
-  line-height: 1.35;
-  font: normal 1.125rem var(--ext-font-display);
+  font: normal 1.125rem/1.35 var(--ext-font-display);
 }
 .ext-look__guide small {
   color: var(--ext-muted);
-  font-family: var(--ext-font-body);
+  font: var(--ext-text-sm) var(--ext-font-body);
 }
-.ext-look__list {
-  margin: var(--ext-space-2) 0 0;
-  padding: 0;
-  list-style: none;
+.ext-look__table [data-unique] {
+  color: var(--ext-rarity-unique);
 }
-.ext-look__row {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--ext-space-3);
-  padding: var(--ext-space-2);
-  cursor: pointer;
-}
-.ext-look__row:hover {
-  background: var(--ext-well);
-}
-.ext-look__row[aria-selected="true"] {
-  background: var(--ext-panel-raised);
-  box-shadow: inset 0 0 0 1px var(--ext-gold);
-}
-.ext-look__text {
-  display: grid;
-  flex: 1;
-  gap: 2px;
-  min-width: 0;
-}
-.ext-look__row[aria-selected="true"] .ext-look__label {
-  color: var(--ext-gold);
+@container (max-width: 40rem) {
+  .ext-look__table [data-extra] {
+    display: none;
+  }
 }
 .ext-look__lines {
-  margin: var(--ext-space-1) 0;
-  padding: 0;
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  list-style: none;
-}
-.ext-look__actions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
   gap: var(--ext-space-2);
-  margin-top: var(--ext-space-1);
-}
-.ext-look__price {
-  color: var(--ext-gold);
 }
 </style>

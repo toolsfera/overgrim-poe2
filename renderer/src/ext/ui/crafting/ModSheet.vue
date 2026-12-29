@@ -1,0 +1,72 @@
+<template>
+  <div class="ext-mods-sheet">
+    <ExtSheetHead
+      :title="group.text"
+      :note="t(`crafting.mods.sheet_${group.side}`, group.tiers.length)"
+    >
+      <template #title><ModValueText :text="group.text" /></template>
+    </ExtSheetHead>
+    <section
+      v-if="group.guideRank || group.onItem"
+      class="ext-part"
+      data-tone="goal"
+    >
+      <p v-if="group.guideRank">
+        {{ t("crafting.mods.guide_hint", [group.guideRank]) }}
+      </p>
+      <p v-if="group.onItem">
+        <ExtIcon name="check" /> {{ t("crafting.mods.on_item") }}
+      </p>
+    </section>
+    <section class="ext-part">
+      <table class="ext-table">
+        <thead>
+          <tr>
+            <th>{{ t("crafting.mods.col_tier") }}</th>
+            <th>{{ t("crafting.mods.col_value") }}</th>
+            <th class="ext-table__num">{{ t("crafting.mods.item_level") }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            v-for="tier in group.tiers"
+            :key="tier.id"
+            :data-off="!tier.fits || undefined"
+          >
+            <th scope="row">T{{ tier.rank }}</th>
+            <td><ModValueText :text="tier.text" /></td>
+            <td class="ext-table__num">{{ tier.level }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <p v-if="group.tiers.some((tier) => !tier.fits)">
+        <small>{{ t("crafting.mods.off_hint") }}</small>
+      </p>
+    </section>
+  </div>
+</template>
+
+<script lang="ts">
+export default { name: "ExtModSheet" };
+</script>
+
+<script setup lang="ts">
+import { ExtIcon, ExtSheetHead } from "../components";
+import { useExtI18n } from "../i18n";
+import type { ModGroupView } from "./ModGroupRow.vue";
+import ModValueText from "./ModValueText";
+
+/** O mod escolhido: se o guia o quer e todos os tiers, com os que o nível do item já deixa sair. */
+defineProps<{ group: ModGroupView }>();
+const { t } = useExtI18n();
+</script>
+
+<style scoped>
+.ext-mods-sheet [data-off] {
+  opacity: var(--ext-dim);
+}
+.ext-mods-sheet small {
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
+}
+</style>

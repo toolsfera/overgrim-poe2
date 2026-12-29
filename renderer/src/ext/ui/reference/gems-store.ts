@@ -5,6 +5,8 @@ import type { GemAttribute, GemKind } from "../../core/reference/gems";
 export const gemsState = reactive({
   kind: null as GemKind | null,
   attribute: null as GemAttribute | null,
+  /** Só as que a build ou o guia usam. */
+  mine: false,
   /** Texto da busca; a busca geral preenche ao abrir uma gema. */
   query: "",
   /** Nome em inglês de uma habilidade: mostra só os suportes que servem nela. */

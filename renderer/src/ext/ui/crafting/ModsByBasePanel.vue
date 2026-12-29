@@ -10,6 +10,7 @@
     </template>
 
     <template v-if="data && !error" #toolbar>
+      <GuideSearch v-model="query" guide="mods" :results="resultCount" />
       <ItemClassPicker
         :model-value="itemClass"
         :base="state.base"
@@ -18,7 +19,7 @@
         @piece="pickPiece"
       />
 
-      <div class="ext-mods__controls">
+      <div class="ext-filters">
         <ExtTabs
           v-if="pools.length > 1"
           :model-value="poolKey"
@@ -56,14 +57,16 @@
         {{ t("crafting.mods.from_item", { base: baseName, level }) }}
       </p>
 
-      <div class="ext-mods__controls">
+      <div class="ext-filters">
         <ExtTabs
           :model-value="activeTheme"
           :tabs="themeTabs"
           :label="t('crafting.mods.theme_label')"
           @update:model-value="theme = $event"
         />
-        <GuideSearch v-model="query" guide="mods" :results="resultCount" />
+        <span class="ext-total">{{
+          t("crafting.mods.total", [resultCount])
+        }}</span>
       </div>
     </template>
 
@@ -86,41 +89,56 @@
           @click="query = ''"
         />
       </ExtEmptyState>
-      <div v-else class="ext-mods__cols">
-        <section v-for="col in columns" :key="col.id">
-          <h3 class="ext-mods__subtitle">
-            {{ col.title }}
-            <ExtIcon
-              name="info"
-              role="img"
-              :title="col.hint"
-              :aria-label="col.hint"
-            />
-          </h3>
-          <p
-            v-if="!col.groups.length && !col.locked.length"
-            class="ext-mods__muted"
-          >
-            {{ t("crafting.mods.none") }}
-          </p>
-          <div class="ext-list">
-            <ModGroupRow v-for="g in col.groups" :key="g.key" :group="g" />
-          </div>
-          <!-- Os que o nível do item ainda não deixa sair ficam fechados no fim. -->
-          <ExtFold
-            v-if="col.locked.length"
-            :key="`locked-${terms.length > 0}`"
-            class="ext-mods__locked"
-            :open="terms.length > 0"
-            icon="lock"
-            :label="t('crafting.mods.locked', { n: col.locked.length })"
-          >
-            <div class="ext-list">
-              <ModGroupRow v-for="g in col.locked" :key="g.key" :group="g" />
+      <ExtCatalog v-else v-model:open="open">
+        <div class="ext-mods__cols">
+          <section v-for="col in columns" :key="col.id">
+            <h3 class="ext-mods__subtitle">
+              {{ col.title }}
+              <ExtIcon
+                name="info"
+                role="img"
+                :title="col.hint"
+                :aria-label="col.hint"
+              />
+            </h3>
+            <p
+              v-if="!col.groups.length && !col.locked.length"
+              class="ext-mods__muted"
+            >
+              {{ t("crafting.mods.none") }}
+            </p>
+            <div class="ext-mods__list">
+              <ModGroupRow
+                v-for="g in col.groups"
+                :key="g.key"
+                :group="g"
+                :selected="g === current"
+                @click="pick(g)"
+              />
             </div>
-          </ExtFold>
-        </section>
-      </div>
+            <!-- Os que o nível do item ainda não deixa sair ficam fechados no fim. -->
+            <ExtFold
+              v-if="col.locked.length"
+              :key="`locked-${terms.length > 0}`"
+              class="ext-mods__locked"
+              :open="terms.length > 0"
+              icon="lock"
+              :label="t('crafting.mods.locked', { n: col.locked.length })"
+            >
+              <div class="ext-mods__list">
+                <ModGroupRow
+                  v-for="g in col.locked"
+                  :key="g.key"
+                  :group="g"
+                  :selected="g === current"
+                  @click="pick(g)"
+                />
+              </div>
+            </ExtFold>
+          </section>
+        </div>
+        <template v-if="current" #sheet><ModSheet :group="current" /></template>
+      </ExtCatalog>
     </template>
 
     <template v-if="openWidget && data" #footer>
@@ -175,10 +193,13 @@ import { showBases } from "../reference/bases-store";
 import type { WornPiece } from "../reference/use-worn-bases";
 import GuideSearch from "./GuideSearch.vue";
 import ModGroupRow, { type ModGroupView } from "./ModGroupRow.vue";
+import ModSheet from "./ModSheet.vue";
+import { useCatalog } from "../composables/use-catalog";
 import { modsByBaseState as state } from "./mods-by-base-store";
 import {
   ExtBanner,
   ExtButton,
+  ExtCatalog,
   ExtEmptyState,
   ExtFold,
   ExtIcon,
@@ -218,11 +239,13 @@ export default defineComponent({
     ExtIcon,
     ExtBanner,
     ExtButton,
+    ExtCatalog,
     ExtInput,
     ExtTabs,
     GuideSearch,
     ItemClassPicker,
     ModGroupRow,
+    ModSheet,
   },
   setup() {
     const { t } = useExtI18n();
@@ -333,7 +356,7 @@ export default defineComponent({
 
     function view(
       g: ModGroup,
-    ): ModGroupView & { haystack: string; theme: ModTheme } {
+    ): Omit<ModGroupView, "side"> & { haystack: string; theme: ModTheme } {
       const best = bestAvailable(g, level.value);
       const shown = tierModText((best ?? g.tiers[g.tiers.length - 1]).text);
       const tiers = g.tiers.map((tier, i) => ({
@@ -427,7 +450,10 @@ export default defineComponent({
       title: string,
       list: Array<ReturnType<typeof view>>,
     ) {
-      const shown = list.filter(themed).sort((a, b) => rank(a) - rank(b));
+      const shown = list
+        .filter(themed)
+        .map((g) => ({ ...g, side: id }))
+        .sort((a, b) => rank(a) - rank(b));
       return {
         id,
         title,
@@ -442,6 +468,11 @@ export default defineComponent({
     ]);
     const resultCount = computed(() =>
       columns.value.reduce((n, c) => n + c.groups.length + c.locked.length, 0),
+    );
+
+    const { current, open, pick } = useCatalog(
+      computed(() => columns.value.flatMap((c) => [...c.groups, ...c.locked])),
+      (g) => `${g.side}:${g.key}`,
     );
 
     const openWidget = useOpenWidget();
@@ -469,6 +500,9 @@ export default defineComponent({
       activeTheme,
       themeTabs,
       columns,
+      current,
+      open,
+      pick,
       resultCount,
       level,
       terms,
@@ -488,7 +522,7 @@ export default defineComponent({
   font-size: 0.875rem;
 }
 .ext-mods__subtitle {
-  margin: 0 0 var(--ext-space-1);
+  margin: 0 0 var(--ext-space-3);
   color: var(--ext-gold);
   font: normal var(--ext-text-box) var(--ext-font-display);
 }
@@ -499,15 +533,6 @@ export default defineComponent({
 }
 .ext-mods__error {
   color: var(--ext-verdict-skip);
-}
-.ext-mods__controls > :deep(.ext-gsearch) {
-  flex: 1 1 20rem;
-}
-.ext-mods__controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--ext-space-2) var(--ext-space-4);
 }
 .ext-mods__levels {
   display: flex;
@@ -549,9 +574,13 @@ export default defineComponent({
 }
 .ext-mods__cols {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
   gap: var(--ext-space-4);
   margin-top: var(--ext-space-2);
+}
+.ext-mods__list {
+  display: grid;
+  gap: var(--ext-space-1);
 }
 .ext-mods__locked {
   margin-top: var(--ext-space-2);

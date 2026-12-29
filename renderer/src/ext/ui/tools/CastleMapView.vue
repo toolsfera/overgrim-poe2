@@ -91,10 +91,7 @@ function shape(faction: string, r: number): string {
 .ext-castles-map {
   display: block;
   width: 100%;
-  max-height: max(24rem, 48vh);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
+  max-height: max(24rem, 64vh);
 }
 .ext-castles-map line {
   stroke: var(--ext-line);

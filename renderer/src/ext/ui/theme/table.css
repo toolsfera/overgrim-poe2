@@ -63,3 +63,48 @@
 .ext-table__family > * {
   border-top: 1px solid var(--ext-field-line);
 }
+/*
+ * Sem largura para as colunas, cada linha vira um bloco: nome e preço em cima, o resto embaixo com o
+ * nome da coluna (`data-label`). Vale dentro de um contêiner (`ExtCatalog`, `ExtWidgetLayout`).
+ */
+@container (max-width: 46rem) {
+  .ext-table--stack,
+  .ext-table--stack > tbody {
+    display: block;
+  }
+  .ext-table--stack > :is(thead, colgroup) {
+    display: none;
+  }
+  .ext-table--stack > tbody > tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding-block: var(--ext-space-2);
+  }
+  .ext-table--stack > tbody > tr > * {
+    grid-column: 1 / -1;
+  }
+  .ext-table--stack > tbody > tr > th:not([colspan]) {
+    grid-column: 1;
+  }
+  .ext-table--stack > tbody > tr > .ext-table__num {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .ext-table--stack > tbody > tr > [data-label] {
+    padding-inline-start: calc(2rem + var(--ext-space-3) + var(--ext-space-2));
+  }
+  /* Sem nome na linha, este fica no lugar dele, ao lado do preço. */
+  .ext-table--stack > tbody > tr > [data-lead] {
+    grid-column: 1;
+  }
+  .ext-table--stack .ext-table__family > * {
+    border-top: 0;
+  }
+  .ext-table--stack [data-label]::before {
+    display: block;
+    color: var(--ext-muted);
+    font-size: var(--ext-text-sm);
+    content: attr(data-label);
+  }
+}

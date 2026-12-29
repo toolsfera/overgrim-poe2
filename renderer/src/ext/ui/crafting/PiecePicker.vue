@@ -226,9 +226,9 @@ const wraps = computed(
   margin: 0;
   color: var(--ext-gold);
   font: normal var(--ext-text-md) / 1.3 var(--ext-font-display);
-  white-space: nowrap;
 }
 .ext-slots h4 small {
+  white-space: nowrap;
   color: var(--ext-muted);
   font: var(--ext-text-xs) var(--ext-font-body);
 }

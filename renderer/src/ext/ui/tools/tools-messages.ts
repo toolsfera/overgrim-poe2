@@ -27,6 +27,9 @@ export const toolsEn = {
     chart_unit: "{0} per 1 {1}",
   },
   castles: {
+    castle_of: "{0} castle #{1}",
+    attack_note: "Under attack. The owner may change in the next few hours.",
+    list: "All castles",
     title: "Castles of Wraeclast",
     league: "League",
     faction: "Faction",
@@ -82,6 +85,9 @@ export const toolsPt: typeof toolsEn = {
     chart_unit: "{0} por 1 {1}",
   },
   castles: {
+    castle_of: "Castelo {0} #{1}",
+    attack_note: "Está sob ataque. O dono pode mudar nas próximas horas.",
+    list: "Todos os castelos",
     title: "Castelos de Wraeclast",
     league: "Liga",
     faction: "Facção",

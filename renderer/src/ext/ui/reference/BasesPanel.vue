@@ -10,13 +10,14 @@
     </template>
 
     <template v-if="all.length && !error" #toolbar>
+      <GuideSearch v-model="query" guide="bases" :results="rows.length" />
       <ItemClassPicker
         :model-value="state.itemClass"
         :base="piece?.base"
         @update:model-value="pickClass"
         @piece="piece = $event"
       />
-      <div class="ext-bases__controls">
+      <div class="ext-filters">
         <ExtTabs
           v-if="profiles.length > 1"
           :model-value="profile"
@@ -39,9 +40,11 @@
           :label="t('reference.bases.more')"
           @click="toggleMore"
         />
-        <GuideSearch v-model="query" guide="bases" :results="rows.length" />
+        <span class="ext-total">{{
+          t("reference.bases.total", [rows.length])
+        }}</span>
       </div>
-      <div v-if="state.more" class="ext-bases__controls ext-bases__more">
+      <div v-if="state.more" class="ext-filters">
         <ExtSwitch class="ext-bases__check" v-model="state.runic">{{
           t("reference.bases.runic", [runicCount])
         }}</ExtSwitch>
@@ -65,34 +68,6 @@
       {{ t("reference.load_error", [error]) }}
     </p>
     <template v-else-if="all.length">
-      <!-- A peça da pessoa e o próximo passo, antes da tabela inteira. -->
-      <section v-if="mine" class="ext-bases__mine">
-        <div class="ext-bases__side">
-          <ExtSlot size="3rem" :image="mine.icon" icon="armour" />
-          <span>
-            <span class="ext-bases__label">{{ mine.title }}</span>
-            <strong>{{ mine.name }}</strong>
-            <span class="ext-bases__muted-cell">{{ mine.stats }}</span>
-          </span>
-        </div>
-        <template v-if="mine.next">
-          <ExtIcon name="arrow-right" />
-          <div class="ext-bases__side">
-            <ExtSlot size="3rem" :image="mine.next.icon" icon="armour" />
-            <span>
-              <span class="ext-bases__label">{{ mine.next.title }}</span>
-              <strong>{{ mine.next.name }}</strong>
-              <span class="ext-bases__muted-cell">{{ mine.next.stats }}</span>
-              <span v-if="mine.next.missing" class="ext-bases__warn">{{
-                mine.next.missing
-              }}</span>
-            </span>
-          </div>
-          <BuyButton v-if="mine.next.now" :item="mine.next.ref" kind="base" />
-        </template>
-        <span v-else class="ext-bases__muted-cell">{{ mine.note }}</span>
-      </section>
-
       <p
         v-if="community && (state.communityOnly || state.editingFilter)"
         class="ext-bases__muted"
@@ -142,11 +117,7 @@
           @click="query = ''"
         />
       </ExtEmptyState>
-      <div
-        v-else
-        class="ext-bases__layout"
-        :class="{ 'ext-bases__layout--many': headers.length > 6 }"
-      >
+      <ExtCatalog v-else v-model:open="open">
         <table class="ext-table ext-bases__table">
           <thead>
             <tr>
@@ -155,8 +126,8 @@
                 :key="col.key"
                 :class="{
                   'ext-table__num': col.numeric,
-                  'ext-bases__implicit-head': col.key === 'implicit',
                 }"
+                :data-extra="col.extra"
                 :aria-sort="ariaSort(col.key)"
               >
                 <button
@@ -180,11 +151,13 @@
               v-for="row in rows"
               :key="row.base.name"
               class="ext-table__pick"
+              tabindex="0"
               :data-on="row.base.name === detail?.base.name"
-              @click="opened = row.base.name"
+              @click="pick(row.base.name)"
+              @keydown.enter.self="pick(row.base.name)"
             >
               <th scope="row">
-                <span class="ext-bases__name">
+                <span class="ext-cell-name">
                   <input
                     v-if="state.editingFilter"
                     type="checkbox"
@@ -194,18 +167,7 @@
                     "
                     @change="toggleFilterBase(row.base.name)"
                   />
-                  <img
-                    v-if="row.icon"
-                    :src="row.icon"
-                    alt=""
-                    class="ext-bases__icon"
-                    loading="lazy"
-                  />
-                  <span
-                    v-else
-                    class="ext-bases__icon"
-                    aria-hidden="true"
-                  ></span>
+                  <img v-if="row.icon" :src="row.icon" alt="" loading="lazy" />
                   <span>
                     {{ row.label }}
                     <span
@@ -235,11 +197,12 @@
                 </span>
               </th>
               <td class="ext-table__num">{{ row.base.level }}</td>
-              <td class="ext-bases__req">{{ row.requirements }}</td>
+              <td class="ext-bases__req" data-extra>{{ row.requirements }}</td>
               <td
-                v-for="s in columns"
+                v-for="(s, i) in columns"
                 :key="s"
                 class="ext-table__num"
+                :data-extra="i >= MAIN_COLUMNS || undefined"
                 :class="{ 'ext-bases__best': row.best.includes(s) }"
               >
                 <template v-if="s === 'damage' && row.base.damage.length">
@@ -264,7 +227,7 @@
               >
                 {{ row.diffText }}
               </td>
-              <td class="ext-bases__implicit">
+              <td v-if="showImplicit" class="ext-bases__implicit">
                 <span v-for="(line, i) in row.implicits" :key="i">
                   {{ line.text }}
                   <span v-if="!line.translated" class="ext-bases__en">{{
@@ -276,97 +239,141 @@
                 >
               </td>
               <td class="ext-bases__act">
-                <ExtButton
-                  v-if="row.hasMods"
-                  small
-                  variant="ghost"
-                  icon="list"
-                  :label="t('reference.bases.mods')"
-                  :hint="t('reference.bases.mods_hint')"
-                  @click="openMods(row.base.name)"
-                />
                 <BuyButton :item="row.base.name" kind="base" />
               </td>
             </tr>
           </tbody>
         </table>
-      </div>
+        <template v-if="detail" #sheet>
+          <ExtSheetHead
+            :image="detail.icon"
+            :title="detail.label"
+            :note="
+              [
+                detail.label === detail.base.name ? '' : detail.base.name,
+                t('reference.bases.detail_level', [
+                  detail.base.level,
+                  detail.requirements,
+                ]),
+              ]
+                .filter(Boolean)
+                .join(', ')
+            "
+          />
+          <div v-if="detail.yours" class="ext-bases__versus">
+            <div class="ext-part" data-tone="mine">
+              <h4>{{ t("reference.bases.detail_yours") }}</h4>
+              <img :src="detail.yours.icon" alt="" />
+              <span>{{ detail.yours.name }}</span>
+              <small v-if="!detail.lines.length">{{
+                detail.yours.stats
+              }}</small>
+            </div>
+            <div class="ext-part" data-tone="goal">
+              <h4>{{ t("reference.bases.detail_this") }}</h4>
+              <img :src="detail.icon" alt="" />
+              <span>{{ detail.label }}</span>
+            </div>
+          </div>
+          <section v-if="detail.lines.length" class="ext-part">
+            <table class="ext-table">
+              <thead v-if="detail.yours">
+                <tr>
+                  <th></th>
+                  <th class="ext-table__num">
+                    {{ t("reference.bases.detail_yours") }}
+                  </th>
+                  <th class="ext-table__num">
+                    {{ t("reference.bases.detail_this") }}
+                  </th>
+                  <th class="ext-table__num">
+                    {{ t("reference.bases.detail_change") }}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="line in detail.lines" :key="line.stat">
+                  <th scope="row">
+                    {{ t(`reference.bases.stat.${line.stat}`) }}
+                  </th>
+                  <td
+                    v-if="detail.yours"
+                    class="ext-table__num ext-bases__muted-cell"
+                  >
+                    {{ line.yours }}
+                  </td>
+                  <td class="ext-table__num">{{ line.value }}</td>
+                  <td
+                    v-if="detail.yours"
+                    class="ext-table__num"
+                    :class="{
+                      'ext-bases__up': line.sign > 0,
+                      'ext-bases__down': line.sign < 0,
+                    }"
+                  >
+                    {{ line.change }}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+          <section v-if="detail.implicits.length" class="ext-part">
+            <h4>{{ t("reference.bases.implicit") }}</h4>
+            <p v-for="(line, i) in detail.implicits" :key="i">
+              {{ line.text }}
+              <small v-if="!line.translated" class="ext-bases__muted-cell">{{
+                t("crafting.mods.untranslated")
+              }}</small>
+            </p>
+          </section>
+          <section
+            v-if="mine"
+            class="ext-part"
+            :data-tone="mine.next?.missing ? 'care' : 'soft'"
+          >
+            <template v-if="mine.next">
+              <h4>
+                {{ mine.next.title }}
+                <small>{{ mine.title }}: {{ mine.name }}</small>
+              </h4>
+              <p>
+                <button
+                  type="button"
+                  class="ext-link"
+                  @click="opened = mine.next.ref"
+                >
+                  {{ mine.next.name }}
+                </button>
+                {{ mine.next.stats }}
+              </p>
+              <p v-if="mine.next.missing">
+                <ExtIcon name="warning" /><span>{{ mine.next.missing }}</span>
+              </p>
+            </template>
+            <h4 v-else>
+              {{ mine.note }}
+              <small>{{ mine.title }}: {{ mine.name }}</small>
+            </h4>
+          </section>
+          <div class="ext-part ext-bases__detail-act">
+            <BuyButton
+              :item="detail.base.name"
+              kind="base"
+              :label="t('reference.bases.buy')"
+            />
+            <ExtButton
+              v-if="detail.hasMods"
+              small
+              icon="list"
+              :label="t('reference.bases.mods')"
+              :hint="t('reference.bases.mods_hint')"
+              @click="openMods(detail.base.name)"
+            />
+          </div>
+        </template>
+      </ExtCatalog>
     </template>
     <p v-else class="ext-bases__muted">{{ t("reference.loading") }}</p>
-
-    <template v-if="detail && rows.length" #aside>
-      <!-- A base escolhida, com a arte grande e a conta contra a sua. -->
-      <section class="ext-bases__detail">
-        <div class="ext-bases__side">
-          <ExtSlot size="6rem" :image="detail.icon" icon="armour" />
-          <span>
-            <strong class="ext-bases__title">{{ detail.label }}</strong>
-            <span
-              v-if="detail.label !== detail.base.name"
-              class="ext-bases__muted-cell"
-              >{{ detail.base.name }}</span
-            >
-            <span class="ext-bases__muted-cell">{{
-              t("reference.bases.detail_level", [
-                detail.base.level,
-                detail.requirements,
-              ])
-            }}</span>
-          </span>
-        </div>
-        <table class="ext-table">
-          <thead v-if="detail.versus">
-            <tr>
-              <th></th>
-              <th class="ext-table__num">
-                {{ t("reference.bases.detail_this") }}
-              </th>
-              <th class="ext-table__num">
-                {{ t("reference.bases.detail_yours") }}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="line in detail.lines" :key="line.stat">
-              <th scope="row">
-                {{ t(`reference.bases.stat.${line.stat}`) }}
-              </th>
-              <td
-                class="ext-table__num"
-                :class="{
-                  'ext-bases__up': line.sign > 0,
-                  'ext-bases__down': line.sign < 0,
-                }"
-              >
-                {{ line.value }}
-              </td>
-              <td
-                v-if="detail.versus"
-                class="ext-table__num ext-bases__muted-cell"
-              >
-                {{ line.yours }}
-              </td>
-            </tr>
-          </tbody>
-        </table>
-        <p v-for="(line, i) in detail.implicits" :key="i">{{ line.text }}</p>
-        <div class="ext-bases__detail-act">
-          <BuyButton
-            :item="detail.base.name"
-            kind="base"
-            :label="t('reference.bases.buy')"
-          />
-          <ExtButton
-            v-if="detail.hasMods"
-            small
-            icon="list"
-            :label="t('reference.bases.mods')"
-            :hint="t('reference.bases.mods_hint')"
-            @click="openMods(detail.base.name)"
-          />
-        </div>
-      </section>
-    </template>
   </ExtWidgetLayout>
 </template>
 
@@ -415,9 +422,10 @@ import CraftingBaseFilter from "./CraftingBaseFilter.vue";
 import {
   ExtBanner,
   ExtButton,
+  ExtCatalog,
   ExtEmptyState,
   ExtIcon,
-  ExtSlot,
+  ExtSheetHead,
   ExtSwitch,
   ExtTabs,
   ExtWidgetLayout,
@@ -437,6 +445,9 @@ const PROFILE_STATS: Record<string, BaseStat> = {
   "Mana": "mana",
 };
 
+/** Quantos números cabem na tabela da janela estreita. */
+const MAIN_COLUMNS = 1;
+
 /** Guia de bases: tabela por classe de item, ordenável, no idioma do jogo. */
 export default defineComponent({
   name: "ExtBasesPanel",
@@ -448,8 +459,9 @@ export default defineComponent({
     CraftingBaseFilter,
     ExtBanner,
     ExtButton,
+    ExtCatalog,
     ExtEmptyState,
-    ExtSlot,
+    ExtSheetHead,
     ExtSwitch,
     ExtTabs,
     GuideSearch,
@@ -700,6 +712,8 @@ export default defineComponent({
     const currentScore = computed(() =>
       current.value ? baseScore(current.value) : undefined,
     );
+    /** Anel e amuleto só têm o implícito para comparar; nas outras ele fica na ficha. */
+    const showImplicit = computed(() => columns.value.length < 2);
     const hasDiff = computed(() => currentScore.value !== undefined);
     function diffOf(base: BaseItem): { diff: number; diffText: string } {
       const score = baseScore(base);
@@ -761,6 +775,11 @@ export default defineComponent({
     });
     /** A linha clicada; sem clique, a próxima base da pessoa, a que ela usa ou a primeira. */
     const opened = ref("");
+    const open = ref(false);
+    function pick(name: string) {
+      opened.value = name;
+      open.value = true;
+    }
     const detail = computed(() => {
       const row =
         rows.value.find((r) => r.base.name === opened.value) ??
@@ -774,7 +793,11 @@ export default defineComponent({
           : undefined;
       return {
         ...row,
-        versus: Boolean(yours),
+        yours: yours && {
+          name: localItemName(yours.name),
+          icon: itemIcon(yours.name),
+          stats: statsText(yours),
+        },
         lines: columns.value
           .filter(
             (stat) =>
@@ -788,6 +811,9 @@ export default defineComponent({
               stat,
               value: row.values[stat],
               yours: yours ? format(stat, yours) : "",
+              change: diff
+                ? `${diff > 0 ? "+" : "−"}${number(Math.abs(diff))}`
+                : t("reference.bases.same"),
               sign: yours
                 ? Math.sign(LOWER_IS_BETTER.has(stat) ? -diff : diff)
                 : 0,
@@ -883,6 +909,8 @@ export default defineComponent({
       sortable: boolean;
       numeric?: boolean;
       hint?: string;
+      /** Some na janela estreita: o número está na ficha. */
+      extra?: boolean;
     }
     const headers = computed((): Header[] => [
       { key: "name", label: t("reference.bases.base"), sortable: true },
@@ -892,9 +920,15 @@ export default defineComponent({
         sortable: true,
         numeric: true,
       },
-      { key: "req", label: t("reference.bases.requires"), sortable: false },
-      ...columns.value.map((s) => ({
+      {
+        key: "req",
+        label: t("reference.bases.requires"),
+        sortable: false,
+        extra: true,
+      },
+      ...columns.value.map((s, i) => ({
         key: s,
+        extra: i >= MAIN_COLUMNS || undefined,
         label: t(`reference.bases.stat.${s}`),
         hint: s === "movement" ? t("reference.bases.movement_hint") : undefined,
         sortable: true,
@@ -911,11 +945,15 @@ export default defineComponent({
             },
           ]
         : []),
-      {
-        key: "implicit",
-        label: t("reference.bases.implicit"),
-        sortable: false,
-      },
+      ...(showImplicit.value
+        ? [
+            {
+              key: "implicit",
+              label: t("reference.bases.implicit"),
+              sortable: false,
+            },
+          ]
+        : []),
       { key: "act", label: "", sortable: false },
     ]);
 
@@ -954,6 +992,9 @@ export default defineComponent({
       headers,
       rows,
       opened,
+      open,
+      pick,
+      showImplicit,
       detail,
       sortBy,
       arrow,
@@ -968,6 +1009,7 @@ export default defineComponent({
       profileTabs,
       wearHint,
       hasDiff,
+      MAIN_COLUMNS,
       toggleMore,
       community,
       communityError,
@@ -988,38 +1030,9 @@ export default defineComponent({
 
 <style scoped>
 .ext-bases {
-  --ext-aside: 20rem;
   padding: var(--ext-space-3);
   background: var(--ext-panel-surface);
   font-size: 0.875rem;
-}
-.ext-bases__mine {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--ext-space-3) var(--ext-space-4);
-  padding: var(--ext-pad-box);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
-}
-.ext-bases__mine > i {
-  color: var(--ext-gold);
-}
-.ext-bases__side {
-  display: flex;
-  align-items: center;
-  gap: var(--ext-space-3);
-}
-.ext-bases__side > span:last-child {
-  display: grid;
-  line-height: 1.35;
-}
-.ext-bases__label {
-  color: var(--ext-gold);
-  font-size: 0.8125rem;
-}
-.ext-bases__warn {
-  color: var(--ext-verdict-caution);
 }
 .ext-bases__up {
   color: var(--ext-verdict-run) !important;
@@ -1041,7 +1054,6 @@ export default defineComponent({
   border-color: var(--ext-gold);
   color: var(--ext-gold);
 }
-/* A base que a build usa: fundo aceso e barra dourada, como no guia de mods. */
 .ext-bases__muted {
   margin: var(--ext-space-1) 0;
   color: var(--ext-muted);
@@ -1049,16 +1061,6 @@ export default defineComponent({
 }
 .ext-bases__error {
   color: var(--ext-verdict-skip);
-}
-.ext-bases__controls > :deep(.ext-gsearch) {
-  flex: 1 1 20rem;
-}
-.ext-bases__controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--ext-space-3);
-  margin: var(--ext-space-2) 0;
 }
 .ext-bases__check {
   display: inline-flex;
@@ -1083,17 +1085,6 @@ export default defineComponent({
   width: 0.75rem;
   color: var(--ext-gold);
   font-size: 0.625rem;
-}
-.ext-bases__name {
-  display: flex;
-  align-items: center;
-  gap: var(--ext-space-2);
-}
-.ext-bases__icon {
-  width: 2rem;
-  height: 2rem;
-  object-fit: contain;
-  flex: none;
 }
 .ext-bases__en {
   display: block;
@@ -1132,42 +1123,33 @@ export default defineComponent({
 .ext-bases__muted-cell {
   color: var(--ext-muted);
 }
-.ext-bases__detail {
-  display: none;
-  gap: var(--ext-space-3);
-  padding: var(--ext-pad-box);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
+@container (max-width: 46rem) {
+  .ext-bases__table [data-extra] {
+    display: none;
+  }
 }
-.ext-bases__detail p {
-  margin: 0;
+.ext-bases__versus {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  text-align: center;
 }
-.ext-bases__title {
-  color: var(--ext-gold);
-  font: normal var(--ext-text-hero) var(--ext-font-display);
+.ext-bases__versus > .ext-part {
+  justify-items: center;
+}
+.ext-bases__versus img {
+  width: 4rem;
+  height: 4.5rem;
+  object-fit: contain;
+  filter: brightness(1.25);
+}
+.ext-bases__versus small {
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
 }
 .ext-bases__detail-act {
   display: flex;
   flex-wrap: wrap;
   gap: var(--ext-space-2);
-}
-.ext-bases__layout--many .ext-bases__table > thead th {
-  vertical-align: bottom;
-  white-space: normal;
-}
-.ext-bases__layout--many .ext-bases__arrow:empty {
-  display: none;
-}
-/* Com espaço, a ficha fica ao lado e acompanha a rolagem. */
-@container widget-layout (min-width: 64rem) {
-  /* Tabela com muitas colunas: o implícito fica só na ficha, senão ela passa por baixo dela. */
-  .ext-bases__layout--many
-    :is(.ext-bases__implicit, .ext-bases__implicit-head) {
-    display: none;
-  }
-  .ext-bases__detail {
-    display: grid;
-  }
 }
 .ext-bases__table .ext-bases__act {
   white-space: nowrap;

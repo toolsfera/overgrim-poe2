@@ -11,6 +11,11 @@
     <template v-if="total" #toolbar>
       <GuideSearch v-model="query" guide="augments" :results="shown" />
       <SlotFilter v-model="slot" :groups="slotGroups" />
+      <p class="ext-filters">
+        <span class="ext-total">{{
+          t("crafting.augments.total", [shown])
+        }}</span>
+      </p>
     </template>
 
     <p v-if="error" class="ext-aug__error">
@@ -35,121 +40,121 @@
       />
     </ExtEmptyState>
 
-    <table
-      v-if="sections.length"
-      class="ext-table ext-table--top ext-aug__table"
-    >
-      <colgroup>
-        <col class="ext-aug__col-name" />
-        <col v-for="g in groups" :key="g" />
-        <col class="ext-aug__col-price" />
-      </colgroup>
-      <thead>
-        <tr>
-          <th :aria-sort="ariaSort('name')">
-            <ExtSortHeader
-              :sort="sort"
-              k="name"
-              :label="t('crafting.augments.col_name')"
-              @sort="sortBy"
-            />
-          </th>
-          <th v-for="g in groups" :key="g">
-            <span class="ext-aug__group">{{
-              t(`crafting.augments.group.${g}`)
-            }}</span>
-            <span class="ext-aug__group-hint">{{
-              slot ? slotName(slot) : t(`crafting.augments.group_hint.${g}`)
-            }}</span>
-          </th>
-          <th class="ext-table__num" :aria-sort="ariaSort('price')">
-            <ExtSortHeader
-              :sort="sort"
-              k="price"
-              :label="t('crafting.augments.col_price')"
-              @sort="sortBy"
-            />
-          </th>
-        </tr>
-      </thead>
-      <tbody v-for="section in ordered" :key="section.id">
-        <tr v-if="section.title" class="ext-table__group">
-          <th :colspan="2 + groups.length">
-            {{ section.title }}
-            <span v-if="section.hint" class="ext-aug__muted">{{
-              section.hint
-            }}</span>
-          </th>
-        </tr>
-        <tr v-for="row in section.rows" :key="row.id">
-          <th scope="row">
-            <div class="ext-aug__name">
-              <img
-                v-if="row.icon"
-                :src="row.icon"
-                alt=""
-                class="ext-aug__icon"
-                loading="lazy"
+    <ExtCatalog v-if="sections.length" v-model:open="open">
+      <table
+        class="ext-table ext-table--stack ext-aug__table"
+        :class="{ 'ext-table--top': !slot }"
+      >
+        <colgroup>
+          <col class="ext-aug__col-name" />
+          <col v-for="g in groups" :key="g" />
+          <col v-if="slot" />
+          <col class="ext-aug__col-price" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th :aria-sort="ariaSort('name')">
+              <ExtSortHeader
+                :sort="sort"
+                k="name"
+                :label="t('crafting.augments.col_name')"
+                @sort="sortBy"
               />
-              <span v-else class="ext-aug__icon" aria-hidden="true"></span>
-              <span>
-                {{ row.name }}
-                <span v-if="row.tags" class="ext-aug__tags">{{
-                  row.tags
-                }}</span>
-              </span>
-            </div>
-          </th>
-          <td v-for="g in groups" :key="g">
-            <span
-              v-if="!row.cells[g].length"
-              class="ext-aug__none"
-              :title="t('crafting.augments.no_slot')"
-              >—</span
-            >
-            <span
-              v-for="(line, i) in row.cells[g]"
-              :key="i"
-              class="ext-aug__line"
-            >
-              <span v-if="line.where" class="ext-aug__where"
-                >{{ line.where }}:</span
+            </th>
+            <template v-if="slot">
+              <th>{{ slotName(slot) }}</th>
+              <th :title="t('crafting.augments.bonded_hint')">
+                {{ t("crafting.augments.bonded_col") }}
+              </th>
+            </template>
+            <th v-for="g in slot ? [] : groups" :key="g">
+              <span class="ext-aug__group">{{
+                t(`crafting.augments.group.${g}`)
+              }}</span>
+              <span class="ext-aug__group-hint">{{
+                t(`crafting.augments.group_hint.${g}`)
+              }}</span>
+            </th>
+            <th class="ext-table__num" :aria-sort="ariaSort('price')">
+              <ExtSortHeader
+                :sort="sort"
+                k="price"
+                :label="t('crafting.augments.col_price')"
+                @sort="sortBy"
+              />
+            </th>
+          </tr>
+        </thead>
+        <tbody v-for="section in ordered" :key="section.id">
+          <tr v-if="section.title" class="ext-table__group">
+            <th :colspan="slot ? 4 : 2 + groups.length">
+              {{ section.title }}
+              <span v-if="section.hint" class="ext-aug__muted">{{
+                section.hint
+              }}</span>
+            </th>
+          </tr>
+          <tr
+            v-for="row in section.rows"
+            :key="row.id"
+            v-bind="slot ? rowAttrs(row) : {}"
+          >
+            <th scope="row">
+              <div class="ext-cell-name">
+                <img v-if="row.icon" :src="row.icon" alt="" loading="lazy" />
+                <span>
+                  {{ row.name }}
+                  <small v-if="row.tags">{{ row.tags }}</small>
+                </span>
+              </div>
+            </th>
+            <template v-if="slot">
+              <td :data-label="slotName(slot)">
+                <AugmentLines :lines="row.cells[groups[0]]" only="lines" />
+              </td>
+              <td
+                class="ext-aug__muted"
+                :data-label="t('crafting.augments.bonded_col')"
               >
-              <span v-for="(l, j) in line.lines" :key="`l${j}`"
-                >{{ l.text
-                }}<span
-                  v-if="!l.translated && translatable"
-                  class="ext-aug__flag"
-                  :title="t('crafting.augments.untranslated_hint')"
-                >
-                  {{ t("crafting.augments.untranslated") }}</span
-                ><span v-if="j < line.lines.length - 1"> / </span></span
+                <AugmentLines :lines="row.cells[groups[0]]" only="bonded" />
+              </td>
+            </template>
+            <template v-else>
+              <td
+                v-for="g in groups"
+                :key="g"
+                :data-label="t(`crafting.augments.group.${g}`)"
               >
-              <span
-                v-if="line.bonded.length"
-                class="ext-aug__bonded"
-                :title="t('crafting.augments.bonded_hint')"
-              >
-                {{ t("crafting.augments.bonded") }}
-                <span v-for="(l, j) in line.bonded" :key="`b${j}`"
-                  >{{ l.text
-                  }}<span
-                    v-if="!l.translated && translatable"
-                    class="ext-aug__flag"
-                    :title="t('crafting.augments.untranslated_hint')"
-                  >
-                    {{ t("crafting.augments.untranslated") }}</span
-                  ><span v-if="j < line.bonded.length - 1"> / </span></span
-                >
-              </span>
-            </span>
-          </td>
-          <td class="ext-table__num">
-            <PriceCell :item="row.id" />
-          </td>
-        </tr>
-      </tbody>
-    </table>
+                <AugmentLines :lines="row.cells[g]" />
+              </td>
+            </template>
+            <td class="ext-table__num">
+              <PriceCell :item="row.id" />
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <template v-if="slot && current" #sheet>
+        <ExtSheetHead
+          :image="current.icon"
+          :title="current.name"
+          :note="current.tags || undefined"
+        >
+          <template #actions><PriceCell :item="current.id" /></template>
+        </ExtSheetHead>
+        <section class="ext-part" data-tone="goal">
+          <h4>{{ slotName(slot) }}</h4>
+          <AugmentLines :lines="current.cells[groups[0]]" />
+        </section>
+        <section v-if="elsewhere.length" class="ext-part">
+          <h4>{{ t("crafting.augments.others_title") }}</h4>
+          <div v-for="g in elsewhere" :key="g" class="ext-aug__other">
+            <strong>{{ t(`crafting.augments.group.${g}`) }}</strong>
+            <AugmentLines :lines="current.all[g]" />
+          </div>
+        </section>
+      </template>
+    </ExtCatalog>
 
     <p v-if="total" class="ext-aug__muted ext-aug__foot">
       {{ t("crafting.augments.price_note") }}
@@ -159,7 +164,6 @@
 </template>
 
 <script lang="ts">
-import { AppConfig } from "@/web/Config";
 import { computed, defineComponent, ref, toRef } from "vue";
 import { guideQueries } from "./guide-query-store";
 import { usePoeninja } from "@/web/background/Prices";
@@ -192,12 +196,16 @@ import { useSlowFlag } from "../composables/use-slow-flag";
 import { useExtI18n } from "../i18n";
 import GameDataStale from "../game-data/GameDataStale.vue";
 import PriceCell from "../trade/PriceCell.vue";
+import AugmentLines from "./AugmentLines.vue";
+import { useCatalog } from "../composables/use-catalog";
 import GuideSearch from "./GuideSearch.vue";
 import SlotFilter from "./SlotFilter.vue";
 import {
   ExtBanner,
   ExtButton,
+  ExtCatalog,
   ExtEmptyState,
+  ExtSheetHead,
   ExtSortHeader,
   ExtWidgetLayout,
 } from "../components";
@@ -242,9 +250,12 @@ export default defineComponent({
   components: {
     ExtWidgetLayout,
     GameDataStale,
+    AugmentLines,
     ExtBanner,
     ExtButton,
+    ExtCatalog,
     ExtEmptyState,
+    ExtSheetHead,
     ExtSortHeader,
     GuideSearch,
     PriceCell,
@@ -337,32 +348,35 @@ export default defineComponent({
             ? t(`crafting.augments.section_hint.${id}`)
             : "",
           rows: list.flatMap((a) => {
-            const raw = augmentCells(a);
+            const full = augmentCells(a);
+            const raw = { ...full };
             if (slot.value)
               for (const g of groups.value)
                 raw[g] = augmentCellForSlot(raw[g], slot.value);
             if (slot.value && !groups.value.some((g) => raw[g].length))
               return [];
             const parts: string[] = [a.name, title];
-            const cells = Object.fromEntries(
-              AUGMENT_GROUP_IDS.map((g) => [
-                g,
-                raw[g].map((line) => {
-                  const shown = {
-                    where: where(g, line, raw[g]),
-                    lines: translateStatLines(line.lines),
-                    bonded: translateStatLines(line.bonded),
-                  };
-                  parts.push(
-                    shown.where,
-                    ...shown.lines.map((l) => l.text),
-                    ...shown.bonded.map((l) => l.text),
-                    ...line.lines,
-                  );
-                  return shown;
-                }),
-              ]),
-            );
+            const view = (from: typeof full) =>
+              Object.fromEntries(
+                AUGMENT_GROUP_IDS.map((g) => [
+                  g,
+                  from[g].map((line) => {
+                    const shown = {
+                      where: where(g, line, from[g]),
+                      lines: translateStatLines(line.lines),
+                      bonded: translateStatLines(line.bonded),
+                    };
+                    parts.push(
+                      shown.where,
+                      ...shown.lines.map((l) => l.text),
+                      ...shown.bonded.map((l) => l.text),
+                      ...line.lines,
+                    );
+                    return shown;
+                  }),
+                ]),
+              );
+            const cells = view(raw);
             const name = localItemName(a.name);
             const tags = [
               a.level > 0 ? t("crafting.augments.level", [a.level]) : "",
@@ -378,6 +392,8 @@ export default defineComponent({
               tags,
               icon: itemIcon(a.name),
               cells,
+              // Sem peça escolhida é a mesma coisa: não refaz a conta.
+              all: slot.value ? view(full) : cells,
               value: divines(a.name),
               haystack: searchHaystack([name, ...parts]),
             };
@@ -425,8 +441,23 @@ export default defineComponent({
       sections.value.reduce((n, s) => n + s.rows.length, 0),
     );
 
+    const { current, open, rowAttrs } = useCatalog(
+      computed(() => ordered.value.flatMap((s) => s.rows)),
+      (row) => row.id,
+    );
+    /** Os outros grupos de peças em que o item escolhido também entra. */
+    const elsewhere = computed(() =>
+      AUGMENT_GROUP_IDS.filter(
+        (g) => !groups.value.includes(g) && current.value?.all[g].length,
+      ),
+    );
+
     return {
       t,
+      current,
+      open,
+      rowAttrs,
+      elsewhere,
       sort,
       sortBy,
       ariaSort,
@@ -441,8 +472,6 @@ export default defineComponent({
       query,
       total,
       shown,
-      // Em inglês não há o que marcar como "não traduzido".
-      translatable: computed(() => AppConfig().language !== "en"),
     };
   },
 });
@@ -483,45 +512,10 @@ export default defineComponent({
   display: block;
   font-size: 0.75rem;
 }
-.ext-aug__name {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--ext-space-2);
-}
-.ext-aug__icon {
-  width: 1.5rem;
-  height: 1.5rem;
-  object-fit: contain;
-  flex: none;
-}
-.ext-aug__tags {
+.ext-aug__other strong {
   display: block;
-  color: var(--ext-muted);
-  font-size: 0.75rem;
-}
-.ext-aug__line {
-  display: block;
-}
-.ext-aug__line + .ext-aug__line {
-  margin-top: var(--ext-space-1);
-}
-.ext-aug__where {
-  margin-right: 0.25em;
   color: var(--ext-gold);
-}
-.ext-aug__none {
-  color: var(--ext-muted);
-}
-.ext-aug__bonded {
-  display: block;
-  color: var(--ext-muted);
-  cursor: help;
-}
-.ext-aug__flag {
-  margin-left: var(--ext-space-1);
-  color: var(--ext-verdict-caution);
-  font-size: 0.75rem;
-  cursor: help;
+  font-weight: normal;
 }
 .ext-aug__foot {
   margin-top: var(--ext-space-3);

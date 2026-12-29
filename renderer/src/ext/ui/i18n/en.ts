@@ -109,6 +109,8 @@ export const en = {
     lost: "Salvaging destroys the socketed {items}. | Salvaging destroys the socketed {items}.",
   },
   uniques: {
+    total: "{0} uniques",
+    in_build: "In your build",
     intro:
       "What each unique is worth and which ones suit you. Click one to see what it does.",
     buy: "Buy",
@@ -207,6 +209,12 @@ export const en = {
   },
   crafting: {
     mods: {
+      total: "{0} mods",
+      sheet_prefix: "Prefix, {n} tier | Prefix, {n} tiers",
+      sheet_suffix: "Suffix, {n} tier | Suffix, {n} tiers",
+      col_tier: "Tier",
+      col_value: "Value",
+      off_hint: "Faded ones need a higher item level.",
       name: "Mods by base",
       item_level: "Item level",
       locked: "Unlock at higher levels ({n})",
@@ -292,6 +300,10 @@ export const en = {
     },
     essences: {
       name: "Essences",
+      total: "{0} essences",
+      side: "Side",
+      versions: "Each version",
+      best: "{0}, with the {1} version.",
       intro:
         "The same essence gives different bonuses depending on the item. Each row is an essence; each column, a group of items.",
       how: "Lesser, regular and greater essences turn a magic item into a rare with the guaranteed modifier. A perfect essence replaces a random modifier of a rare with its own.",
@@ -342,6 +354,36 @@ export const en = {
     },
     omens: {
       name: "Omens",
+      total: "{0} omens",
+      aim: {
+        label: "What it touches",
+        all: "All",
+        prefix: "Prefixes only",
+        suffix: "Suffixes only",
+        remove: "Remove",
+      },
+      when: "When to use it",
+      when_text: {
+        prefix: "Your suffixes are good and a prefix is missing, such as life.",
+        suffix:
+          "Your prefixes are good and a suffix is missing, such as a resistance.",
+        most_prefix:
+          "The item is still normal and its prefixes are what matters.",
+        most_suffix:
+          "The item is still normal and its suffixes are what matters.",
+        remove: "The item has a bad modifier and the rest is worth keeping.",
+        remove_prefix:
+          "The bad modifier is a prefix and the suffixes are good.",
+        remove_suffix:
+          "The bad modifier is a suffix and the prefixes are good.",
+      },
+      how: "How to use it",
+      steps: {
+        activate: "Right-click the omen to activate it.",
+        orb: "Keep it in your bag and use {0} on the item.",
+        keep: "Keep it in your bag until the effect triggers.",
+        spent: "It is consumed when the effect triggers.",
+      },
       intro:
         "Right click an omen to activate it. It stays active in your inventory and is consumed when its effect triggers. Grouped by what they change.",
       col_omen: "Omen",
@@ -365,6 +407,9 @@ export const en = {
     },
     augments: {
       name: "Runes, cores and idols",
+      total: "{0} items",
+      others_title: "On other pieces",
+      bonded_col: "Bonded",
       intro:
         "What each rune, soul core and idol grants depending on the item it is socketed into. Each row is an item; each column, a group of item types.",
       col_name: "Item",
@@ -465,6 +510,11 @@ export const en = {
     },
   },
   lookup: {
+    from_build_note: "What you are using now.",
+    try_note: "A name, an effect or a place.",
+    col_name: "Name",
+    col_kind: "What it is",
+    col_match: "Where it matches",
     name: "Search everything",
     intro:
       "Type the name of anything in the game, or what it does, and see right here what it is, what it costs and where to buy it.",
@@ -475,7 +525,6 @@ export const en = {
     guides: "Or open a whole guide",
     count: "{0} entries",
     all: "All",
-    more_lines: "and {0} more",
     example: {
       mod: "chaos resistance",
       gem: "lightning",
@@ -514,6 +563,19 @@ export const en = {
     loading: "Loading…",
     load_error: "Could not load the data: {0}",
     gems: {
+      total: "{0} gems",
+      mine: "Only gems from my build",
+      needs: "Needs",
+      in_build: "In your build",
+      see_supports: "Supports that fit",
+      tag_list: "Tags",
+      use: {
+        none: "Neither your build nor the guide uses this gem.",
+        build_skill: "Your build uses it, at level {0}.",
+        build_support: "Your build uses it on {0}.",
+        guide_skill: "The guide uses it from character level {0}.",
+        guide_support: "The guide wants it on {0}.",
+      },
       cut_level: "level {0}",
       cut_as: "cut {0}",
       cut_hint:
@@ -673,6 +735,9 @@ export const en = {
       },
     },
     bases: {
+      total: "{0} bases",
+      detail_change: "Change",
+      same: "same",
       name: "Bases",
       intro:
         "Pick the piece: yours and the next one on top, everything you can already wear below.",

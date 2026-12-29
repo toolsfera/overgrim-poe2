@@ -1,46 +1,54 @@
 <template>
   <article class="ext-ud">
-    <header>
-      <ExtSlot size="5rem" :image="row.icon" icon="gem" />
-      <div>
-        <h3>{{ row.label }}</h3>
-        <span v-if="row.label !== row.name" class="ext-ud__muted">{{
-          row.name
-        }}</span>
-        <span class="ext-ud__muted">{{ row.base }}</span>
-      </div>
-    </header>
+    <ExtSheetHead
+      unique
+      :image="row.icon"
+      :title="row.label"
+      :note="
+        [row.label === row.name ? '' : row.name, row.base]
+          .filter(Boolean)
+          .join(', ')
+      "
+    >
+      <template #actions>
+        <BuyButton :item="row.name" kind="unique" :label="t('uniques.buy')" />
+      </template>
+    </ExtSheetHead>
+    <section class="ext-part ext-ud__numbers">
+      <ExtFigures :figures="figures">
+        <template #default="{ figure }">
+          <PriceTag v-if="figure.value === 'price'" :divines="row.divine" />
+          <template v-else>{{ figure.value }}</template>
+        </template>
+      </ExtFigures>
+      <p v-if="row.thin" class="ext-ud__muted">{{ t("uniques.thin") }}</p>
+    </section>
 
-    <p v-if="row.fit.worn" class="ext-line ext-ud__fit">
-      <ExtIcon name="check" />
-      {{ t("uniques.fit.worn") }}
-    </p>
-    <p v-else-if="row.fit.guideFrom !== undefined" class="ext-line ext-ud__fit">
-      <ExtIcon name="star" />
-      {{ t("uniques.fit.guide", [row.fit.guideFrom]) }}
-    </p>
-    <p v-if="row.fit.matches.length" class="ext-line ext-ud__fit">
-      <ExtIcon name="person" />
-      {{ t("uniques.fit.matches", { list: matches }) }}
-    </p>
+    <section
+      v-if="
+        row.fit.worn ||
+        row.fit.guideFrom !== undefined ||
+        row.fit.matches.length
+      "
+      class="ext-part"
+      data-tone="goal"
+    >
+      <h4>{{ t("uniques.in_build") }}</h4>
+      <p v-if="row.fit.worn" class="ext-line">
+        <ExtIcon name="check" />
+        {{ t("uniques.fit.worn") }}
+      </p>
+      <p v-else-if="row.fit.guideFrom !== undefined" class="ext-line">
+        <ExtIcon name="star" />
+        {{ t("uniques.fit.guide", [row.fit.guideFrom]) }}
+      </p>
+      <p v-if="row.fit.matches.length" class="ext-line">
+        <ExtIcon name="person" />
+        {{ t("uniques.fit.matches", { list: matches }) }}
+      </p>
+    </section>
 
-    <dl>
-      <div>
-        <dt>{{ t("uniques.col_price") }}</dt>
-        <dd><PriceTag :divines="row.divine" /></dd>
-      </div>
-      <div>
-        <dt>{{ t("uniques.col_listings") }}</dt>
-        <dd>{{ row.listings }}</dd>
-      </div>
-      <div>
-        <dt>{{ t("uniques.col_trend") }}</dt>
-        <dd :data-trend="row.trendSign">{{ row.trend }}</dd>
-      </div>
-    </dl>
-    <p v-if="row.thin" class="ext-ud__muted">{{ t("uniques.thin") }}</p>
-
-    <template v-if="row.mods">
+    <section v-if="row.mods" class="ext-part">
       <ul class="ext-ud__mods">
         <li
           v-for="(line, i) in row.mods.implicits"
@@ -55,19 +63,22 @@
       </ul>
       <template v-if="row.mods.variants.length">
         <p class="ext-ud__muted">{{ t("uniques.variants") }}</p>
-        <ul class="ext-ud__mods ext-ud__mods--variants">
+        <ul class="ext-ud__mods">
           <li v-for="(line, i) in row.mods.variants" :key="`v${i}`">
             <UniqueModLine :line="line" />
           </li>
         </ul>
       </template>
-    </template>
-    <p v-if="row.othersText" class="ext-ud__muted">{{ row.othersText }}</p>
-    <p v-if="row.mods?.source" class="ext-ud__muted">
-      {{ t("uniques.drop_source", [row.mods.source]) }}
-    </p>
-
-    <BuyButton :item="row.name" kind="unique" :label="t('uniques.buy')" />
+    </section>
+    <section
+      v-if="row.othersText || row.mods?.source"
+      class="ext-part ext-ud__muted"
+    >
+      <p v-if="row.othersText">{{ row.othersText }}</p>
+      <p v-if="row.mods?.source">
+        {{ t("uniques.drop_source", [row.mods.source]) }}
+      </p>
+    </section>
   </article>
 </template>
 
@@ -102,7 +113,7 @@ export default { name: "ExtUniqueDetail" };
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { ExtIcon, ExtSlot } from "../components";
+import { ExtFigures, ExtIcon, ExtSheetHead } from "../components";
 import { useExtI18n } from "../i18n";
 import { plainPriority, usePriorityLabel } from "../pricing/priority-label";
 import PriceTag from "../pricing/PriceTag.vue";
@@ -118,79 +129,33 @@ const matches = computed(() =>
     .map((priority) => plainPriority(priorityLabel(priority)))
     .join(", "),
 );
+const figures = computed(() => [
+  { label: t("uniques.col_price"), value: "price" },
+  { label: t("uniques.col_listings"), value: props.row.listings },
+  {
+    label: t("uniques.col_trend"),
+    value: props.row.trend,
+    tone: ({ up: "good", down: "bad", flat: undefined } as const)[
+      props.row.trendSign
+    ],
+  },
+]);
 </script>
 
 <style scoped>
-.ext-ud {
-  display: grid;
-  gap: var(--ext-space-3);
-  align-content: start;
-  padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
-}
-.ext-ud header {
-  display: flex;
-  align-items: center;
-  gap: var(--ext-space-3);
-}
-.ext-ud header > div {
-  display: grid;
-  line-height: 1.35;
-}
-.ext-ud h3 {
-  margin: 0;
-  color: var(--ext-rarity-unique);
-  font: normal 1.125rem var(--ext-font-display);
-}
-.ext-ud p {
-  margin: 0;
+.ext-ud .ext-ud__numbers {
+  padding-top: 0;
 }
 .ext-ud__muted {
   color: var(--ext-muted);
-  font-size: 0.8125rem;
-}
-.ext-ud__fit {
-  color: var(--ext-gold);
-  font-size: 0.875rem;
-}
-.ext-ud dl {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--ext-space-4);
-  margin: 0;
-}
-.ext-ud dt {
-  color: var(--ext-muted);
-  font-size: 0.8125rem;
-}
-.ext-ud dd {
-  margin: 0;
-}
-.ext-ud [data-trend="up"] {
-  color: var(--ext-verdict-run);
-}
-.ext-ud [data-trend="down"] {
-  color: var(--ext-verdict-skip);
+  font-size: var(--ext-text-sm);
 }
 .ext-ud__mods {
   display: grid;
-  gap: 2px;
-  margin: 0;
-  padding: 0;
+  gap: var(--ext-space-2);
   color: var(--ext-rarity-magic);
-  font-size: 0.875rem;
-  list-style: none;
-}
-.ext-ud__mods--variants {
-  padding-left: var(--ext-space-3);
-  border-left: 1px solid var(--ext-line);
 }
 .ext-ud__implicit {
   color: var(--ext-ink);
-}
-.ext-ud > .ext-button {
-  justify-self: start;
 }
 </style>

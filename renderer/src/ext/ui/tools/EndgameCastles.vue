@@ -35,7 +35,7 @@
     </form>
     <ExtNote v-else-if="!snapshot" :text="t('tools_new.loading')" />
 
-    <template v-if="snapshot">
+    <template v-if="snapshot" #toolbar>
       <div class="ext-castles__filters">
         <div
           class="ext-castles__factions"
@@ -77,184 +77,180 @@
           :aria-label="t('tools_new.castles.find_owner')"
         />
       </div>
-
-      <CastleMapView
-        :castles="all"
-        :visible="visible"
-        :selected="selectedId"
-        :label="t('tools_new.castles.map')"
-        :describe="describe"
-        @select="selectFromMap"
-      />
-      <div class="ext-castles__legend" aria-hidden="true">
-        <span><FactionMark faction="Maraketh" /> Maraketh</span>
-        <span><FactionMark faction="Ezomyte" /> Ezomyte</span>
-        <span><FactionMark faction="Karui" /> Karui</span>
-        <span class="ext-castles__legend-ring ext-castles__legend-ring--attack">
-          {{ t("castles_legend.attack") }}
-        </span>
-        <span class="ext-castles__legend-ring ext-castles__legend-ring--moon">
-          {{ t("castles_legend.moon") }}
-        </span>
-      </div>
-
-      <article v-if="selected" class="ext-castles__detail">
-        <header>
-          <FactionMark :faction="selected.faction" />
-          <h3>{{ t("tools_new.castles.castle", [selected.index]) }}</h3>
-          <span>{{ selected.faction }}</span>
-          <ExtBadge
-            v-for="flag in flagsOf(selected)"
-            :key="flag"
-            tone="bad"
-            :icon="FLAG_ICONS[flag]"
-            :label="flagName(flag)"
-          />
-          <ExtButton
-            class="ext-castles__close"
-            variant="ghost"
-            icon="close"
-            icon-only
-            small
-            :label="t('tools_new.castles.close')"
-            @click="selectedId = null"
-          />
-        </header>
-        <dl>
-          <div>
-            <dt>{{ t("tools_new.castles.owner") }}</dt>
-            <dd>{{ selected.account || t("tools_new.castles.unclaimed") }}</dd>
-          </div>
-          <div>
-            <dt>{{ t("tools_new.castles.strength") }}</dt>
-            <dd>{{ strength(selected) }}</dd>
-          </div>
-          <div>
-            <dt>{{ t("tools_new.castles.commanders") }}</dt>
-            <dd>{{ formatNumber(selected.commanders, locale) }}</dd>
-          </div>
-          <div v-if="selected.captured">
-            <dt>{{ t("tools_new.castles.captured") }}</dt>
-            <dd>{{ ago(selected.captured) }}</dd>
-          </div>
-        </dl>
-        <div v-if="neighbors.length" class="ext-castles__neighbors">
-          <span class="ext-tools-muted">{{
-            t("tools_new.castles.neighbors")
-          }}</span>
-          <button
-            v-for="near in neighbors"
-            :key="near.index"
-            type="button"
-            class="ext-chip ext-castles__near"
-            :title="describe(near)"
-            @click="selectedId = near.index"
-          >
-            <FactionMark :faction="near.faction" />#{{ near.index }}
-          </button>
-        </div>
-      </article>
-
-      <table v-if="shown.length" class="ext-table">
-        <thead>
-          <tr>
-            <th
-              v-for="col in COLUMNS"
-              :key="col"
-              :class="{ 'ext-table__num': col === 'commanders' }"
-              :aria-sort="ariaSort(col)"
-            >
-              <ExtSortHeader
-                :sort="sort"
-                :k="col"
-                :label="t(`tools_new.castles.${col}`)"
-                @sort="sortBy"
-              />
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr
-            v-for="castle in sorted.slice(0, limit)"
-            :key="castle.index"
-            :data-castle-row="castle.index"
-            class="ext-table__pick"
-            :data-on="castle.index === selectedId"
-            @click="toggle(castle.index)"
-          >
-            <td>
-              <button
-                type="button"
-                class="ext-castles__pick"
-                :aria-pressed="castle.index === selectedId"
-              >
-                <FactionMark :faction="castle.faction" />
-                {{ castle.faction }}
-                <span class="ext-tools-muted">#{{ castle.index }}</span>
-                <ExtIcon
-                  :name="FLAG_ICONS[flag]"
-                  v-for="flag in flagsOf(castle)"
-                  :key="flag"
-                  class="ext-castles__flag"
-                  :title="flagName(flag)"
-                />
-              </button>
-            </td>
-            <td>{{ castle.account || t("tools_new.castles.unclaimed") }}</td>
-            <td>
-              <span class="ext-castles__strength">
-                <span
-                  ><span
-                    :style="{ width: `${castle.relative_strength * 100}%` }"
-                /></span>
-                {{ strength(castle) }}
-              </span>
-            </td>
-            <td class="ext-table__num">
-              {{ formatNumber(castle.commanders, locale) }}
-            </td>
-          </tr>
-        </tbody>
-      </table>
-      <ExtEmptyState
-        v-else
-        scene="uniques"
-        compact
-        :headline="t('empty_state.search_headline')"
-        :title="t('tools_new.castles.none')"
-      >
-        <ExtButton
-          small
-          variant="ghost"
-          icon="close"
-          :label="t('empty_state.clear_filters')"
-          @click="
-            faction = '';
-            status = '';
-            query = '';
-          "
-        />
-      </ExtEmptyState>
-      <ExtButton
-        v-if="shown.length > limit"
-        variant="ghost"
-        :label="t('tools_new.castles.more', [shown.length - limit])"
-        @click="limit = shown.length"
-      />
     </template>
+    <div v-if="snapshot" class="ext-castles">
+      <div class="ext-castles__cols">
+        <div class="ext-castles__map">
+          <CastleMapView
+            :castles="all"
+            :visible="visible"
+            :selected="selected?.index ?? null"
+            :label="t('tools_new.castles.map')"
+            :describe="describe"
+            @select="selectedId = $event"
+          />
+          <div class="ext-castles__legend" aria-hidden="true">
+            <span><FactionMark faction="Maraketh" /> Maraketh</span>
+            <span><FactionMark faction="Ezomyte" /> Ezomyte</span>
+            <span><FactionMark faction="Karui" /> Karui</span>
+            <span
+              class="ext-castles__legend-ring ext-castles__legend-ring--attack"
+            >
+              {{ t("castles_legend.attack") }}
+            </span>
+            <span
+              class="ext-castles__legend-ring ext-castles__legend-ring--moon"
+            >
+              {{ t("castles_legend.moon") }}
+            </span>
+          </div>
+        </div>
+        <div class="ext-castles__side">
+          <template v-if="selected">
+            <ExtSheetHead
+              :title="
+                t('tools_new.castles.castle_of', [
+                  selected.faction,
+                  selected.index,
+                ])
+              "
+            >
+              <template #default>
+                <ExtBadge
+                  v-for="flag in flagsOf(selected)"
+                  :key="flag"
+                  tone="bad"
+                  :icon="FLAG_ICONS[flag]"
+                  :label="flagName(flag)"
+                />
+              </template>
+            </ExtSheetHead>
+            <section class="ext-part">
+              <ExtFacts :facts="facts" />
+              <div v-if="neighbors.length" class="ext-castles__neighbors">
+                <span class="ext-tools-muted">{{
+                  t("tools_new.castles.neighbors")
+                }}</span>
+                <button
+                  v-for="near in neighbors"
+                  :key="near.index"
+                  type="button"
+                  class="ext-chip ext-castles__near"
+                  :title="describe(near)"
+                  @click="selectedId = near.index"
+                >
+                  <FactionMark :faction="near.faction" />#{{ near.index }}
+                </button>
+              </div>
+            </section>
+            <section
+              v-if="selected.flags?.UnderAttack"
+              class="ext-part"
+              data-tone="care"
+            >
+              <p>
+                <ExtIcon name="warning" /><span>{{
+                  t("tools_new.castles.attack_note")
+                }}</span>
+              </p>
+            </section>
+          </template>
+          <section class="ext-part">
+            <h4>{{ t("tools_new.castles.list") }}</h4>
+            <table v-if="shown.length" class="ext-table">
+              <thead>
+                <tr>
+                  <th
+                    v-for="col in COLUMNS"
+                    :key="col"
+                    :class="{
+                      'ext-table__num':
+                        col === 'commanders' || col === 'strength',
+                    }"
+                    :aria-sort="ariaSort(col)"
+                  >
+                    <ExtSortHeader
+                      :sort="sort"
+                      :k="col"
+                      :label="t(`tools_new.castles.${col}`)"
+                      @sort="sortBy"
+                    />
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  v-for="castle in sorted.slice(0, limit)"
+                  :key="castle.index"
+                  class="ext-table__pick"
+                  :data-on="castle.index === selected?.index"
+                  @click="selectedId = castle.index"
+                >
+                  <td>
+                    <button
+                      type="button"
+                      class="ext-castles__pick"
+                      :aria-pressed="castle.index === selected?.index"
+                    >
+                      <FactionMark :faction="castle.faction" />
+                      {{ castle.faction }}
+                      <span class="ext-tools-muted">#{{ castle.index }}</span>
+                      <ExtIcon
+                        :name="FLAG_ICONS[flag]"
+                        v-for="flag in flagsOf(castle)"
+                        :key="flag"
+                        class="ext-castles__flag"
+                        :title="flagName(flag)"
+                      />
+                    </button>
+                  </td>
+                  <td>
+                    {{ castle.account || t("tools_new.castles.unclaimed") }}
+                  </td>
+                  <td class="ext-table__num">
+                    {{ strength(castle) }}
+                  </td>
+                  <td class="ext-table__num">
+                    {{ formatNumber(castle.commanders, locale) }}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <ExtEmptyState
+              v-else
+              scene="uniques"
+              compact
+              :headline="t('empty_state.search_headline')"
+              :title="t('tools_new.castles.none')"
+            >
+              <ExtButton
+                small
+                variant="ghost"
+                icon="close"
+                :label="t('empty_state.clear_filters')"
+                @click="
+                  faction = '';
+                  status = '';
+                  query = '';
+                "
+              />
+            </ExtEmptyState>
+            <ExtButton
+              v-if="shown.length > limit"
+              variant="ghost"
+              :label="t('tools_new.castles.more', [shown.length - limit])"
+              @click="limit = shown.length"
+            />
+          </section>
+        </div>
+      </div>
+    </div>
   </ToolPanel>
 </template>
 
 <script setup lang="ts">
 import type { IconName } from "../icons/icons";
-import {
-  computed,
-  nextTick,
-  onBeforeUnmount,
-  onMounted,
-  ref,
-  watch,
-} from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { AppConfig } from "@/web/Config";
 import { loadCastles } from "../../adapters/host/public-market";
 import { factionCounts } from "../../core/tools/castle-map";
@@ -267,10 +263,12 @@ import {
   ExtBadge,
   ExtButton,
   ExtEmptyState,
+  ExtFacts,
   ExtField,
   ExtIcon,
   ExtInput,
   ExtNote,
+  ExtSheetHead,
   ExtSortHeader,
 } from "../components";
 import { useSort } from "../composables/sort";
@@ -297,9 +295,32 @@ let controller: AbortController | undefined;
 
 const all = computed(() => snapshot.value?.data ?? []);
 const byIndex = computed(() => new Map(all.value.map((c) => [c.index, c])));
-const selected = computed(() =>
-  selectedId.value === null ? undefined : byIndex.value.get(selectedId.value),
+/** Sem escolha, o que está para mudar de dono; sem nenhum, o maior. */
+const selected = computed(
+  () =>
+    (selectedId.value === null
+      ? undefined
+      : byIndex.value.get(selectedId.value)) ??
+    all.value.find((c) => c.flags?.UnderAttack) ??
+    sorted.value[0],
 );
+const facts = computed(() => {
+  const castle = selected.value;
+  if (!castle) return [];
+  const label = (key: string) => t(`tools_new.castles.${key}`);
+  return [
+    { label: label("owner"), value: castle.account || label("unclaimed") },
+    { label: label("strength"), value: strength(castle) },
+    {
+      label: label("commanders"),
+      value: formatNumber(castle.commanders, locale.value),
+    },
+    {
+      label: label("captured"),
+      value: castle.captured ? ago(castle.captured) : undefined,
+    },
+  ];
+});
 const neighbors = computed(() =>
   (selected.value?.adjacent_castle_indices ?? []).flatMap(
     (id) => byIndex.value.get(id) ?? [],
@@ -358,20 +379,6 @@ function ago(iso: string | null | undefined): string {
 }
 
 watch([faction, status, query], () => (limit.value = PAGE));
-function toggle(index: number) {
-  selectedId.value = selectedId.value === index ? null : index;
-}
-function selectFromMap(index: number) {
-  toggle(index);
-  if (selectedId.value == null) return;
-  const pos = sorted.value.findIndex((c) => c.index === index);
-  if (pos >= limit.value) limit.value = pos + 1;
-  nextTick(() => {
-    document
-      .querySelector(`[data-castle-row="${index}"]`)
-      ?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-  }).catch(() => undefined);
-}
 function strength(castle: Castle) {
   return `${formatNumber(Math.round(castle.relative_strength * 100), locale.value)}%`;
 }
@@ -400,7 +407,6 @@ async function refresh() {
     if (!factions.value.some((f) => f.faction === faction.value))
       faction.value = "";
     if (status.value && !flagCount.value[status.value]) status.value = "";
-    if (!selected.value) selectedId.value = null;
   } catch (e) {
     if (!request.signal.aborted) error.value = String(e);
   } finally {
@@ -414,6 +420,32 @@ onBeforeUnmount(() => controller?.abort());
 
 <style src="./tools.css" scoped></style>
 <style scoped>
+.ext-castles {
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: var(--ext-radius);
+  background: var(--ext-surface);
+}
+.ext-castles__cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ext-castles__map {
+  display: grid;
+  align-content: start;
+  gap: var(--ext-space-3);
+  padding: var(--ext-space-4);
+}
+.ext-castles__side {
+  min-width: 0;
+  background: color-mix(in srgb, var(--ext-ink) 4%, transparent);
+}
+/* O mapa grande de um lado; do outro, o castelo escolhido e a lista. */
+@container (min-width: 60rem) {
+  .ext-castles__cols {
+    grid-template-columns: minmax(0, 1fr) clamp(29.5rem, 34cqi, 33rem);
+  }
+}
 .ext-castles__legend {
   display: flex;
   flex-wrap: wrap;
@@ -478,40 +510,6 @@ onBeforeUnmount(() => controller?.abort());
 .ext-castles__search {
   width: 14rem;
 }
-.ext-castles__detail {
-  display: grid;
-  gap: var(--ext-space-2);
-  padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-bronze);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
-}
-.ext-castles__detail header {
-  display: flex;
-  align-items: center;
-  gap: var(--ext-space-2);
-}
-.ext-castles__detail h3 {
-  margin: 0;
-  color: var(--ext-gold);
-  font: normal var(--ext-text-box) var(--ext-font-display);
-}
-.ext-castles__close {
-  margin-left: auto;
-}
-.ext-castles__detail dl {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--ext-space-2) 2rem;
-  margin: 0;
-}
-.ext-castles__detail dt {
-  color: var(--ext-muted);
-  font-size: 0.75rem;
-}
-.ext-castles__detail dd {
-  margin: 0;
-}
 .ext-castles__near {
   display: inline-flex;
   align-items: center;
@@ -524,28 +522,13 @@ onBeforeUnmount(() => controller?.abort());
   border-color: var(--ext-gold);
   color: var(--ext-gold);
 }
+.ext-castles td {
+  overflow-wrap: anywhere;
+}
 .ext-castles__pick {
   display: inline-flex;
   align-items: center;
   gap: var(--ext-space-2);
   color: inherit;
-}
-.ext-castles__strength {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--ext-space-2);
-  font-variant-numeric: tabular-nums;
-}
-.ext-castles__strength > span {
-  width: 5rem;
-  height: 0.375rem;
-  border-radius: 999px;
-  background: var(--ext-line);
-  overflow: hidden;
-}
-.ext-castles__strength > span > span {
-  display: block;
-  height: 100%;
-  background: var(--ext-bronze);
 }
 </style>

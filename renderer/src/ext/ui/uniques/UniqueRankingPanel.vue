@@ -9,7 +9,7 @@
     </template>
 
     <template v-if="ranking && snapshot" #toolbar>
-      <div class="ext-ur__filters">
+      <div class="ext-filters">
         <ExtTabs v-model="view" nav :tabs="viewTabs" />
         <GuideSearch
           v-model="query"
@@ -17,7 +17,7 @@
           :results="filtered.length"
         />
       </div>
-      <div class="ext-ur__filters">
+      <div class="ext-filters">
         <ExtTabs
           :model-value="category"
           :tabs="categoryTabs"
@@ -39,6 +39,9 @@
             {{ tt.label }}
           </button>
         </div>
+        <span class="ext-total">{{
+          t("uniques.total", [filtered.length])
+        }}</span>
       </div>
     </template>
 
@@ -56,7 +59,7 @@
         {{ t("uniques.view_hint.build") }}
       </p>
 
-      <template v-if="rows.length">
+      <ExtCatalog v-if="rows.length" v-model:open="open">
         <table class="ext-table ext-ur__table">
           <thead>
             <tr>
@@ -76,84 +79,76 @@
             </tr>
           </thead>
           <tbody>
-            <template v-for="row in rows" :key="row.name">
-              <tr
-                class="ext-table__pick"
-                :data-on="row.name === shown?.name"
-                @click="select(row.name)"
-              >
-                <td>
-                  <span
-                    :class="`ext-ur__tier ext-ur__tier--${row.tier}`"
-                    :title="t(`uniques.tier_hint.${row.tier}`)"
-                    >{{ row.tier }}</span
-                  >
-                </td>
-                <td>
-                  <button
-                    type="button"
-                    class="ext-ur__item"
-                    :aria-pressed="row.name === shown?.name"
-                  >
-                    <ExtSlot size="2.75rem" :image="row.icon" icon="gem" />
-                    <span>
-                      <span class="ext-ur__name">{{ row.label }}</span>
-                      <span class="ext-ur__base">
-                        <template v-if="row.label !== row.name"
-                          >{{ row.name }}, </template
-                        >{{ row.base }}</span
-                      >
-                    </span>
-                    <ExtBadge
-                      v-if="row.fit.worn"
-                      tone="good"
-                      :label="t('uniques.badge.worn')"
-                    />
-                    <ExtBadge
-                      v-else-if="row.fit.guideFrom !== undefined"
-                      tone="gold"
-                      icon="star"
-                      :label="t('uniques.badge.guide')"
-                    />
-                    <ExtBadge
-                      v-else-if="row.fit.fits"
-                      icon="person"
-                      :label="t('uniques.badge.fits', [row.fit.matches.length])"
-                    />
-                  </button>
-                </td>
-                <td :class="`ext-table__num ext-ur__trend--${row.trendSign}`">
-                  {{ row.trend }}
-                </td>
-                <td class="ext-table__num">
-                  <ExtIcon
-                    name="warning"
-                    v-if="row.thin"
-                    class="ext-ur__thin"
-                    :title="t('uniques.thin')"
-                    :aria-label="t('uniques.thin')"
+            <tr v-for="row in rows" :key="row.name" v-bind="rowAttrs(row)">
+              <td>
+                <span
+                  :class="`ext-ur__tier ext-ur__tier--${row.tier}`"
+                  :title="t(`uniques.tier_hint.${row.tier}`)"
+                  >{{ row.tier }}</span
+                >
+              </td>
+              <td>
+                <span class="ext-cell-name">
+                  <img v-if="row.icon" :src="row.icon" alt="" loading="lazy" />
+                  <span>
+                    <span class="ext-ur__name">{{ row.label }}</span>
+                    <span class="ext-ur__base">
+                      <template v-if="row.label !== row.name"
+                        >{{ row.name }}, </template
+                      >{{ row.base }}</span
+                    >
+                  </span>
+                  <ExtBadge
+                    v-if="row.fit.worn"
+                    tone="good"
+                    :label="t('uniques.badge.worn')"
                   />
-                  {{ row.listings }}
-                </td>
-                <td class="ext-table__num" @click.stop>
-                  <PriceCell
-                    :item="row.name"
-                    kind="unique"
-                    :divines="row.divine"
+                  <ExtBadge
+                    v-else-if="row.fit.guideFrom !== undefined"
+                    tone="gold"
+                    icon="star"
+                    :label="t('uniques.badge.guide')"
                   />
-                </td>
-              </tr>
-              <!-- Janela estreita: a ficha abre embaixo da linha. -->
-              <tr
-                v-if="row.name === selected"
-                class="ext-table__aside ext-ur__inline"
-              >
-                <td colspan="5"><UniqueDetail :row="row" /></td>
-              </tr>
-            </template>
+                  <ExtBadge
+                    v-else-if="row.fit.fits"
+                    icon="person"
+                    :label="t('uniques.badge.fits', [row.fit.matches.length])"
+                  />
+                </span>
+              </td>
+              <td :class="`ext-table__num ext-ur__trend--${row.trendSign}`">
+                {{ row.trend }}
+              </td>
+              <td class="ext-table__num">
+                <ExtIcon
+                  name="warning"
+                  v-if="row.thin"
+                  class="ext-ur__thin"
+                  :title="t('uniques.thin')"
+                  :aria-label="t('uniques.thin')"
+                />
+                {{ row.listings }}
+              </td>
+              <td class="ext-table__num" @click.stop>
+                <PriceCell
+                  :item="row.name"
+                  kind="unique"
+                  :divines="row.divine"
+                />
+              </td>
+            </tr>
           </tbody>
         </table>
-      </template>
+        <ExtButton
+          v-if="filtered.length > limit"
+          class="ext-ur__more"
+          :label="t('uniques.show_more', [filtered.length - limit])"
+          @click="limit += PAGE"
+        />
+        <template v-if="current" #sheet>
+          <UniqueDetail :key="current.name" :row="current" />
+        </template>
+      </ExtCatalog>
       <ExtEmptyState
         v-else
         scene="uniques"
@@ -179,12 +174,6 @@
         />
       </ExtEmptyState>
 
-      <ExtButton
-        v-if="filtered.length > limit"
-        class="ext-ur__more"
-        @click="limit += PAGE"
-        :label="t('uniques.show_more', [filtered.length - limit])"
-      />
       <p class="ext-ur__muted">{{ sourceText }}</p>
       <ExtFold
         v-if="unpriced.length"
@@ -194,10 +183,6 @@
         <p class="ext-ur__muted">{{ t("uniques.unpriced_hint") }}</p>
         <p class="ext-ur__unpriced-list">{{ unpriced.join(", ") }}</p>
       </ExtFold>
-    </template>
-
-    <template v-if="shown && rows.length" #aside>
-      <UniqueDetail :key="shown.name" :row="shown" class="ext-ur__detail" />
     </template>
   </ExtWidgetLayout>
 </template>
@@ -238,14 +223,15 @@ import {
   ExtBadge,
   ExtBanner,
   ExtButton,
+  ExtCatalog,
   ExtEmptyState,
   ExtFold,
   ExtIcon,
-  ExtSlot,
   ExtSortHeader,
   ExtTabs,
   ExtWidgetLayout,
 } from "../components";
+import { useCatalog } from "../composables/use-catalog";
 import { useSort } from "../composables/sort";
 
 const PAGE = 100;
@@ -304,8 +290,8 @@ export default defineComponent({
     ExtBadge,
     ExtBanner,
     ExtButton,
+    ExtCatalog,
     ExtEmptyState,
-    ExtSlot,
     ExtSortHeader,
     ExtTabs,
     GuideSearch,
@@ -381,10 +367,6 @@ export default defineComponent({
 
     const view = ref<View>("all");
     const tier = ref<string | null>(null);
-    const selected = ref<string>();
-    /** Clicar de novo na mesma linha fecha a ficha de baixo. */
-    const select = (name: string) =>
-      (selected.value = selected.value === name ? undefined : name);
     const fitOf = useUniqueFit(uniqueMods);
 
     watch(
@@ -400,7 +382,6 @@ export default defineComponent({
     );
     watch([query, view, tier, () => props.category], () => {
       limit.value = PAGE;
-      selected.value = undefined;
     });
     watch(
       () => guideQueries.rankingReset,
@@ -543,10 +524,7 @@ export default defineComponent({
         .sort((a, b) => a.localeCompare(b)),
     );
 
-    const shown = computed(
-      () =>
-        rows.value.find((row) => row.name === selected.value) ?? rows.value[0],
-    );
+    const { current, open, rowAttrs } = useCatalog(rows, (row) => row.name);
     const viewTabs = computed(() =>
       (
         [
@@ -597,9 +575,9 @@ export default defineComponent({
       tierTabs,
       categoryTabs,
       COLUMNS,
-      selected,
-      select,
-      shown,
+      current,
+      open,
+      rowAttrs,
       noBuild: computed(() => view.value === "build" && !selectedBuild.value),
       filtered,
       sort,
@@ -616,7 +594,6 @@ export default defineComponent({
 .ext-ur {
   padding: var(--ext-space-3);
   background: var(--ext-panel-surface);
-  --ext-aside: 22rem;
 }
 .ext-ur__muted {
   margin: var(--ext-space-2) 0;
@@ -632,13 +609,7 @@ export default defineComponent({
   color: var(--ext-verdict-skip);
   font-size: 0.875rem;
 }
-.ext-ur__filters {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--ext-space-2) var(--ext-space-4);
-}
-.ext-ur__filters :deep(.ext-gsearch) {
+.ext-filters :deep(.ext-gsearch) {
   flex: 1 1 14rem;
 }
 .ext-ur__tier-chips {
@@ -652,9 +623,6 @@ export default defineComponent({
   padding: 0 var(--ext-control-sm-pad);
   font-size: var(--ext-control-sm-text);
   font-variant-numeric: tabular-nums;
-}
-.ext-ur .ext-ur__detail {
-  display: none;
 }
 .ext-ur__table th:first-child {
   width: 3.25rem;
@@ -684,13 +652,6 @@ export default defineComponent({
 .ext-ur__tier--D {
   border-style: dashed;
 }
-.ext-ur__item {
-  display: flex;
-  align-items: center;
-  gap: var(--ext-space-3);
-  width: 100%;
-  text-align: left;
-}
 .ext-ur__name {
   display: block;
   color: var(--ext-rarity-unique);
@@ -715,8 +676,7 @@ export default defineComponent({
   color: var(--ext-muted);
 }
 .ext-ur__more {
-  width: 100%;
-  margin-top: var(--ext-space-2);
+  justify-self: center;
 }
 .ext-ur__unpriced {
   font-size: 0.875rem;
@@ -724,14 +684,5 @@ export default defineComponent({
 .ext-ur__unpriced-list {
   margin: var(--ext-space-1) 0 0;
   line-height: 1.5;
-}
-/* Com espaço, a ficha fica ao lado e acompanha a rolagem; a lista não pula ao clicar. */
-@container widget-layout (min-width: 64rem) {
-  .ext-ur .ext-ur__detail {
-    display: grid;
-  }
-  .ext-ur__inline {
-    display: none;
-  }
 }
 </style>

@@ -7,8 +7,8 @@
       :title="figure.hint"
     >
       <strong
-        >{{ figure.value
-        }}<small v-if="figure.total !== undefined"
+        ><slot :figure="figure">{{ figure.value }}</slot
+        ><small v-if="figure.total !== undefined"
           >/{{ figure.total }}</small
         ></strong
       >

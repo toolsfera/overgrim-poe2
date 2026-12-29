@@ -181,3 +181,21 @@ export function parseOmenTranslations(
     return out;
   });
 }
+
+/** O que o presságio limita: pôr só um lado da peça, ou o que sai dela. */
+export const OMEN_AIMS = ["prefix", "suffix", "remove"] as const;
+export type OmenAim = (typeof OMEN_AIMS)[number];
+export type OmenAimDetail =
+  OmenAim | `remove_${"prefix" | "suffix"}` | `most_${"prefix" | "suffix"}`;
+
+/** Lido do texto em inglês do jogo, que é o que não muda com o idioma. */
+export function omenAim({
+  text,
+}: Pick<Omen, "text">): OmenAimDetail | undefined {
+  const side = /(?:only|maximum number of) (prefix|suffix)/i
+    .exec(text)?.[1]
+    .toLowerCase() as "prefix" | "suffix" | undefined;
+  if (side && /maximum number of/i.test(text)) return `most_${side}`;
+  if (/will remove/i.test(text)) return side ? `remove_${side}` : "remove";
+  return side;
+}

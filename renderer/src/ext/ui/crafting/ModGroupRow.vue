@@ -1,61 +1,47 @@
 <template>
-  <details
+  <button
+    type="button"
     class="ext-mods-row"
+    :aria-current="selected || undefined"
     :class="{
       'ext-mods-row--off': !group.available,
       'ext-mods-row--item': group.onItem,
     }"
   >
-    <summary>
-      <span
-        class="ext-mods-row__rank"
-        :title="group.available ? group.rankLabel : group.lockedLabel"
-      >
-        <template v-if="group.available">{{ group.rankShort }}</template>
-        <ExtIcon name="lock" v-else />
-      </span>
-      <span class="ext-mods-row__text">
-        <ExtIcon
-          name="check"
-          v-if="group.onItem"
-          class="ext-mods-row__check"
-          :title="t('crafting.mods.on_item')"
-        />
-        <ModValueText :text="group.text" />
-        <ExtBadge
-          v-if="group.guideRank"
-          tone="gold"
-          icon="star"
-          class="ext-mods-row__guide"
-          :label="t('crafting.mods.guide', [group.guideRank])"
-          :hint="t('crafting.mods.guide_hint', [group.guideRank])"
-        />
-        <span v-if="!group.translated" class="ext-mods-row__en">{{
-          t("crafting.mods.untranslated")
-        }}</span>
-      </span>
-      <span class="ext-mods-row__meta">
-        <span v-if="group.onItem" class="ext-mods-row__badge">{{
-          t("crafting.mods.on_item")
-        }}</span>
-        <template v-if="!group.available">{{ group.lockedLabel }}</template>
-      </span>
-      <ExtIcon name="chevron-down" class="ext-chevron" />
-    </summary>
-    <ol class="ext-mods-row__tiers">
-      <li
-        v-for="tier in group.tiers"
-        :key="tier.id"
-        :class="{ 'ext-mods-row__tier--off': !tier.fits }"
-      >
-        <span class="ext-mods-row__tier">T{{ tier.rank }}</span>
-        <span class="ext-mods-row__lvl">{{
-          t("crafting.mods.level", [tier.level])
-        }}</span>
-        <span><ModValueText :text="tier.text" /></span>
-      </li>
-    </ol>
-  </details>
+    <span
+      class="ext-mods-row__rank"
+      :title="group.available ? group.rankLabel : group.lockedLabel"
+    >
+      <template v-if="group.available">{{ group.rankShort }}</template>
+      <ExtIcon name="lock" v-else />
+    </span>
+    <span class="ext-mods-row__text">
+      <ExtIcon
+        name="check"
+        v-if="group.onItem"
+        class="ext-mods-row__check"
+        :title="t('crafting.mods.on_item')"
+      />
+      <ModValueText :text="group.text" />
+      <ExtBadge
+        v-if="group.guideRank"
+        tone="gold"
+        icon="star"
+        class="ext-mods-row__guide"
+        :label="t('crafting.mods.guide', [group.guideRank])"
+        :hint="t('crafting.mods.guide_hint', [group.guideRank])"
+      />
+      <span v-if="!group.translated" class="ext-mods-row__en">{{
+        t("crafting.mods.untranslated")
+      }}</span>
+    </span>
+    <span class="ext-mods-row__meta">
+      <span v-if="group.onItem" class="ext-mods-row__badge">{{
+        t("crafting.mods.on_item")
+      }}</span>
+      <template v-if="!group.available">{{ group.lockedLabel }}</template>
+    </span>
+  </button>
 </template>
 
 <script setup lang="ts">
@@ -75,6 +61,7 @@ export interface ModGroupView {
   /** "a partir do nível 68", para os que ainda não saem. */
   lockedLabel: string;
   onItem: boolean;
+  side: "prefix" | "suffix";
   /** Lugar deste mod na lista do guia para a peça. */
   guideRank?: number;
   tiers: Array<{
@@ -86,29 +73,35 @@ export interface ModGroupView {
   }>;
 }
 
-defineProps<{ group: ModGroupView }>();
+/** Um mod da lista: o melhor tier que já sai e o texto dele. Os outros tiers ficam na ficha. */
+defineProps<{ group: ModGroupView; selected?: boolean }>();
 const { t } = useExtI18n();
 </script>
 
 <style scoped>
-.ext-mods-row > summary {
+.ext-mods-row {
   display: grid;
-  grid-template-columns: 3.25rem minmax(0, 1fr) auto auto;
+  grid-template-columns: 3.25rem minmax(0, 1fr) auto;
   align-items: baseline;
   gap: var(--ext-space-2);
-  padding: var(--ext-space-1) var(--ext-space-2);
-  cursor: pointer;
+  width: 100%;
+  padding: var(--ext-space-2);
+  border-radius: var(--ext-radius);
   color: var(--ext-ink);
-  list-style: none;
+  line-height: 1.45;
+  text-align: start;
 }
-.ext-mods-row > summary::-webkit-details-marker {
-  display: none;
+.ext-mods-row:nth-child(odd) {
+  background: color-mix(in srgb, var(--ext-ink) 3%, transparent);
 }
-.ext-mods-row--off > summary {
+.ext-mods-row:hover {
+  background: var(--ext-hover);
+}
+.ext-mods-row--off {
   color: var(--ext-muted);
 }
 /* Mods que o item checado tem: fundo aceso e contorno, além do ✓. */
-.ext-mods-row--item > summary {
+.ext-mods-row--item {
   background: var(--ext-hover);
   box-shadow: inset 0 0 0 1px var(--ext-gold);
 }
@@ -149,27 +142,8 @@ const { t } = useExtI18n();
 .ext-mods-row__badge {
   color: var(--ext-gold);
 }
-.ext-mods-row__tiers {
-  margin: 0 0 var(--ext-space-2);
-  padding: 0 0 0 calc(3.25rem + var(--ext-space-3));
-  list-style: none;
-}
-.ext-mods-row__tiers li {
-  display: grid;
-  grid-template-columns: 2.5rem 5.5rem minmax(0, 1fr);
-  gap: var(--ext-space-2);
-  padding: 0.125rem 0;
-  color: var(--ext-ink);
-}
-.ext-mods-row__tier--off {
-  opacity: var(--ext-dim);
-}
-.ext-mods-row__tier {
-  color: var(--ext-gold);
-}
-.ext-mods-row__lvl {
-  color: var(--ext-muted);
-  font-variant-numeric: tabular-nums;
+.ext-mods-row[aria-current] {
+  background: var(--ext-selected);
 }
 /* Valores do mod mais claros e quentes que o texto, para bater o olho no quanto dá. */
 .ext-mods-row :deep(.ext-mod-val) {

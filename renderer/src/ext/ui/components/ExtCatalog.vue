@@ -83,8 +83,7 @@ const { t } = useExtI18n();
     bottom: auto;
     z-index: auto;
     display: block;
-    max-height: none;
-    overflow: visible;
+    max-height: 72vh;
   }
   .ext-catalog__sheet[data-open] {
     box-shadow: none;

@@ -10,26 +10,31 @@
     </template>
     <template v-if="allRows.length" #toolbar>
       <GuideSearch v-model="query" guide="essences" :results="rows.length" />
-      <button
-        v-if="prioritySlot"
-        type="button"
-        class="ext-chip ext-ess__prio"
-        :aria-pressed="slot === prioritySlot.essenceSlot"
-        @click="
-          slot =
-            slot === prioritySlot.essenceSlot ? '' : prioritySlot.essenceSlot
-        "
-      >
-        {{
-          t(
-            slot === prioritySlot.essenceSlot
-              ? "essences_priority.all_slots"
-              : "essences_priority.filter_slot",
-            [t(`build_checker.slot.${prioritySlot.gearSlot}`)],
-          )
-        }}
-      </button>
       <SlotFilter v-model="slot" :groups="slotGroups" />
+      <div class="ext-filters">
+        <button
+          v-if="prioritySlot"
+          type="button"
+          class="ext-chip ext-ess__prio"
+          :aria-pressed="slot === prioritySlot.essenceSlot"
+          @click="
+            slot =
+              slot === prioritySlot.essenceSlot ? '' : prioritySlot.essenceSlot
+          "
+        >
+          {{
+            t(
+              slot === prioritySlot.essenceSlot
+                ? "essences_priority.all_slots"
+                : "essences_priority.filter_slot",
+              [t(`build_checker.slot.${prioritySlot.gearSlot}`)],
+            )
+          }}
+        </button>
+        <span class="ext-total">{{
+          t("crafting.essences.total", [families.length])
+        }}</span>
+      </div>
     </template>
 
     <ExtEmptyState
@@ -55,9 +60,106 @@
       {{ t("crafting.essences.loading") }}
     </p>
 
+    <ExtCatalog v-if="slot && families.length" v-model:open="open">
+      <table class="ext-table ext-table--stack ext-ess__table">
+        <colgroup>
+          <col class="ext-ess__col-family" />
+          <col v-for="grade in GRADES" :key="grade" />
+          <col class="ext-ess__col-grade" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>{{ t("crafting.essences.col_essence") }}</th>
+            <th v-for="grade in GRADES" :key="grade">
+              {{ t(`crafting.essences.grade.${grade}`) }}
+            </th>
+            <th>{{ t("crafting.essences.side") }}</th>
+          </tr>
+        </thead>
+        <tbody
+          v-for="block in familyBlocks"
+          v-show="block.families.length"
+          :key="block.key"
+        >
+          <tr v-if="block.title" class="ext-table__group">
+            <th :colspan="GRADES.length + 2">
+              {{ block.title }}
+              <span class="ext-ess__muted">{{ block.hint }}</span>
+            </th>
+          </tr>
+          <tr v-for="f in block.families" :key="f.id" v-bind="rowAttrs(f)">
+            <th scope="row">
+              <span class="ext-cell-name">
+                <img v-if="f.icon" :src="f.icon" alt="" loading="lazy" />
+                {{ f.name }}
+              </span>
+            </th>
+            <td v-if="f.special" :colspan="GRADES.length">
+              {{ here(f.rows[0]) }}
+            </td>
+            <template v-else>
+              <td
+                v-for="grade in GRADES"
+                :key="grade"
+                :data-label="t(`crafting.essences.grade.${grade}`)"
+              >
+                {{ here(f.rows.find((row) => row.grade === grade)) || "–" }}
+              </td>
+            </template>
+            <td
+              class="ext-ess__grade"
+              :data-label="t('crafting.essences.side')"
+            >
+              {{ f.side && t(`crafting.essences.${f.side}`) }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <template v-if="current" #sheet>
+        <ExtSheetHead
+          :image="current.icon"
+          :title="current.name"
+          :note="current.english"
+        />
+        <section class="ext-part" data-tone="goal">
+          <h4>{{ slotList([slot]) }}</h4>
+          <p>
+            {{
+              current.special
+                ? here(current.rows[0])
+                : t("crafting.essences.best", [
+                    here(current.best),
+                    t(
+                      `crafting.essences.grade.${current.best.grade}`,
+                    ).toLowerCase(),
+                  ])
+            }}
+          </p>
+        </section>
+        <section class="ext-part">
+          <h4>{{ t("crafting.essences.versions") }}</h4>
+          <div
+            v-for="row in current.full"
+            :key="row.essence.id"
+            class="ext-ess__version"
+          >
+            <header>
+              <strong>{{
+                row.special
+                  ? row.familyName
+                  : t(`crafting.essences.grade.${row.grade}`)
+              }}</strong>
+              <PriceCell :item="row.essence.name" />
+            </header>
+            <ExtFacts :facts="everywhere(row)" />
+          </div>
+        </section>
+      </template>
+    </ExtCatalog>
+
     <table
-      v-if="rows.length"
-      class="ext-table ext-table--top ext-table--family ext-ess__table"
+      v-else-if="rows.length"
+      class="ext-table ext-table--top ext-table--stack ext-table--family ext-ess__table"
     >
       <colgroup>
         <col class="ext-ess__col-name" />
@@ -107,10 +209,14 @@
               <span>{{ row.familyName }}</span>
             </div>
           </th>
-          <td class="ext-ess__grade">
+          <td class="ext-ess__grade" data-lead>
             {{ row.special ? "" : t(`crafting.essences.grade.${row.grade}`) }}
           </td>
-          <td v-for="g in groups" :key="g">
+          <td
+            v-for="g in groups"
+            :key="g"
+            :data-label="t(`crafting.essences.group.${g}`)"
+          >
             <span
               v-if="!row.cells[g].lines.length"
               class="ext-ess__none"
@@ -165,6 +271,7 @@ import {
   searchTerms,
 } from "../../core/crafting/guide-search";
 import {
+  ESSENCE_GRADES,
   ESSENCE_GUIDE_GROUPS,
   ESSENCE_GUIDE_GROUP_IDS,
   essenceFamilies,
@@ -186,12 +293,16 @@ import { useExtI18n } from "../i18n";
 import { selectedBuild } from "../build-checker/selected-build";
 import GameDataStale from "../game-data/GameDataStale.vue";
 import PriceCell from "../trade/PriceCell.vue";
+import { useCatalog } from "../composables/use-catalog";
 import GuideSearch from "./GuideSearch.vue";
 import SlotFilter from "./SlotFilter.vue";
 import {
   ExtBanner,
   ExtButton,
+  ExtCatalog,
   ExtEmptyState,
+  ExtFacts,
+  ExtSheetHead,
   ExtWidgetLayout,
 } from "../components";
 
@@ -227,7 +338,10 @@ export default defineComponent({
     GameDataStale,
     ExtBanner,
     ExtButton,
+    ExtCatalog,
     ExtEmptyState,
+    ExtFacts,
+    ExtSheetHead,
     GuideSearch,
     PriceCell,
     SlotFilter,
@@ -357,8 +471,63 @@ export default defineComponent({
       },
     ]);
 
+    /** Com a peça escolhida, uma linha por essência e uma coluna por versão. */
+    const families = computed(() => {
+      const byId = new Map<string, typeof rows.value>();
+      for (const row of rows.value) {
+        const id = row.family.main.id;
+        byId.set(id, [...(byId.get(id) ?? []), row]);
+      }
+      return [...byId].map(([id, list]) => {
+        const [first] = list;
+        const english = first.family.main.name;
+        return {
+          id,
+          name: first.familyName,
+          english: first.familyName === english ? undefined : english,
+          icon: first.icon,
+          special: first.special,
+          rows: list,
+          best: list.at(-1)!,
+          side: first.cells[groups.value[0]].lines[0]?.effects[0].gen,
+          full: allRows.value.filter((row) => row.family.main.id === id),
+        };
+      });
+    });
+    const familyBlocks = computed(() =>
+      blocks.value.map((block, i) => ({
+        ...block,
+        families: families.value.filter((f) => f.special === (i === 1)),
+      })),
+    );
+    const { current, open, rowAttrs } = useCatalog(families, (f) => f.id);
+    type Row = (typeof rows.value)[number];
+    /** O que esta versão dá na peça escolhida. */
+    const here = (row?: Row) =>
+      row?.cells[groups.value[0]].lines
+        .map(({ effects }) => effectText(effects))
+        .join(", ") ?? "";
+    /** O que ela dá em cada peça, com as iguais juntas. */
+    const everywhere = (row: Pick<Row, "cells">) =>
+      ESSENCE_GUIDE_GROUP_IDS.flatMap((g) =>
+        row.cells[g].lines.map(({ slots, effects }) => ({
+          label: row.cells[g].wholeGroup
+            ? t(`crafting.essences.group.${g}`)
+            : slotList(slots),
+          value: effectText(effects),
+        })),
+      );
+
     return {
       t,
+      GRADES: ESSENCE_GRADES,
+      families,
+      familyBlocks,
+      current,
+      open,
+      rowAttrs,
+      here,
+      everywhere,
       slot,
       prioritySlot,
       slotGroups,
@@ -387,6 +556,7 @@ export default defineComponent({
   color: var(--ext-muted);
   font-size: 0.8125rem;
   font-weight: normal;
+  font-family: var(--ext-font-body);
 }
 .ext-ess__prio {
   justify-self: start;
@@ -404,6 +574,9 @@ export default defineComponent({
 }
 .ext-ess__col-name {
   width: 11rem;
+}
+.ext-ess__col-family {
+  width: 14.5rem;
 }
 .ext-ess__col-price {
   width: 9rem;
@@ -456,6 +629,28 @@ export default defineComponent({
 }
 .ext-ess__none {
   color: var(--ext-muted);
+}
+.ext-ess__version {
+  display: grid;
+  gap: var(--ext-space-2);
+}
+.ext-ess__version + .ext-ess__version {
+  margin-top: var(--ext-space-2);
+}
+.ext-ess__version header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ext-space-3);
+  padding: var(--ext-space-1) var(--ext-space-3);
+  background: color-mix(in srgb, var(--ext-ink) 6%, transparent);
+}
+.ext-ess__version strong {
+  color: var(--ext-ink);
+  font-weight: normal;
+}
+.ext-ess__version .ext-facts {
+  padding-inline: var(--ext-space-3);
 }
 .ext-ess__foot {
   margin-top: var(--ext-space-3);

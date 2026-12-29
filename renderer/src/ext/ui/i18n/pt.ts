@@ -111,6 +111,8 @@ export const pt: ExtMessages = {
     lost: "Na bancada, {items} encaixada é destruída. | Na bancada, {items} encaixadas são destruídas.",
   },
   uniques: {
+    total: "{0} únicos",
+    in_build: "Na sua build",
     intro:
       "Quanto vale cada único e quais servem para você. Clique num para ver o que ele faz.",
     buy: "Comprar",
@@ -209,6 +211,12 @@ export const pt: ExtMessages = {
   },
   crafting: {
     mods: {
+      total: "{0} mods",
+      sheet_prefix: "Prefixo, {n} tier | Prefixo, {n} tiers",
+      sheet_suffix: "Sufixo, {n} tier | Sufixo, {n} tiers",
+      col_tier: "Tier",
+      col_value: "Valor",
+      off_hint: "Os apagados pedem um item de nível maior.",
       name: "Mods por base",
       item_level: "Nível do item",
       locked: "Liberam em níveis mais altos ({n})",
@@ -294,6 +302,10 @@ export const pt: ExtMessages = {
     },
     essences: {
       name: "Essências",
+      total: "{0} essências",
+      side: "Lado",
+      versions: "Cada versão",
+      best: "{0}, com a versão {1}.",
       intro:
         "A mesma essência dá bônus diferentes conforme a peça. Cada linha é uma essência; cada coluna, um grupo de peças.",
       how: "Inferior, normal e superior transformam um item mágico em raro com o mod garantido. A perfeita troca um mod aleatório de um raro pelo dela.",
@@ -344,6 +356,34 @@ export const pt: ExtMessages = {
     },
     omens: {
       name: "Presságios",
+      total: "{0} presságios",
+      aim: {
+        label: "O que ele mexe",
+        all: "Todos",
+        prefix: "Só prefixos",
+        suffix: "Só sufixos",
+        remove: "Remover",
+      },
+      when: "Quando usar",
+      when_text: {
+        prefix: "Os sufixos já estão bons e falta um prefixo, como vida.",
+        suffix:
+          "Os prefixos já estão bons e falta um sufixo, como resistência.",
+        most_prefix:
+          "A peça ainda é normal e o que importa nela são os prefixos.",
+        most_suffix:
+          "A peça ainda é normal e o que importa nela são os sufixos.",
+        remove: "A peça tem um modificador ruim e o resto vale a pena guardar.",
+        remove_prefix: "O modificador ruim é um prefixo e os sufixos são bons.",
+        remove_suffix: "O modificador ruim é um sufixo e os prefixos são bons.",
+      },
+      how: "Como usar",
+      steps: {
+        activate: "Clique com o botão direito no presságio para ativar.",
+        orb: "Deixe na mochila e use {0} na peça.",
+        keep: "Deixe na mochila até o efeito disparar.",
+        spent: "Ele é consumido quando o efeito dispara.",
+      },
       intro:
         "Clique com o botão direito no presságio para ativá-lo. Ele fica ativo no inventário e é consumido quando o efeito dispara. Agrupados pelo que mudam.",
       col_omen: "Presságio",
@@ -366,6 +406,9 @@ export const pt: ExtMessages = {
     },
     augments: {
       name: "Runas, núcleos e ídolos",
+      total: "{0} itens",
+      others_title: "Nas outras peças",
+      bonded_col: "Vinculado",
       intro:
         "O que cada runa, núcleo d'alma e ídolo dá conforme a peça em que é encaixado. Cada linha é um item; cada coluna, um grupo de peças.",
       col_name: "Item",
@@ -467,6 +510,11 @@ export const pt: ExtMessages = {
     },
   },
   lookup: {
+    from_build_note: "O que você usa agora.",
+    try_note: "Nome, efeito ou lugar.",
+    col_name: "Nome",
+    col_kind: "O que é",
+    col_match: "Onde bate com a busca",
     name: "Procurar tudo",
     intro:
       "Escreva o nome de qualquer coisa do jogo, ou o que ela faz, e veja aqui mesmo o que é, quanto custa e onde comprar.",
@@ -477,7 +525,6 @@ export const pt: ExtMessages = {
     guides: "Ou abra um guia inteiro",
     count: "{0} itens",
     all: "Tudo",
-    more_lines: "e mais {0}",
     example: {
       mod: "resistência a caos",
       gem: "relâmpago",
@@ -516,6 +563,19 @@ export const pt: ExtMessages = {
     loading: "Carregando…",
     load_error: "Não deu para carregar os dados: {0}",
     gems: {
+      total: "{0} gemas",
+      mine: "Só as da minha build",
+      needs: "Pede",
+      in_build: "Na sua build",
+      see_supports: "Reforços que servem",
+      tag_list: "Tags",
+      use: {
+        none: "Nem a build nem o guia usam esta gema.",
+        build_skill: "Sua build usa, no nível {0}.",
+        build_support: "Sua build usa em {0}.",
+        guide_skill: "O guia usa a partir do nível {0} do personagem.",
+        guide_support: "O guia pede em {0}.",
+      },
       cut_level: "nível {0}",
       cut_as: "corte {0}",
       cut_hint:
@@ -676,6 +736,9 @@ export const pt: ExtMessages = {
       },
     },
     bases: {
+      total: "{0} bases",
+      detail_change: "Muda",
+      same: "igual",
       name: "Bases",
       intro:
         "Escolha a peça: em cima, a sua e a próxima; embaixo, todas as que você já pode usar.",
