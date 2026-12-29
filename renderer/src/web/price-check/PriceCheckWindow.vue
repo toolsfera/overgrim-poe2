@@ -13,7 +13,7 @@
       style="width: var(--game-panel)"
     ></div>
     <!-- [ext] moldura com os cantos envolvendo decisão, preço e comparação -->
-    <ExtFrame
+    <AppWindowFrame
       corners-only
       class="ext-pc-frame pointer-events-auto shrink-0"
       :class="{
@@ -231,7 +231,7 @@
           />
         </div>
       </div>
-    </ExtFrame>
+    </AppWindowFrame>
     <webview
       v-if="isBrowserShown"
       ref="iframeEl"
@@ -311,7 +311,7 @@ import ItemViewTabs from "@/ext/ui/pricing/ItemViewTabs.vue"; // [ext]
 import WrongLanguage from "@/ext/ui/language/WrongLanguage.vue"; // [ext]
 import { isGameLanguage, type GameLanguage } from "@ipc/ext/game-language"; // [ext]
 import { isWaystone, useItemViews } from "@/ext/ui/pricing/use-item-views"; // [ext]
-import ExtFrame from "@/ext/ui/components/ExtFrame.vue"; // [ext]
+import AppWindowFrame from "@/ext/ui/layouts/AppWindowFrame.vue"; // [ext]
 
 /** [ext] Largura da janela, usada no template e na área que segue o mouse. */
 const WINDOW_WIDTH_REM = PRICE_REM;
@@ -371,7 +371,7 @@ export default defineComponent({
   components: {
     AppTitleBar,
     CheckedItem,
-    ExtFrame, // [ext]
+    AppWindowFrame, // [ext]
     UnidentifiedResolver,
     BackgroundInfo,
     RelatedItems,

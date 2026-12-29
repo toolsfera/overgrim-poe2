@@ -1,25 +1,25 @@
 <template>
-  <ExtWidgetLayout class="ext-theme ext-tool">
+  <AppWidgetLayout class="ext-theme ext-tool">
     <template #header>
-      <ExtBanner :title="title" :art="banner">
+      <AppWindowBanner :title="title" :art="banner">
         <template v-if="$slots.actions" #actions>
           <slot name="actions" />
         </template>
-      </ExtBanner>
+      </AppWindowBanner>
       <slot name="notice" />
     </template>
     <template v-if="$slots.toolbar" #toolbar><slot name="toolbar" /></template>
     <slot />
     <template v-if="$slots.aside" #aside><slot name="aside" /></template>
     <template v-if="$slots.footer" #footer><slot name="footer" /></template>
-  </ExtWidgetLayout>
+  </AppWidgetLayout>
 </template>
 
 <script setup lang="ts">
 import type { SkinBannerSlug } from "@ipc/ext/skins";
-import { ExtBanner, ExtWidgetLayout } from "../components";
+import { AppWindowBanner, AppWidgetLayout } from "../components";
 
-/** Janela de ferramenta: o cabeçalho da skin e os lugares do `ExtWidgetLayout`. */
+/** Janela de ferramenta: o cabeçalho da skin e os lugares do `AppWidgetLayout`. */
 defineProps<{
   title: string;
   banner: SkinBannerSlug;

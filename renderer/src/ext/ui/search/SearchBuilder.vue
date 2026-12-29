@@ -4,7 +4,7 @@
 
     <div class="ext-sb__add">
       <div class="ext-sb__picker">
-        <ExtInput
+        <AppInput
           v-model="query"
           type="search"
           :placeholder="t('game_search.builder.find_stat')"
@@ -22,12 +22,12 @@
           {{ t("game_search.builder.no_stat") }}
         </p>
       </div>
-      <ExtButton
+      <AppButton
         icon="plus"
         @click="add('text')"
         :label="t('game_search.builder.add_text')"
       />
-      <ExtButton
+      <AppButton
         icon="plus"
         @click="add('regex')"
         :label="t('game_search.builder.add_regex')"
@@ -64,7 +64,7 @@
             <template v-if="row.term.kind === 'stat'">
               <template v-if="row.stat && row.oneNumber">
                 <span>{{ row.before }}</span>
-                <ExtInput
+                <AppInput
                   :model-value="row.term.min ?? ''"
                   class="ext-sb__num"
                   type="number"
@@ -80,7 +80,7 @@
                 t("game_search.builder.errors.missing-stat")
               }}</span>
             </template>
-            <ExtInput
+            <AppInput
               v-else
               :model-value="row.term.value"
               class="ext-sb__text"
@@ -97,7 +97,7 @@
               >{{ t(`game_search.builder.errors.${row.result.error}`) }}</span
             >
           </span>
-          <ExtSelect
+          <AppSelect
             :model-value="row.term.role"
             :aria-label="t('game_search.builder.role')"
             :title="t('game_search.builder.role')"
@@ -106,8 +106,8 @@
             <option v-for="role in ROLES" :key="role" :value="role">
               {{ t(`game_search.builder.roles.${role}`) }}
             </option>
-          </ExtSelect>
-          <ExtButton
+          </AppSelect>
+          <AppButton
             small
             icon-only
             variant="ghost"
@@ -119,7 +119,7 @@
         <p class="ext-sb__drop">{{ t("game_search.builder.drop") }}</p>
       </section>
     </div>
-    <ExtButton
+    <AppButton
       v-if="terms.length"
       class="ext-sb__clear"
       small
@@ -136,7 +136,7 @@ import { computed, defineComponent, ref, type PropType } from "vue";
 import { termFragment, type BuilderTerm } from "../../core/search/builder";
 import { findStats, resolveStatText } from "../../adapters/ee2-data/stat-index";
 import { useExtI18n } from "../i18n";
-import { ExtButton, ExtInput, ExtSelect } from "../components";
+import { AppButton, AppInput, AppSelect } from "../components";
 
 function fieldValue(e: Event): string {
   const target = e.target as HTMLInputElement | HTMLSelectElement | null;
@@ -152,7 +152,7 @@ const ROLES: readonly BuilderTerm["role"][] = ["all", "any", "none"];
  */
 export default defineComponent({
   name: "ExtSearchBuilder",
-  components: { ExtButton, ExtInput, ExtSelect },
+  components: { AppButton, AppInput, AppSelect },
   props: {
     terms: { type: Array as PropType<BuilderTerm[]>, required: true },
   },

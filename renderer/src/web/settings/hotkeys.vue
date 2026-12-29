@@ -1,7 +1,7 @@
 <template>
   <div class="ext-theme ext-settings">
     <HotkeysGeneric :hotkeys="hotkeys" :repeated="repeated" />
-    <ExtSection :title="t('ext.settings.page.find_item')">
+    <AppSection :title="t('ext.settings.page.find_item')">
       <SettingsHotkey :schema="stashSearchSchema" :repeated="repeated" />
       <div class="ext-settings__row">
         <label
@@ -18,7 +18,7 @@
             >{{ t("ext.hotkeys.repeated") }}</span
           ></label
         >
-        <ExtSelect
+        <AppSelect
           v-model="samePricedType"
           :options="[
             { value: 'price', label: t('item.price') },
@@ -27,8 +27,8 @@
         />
         <HotkeyInput v-model="samePricedKey" />
       </div>
-    </ExtSection>
-    <ExtSection :title="t('settings.stash_scroll')">
+    </AppSection>
+    <AppSection :title="t('settings.stash_scroll')">
       <div class="ext-settings__options">
         <ui-radio v-model="stashScroll" :value="true"
           >Ctrl + MouseWheel</ui-radio
@@ -38,7 +38,7 @@
         }}</ui-radio>
         <unsaved-dot :obj="config" k="stashScroll" />
       </div>
-    </ExtSection>
+    </AppSection>
   </div>
 </template>
 
@@ -62,7 +62,7 @@ import { ItemCheckWidget } from "../item-check/widget.js";
 
 import UiRadio from "@/web/ui/UiRadio.vue";
 // [ext]
-import { ExtSection, ExtSelect } from "@/ext/ui/components";
+import { AppSection, AppSelect } from "@/ext/ui/components";
 import { isFieldDirty } from "@/ext/ui/settings/unsaved/unsaved-store";
 import { getAddonSettings } from "@/ext/adapters/ee2-config/addon-settings";
 import { repeatedConfigHotkeys } from "@/ext/adapters/ee2-config/config-hotkeys";

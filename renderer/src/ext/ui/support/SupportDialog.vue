@@ -1,5 +1,5 @@
 <template>
-  <ExtModal
+  <AppModal
     art="unique-ranking"
     :title="t('support.title')"
     :intro="t('support.intro')"
@@ -10,7 +10,7 @@
         <h3>{{ t("support.pix") }}</h3>
         <img :src="PIX_QR" :alt="t('support.pix_alt')" />
         <p>{{ t("support.pix_how") }}</p>
-        <ExtButton
+        <AppButton
           :icon="copied ? 'check' : 'copy'"
           :label="t(copied ? 'support.copied' : 'support.copy')"
           @click="copy"
@@ -20,19 +20,19 @@
         <h3>{{ t("support.coffee") }}</h3>
         <img :src="COFFEE_QR" :alt="t('support.coffee_alt')" />
         <p>{{ t("support.coffee_how") }}</p>
-        <ExtButton
+        <AppButton
           :href="COFFEE_URL"
           icon="external"
           :label="t('support.coffee_open')"
         />
       </section>
     </div>
-  </ExtModal>
+  </AppModal>
 </template>
 
 <script setup lang="ts">
 import { onBeforeUnmount, ref } from "vue";
-import { ExtButton, ExtModal } from "../components";
+import { AppButton, AppModal } from "../components";
 import { useExtI18n } from "../i18n";
 import { showToast } from "../toast/toast-store";
 import { COFFEE_URL, PIX_CODE } from "./support-link";

@@ -1,33 +1,33 @@
 <template>
   <div class="ext-theme ext-settings">
-    <ExtSection
+    <AppSection
       :title="t('settings.layout.title')"
       :intro="t('settings.layout.intro')"
     >
-      <ExtSwitch v-model="layout.dock"
+      <AppSwitch v-model="layout.dock"
         >{{ t("settings.layout.dock") }}<unsaved-dot :dirty="changed('dock')"
-      /></ExtSwitch>
-      <ExtField :label="t('settings.layout.side')" :dirty="changed('dockSide')">
-        <ExtSelect v-model="layout.dockSide" :disabled="!layout.dock">
+      /></AppSwitch>
+      <AppField :label="t('settings.layout.side')" :dirty="changed('dockSide')">
+        <AppSelect v-model="layout.dockSide" :disabled="!layout.dock">
           <option value="right">{{ t("settings.layout.side_right") }}</option>
           <option value="left">{{ t("settings.layout.side_left") }}</option>
-        </ExtSelect>
-      </ExtField>
-      <ExtSwitch v-model="layout.dockFill" :disabled="!layout.dock"
+        </AppSelect>
+      </AppField>
+      <AppSwitch v-model="layout.dockFill" :disabled="!layout.dock"
         ><span
           >{{ t("settings.layout.fill")
           }}<unsaved-dot :dirty="changed('dockFill')" /><small>{{
             t("settings.layout.fill_hint")
           }}</small></span
-        ></ExtSwitch
+        ></AppSwitch
       >
-      <ExtField
+      <AppField
         v-if="!layout.dockFill"
         :label="t('settings.layout.width')"
         :hint="t('settings.layout.width_hint')"
         :dirty="changed('dockWidth')"
       >
-        <ExtInput
+        <AppInput
           :model-value="layout.dockWidth"
           @change="setDockWidth($event)"
           class="ext-settings__number"
@@ -36,19 +36,19 @@
           :max="DOCK_WIDTH_LIMITS.max"
           :disabled="!layout.dock"
         />
-      </ExtField>
-    </ExtSection>
+      </AppField>
+    </AppSection>
 
-    <ExtSection :title="t('settings.layout.game')">
-      <ExtSwitch v-model="layout.pauseGame"
+    <AppSection :title="t('settings.layout.game')">
+      <AppSwitch v-model="layout.pauseGame"
         ><span
           >{{ t("settings.layout.pause_game")
           }}<unsaved-dot :dirty="changed('pauseGame')" /><small>{{
             t("settings.layout.pause_game_hint")
           }}</small></span
-        ></ExtSwitch
+        ></AppSwitch
       >
-    </ExtSection>
+    </AppSection>
   </div>
 </template>
 
@@ -63,11 +63,11 @@ import {
   readAddonSettings,
 } from "../../core/settings/addon-settings";
 import {
-  ExtField,
-  ExtInput,
-  ExtSection,
-  ExtSelect,
-  ExtSwitch,
+  AppField,
+  AppInput,
+  AppSection,
+  AppSelect,
+  AppSwitch,
 } from "../components";
 import { useExtI18n } from "../i18n";
 import { useAddonSection } from "./use-addon-section";

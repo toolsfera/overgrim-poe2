@@ -1,7 +1,7 @@
 <template>
-  <ExtWidgetLayout class="ext-theme ext-gems">
+  <AppWidgetLayout class="ext-theme ext-gems">
     <template #header>
-      <ExtBanner
+      <AppWindowBanner
         art="gems"
         :title="t('reference.gems.name')"
         :intro="t('reference.gems.intro')"
@@ -12,19 +12,19 @@
     <template v-if="all.length && !error" #toolbar>
       <GuideSearch v-model="query" guide="gems" :results="rows.length" />
       <div class="ext-filters">
-        <ExtTabs
+        <AppTabs
           :model-value="skillFilter ? 'support' : state.kind"
           :tabs="kindTabs"
           :label="t('reference.gems.kind')"
           @update:model-value="state.kind = $event"
         />
-        <ExtTabs
+        <AppTabs
           v-model="state.attribute"
           :tabs="attributeTabs"
           :label="t('reference.gems.attribute')"
         />
-        <ExtSwitch v-if="inUse.size" v-model="state.mine"
-          ><span>{{ t("reference.gems.mine") }}</span></ExtSwitch
+        <AppSwitch v-if="inUse.size" v-model="state.mine"
+          ><span>{{ t("reference.gems.mine") }}</span></AppSwitch
         >
         <span class="ext-total">{{
           t("reference.gems.total", [rows.length])
@@ -49,27 +49,27 @@
       {{ t("reference.load_error", [error]) }}
     </p>
     <template v-else-if="all.length">
-      <ExtEmptyState
+      <AppEmptyState
         v-if="!rows.length"
         scene="gems"
         :headline="t('empty_state.search_headline')"
         :title="t('guides.no_results', [query.trim()])"
         :description="t('empty_state.search_description')"
       >
-        <ExtButton
+        <AppButton
           small
           variant="ghost"
           icon="close"
           :label="t('empty_state.clear_search')"
           @click="query = ''"
         />
-      </ExtEmptyState>
-      <ExtCatalog v-else v-model:open="open">
+      </AppEmptyState>
+      <AppCatalogLayout v-else v-model:open="open">
         <table class="ext-table ext-gems__table">
           <thead>
             <tr>
               <th :aria-sort="ariaSort('name')">
-                <ExtSortHeader
+                <AppSortHeader
                   :sort="sort"
                   k="name"
                   :label="t('reference.gems.gem')"
@@ -80,7 +80,7 @@
                 :aria-sort="ariaSort('tier')"
                 :title="t('reference.gems.cut_hint')"
               >
-                <ExtSortHeader
+                <AppSortHeader
                   :sort="sort"
                   k="tier"
                   :label="t('reference.gems.tier')"
@@ -141,14 +141,14 @@
             </tr>
           </tbody>
         </table>
-        <ExtButton
+        <AppButton
           v-if="rows.length > limit"
           class="ext-gems__more"
           :label="t('uniques.show_more', [rows.length - limit])"
           @click="limit += PAGE"
         />
         <template v-if="current" #sheet>
-          <ExtSheetHead
+          <AppDetailHeader
             :image="current.icon"
             :title="current.label"
             :note="
@@ -156,7 +156,7 @@
             "
           />
           <section class="ext-part">
-            <ExtFacts :facts="facts" />
+            <AppKeyValueList :facts="facts" />
             <p>{{ current.description }}</p>
           </section>
           <section
@@ -174,7 +174,7 @@
               kind="gem"
               :label="t('uniques.buy')"
             />
-            <ExtButton
+            <AppButton
               v-if="!current.gem.support && !current.gem.cannotBeSupported"
               small
               :label="t('reference.gems.see_supports')"
@@ -182,10 +182,10 @@
             />
           </div>
         </template>
-      </ExtCatalog>
+      </AppCatalogLayout>
     </template>
     <p v-else class="ext-gems__muted">{{ t("reference.loading") }}</p>
-  </ExtWidgetLayout>
+  </AppWidgetLayout>
 </template>
 
 <script lang="ts">
@@ -227,16 +227,16 @@ import PriceCell from "../trade/PriceCell.vue";
 import { gemUse } from "./gem-use";
 import { useCatalog } from "../composables/use-catalog";
 import {
-  ExtTabs,
-  ExtBanner,
-  ExtButton,
-  ExtCatalog,
-  ExtEmptyState,
-  ExtFacts,
-  ExtSheetHead,
-  ExtSortHeader,
-  ExtSwitch,
-  ExtWidgetLayout,
+  AppTabs,
+  AppWindowBanner,
+  AppButton,
+  AppCatalogLayout,
+  AppEmptyState,
+  AppKeyValueList,
+  AppDetailHeader,
+  AppSortHeader,
+  AppSwitch,
+  AppWidgetLayout,
 } from "../components";
 import { useSort } from "../composables/sort";
 
@@ -254,19 +254,19 @@ export default defineComponent({
   name: "ExtGemsPanel",
   components: {
     BuildHint,
-    ExtWidgetLayout,
+    AppWidgetLayout,
     GameDataStale,
-    ExtTabs,
+    AppTabs,
     BuyButton,
     PriceCell,
-    ExtBanner,
-    ExtButton,
-    ExtCatalog,
-    ExtEmptyState,
-    ExtFacts,
-    ExtSheetHead,
-    ExtSortHeader,
-    ExtSwitch,
+    AppWindowBanner,
+    AppButton,
+    AppCatalogLayout,
+    AppEmptyState,
+    AppKeyValueList,
+    AppDetailHeader,
+    AppSortHeader,
+    AppSwitch,
     GuideSearch,
   },
   setup() {

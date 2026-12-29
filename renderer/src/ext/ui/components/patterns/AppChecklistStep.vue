@@ -12,7 +12,7 @@
 </template>
 
 <script setup lang="ts">
-/** Uma linha dentro de uma `ExtBand`: arte, o que fazer, o que se ganha (`side`) e a marca (`end`). */
+/** Uma linha dentro de uma `AppTopicBand`: arte, o que fazer, o que se ganha (`side`) e a marca (`end`). */
 withDefaults(
   defineProps<{
     title: string;

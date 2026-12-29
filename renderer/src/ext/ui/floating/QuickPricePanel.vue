@@ -5,7 +5,7 @@
       <header>
         <h2>{{ t("floating.price.title") }}</h2>
       </header>
-      <ExtInput
+      <AppInput
         v-model="query"
         type="search"
         :placeholder="t('floating.price.search')"
@@ -17,7 +17,7 @@
     <section v-for="group in groups" :key="group.key" class="ext-qp__group">
       <div v-if="active && group.key !== 'found'" class="ext-qp__title">
         <h3>{{ t(`floating.price.${group.key}`) }}</h3>
-        <ExtButton
+        <AppButton
           v-if="group.key === 'watching'"
           small
           variant="ghost"
@@ -34,7 +34,7 @@
             :title="t('trade_dialog.buy', { name: row.info.name })"
             @click="openTradeDialog({ kind: row.kind, ref: row.info.refName })"
           >
-            <ExtSlot size="2.25rem" :image="row.icon" icon="gem" />
+            <AppItemSlot size="2.25rem" :image="row.icon" icon="gem" />
             <span class="ext-float__name">
               {{ row.info.name }}
               <small v-if="active && row.detail">{{ row.detail }}</small>
@@ -54,7 +54,7 @@
           </button>
           <template v-if="active">
             <BuyButton :item="row.info.refName" :kind="row.kind" />
-            <ExtButton
+            <AppButton
               icon-only
               small
               variant="ghost"
@@ -74,7 +74,7 @@
       </ul>
     </section>
 
-    <ExtEmptyState
+    <AppEmptyState
       v-if="searching && !found.length"
       compact
       scene="search"
@@ -82,14 +82,14 @@
       :title="t('guides.no_results', [query.trim()])"
       :description="t('empty_state.search_description')"
     >
-      <ExtButton
+      <AppButton
         small
         variant="ghost"
         icon="close"
         :label="t('empty_state.clear_search')"
         @click="query = ''"
       />
-    </ExtEmptyState>
+    </AppEmptyState>
     <p v-else-if="active && !pricePins.length" class="ext-float__muted">
       {{ t("floating.price.how") }}
     </p>
@@ -106,7 +106,7 @@ import type { BaseType } from "@/assets/data";
 import { usePoeninja } from "../../adapters/ee2/prices";
 import type { BuyKind } from "../../core/trade/buy-query";
 import { localBaseName } from "../../adapters/ee2-data/known-uniques";
-import { ExtButton, ExtEmptyState, ExtInput, ExtSlot } from "../components";
+import { AppButton, AppEmptyState, AppInput, AppItemSlot } from "../components";
 import { useExtI18n } from "../i18n";
 import PriceTag from "../pricing/PriceTag.vue";
 import BuyButton from "../trade/BuyButton.vue";

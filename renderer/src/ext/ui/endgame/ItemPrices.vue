@@ -5,7 +5,7 @@
         <RichText v-if="typeof group.note === 'object'" :text="group.note" />
         <template v-else>{{ group.note }}</template>
       </p>
-      <ExtOffer
+      <AppTradeOfferRow
         v-for="row in group.rows"
         :key="row.ref"
         :name="row.count ? `${row.count} × ${row.name}` : row.name"
@@ -14,7 +14,7 @@
         :unique="kind === 'unique'"
       >
         <template #buy><PriceCell :item="row.ref" :kind="kind" /></template>
-      </ExtOffer>
+      </AppTradeOfferRow>
     </template>
   </div>
 </template>
@@ -35,7 +35,7 @@ import {
   uniqueCatalog,
 } from "../../adapters/ee2-data/known-uniques";
 import type { LocalizedText } from "../../core/waystone/types";
-import { ExtOffer } from "../components";
+import { AppTradeOfferRow } from "../components";
 import RichText from "./RichText.vue";
 import PriceCell from "../trade/PriceCell.vue";
 

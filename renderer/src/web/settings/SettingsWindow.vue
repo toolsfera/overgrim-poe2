@@ -41,7 +41,7 @@
                   { [$style['active']]: item.isSelected },
                 ]"
               >
-                <ExtIcon :name="item.icon" :class="$style['menu-icon']" />
+                <AppIcon :name="item.icon" :class="$style['menu-icon']" />
                 <span
                   >{{ item.name }}
                   <!-- [ext] a opção que a busca achou dentro da página -->
@@ -64,7 +64,7 @@
           <div ref="pageBody" :class="$style.page">
             <!-- [ext] título e uma frase em toda página; `key` do conteúdo: desfazer remonta a página -->
             <header v-if="configClone" :class="$style['page-head']">
-              <ExtIcon :name="pageInfo?.icon ?? 'layers'" />
+              <AppIcon :name="pageInfo?.icon ?? 'layers'" />
               <div>
                 <h1>{{ pageTitle }}</h1>
                 <p v-if="pageInfo">
@@ -159,7 +159,7 @@ import SettingsLeveling from "../leveling/settings-leveling.vue";
 import SettingsLibrary from "../library/settings-library.vue";
 // [ext] página de configurações do addon e nome no título
 import { APP_NAME, UPSTREAM_NAME } from "@ipc/ext/brand";
-import { ExtIcon } from "@/ext/ui/components";
+import { AppIcon } from "@/ext/ui/components";
 import type { IconName } from "@/ext/ui/icons/icons";
 import SettingsAi from "@/ext/ui/settings/SettingsAi.vue";
 import SettingsLayout from "@/ext/ui/settings/SettingsLayout.vue";
@@ -211,7 +211,7 @@ export default defineComponent({
       };
     },
   } satisfies WidgetSpec,
-  components: { AppTitleBar, ExtIcon, UnsavedDialog, WelcomeScreen },
+  components: { AppTitleBar, AppIcon, UnsavedDialog, WelcomeScreen },
   props: {
     config: {
       type: Object as PropType<Widget>,

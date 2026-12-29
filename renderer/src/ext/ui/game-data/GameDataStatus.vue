@@ -16,7 +16,7 @@
         </dd>
       </div>
     </dl>
-    <ExtButton
+    <AppButton
       icon="refresh"
       :loading="gameDataBusy"
       :label="t('game_data.search')"
@@ -32,7 +32,7 @@ export default { name: "ExtGameDataStatus" };
 
 <script setup lang="ts">
 import { computed, onMounted } from "vue";
-import { ExtButton } from "../components";
+import { AppButton } from "../components";
 import { useExtI18n } from "../i18n";
 import {
   gameData,

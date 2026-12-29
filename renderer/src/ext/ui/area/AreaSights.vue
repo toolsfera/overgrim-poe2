@@ -18,7 +18,7 @@
       :aria-label="t('area_card.guide', [act])"
       @click="openAct"
     >
-      <ExtIcon name="globe" />
+      <AppIcon name="globe" />
     </button>
     <div v-if="deaths || $slots.actions" class="ext-sights__end">
       <span
@@ -33,7 +33,7 @@
 </template>
 
 <script setup lang="ts">
-import ExtIcon from "../components/ExtIcon.vue";
+import AppIcon from "../components/ui/AppIcon.vue";
 import { computed, shallowRef, watchEffect } from "vue";
 import { loadCampaign } from "../../adapters/ext-data/load-crafting-data";
 import { findArea, type CampaignData } from "../../core/reference/areas";

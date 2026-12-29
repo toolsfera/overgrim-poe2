@@ -2,7 +2,7 @@
   <section v-if="options.length" class="ext-template">
     <label class="ext-template__pick">
       <b>{{ t("quality.template.title") }}</b>
-      <ExtSelect
+      <AppSelect
         :model-value="templateId || null"
         :options="options"
         :placeholder="t('quality.template.none')"
@@ -18,7 +18,7 @@ export default { name: "ExtBuildTemplatePicker" };
 </script>
 
 <script setup lang="ts">
-import { ExtSelect } from "../components";
+import { AppSelect } from "../components";
 import { useModGuide } from "../build-checker/mod-guide";
 import { useExtI18n } from "../i18n";
 

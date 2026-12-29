@@ -13,7 +13,7 @@
           loading="lazy"
           @error="broken.add(cell.image)"
         />
-        <ExtIcon v-else name="star" />
+        <AppIcon v-else name="star" />
       </span>
       <div>
         <strong>{{ cell.title }}</strong>
@@ -26,7 +26,7 @@
 </template>
 
 <script lang="ts">
-export interface ExtCell {
+export interface AppCard {
   key: string | number;
   title: string;
   /** O nome em inglês, ou de onde vem. */
@@ -40,13 +40,13 @@ export interface ExtCell {
 
 <script setup lang="ts">
 import { reactive } from "vue";
-import ExtIcon from "./ExtIcon.vue";
+import AppIcon from "../ui/AppIcon.vue";
 
 /**
  * Coisas do mesmo tipo lado a lado: cada uma na sua caixa, com figura, nome e o que faz. Sem a caixa,
  * nomes em colunas viram texto solto e ninguém sabe onde um termina.
  */
-defineProps<{ cells: readonly ExtCell[]; round?: boolean }>();
+defineProps<{ cells: readonly AppCard[]; round?: boolean }>();
 const broken = reactive(new Set<string>());
 </script>
 

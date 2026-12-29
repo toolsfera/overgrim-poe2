@@ -210,7 +210,7 @@
         >
           <template v-if="button.act === 'corner'">
             <img v-if="widgetArt" :src="widgetArt" alt="" />
-            <ExtIcon :name="offGame ? 'eye-off' : 'eye'" />
+            <AppIcon :name="offGame ? 'eye-off' : 'eye'" />
           </template>
         </button>
       </Teleport>
@@ -273,7 +273,7 @@ import { watch } from "vue"; // [ext]
 import { Host } from "@/web/background/IPC"; // [ext]
 import { registry } from "./widget-registry"; // [ext]
 import AppErrorBoundary from "@/ext/ui/components/feedback/AppErrorBoundary.vue"; // [ext]
-import ExtIcon from "@/ext/ui/components/ExtIcon.vue"; // [ext]
+import AppIcon from "@/ext/ui/components/ui/AppIcon.vue"; // [ext]
 import { useGameButtons } from "@/ext/ui/hud/game-button"; // [ext]
 import {
   minimizedSignature,
@@ -331,7 +331,7 @@ function useRemovable(remove: () => void) {
 }
 
 export default defineComponent({
-  components: { AppErrorBoundary, ExtIcon },
+  components: { AppErrorBoundary, AppIcon },
   props: {
     config: {
       type: Object as PropType<Widget & { anchor: Anchor }>,

@@ -1,6 +1,6 @@
 <template>
   <div v-if="sync" class="ext-sync" role="status">
-    <ExtIcon name="warning" class="ext-sync__icon" />
+    <AppIcon name="warning" class="ext-sync__icon" />
     <p>
       {{
         sync.kind === "outdated"
@@ -8,7 +8,7 @@
           : t("quality.sync.new_piece", [sync.slotLabel])
       }}
     </p>
-    <ExtButton
+    <AppButton
       v-if="sync.kind === 'new_piece'"
       small
       icon="refresh"
@@ -19,7 +19,7 @@
 </template>
 
 <script setup lang="ts">
-import { ExtButton, ExtIcon } from "../components";
+import { AppButton, AppIcon } from "../components";
 import { useExtI18n } from "../i18n";
 import type { BuildSync } from "./use-item-comparison";
 

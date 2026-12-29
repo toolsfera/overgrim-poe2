@@ -14,7 +14,7 @@ describe("inspetor de desenvolvimento", () => {
       selector: "nav.ext-tabs",
       inside: "section.ext-panel",
       text: "Resumo",
-      file: "ui/components/ExtTabs.vue",
+      file: "ui/components/AppTabs.vue",
       everyone: "",
     };
     const json = changesAsJson(
@@ -35,7 +35,7 @@ describe("inspetor de desenvolvimento", () => {
       tela: "1920x1080",
       elementos: [
         {
-          arquivo: "ui/components/ExtTabs.vue",
+          arquivo: "ui/components/AppTabs.vue",
           vale: "só este elemento",
           elemento: "nav.ext-tabs",
           dentroDe: "section.ext-panel",
@@ -46,7 +46,7 @@ describe("inspetor de desenvolvimento", () => {
           },
         },
         {
-          arquivo: "ui/components/ExtTabs.vue",
+          arquivo: "ui/components/AppTabs.vue",
           vale: "todos os .ext-tab",
           mudancas: { color: { antes: "red", depois: "blue" } },
         },

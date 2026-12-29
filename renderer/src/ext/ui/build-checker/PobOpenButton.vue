@@ -1,5 +1,5 @@
 <template>
-  <ExtButton
+  <AppButton
     v-if="pobStatus?.exe"
     :small="small"
     :variant="secondary ? 'ghost' : 'default'"
@@ -13,7 +13,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
-import { ExtButton } from "../components";
+import { AppButton } from "../components";
 import { useExtI18n } from "../i18n";
 import { showToast } from "../toast/toast-store";
 import { pobStatus, refreshPobStatus, togglePobApp } from "./pob-app-store";

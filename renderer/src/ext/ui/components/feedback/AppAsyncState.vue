@@ -1,13 +1,13 @@
 <template>
   <div v-if="status === 'error'" class="ext-async">
-    <ExtNote tone="bad" :text="failure" />
-    <ExtButton
+    <AppCallout tone="bad" :text="failure" />
+    <AppButton
       icon="refresh"
       :label="t('error_boundary.retry')"
       @click="emit('retry')"
     />
   </div>
-  <ExtLoader v-else-if="slow" :label="label" />
+  <AppLoader v-else-if="slow" :label="label" />
   <slot v-else-if="status === 'empty'" name="empty" />
 </template>
 
@@ -16,9 +16,9 @@ import { computed } from "vue";
 import type { AsyncStatus } from "../../composables/use-async-state";
 import { useSlowFlag } from "../../composables/use-slow-flag";
 import { useExtI18n } from "../../i18n";
-import ExtButton from "../ExtButton.vue";
-import ExtLoader from "../ExtLoader.vue";
-import ExtNote from "../ExtNote.vue";
+import AppButton from "../ui/AppButton.vue";
+import AppLoader from "./AppLoader.vue";
+import AppCallout from "./AppCallout.vue";
 
 /**
  * A espera, a falha e o vazio de um `useAsyncState`. Resposta rápida não mostra nada, para a tela não

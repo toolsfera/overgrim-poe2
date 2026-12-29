@@ -1,13 +1,13 @@
 <template>
   <ToolPanel :title="t('league_mechanics.title')" banner="endgame-castles">
     <template #notice><GameDataStale /></template>
-    <ExtNote
+    <AppCallout
       v-if="error"
       tone="bad"
       :text="t('reference.load_error', [error])"
     />
     <template v-else-if="data && mechanic">
-      <ExtPickSheet ref="layout">
+      <AppMasterDetail ref="layout">
         <template #list>
           <div v-for="group in groups" :key="group.id" class="ext-pick-group">
             <h3>{{ t(`league_mechanics.${group.id}`) }}</h3>
@@ -16,7 +16,7 @@
               role="listbox"
               :aria-label="t(`league_mechanics.${group.id}`)"
             >
-              <ExtPickRow
+              <AppSelectableRow
                 v-for="row in group.rows"
                 :key="row.id"
                 :image="endgameArt(row.id)"
@@ -28,22 +28,22 @@
           </div>
         </template>
         <div>
-          <ExtSheetHead
+          <AppDetailHeader
             :image="endgameArt(mechanic.id)"
             :title="name(mechanic.name)"
           >
             <template v-if="mechanic.boss && openWidget" #actions>
-              <ExtButton
+              <AppButton
                 icon="boss"
                 :label="t('league_mechanics.boss')"
                 @click="openBoss(mechanic.boss)"
               />
             </template>
-          </ExtSheetHead>
+          </AppDetailHeader>
           <p class="ext-part" data-tone="goal">{{ say(mechanic.what) }}</p>
           <ul v-if="mechanic.care.length" class="ext-part" data-tone="care">
             <li v-for="(care, i) in mechanic.care" :key="i">
-              <ExtIcon name="warning" /><RichText :text="care" />
+              <AppIcon name="warning" /><RichText :text="care" />
             </li>
           </ul>
           <div class="ext-parts">
@@ -101,10 +101,10 @@
             </div>
           </div>
         </div>
-      </ExtPickSheet>
-      <ExtNote :text="t('endgame.reviewed', [data.patch])" />
+      </AppMasterDetail>
+      <AppCallout :text="t('endgame.reviewed', [data.patch])" />
     </template>
-    <ExtNote v-else :text="t('reference.loading')" />
+    <AppCallout v-else :text="t('reference.loading')" />
   </ToolPanel>
 </template>
 
@@ -113,12 +113,12 @@ import { computed, useTemplateRef } from "vue";
 import { itemIcon } from "../../adapters/ee2-data/crafting-text";
 import { loadMechanics } from "../../adapters/ext-data/load-crafting-data";
 import {
-  ExtButton,
-  ExtIcon,
-  ExtNote,
-  ExtPickRow,
-  ExtPickSheet,
-  ExtSheetHead,
+  AppButton,
+  AppIcon,
+  AppCallout,
+  AppSelectableRow,
+  AppMasterDetail,
+  AppDetailHeader,
 } from "../components";
 import { useOpenWidget } from "../composables/use-open-widget";
 import { useExtI18n } from "../i18n";

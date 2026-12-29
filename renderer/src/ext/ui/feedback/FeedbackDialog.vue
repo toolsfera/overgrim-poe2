@@ -1,5 +1,5 @@
 <template>
-  <ExtModal
+  <AppModal
     width="50rem"
     art="game-search"
     :title="t(code ? 'feedback.sent' : 'feedback.title')"
@@ -7,10 +7,10 @@
     @close="emit('close')"
   >
     <div v-if="code" class="ext-feedback__done" role="status">
-      <ExtIcon name="check" />
+      <AppIcon name="check" />
       <p>{{ t("feedback.sent_code") }}</p>
       <strong>{{ code }}</strong>
-      <ExtButton
+      <AppButton
         :icon="copied ? 'check' : 'copy'"
         :label="t(copied ? 'support.copied' : 'support.copy')"
         @click="copyCode"
@@ -37,19 +37,19 @@
           :aria-pressed="draft.kind === kind"
           @click="draft.kind = kind"
         >
-          <ExtIcon :name="ICONS[kind]" />
+          <AppIcon :name="ICONS[kind]" />
           <b>{{ t(`feedback.kinds.${kind}`) }}</b>
           <span>{{ t(`feedback.kinds_hint.${kind}`) }}</span>
         </button>
       </div>
-      <ExtNote
+      <AppCallout
         v-if="newVersion && draft.kind === 'bug'"
         callout
         tone="warn"
         :text="t('feedback.outdated', [newVersion])"
       />
 
-      <ExtBand
+      <AppTopicBand
         :title="t(`feedback.message.${draft.kind}`)"
         :note="t(`feedback.message_hint.${draft.kind}`)"
       >
@@ -64,14 +64,18 @@
           @input="tooShort = false"
         />
         <div class="ext-feedback__under">
-          <ExtNote v-if="tooShort" tone="bad" :text="t('feedback.too_short')" />
+          <AppCallout
+            v-if="tooShort"
+            tone="bad"
+            :text="t('feedback.too_short')"
+          />
           <small
             >{{ draft.message.length }} / {{ FEEDBACK_LIMITS.message }}</small
           >
         </div>
-      </ExtBand>
+      </AppTopicBand>
 
-      <ExtBand
+      <AppTopicBand
         v-if="draft.kind === 'bug'"
         :title="t('feedback.item')"
         :note="t('feedback.item_hint')"
@@ -84,13 +88,13 @@
           :placeholder="t('feedback.item_paste')"
           :aria-label="t('feedback.item')"
         />
-      </ExtBand>
+      </AppTopicBand>
 
-      <ExtBand
+      <AppTopicBand
         :title="t('feedback.contact')"
         :note="t('feedback.contact_hint')"
       >
-        <ExtInput
+        <AppInput
           v-model.trim="draft.contact"
           :maxlength="FEEDBACK_LIMITS.contact"
           inputmode="email"
@@ -99,43 +103,43 @@
           :aria-invalid="badContact || undefined"
           @input="badContact = false"
         />
-        <ExtNote
+        <AppCallout
           v-if="badContact"
           tone="bad"
           :text="t('feedback.bad_contact')"
         />
-        <ExtCheckbox
+        <AppCheckbox
           v-if="draft.kind === 'praise'"
           v-model="draft.canPublish"
           :label="t('feedback.can_publish')"
         />
-      </ExtBand>
+      </AppTopicBand>
 
-      <ExtBand :title="t('feedback.along')" :note="t('feedback.promise')">
-        <ExtCheckbox
+      <AppTopicBand :title="t('feedback.along')" :note="t('feedback.promise')">
+        <AppCheckbox
           v-model="withLog"
           :disabled="!preview?.log"
           :label="
             t(preview && !preview.log ? 'feedback.no_log' : 'feedback.with_log')
           "
         />
-        <ExtFold :label="t('feedback.see_all')">
+        <AppCollapsible :label="t('feedback.see_all')">
           <pre class="ext-feedback__code">{{ everything }}</pre>
-        </ExtFold>
-      </ExtBand>
+        </AppCollapsible>
+      </AppTopicBand>
     </form>
 
     <template #footer>
       <template v-if="code">
-        <ExtButton :label="t('feedback.another')" @click="code = ''" />
-        <ExtButton
+        <AppButton :label="t('feedback.another')" @click="code = ''" />
+        <AppButton
           variant="cta"
           :label="t('toast.close')"
           @click="emit('close')"
         />
       </template>
       <template v-else>
-        <ExtNote
+        <AppCallout
           v-if="problem"
           class="ext-feedback__problem"
           tone="bad"
@@ -149,7 +153,7 @@
           rel="noopener"
           >{{ t("feedback.github") }}</a
         >
-        <ExtButton
+        <AppButton
           type="submit"
           form="ext-feedback-form"
           variant="cta"
@@ -159,7 +163,7 @@
         />
       </template>
     </template>
-  </ExtModal>
+  </AppModal>
 </template>
 
 <script setup lang="ts">
@@ -183,14 +187,14 @@ import {
   saveDraft,
 } from "../../adapters/storage/feedback-draft";
 import {
-  ExtBand,
-  ExtButton,
-  ExtCheckbox,
-  ExtFold,
-  ExtIcon,
-  ExtInput,
-  ExtModal,
-  ExtNote,
+  AppTopicBand,
+  AppButton,
+  AppCheckbox,
+  AppCollapsible,
+  AppIcon,
+  AppInput,
+  AppModal,
+  AppCallout,
 } from "../components";
 import { activeDockId } from "../dock/dock-store";
 import { useExtI18n } from "../i18n";

@@ -8,7 +8,7 @@
     <slot>
       <AreaSights :editable="editable">
         <template v-if="editable" #actions>
-          <ExtButton
+          <AppButton
             variant="ghost"
             small
             icon-only
@@ -71,7 +71,7 @@
 </template>
 
 <script setup lang="ts">
-import ExtButton from "../components/ExtButton.vue";
+import AppButton from "../components/ui/AppButton.vue";
 import { computed } from "vue";
 import { xpRuler } from "../../core/reference/xp-range";
 import GameLevel from "./GameLevel.vue";

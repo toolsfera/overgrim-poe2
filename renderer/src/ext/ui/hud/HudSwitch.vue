@@ -8,7 +8,7 @@
       bottom: `${edgePadding() + (movingHud && decisorHeight ? decisorHeight + 8 : 0)}px`,
     }"
   >
-    <ExtSlot
+    <AppItemSlot
       button
       class="ext-hud__button"
       :image="skinIconUrl(activeSkinId, 'hud-switch')"
@@ -16,7 +16,7 @@
       :label="t(onlyFixed ? 'hud.back' : 'hud.only_fixed')"
       @click="onlyFixed = !onlyFixed"
     />
-    <ExtSlot
+    <AppItemSlot
       button
       class="ext-hud__button"
       :image="skinIconUrl(activeSkinId, 'hud-move')"
@@ -26,8 +26,8 @@
     />
     <div v-if="movingHud" class="ext-hud__bar" role="status">
       <span>{{ t("hud.move_how") }}</span>
-      <ExtButton icon="undo" :label="t('hud.move_undo')" @click="undo" />
-      <ExtButton
+      <AppButton icon="undo" :label="t('hud.move_undo')" @click="undo" />
+      <AppButton
         icon="check"
         variant="primary"
         :label="t('hud.move_done')"
@@ -38,7 +38,7 @@
     <div v-else-if="onlyFixed" class="ext-hud__bar" role="status">
       <strong class="ext-hud__badge">{{ t("hud.mode_ingame") }}</strong>
       <span>{{ anyFixed ? t("hud.mode_ingame_hint") : t("hud.empty") }}</span>
-      <ExtButton
+      <AppButton
         small
         variant="primary"
         :label="t('hud.back')"
@@ -70,7 +70,7 @@ import {
   getAddonSettings,
 } from "../../adapters/ee2-config/addon-settings";
 import { skinIconUrl } from "../../core/skins/skins";
-import { ExtButton, ExtSlot } from "../components";
+import { AppButton, AppItemSlot } from "../components";
 import { useDialog } from "../composables/use-dialog";
 import { useLeaveOverlay } from "../composables/use-leave-overlay";
 import { overlayOpenedByHotkey } from "../dock/dock-store";

@@ -4,20 +4,20 @@
     class="ext-followed"
     role="status"
   >
-    <ExtIcon name="check" />
+    <AppIcon name="check" />
     <div>
       <strong>{{
         t(`build_checker.following.${guide.kind}`, { name: guide.name })
       }}</strong>
       <p>{{ t(`build_checker.following.${guide.kind}_text`) }}</p>
     </div>
-    <ExtButton
+    <AppButton
       v-if="guide.kind === 'template'"
       small
       :label="t('build_checker.following.stop')"
       @click="stop"
     />
-    <ExtButton
+    <AppButton
       small
       variant="ghost"
       icon="close"
@@ -36,7 +36,7 @@ export default { name: "ExtFollowedGuide" };
 import { computed } from "vue";
 import { saveConfig } from "../../adapters/ee2/config";
 import { useToolStorage } from "../../adapters/host/tool-storage";
-import { ExtButton, ExtIcon } from "../components";
+import { AppButton, AppIcon } from "../components";
 import { useExtI18n } from "../i18n";
 import { useModGuide } from "./mod-guide";
 

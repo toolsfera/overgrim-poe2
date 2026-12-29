@@ -1,25 +1,25 @@
 <template>
-  <ExtWell
+  <AppInsetGroup
     class="ext-extras"
     :class="{ 'ext-extras--vertical': vertical }"
     :title="showLabel ? t('widget_menu.shortcuts') : ''"
   >
     <div class="ext-extras__slots">
-      <ExtSlot
+      <AppItemSlot
         button
         icon="windows"
         data-tour="organize"
         :label="t('widget_menu.organize')"
         @click="organizeWindows"
       />
-      <ExtSlot
+      <AppItemSlot
         button
         icon="question"
         data-tour="help"
         :label="t('tour.open')"
         @click="startTour"
       />
-      <ExtSlot
+      <AppItemSlot
         v-if="FEEDBACK_ON"
         button
         icon="chat"
@@ -28,7 +28,7 @@
         :label="t('feedback.open')"
         @click="talking = true"
       />
-      <ExtSlot
+      <AppItemSlot
         v-if="COFFEE_URL || PIX_CODE"
         button
         icon="mug"
@@ -39,12 +39,12 @@
     </div>
     <FeedbackDialog v-if="talking" @close="talking = false" />
     <SupportDialog v-if="supporting" @close="supporting = false" />
-  </ExtWell>
+  </AppInsetGroup>
 </template>
 
 <script setup lang="ts">
 import { ref } from "vue";
-import { ExtSlot, ExtWell } from "../components";
+import { AppItemSlot, AppInsetGroup } from "../components";
 import { useLeaveOverlay } from "../composables/use-leave-overlay";
 import FeedbackDialog from "../feedback/FeedbackDialog.vue";
 import { FEEDBACK_ON } from "../feedback/feedback-open";

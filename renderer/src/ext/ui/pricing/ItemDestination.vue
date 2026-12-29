@@ -6,7 +6,7 @@
       {{ summary }}
     </p>
     <p v-if="destination.lost.length" class="ext-dest__warn">
-      <ExtIcon name="warning" />
+      <AppIcon name="warning" />
       {{
         t(
           "destination.lost",
@@ -23,7 +23,7 @@ export default { name: "ExtItemDestination" };
 </script>
 
 <script setup lang="ts">
-import ExtIcon from "../components/ExtIcon.vue";
+import AppIcon from "../components/ui/AppIcon.vue";
 import { computed } from "vue";
 import type { Destination } from "../../core/pricing/item-destination";
 import { useExtI18n } from "../i18n";

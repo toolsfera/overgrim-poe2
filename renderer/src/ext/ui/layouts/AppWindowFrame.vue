@@ -232,7 +232,7 @@ let next = 0;
  * ornamentos do meio só aparecem no lado que encosta na borda do monitor.
  */
 export default defineComponent({
-  name: "ExtFrame",
+  name: "AppWindowFrame",
   props: {
     /** Janelinhas flutuantes: o brasão e as laterais ficam maiores que o conteúdo. */
     cornersOnly: { type: Boolean, default: false },

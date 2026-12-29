@@ -2,8 +2,8 @@
   <div v-if="visible.length" class="ext-build-tips">
     <ul :class="{ 'ext-build-tips__rows--three': visible.length >= 3 }">
       <li v-for="note in visible" :key="note">
-        <ExtIcon name="tip" aria-hidden="true" />
-        <ExtNote :text="note" />
+        <AppIcon name="tip" aria-hidden="true" />
+        <AppCallout :text="note" />
       </li>
     </ul>
   </div>
@@ -11,7 +11,7 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { ExtIcon, ExtNote } from "../components";
+import { AppIcon, AppCallout } from "../components";
 
 const props = defineProps<{ notes: readonly string[] }>();
 const visible = computed(() => props.notes.filter(Boolean));

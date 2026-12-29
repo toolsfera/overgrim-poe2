@@ -1,11 +1,11 @@
 <template>
   <section v-if="!logOn" class="ext-logoff">
-    <ExtIcon name="info" />
+    <AppIcon name="info" />
     <p>
       <strong>{{ t("missing.log") }}</strong>
       {{ t(`missing.log_gain.${gain}`) }}
     </p>
-    <ExtButton
+    <AppButton
       :label="t('missing.log_on')"
       @click="
         turnLogOn();
@@ -20,7 +20,7 @@ export default { name: "ExtLogOff" };
 </script>
 
 <script setup lang="ts">
-import { ExtButton, ExtIcon } from "../components";
+import { AppButton, AppIcon } from "../components";
 import { useExtI18n } from "../i18n";
 import { logOn, turnLogOn } from "./game-log";
 import type { missingPt } from "./missing-messages";

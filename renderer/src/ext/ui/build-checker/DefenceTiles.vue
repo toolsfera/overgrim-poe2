@@ -1,6 +1,6 @@
 <template>
   <ul v-if="rows.length" class="ext-stats ext-defences">
-    <ExtStat
+    <AppStat
       v-for="row in shown"
       :key="row.id"
       :tone="row.state"
@@ -9,7 +9,7 @@
       :of="row.target"
       :ratio="row.target ? row.ratio : undefined"
       :hint="row.hint"
-      >{{ row.value }}</ExtStat
+      >{{ row.value }}</AppStat
     >
   </ul>
 </template>
@@ -23,7 +23,7 @@ import type { IconName } from "../icons/icons";
 import { computed } from "vue";
 import type { DefenceRow } from "../../core/build-checker/gear-report";
 import { formatNumber, useExtI18n } from "../i18n";
-import { ExtStat } from "../components";
+import { AppStat } from "../components";
 
 /** As defesas do personagem com o alvo do nível. Só o que está abaixo dele tem cor. */
 const props = defineProps<{

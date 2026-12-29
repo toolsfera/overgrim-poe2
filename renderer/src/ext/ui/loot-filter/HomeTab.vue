@@ -7,7 +7,7 @@
       role="alert"
     >
       <p>
-        <ExtIcon name="warning" /><span>{{
+        <AppIcon name="warning" /><span>{{
           t("loot_filter.save_error", [saveState.code])
         }}</span>
       </p>
@@ -19,7 +19,7 @@
       role="alert"
     >
       <p class="lf-warn">
-        <ExtIcon name="armour" class="lf-icon" />{{
+        <AppIcon name="armour" class="lf-icon" />{{
           t("loot_filter.blocked_title")
         }}
       </p>
@@ -30,21 +30,21 @@
         :title="t('loot_filter.open_folder')"
         @click="openFolder"
       >
-        <ExtIcon name="folder" class="lf-icon" /><span>{{
+        <AppIcon name="folder" class="lf-icon" /><span>{{
           blocked.folder
         }}</span>
       </button>
       <p v-if="folderError" class="lf-warn">{{ folderError }}</p>
       <div class="lf-paste-head">
         <span class="lf-muted"
-          ><ExtIcon name="note" class="lf-icon" />{{
+          ><AppIcon name="note" class="lf-icon" />{{
             t("loot_filter.paste_file", [name, lineCount])
           }}</span
         >
-        <ExtButton @click="copy"
-          ><ExtIcon name="copy" class="lf-icon" />{{
+        <AppButton @click="copy"
+          ><AppIcon name="copy" class="lf-icon" />{{
             t("loot_filter.copy_all")
-          }}</ExtButton
+          }}</AppButton
         >
       </div>
       <textarea
@@ -56,7 +56,7 @@
         :aria-label="t('loot_filter.paste_file', [name, lineCount])"
         @focus="($event.target as HTMLTextAreaElement).select()"
       />
-      <ExtFold class="lf-allow" :label="t('loot_filter.blocked_allow')">
+      <AppCollapsible class="lf-allow" :label="t('loot_filter.blocked_allow')">
         <ol>
           <li>{{ t("loot_filter.blocked_step1") }}</li>
           <li>{{ t("loot_filter.blocked_step2") }}</li>
@@ -65,10 +65,10 @@
             <code class="lf-path">{{ blocked.appPath }}</code>
           </li>
         </ol>
-      </ExtFold>
+      </AppCollapsible>
     </section>
     <div class="lf-home__cols">
-      <ExtBand
+      <AppTopicBand
         :title="t('loot_filter.strictness')"
         :note="t('loot_filter.strictness_note')"
       >
@@ -99,7 +99,7 @@
           <strong>{{ t(`loot_filter.level_${overrides.strictness}`) }}.</strong>
           {{ t(`loot_filter.desc_${overrides.strictness}`) }}
         </p>
-      </ExtBand>
+      </AppTopicBand>
       <aside v-if="generated" class="ext-part lf-home__preview">
         <StrictnessPreview
           :level="overrides.strictness"
@@ -108,85 +108,85 @@
         />
       </aside>
       <div class="lf-home__rest">
-        <ExtBand
+        <AppTopicBand
           :title="t('loot_filter.look_title')"
           :note="t('loot_filter.look_note')"
         >
-          <ExtTabs
+          <AppTabs
             :model-value="overrides.style"
             :tabs="styleTabs"
             :label="t('loot_filter.style')"
             @update:model-value="onStyle"
           />
           <p v-if="sourceMeta?.fellBackToDefault" class="lf-warn" role="alert">
-            <ExtIcon name="warning" />
+            <AppIcon name="warning" />
             {{ t("loot_filter.style_fallback") }}
           </p>
           <div class="lf-options">
             <div>
-              <ExtSwitch v-model="uniformFont">{{
+              <AppSwitch v-model="uniformFont">{{
                 t("loot_filter.uniform_font")
-              }}</ExtSwitch>
+              }}</AppSwitch>
               <p class="lf-muted">{{ t("loot_filter.uniform_font_hint") }}</p>
             </div>
           </div>
-        </ExtBand>
-        <ExtBand
+        </AppTopicBand>
+        <AppTopicBand
           :title="t('loot_filter.sounds.title')"
           :note="t('loot_filter.sounds.note')"
         >
           <div>
-            <ExtSwitch v-model="customSounds">{{
+            <AppSwitch v-model="customSounds">{{
               t("loot_filter.custom_sounds")
-            }}</ExtSwitch>
+            }}</AppSwitch>
             <p class="lf-muted">{{ t("loot_filter.custom_sounds_hint") }}</p>
           </div>
           <SoundBoard v-if="customSounds" />
-        </ExtBand>
-        <ExtBand
+        </AppTopicBand>
+        <AppTopicBand
           :title="t('loot_filter.map_icons.title')"
           :note="t('loot_filter.map_icons.note')"
         >
           <div>
-            <ExtSwitch v-model="mapIcons">{{
+            <AppSwitch v-model="mapIcons">{{
               t("loot_filter.map_icons.on")
-            }}</ExtSwitch>
+            }}</AppSwitch>
             <p class="lf-muted">{{ t("loot_filter.map_icons.on_hint") }}</p>
           </div>
           <MapIconsPanel v-if="mapIcons" />
-        </ExtBand>
-        <ExtBand
+        </AppTopicBand>
+        <AppTopicBand
           :title="t('loot_filter.file')"
           :note="t('loot_filter.reload_help', [name])"
         >
           <div>
-            <ExtSwitch v-model="autoSave" :disabled="!nameOk">{{
+            <AppSwitch v-model="autoSave" :disabled="!nameOk">{{
               t("loot_filter.auto_save")
-            }}</ExtSwitch>
+            }}</AppSwitch>
             <p class="lf-muted">{{ t("loot_filter.auto_save_hint") }}</p>
           </div>
-          <ExtField :label="t('loot_filter.file_name')">
+          <AppField :label="t('loot_filter.file_name')">
             <span class="lf-name">
-              <ExtInput
+              <AppInput
                 v-model="filterName"
                 maxlength="40"
                 :aria-invalid="!nameOk"
               />
               <span class="lf-muted">.filter</span>
             </span>
-          </ExtField>
+          </AppField>
           <p v-if="!nameOk" class="lf-warn" role="alert">
             {{ t("loot_filter.file_name_rule") }}
           </p>
           <div class="lf-actions">
-            <ExtButton
+            <AppButton
               small
               icon="copy"
               :hint="t('loot_filter.copy_icon')"
               :label="t('loot_filter.copy')"
               @click="copy"
             />
-            <ExtButton
+            <AppButton
               small
               icon="undo"
               variant="danger"
@@ -204,7 +204,7 @@
               copyMsg
             }}</span>
           </div>
-          <ExtFold
+          <AppCollapsible
             v-if="orphans.length"
             :label="t('loot_filter.orphans', [orphans.length])"
           >
@@ -212,7 +212,7 @@
             <ul>
               <li v-for="key in orphans" :key="key">{{ key }}</li>
             </ul>
-          </ExtFold>
+          </AppCollapsible>
 
           <p v-if="sourceMeta" class="lf-muted">
             {{ t("loot_filter.base_info", [originLabel, shaLabel]) }}
@@ -224,7 +224,7 @@
               >{{ t("loot_filter.credit") }}</a
             >
           </p>
-        </ExtBand>
+        </AppTopicBand>
       </div>
     </div>
   </div>
@@ -262,14 +262,14 @@ import {
   mapIcons,
 } from "./loot-filter-store";
 import {
-  ExtBand,
-  ExtButton,
-  ExtField,
-  ExtFold,
-  ExtIcon,
-  ExtInput,
-  ExtSwitch,
-  ExtTabs,
+  AppTopicBand,
+  AppButton,
+  AppField,
+  AppCollapsible,
+  AppIcon,
+  AppInput,
+  AppSwitch,
+  AppTabs,
 } from "../components";
 
 const { t } = useExtI18n();

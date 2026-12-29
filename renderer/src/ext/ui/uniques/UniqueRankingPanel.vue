@@ -1,7 +1,7 @@
 <template>
-  <ExtWidgetLayout class="ext-theme ext-ur">
+  <AppWidgetLayout class="ext-theme ext-ur">
     <template #header>
-      <ExtBanner
+      <AppWindowBanner
         art="unique-ranking"
         :title="t('uniques.name')"
         :intro="t('uniques.intro')"
@@ -10,7 +10,7 @@
 
     <template v-if="ranking && snapshot" #toolbar>
       <div class="ext-filters">
-        <ExtTabs v-model="view" nav :tabs="viewTabs" />
+        <AppTabs v-model="view" nav :tabs="viewTabs" />
         <GuideSearch
           v-model="query"
           guide="ranking"
@@ -18,7 +18,7 @@
         />
       </div>
       <div class="ext-filters">
-        <ExtTabs
+        <AppTabs
           :model-value="category"
           :tabs="categoryTabs"
           @update:model-value="$emit('update:category', $event)"
@@ -59,7 +59,7 @@
         {{ t("uniques.view_hint.build") }}
       </p>
 
-      <ExtCatalog v-if="rows.length" v-model:open="open">
+      <AppCatalogLayout v-if="rows.length" v-model:open="open">
         <table class="ext-table ext-ur__table">
           <thead>
             <tr>
@@ -69,7 +69,7 @@
                 :class="{ 'ext-table__num': col.numeric }"
                 :aria-sort="ariaSort(col.key)"
               >
-                <ExtSortHeader
+                <AppSortHeader
                   :sort="sort"
                   :k="col.key"
                   :label="t(col.label)"
@@ -98,18 +98,18 @@
                       >{{ row.base }}</span
                     >
                   </span>
-                  <ExtBadge
+                  <AppBadge
                     v-if="row.fit.worn"
                     tone="good"
                     :label="t('uniques.badge.worn')"
                   />
-                  <ExtBadge
+                  <AppBadge
                     v-else-if="row.fit.guideFrom !== undefined"
                     tone="gold"
                     icon="star"
                     :label="t('uniques.badge.guide')"
                   />
-                  <ExtBadge
+                  <AppBadge
                     v-else-if="row.fit.fits"
                     icon="person"
                     :label="t('uniques.badge.fits', [row.fit.matches.length])"
@@ -120,7 +120,7 @@
                 {{ row.trend }}
               </td>
               <td class="ext-table__num">
-                <ExtIcon
+                <AppIcon
                   name="warning"
                   v-if="row.thin"
                   class="ext-ur__thin"
@@ -139,7 +139,7 @@
             </tr>
           </tbody>
         </table>
-        <ExtButton
+        <AppButton
           v-if="filtered.length > limit"
           class="ext-ur__more"
           :label="t('uniques.show_more', [filtered.length - limit])"
@@ -148,16 +148,16 @@
         <template v-if="current" #sheet>
           <UniqueDetail :key="current.name" :row="current" />
         </template>
-      </ExtCatalog>
+      </AppCatalogLayout>
       <NeedsBuild v-else-if="noBuild" gain="uniques" />
-      <ExtEmptyState
+      <AppEmptyState
         v-else
         scene="uniques"
         :headline="t('empty_state.uniques_headline')"
         :title="t('uniques.empty')"
         :description="t('empty_state.search_description')"
       >
-        <ExtButton
+        <AppButton
           v-if="query.trim()"
           small
           variant="ghost"
@@ -165,19 +165,19 @@
           :label="t('empty_state.clear_search')"
           @click="query = ''"
         />
-      </ExtEmptyState>
+      </AppEmptyState>
 
       <p class="ext-ur__muted">{{ sourceText }}</p>
-      <ExtFold
+      <AppCollapsible
         v-if="unpriced.length"
         class="ext-ur__unpriced"
         :label="t('uniques.unpriced', unpriced.length)"
       >
         <p class="ext-ur__muted">{{ t("uniques.unpriced_hint") }}</p>
         <p class="ext-ur__unpriced-list">{{ unpriced.join(", ") }}</p>
-      </ExtFold>
+      </AppCollapsible>
     </template>
-  </ExtWidgetLayout>
+  </AppWidgetLayout>
 </template>
 
 <script lang="ts">
@@ -213,16 +213,16 @@ import { loadUniqueMods } from "../../adapters/ext-data/load-crafting-data";
 import { tierModText } from "../../adapters/ee2-data/crafting-text";
 import NeedsBuild from "../missing/NeedsBuild.vue";
 import {
-  ExtBadge,
-  ExtBanner,
-  ExtButton,
-  ExtCatalog,
-  ExtEmptyState,
-  ExtFold,
-  ExtIcon,
-  ExtSortHeader,
-  ExtTabs,
-  ExtWidgetLayout,
+  AppBadge,
+  AppWindowBanner,
+  AppButton,
+  AppCatalogLayout,
+  AppEmptyState,
+  AppCollapsible,
+  AppIcon,
+  AppSortHeader,
+  AppTabs,
+  AppWidgetLayout,
 } from "../components";
 import { useCatalog } from "../composables/use-catalog";
 import { useSort } from "../composables/sort";
@@ -278,16 +278,16 @@ export default defineComponent({
   name: "ExtUniqueRankingPanel",
   components: {
     NeedsBuild,
-    ExtWidgetLayout,
-    ExtFold,
-    ExtIcon,
-    ExtBadge,
-    ExtBanner,
-    ExtButton,
-    ExtCatalog,
-    ExtEmptyState,
-    ExtSortHeader,
-    ExtTabs,
+    AppWidgetLayout,
+    AppCollapsible,
+    AppIcon,
+    AppBadge,
+    AppWindowBanner,
+    AppButton,
+    AppCatalogLayout,
+    AppEmptyState,
+    AppSortHeader,
+    AppTabs,
     GuideSearch,
     PriceCell,
     UniqueDetail,

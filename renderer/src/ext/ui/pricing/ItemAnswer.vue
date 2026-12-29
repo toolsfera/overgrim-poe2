@@ -1,7 +1,7 @@
 <template>
   <div class="ext-theme ext-answer" :data-tone="tone" :data-quiet="quiet">
     <h3 class="ext-answer__head">
-      <ExtIcon :name="ICON[tone]" />
+      <AppIcon :name="ICON[tone]" />
       <span>{{ headline }}</span>
       <span
         v-if="explainBody"
@@ -12,7 +12,7 @@
         :title="explainBody"
         :aria-label="explainTitle"
       >
-        <ExtIcon name="info" />
+        <AppIcon name="info" />
       </span>
     </h3>
     <ul v-if="pills.length" class="ext-answer__pills">
@@ -34,7 +34,7 @@
 
 <script setup lang="ts">
 import type { IconName } from "../icons/icons";
-import ExtIcon from "../components/ExtIcon.vue";
+import AppIcon from "../components/ui/AppIcon.vue";
 import type { AnswerTone } from "../../core/crafting/item-answer";
 
 /** A resposta do Ctrl+E de relance: a frase, três selos e os avisos. */

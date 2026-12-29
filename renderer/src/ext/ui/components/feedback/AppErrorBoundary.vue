@@ -4,16 +4,16 @@
     class="ext-theme ext-boundary"
     :class="{ 'ext-boundary--framed': framed }"
   >
-    <ExtNote callout tone="bad" :title="t('error_boundary.title')">
+    <AppCallout callout tone="bad" :title="t('error_boundary.title')">
       {{ t("error_boundary.text") }}
-    </ExtNote>
+    </AppCallout>
     <div class="ext-boundary__actions">
-      <ExtButton
+      <AppButton
         icon="refresh"
         :label="t('error_boundary.retry')"
         @click="retry"
       />
-      <ExtButton
+      <AppButton
         v-if="FEEDBACK_ON"
         variant="ghost"
         :label="t('error_boundary.report')"
@@ -31,8 +31,8 @@ import { useErrorBoundary } from "../../composables/use-error-boundary";
 import { FEEDBACK_ON } from "../../feedback/feedback-open";
 import FeedbackDialog from "../../feedback/FeedbackDialog.vue";
 import { useExtI18n } from "../../i18n";
-import ExtButton from "../ExtButton.vue";
-import ExtNote from "../ExtNote.vue";
+import AppButton from "../ui/AppButton.vue";
+import AppCallout from "./AppCallout.vue";
 
 /** Um erro ao desenhar uma janela fica nela: as outras e o painel continuam. */
 const props = defineProps<{

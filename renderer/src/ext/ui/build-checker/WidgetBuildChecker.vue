@@ -1,9 +1,9 @@
 <template>
   <Widget :config="config" move-handles="corners">
-    <ExtFrame>
-      <ExtWidgetLayout class="ext-theme ext-bc">
+    <AppWindowFrame>
+      <AppWidgetLayout class="ext-theme ext-bc">
         <template #header>
-          <ExtBanner art="build-checker" :title="t('build_checker.name')">
+          <AppWindowBanner art="build-checker" :title="t('build_checker.name')">
             <!-- Com a build escolhida, o cabeçalho diz qual é; o formulário só abre para trocar. -->
             <p v-if="analysis" class="ext-bc__who">
               <strong>{{ t("build_checker.summary", who) }}</strong>
@@ -19,7 +19,7 @@
                 :no-open="!analysis || editing"
                 @refresh="refreshLists"
               />
-              <ExtButton
+              <AppButton
                 v-if="analysis"
                 icon="tune"
                 :aria-expanded="editing"
@@ -29,10 +29,10 @@
                 @click="editing = !editing"
               />
             </template>
-          </ExtBanner>
+          </AppWindowBanner>
         </template>
 
-        <ExtLoader v-if="reading" :label="t('build_checker.loading')" />
+        <AppLoader v-if="reading" :label="t('build_checker.loading')" />
         <p v-else-if="logOn && !liveChar && !analysis" class="ext-bc__live">
           {{
             liveError
@@ -65,30 +65,30 @@
           <template v-if="pastedXml || pastedPlan" #pasted>
             <p class="ext-bc__pasted">
               <span>{{ t("build_checker.pasted_active") }}</span>
-              <ExtButton
+              <AppButton
                 @click="clearPasted"
                 :label="t('build_checker.remove')"
               />
             </p>
           </template>
           <template #extras>
-            <ExtWell :title="t('build_checker.worn.title')">
+            <AppInsetGroup :title="t('build_checker.worn.title')">
               <p>{{ t("build_checker.worn.how") }}</p>
-              <ExtHotkeyLink
+              <AppHotkeyLink
                 :hotkey="wornHotkey"
                 widget-type="ext-build-checker"
               />
-            </ExtWell>
-            <ExtWell :title="t('build_checker.link.title')">
+            </AppInsetGroup>
+            <AppInsetGroup :title="t('build_checker.link.title')">
               <p>{{ t("build_checker.link.text") }}</p>
               <div class="ext-bc__actions">
-                <ExtButton
+                <AppButton
                   v-if="buildUrl"
                   :href="buildUrl"
                   class="ext-bc__link"
                   :label="t('build_checker.link.open')"
                 />
-                <ExtButton
+                <AppButton
                   :aria-expanded="editingLink"
                   @click="toggleBuildLink"
                   :label="
@@ -106,23 +106,23 @@
                 novalidate
                 @submit.prevent="saveBuildLink"
               >
-                <ExtField
+                <AppField
                   :label="t('build_checker.link.label')"
                   class="ext-bc__guide-field"
                 >
-                  <ExtInput
+                  <AppInput
                     v-model.trim="linkDraft"
                     type="url"
                     :aria-invalid="linkError || undefined"
                     @input="linkError = false"
                   />
-                </ExtField>
+                </AppField>
                 <div class="ext-bc__actions">
-                  <ExtButton
+                  <AppButton
                     type="submit"
                     :label="t('build_checker.link.save')"
                   />
-                  <ExtButton
+                  <AppButton
                     v-if="buildUrl"
                     @click="removeBuildLink"
                     :label="t('build_checker.remove')"
@@ -132,15 +132,15 @@
                   {{ t("build_checker.link.invalid") }}
                 </p>
               </form>
-            </ExtWell>
-            <ExtWell
+            </AppInsetGroup>
+            <AppInsetGroup
               v-if="config.pobFile"
               :title="t('build_checker.trash.title')"
             >
               <p>
                 {{ t("build_checker.trash.text", { file: config.pobFile }) }}
               </p>
-              <ExtButton
+              <AppButton
                 v-if="trashAsk !== config.pobFile"
                 :disabled="busy"
                 icon="trash"
@@ -153,17 +153,17 @@
                   t("build_checker.trash.confirm", { file: trashAsk })
                 }}</span>
                 <span class="ext-bc__actions">
-                  <ExtButton
+                  <AppButton
                     @click="trashPob"
                     :label="t('build_checker.trash.confirm_button')"
                   />
-                  <ExtButton
+                  <AppButton
                     @click="trashAsk = null"
                     :label="t('build_checker.trash.cancel')"
                   />
                 </span>
               </p>
-            </ExtWell>
+            </AppInsetGroup>
           </template>
         </BuildStart>
 
@@ -184,14 +184,14 @@
             :level="analysis.character.level"
             :aria-label="t('build_checker.defence.title')"
           />
-          <ExtNote
+          <AppCallout
             v-if="mismatchText"
             callout
             tone="warn"
             role="status"
             :text="mismatchText"
           />
-          <ExtWell
+          <AppInsetGroup
             v-if="analysis.worn.length + analysis.swaps.length > 0"
             :title="t('build_checker.worn.title')"
           >
@@ -202,7 +202,7 @@
                     t(`build_checker.slot.${w.item.slot}`)
                   }}</span>
                   <span>{{ w.label }}</span>
-                  <ExtButton
+                  <AppButton
                     icon-only
                     small
                     variant="ghost"
@@ -216,7 +216,7 @@
                     t("build_checker.gems.swapped_name")
                   }}</span>
                   <span>{{ swapText(swap) }}</span>
-                  <ExtButton
+                  <AppButton
                     icon-only
                     small
                     variant="ghost"
@@ -227,7 +227,7 @@
                 </li>
               </ul>
             </div>
-          </ExtWell>
+          </AppInsetGroup>
         </div>
         <h3 v-if="analysis" class="ext-bc__title">
           {{ t("build_checker.improvements") }}
@@ -244,7 +244,7 @@
 
         <template v-if="analysis" #footer>
           <div class="ext-bc__tools">
-            <ExtButton
+            <AppButton
               v-if="openWidget"
               icon="craft"
               @click="openWidget('ext-upgrade')"
@@ -253,8 +253,8 @@
             <ContextualAi topic="build" :context="aiContext" />
           </div>
         </template>
-      </ExtWidgetLayout>
-    </ExtFrame>
+      </AppWidgetLayout>
+    </AppWindowFrame>
   </Widget>
 </template>
 
@@ -333,17 +333,17 @@ import { offerUndo } from "../toast/toast-store";
 import { GEM_STEPS_TYPE } from "./use-pinned-gems";
 import { activeDockId, isWidgetDocked } from "../dock/dock-store";
 import {
-  ExtBanner,
-  ExtButton,
-  ExtField,
-  ExtFrame,
-  ExtHotkeyLink,
-  ExtInput,
-  ExtLoader,
-  ExtNote,
-  ExtSelect,
-  ExtWell,
-  ExtWidgetLayout,
+  AppWindowBanner,
+  AppButton,
+  AppField,
+  AppWindowFrame,
+  AppHotkeyLink,
+  AppInput,
+  AppLoader,
+  AppCallout,
+  AppSelect,
+  AppInsetGroup,
+  AppWidgetLayout,
 } from "../components";
 
 /**
@@ -365,17 +365,17 @@ export default defineComponent({
     BuildStart,
     ContextualAi,
     DefenceTiles,
-    ExtBanner,
-    ExtButton,
-    ExtField,
-    ExtFrame,
-    ExtHotkeyLink,
-    ExtInput,
-    ExtLoader,
-    ExtNote,
-    ExtSelect,
-    ExtWell,
-    ExtWidgetLayout,
+    AppWindowBanner,
+    AppButton,
+    AppField,
+    AppWindowFrame,
+    AppHotkeyLink,
+    AppInput,
+    AppLoader,
+    AppCallout,
+    AppSelect,
+    AppInsetGroup,
+    AppWidgetLayout,
     FollowedGuide,
     PobActions,
     Widget,

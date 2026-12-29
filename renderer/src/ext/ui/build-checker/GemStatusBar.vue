@@ -8,7 +8,7 @@
       >{{ attr.label }} <b>{{ attr.value }}</b></span
     >
     <span v-if="low" class="ext-gemstatus__low">
-      <ExtIcon name="warning" />
+      <AppIcon name="warning" />
       {{ t("build_checker.gems.low_badge", low, { named: { level } }) }}
     </span>
   </div>
@@ -24,7 +24,7 @@ import {
   ATTRS,
   type SupportCapacity,
 } from "../../core/build-checker/gem-overlay";
-import { ExtIcon } from "../components";
+import { AppIcon } from "../components";
 import { useExtI18n } from "../i18n";
 
 /** Quantos reforços cada atributo ainda aguenta e quantas gemas estão atrasadas de nível. */

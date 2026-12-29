@@ -74,7 +74,7 @@
                   :aria-pressed="styling === entry.baseType"
                   @click="toggleStyling(entry.baseType)"
                 >
-                  <ExtIcon name="palette" />
+                  <AppIcon name="palette" />
                 </button>
                 <button
                   type="button"
@@ -87,7 +87,7 @@
                   "
                   @click="remove(entry.baseType)"
                 >
-                  <ExtIcon name="close" />
+                  <AppIcon name="close" />
                 </button>
               </div>
             </div>
@@ -107,7 +107,7 @@
 
 <script setup lang="ts">
 import { offerUndo } from "../toast/toast-store";
-import ExtIcon from "../components/ExtIcon.vue";
+import AppIcon from "../components/ui/AppIcon.vue";
 import { computed, ref } from "vue";
 import { itemIcon } from "../../adapters/ee2-data/crafting-text";
 import { gemIcon } from "../../adapters/ee2-data/gem-text";

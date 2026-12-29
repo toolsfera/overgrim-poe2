@@ -6,7 +6,7 @@
         <p>{{ t("game_search.tester.hint") }}</p>
         <label class="ext-st__field">
           <span>{{ t("game_search.tester.search") }}</span>
-          <ExtInput
+          <AppInput
             :model-value="search"
             class="ext-st__mono"
             @input="onSearch"
@@ -42,7 +42,7 @@
             <tbody>
               <tr v-for="(term, i) in result.terms" :key="i">
                 <td>
-                  <ExtIcon
+                  <AppIcon
                     class="ext-st__mark"
                     :data-ok="term.ok"
                     :name="term.ok ? 'check' : 'close'"
@@ -76,12 +76,12 @@
 import { computed, defineComponent, ref } from "vue";
 import { testSearch, type TestedTerm } from "../../core/search/tester";
 import { useExtI18n } from "../i18n";
-import { ExtIcon, ExtInput } from "../components";
+import { AppIcon, AppInput } from "../components";
 
 /** Confere uma busca contra o texto de um item colado (Ctrl+C no jogo). */
 export default defineComponent({
   name: "ExtSearchTester",
-  components: { ExtIcon, ExtInput },
+  components: { AppIcon, AppInput },
   props: {
     search: { type: String, required: true },
   },

@@ -1,5 +1,5 @@
 <template>
-  <ExtBand
+  <AppTopicBand
     :title="t('map_session.how')"
     :note="t('map_session.how_note', [STEPS.length])"
   >
@@ -12,7 +12,7 @@
         </div>
       </li>
     </ol>
-  </ExtBand>
+  </AppTopicBand>
 </template>
 
 <script lang="ts">
@@ -20,7 +20,7 @@ export default { name: "ExtSessionIntro" };
 </script>
 
 <script setup lang="ts">
-import { ExtBand } from "../components";
+import { AppTopicBand } from "../components";
 import { useExtI18n } from "../i18n";
 
 /** Sem nenhuma sessão ainda: o que ela faz, em vez de uma aba vazia. */

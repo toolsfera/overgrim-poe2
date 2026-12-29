@@ -4,23 +4,28 @@
     :class="{ 'ext-craftlog--embedded': embedded }"
   >
     <ColumnTitle v-if="embedded" id="craft">
-      <ExtTabs
+      <AppTabs
         v-if="steps.length > 1"
         :model-value="pinned === null ? view : null"
         :tabs="viewTabs"
         @update:model-value="showView"
       />
     </ColumnTitle>
-    <ExtBanner v-else compact art="upgrade" :title="t('craft_log.name')" />
+    <AppWindowBanner
+      v-else
+      compact
+      art="upgrade"
+      :title="t('craft_log.name')"
+    />
 
     <div class="ext-craftlog__body">
-      <ExtNote
+      <AppCallout
         v-if="simpleCopy"
         tone="warn"
         :text="t('craft_log.simple_copy')"
       />
 
-      <ExtEmptyState
+      <AppEmptyState
         v-if="!open"
         scene="craft"
         compact
@@ -32,7 +37,7 @@
             {{ t(`craft_log.how.${n}`, { key: hotkey }) }}
           </li>
         </ol>
-        <ExtButton
+        <AppButton
           v-if="!embedded && hasSettings"
           small
           variant="primary"
@@ -40,18 +45,18 @@
           :label="t('empty_state.craft_log_set_hotkey')"
           @click="openSettings"
         />
-      </ExtEmptyState>
+      </AppEmptyState>
 
       <template v-else>
         <div v-if="!embedded" class="ext-craftlog__item">
-          <ExtSlot size="2.5rem" :image="itemIcon(now.base)" />
-          <ExtSelect
+          <AppItemSlot size="2.5rem" :image="itemIcon(now.base)" />
+          <AppSelect
             v-model="openCraftId"
             class="ext-craftlog__pick"
             :aria-label="t('craft_log.item')"
             :options="itemOptions"
           />
-          <ExtButton
+          <AppButton
             icon-only
             variant="ghost"
             icon="trash"
@@ -69,9 +74,9 @@
           <div class="ext-craftlog__changes">
             <template v-if="open.steps.length < 2">
               <div v-if="now.corrupted" class="ext-craftlog__head">
-                <ExtBadge tone="bad" :label="t('craft_log.corrupted')" />
+                <AppBadge tone="bad" :label="t('craft_log.corrupted')" />
               </div>
-              <ExtNote
+              <AppCallout
                 :text="
                   now.corrupted
                     ? t('craft_log.locked_corrupted')
@@ -82,7 +87,7 @@
               />
             </template>
             <template v-else>
-              <ExtTabs
+              <AppTabs
                 v-if="!embedded"
                 :model-value="pinned === null ? view : null"
                 :tabs="viewTabs"
@@ -90,22 +95,22 @@
               />
 
               <div class="ext-craftlog__head">
-                <ExtBadge
+                <AppBadge
                   v-if="actionName"
                   tone="gold"
                   :label="actionName"
                   :hint="t('craft_log.probably')"
                 />
-                <ExtBadge
+                <AppBadge
                   v-if="diff.rarity"
                   :label="`${t(`craft_log.rarity.${diff.rarity.before}`)} → ${t(`craft_log.rarity.${diff.rarity.after}`)}`"
                 />
-                <ExtBadge
+                <AppBadge
                   v-if="diff.corrupted"
                   tone="bad"
                   :label="t('craft_log.corrupted')"
                 />
-                <ExtBadge
+                <AppBadge
                   v-if="verdict"
                   :tone="
                     verdict === 'better'
@@ -133,13 +138,13 @@
                   >
                     <td>
                       <span v-if="row.before" class="ext-line">
-                        <ExtIcon name="minus" v-if="row.kind === 'removed'" />
+                        <AppIcon name="minus" v-if="row.kind === 'removed'" />
                         {{ row.before }}
                       </span>
                     </td>
                     <td>
                       <span v-if="row.after" class="ext-line">
-                        <ExtIcon
+                        <AppIcon
                           :data-dir="
                             row.kind !== 'added' &&
                             ((row.delta ?? 0) < 0 ? 'down' : 'up')
@@ -154,7 +159,7 @@
                         />
                         {{ row.after }}
                       </span>
-                      <ExtBadge
+                      <AppBadge
                         v-if="row.reason"
                         :tone="row.kind === 'removed' ? 'bad' : 'good'"
                         :label="row.reason"
@@ -163,7 +168,7 @@
                   </tr>
                 </tbody>
               </table>
-              <ExtNote
+              <AppCallout
                 v-else
                 :text="
                   diff.corrupted
@@ -171,7 +176,7 @@
                     : t('craft_log.no_changes')
                 "
               />
-              <ExtFold
+              <AppCollapsible
                 v-if="kept.length"
                 class="ext-craftlog__kept"
                 :label="
@@ -181,8 +186,8 @@
                 <ul>
                   <li v-for="label in kept" :key="label">{{ label }}</li>
                 </ul>
-              </ExtFold>
-              <ExtNote v-if="!fitBuild" :text="t('craft_log.no_build')" />
+              </AppCollapsible>
+              <AppCallout v-if="!fitBuild" :text="t('craft_log.no_build')" />
 
               <ol
                 class="ext-craftlog__steps"
@@ -227,16 +232,16 @@ import {
 } from "../../core/crafting/item-diff";
 import { useFitBuild } from "../build-checker/use-fit-build";
 import {
-  ExtBadge,
-  ExtBanner,
-  ExtButton,
-  ExtEmptyState,
-  ExtFold,
-  ExtIcon,
-  ExtNote,
-  ExtSelect,
-  ExtSlot,
-  ExtTabs,
+  AppBadge,
+  AppWindowBanner,
+  AppButton,
+  AppEmptyState,
+  AppCollapsible,
+  AppIcon,
+  AppCallout,
+  AppSelect,
+  AppItemSlot,
+  AppTabs,
 } from "../components";
 import { formatNumber, intlLocale, useExtI18n } from "../i18n";
 import { OPTION_ITEM, useWorkshopSteps } from "../upgrade/workshop-steps";

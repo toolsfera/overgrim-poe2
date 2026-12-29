@@ -1,7 +1,7 @@
 <template>
   <section class="ext-potential" :data-level="potential.level">
     <h4 class="ext-potential__title">
-      <ExtIcon name="craft" />
+      <AppIcon name="craft" />
       {{ t(`quality.potential.level.${potential.level}`) }}
       <span class="ext-potential__open">{{
         t("quality.potential.open", { n: potential.open }, potential.open)
@@ -24,7 +24,7 @@
 </template>
 
 <script setup lang="ts">
-import ExtIcon from "../components/ExtIcon.vue";
+import AppIcon from "../components/ui/AppIcon.vue";
 import { computed } from "vue";
 import type { ItemPotential } from "../../core/crafting/potential";
 import { useExtI18n } from "../i18n";

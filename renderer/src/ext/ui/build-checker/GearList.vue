@@ -11,7 +11,7 @@
         :data-urgent="urgent.has(piece.row.slot) || undefined"
         @click="emit('pick', piece.row.slot)"
       >
-        <ExtSlot size="3rem" :image="piece.icon" icon="armour" />
+        <AppItemSlot size="3rem" :image="piece.icon" icon="armour" />
         <span class="ext-gear__names">
           <small>{{ piece.slotName }}</small>
           <span :data-unique="piece.unique || undefined">{{ piece.name }}</span>
@@ -39,7 +39,7 @@ export default { name: "ExtGearList" };
 
 <script setup lang="ts">
 import type { EquipmentSlot } from "../../core/build-checker/types";
-import { ExtSlot } from "../components";
+import { AppItemSlot } from "../components";
 import { useExtI18n } from "../i18n";
 import type { GearPiece } from "./GearDetail.vue";
 

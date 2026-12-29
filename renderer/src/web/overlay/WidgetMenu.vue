@@ -8,7 +8,7 @@
     v-slot="{ isEditing }"
   >
     <!-- [ext] Menu no visual do addon: widgets por categoria e catálogo para adicionar. -->
-    <ExtFrame>
+    <AppWindowFrame>
       <div
         class="ext-theme ext-menu"
         :class="{
@@ -22,7 +22,7 @@
             :compact="v3Topbar && layoutSpec.tier === 'notebook'"
           />
           <div ref="groupList" class="ext-menu__groups">
-            <ExtWell
+            <AppInsetGroup
               v-for="group in widgetGroups"
               :key="group.category"
               :title="
@@ -43,7 +43,7 @@
                   @mouseleave="confirmId = null"
                 >
                   <!-- [ext] Arte do addon quando o tipo tem ícone pintado. -->
-                  <ExtSlot
+                  <AppItemSlot
                     button
                     :class="{
                       'ext-menu__btn--text': !widget.image && !widget.icon,
@@ -64,7 +64,7 @@
                       aria-hidden="true"
                     />
                     <span v-if="widget.title">{{ widget.title }}</span>
-                  </ExtSlot>
+                  </AppItemSlot>
                   <!-- Remover: o primeiro clique arma, o segundo remove; sair do ícone desarma. -->
                   <button
                     v-if="widget.removable"
@@ -84,7 +84,7 @@
                   </button>
                 </div>
                 <!-- [ext] Escolher o que fica na tela durante o jogo. -->
-                <ExtSlot
+                <AppItemSlot
                   v-if="group.category === 'pinned'"
                   button
                   :icon="pinning ? 'close' : 'pushpin'"
@@ -94,10 +94,10 @@
                   @click="pinning = !pinning"
                 />
               </div>
-            </ExtWell>
+            </AppInsetGroup>
           </div>
           <div class="ext-menu__tools">
-            <ExtSlot
+            <AppItemSlot
               button
               class="ext-menu__tool"
               :icon="adding ? 'close' : 'plus'"
@@ -110,7 +110,7 @@
               data-tour="add"
               @click="toggleCatalog(false)"
             />
-            <ExtSlot
+            <AppItemSlot
               button
               class="ext-menu__tool ext-menu__tool--search"
               icon="search"
@@ -120,7 +120,7 @@
             />
           </div>
           <div v-if="v3Topbar" class="ext-menu__v3-end">
-            <ExtButton
+            <AppButton
               v-if="showStepChip"
               small
               :variant="stepChipOpen ? 'primary' : 'default'"
@@ -131,7 +131,7 @@
               :vertical="false"
               :show-label="layoutSpec.showMenuLabels"
             />
-            <ExtSlot
+            <AppItemSlot
               button
               :image="settingsArt"
               icon="settings"
@@ -144,7 +144,7 @@
         </div>
         <!-- [ext] O campo de colar item do EE2 saiu: o preço abre pelo atalho. -->
       </div>
-    </ExtFrame>
+    </AppWindowFrame>
     <!-- [ext] O que o menu abre fica por cima das janelas: crescendo, ele empurraria todas. -->
     <div
       v-if="adding || pinning || isEditing"
@@ -224,7 +224,7 @@ import { widgetCategory } from "@/ext/ui/dock/widget-categories"; // [ext]
 import PinnedPicker from "@/ext/ui/hud/PinnedPicker.vue"; // [ext]
 import { isPinKind, isPinned, pinWidget } from "@/ext/ui/hud/pinned-widgets"; // [ext]
 import WidgetCatalog from "@/ext/ui/dock/WidgetCatalog.vue"; // [ext]
-import { ExtButton, ExtFrame, ExtSlot, ExtWell } from "@/ext/ui/components"; // [ext]
+import { AppButton, AppWindowFrame, AppItemSlot, AppInsetGroup } from "@/ext/ui/components"; // [ext]
 
 /** [ext] Folga entre o que abre e a borda da tela. */
 const POP_GAP_PX = 16;
@@ -258,10 +258,10 @@ export default defineComponent({
     UiToggle,
     WidgetCatalog,
     PinnedPicker,
-    ExtButton,
-    ExtFrame,
-    ExtSlot,
-    ExtWell,
+    AppButton,
+    AppWindowFrame,
+    AppItemSlot,
+    AppInsetGroup,
   },
   props: {
     config: {

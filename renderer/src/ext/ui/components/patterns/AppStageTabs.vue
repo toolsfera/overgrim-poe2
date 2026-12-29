@@ -13,7 +13,7 @@
     >
       <strong>
         {{ stage.label }}
-        <ExtIcon v-if="stage.icon" :name="stage.icon" />
+        <AppIcon v-if="stage.icon" :name="stage.icon" />
       </strong>
       <small v-if="stage.note">{{ stage.note }}</small>
       <span
@@ -28,7 +28,7 @@
 </template>
 
 <script lang="ts">
-import type { IconName } from "../icons/icons";
+import type { IconName } from "../../icons/icons";
 
 export interface Stage {
   value: number;
@@ -45,7 +45,7 @@ export interface Stage {
 </script>
 
 <script setup lang="ts">
-import ExtIcon from "./ExtIcon.vue";
+import AppIcon from "../ui/AppIcon.vue";
 
 /** As etapas de um caminho numa fileira só, como capítulos: os atos da campanha e os da história. */
 defineProps<{

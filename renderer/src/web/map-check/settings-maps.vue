@@ -1,27 +1,27 @@
 <template>
   <div class="ext-theme ext-settings ext-settings--fill">
-    <ExtSection
+    <AppSection
       :title="t('ext.settings.page.map_mods')"
       :intro="t('ext.settings.page.map_mods_intro')"
     >
       <div class="ext-settings__options">
-        <ExtInput
+        <AppInput
           v-model="search"
           type="search"
           :placeholder="t('Search') + '...'"
         />
-        <ExtSwitch v-model="showNewStats"
+        <AppSwitch v-model="showNewStats"
           >{{ t(":new_mods_icon")
           }}<unsaved-dot :obj="widget.maps" k="showNewStats"
-        /></ExtSwitch>
+        /></AppSwitch>
       </div>
       <!-- [ext] o que já foi marcado, por decisão -->
-      <ExtTabs
+      <AppTabs
         v-model="only"
         :tabs="filters"
         :label="t('ext.map_mods.filter')"
       />
-      <ExtFold
+      <AppCollapsible
         v-if="outdatedEntries.length"
         :label="t('ext.maps_outdated.title', [outdatedEntries.length])"
         class="mb-2"
@@ -30,7 +30,7 @@
           {{ t("ext.maps_outdated.hint") }}
         </p>
         <div v-if="outdatedUndo" class="mb-2">
-          <ExtButton
+          <AppButton
             small
             variant="ghost"
             icon="undo"
@@ -45,14 +45,14 @@
             class="flex flex-wrap items-center gap-2 p-1 text-sm"
           >
             <span class="min-w-0 flex-1">{{ item.entry.matcher }}</span>
-            <ExtButton
+            <AppButton
               v-if="item.replacement"
               small
               icon="swap"
               :label="t('ext.maps_outdated.migrate')"
               @click="migrateOutdated(item.entry, item.replacement)"
             />
-            <ExtButton
+            <AppButton
               small
               variant="ghost"
               icon="trash"
@@ -61,7 +61,7 @@
             />
           </li>
         </ul>
-      </ExtFold>
+      </AppCollapsible>
       <!-- [ext] tabela: uma coluna por decisão, com o nome dela no alto -->
       <div class="ext-mapmods">
         <div class="ext-mapmods__head">
@@ -85,7 +85,7 @@
           />
         </VirtualScroll>
       </div>
-    </ExtSection>
+    </AppSection>
   </div>
 </template>
 
@@ -145,12 +145,12 @@ import { configProp, findWidget, configModelValue } from "../settings/utils";
 import type { ItemCheckWidget } from "../item-check/widget.js";
 
 import {
-  ExtButton,
-  ExtFold,
-  ExtInput,
-  ExtSection,
-  ExtSwitch,
-  ExtTabs,
+  AppButton,
+  AppCollapsible,
+  AppInput,
+  AppSection,
+  AppSwitch,
+  AppTabs,
 } from "@/ext/ui/components"; // [ext]
 import { MAP_DECISIONS } from "@/ext/ui/settings/map-decisions"; // [ext]
 import VirtualScroll from "@/web/ui/VirtualScroll.vue";

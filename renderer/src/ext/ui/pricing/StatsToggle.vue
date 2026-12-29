@@ -8,9 +8,9 @@
     :title="t('stats_filter.hint')"
     @click="emit('toggle')"
   >
-    <ExtIcon name="tune" />
+    <AppIcon name="tune" />
     <span>{{ label }}</span>
-    <ExtIcon name="chevron-down" class="ext-chevron" />
+    <AppIcon name="chevron-down" class="ext-chevron" />
   </button>
 </template>
 
@@ -19,7 +19,7 @@ export default { name: "ExtStatsToggle" };
 </script>
 
 <script setup lang="ts">
-import ExtIcon from "../components/ExtIcon.vue";
+import AppIcon from "../components/ui/AppIcon.vue";
 import { computed } from "vue";
 import { useExtI18n } from "../i18n";
 

@@ -8,20 +8,20 @@
       :aria-label="t('advisor.hint')"
       @click="toggle"
     >
-      <ExtIcon name="chat" />
+      <AppIcon name="chat" />
     </button>
 
     <section v-if="open" class="ext-advisor__panel" role="dialog">
       <h3>{{ t("advisor.title") }}</h3>
       <form @submit.prevent="ask(question)">
-        <ExtInput
+        <AppInput
           ref="field"
           v-model="question"
           :maxlength="AI_QUESTION_LIMIT"
           :placeholder="t('advisor.placeholder')"
           :aria-label="t('advisor.title')"
         />
-        <ExtButton
+        <AppButton
           type="submit"
           icon="send"
           icon-only
@@ -56,12 +56,12 @@
           class="ext-advisor__pick"
           @click="pick.openable && go(pick.id)"
         >
-          <ExtSlot size="2.25rem" :image="pick.image" :icon="pick.icon" />
+          <AppItemSlot size="2.25rem" :image="pick.image" :icon="pick.icon" />
           <span>
             <strong>{{ pick.name }}</strong>
             <span class="ext-advisor__muted">{{ pick.why }}</span>
           </span>
-          <ExtIcon name="arrow-right" v-if="pick.openable" />
+          <AppIcon name="arrow-right" v-if="pick.openable" />
           <kbd v-else>{{ priceKey }}</kbd>
         </component>
         <p v-if="note" class="ext-advisor__muted ext-advisor__note">
@@ -89,7 +89,7 @@ import {
   type WindowEntry,
 } from "../../core/ai/window-advice";
 import { WINDOW_TOPICS } from "../../core/ai/window-topics";
-import { ExtButton, ExtIcon, ExtInput, ExtSlot } from "../components";
+import { AppButton, AppIcon, AppInput, AppItemSlot } from "../components";
 import { useDialog } from "../composables/use-dialog";
 import { useLeaveOverlay } from "../composables/use-leave-overlay";
 import { useOpenWidget } from "../composables/use-open-widget";
@@ -115,7 +115,7 @@ useDialog(
   () => (open.value = false),
 );
 const root = ref<HTMLElement | null>(null);
-const field = ref<InstanceType<typeof ExtInput> | null>(null);
+const field = ref<InstanceType<typeof AppInput> | null>(null);
 const question = ref("");
 const busy = ref(false);
 const result = ref<WindowAdvice | null>(null);

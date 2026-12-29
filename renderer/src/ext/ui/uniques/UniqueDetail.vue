@@ -1,6 +1,6 @@
 <template>
   <article class="ext-ud">
-    <ExtSheetHead
+    <AppDetailHeader
       unique
       :image="row.icon"
       :title="row.label"
@@ -13,14 +13,14 @@
       <template #actions>
         <BuyButton :item="row.name" kind="unique" :label="t('uniques.buy')" />
       </template>
-    </ExtSheetHead>
+    </AppDetailHeader>
     <section class="ext-part ext-ud__numbers">
-      <ExtFigures :figures="figures">
+      <AppKeyFigures :figures="figures">
         <template #default="{ figure }">
           <PriceTag v-if="figure.value === 'price'" :divines="row.divine" />
           <template v-else>{{ figure.value }}</template>
         </template>
-      </ExtFigures>
+      </AppKeyFigures>
       <p v-if="row.thin" class="ext-ud__muted">{{ t("uniques.thin") }}</p>
     </section>
 
@@ -35,15 +35,15 @@
     >
       <h4>{{ t("uniques.in_build") }}</h4>
       <p v-if="row.fit.worn" class="ext-line">
-        <ExtIcon name="check" />
+        <AppIcon name="check" />
         {{ t("uniques.fit.worn") }}
       </p>
       <p v-else-if="row.fit.guideFrom !== undefined" class="ext-line">
-        <ExtIcon name="star" />
+        <AppIcon name="star" />
         {{ t("uniques.fit.guide", [row.fit.guideFrom]) }}
       </p>
       <p v-if="row.fit.matches.length" class="ext-line">
-        <ExtIcon name="person" />
+        <AppIcon name="person" />
         {{ t("uniques.fit.matches", { list: matches }) }}
       </p>
     </section>
@@ -113,7 +113,7 @@ export default { name: "ExtUniqueDetail" };
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { ExtFigures, ExtIcon, ExtSheetHead } from "../components";
+import { AppKeyFigures, AppIcon, AppDetailHeader } from "../components";
 import { useExtI18n } from "../i18n";
 import { plainPriority, usePriorityLabel } from "../pricing/priority-label";
 import PriceTag from "../pricing/PriceTag.vue";

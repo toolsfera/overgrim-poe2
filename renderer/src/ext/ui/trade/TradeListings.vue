@@ -10,7 +10,7 @@
           {{ t("trade_dialog.found", { shown: rows.length, total }) }}
         </template>
       </span>
-      <ExtButton
+      <AppButton
         small
         variant="ghost"
         icon="refresh"
@@ -18,7 +18,7 @@
         :label="t('next_upgrade.again')"
         @click="search"
       />
-      <ExtButton
+      <AppButton
         v-if="tradeUrl"
         small
         :href="tradeUrl"
@@ -30,12 +30,12 @@
     <p v-if="!league" class="ext-listings__muted">
       {{ t("upgrade.no_league") }}
     </p>
-    <ExtLoader
+    <AppLoader
       v-else-if="loading && !rows"
       class="ext-listings__wait"
       :label="t('trade_dialog.searching')"
     />
-    <ExtNote
+    <AppCallout
       v-if="error"
       tone="warn"
       :text="t('next_upgrade.error', { message: error })"
@@ -62,7 +62,7 @@
           <thead>
             <tr>
               <th scope="col" :aria-sort="ariaSort('price')">
-                <ExtSortHeader
+                <AppSortHeader
                   :sort="sort"
                   k="price"
                   :label="t('trade_dialog.price')"
@@ -82,7 +82,7 @@
                 class="ext-table__num ext-listings__stat"
                 :aria-sort="ariaSort(modKeys[i])"
               >
-                <ExtSortHeader
+                <AppSortHeader
                   :sort="sort"
                   :k="modKeys[i]"
                   :label="labelOf(column.label)"
@@ -147,7 +147,7 @@
                     :id="row.id"
                     :token="row.hideoutToken"
                   />
-                  <ExtButton
+                  <AppButton
                     v-else-if="row.buyUrl"
                     small
                     :href="row.buyUrl"
@@ -169,7 +169,7 @@
           </tbody>
         </table>
       </template>
-      <ExtButton
+      <AppButton
         v-if="pending.length"
         small
         class="ext-listings__more"
@@ -190,7 +190,7 @@ export default { name: "ExtTradeListings" };
 import { computed, onMounted } from "vue";
 import { ITEM_BY_REF } from "@/assets/data";
 import type { PricingResult } from "../../adapters/ee2/trade";
-import { ExtButton, ExtLoader, ExtNote, ExtSortHeader } from "../components";
+import { AppButton, AppLoader, AppCallout, AppSortHeader } from "../components";
 import { listingDivines } from "../../adapters/ee2-data/listing-value";
 import { priceByName } from "../../adapters/ee2-data/known-uniques";
 import { tradeLineBetter } from "../../adapters/ee2-data/trade-stat-ref";

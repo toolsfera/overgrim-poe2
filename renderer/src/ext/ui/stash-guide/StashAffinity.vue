@@ -1,30 +1,30 @@
 <template>
-  <ExtNow
+  <AppNextActionBanner
     :eyebrow="t('stash_guide.affinity_once')"
     :title="t('stash_guide.affinity_title')"
   >
     <p>{{ t("stash_guide.affinity_intro") }}</p>
     <template #actions>
-      <ExtButton
+      <AppButton
         :label="t('stash_guide.see_layouts')"
         @click="state.tab = 'layouts'"
       />
     </template>
-  </ExtNow>
-  <ExtBand
+  </AppNextActionBanner>
+  <AppTopicBand
     :title="t('stash_guide.affinity_how')"
     :note="t('stash_guide.affinity_how_note')"
   >
     <StepList :steps="data.affinity" />
-  </ExtBand>
-  <ExtBand
+  </AppTopicBand>
+  <AppTopicBand
     v-if="start.length"
     :title="t('stash_guide.affinity_start')"
     :note="t('stash_guide.affinity_start_note')"
   >
-    <ExtFacts :facts="start" />
-  </ExtBand>
-  <ExtBand
+    <AppKeyValueList :facts="start" />
+  </AppTopicBand>
+  <AppTopicBand
     v-if="data.affinityNotes.length"
     :title="t('stash_guide.affinity_know')"
   >
@@ -35,7 +35,7 @@
     >
       <RichText :text="note" />
     </p>
-  </ExtBand>
+  </AppTopicBand>
 </template>
 
 <script lang="ts">
@@ -45,7 +45,12 @@ export default { name: "ExtStashAffinity" };
 <script setup lang="ts">
 import { computed } from "vue";
 import type { StashData } from "../../core/reference/stash";
-import { ExtBand, ExtButton, ExtFacts, ExtNow } from "../components";
+import {
+  AppTopicBand,
+  AppButton,
+  AppKeyValueList,
+  AppNextActionBanner,
+} from "../components";
 import RichText from "../endgame/RichText.vue";
 import StepList from "../endgame/StepList.vue";
 import { useNames } from "../endgame/use-endgame-data";

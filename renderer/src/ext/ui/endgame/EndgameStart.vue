@@ -1,10 +1,10 @@
 <template>
-  <ExtStages
+  <AppStageTabs
     v-model="shown"
     :stages="stages"
     :label="t('endgame.start.stages')"
   />
-  <ExtNow
+  <AppNextActionBanner
     :image="endgameArt(stage.art)"
     :eyebrow="
       t(shown === current + 1 ? 'endgame.start.here' : 'endgame.start.stage', [
@@ -26,16 +26,16 @@
       </div>
     </template>
     <template #actions>
-      <ExtButton
+      <AppButton
         :variant="done(stage.id) ? 'default' : 'cta'"
         :icon="done(stage.id) ? 'undo' : 'check'"
         :label="t(done(stage.id) ? 'endgame.undo' : 'endgame.start.next')"
         @click="toggle"
       />
     </template>
-  </ExtNow>
+  </AppNextActionBanner>
 
-  <ExtBand
+  <AppTopicBand
     :title="t('endgame.start.maps')"
     :note="t('endgame.start.maps_hint')"
   >
@@ -61,20 +61,20 @@
         </tr>
       </tbody>
     </table>
-  </ExtBand>
+  </AppTopicBand>
 
-  <ExtBand
+  <AppTopicBand
     :title="t('endgame.start.later')"
     :note="t('endgame.start.later_hint')"
   >
     <ul class="ext-start__later">
       <li v-for="(line, i) in guide.later" :key="i">
-        <ExtIcon name="warning" /> {{ say(line) }}
+        <AppIcon name="warning" /> {{ say(line) }}
       </li>
     </ul>
-  </ExtBand>
+  </AppTopicBand>
 
-  <ExtBand
+  <AppTopicBand
     :title="t('endgame.start.tiers')"
     :note="t('endgame.start.tiers_hint')"
   >
@@ -98,9 +98,9 @@
         </tr>
       </tbody>
     </table>
-  </ExtBand>
+  </AppTopicBand>
 
-  <ExtBand
+  <AppTopicBand
     :title="t('endgame.start.risk')"
     :note="t('endgame.start.risk_hint')"
   >
@@ -124,14 +124,14 @@
         </tr>
       </tbody>
     </table>
-  </ExtBand>
+  </AppTopicBand>
 
-  <ExtBand
+  <AppTopicBand
     :title="t('endgame.start.rewards')"
     :note="t('endgame.start.rewards_hint')"
   >
     <TipRows :tips="guide.rewards" />
-  </ExtBand>
+  </AppTopicBand>
 </template>
 
 <script lang="ts">
@@ -142,7 +142,13 @@ export default { name: "ExtEndgameStart" };
 import { computed, ref } from "vue";
 import type { EndgameGuide } from "../../core/endgame/guide";
 import type { EndgameMarks } from "../../core/endgame/progress";
-import { ExtBand, ExtButton, ExtIcon, ExtNow, ExtStages } from "../components";
+import {
+  AppTopicBand,
+  AppButton,
+  AppIcon,
+  AppNextActionBanner,
+  AppStageTabs,
+} from "../components";
 import { useExtI18n } from "../i18n";
 import { setEndgameDone } from "./endgame-store";
 import RichText from "./RichText.vue";

@@ -1,6 +1,6 @@
 <template>
   <div class="ext-theme ext-view-tabs">
-    <ExtTabs
+    <AppTabs
       :model-value="modelValue"
       :tabs="[
         { value: 'price', label: t('item_views.price') },
@@ -12,7 +12,7 @@
 </template>
 
 <script setup lang="ts">
-import { ExtTabs } from "../components";
+import { AppTabs } from "../components";
 import { useExtI18n } from "../i18n";
 
 /** Preço ou item, em tela estreita demais para os dois lado a lado. */

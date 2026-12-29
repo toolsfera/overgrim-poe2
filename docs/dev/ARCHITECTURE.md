@@ -149,13 +149,13 @@ quando o `tips.ts` roda.
 
 O padrão visual e as peças que o usuário troca estão em [DESIGN.md](DESIGN.md).
 
-- **Tela nova monta com `ext/ui/components`** (`ExtButton`, `ExtInput`, `ExtSelect`, `ExtSwitch`,
-  `ExtCheckbox`, `ExtTabs`, `ExtBadge`, `ExtNote`, `ExtBanner`, `ExtWell`, `ExtSlot`, `ExtSort`). O que
-  muda entre usos é prop, não CSS. `ExtSwitch` liga uma opção na hora; `ExtCheckbox` marca itens.
+- **Tela nova monta com `ext/ui/components`** (`AppButton`, `AppInput`, `AppSelect`, `AppSwitch`,
+  `AppCheckbox`, `AppTabs`, `AppBadge`, `AppCallout`, `AppWindowBanner`, `AppInsetGroup`, `AppItemSlot`, `AppSort`). O que
+  muda entre usos é prop, não CSS. `AppSwitch` liga uma opção na hora; `AppCheckbox` marca itens.
 - **O tema carrega uma vez** (`theme/index.css`, em `App.vue`). Componente não importa `tokens.css` nem
   cria token de cor, espaço ou fonte. Os `Ui*` do EE2 usam as mesmas classes de `theme/controls.css`.
-- **Listas do mercado são ordenáveis:** `composables/sort.ts` (`useSort`) com `ExtSortHeader` em tabela ou
-  `ExtSort` em cartões. Preços em moedas diferentes comparam por `listingDivines`. Item sem valor fica
+- **Listas do mercado são ordenáveis:** `composables/sort.ts` (`useSort`) com `AppSortHeader` em tabela ou
+  `AppSort` em cartões. Preços em moedas diferentes comparam por `listingDivines`. Item sem valor fica
   no fim nas duas direções.
 - A cena `controls` da vitrine mostra todos os componentes; confira nela ao mexer no tema.
 
@@ -428,7 +428,7 @@ bônus permanentes e lista os que ficaram em áreas já passadas. O da sessão d
 (`ui/map-session/SessionOverview.vue`, `core/reference/session-overview.ts`) junta as sessões encerradas; o
 lucro fica separado por moeda e só conta as sessões com lançamento. Os nomes dos mapas vêm de
 `reference/map-names.json` (`dev/game-data/build-map-names.mjs`), pelo id do log. Número com título usa
-`ExtStat` dentro de `<ul class="ext-stats">`.
+`AppStat` dentro de `<ul class="ext-stats">`.
 
 As batalhas da liga (ids `Conquerors_…`) entram no mesmo arquivo, com ato e nível próprios. Sair vivo de
 uma delas depois de 45 s conta como provavelmente vencida.
@@ -536,11 +536,11 @@ Um clique faz uma busca; nada repete nem viaja sozinho.
 ### Janelinhas flutuantes
 
 Os widgets do EE2 `item-search`, `library` e `stash-search` guardam a própria lógica e desenham os
-painéis de `ui/floating/` (Preço rápido, Contador de craft e Buscas do baú), com `ExtFrame corners-only`.
+painéis de `ui/floating/` (Preço rápido, Contador de craft e Buscas do baú), com `AppWindowFrame corners-only`.
 
 ### Moldura, aviso e fontes
 
-- `ui/components/ExtFrame.vue` envolve o painel de cada widget do addon com enfeites em SVG
+- `ui/components/AppWindowFrame.vue` envolve o painel de cada widget do addon com enfeites em SVG
   desenhados para o projeto (sem arte do jogo). O painel guarda a própria borda e rolagem; a
   moldura ocupa 14px em cima e embaixo e 10px dos lados, e os enfeites não pegam o mouse.
 - `ui/about/AboutAddon.vue` (seção "Sobre e fontes" da página do addon) mostra o aviso de que o
@@ -668,8 +668,8 @@ Duas peças globais, ligadas em `web/App.vue`, valem para todas as telas, as do 
 - `ui/input-debounce.ts` segura o evento `input` dos campos de texto por 200 ms e o solta uma vez. Enter,
   Esc, sair do campo ou clicar solta na hora. Não crie outro debounce por tela. Enquanto espera, o campo fica
   com `composing`, que o `v-model` do Vue respeita; um campo com `:value` próprio precisa fazer como o
-  `ExtInput`, senão um redesenho apaga o que foi digitado.
-- `ui/components/ExtScrollTop.vue` acha a área rolada e mostra a setinha no canto dela.
+  `AppInput`, senão um redesenho apaga o que foi digitado.
+- `ui/components/AppScrollTop.vue` acha a área rolada e mostra a setinha no canto dela.
 
 ## Aviso de etapa e respec do guia
 
@@ -738,7 +738,7 @@ guarda parte de cada grupo, que abre com o mouse em cima. Dentro da aba a janela
 (`innerScreen`, `innerBox`) e só `give` volta às medidas da tela inteira. O que fica sobre o jogo com o
 overlay fechado (faixa de experiência) não usa o respiro.
 
-`ExtFrame` desenha os cantos em toda janela e os ornamentos do meio só no lado que encosta na borda do
+`AppWindowFrame` desenha os cantos em toda janela e os ornamentos do meio só no lado que encosta na borda do
 monitor (`core/layout/frame-edges.ts`, medido em `ui/components/use-frame-edges.ts`).
 
 ## Qual janela usar

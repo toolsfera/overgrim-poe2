@@ -237,7 +237,7 @@
           @click="statsVisibility.disabled = !statsVisibility.disabled"
         >
           <span>{{ t("filters.collapse") }}</span>
-          <ExtIcon name="chevron-down" class="ext-chevron" />
+          <AppIcon name="chevron-down" class="ext-chevron" />
         </button>
       </div>
     </div>
@@ -263,7 +263,7 @@ import { ItemFilters, StatFilter } from "./interfaces";
 import { ParsedItem, ItemRarity, ItemCategory } from "@/parser";
 import FilterBtnDropdown from "./FilterBtnDropdown.vue";
 import { ModifierType } from "@/parser/modifiers";
-import { ExtIcon } from "@/ext/ui/components"; // [ext]
+import { AppIcon } from "@/ext/ui/components"; // [ext]
 import ExtBaseModsLink from "@/ext/ui/pricing/BaseModsLink.vue"; // [ext]
 import ExtStatsToggle from "@/ext/ui/pricing/StatsToggle.vue"; // [ext]
 
@@ -277,7 +277,7 @@ export default defineComponent({
     FilterBtnDropdown,
     UnknownModifier,
     UiToggle,
-    ExtIcon, // [ext]
+    AppIcon, // [ext]
     ExtBaseModsLink, // [ext]
     ExtStatsToggle, // [ext]
   },

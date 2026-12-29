@@ -7,11 +7,11 @@
     :hideable="false"
   >
     <!-- [ext] no visual do addon; no jogo fica só o tempo -->
-    <ExtFrame corners-only>
+    <AppWindowFrame corners-only>
       <div class="ext-theme ext-timer" :data-paused="!isRunning || undefined">
         <span>{{ formatted.h }}:{{ formatted.m }}:{{ formatted.s }}</span>
         <template v-if="overlayOpen && !isMoving">
-          <ExtButton
+          <AppButton
             icon-only
             :icon="isRunning ? 'pause' : 'play'"
             :label="
@@ -23,7 +23,7 @@
             "
             @click="isRunning ? stop() : start()"
           />
-          <ExtButton
+          <AppButton
             icon-only
             variant="ghost"
             icon="undo"
@@ -33,7 +33,7 @@
         </template>
         <small v-else-if="!isRunning">{{ t("stopwatch.paused") }}</small>
       </div>
-    </ExtFrame>
+    </AppWindowFrame>
   </widget>
 </template>
 
@@ -48,7 +48,7 @@ import {
 } from "vue";
 import { useI18n } from "vue-i18n";
 import Widget from "../overlay/Widget.vue";
-import { ExtButton, ExtFrame } from "@/ext/ui/components"; // [ext]
+import { AppButton, AppWindowFrame } from "@/ext/ui/components"; // [ext]
 import { MainProcess } from "@/web/background/IPC";
 import { Duration } from "luxon";
 import {
@@ -63,7 +63,7 @@ export default defineComponent({
     instances: "multi",
     trNameKey: "stopwatch.name",
   } satisfies WidgetSpec,
-  components: { Widget, ExtButton, ExtFrame },
+  components: { Widget, AppButton, AppWindowFrame },
   props: {
     config: {
       type: Object as PropType<StopwatchWidget>,

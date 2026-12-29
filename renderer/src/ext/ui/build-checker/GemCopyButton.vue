@@ -1,5 +1,5 @@
 <template>
-  <ExtButton
+  <AppButton
     small
     :icon-only="!label"
     :variant="label ? 'primary' : 'ghost'"
@@ -23,7 +23,7 @@ export default { name: "ExtGemCopyButton" };
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { ExtButton } from "../components";
+import { AppButton } from "../components";
 import { useExtI18n } from "../i18n";
 import { copiedGem, copyGemName } from "./copy-gem";
 

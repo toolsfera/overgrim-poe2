@@ -1,8 +1,8 @@
 <template>
   <Widget :config="config" move-handles="corners">
-    <ExtFrame>
+    <AppWindowFrame>
       <GemsPanel class="ext-gems-window" />
-    </ExtFrame>
+    </AppWindowFrame>
   </Widget>
 </template>
 
@@ -10,7 +10,7 @@
 import { defineComponent, inject, type PropType } from "vue";
 import Widget from "../../adapters/ee2/WidgetFrame";
 import type { WidgetManager, WidgetSpec } from "../../adapters/ee2/overlay";
-import ExtFrame from "../components/ExtFrame.vue";
+import AppWindowFrame from "../layouts/AppWindowFrame.vue";
 import { extKey } from "../i18n";
 import GemsPanel from "./GemsPanel.vue";
 import type { EssencesWidget } from "../crafting/widget";
@@ -22,7 +22,7 @@ export default defineComponent({
     instances: "multi",
     trNameKey: extKey("reference.gems.name"),
   } satisfies WidgetSpec,
-  components: { Widget, ExtFrame, GemsPanel },
+  components: { Widget, AppWindowFrame, GemsPanel },
   props: {
     config: {
       type: Object as PropType<EssencesWidget>,

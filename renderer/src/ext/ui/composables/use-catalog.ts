@@ -1,7 +1,7 @@
 import { computed, ref, type Ref } from "vue";
 
 /**
- * A linha escolhida de um `ExtCatalog`: a primeira até alguém escolher. `rowAttrs(row)` vai no
+ * A linha escolhida de um `AppCatalogLayout`: a primeira até alguém escolher. `rowAttrs(row)` vai no
  * `<tr>`; `open` só importa na janela estreita, onde a ficha sobe ao escolher.
  */
 export function useCatalog<T>(

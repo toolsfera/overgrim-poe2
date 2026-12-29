@@ -1,6 +1,6 @@
 <template>
   <section class="ext-pins">
-    <ExtBanner
+    <AppWindowBanner
       compact
       art="lookup"
       tag="h3"
@@ -9,12 +9,12 @@
     />
     <ul>
       <li v-for="row in rows" :key="row.key">
-        <ExtSlot
+        <AppItemSlot
           size="2.5rem"
           :image="widgetImage(row.type)"
           :icon="WIDGET_TYPE_ICONS[row.type] ?? 'windows'"
         />
-        <ExtSwitch
+        <AppSwitch
           :model-value="row.on"
           :aria-label="row.name"
           @update:model-value="set(row, $event)"
@@ -23,7 +23,7 @@
             <strong>{{ row.name }}</strong>
             <span>{{ t(`pins.about.${row.type}`) }}</span>
           </span>
-        </ExtSwitch>
+        </AppSwitch>
       </li>
     </ul>
     <p>{{ t("pins.place") }}</p>
@@ -33,7 +33,7 @@
 <script setup lang="ts">
 import { computed, inject, nextTick } from "vue";
 import type { Widget, WidgetManager } from "../../adapters/ee2/overlay";
-import { ExtBanner, ExtSlot, ExtSwitch } from "../components";
+import { AppWindowBanner, AppItemSlot, AppSwitch } from "../components";
 import { WIDGET_TYPE_ICONS, widgetImage } from "../dock/widget-icons";
 import { useExtI18n } from "../i18n";
 import { isPinned, PIN_TYPES, pinWidget, unpinWidget } from "./pinned-widgets";

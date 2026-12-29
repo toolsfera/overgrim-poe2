@@ -1,7 +1,7 @@
 <template>
-  <ExtWidgetLayout class="ext-theme ext-gs">
+  <AppWidgetLayout class="ext-theme ext-gs">
     <template #header>
-      <ExtBanner
+      <AppWindowBanner
         art="game-search"
         :title="t('game_search.name')"
         :intro="t('game_search.intro')"
@@ -9,7 +9,7 @@
     </template>
 
     <template v-if="blocks" #toolbar>
-      <ExtTabs
+      <AppTabs
         v-model="tab"
         nav
         :tabs="sections"
@@ -17,10 +17,10 @@
       />
     </template>
 
-    <ExtNote v-if="error" tone="bad">
+    <AppCallout v-if="error" tone="bad">
       {{ t("game_search.load_error", [error]) }}
-    </ExtNote>
-    <ExtNote v-else-if="!blocks" :text="t('game_search.loading')" />
+    </AppCallout>
+    <AppCallout v-else-if="!blocks" :text="t('game_search.loading')" />
 
     <template v-if="blocks">
       <SavedGameSearches
@@ -38,16 +38,16 @@
       />
 
       <template v-else-if="tab === 'waystone'">
-        <ExtBand
+        <AppTopicBand
           :title="t('game_search.way_has')"
           :note="t('game_search.way_has_note')"
         >
           <div class="ext-gs__options">
             <div class="ext-gs__tier" :data-on="way.tierOn">
-              <ExtCheckbox v-model="way.tierOn" class="ext-gs__tier-check">{{
+              <AppCheckbox v-model="way.tierOn" class="ext-gs__tier-check">{{
                 t("game_search.tier")
-              }}</ExtCheckbox>
-              <ExtInput
+              }}</AppCheckbox>
+              <AppInput
                 v-model.number="way.tierMin"
                 class="ext-gs__num"
                 type="number"
@@ -57,7 +57,7 @@
                 @input="way.tierOn = true"
               />
               <span>{{ t("game_search.to") }}</span>
-              <ExtInput
+              <AppInput
                 v-model.number="way.tierMax"
                 class="ext-gs__num"
                 type="number"
@@ -77,26 +77,26 @@
               percent
             />
           </div>
-        </ExtBand>
-        <ExtBand :title="t('game_search.corrupted.label')">
-          <ExtTabs
+        </AppTopicBand>
+        <AppTopicBand :title="t('game_search.corrupted.label')">
+          <AppTabs
             v-model="way.corrupted"
             :tabs="corruptedChoices"
             :label="t('game_search.corrupted.label')"
           />
-        </ExtBand>
-        <ExtBand
+        </AppTopicBand>
+        <AppTopicBand
           v-if="dangers.length"
           :title="t('game_search.exclude', [excludedCount, dangers.length])"
           :note="t('game_search.exclude_hint')"
         >
           <div class="ext-gs__actions">
-            <ExtButton
+            <AppButton
               small
               :label="t('game_search.exclude_strong')"
               @click="excludeStrong"
             />
-            <ExtButton
+            <AppButton
               small
               :disabled="!excludedCount"
               :label="t('game_search.exclude_none')"
@@ -104,7 +104,7 @@
             />
           </div>
           <component
-            :is="group.strong ? 'div' : 'ExtFold'"
+            :is="group.strong ? 'div' : 'AppCollapsible'"
             v-for="group in dangerGroups"
             :key="String(group.strong)"
             class="ext-gs__danger-group"
@@ -122,25 +122,25 @@
           >
             <ul class="ext-gs__list">
               <li v-for="d in group.list" :key="d.statRef">
-                <ExtCheckbox
+                <AppCheckbox
                   :model-value="way.exclude.includes(d.statRef)"
                   @update:model-value="toggleExclude(d.statRef)"
                   ><span
                     >{{ d.text }}
-                    <ExtBadge
+                    <AppBadge
                       v-if="d.decision === 'deadly'"
                       tone="bad"
                       :label="t('game_search.deadly')" /></span
-                ></ExtCheckbox>
+                ></AppCheckbox>
               </li>
             </ul>
           </component>
-        </ExtBand>
+        </AppTopicBand>
       </template>
 
       <template v-else-if="tab === 'vendor'">
-        <ExtNote :text="t('game_search.vendor_hint')" />
-        <ExtBand
+        <AppCallout :text="t('game_search.vendor_hint')" />
+        <AppTopicBand
           v-for="group in vendorGroups"
           :key="group.id"
           :title="t(`game_search.vendor_groups.${group.id}`)"
@@ -155,14 +155,14 @@
               :percent="row.percent"
             />
           </div>
-        </ExtBand>
-        <ExtBand :title="t('game_search.mode.label')">
-          <ExtTabs
+        </AppTopicBand>
+        <AppTopicBand :title="t('game_search.mode.label')">
+          <AppTabs
             v-model="vendor.mode"
             :tabs="modeChoices"
             :label="t('game_search.mode.label')"
           />
-        </ExtBand>
+        </AppTopicBand>
       </template>
 
       <SearchBuilder
@@ -173,7 +173,7 @@
       <!-- Escondido em vez de removido: o item colado continua lá ao voltar. -->
       <SearchTester v-show="tab === 'tester'" v-model:search="testerSearch" />
 
-      <ExtNote :text="t('game_search.language_note')" />
+      <AppCallout :text="t('game_search.language_note')" />
     </template>
 
     <template v-if="blocks && result !== undefined" #footer>
@@ -186,7 +186,7 @@
         @test="test"
       />
     </template>
-  </ExtWidgetLayout>
+  </AppWidgetLayout>
 </template>
 
 <script lang="ts">
@@ -232,16 +232,16 @@ import SearchOptionRow from "./SearchOptionRow.vue";
 import SearchResult from "./SearchResult.vue";
 import SearchTester from "./SearchTester.vue";
 import {
-  ExtBadge,
-  ExtBand,
-  ExtBanner,
-  ExtButton,
-  ExtCheckbox,
-  ExtFold,
-  ExtInput,
-  ExtNote,
-  ExtTabs,
-  ExtWidgetLayout,
+  AppBadge,
+  AppTopicBand,
+  AppWindowBanner,
+  AppButton,
+  AppCheckbox,
+  AppCollapsible,
+  AppInput,
+  AppCallout,
+  AppTabs,
+  AppWidgetLayout,
 } from "../components";
 
 type Corrupted = "any" | "yes" | "no";
@@ -263,16 +263,16 @@ const VENDOR_GROUPS: Record<string, string[]> = {
 export default defineComponent({
   name: "ExtGameSearchPanel",
   components: {
-    ExtWidgetLayout,
-    ExtFold,
-    ExtBadge,
-    ExtBand,
-    ExtBanner,
-    ExtButton,
-    ExtCheckbox,
-    ExtInput,
-    ExtNote,
-    ExtTabs,
+    AppWidgetLayout,
+    AppCollapsible,
+    AppBadge,
+    AppTopicBand,
+    AppWindowBanner,
+    AppButton,
+    AppCheckbox,
+    AppInput,
+    AppCallout,
+    AppTabs,
     SavedGameSearches,
     SearchBuilder,
     SearchOptionRow,

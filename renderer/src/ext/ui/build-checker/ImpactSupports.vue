@@ -1,5 +1,5 @@
 <template>
-  <ExtDuel
+  <AppCompareCard
     v-if="best"
     class="ext-impact__duel"
     icon="plus"
@@ -22,10 +22,10 @@
     }"
   >
     <template #goal-note>
-      <ExtBadge v-if="best.inGuide" tone="good">{{
+      <AppBadge v-if="best.inGuide" tone="good">{{
         t("build_checker.impact.in_guide")
-      }}</ExtBadge>
-      <ExtAlertIcon v-if="cautions.length" :text="cautions.join('\n\n')" />
+      }}</AppBadge>
+      <AppAlertIcon v-if="cautions.length" :text="cautions.join('\n\n')" />
     </template>
     <template #goal-end>
       <span class="ext-impact__gain">
@@ -33,7 +33,7 @@
         <small>{{ t("build_checker.gems.gain.damage") }}</small>
       </span>
     </template>
-  </ExtDuel>
+  </AppCompareCard>
 
   <div class="ext-impact__col">
     <section class="ext-impact__part">
@@ -72,7 +72,7 @@
           :aria-pressed="slot === 0"
           @click="emit('leave', 0)"
         >
-          <ExtIcon name="plus" />
+          <AppIcon name="plus" />
           <span>
             {{ t("build_checker.impact.extra") }}
             <small>{{ t("build_checker.impact.extra_hint") }}</small>
@@ -96,20 +96,20 @@
       <div class="ext-impact__filters">
         <div class="ext-impact__filter">
           <span>{{ t("build_checker.impact.max_tier") }}</span>
-          <ExtTabs
+          <AppTabs
             :model-value="maxTier"
             :tabs="TIERS.map((n) => ({ value: n, label: String(n) }))"
             :label="t('build_checker.impact.max_tier')"
             @update:model-value="pickedTier = $event"
           />
         </div>
-        <ExtSwitch
+        <AppSwitch
           v-if="report && (report.uncuttable || uncuttable)"
           v-model="uncuttable"
           :label="t('build_checker.impact.uncuttable')"
         />
       </div>
-      <ExtLoader
+      <AppLoader
         v-if="!report && !failed"
         compact
         :label="t('build_checker.impact.measuring')"
@@ -150,7 +150,7 @@
           </li>
         </ul>
         <div class="ext-impact__foot">
-          <ExtButton
+          <AppButton
             v-if="all ? report.better.length > FIRST : hidden > 0"
             small
             variant="ghost"
@@ -168,11 +168,11 @@
             t("build_checker.impact.above", { n: report.above })
           }}</span>
         </div>
-        <ExtFold
+        <AppCollapsible
           v-if="report.same.length"
           :label="t('build_checker.impact.same', { n: report.same.length })"
         >
-          <ExtNote :text="t('build_checker.impact.same_hint')" />
+          <AppCallout :text="t('build_checker.impact.same_hint')" />
           <ul class="ext-impact__chips">
             <li
               v-for="row in report.same"
@@ -183,7 +183,7 @@
               <span>{{ localGemName(row.name) }}</span>
             </li>
           </ul>
-        </ExtFold>
+        </AppCollapsible>
       </template>
     </section>
   </div>
@@ -212,16 +212,16 @@ import {
   localGemName,
 } from "../../adapters/ee2-data/gem-text";
 import {
-  ExtAlertIcon,
-  ExtBadge,
-  ExtButton,
-  ExtDuel,
-  ExtFold,
-  ExtIcon,
-  ExtLoader,
-  ExtNote,
-  ExtSwitch,
-  ExtTabs,
+  AppAlertIcon,
+  AppBadge,
+  AppButton,
+  AppCompareCard,
+  AppCollapsible,
+  AppIcon,
+  AppLoader,
+  AppCallout,
+  AppSwitch,
+  AppTabs,
 } from "../components";
 import { formatNumber, useExtI18n } from "../i18n";
 import BuyButton from "../trade/BuyButton.vue";

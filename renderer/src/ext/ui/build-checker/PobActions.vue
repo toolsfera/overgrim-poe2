@@ -1,7 +1,7 @@
 <template>
   <span class="ext-pob">
     <PobOpenButton v-if="!noOpen" :small="small" :secondary="secondary" />
-    <ExtButton
+    <AppButton
       :small="small"
       :variant="secondary ? 'ghost' : 'default'"
       :loading="busy || pobUpdating"
@@ -14,7 +14,7 @@
 </template>
 
 <script setup lang="ts">
-import { ExtButton } from "../components";
+import { AppButton } from "../components";
 import { useExtI18n } from "../i18n";
 import PobOpenButton from "./PobOpenButton.vue";
 import { pobStatus } from "./pob-app-store";

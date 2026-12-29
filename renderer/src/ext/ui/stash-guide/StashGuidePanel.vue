@@ -1,7 +1,7 @@
 <template>
   <ToolPanel :title="t('stash_guide.title')" banner="game-search">
     <template v-if="data && !error" #toolbar>
-      <ExtTabs
+      <AppTabs
         v-model="state.tab"
         nav
         :tabs="tabs"
@@ -9,13 +9,13 @@
       />
     </template>
     <template v-if="openWidget" #actions>
-      <ExtButton
+      <AppButton
         icon="filter"
         :label="t('stash_guide.open_search')"
         @click="openWidget('ext-game-search')"
       />
     </template>
-    <ExtNote
+    <AppCallout
       v-if="error"
       tone="bad"
       :text="t('reference.load_error', [error])"
@@ -24,19 +24,19 @@
       <StashBuy v-if="state.tab === 'buy'" :data="data" />
       <StashLayouts v-else-if="state.tab === 'layouts'" :data="data" />
       <StashAffinity v-else :data="data" />
-      <ExtNote
+      <AppCallout
         v-if="state.tab !== 'affinity'"
         :text="t('stash_guide.reviewed', [reviewedAt])"
       />
     </template>
-    <ExtNote v-else :text="t('reference.loading')" />
+    <AppCallout v-else :text="t('reference.loading')" />
   </ToolPanel>
 </template>
 
 <script setup lang="ts">
 import { computed } from "vue";
 import { loadStash } from "../../adapters/ext-data/load-crafting-data";
-import { ExtButton, ExtNote, ExtTabs } from "../components";
+import { AppButton, AppCallout, AppTabs } from "../components";
 import { useOpenWidget } from "../composables/use-open-widget";
 import { useLoaded } from "../endgame/use-endgame-data";
 import { useExtI18n } from "../i18n";

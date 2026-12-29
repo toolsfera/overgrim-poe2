@@ -57,14 +57,14 @@ const RELIC_BY_SCENE: Record<Exclude<EmptyScene, "meme">, string> = {
   lore: "/images/ext/empty/vazio-grimorio.webp",
 };
 
-export default { name: "ExtEmptyState" };
+export default { name: "AppEmptyState" };
 </script>
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { skinMemeUrl } from "../../core/skins/skins";
-import { useExtI18n } from "../i18n";
-import { activeSkinId } from "../theme/use-skin";
+import { skinMemeUrl } from "../../../core/skins/skins";
+import { useExtI18n } from "../../i18n";
+import { activeSkinId } from "../../theme/use-skin";
 
 /** Estado vazio ou sem resultados no clima do painel do site: relíquia com máscara radial + frase + CTA. */
 const props = withDefaults(

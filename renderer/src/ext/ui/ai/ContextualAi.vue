@@ -1,8 +1,8 @@
 <template>
   <section v-if="enabled" class="ext-context-ai" :data-open="open">
-    <ExtButton icon="chat" :aria-expanded="open" @click="open = !open">
+    <AppButton icon="chat" :aria-expanded="open" @click="open = !open">
       <span>{{ t("context_ai.title") }}</span>
-    </ExtButton>
+    </AppButton>
 
     <div v-if="open" class="ext-context-ai__panel">
       <p v-if="!contextText" class="ext-context-ai__hint">
@@ -27,14 +27,14 @@
           class="ext-context-ai__custom"
           @submit.prevent="ask(customQuestion)"
         >
-          <ExtInput
+          <AppInput
             v-model="customQuestion"
             :maxlength="AI_QUESTION_LIMIT"
             :placeholder="t('context_ai.question')"
             :aria-label="t('context_ai.question')"
             :disabled="busy"
           />
-          <ExtButton
+          <AppButton
             class="ext-context-ai__send"
             :disabled="busy || !customQuestion.trim()"
             type="submit"
@@ -46,7 +46,7 @@
       </template>
 
       <p v-if="busy" class="ext-context-ai__hint" role="status">
-        <ExtIcon name="spinner" spin />
+        <AppIcon name="spinner" spin />
         {{ t("context_ai.asking") }}
       </p>
       <p v-else-if="error" class="ext-context-ai__error" role="status">
@@ -58,7 +58,7 @@
       <div v-if="chats.length" class="ext-context-ai__history">
         <div class="ext-context-ai__history-head">
           <span>{{ t("context_ai.history") }}</span>
-          <ExtButton
+          <AppButton
             small
             icon-only
             variant="ghost"
@@ -109,7 +109,7 @@ import { useExtI18n } from "../i18n";
 import AiAnswerCards from "./AiAnswerCards.vue";
 import { aiErrorMessage } from "./ai-feedback";
 import { useAiHistory, type AiChat } from "./ai-history";
-import { ExtButton, ExtIcon, ExtInput } from "../components";
+import { AppButton, AppIcon, AppInput } from "../components";
 
 const presets: Record<AiTopic, string[]> = {
   build: ["priorities", "defenses", "guide"],

@@ -1,27 +1,27 @@
 <template>
-  <ExtSection :title="t('settings.app.title')">
+  <AppSection :title="t('settings.app.title')">
     <div class="ext-settings__switches">
-      <ExtSwitch v-model="start.value.value"
+      <AppSwitch v-model="start.value.value"
         ><span
           >{{ t("settings.app.start_with_windows")
           }}<unsaved-dot :dirty="start.changed.value" /><small>{{
             t("settings.app.start_with_windows_hint")
           }}</small></span
-        ></ExtSwitch
+        ></AppSwitch
       >
-      <ExtSwitch v-model="update.value.value"
+      <AppSwitch v-model="update.value.value"
         ><span
           >{{ t("settings.app.auto_update")
           }}<unsaved-dot :dirty="update.changed.value" /><small>{{
             t("settings.app.auto_update_hint")
           }}</small></span
-        ></ExtSwitch
+        ></AppSwitch
       >
-      <ExtSwitch v-model="gameData.value.value"
+      <AppSwitch v-model="gameData.value.value"
         >{{ t("game_data.auto") }}<unsaved-dot :dirty="gameData.changed.value"
-      /></ExtSwitch>
+      /></AppSwitch>
     </div>
-  </ExtSection>
+  </AppSection>
 </template>
 
 <script lang="ts">
@@ -30,7 +30,7 @@ export default { name: "ExtAppStartSection" };
 
 <script setup lang="ts">
 import type { Config } from "../../adapters/ee2/config";
-import { ExtSection, ExtSwitch } from "../components";
+import { AppSection, AppSwitch } from "../components";
 import { useExtI18n } from "../i18n";
 import { useAddonFlag } from "./use-addon-section";
 

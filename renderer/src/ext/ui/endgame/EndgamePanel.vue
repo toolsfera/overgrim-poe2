@@ -1,7 +1,7 @@
 <template>
   <ToolPanel :title="t('endgame.title')" banner="map-session">
     <template v-if="data && !error" #toolbar>
-      <ExtTabs
+      <AppTabs
         v-model="state.tab"
         nav
         :tabs="tabs"
@@ -9,7 +9,7 @@
       />
     </template>
     <template #notice><GameDataStale /></template>
-    <ExtNote
+    <AppCallout
       v-if="error"
       tone="bad"
       :text="t('reference.load_error', [error])"
@@ -55,9 +55,9 @@
         :tips="data.tips"
         :one-try="data.oneTry"
       />
-      <ExtNote :text="t('endgame.reviewed', [data.patch])" />
+      <AppCallout :text="t('endgame.reviewed', [data.patch])" />
     </template>
-    <ExtNote v-else :text="t('reference.loading')" />
+    <AppCallout v-else :text="t('reference.loading')" />
   </ToolPanel>
 </template>
 
@@ -71,7 +71,7 @@ import {
 } from "../../adapters/ext-data/load-crafting-data";
 import { objectiveState } from "../../core/endgame/progress";
 import type { IconName } from "../icons/icons";
-import { ExtNote, ExtTabs } from "../components";
+import { AppCallout, AppTabs } from "../components";
 import { useOpenWidget } from "../composables/use-open-widget";
 import { useExtI18n } from "../i18n";
 import { campaignLive } from "../reference/campaign-live";

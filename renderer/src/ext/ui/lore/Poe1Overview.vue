@@ -1,10 +1,10 @@
 <template>
-  <ExtNote v-if="error" tone="bad">
+  <AppCallout v-if="error" tone="bad">
     {{ t("reference.load_error", [error]) }}
-  </ExtNote>
-  <ExtNote v-else-if="!data" :text="t('reference.loading')" />
+  </AppCallout>
+  <AppCallout v-else-if="!data" :text="t('reference.loading')" />
   <template v-else>
-    <ExtNow
+    <AppNextActionBanner
       :eyebrow="t('lore.poe1.essentials_hint')"
       :title="t('lore.poe1.essentials')"
     >
@@ -14,7 +14,7 @@
           <span>{{ text(line) }}</span>
         </li>
       </ol>
-    </ExtNow>
+    </AppNextActionBanner>
     <div class="ext-poe1">
       <!-- De um lado se lê; do outro se consulta. -->
       <div class="ext-poe1__cols">
@@ -28,7 +28,7 @@
               <LoreText :text="text(chapter.summary)" />
               <LoreText v-if="full" :text="text(chapter.details)" />
               <p v-if="chapter.link" class="ext-poe1__link">
-                <ExtIcon name="link" />
+                <AppIcon name="link" />
                 {{ text(chapter.link) }}
               </p>
             </li>
@@ -57,7 +57,7 @@ import { ref } from "vue";
 import type { Poe1Lore } from "../../core/lore/poe1";
 import type { LocalizedText } from "../../core/waystone/types";
 import { loadPoe1Lore } from "../../adapters/ext-data/load-crafting-data";
-import { ExtIcon, ExtNote, ExtNow } from "../components";
+import { AppIcon, AppCallout, AppNextActionBanner } from "../components";
 import { gameLocale } from "../game-names";
 import { localize, useExtI18n } from "../i18n";
 import LoreText from "./LoreText.vue";

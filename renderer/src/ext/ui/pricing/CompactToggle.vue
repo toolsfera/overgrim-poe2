@@ -1,5 +1,5 @@
 <template>
-  <ExtButton
+  <AppButton
     class="ext-theme"
     icon-only
     variant="ghost"
@@ -15,7 +15,7 @@ export default { name: "ExtCompactToggle" };
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { ExtButton } from "../components";
+import { AppButton } from "../components";
 import { useExtI18n } from "../i18n";
 import { isCompact, toggleCompact } from "./compact-mode";
 

@@ -1,6 +1,6 @@
 <template>
   <div class="ext-theme ext-settings">
-    <ExtSection
+    <AppSection
       :title="t('settings.waystone.presets')"
       :intro="t('settings.waystone.intro')"
       :dirty="waystoneChanged('damagePresetId', 'defensePresetId')"
@@ -33,7 +33,7 @@
           />
         </div>
       </template>
-    </ExtSection>
+    </AppSection>
   </div>
 </template>
 
@@ -58,7 +58,7 @@ import {
 } from "../../adapters/ee2-config/waystone-settings";
 import { listAreaMods } from "../../adapters/ee2-data/area-mods";
 import { loadWaystoneData } from "../../adapters/ext-data/load-waystone-data";
-import { ExtSection } from "../components";
+import { AppSection } from "../components";
 import { useExtI18n } from "../i18n";
 import WaystoneOverridesEditor from "../waystone/WaystoneOverridesEditor.vue";
 import WaystonePresetPicker from "../waystone/WaystonePresetPicker.vue";

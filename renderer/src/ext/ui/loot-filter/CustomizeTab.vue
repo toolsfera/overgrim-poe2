@@ -1,8 +1,8 @@
 <template>
-  <ExtPickSheet v-if="current" ref="layout" class="ext-theme">
+  <AppMasterDetail v-if="current" ref="layout" class="ext-theme">
     <template #list>
       <div class="ext-pick-group">
-        <ExtInput
+        <AppInput
           v-model="query"
           type="search"
           :placeholder="t('loot_filter_tabs.customize.search')"
@@ -13,7 +13,7 @@
           role="listbox"
           :aria-label="t('loot_filter.tab_customize')"
         >
-          <ExtPickRow
+          <AppSelectableRow
             v-for="section in sections"
             :key="section.code"
             :image="section.art[0]"
@@ -28,7 +28,7 @@
       </div>
     </template>
     <div>
-      <ExtSheetHead
+      <AppDetailHeader
         :title="sectionTitle(current)"
         :note="
           current.examples &&
@@ -36,18 +36,18 @@
         "
       >
         <template #actions>
-          <ExtButton
+          <AppButton
             icon="eye"
             :label="t('loot_filter_tabs.customize.show_all')"
             @click="showAll(true)"
           />
-          <ExtButton
+          <AppButton
             icon="eye-off"
             :label="t('loot_filter_tabs.customize.hide_all')"
             @click="showAll(false)"
           />
         </template>
-      </ExtSheetHead>
+      </AppDetailHeader>
       <div class="ext-part">
         <div
           v-for="type in current.types"
@@ -64,16 +64,16 @@
         </div>
       </div>
     </div>
-  </ExtPickSheet>
+  </AppMasterDetail>
   <template v-else>
-    <ExtInput
+    <AppInput
       v-if="catalog.length"
       v-model="query"
       type="search"
       :placeholder="t('loot_filter_tabs.customize.search')"
       :aria-label="t('loot_filter_tabs.customize.search_hint')"
     />
-    <ExtNote
+    <AppCallout
       :text="
         loading
           ? t('loot_filter_tabs.customize.loading')
@@ -110,12 +110,12 @@ import {
 } from "./loot-filter-store";
 import TierRow from "./TierRow.vue";
 import {
-  ExtButton,
-  ExtInput,
-  ExtNote,
-  ExtPickRow,
-  ExtPickSheet,
-  ExtSheetHead,
+  AppButton,
+  AppInput,
+  AppCallout,
+  AppSelectableRow,
+  AppMasterDetail,
+  AppDetailHeader,
 } from "../components";
 
 const { t, locale } = useExtI18n();

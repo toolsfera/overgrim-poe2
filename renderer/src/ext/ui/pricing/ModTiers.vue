@@ -46,8 +46,8 @@
               :class="['ext-tiers__status', `ext-tiers__status--${row.status}`]"
               :title="row.statusHint"
             >
-              <ExtIcon name="arrow-up" v-if="row.status === 'reach'" />
-              <ExtIcon name="crown" v-else-if="row.status === 'best'" />
+              <AppIcon name="arrow-up" v-if="row.status === 'reach'" />
+              <AppIcon name="crown" v-else-if="row.status === 'best'" />
               {{ row.statusText }}
             </span>
             <span
@@ -76,7 +76,7 @@ export default { name: "ExtModTiers" };
 </script>
 
 <script setup lang="ts">
-import ExtIcon from "../components/ExtIcon.vue";
+import AppIcon from "../components/ui/AppIcon.vue";
 import type { ParsedItem } from "@/parser";
 import { itemModHashes } from "../../adapters/ee2-item/mod-tier-input";
 import { showItemInModsByBase } from "../crafting/mods-by-base-store";

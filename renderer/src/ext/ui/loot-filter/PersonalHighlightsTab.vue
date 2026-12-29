@@ -1,5 +1,5 @@
 <template>
-  <ExtPickSheet ref="layout">
+  <AppMasterDetail ref="layout">
     <template #list>
       <div v-for="group in groups" :key="group.title" class="ext-pick-group">
         <h3>{{ group.title }}</h3>
@@ -8,7 +8,7 @@
           role="listbox"
           :aria-label="group.title"
         >
-          <ExtPickRow
+          <AppSelectableRow
             v-for="row in group.rows"
             :key="row.value"
             :name="row.label"
@@ -17,7 +17,7 @@
             @click="pick(row.value)"
           >
             <template v-if="row.count" #end>{{ row.count }}</template>
-          </ExtPickRow>
+          </AppSelectableRow>
         </div>
       </div>
     </template>
@@ -39,12 +39,12 @@
       <ResalePanel v-if="currentView === 'resale'" />
       <MarketItemsPanel v-if="currentView === 'market'" />
     </div>
-  </ExtPickSheet>
+  </AppMasterDetail>
 </template>
 
 <script setup lang="ts">
 import { computed, ref, useTemplateRef } from "vue";
-import { ExtPickRow, ExtPickSheet } from "../components";
+import { AppSelectableRow, AppMasterDetail } from "../components";
 import { supportsPersonalHighlights } from "../../core/loot-filter/personal-highlights";
 import type { PersonalHighlight } from "../../core/loot-filter/types";
 import { useExtI18n } from "../i18n";

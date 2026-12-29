@@ -1,5 +1,5 @@
 <template>
-  <ExtNow
+  <AppNextActionBanner
     :image="widgetImage('ext-build-checker')"
     :title="t('quality.invite.title')"
   >
@@ -12,14 +12,14 @@
       }}
     </p>
     <template v-if="openWidget" #actions>
-      <ExtButton
+      <AppButton
         variant="primary"
         icon="person"
         :label="t('quality.invite.open')"
         @click="openWidget('ext-build-checker')"
       />
     </template>
-  </ExtNow>
+  </AppNextActionBanner>
 </template>
 
 <script lang="ts">
@@ -27,7 +27,7 @@ export default { name: "ExtBuildInvite" };
 </script>
 
 <script setup lang="ts">
-import { ExtButton, ExtNow } from "../components";
+import { AppButton, AppNextActionBanner } from "../components";
 import { useModGuide } from "../build-checker/mod-guide";
 import { selectedPlan } from "../build-checker/selected-build";
 import { useOpenWidget } from "../composables/use-open-widget";

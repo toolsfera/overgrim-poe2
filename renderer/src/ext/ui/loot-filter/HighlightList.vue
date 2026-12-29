@@ -1,22 +1,22 @@
 <template>
   <div class="hl lf-list">
-    <ExtEmptyState
+    <AppEmptyState
       v-if="!entries.length && !curatedCount"
       scene="highlights"
       :headline="t('empty_state.highlights_headline')"
       :title="t('loot_filter.highlights.empty')"
     >
-      <ExtButton
+      <AppButton
         icon="person"
         :label="t('loot_filter.highlights.empty_build')"
         @click="emit('go', 'build')"
       />
-      <ExtButton
+      <AppButton
         icon="coins"
         :label="t('loot_filter.highlights.empty_market')"
         @click="emit('go', 'market')"
       />
-    </ExtEmptyState>
+    </AppEmptyState>
 
     <SavedCuratedDrops />
 
@@ -29,10 +29,10 @@
           </h3>
           <p class="hl-note">{{ t("loot_filter.highlights.saved_note") }}</p>
         </div>
-        <ExtButton v-if="!formOpen" @click="openForm(null)"
-          ><ExtIcon name="plus" class="lf-list__plus" />{{
+        <AppButton v-if="!formOpen" @click="openForm(null)"
+          ><AppIcon name="plus" class="lf-list__plus" />{{
             t("loot_filter.highlights.manual")
-          }}</ExtButton
+          }}</AppButton
         >
       </header>
 
@@ -45,11 +45,11 @@
         @close="formOpen = false"
       />
 
-      <ExtSwitch
+      <AppSwitch
         v-if="entries.length"
         v-model="enabled"
         :disabled="!supported && !enabled"
-        >{{ t("loot_filter.highlights.enable") }}</ExtSwitch
+        >{{ t("loot_filter.highlights.enable") }}</AppSwitch
       >
       <p v-if="!supported" class="hl-note" role="status">
         {{ t("loot_filter.highlights.unavailable") }}
@@ -122,7 +122,7 @@
                     :aria-pressed="styling === entry.baseType"
                     @click="toggleStyling(entry.baseType)"
                   >
-                    <ExtIcon name="palette" />
+                    <AppIcon name="palette" />
                   </button>
                   <button
                     type="button"
@@ -131,7 +131,7 @@
                     :aria-label="t('loot_filter.highlights.edit')"
                     @click="openForm(entry)"
                   >
-                    <ExtIcon name="edit" />
+                    <AppIcon name="edit" />
                   </button>
                   <button
                     type="button"
@@ -144,7 +144,7 @@
                     "
                     @click="remove(entry.baseType)"
                   >
-                    <ExtIcon name="close" />
+                    <AppIcon name="close" />
                   </button>
                 </div>
               </div>
@@ -203,7 +203,7 @@ import {
   setPersonalHighlights,
   sourceDoc,
 } from "./loot-filter-store";
-import { ExtButton, ExtEmptyState, ExtIcon, ExtSwitch } from "../components";
+import { AppButton, AppEmptyState, AppIcon, AppSwitch } from "../components";
 
 defineProps<{ catalog: BaseChoice[] }>();
 const emit = defineEmits<{

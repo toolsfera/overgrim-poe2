@@ -1,14 +1,14 @@
 <template>
   <div class="flex items-center gap-1">
     <template v-if="builtin">
-      <ExtButton
+      <AppButton
         small
         variant="ghost"
         icon="external"
         :label="t(text)"
         @click="open(false)"
       />
-      <ExtButton
+      <AppButton
         small
         variant="ghost"
         icon-only
@@ -18,7 +18,7 @@
         @click="open(true)"
       />
     </template>
-    <ExtButton
+    <AppButton
       v-else
       small
       variant="ghost"
@@ -35,10 +35,10 @@ import { useI18n } from "vue-i18n";
 import { Host } from "@/web/background/IPC";
 import { AppConfig } from "@/web/Config";
 import { PriceCheckWidget } from "@/web/overlay/widgets";
-import { ExtButton } from "@/ext/ui/components";
+import { AppButton } from "@/ext/ui/components";
 
 export default defineComponent({
-  components: { ExtButton },
+  components: { AppButton },
   props: {
     getLink: {
       type: Function as PropType<() => string>,

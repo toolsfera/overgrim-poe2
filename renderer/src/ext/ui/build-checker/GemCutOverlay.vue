@@ -28,7 +28,7 @@
       </li>
     </ol>
     <p v-else class="ext-gemc__empty">
-      <ExtIcon name="check" />
+      <AppIcon name="check" />
       {{ t("build_checker.gems.pinned_done") }}
     </p>
 
@@ -50,7 +50,7 @@
           })
         }}</small>
         <p v-if="focusedAlert" class="ext-gemc__alert">
-          <ExtIcon name="warning" /><span>{{ focusedAlert }}</span>
+          <AppIcon name="warning" /><span>{{ focusedAlert }}</span>
         </p>
       </div>
       <GemCopyButton
@@ -92,7 +92,7 @@
             t("build_checker.gems.outside.item_tag")
           }}</small>
         </span>
-        <ExtButton
+        <AppButton
           small
           variant="ghost"
           :label="t('build_checker.gems.outside.accept')"
@@ -107,7 +107,7 @@
     </p>
 
     <footer class="ext-gemc__foot">
-      <ExtButton
+      <AppButton
         v-if="queue.length > FIRST"
         small
         variant="ghost"
@@ -120,7 +120,7 @@
         data-hud-act="expand"
         @click="emit('expand')"
       />
-      <ExtButton
+      <AppButton
         v-if="target"
         small
         variant="ghost"
@@ -135,7 +135,7 @@
         data-hud-act="pob-supports"
         @click="emit('toggle-pob', target.skillId, target.skillRef)"
       />
-      <ExtButton
+      <AppButton
         v-if="plainNotes"
         small
         variant="ghost"
@@ -144,7 +144,7 @@
         data-hud-act="toggle-notes"
         @click="emit('toggle-notes')"
       />
-      <ExtButton
+      <AppButton
         v-if="acceptedOutsideCount > 0"
         small
         variant="ghost"
@@ -171,7 +171,7 @@ import type { BuildPlan, PlannedGem } from "../../core/build-plan/types";
 import type { Finding } from "../../core/build-checker/fundamentals";
 import type { CharacterSnapshot } from "../../core/build-checker/types";
 import type { Gem } from "../../core/reference/gems";
-import { ExtButton, ExtIcon } from "../components";
+import { AppButton, AppIcon } from "../components";
 import { useExtI18n } from "../i18n";
 import GemCopyButton from "./GemCopyButton.vue";
 import GemSkillHead from "./GemSkillHead.vue";

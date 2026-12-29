@@ -20,7 +20,7 @@
       :title="tab.hint"
       @click="emit('update:modelValue', tab.value)"
     >
-      <ExtIcon :name="tab.icon" v-if="tab.icon" />
+      <AppIcon :name="tab.icon" v-if="tab.icon" />
       <span
         v-if="tab.dot"
         class="ext-tabs__dot"
@@ -37,8 +37,8 @@
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import type { IconName } from "../icons/icons";
-import ExtIcon from "./ExtIcon.vue";
+import type { IconName } from "../../icons/icons";
+import AppIcon from "./AppIcon.vue";
 
 /** Abas (`nav`) ou grupo de escolha única com foco móvel e navegação por setas. */
 const props = withDefaults(

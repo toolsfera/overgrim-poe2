@@ -8,7 +8,7 @@
     own-game-eye
   >
     <div class="ext-theme ext-gemw-wrap" :data-off="offInGame || undefined">
-      <ExtFrame corners-only>
+      <AppWindowFrame corners-only>
         <div ref="root" class="ext-gemw" :data-mode="mode">
           <header class="ext-gemw__head">
             <h3>
@@ -21,7 +21,7 @@
               }}
             </h3>
             <div class="ext-gemw__head-acts">
-              <ExtButton
+              <AppButton
                 small
                 variant="ghost"
                 icon="swap"
@@ -36,7 +36,7 @@
                 @click="toggleMode"
               />
               <!-- Só abre: ao voltar para o jogo, a build que você salvou entra sozinha. -->
-              <ExtButton
+              <AppButton
                 v-if="pobStatus?.exe"
                 small
                 icon-only
@@ -63,7 +63,7 @@
                   alt=""
                   draggable="false"
                 />
-                <ExtIcon name="eye" />
+                <AppIcon name="eye" />
               </button>
             </div>
           </header>
@@ -73,7 +73,7 @@
           </p>
 
           <!-- Só na primeira leitura: depois a lista fica na tela enquanto atualiza. -->
-          <ExtLoader
+          <AppLoader
             v-if="!build && (buildPending || busy)"
             :label="t('build_checker.loading')"
           />
@@ -112,7 +112,7 @@
             {{ t("build_checker.gems.pinned_no_guide") }}
           </p>
         </div>
-      </ExtFrame>
+      </AppWindowFrame>
     </div>
 
     <!-- Os botões durante o jogo ficam numa janelinha própria: esta deixa o mouse passar. -->
@@ -136,7 +136,7 @@
           :src="gemArt"
           alt=""
         />
-        <ExtIcon
+        <AppIcon
           v-if="button.act !== 'wallet' && !button.over"
           :name="
             button.act === 'corner'
@@ -185,7 +185,7 @@ import { loadGems } from "../../adapters/ext-data/load-crafting-data";
 import { supportReport } from "../../core/build-checker/impact";
 import type { Gem } from "../../core/reference/gems";
 import { extKey, useExtI18n } from "../i18n";
-import { ExtButton, ExtFrame, ExtIcon, ExtLoader } from "../components";
+import { AppButton, AppWindowFrame, AppIcon, AppLoader } from "../components";
 import { useGameButtons, type GameButton } from "../hud/game-button";
 import { gameWidgetsHidden } from "../hud/game-widgets";
 import { BEHIND, isOffGame, OFF_GAME_FLAG } from "../hud/hud-mode";
@@ -234,10 +234,10 @@ export default defineComponent({
     trNameKey: extKey("build_checker.gems.pinned_name"),
   } satisfies WidgetSpec,
   components: {
-    ExtButton,
-    ExtFrame,
-    ExtIcon,
-    ExtLoader,
+    AppButton,
+    AppWindowFrame,
+    AppIcon,
+    AppLoader,
     GemCutOverlay,
     GemStepsList,
     Widget,

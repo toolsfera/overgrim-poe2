@@ -1,5 +1,5 @@
 <template>
-  <ExtNow
+  <AppNextActionBanner
     :eyebrow="view.here && t('reference.campaign.overview.you_are_in')"
     :title="
       view.here ? areaText(view.here) : t('reference.campaign.overview.nowhere')
@@ -18,33 +18,33 @@
       class="ext-over__places"
       :places="herePlaces"
     />
-    <template #side><ExtFigures :figures="stats" /></template>
+    <template #side><AppKeyFigures :figures="stats" /></template>
     <template
       v-if="sourceBadge || (view.here && view.here.act !== act)"
       #actions
     >
-      <ExtBadge
+      <AppBadge
         v-if="sourceBadge"
         :tone="sourceBadge.tone"
         :label="sourceBadge.label"
       />
-      <ExtButton
+      <AppButton
         v-if="view.here && view.here.act !== act"
         :label="t('reference.campaign.overview.go_act', [view.here.act])"
         @click="emit('act', view.here.act)"
       />
     </template>
-  </ExtNow>
+  </AppNextActionBanner>
   <LogOff gain="campaign" />
 
-  <ExtBand
+  <AppTopicBand
     v-if="view.behind.length"
     :title="t('reference.campaign.overview.behind', [view.behind.length])"
     :note="t('reference.campaign.overview.behind_hint')"
   >
     <ul class="ext-over__behind">
       <li v-for="row in behind" :key="row.key">
-        <ExtTick
+        <AppCompletionCheck
           :label="t('reference.campaign.now.mark', [row.quest])"
           @click="setRewardTaken(row.reward, true)"
         />
@@ -64,7 +64,7 @@
         </div>
       </li>
     </ul>
-    <ExtButton
+    <AppButton
       v-if="view.behind.length > LIMIT"
       class="ext-over__more"
       small
@@ -80,7 +80,7 @@
       "
       @click="all = !all"
     />
-  </ExtBand>
+  </AppTopicBand>
 </template>
 
 <script lang="ts">
@@ -93,12 +93,12 @@ import { rewardKey, type CampaignData } from "../../core/reference/areas";
 import { campaignOverview } from "../../core/reference/campaign-overview";
 import { useExtI18n } from "../i18n";
 import {
-  ExtBadge,
-  ExtBand,
-  ExtButton,
-  ExtFigures,
-  ExtNow,
-  ExtTick,
+  AppBadge,
+  AppTopicBand,
+  AppButton,
+  AppKeyFigures,
+  AppNextActionBanner,
+  AppCompletionCheck,
 } from "../components";
 import { logOn } from "../missing/game-log";
 import LogOff from "../missing/LogOff.vue";

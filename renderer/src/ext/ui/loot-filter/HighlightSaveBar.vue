@@ -3,7 +3,7 @@
     <span :data-state="saveState.kind"
       ><strong>{{ filterName.trim() }}.filter</strong> {{ message }}</span
     >
-    <ExtButton
+    <AppButton
       v-if="!autoSave"
       variant="cta"
       icon="save"
@@ -31,7 +31,7 @@ import {
   saveState,
   saveToGame,
 } from "./loot-filter-store";
-import { ExtButton } from "../components";
+import { AppButton } from "../components";
 
 const { t } = useExtI18n();
 /** O arquivo no jogo: é a única coisa que precisa de um clique a cada mudança. */

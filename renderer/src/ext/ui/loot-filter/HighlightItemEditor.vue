@@ -2,7 +2,7 @@
   <li class="lf-item-look">
     <p>
       <span>{{ t("loot_filter.look.only", { name }) }}</span>
-      <ExtButton
+      <AppButton
         v-if="changed"
         small
         variant="ghost"
@@ -21,7 +21,7 @@
 
 <script setup lang="ts">
 import type { FilterVisuals } from "../../core/loot-filter/types";
-import { ExtButton } from "../components";
+import { AppButton } from "../components";
 import { useExtI18n } from "../i18n";
 import type { VisualEdit } from "./loot-filter-store";
 import VisualEditor from "./VisualEditor.vue";

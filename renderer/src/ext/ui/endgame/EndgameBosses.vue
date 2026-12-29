@@ -1,5 +1,5 @@
 <template>
-  <ExtPickSheet v-if="boss" ref="layout">
+  <AppMasterDetail v-if="boss" ref="layout">
     <template #list>
       <div class="ext-pick-group">
         <h3>{{ t("endgame.tabs.bosses") }}</h3>
@@ -9,7 +9,7 @@
           role="listbox"
           :aria-label="t('endgame.tabs.bosses')"
         >
-          <ExtPickRow
+          <AppSelectableRow
             v-for="row in bosses"
             :key="row.id"
             :image="endgameArt(row.id)"
@@ -19,39 +19,39 @@
             @click="pick(row.id)"
           >
             <template v-if="won.has(row.id)" #end>
-              <ExtIcon
+              <AppIcon
                 class="ext-boss__won"
                 name="check"
                 :title="t('endgame.beaten')"
               />
             </template>
-          </ExtPickRow>
+          </AppSelectableRow>
         </div>
       </div>
     </template>
     <div class="ext-boss">
-      <ExtSheetHead
+      <AppDetailHeader
         :image="endgameArt(boss.id)"
         :title="name(boss.name)"
         :note="where"
       >
         <template #actions>
-          <ExtButton
+          <AppButton
             v-if="boss.mechanic && canOpenMechanic"
             icon="book"
             :label="t('endgame.see_mechanic')"
             @click="emit('mechanic', boss.mechanic)"
           />
-          <ExtButton
+          <AppButton
             :variant="won.has(boss.id) ? 'ghost' : 'primary'"
             :icon="won.has(boss.id) ? 'undo' : 'check'"
             :label="t(won.has(boss.id) ? 'endgame.undo' : 'endgame.won')"
             @click="setEndgameDone(char, bossMark(boss.id), !won.has(boss.id))"
           />
         </template>
-      </ExtSheetHead>
+      </AppDetailHeader>
       <div v-if="boss.note" class="ext-part" data-tone="care">
-        <p><ExtIcon name="warning" /><RichText :text="boss.note" /></p>
+        <p><AppIcon name="warning" /><RichText :text="boss.note" /></p>
       </div>
       <div class="ext-parts">
         <div>
@@ -94,7 +94,7 @@
         </div>
       </div>
     </div>
-  </ExtPickSheet>
+  </AppMasterDetail>
 </template>
 
 <script lang="ts">
@@ -107,11 +107,11 @@ import { priceByName } from "../../adapters/ee2-data/known-uniques";
 import type { EndgameBoss } from "../../core/endgame/endgame";
 import { bossMark, type EndgameMarks } from "../../core/endgame/progress";
 import {
-  ExtButton,
-  ExtIcon,
-  ExtPickRow,
-  ExtPickSheet,
-  ExtSheetHead,
+  AppButton,
+  AppIcon,
+  AppSelectableRow,
+  AppMasterDetail,
+  AppDetailHeader,
 } from "../components";
 import { useExtI18n } from "../i18n";
 import PriceTag from "../pricing/PriceTag.vue";

@@ -1,11 +1,11 @@
 <template>
   <div class="ext-theme ext-dev">
-    <ExtSection
+    <AppSection
       title="Avisos"
       intro="Só aparece com o dev.cmd rodando. No app instalado esta aba não existe."
     >
-      <ExtNote v-if="error" tone="bad"
-        >Não deu para ler a situação: {{ error }}</ExtNote
+      <AppCallout v-if="error" tone="bad"
+        >Não deu para ler a situação: {{ error }}</AppCallout
       >
       <ul v-if="notices.length" class="ext-dev__notices">
         <li
@@ -13,12 +13,12 @@
           :key="notice.id"
           :data-level="notice.level"
         >
-          <ExtIcon :name="notice.level === 'info' ? 'info' : 'warning'" />
+          <AppIcon :name="notice.level === 'info' ? 'info' : 'warning'" />
           <div>
             <strong>{{ notice.title }}</strong>
             <span>{{ notice.text }}</span>
           </div>
-          <ExtButton
+          <AppButton
             v-if="notice.ask"
             icon="copy"
             label="Copiar pedido"
@@ -27,9 +27,9 @@
           />
         </li>
       </ul>
-      <ExtNote v-else-if="status" text="Nada pede ação agora." />
+      <AppCallout v-else-if="status" text="Nada pede ação agora." />
       <div class="ext-dev__foot">
-        <ExtButton
+        <AppButton
           icon="refresh"
           label="Conferir agora"
           :loading="loading"
@@ -37,9 +37,9 @@
         />
         <span v-if="status">Conferido {{ ago(status.checkedAt) }}</span>
       </div>
-    </ExtSection>
+    </AppSection>
 
-    <ExtSection v-if="status" title="Versões">
+    <AppSection v-if="status" title="Versões">
       <table class="ext-table ext-dev__versions">
         <thead>
           <tr>
@@ -55,7 +55,7 @@
             <td>{{ version.ours ?? "não sei" }}</td>
             <td>{{ version.latest ?? "não sei" }}</td>
             <td>
-              <ExtBadge
+              <AppBadge
                 v-if="version.state === 'behind'"
                 tone="warn"
                 :label="version.note ?? 'Atrás'"
@@ -67,22 +67,22 @@
           </tr>
         </tbody>
       </table>
-    </ExtSection>
+    </AppSection>
 
-    <ExtSection v-if="commands.length" title="Comandos">
+    <AppSection v-if="commands.length" title="Comandos">
       <ul class="ext-list">
         <li v-for="command in commands" :key="command.id" class="ext-dev__row">
           <div>
             <strong>{{ command.label }}</strong>
             <span>{{ command.hint }}</span>
           </div>
-          <ExtButton
+          <AppButton
             v-if="running && job?.id === command.id"
             icon="stop"
             label="Parar"
             @click="act(stopCommand)"
           />
-          <ExtButton
+          <AppButton
             v-else
             icon="play"
             label="Rodar"
@@ -98,17 +98,17 @@
               Claude Code.</span
             >
           </div>
-          <ExtButton icon="copy" label="Copiar" @click="copy(PATCH_SKILL)" />
+          <AppButton icon="copy" label="Copiar" @click="copy(PATCH_SKILL)" />
         </li>
       </ul>
       <div v-if="job" class="ext-dev__job">
         <div class="ext-dev__foot" role="status">
-          <ExtIcon v-if="running" name="spinner" spin />
+          <AppIcon v-if="running" name="spinner" spin />
           <strong :data-state="job.state"
             >{{ job.label }}: {{ outcome }}</strong
           >
           <span>{{ duration }}</span>
-          <ExtButton
+          <AppButton
             v-if="!running && job.output"
             class="ext-dev__end"
             icon="copy"
@@ -118,9 +118,9 @@
         </div>
         <pre v-if="job.output" ref="output">{{ job.output }}</pre>
       </div>
-    </ExtSection>
+    </AppSection>
 
-    <ExtSection v-if="status" title="Pendências">
+    <AppSection v-if="status" title="Pendências">
       <table class="ext-table ext-dev__specs">
         <thead>
           <tr>
@@ -139,21 +139,21 @@
           </tr>
         </tbody>
       </table>
-      <ExtFold
+      <AppCollapsible
         v-if="report"
         icon="note"
         :label="`Último relatório de patch (${ago(report.updatedAt)})`"
       >
         <pre>{{ report.text }}</pre>
-      </ExtFold>
-    </ExtSection>
+      </AppCollapsible>
+    </AppSection>
 
-    <ExtSection
+    <AppSection
       title="Estado das telas"
       intro="Uma linha por store. Personagem, liga e build zeram sozinhos na troca; o que está no perfil fica."
     >
       <StoreList />
-    </ExtSection>
+    </AppSection>
   </div>
 </template>
 
@@ -172,12 +172,12 @@ import {
 } from "vue";
 import { DateTime } from "luxon";
 import {
-  ExtBadge,
-  ExtButton,
-  ExtFold,
-  ExtIcon,
-  ExtNote,
-  ExtSection,
+  AppBadge,
+  AppButton,
+  AppCollapsible,
+  AppIcon,
+  AppCallout,
+  AppSection,
 } from "@/ext/ui/components";
 import { gameData, refreshGameData } from "@/ext/ui/game-data/game-data-store";
 import { showToast } from "@/ext/ui/toast/toast-store";

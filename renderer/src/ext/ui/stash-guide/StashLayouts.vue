@@ -1,5 +1,5 @@
 <template>
-  <ExtPickSheet v-if="layout" ref="sheet">
+  <AppMasterDetail v-if="layout" ref="sheet">
     <template #list>
       <div class="ext-pick-group">
         <h3>{{ t("stash_guide.tabs.layouts") }}</h3>
@@ -8,7 +8,7 @@
           role="listbox"
           :aria-label="t('stash_guide.tabs.layouts')"
         >
-          <ExtPickRow
+          <AppSelectableRow
             v-for="row in layouts"
             :key="row.id"
             :name="row.name"
@@ -20,14 +20,14 @@
       </div>
     </template>
     <div>
-      <ExtSheetHead :title="say(layout.name)" :note="costText">
+      <AppDetailHeader :title="say(layout.name)" :note="costText">
         <template #actions>
-          <ExtButton
+          <AppButton
             :label="t('stash_guide.see_affinity')"
             @click="state.tab = 'affinity'"
           />
         </template>
-      </ExtSheetHead>
+      </AppDetailHeader>
       <ul class="ext-stashg-chest">
         <li v-for="row in rows" :key="row.id">
           <h4>{{ row.name }}</h4>
@@ -47,7 +47,7 @@
         <StepList :steps="STASH_DAILY" />
       </section>
     </div>
-  </ExtPickSheet>
+  </AppMasterDetail>
 </template>
 
 <script lang="ts">
@@ -58,10 +58,10 @@ export default { name: "ExtStashLayouts" };
 import { computed, useTemplateRef } from "vue";
 import { layoutCost, type StashData } from "../../core/reference/stash";
 import {
-  ExtButton,
-  ExtPickRow,
-  ExtPickSheet,
-  ExtSheetHead,
+  AppButton,
+  AppSelectableRow,
+  AppMasterDetail,
+  AppDetailHeader,
 } from "../components";
 import StepList from "../endgame/StepList.vue";
 import { useNames } from "../endgame/use-endgame-data";

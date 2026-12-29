@@ -2,7 +2,7 @@
   <div class="lf-visual__editor">
     <label class="lf-visual__field">
       <span>{{ t("loot_filter_tabs.editor.font_size") }}</span>
-      <ExtInput
+      <AppInput
         class="lf-visual__num"
         type="number"
         min="1"
@@ -35,22 +35,22 @@
         @input="onColor(c.field, $event)"
       />
     </label>
-    <ExtCheckbox
+    <AppCheckbox
       class="lf-visual__field"
       :title="t('loot_filter_tabs.editor.no_border_hint')"
       :model-value="noBorder"
       @update:model-value="onNoBorder"
-      ><span>{{ t("loot_filter_tabs.editor.no_border") }}</span></ExtCheckbox
+      ><span>{{ t("loot_filter_tabs.editor.no_border") }}</span></AppCheckbox
     >
 
     <div class="lf-visual__group">
       <span>{{ t("loot_filter_tabs.editor.sound") }}</span>
-      <ExtSelect :model-value="visuals.sound?.id ?? 0" @change="onSoundId">
+      <AppSelect :model-value="visuals.sound?.id ?? 0" @change="onSoundId">
         <option :value="0">{{ t("loot_filter_tabs.editor.none") }}</option>
         <option v-for="id in SOUND_IDS" :key="id" :value="id">
           {{ id }}
         </option>
-      </ExtSelect>
+      </AppSelect>
       <template v-if="visuals.sound">
         <SoundWave
           :sound="visuals.sound"
@@ -58,7 +58,7 @@
           :label="t('loot_filter_tabs.editor.play')"
         />
         <span>{{ t("loot_filter_tabs.editor.volume") }}</span>
-        <ExtInput
+        <AppInput
           class="lf-visual__num"
           type="number"
           min="0"
@@ -71,7 +71,7 @@
 
     <div class="lf-visual__group">
       <span>{{ t("loot_filter_tabs.editor.effect") }}</span>
-      <ExtSelect
+      <AppSelect
         :model-value="visuals.effect?.color ?? ''"
         @change="onEffectColor"
       >
@@ -79,27 +79,27 @@
         <option v-for="c in FILTER_COLORS" :key="c" :value="c">
           {{ t(`loot_filter_tabs.colors.${c}`) }}
         </option>
-      </ExtSelect>
-      <ExtCheckbox
+      </AppSelect>
+      <AppCheckbox
         v-if="visuals.effect"
         :model-value="visuals.effect.temp"
         @update:model-value="onEffectTemp"
-        ><span>{{ t("loot_filter_tabs.editor.temp") }}</span></ExtCheckbox
+        ><span>{{ t("loot_filter_tabs.editor.temp") }}</span></AppCheckbox
       >
     </div>
 
     <div class="lf-visual__group">
       <span>{{ t("loot_filter_tabs.editor.minimap") }}</span>
-      <ExtSelect
+      <AppSelect
         :model-value="visuals.minimapIcon ? 'on' : ''"
         :aria-label="t('loot_filter_tabs.editor.minimap')"
         @change="onMinimapToggle"
       >
         <option value="">{{ t("loot_filter_tabs.editor.none") }}</option>
         <option value="on">{{ t("loot_filter_tabs.editor.minimap") }}</option>
-      </ExtSelect>
+      </AppSelect>
       <template v-if="visuals.minimapIcon">
-        <ExtSelect
+        <AppSelect
           :model-value="visuals.minimapIcon.size"
           :title="t('loot_filter_tabs.editor.size')"
           :aria-label="t('loot_filter_tabs.editor.size')"
@@ -108,8 +108,8 @@
           <option v-for="s in [0, 1, 2]" :key="s" :value="s">
             {{ t(`loot_filter_tabs.sizes.s${s}`) }}
           </option>
-        </ExtSelect>
-        <ExtSelect
+        </AppSelect>
+        <AppSelect
           :model-value="visuals.minimapIcon.color"
           :title="t('loot_filter_tabs.editor.color')"
           :aria-label="t('loot_filter_tabs.editor.color')"
@@ -118,8 +118,8 @@
           <option v-for="c in FILTER_COLORS" :key="c" :value="c">
             {{ t(`loot_filter_tabs.colors.${c}`) }}
           </option>
-        </ExtSelect>
-        <ExtSelect
+        </AppSelect>
+        <AppSelect
           :model-value="visuals.minimapIcon.shape"
           :title="t('loot_filter_tabs.editor.shape')"
           :aria-label="t('loot_filter_tabs.editor.shape')"
@@ -128,7 +128,7 @@
           <option v-for="s in MINIMAP_SHAPES" :key="s" :value="s">
             {{ t(`loot_filter_tabs.shapes.${s}`) }}
           </option>
-        </ExtSelect>
+        </AppSelect>
       </template>
     </div>
   </div>
@@ -140,7 +140,7 @@ import type {
   FilterVisuals,
   VisualOverride,
 } from "../../core/loot-filter/types";
-import { ExtCheckbox, ExtInput, ExtSelect } from "../components";
+import { AppCheckbox, AppInput, AppSelect } from "../components";
 import { useExtI18n } from "../i18n";
 import {
   FILTER_COLORS,

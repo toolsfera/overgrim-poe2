@@ -31,7 +31,7 @@
       :aria-label="t(`ext.map_mods.${option.key}_hint`)"
       @click="decision = decision === option.id ? '-' : option.id"
     >
-      <span><ExtIcon :name="option.icon" /></span>
+      <span><AppIcon :name="option.icon" /></span>
     </button>
   </div>
 </template>
@@ -39,7 +39,7 @@
 <script lang="ts">
 import { defineComponent, computed, PropType } from "vue";
 import { useI18n } from "vue-i18n";
-import { ExtIcon } from "@/ext/ui/components"; // [ext]
+import { AppIcon } from "@/ext/ui/components"; // [ext]
 import { MAP_DECISIONS } from "@/ext/ui/settings/map-decisions"; // [ext]
 import {
   StatMatcher,
@@ -52,7 +52,7 @@ import { originalOf } from "@/ext/ui/settings/unsaved/unsaved-store"; // [ext]
 
 export default defineComponent({
   emits: [],
-  components: { ExtIcon },
+  components: { AppIcon },
   props: {
     matcher: {
       type: Object as PropType<StatMatcher>,

@@ -1,6 +1,6 @@
 <template>
   <section class="ext-catalog">
-    <ExtBanner
+    <AppWindowBanner
       compact
       art="lookup"
       tag="h3"
@@ -8,7 +8,7 @@
       :intro="t('widget_menu.add_intro')"
     />
     <div class="ext-catalog__search">
-      <ExtInput
+      <AppInput
         ref="searchInput"
         v-model="query"
         type="search"
@@ -33,7 +33,7 @@
           class="ext-catalog__entry"
           @click="emit('pick', entry.type)"
         >
-          <ExtSlot
+          <AppItemSlot
             size="2.5rem"
             :image="widgetImage(entry.type)"
             :icon="WIDGET_TYPE_ICONS[entry.type] ?? 'windows'"
@@ -41,7 +41,7 @@
           <span class="ext-catalog__text">
             <span class="ext-catalog__title">
               {{ entry.name }}
-              <ExtIcon
+              <AppIcon
                 name="check"
                 v-if="entry.present"
                 class="ext-catalog__present"
@@ -57,21 +57,21 @@
         </button>
       </section>
     </div>
-    <ExtEmptyState
+    <AppEmptyState
       v-else
       scene="search"
       compact
       :headline="t('empty_state.search_headline')"
       :title="t('guides.no_results', [query.trim()])"
     >
-      <ExtButton
+      <AppButton
         small
         variant="ghost"
         icon="close"
         :label="t('empty_state.clear_search')"
         @click="query = ''"
       />
-    </ExtEmptyState>
+    </AppEmptyState>
   </section>
 </template>
 
@@ -79,12 +79,12 @@
 import { computed, nextTick, onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import {
-  ExtBanner,
-  ExtButton,
-  ExtEmptyState,
-  ExtIcon,
-  ExtInput,
-  ExtSlot,
+  AppWindowBanner,
+  AppButton,
+  AppEmptyState,
+  AppIcon,
+  AppInput,
+  AppItemSlot,
 } from "../components";
 import { extKey, useExtI18n } from "../i18n";
 import { groupByCategory } from "./widget-categories";

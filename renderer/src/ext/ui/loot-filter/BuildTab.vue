@@ -1,5 +1,5 @@
 <template>
-  <ExtNow
+  <AppNextActionBanner
     v-if="loaded"
     :eyebrow="t(inSync ? 'loot_filter_build.title' : 'loot_filter_build.fast')"
     :title="
@@ -8,23 +8,23 @@
     :note="summary"
   >
     <template #actions>
-      <ExtButton
+      <AppButton
         v-if="!inSync"
         variant="primary"
         icon="person"
         :label="t('loot_filter_build.use')"
         @click="useBuild"
       />
-      <ExtButton
+      <AppButton
         v-if="build"
         :label="t('loot_filter_build.clear')"
         @click="setBuildFilter()"
       />
     </template>
-  </ExtNow>
+  </AppNextActionBanner>
   <NeedsBuild v-else-if="!selectedBuild" gain="filter" />
 
-  <ExtBand
+  <AppTopicBand
     :title="t('loot_filter_build.weapons')"
     :note="t('loot_filter_build.weapons_note')"
   >
@@ -35,8 +35,8 @@
       :selected="weapons"
       @pick="weapons = toggled(weapons, $event)"
     />
-  </ExtBand>
-  <ExtBand
+  </AppTopicBand>
+  <AppTopicBand
     :title="t('loot_filter_build.defences')"
     :note="t('loot_filter_build.defences_note')"
   >
@@ -49,7 +49,7 @@
         :aria-pressed="defences.includes(d)"
         @click="defences = toggled(defences, d)"
       >
-        <ExtSlot
+        <AppItemSlot
           size="2.5rem"
           :icon="DEFENCE_ICONS[d]"
           :active="defences.includes(d)"
@@ -57,18 +57,18 @@
         <span>{{ t(`loot_filter_build.defence.${d}`) }}</span>
       </button>
     </div>
-  </ExtBand>
-  <ExtBand
+  </AppTopicBand>
+  <AppTopicBand
     :title="t('loot_filter_build.options')"
     :note="picked ? undefined : t('loot_filter_build.pick_first')"
   >
     <template v-if="picked">
       <div>
         <div class="lf-build__row">
-          <ExtSwitch v-model="showRares">{{
+          <AppSwitch v-model="showRares">{{
             t("loot_filter_build.show_rares")
-          }}</ExtSwitch>
-          <ExtSelect
+          }}</AppSwitch>
+          <AppSelect
             v-if="showRares"
             v-model="raresMode"
             :options="raresOptions"
@@ -88,9 +88,9 @@
         </div>
       </div>
       <div>
-        <ExtSwitch v-model="showUniques" :disabled="!uniques.length">{{
+        <AppSwitch v-model="showUniques" :disabled="!uniques.length">{{
           t("loot_filter_build.show_uniques")
-        }}</ExtSwitch>
+        }}</AppSwitch>
         <p v-if="!uniques.length" class="hl-note">
           {{ t("loot_filter_build.uniques_none") }}
         </p>
@@ -103,16 +103,16 @@
         </div>
       </div>
       <div>
-        <ExtSwitch v-model="hideUnused">{{
+        <AppSwitch v-model="hideUnused">{{
           t("loot_filter_build.hide_unused")
-        }}</ExtSwitch>
+        }}</AppSwitch>
         <p class="hl-note">{{ t("loot_filter_build.hide_note") }}</p>
       </div>
     </template>
     <p class="hl-note">{{ t("loot_filter_build.intro") }}</p>
-  </ExtBand>
+  </AppTopicBand>
   <div v-if="build && !loaded">
-    <ExtButton
+    <AppButton
       :label="t('loot_filter_build.clear')"
       @click="setBuildFilter()"
     />
@@ -153,12 +153,12 @@ import {
   sourceDoc,
 } from "./loot-filter-store";
 import {
-  ExtBand,
-  ExtButton,
-  ExtNow,
-  ExtSelect,
-  ExtSlot,
-  ExtSwitch,
+  AppTopicBand,
+  AppButton,
+  AppNextActionBanner,
+  AppSelect,
+  AppItemSlot,
+  AppSwitch,
 } from "../components";
 
 const { t } = useExtI18n();

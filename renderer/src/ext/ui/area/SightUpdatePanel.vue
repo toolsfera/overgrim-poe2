@@ -1,6 +1,6 @@
 <template>
   <div class="ext-update">
-    <ExtButton
+    <AppButton
       small
       icon="globe"
       :label="t('sight_update.ask')"
@@ -35,7 +35,7 @@
               }}
             </template>
             <template v-else>
-              <ExtIcon name="minus" />
+              <AppIcon name="minus" />
               {{
                 t("sight_update.remove", [
                   gameName(change.name),
@@ -46,13 +46,13 @@
           </li>
         </ul>
         <div class="ext-update__row">
-          <ExtButton
+          <AppButton
             small
             icon="check"
             :label="t('sight_update.apply')"
             @click="apply"
           />
-          <ExtButton
+          <AppButton
             small
             variant="ghost"
             :label="t('sight_update.discard')"
@@ -75,7 +75,7 @@
 
     <p v-else-if="saved" class="ext-update__row">
       {{ t("sight_update.saved", [when(saved.at), saved.patch || "?"]) }}
-      <ExtButton
+      <AppButton
         small
         variant="ghost"
         icon="undo"
@@ -98,7 +98,7 @@ import {
   type UpdateArea,
 } from "../../core/reference/sight-updates";
 import { aiErrorMessage } from "../ai/ai-feedback";
-import { ExtButton, ExtIcon } from "../components";
+import { AppButton, AppIcon } from "../components";
 import { gameName } from "../game-names";
 import { intlLocale, useExtI18n } from "../i18n";
 import { sightIcon } from "./sight-chips";

@@ -5,7 +5,7 @@
     data-tone="soft"
   >
     <p>{{ t(`missing.hint.${what}`) }}</p>
-    <ExtButton
+    <AppButton
       small
       icon="person"
       :label="t('missing.bring')"
@@ -24,7 +24,7 @@ import {
   selectedBuild,
   selectedPlan,
 } from "../build-checker/selected-build";
-import { ExtButton } from "../components";
+import { AppButton } from "../components";
 import { useOpenWidget } from "../composables/use-open-widget";
 import { useExtI18n } from "../i18n";
 import type { missingPt } from "./missing-messages";

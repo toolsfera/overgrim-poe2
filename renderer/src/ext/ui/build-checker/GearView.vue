@@ -1,5 +1,5 @@
 <template>
-  <ExtPickSheet ref="layout" class="ext-gear">
+  <AppMasterDetail ref="layout" class="ext-gear">
     <template v-if="!hasGuide" #top>
       <p class="ext-gear__muted">{{ t("build_checker.gear.no_guide") }}</p>
     </template>
@@ -17,7 +17,7 @@
       :piece="current"
       :has-guide="hasGuide"
     />
-  </ExtPickSheet>
+  </AppMasterDetail>
 </template>
 
 <script lang="ts">
@@ -40,7 +40,7 @@ import {
   localBaseName,
   localUniqueName,
 } from "../../adapters/ee2-data/known-uniques";
-import { ExtPickSheet } from "../components";
+import { AppMasterDetail } from "../components";
 import { useExtI18n } from "../i18n";
 import GearList from "./GearList.vue";
 import GearDetail, { type GearPiece } from "./GearDetail.vue";

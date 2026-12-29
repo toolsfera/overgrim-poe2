@@ -12,7 +12,7 @@
               @refresh="refreshBuildFromItem"
             />
           </div>
-          <ExtBadge
+          <AppBadge
             v-else-if="guide"
             tone="gold"
             icon="check"
@@ -45,7 +45,7 @@ import type {
 } from "../../adapters/ee2/overlay";
 import MapCheck from "../../adapters/ee2/MapCheck";
 import { isChargedItem } from "../../adapters/ee2-item/charged-item";
-import { ExtBadge } from "../components";
+import { AppBadge } from "../components";
 import { useExtI18n } from "../i18n";
 import { useModGuide } from "../build-checker/mod-guide";
 import PobActions from "../build-checker/PobActions.vue";

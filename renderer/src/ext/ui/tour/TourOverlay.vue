@@ -18,7 +18,7 @@
     >
       <header>
         <img v-if="image" :src="image" alt="" />
-        <ExtIcon v-else :name="step.icon ?? 'dot'" />
+        <AppIcon v-else :name="step.icon ?? 'dot'" />
         <div>
           <small>{{
             t("tour.progress", { at: position + 1, total: path.length })
@@ -34,11 +34,11 @@
       </p>
       <div v-if="step.id === 'price'" class="ext-tour__sample">
         <strong>{{ t("tour.sample.item") }}</strong>
-        <ExtBadge :label="t('tour.sample.tag')" />
-        <ExtFacts :facts="itemFacts" />
+        <AppBadge :label="t('tour.sample.tag')" />
+        <AppKeyValueList :facts="itemFacts" />
       </div>
       <p class="ext-tour__tip">
-        <ExtIcon name="tip" />
+        <AppIcon name="tip" />
         <span>
           <template v-for="(part, i) in tip" :key="i">
             <kbd v-if="part.key">{{ part.text }}</kbd>
@@ -47,24 +47,24 @@
         </span>
       </p>
       <footer>
-        <ExtButton
+        <AppButton
           v-if="!last"
           variant="ghost"
           class="ext-tour__skip"
           :label="t('tour.skip')"
           @click="close"
         />
-        <ExtButton
+        <AppButton
           v-if="position > 0"
           :label="t('tour.back')"
           @click="go(-1)"
         />
-        <ExtButton
+        <AppButton
           v-if="!tourFull && (last || position === 0)"
           :label="t(last ? 'tour.more' : 'tour.all')"
           @click="showAll"
         />
-        <ExtButton
+        <AppButton
           ref="nextButton"
           variant="cta"
           :label="
@@ -94,7 +94,7 @@ import type { WidgetManager } from "../../adapters/ee2/overlay";
 import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
 import { placeCallout } from "../../core/layout/callout";
 import type { Box } from "../../core/layout/free-spot";
-import { ExtBadge, ExtButton, ExtFacts, ExtIcon } from "../components";
+import { AppBadge, AppButton, AppKeyValueList, AppIcon } from "../components";
 import {
   activeDockId,
   DOCKABLE_TYPES,

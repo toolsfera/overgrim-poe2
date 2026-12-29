@@ -11,7 +11,7 @@
         class="ext-finish__item"
         :data-risky="step.risky || undefined"
       >
-        <ExtIcon :name="stepIcon(step.kind)" class="ext-finish__ico" />
+        <AppIcon :name="stepIcon(step.kind)" class="ext-finish__ico" />
         <div v-if="step.kind === 'vaal'" class="ext-finish__body">
           <strong>{{ msg.endgame.vaal_title }}</strong>
           <span>{{ msg.endgame.vaal_body }}</span>
@@ -29,7 +29,7 @@ import {
   endgameFinishPlan,
   type EndgameFinishKind,
 } from "../../core/crafting/endgame-finish";
-import { ExtIcon } from "../components";
+import { AppIcon } from "../components";
 import type { IconName } from "../icons/icons";
 import { usePricingMessages } from "../pricing/pricing-messages";
 

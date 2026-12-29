@@ -1,36 +1,36 @@
 <template>
-  <ExtNow
+  <AppNextActionBanner
     v-if="!saved.length"
     :eyebrow="t('empty_state.stash_headline')"
     :title="t('game_search.saved_start')"
   >
     <p>{{ t("game_search.saved_empty") }}</p>
     <template #actions>
-      <ExtButton
+      <AppButton
         variant="primary"
         icon="map"
         :label="t('game_search.waystones')"
         @click="$emit('build', 'waystone')"
       />
-      <ExtButton
+      <AppButton
         icon="vendor"
         :label="t('game_search.vendor')"
         @click="$emit('build', 'vendor')"
       />
-      <ExtButton
+      <AppButton
         icon="craft"
         :label="t('game_search.builder.title')"
         @click="$emit('build', 'builder')"
       />
     </template>
-  </ExtNow>
+  </AppNextActionBanner>
   <template v-else>
     <div class="ext-part ext-sgs__head" data-tone="goal">
       <p>{{ t("game_search.hotkeys_hint") }}</p>
-      <ExtSwitch
+      <AppSwitch
         :model-value="hotkeysEnabled"
         @update:model-value="$emit('toggle-hotkeys')"
-        >{{ t("game_search.hotkeys_on") }}</ExtSwitch
+        >{{ t("game_search.hotkeys_on") }}</AppSwitch
       >
     </div>
     <table class="ext-table ext-table--stack ext-sgs__table">
@@ -69,21 +69,21 @@
           </td>
           <td>
             <span class="ext-sgs__actions">
-              <ExtButton
+              <AppButton
                 variant="primary"
                 icon="paste"
                 :hint="t('game_search.paste_hint')"
                 :label="t('game_search.paste')"
                 @click="$emit('paste', s.text)"
               />
-              <ExtButton
+              <AppButton
                 variant="ghost"
                 icon="copy"
                 icon-only
                 :label="t('game_search.copy')"
                 @click="$emit('copy', s.text)"
               />
-              <ExtButton
+              <AppButton
                 variant="ghost"
                 icon="test"
                 icon-only
@@ -91,7 +91,7 @@
                 :hint="t('game_search.test_hint')"
                 @click="$emit('test', s.text)"
               />
-              <ExtButton
+              <AppButton
                 variant="ghost"
                 icon="edit"
                 icon-only
@@ -104,7 +104,7 @@
                 "
                 @click="$emit('edit', s)"
               />
-              <ExtButton
+              <AppButton
                 variant="ghost"
                 icon="trash"
                 icon-only
@@ -127,12 +127,12 @@ import {
   type SavedGameSearch,
 } from "../../core/search/saved-searches";
 import { useExtI18n } from "../i18n";
-import { ExtButton, ExtNow, ExtSwitch } from "../components";
+import { AppButton, AppNextActionBanner, AppSwitch } from "../components";
 
 /** Lista das buscas salvas: colar, copiar, testar, editar, apagar e atalho de cada uma. */
 export default defineComponent({
   name: "ExtSavedGameSearches",
-  components: { ExtButton, ExtNow, ExtSwitch, HotkeyInput },
+  components: { AppButton, AppNextActionBanner, AppSwitch, HotkeyInput },
   props: {
     saved: { type: Array as PropType<SavedGameSearch[]>, required: true },
     hotkeysEnabled: { type: Boolean, required: true },

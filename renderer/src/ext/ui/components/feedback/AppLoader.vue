@@ -20,8 +20,8 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { skinMemeUrl } from "../../core/skins/skins";
-import { activeSkinId } from "../theme/use-skin";
+import { skinMemeUrl } from "../../../core/skins/skins";
+import { activeSkinId } from "../../theme/use-skin";
 
 /**
  * Loader característico do Overgrim: o Encapuzado girando dentro do aro rúnico. Anda mesmo com as

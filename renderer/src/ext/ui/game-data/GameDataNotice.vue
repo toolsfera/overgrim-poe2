@@ -5,12 +5,12 @@
     :data-kind="notice.kind"
     role="status"
   >
-    <ExtIcon :name="icon" />
+    <AppIcon :name="icon" />
     <div class="ext-gdata__text">
       <strong>{{ title }}</strong>
       <span>{{ t(`game_data.${notice.kind}.text`) }}</span>
     </div>
-    <ExtButton
+    <AppButton
       v-if="notice.kind === 'ready'"
       variant="primary"
       icon="refresh"
@@ -18,28 +18,28 @@
       @click="useNewGameData"
     />
     <template v-else-if="notice.kind === 'app'">
-      <ExtButton
+      <AppButton
         v-if="appReady"
         variant="primary"
         icon="refresh"
         :label="t('game_data.restart')"
         @click="restartApp"
       />
-      <ExtButton
+      <AppButton
         v-else
         variant="primary"
         :href="APP_RELEASES_URL"
         :label="t('game_data.download')"
       />
     </template>
-    <ExtButton
+    <AppButton
       v-else-if="notice.kind === 'behind'"
       icon="refresh"
       :loading="gameDataBusy"
       :label="t('game_data.search')"
       @click="searchGameData"
     />
-    <ExtButton
+    <AppButton
       variant="ghost"
       icon="close"
       icon-only
@@ -57,7 +57,7 @@ export default { name: "ExtGameDataNotice" };
 import { computed } from "vue";
 import { APP_RELEASES_URL } from "@ipc/ext/brand";
 import { Host } from "../../adapters/ee2/ipc";
-import { ExtButton, ExtIcon } from "../components";
+import { AppButton, AppIcon } from "../components";
 import { useExtI18n } from "../i18n";
 import {
   currentNotice as notice,

@@ -2,7 +2,7 @@
   <section class="ext-theme ext-float">
     <header>
       <h2>{{ title }}</h2>
-      <ExtButton
+      <AppButton
         icon-only
         small
         variant="ghost"
@@ -11,7 +11,7 @@
         @click="toggleEdit"
       />
     </header>
-    <ExtInput
+    <AppInput
       v-if="editing"
       :model-value="config.wmTitle"
       :placeholder="t('floating.stash.title')"
@@ -27,7 +27,7 @@
           :title="t('floating.stash.use', { text: entry.text })"
           @click="emit('search', entry.text)"
         >
-          <ExtIcon name="search" />
+          <AppIcon name="search" />
           <span class="ext-float__name">
             {{ entry.name || plain(entry.text) }}
             <small v-if="entry.name">{{ entry.text }}</small>
@@ -36,7 +36,7 @@
             entry.hotkey
           }}</kbd>
         </button>
-        <ExtButton
+        <AppButton
           v-if="editing"
           icon-only
           small
@@ -47,7 +47,7 @@
         />
       </li>
     </ul>
-    <ExtEmptyState
+    <AppEmptyState
       v-else-if="!creating"
       compact
       scene="stash"
@@ -55,14 +55,14 @@
       :title="t('empty_state.stash_title')"
       :description="t('empty_state.stash_description')"
     >
-      <ExtButton
+      <AppButton
         small
         variant="primary"
         icon="plus"
         :label="t('empty_state.stash_create')"
         @click="creating = true"
       />
-      <ExtButton
+      <AppButton
         v-if="openWidget"
         small
         variant="ghost"
@@ -71,31 +71,31 @@
         :hint="t('floating.stash.build_hint')"
         @click="openWidget('ext-game-search')"
       />
-    </ExtEmptyState>
+    </AppEmptyState>
 
     <form
       v-if="editing || creating"
       class="ext-float__form"
       @submit.prevent="add"
     >
-      <ExtInput
+      <AppInput
         v-model="draft.text"
         :placeholder="t('floating.stash.text')"
         :aria-label="t('floating.stash.text')"
       />
-      <ExtInput
+      <AppInput
         v-model="draft.name"
         :placeholder="t('floating.stash.name')"
         :aria-label="t('floating.stash.name')"
       />
-      <ExtButton
+      <AppButton
         type="submit"
         small
         icon="plus"
         :disabled="!draft.text.trim()"
         :label="t('floating.stash.add')"
       />
-      <ExtButton
+      <AppButton
         v-if="openWidget"
         small
         variant="ghost"
@@ -105,11 +105,11 @@
         @click="openWidget('ext-game-search')"
       />
     </form>
-    <ExtSwitch
+    <AppSwitch
       v-if="hasHotkeys"
       :model-value="config.enableHotkeys"
       @update:model-value="setHotkeys"
-      >{{ t("floating.stash.hotkeys") }}</ExtSwitch
+      >{{ t("floating.stash.hotkeys") }}</AppSwitch
     >
   </section>
 </template>
@@ -124,11 +124,11 @@ import { computed, reactive, ref } from "vue";
 import { pushHostConfig, saveConfig } from "../../adapters/ee2/config";
 import type { StashSearchWidget } from "../../adapters/ee2/overlay";
 import {
-  ExtButton,
-  ExtEmptyState,
-  ExtIcon,
-  ExtInput,
-  ExtSwitch,
+  AppButton,
+  AppEmptyState,
+  AppIcon,
+  AppInput,
+  AppSwitch,
 } from "../components";
 import { useOpenWidget } from "../composables/use-open-widget";
 import { useExtI18n } from "../i18n";

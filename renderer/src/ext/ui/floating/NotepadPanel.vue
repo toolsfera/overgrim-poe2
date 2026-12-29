@@ -1,7 +1,7 @@
 <template>
   <section class="ext-theme ext-float" :style="{ width: WIDTHS[size] }">
     <header>
-      <ExtInput
+      <AppInput
         v-if="editing"
         :model-value="ownTitle"
         :placeholder="t('floating.stash.title')"
@@ -10,7 +10,7 @@
       />
       <h2 v-else>{{ title }}</h2>
       <template v-if="editing">
-        <ExtButton
+        <AppButton
           icon-only
           small
           variant="ghost"
@@ -19,7 +19,7 @@
           :label="t('tooltips.notepad_narrower')"
           @click="resize(-1)"
         />
-        <ExtButton
+        <AppButton
           icon-only
           small
           variant="ghost"
@@ -48,7 +48,7 @@ export default { name: "ExtNotepadPanel" };
 <script setup lang="ts">
 import { computed } from "vue";
 import type { NotepadWidget } from "../../adapters/ee2/overlay";
-import { ExtButton, ExtInput } from "../components";
+import { AppButton, AppInput } from "../components";
 import { isDefaultTitle } from "../dock/widget-icons";
 import { useExtI18n } from "../i18n";
 

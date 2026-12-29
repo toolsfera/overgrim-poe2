@@ -5,7 +5,7 @@
  * e a que está salva no app não pode entrar nela.
  */
 
-/* --- Botão principal: um por tela (ExtButton variant="cta") -------------- */
+/* --- Botão principal: um por tela (AppButton variant="cta") -------------- */
 .ext-button--cta {
   min-height: var(--ext-option);
   padding-inline: var(--ext-space-4);
@@ -350,7 +350,7 @@
   --ext-space-4: 1.375rem;
 }
 
-/* --- Arte dos itens (ExtSlot) -------------------------------------------- */
+/* --- Arte dos itens (AppItemSlot) -------------------------------------------- */
 @scope ([data-ext-frame="solta"]) to (:scope .ext-sample) {
   :scope .ext-slot:not(.ext-slot--on, .ext-slot--danger) {
     border-color: transparent;

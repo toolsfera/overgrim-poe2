@@ -1,6 +1,6 @@
 <template>
   <span class="ext-level">
-    <ExtButton
+    <AppButton
       icon-only
       small
       icon="minus"
@@ -8,7 +8,7 @@
       :disabled="!known || level <= 1"
       @click="set(level - 1)"
     />
-    <ExtInput
+    <AppInput
       :model-value="known ? level : undefined"
       :model-modifiers="{ number: true }"
       type="number"
@@ -20,7 +20,7 @@
       @update:model-value="set"
       @mousewheel.stop
     />
-    <ExtButton
+    <AppButton
       icon-only
       small
       icon="plus"
@@ -32,7 +32,7 @@
 </template>
 
 <script setup lang="ts">
-import { ExtButton, ExtInput } from "../components";
+import { AppButton, AppInput } from "../components";
 import { useExtI18n } from "../i18n";
 
 /** O nível do personagem, para corrigir quando o log não disse o certo. */

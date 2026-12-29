@@ -1,6 +1,6 @@
 <template>
   <ul class="ext-tips">
-    <ExtStepRow
+    <AppChecklistStep
       v-for="tip in tips"
       :key="tip.id"
       :image="tip.item ? itemIcon(tip.item) : endgameArt(tip.art!)"
@@ -11,7 +11,7 @@
           <RichText :text="point" />
         </li>
       </ul>
-    </ExtStepRow>
+    </AppChecklistStep>
   </ul>
 </template>
 
@@ -22,7 +22,7 @@ export default { name: "ExtTipRows" };
 <script setup lang="ts">
 import { itemIcon } from "../../adapters/ee2-data/crafting-text";
 import type { EndgameTip } from "../../core/endgame/endgame";
-import { ExtStepRow } from "../components";
+import { AppChecklistStep } from "../components";
 import RichText from "./RichText.vue";
 import { endgameArt, useNames } from "./use-endgame-data";
 

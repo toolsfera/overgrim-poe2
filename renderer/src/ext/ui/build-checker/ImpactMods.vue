@@ -3,7 +3,7 @@
     <header class="ext-impact__head">
       <h3>
         {{ t("build_checker.impact.mods_of", { skill: skillName }) }}
-        <ExtIcon
+        <AppIcon
           name="info"
           class="ext-impact__info"
           role="img"
@@ -11,9 +11,9 @@
           :aria-label="t('build_checker.impact.mods_hint')"
         />
       </h3>
-      <ExtTabs v-model="side" :tabs="tabs" />
+      <AppTabs v-model="side" :tabs="tabs" />
     </header>
-    <ExtLoader
+    <AppLoader
       v-if="!report && !failed"
       compact
       :label="t('build_checker.impact.measuring')"
@@ -35,13 +35,13 @@
                 <em data-guide>{{ t("build_checker.impact.in_guide") }}</em>
               </template>
               <template #end
-                ><ExtIcon name="info" class="ext-impact__info"
+                ><AppIcon name="info" class="ext-impact__info"
               /></template>
             </ImpactRow>
           </ImpactModSources>
         </li>
       </ul>
-      <ExtButton
+      <AppButton
         v-if="rows.length > FIRST"
         small
         variant="ghost"
@@ -53,7 +53,7 @@
         "
         @click="all = !all"
       />
-      <ExtFold
+      <AppCollapsible
         v-if="report.nothing.length"
         :label="
           t('build_checker.impact.nothing', {
@@ -62,17 +62,17 @@
           })
         "
       >
-        <ExtNote :text="t('build_checker.impact.nothing_hint')" />
+        <AppCallout :text="t('build_checker.impact.nothing_hint')" />
         <ul class="ext-impact__nothing">
           <li v-for="row in report.nothing" :key="row.key">
             {{ textOf(row) }}
           </li>
         </ul>
-        <ExtNote
+        <AppCallout
           v-if="report.unread"
           :text="t('build_checker.impact.unread', { n: report.unread })"
         />
-      </ExtFold>
+      </AppCollapsible>
     </template>
   </section>
 </template>
@@ -96,12 +96,12 @@ import {
 import { priorityFor } from "../../core/build-plan/slot-priorities";
 import type { StatPriority } from "../../core/build-plan/stat-priority";
 import {
-  ExtButton,
-  ExtFold,
-  ExtIcon,
-  ExtLoader,
-  ExtNote,
-  ExtTabs,
+  AppButton,
+  AppCollapsible,
+  AppIcon,
+  AppLoader,
+  AppCallout,
+  AppTabs,
 } from "../components";
 import { useItemClassName } from "../crafting/item-classes";
 import ExtModValueText from "../crafting/ModValueText";

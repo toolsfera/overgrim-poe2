@@ -1,13 +1,13 @@
 <template>
   <section class="ext-part ext-tips__once" data-tone="care">
     <p>
-      <ExtIcon name="warning" />
+      <AppIcon name="warning" />
       <span>
         <b>{{ t("endgame.one_try") }}</b>
         {{ t("endgame.one_try_hint") }}
       </span>
     </p>
-    <ExtCells
+    <AppCardGrid
       :cells="
         oneTry.map((map) => ({
           key: map.en,
@@ -16,14 +16,14 @@
       "
     />
   </section>
-  <ExtBand
+  <AppTopicBand
     v-for="group in groups"
     :key="group.id"
     :title="t(`endgame.tip_groups.${group.id}`)"
     :note="t(`endgame.tip_groups.${group.id}_hint`)"
   >
     <TipRows :tips="group.tips" />
-  </ExtBand>
+  </AppTopicBand>
 </template>
 
 <script lang="ts">
@@ -34,7 +34,7 @@ export default { name: "ExtEndgameTips" };
 import { computed } from "vue";
 import type { EndgameTip } from "../../core/endgame/endgame";
 import type { LocalizedText } from "../../core/waystone/types";
-import { ExtBand, ExtCells, ExtIcon } from "../components";
+import { AppTopicBand, AppCardGrid, AppIcon } from "../components";
 import { useExtI18n } from "../i18n";
 import TipRows from "./TipRows.vue";
 import { useNames } from "./use-endgame-data";

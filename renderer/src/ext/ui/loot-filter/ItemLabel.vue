@@ -52,7 +52,7 @@
           playAlertPreview(visuals.sound.id, visuals.sound.volume, soundType)
         "
       >
-        <ExtIcon name="sound" />
+        <AppIcon name="sound" />
         {{ visuals.sound.id }}
       </button>
     </span>
@@ -64,7 +64,7 @@ let instances = 0;
 </script>
 
 <script setup lang="ts">
-import ExtIcon from "../components/ExtIcon.vue";
+import AppIcon from "../components/ui/AppIcon.vue";
 import { computed } from "vue";
 import type { FilterVisuals } from "../../core/loot-filter/types";
 import { useExtI18n } from "../i18n";

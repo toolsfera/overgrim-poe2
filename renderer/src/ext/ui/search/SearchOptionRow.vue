@@ -1,15 +1,15 @@
 <template>
   <div class="ext-so" :data-on="on">
-    <ExtCheckbox
+    <AppCheckbox
       class="ext-so__check"
       :model-value="on"
       :disabled="!label"
       @update:model-value="$emit('update:on', $event)"
-      ><span>{{ label || t("game_search.no_text") }}</span></ExtCheckbox
+      ><span>{{ label || t("game_search.no_text") }}</span></AppCheckbox
     >
     <span v-if="label" class="ext-so__value">
       <span class="ext-so__min">{{ t("game_search.min_short") }}</span>
-      <ExtInput
+      <AppInput
         class="ext-so__num"
         type="number"
         min="0"
@@ -25,7 +25,7 @@
 
 <script setup lang="ts">
 import { useExtI18n } from "../i18n";
-import { ExtCheckbox, ExtInput } from "../components";
+import { AppCheckbox, AppInput } from "../components";
 
 /** Uma opção com mínimo. Escrever o número já marca a opção: não precisa de dois cliques. */
 const props = defineProps<{

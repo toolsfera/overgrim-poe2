@@ -7,7 +7,7 @@
         class="ext-catalog__sheet"
         :data-open="open || undefined"
       >
-        <ExtButton
+        <AppButton
           class="ext-catalog__close"
           small
           icon-only
@@ -23,8 +23,8 @@
 </template>
 
 <script setup lang="ts">
-import { useExtI18n } from "../i18n";
-import ExtButton from "./ExtButton.vue";
+import { useExtI18n } from "../../i18n";
+import AppButton from "../ui/AppButton.vue";
 
 /**
  * Lista comprida com a ficha ao lado, sempre à vista enquanto a lista rola. Na janela estreita não

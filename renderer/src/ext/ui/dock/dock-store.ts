@@ -135,7 +135,7 @@ export const { dockPanel, activeDockId, overlayOpenedByHotkey, stripBox } =
     }),
   });
 
-/** Dentro do painel: a moldura (ExtFrame) da janela não se desenha de novo. */
+/** Dentro do painel: a moldura (AppWindowFrame) da janela não se desenha de novo. */
 export const DOCKED_KEY: InjectionKey<Ref<boolean>> = Symbol("ext-docked");
 
 // Modo dev: trocar este módulo no hot reload zera `dockPanel` e as janelas voltam a

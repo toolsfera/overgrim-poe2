@@ -1,11 +1,11 @@
 <template>
   <div class="ext-mods-sheet">
-    <ExtSheetHead
+    <AppDetailHeader
       :title="group.text"
       :note="t(`crafting.mods.sheet_${group.side}`, group.tiers.length)"
     >
       <template #title><ModValueText :text="group.text" /></template>
-    </ExtSheetHead>
+    </AppDetailHeader>
     <section
       v-if="group.guideRank || group.onItem"
       class="ext-part"
@@ -15,7 +15,7 @@
         {{ t("crafting.mods.guide_hint", [group.guideRank]) }}
       </p>
       <p v-if="group.onItem">
-        <ExtIcon name="check" /> {{ t("crafting.mods.on_item") }}
+        <AppIcon name="check" /> {{ t("crafting.mods.on_item") }}
       </p>
     </section>
     <section class="ext-part">
@@ -59,7 +59,7 @@ export default { name: "ExtModSheet" };
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { ExtIcon, ExtSheetHead } from "../components";
+import { AppIcon, AppDetailHeader } from "../components";
 import { useExtI18n } from "../i18n";
 import BuildHint from "../missing/BuildHint.vue";
 import type { ModGroupView } from "./ModGroupRow.vue";

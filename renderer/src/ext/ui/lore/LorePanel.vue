@@ -1,23 +1,23 @@
 <template>
-  <ExtWidgetLayout class="ext-theme ext-lore">
+  <AppWidgetLayout class="ext-theme ext-lore">
     <template #header>
-      <ExtBanner
+      <AppWindowBanner
         art="lore"
         :title="t('lore.name')"
         :intro="poe1 ? t('lore.poe1.hint') : limitHint"
       >
         <template #actions>
-          <ExtTabs
+          <AppTabs
             v-model="state.depth"
             :tabs="depths"
             :label="t('lore.depth.label')"
           />
         </template>
-      </ExtBanner>
+      </AppWindowBanner>
     </template>
 
     <template v-if="!error && lore && campaign && act" #toolbar>
-      <ExtStages
+      <AppStageTabs
         :model-value="poe1 ? POE1 : act.act"
         :stages="stages"
         :label="t('lore.name')"
@@ -25,31 +25,31 @@
       />
     </template>
 
-    <ExtNote v-if="error" tone="bad">
+    <AppCallout v-if="error" tone="bad">
       {{ t("reference.load_error", [error]) }}
-    </ExtNote>
-    <ExtNote
+    </AppCallout>
+    <AppCallout
       v-else-if="!lore || !campaign || !act"
       :text="t('reference.loading')"
     />
     <template v-else>
       <LogOff v-if="!poe1 && !state.spoilers" gain="lore" />
       <Poe1Overview v-if="poe1" :full="full" />
-      <ExtEmptyState
+      <AppEmptyState
         v-else-if="!act.open"
         scene="lore"
         :headline="t('empty_state.lore_locked_headline')"
         :title="t('empty_state.lore_locked_title')"
         :description="t('lore.act_locked')"
       >
-        <ExtButton
+        <AppButton
           variant="primary"
           :label="t('lore.already_passed')"
           @click="gate.ask(act.act)"
         />
-      </ExtEmptyState>
+      </AppEmptyState>
       <template v-else>
-        <ExtNow
+        <AppNextActionBanner
           :eyebrow="t(hereNow ? 'lore.you_are_here' : 'lore.in_short')"
           :title="text(act.title)"
         >
@@ -76,7 +76,7 @@
               </div>
             </div>
           </template>
-        </ExtNow>
+        </AppNextActionBanner>
 
         <section
           v-for="group in act.groups"
@@ -106,13 +106,13 @@
               <div class="ext-lore__body">
                 <h4>
                   {{ c.shown }}
-                  <ExtBadge
+                  <AppBadge
                     v-if="c.here"
                     tone="gold"
                     icon="pin"
                     :label="t('lore.here')"
                   />
-                  <ExtBadge
+                  <AppBadge
                     v-if="c.status === 'draft'"
                     tone="warn"
                     :label="t('lore.draft')"
@@ -126,7 +126,7 @@
                 <LoreText v-if="full && c.details" :text="text(c.details)" />
                 <footer>
                   <small v-if="c.areaName">
-                    <ExtIcon name="pin" /> {{ c.areaName }}
+                    <AppIcon name="pin" /> {{ c.areaName }}
                   </small>
                   <a
                     :href="c.wiki"
@@ -134,7 +134,7 @@
                     rel="noopener"
                     :title="t('lore.wiki')"
                     :aria-label="t('lore.wiki_of', [c.shown])"
-                    >Wiki <ExtIcon name="external"
+                    >Wiki <AppIcon name="external"
                   /></a>
                 </footer>
               </div>
@@ -156,7 +156,7 @@
             >
               <h4>
                 {{ place.name }}
-                <ExtBadge
+                <AppBadge
                   v-if="place.here"
                   tone="gold"
                   icon="pin"
@@ -173,7 +173,7 @@
         </section>
         <!-- Quem falta vira uma linha só, sem cartão vazio. -->
         <p v-if="act.locked" class="ext-lore__left">
-          <ExtIcon name="lock" />
+          <AppIcon name="lock" />
           <span>{{
             act.nextArea
               ? t("lore.left_area", [act.locked, act.nextArea])
@@ -185,15 +185,15 @@
         </p>
       </template>
 
-      <ExtNote :text="t('lore.credit')" />
+      <AppCallout :text="t('lore.credit')" />
     </template>
 
     <template v-if="!error && lore && campaign && act" #footer>
-      <ExtSwitch
+      <AppSwitch
         v-if="!poe1"
         :model-value="state.spoilers"
         @update:model-value="showAll($event)"
-        >{{ t("lore.spoilers") }}</ExtSwitch
+        >{{ t("lore.spoilers") }}</AppSwitch
       >
       <ContextualAi topic="lore" :context="aiContext" />
     </template>
@@ -203,7 +203,7 @@
       @close="gate.cancel()"
       @confirm="gate.confirm()"
     />
-  </ExtWidgetLayout>
+  </AppWidgetLayout>
 </template>
 
 <script lang="ts">
@@ -250,17 +250,17 @@ import Poe1Overview from "./Poe1Overview.vue";
 import SpoilerDialog from "./SpoilerDialog.vue";
 import ContextualAi from "../ai/ContextualAi.vue";
 import {
-  ExtBadge,
-  ExtBanner,
-  ExtButton,
-  ExtEmptyState,
-  ExtIcon,
-  ExtNote,
-  ExtNow,
-  ExtStages,
-  ExtSwitch,
-  ExtTabs,
-  ExtWidgetLayout,
+  AppBadge,
+  AppWindowBanner,
+  AppButton,
+  AppEmptyState,
+  AppIcon,
+  AppCallout,
+  AppNextActionBanner,
+  AppStageTabs,
+  AppSwitch,
+  AppTabs,
+  AppWidgetLayout,
 } from "../components";
 import { loreState as state } from "./lore-store";
 import { useSpoilerGate } from "./spoiler-gate";
@@ -273,18 +273,18 @@ export default defineComponent({
   name: "ExtLorePanel",
   components: {
     LogOff,
-    ExtWidgetLayout,
-    ExtIcon,
+    AppWidgetLayout,
+    AppIcon,
     ContextualAi,
-    ExtBadge,
-    ExtBanner,
-    ExtButton,
-    ExtEmptyState,
-    ExtNote,
-    ExtNow,
-    ExtStages,
-    ExtSwitch,
-    ExtTabs,
+    AppBadge,
+    AppWindowBanner,
+    AppButton,
+    AppEmptyState,
+    AppCallout,
+    AppNextActionBanner,
+    AppStageTabs,
+    AppSwitch,
+    AppTabs,
     LorePortrait,
     LoreText,
     Poe1Overview,

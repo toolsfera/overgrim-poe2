@@ -8,7 +8,7 @@
         }}
       </span>
     </figcaption>
-    <ExtTabs
+    <AppTabs
       v-model="where"
       :label="t('loot_filter.preview_where')"
       :tabs="[
@@ -46,7 +46,7 @@
         })
       }}
     </p>
-    <ExtFold
+    <AppCollapsible
       :label="t('loot_filter.preview_compare')"
       @toggle="comparing = ($event.target as HTMLDetailsElement).open"
     >
@@ -75,7 +75,7 @@
                 :class="{ 'lf-preview__selected': column.level === level }"
                 :title="actionText(column.examples[index].action)"
               >
-                <ExtIcon
+                <AppIcon
                   :name="icons[column.examples[index].action]"
                   :class="{
                     'lf-preview__shown':
@@ -90,7 +90,7 @@
           </tbody>
         </table>
       </div>
-    </ExtFold>
+    </AppCollapsible>
   </figure>
 </template>
 
@@ -111,7 +111,7 @@ import {
   type FilterDocument,
   type StrictnessLevel,
 } from "../../core/loot-filter/types";
-import { ExtFold, ExtIcon, ExtTabs } from "../components";
+import { AppCollapsible, AppIcon, AppTabs } from "../components";
 import { useExtI18n } from "../i18n";
 import { campaignLive } from "../reference/campaign-live";
 import ItemLabel from "./ItemLabel.vue";

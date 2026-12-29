@@ -1,7 +1,7 @@
 <template>
-  <ExtWidgetLayout class="ext-theme ext-omen">
+  <AppWidgetLayout class="ext-theme ext-omen">
     <template #header>
-      <ExtBanner
+      <AppWindowBanner
         art="omens"
         :title="t('crafting.omens.name')"
         :intro="t('crafting.omens.intro')"
@@ -11,7 +11,7 @@
     <template v-if="total" #toolbar>
       <GuideSearch v-model="query" guide="omens" :results="shown" />
       <div class="ext-filters">
-        <ExtTabs
+        <AppTabs
           v-model="aim"
           :tabs="aimTabs"
           :label="t('crafting.omens.aim.label')"
@@ -27,23 +27,23 @@
       @retry="retry"
     />
 
-    <ExtEmptyState
+    <AppEmptyState
       v-if="total && !shown"
       scene="craft"
       :headline="t('empty_state.search_headline')"
       :title="t('guides.no_results', [query.trim()])"
       :description="t('empty_state.search_description')"
     >
-      <ExtButton
+      <AppButton
         small
         variant="ghost"
         icon="close"
         :label="t('empty_state.clear_search')"
         @click="query = ''"
       />
-    </ExtEmptyState>
+    </AppEmptyState>
 
-    <ExtCatalog v-if="sections.length" v-model:open="open">
+    <AppCatalogLayout v-if="sections.length" v-model:open="open">
       <table class="ext-table ext-omen__table">
         <colgroup>
           <col class="ext-omen__col-name" />
@@ -53,7 +53,7 @@
         <thead>
           <tr>
             <th :aria-sort="ariaSort('name')">
-              <ExtSortHeader
+              <AppSortHeader
                 :sort="sort"
                 k="name"
                 :label="t('crafting.omens.col_omen')"
@@ -62,7 +62,7 @@
             </th>
             <th>{{ t("crafting.omens.col_effect") }}</th>
             <th class="ext-table__num" :aria-sort="ariaSort('price')">
-              <ExtSortHeader
+              <AppSortHeader
                 :sort="sort"
                 k="price"
                 :label="t('crafting.omens.col_price')"
@@ -102,11 +102,11 @@
         </tbody>
       </table>
       <template v-if="current" #sheet>
-        <ExtSheetHead :image="current.icon" :title="current.name">
+        <AppDetailHeader :image="current.icon" :title="current.name">
           <template #actions>
             <PriceCell :item="current.ref" />
           </template>
-        </ExtSheetHead>
+        </AppDetailHeader>
         <section class="ext-part">
           <p><OmenEffect :omen="current" /></p>
         </section>
@@ -119,12 +119,12 @@
           <StepList :steps="howTo" />
         </section>
       </template>
-    </ExtCatalog>
+    </AppCatalogLayout>
 
     <p v-if="sections.length" class="ext-omen__muted ext-omen__foot">
       {{ t("crafting.omens.price_note") }} {{ t("crafting.omens.source") }}
     </p>
-  </ExtWidgetLayout>
+  </AppWidgetLayout>
 </template>
 
 <script lang="ts">
@@ -162,14 +162,14 @@ import OmenEffect from "./OmenEffect.vue";
 import { useCatalog } from "../composables/use-catalog";
 import GuideSearch from "./GuideSearch.vue";
 import {
-  ExtBanner,
-  ExtButton,
-  ExtCatalog,
-  ExtEmptyState,
-  ExtSheetHead,
-  ExtSortHeader,
-  ExtTabs,
-  ExtWidgetLayout,
+  AppWindowBanner,
+  AppButton,
+  AppCatalogLayout,
+  AppEmptyState,
+  AppDetailHeader,
+  AppSortHeader,
+  AppTabs,
+  AppWidgetLayout,
 } from "../components";
 import { useSort } from "../composables/sort";
 
@@ -205,15 +205,15 @@ export default defineComponent({
   name: "ExtOmensPanel",
   components: {
     AppAsyncState,
-    ExtWidgetLayout,
+    AppWidgetLayout,
     GameDataStale,
-    ExtBanner,
-    ExtButton,
-    ExtCatalog,
-    ExtEmptyState,
-    ExtSheetHead,
-    ExtSortHeader,
-    ExtTabs,
+    AppWindowBanner,
+    AppButton,
+    AppCatalogLayout,
+    AppEmptyState,
+    AppDetailHeader,
+    AppSortHeader,
+    AppTabs,
     GuideSearch,
     OmenEffect,
     PriceCell,

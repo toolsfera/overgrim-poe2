@@ -1,7 +1,7 @@
 <template>
   <section v-if="view" class="ext-theme ext-gemguide">
     <header>
-      <ExtSlot size="2.5rem" :image="view.icon" icon="gem" />
+      <AppItemSlot size="2.5rem" :image="view.icon" icon="gem" />
       <div>
         <h3>{{ view.name }}</h3>
         <p>{{ view.about }}</p>
@@ -14,7 +14,7 @@
       :data-tone="answer.tone"
       role="status"
     >
-      <ExtIcon :name="answer.icon" />
+      <AppIcon :name="answer.icon" />
       <span>
         <strong>{{ answer.title }}</strong>
         {{ answer.detail }}
@@ -36,13 +36,13 @@
     </ul>
 
     <footer v-if="gem && openWidget">
-      <ExtButton
+      <AppButton
         small
         icon="book"
         :label="t('reference.gems.in_price.open')"
         @click="openGem"
       />
-      <ExtButton
+      <AppButton
         v-if="supports !== null"
         small
         icon="list"
@@ -75,7 +75,7 @@ import {
   isKnownGem,
   localGemName,
 } from "../../adapters/ee2-data/gem-text";
-import { ExtButton, ExtIcon, ExtSlot } from "../components";
+import { AppButton, AppIcon, AppItemSlot } from "../components";
 import type { IconName } from "../icons/icons";
 import GemCopyButton from "../build-checker/GemCopyButton.vue";
 import GemSwapLine from "../build-checker/GemSwapLine.vue";

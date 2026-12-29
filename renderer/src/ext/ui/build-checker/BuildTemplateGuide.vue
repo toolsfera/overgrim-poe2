@@ -1,18 +1,18 @@
 <template>
-  <ExtBand
+  <AppTopicBand
     v-if="options.length"
     class="ext-tguide"
     :title="t('build_checker.start.template.title')"
     :note="t('build_checker.start.template.text')"
   >
-    <ExtTabs
+    <AppTabs
       :model-value="templateId"
       :tabs="[{ value: '', label: t('quality.template.none') }, ...options]"
       :label="t('build_checker.start.template.title')"
       @update:model-value="pick(String($event))"
     />
     <template v-if="slots.length">
-      <ExtTabs v-model="part" nav :tabs="parts" />
+      <AppTabs v-model="part" nav :tabs="parts" />
       <BuildPathGems
         v-if="path && part === 'gems'"
         :path="path"
@@ -36,7 +36,7 @@
         {{ t("build_checker.start.template.where") }}
       </p>
     </template>
-  </ExtBand>
+  </AppTopicBand>
 </template>
 
 <script lang="ts">
@@ -46,7 +46,7 @@ export default { name: "ExtBuildTemplateGuide" };
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { saveConfig } from "../../adapters/ee2/config";
-import { ExtBand, ExtTabs } from "../components";
+import { AppTopicBand, AppTabs } from "../components";
 import { useExtI18n } from "../i18n";
 import { plainPriority, usePriorityLabel } from "../pricing/priority-label";
 import BuildPathGems from "./BuildPathGems.vue";

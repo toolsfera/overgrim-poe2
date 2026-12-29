@@ -1,7 +1,7 @@
 <template>
-  <ExtWidgetLayout class="ext-theme ext-mods">
+  <AppWidgetLayout class="ext-theme ext-mods">
     <template #header>
-      <ExtBanner
+      <AppWindowBanner
         art="mods-by-base"
         :title="t('crafting.mods.name')"
         :intro="t('crafting.mods.intro')"
@@ -21,7 +21,7 @@
 
       <!-- A peça e o nível do item: os dois decidem tudo o que vem embaixo. -->
       <div class="ext-filters">
-        <ExtTabs
+        <AppTabs
           v-if="pools.length > 1"
           :model-value="poolKey"
           :tabs="poolTabs"
@@ -41,7 +41,7 @@
           >
             {{ lt.label }}
           </button>
-          <ExtInput
+          <AppInput
             v-model.number="state.itemLevel"
             class="ext-mods__level"
             type="number"
@@ -52,7 +52,7 @@
         </div>
       </div>
       <div class="ext-filters">
-        <ExtTabs
+        <AppTabs
           :model-value="activeTheme"
           :tabs="themeTabs"
           :label="t('crafting.mods.theme_label')"
@@ -66,28 +66,28 @@
       {{ t("crafting.mods.load_error", [error]) }}
     </p>
     <template v-else-if="data">
-      <ExtEmptyState
+      <AppEmptyState
         v-if="!resultCount && query.trim()"
         scene="craft"
         :headline="t('empty_state.search_headline')"
         :title="t('guides.no_results', [query.trim()])"
         :description="t('empty_state.search_description')"
       >
-        <ExtButton
+        <AppButton
           small
           variant="ghost"
           icon="close"
           :label="t('empty_state.clear_search')"
           @click="query = ''"
         />
-      </ExtEmptyState>
-      <ExtCatalog v-else v-model:open="open">
+      </AppEmptyState>
+      <AppCatalogLayout v-else v-model:open="open">
         <div class="ext-mods__cols">
           <section v-for="col in columns" :key="col.id" class="ext-part">
             <h3 class="ext-mods__subtitle">
               {{ col.title }}
               <small>{{ col.groups.length }}</small>
-              <ExtIcon
+              <AppIcon
                 name="info"
                 role="img"
                 :title="col.hint"
@@ -110,7 +110,7 @@
               />
             </div>
             <!-- Os que o nível do item ainda não deixa sair ficam fechados no fim. -->
-            <ExtFold
+            <AppCollapsible
               v-if="col.locked.length"
               :key="`locked-${terms.length > 0}`"
               class="ext-mods__locked"
@@ -127,21 +127,21 @@
                   @click="pick(g)"
                 />
               </div>
-            </ExtFold>
+            </AppCollapsible>
           </section>
         </div>
         <template v-if="current" #sheet><ModSheet :group="current" /></template>
-      </ExtCatalog>
+      </AppCatalogLayout>
     </template>
 
     <template v-if="openWidget && data" #footer>
-      <ExtButton
+      <AppButton
         icon="table"
         :label="t('crafting.mods.open_bases')"
         @click="openBases"
       />
     </template>
-  </ExtWidgetLayout>
+  </AppWidgetLayout>
 </template>
 
 <script lang="ts">
@@ -189,15 +189,15 @@ import ModSheet from "./ModSheet.vue";
 import { useCatalog } from "../composables/use-catalog";
 import { modsByBaseState as state } from "./mods-by-base-store";
 import {
-  ExtBanner,
-  ExtButton,
-  ExtCatalog,
-  ExtEmptyState,
-  ExtFold,
-  ExtIcon,
-  ExtInput,
-  ExtTabs,
-  ExtWidgetLayout,
+  AppWindowBanner,
+  AppButton,
+  AppCatalogLayout,
+  AppEmptyState,
+  AppCollapsible,
+  AppIcon,
+  AppInput,
+  AppTabs,
+  AppWidgetLayout,
 } from "../components";
 
 /** Níveis em que tiers importantes abrem; acima do último não abre mais nenhum. */
@@ -224,16 +224,16 @@ const THEME_ICONS: Record<ModTheme, IconName> = {
 export default defineComponent({
   name: "ExtModsByBasePanel",
   components: {
-    ExtWidgetLayout,
+    AppWidgetLayout,
     GameDataStale,
-    ExtEmptyState,
-    ExtFold,
-    ExtIcon,
-    ExtBanner,
-    ExtButton,
-    ExtCatalog,
-    ExtInput,
-    ExtTabs,
+    AppEmptyState,
+    AppCollapsible,
+    AppIcon,
+    AppWindowBanner,
+    AppButton,
+    AppCatalogLayout,
+    AppInput,
+    AppTabs,
     GuideSearch,
     ItemClassPicker,
     ModGroupRow,

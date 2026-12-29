@@ -15,7 +15,7 @@
         {{ t("loot_filter.suggestions.build_source") }}
       </p>
       <div v-if="build" class="loot-suggestions__actions">
-        <ExtButton
+        <AppButton
           :disabled="!canAskAi || busy"
           @click="askAi"
           :label="
@@ -58,7 +58,7 @@
     </template>
 
     <div v-if="availableRows.length" class="hl-review">
-      <ExtCheckbox
+      <AppCheckbox
         :model-value="selectedEntries.length === availableRows.length"
         :indeterminate="
           selectedEntries.length > 0 &&
@@ -69,7 +69,7 @@
           selectedNames = $event ? availableRows.map((row) => row.baseType) : []
         "
       />
-      <ExtButton
+      <AppButton
         :disabled="!selectedEntries.length"
         @click="addSelected"
         :label="
@@ -111,7 +111,7 @@
               aiReasons.get(row.baseType)
             }}</span>
           </span>
-          <ExtIcon
+          <AppIcon
             name="check"
             v-if="alreadyAdded.has(row.baseType)"
             class="loot-suggestions__added"
@@ -161,7 +161,7 @@ import NeedsBuild from "../missing/NeedsBuild.vue";
 import type { BaseChoice } from "./base-catalog";
 import ItemLabel from "./ItemLabel.vue";
 import { overrides } from "./loot-filter-store";
-import { ExtButton, ExtCheckbox, ExtIcon } from "../components";
+import { AppButton, AppCheckbox, AppIcon } from "../components";
 
 const props = defineProps<{
   catalog: BaseChoice[];

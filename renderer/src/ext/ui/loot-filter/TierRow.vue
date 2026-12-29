@@ -4,7 +4,7 @@
     :class="{ 'ext-lf-tier--disabled': tier.disabled && !tier.visible }"
   >
     <div class="ext-lf-tier__head">
-      <ExtCheckbox
+      <AppCheckbox
         class="ext-lf-tier__check"
         :title="
           tier.disabled
@@ -41,7 +41,7 @@
         :aria-label="t('loot_filter_tabs.tier.reset')"
         @click="reset"
       >
-        <ExtIcon name="undo" />
+        <AppIcon name="undo" />
       </button>
       <button
         type="button"
@@ -56,7 +56,7 @@
         :aria-pressed="editing"
         @click="editing = !editing"
       >
-        <ExtIcon name="palette" />
+        <AppIcon name="palette" />
       </button>
       <button
         v-if="tier.bases.length"
@@ -71,7 +71,7 @@
         :aria-expanded="open"
         @click="open = !open"
       >
-        <ExtIcon name="chevron-down" class="ext-chevron" />
+        <AppIcon name="chevron-down" class="ext-chevron" />
       </button>
     </div>
 
@@ -99,7 +99,7 @@
           aria-hidden="true"
         ></span>
         <span class="ext-lf-tier__base">{{ localizedBaseName(base) }}</span>
-        <ExtSelect
+        <AppSelect
           v-if="targets.length"
           class="ext-lf-tier__move"
           :title="
@@ -118,7 +118,7 @@
           <option v-for="s in targets" :key="s.key" :value="s.key">
             {{ optionText(s) }}
           </option>
-        </ExtSelect>
+        </AppSelect>
       </li>
     </ul>
   </div>
@@ -141,7 +141,7 @@ import {
   resetTier,
   setTierOverride,
 } from "./loot-filter-store";
-import { ExtCheckbox, ExtIcon, ExtSelect } from "../components";
+import { AppCheckbox, AppIcon, AppSelect } from "../components";
 
 const props = defineProps<{
   tier: CatalogTier;

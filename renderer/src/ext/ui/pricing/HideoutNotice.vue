@@ -5,12 +5,12 @@
     :data-tone="isError ? 'bad' : 'info'"
     :role="isError ? 'alert' : 'status'"
   >
-    <ExtIcon
+    <AppIcon
       :name="isError ? 'warning' : 'info'"
       class="ext-hideout-notice__icon"
     />
     <span>{{ message }}</span>
-    <ExtButton
+    <AppButton
       v-if="needsLogin || travelError?.kind === 'login'"
       :disabled="loginOpen"
       @click="login"
@@ -27,7 +27,7 @@ export default { name: "ExtHideoutNotice" };
 import { computed } from "vue";
 import { useExtI18n } from "../i18n";
 import { login, loginOpen, travelEnabled, travelError } from "./hideout-travel";
-import { ExtButton, ExtIcon } from "../components";
+import { AppButton, AppIcon } from "../components";
 
 /** Acima dos anúncios: pede o login que a viagem exige ou diz por que ela falhou. */
 const props = defineProps<{

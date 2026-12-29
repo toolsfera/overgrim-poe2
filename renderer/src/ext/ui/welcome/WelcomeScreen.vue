@@ -14,7 +14,7 @@
 
     <main ref="body">
       <template v-if="step === 1">
-        <ExtBand
+        <AppTopicBand
           :title="t('welcome.language.app')"
           :note="t('welcome.language.app_hint')"
         >
@@ -31,8 +31,8 @@
               <b>{{ GAME_LANGUAGES[code] }}</b>
             </button>
           </div>
-        </ExtBand>
-        <ExtBand
+        </AppTopicBand>
+        <AppTopicBand
           :title="t('welcome.language.game')"
           :note="t('welcome.language.game_hint')"
         >
@@ -49,14 +49,14 @@
             </button>
           </div>
           <p v-if="files.language" class="ext-welcome__found">
-            <ExtIcon name="check" /> {{ t("welcome.language.game_found") }}
+            <AppIcon name="check" /> {{ t("welcome.language.game_found") }}
           </p>
           <p v-else>{{ t("welcome.language.game_missing") }}</p>
-        </ExtBand>
+        </AppTopicBand>
       </template>
 
       <template v-else-if="step === 2">
-        <ExtBand
+        <AppTopicBand
           :title="t('welcome.setup.league')"
           :note="t('welcome.setup.league_hint')"
         >
@@ -73,16 +73,16 @@
             </button>
           </div>
           <div v-else-if="leagues.error.value" class="ext-welcome__row">
-            <ExtNote tone="warn" :text="t('welcome.setup.league_error')" />
-            <ExtButton
+            <AppCallout tone="warn" :text="t('welcome.setup.league_error')" />
+            <AppButton
               icon="refresh"
               :label="t('welcome.setup.retry')"
               @click="leagues.load()"
             />
           </div>
-          <ExtIcon v-else name="spinner" spin />
-        </ExtBand>
-        <ExtBand
+          <AppIcon v-else name="spinner" spin />
+        </AppTopicBand>
+        <AppTopicBand
           :title="t('welcome.setup.log')"
           :note="t('welcome.setup.log_hint')"
         >
@@ -114,16 +114,16 @@
               <span>{{ t("welcome.setup.no_hint") }}</span>
             </button>
           </div>
-          <ExtField
+          <AppField
             v-if="readLog && !files.logFound"
             :label="t('welcome.setup.missing')"
           >
-            <ExtInput
+            <AppInput
               v-model.trim="logPath"
               placeholder="C:\...\Path of Exile 2\logs\Client.txt"
             />
-          </ExtField>
-        </ExtBand>
+          </AppField>
+        </AppTopicBand>
       </template>
 
       <template v-else>
@@ -142,14 +142,14 @@
       <span class="ext-welcome__steps" aria-hidden="true">
         <i v-for="i in 3" :key="i" :data-on="i <= step || undefined" />
       </span>
-      <ExtButton v-if="step > 1" :label="t('welcome.back')" @click="step--" />
-      <ExtButton
+      <AppButton v-if="step > 1" :label="t('welcome.back')" @click="step--" />
+      <AppButton
         v-if="step === 3"
         icon="settings"
         :label="t('welcome.hotkeys')"
         @click="finish(true)"
       />
-      <ExtButton
+      <AppButton
         variant="cta"
         :label="t(step === 3 ? 'welcome.finish' : 'welcome.next')"
         @click="step === 3 ? finish(false) : step++"
@@ -183,12 +183,12 @@ import {
 import { appLanguage } from "../../adapters/ee2-config/app-language";
 import { fetchGameFiles } from "../../adapters/host/game-language";
 import {
-  ExtBand,
-  ExtButton,
-  ExtField,
-  ExtIcon,
-  ExtInput,
-  ExtNote,
+  AppTopicBand,
+  AppButton,
+  AppField,
+  AppIcon,
+  AppInput,
+  AppCallout,
 } from "../components";
 import { widgetImage } from "../dock/widget-icons";
 import { useExtI18n } from "../i18n";

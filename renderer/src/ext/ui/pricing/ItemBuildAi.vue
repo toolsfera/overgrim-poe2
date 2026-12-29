@@ -4,7 +4,7 @@
     class="ext-theme ext-item-tools"
   >
     <!-- Fixa o item e abre a Oficina com ele escolhido; já fixado, só abre. -->
-    <ExtButton
+    <AppButton
       v-if="candidate"
       class="ext-item-tools__pin"
       :data-pinned="pinned"
@@ -12,10 +12,10 @@
       :aria-label="t(pinned ? 'upgrade.pinned' : 'upgrade.pin')"
       @click="pinAndOpen"
       icon="bookmark"
-      ><span>{{ t("upgrade.name") }}</span></ExtButton
+      ><span>{{ t("upgrade.name") }}</span></AppButton
     >
     <!-- Busca no trade, dentro do overlay, do próximo item para este lugar. -->
-    <ExtButton
+    <AppButton
       v-if="candidate"
       class="ext-item-tools__pin"
       :data-pinned="showUpgrade"
@@ -23,10 +23,10 @@
       :hint="t('next_upgrade.toggle_hint')"
       @click="toggleUpgrade"
       icon="trend-up"
-      ><span>{{ t("next_upgrade.toggle") }}</span></ExtButton
+      ><span>{{ t("next_upgrade.toggle") }}</span></AppButton
     >
     <!-- Simulador de runas, Soul Cores ou catalisadores (só quando a peça aceita). -->
-    <ExtButton
+    <AppButton
       v-if="canEditSockets"
       class="ext-item-tools__pin"
       :data-pinned="showSockets"
@@ -36,7 +36,7 @@
       @click="toggleSockets"
       ><span>{{
         isCatalyst ? msg.catalysts_button : msg.runes_button
-      }}</span></ExtButton
+      }}</span></AppButton
     >
     <ContextualAi
       topic="item"
@@ -78,7 +78,7 @@ import {
   selectedCandidateId,
   upgradeCandidates,
 } from "../upgrade/upgrade-candidates";
-import { ExtButton } from "../components";
+import { AppButton } from "../components";
 
 const props = defineProps<{ item: ParsedItem }>();
 const { t } = useExtI18n();

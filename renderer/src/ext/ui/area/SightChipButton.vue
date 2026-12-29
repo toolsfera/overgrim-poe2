@@ -17,7 +17,7 @@
         alt=""
         @error="useFallback($event, chip.fallback)"
       />
-      <ExtIcon
+      <AppIcon
         :name="chip.state === 'done' ? 'check' : 'question'"
         v-if="chip.state !== 'open'"
       />
@@ -27,7 +27,7 @@
 </template>
 
 <script setup lang="ts">
-import ExtIcon from "../components/ExtIcon.vue";
+import AppIcon from "../components/ui/AppIcon.vue";
 import { setMarked } from "../reference/campaign-live";
 import { useFallback, type SightChip } from "./sight-chips";
 

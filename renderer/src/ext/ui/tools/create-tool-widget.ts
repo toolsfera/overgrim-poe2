@@ -6,7 +6,7 @@ import type {
   Anchor,
   Widget as WidgetConfig,
 } from "../../adapters/ee2/overlay";
-import ExtFrame from "../components/ExtFrame.vue";
+import AppWindowFrame from "../layouts/AppWindowFrame.vue";
 import { extKey } from "../i18n";
 
 export function createToolWidget(type: string, name: string, panel: Component) {
@@ -34,7 +34,7 @@ export function createToolWidget(type: string, name: string, panel: Component) {
           Widget,
           { config: props.config, moveHandles: "corners" },
           {
-            default: () => h(ExtFrame, null, { default: () => h(panel) }),
+            default: () => h(AppWindowFrame, null, { default: () => h(panel) }),
           },
         );
     },

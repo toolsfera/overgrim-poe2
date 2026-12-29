@@ -18,7 +18,7 @@
 </template>
 
 <script setup lang="ts">
-/** Uma opção da lista do `ExtPickSheet`: ordem, arte, nome e uma nota curta. */
+/** Uma opção da lista do `AppMasterDetail`: ordem, arte, nome e uma nota curta. */
 withDefaults(
   defineProps<{
     name: string;

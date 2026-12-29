@@ -1,40 +1,48 @@
 /** Componentes do addon. Tela nova monta com estes; estilo deles em theme/controls.css. */
-export { default as ExtAlertIcon } from "./ExtAlertIcon.vue";
-export { default as ExtBadge } from "./ExtBadge.vue";
-export { default as ExtBand } from "./ExtBand.vue";
-export { default as ExtBanner } from "./ExtBanner.vue";
-export { default as ExtButton } from "./ExtButton.vue";
-export { default as ExtCatalog } from "./ExtCatalog.vue";
-export { default as ExtCells, type ExtCell } from "./ExtCells.vue";
-export { default as ExtCheckbox } from "./ExtCheckbox.vue";
-export { default as ExtDuel } from "./ExtDuel.vue";
-export { default as ExtEmptyState } from "./ExtEmptyState.vue";
-export { default as ExtFacts } from "./ExtFacts.vue";
-export { default as ExtFigures, type Figure } from "./ExtFigures.vue";
-export { default as ExtField } from "./ExtField.vue";
-export { default as ExtFold } from "./ExtFold.vue";
-export { default as ExtFrame } from "./ExtFrame.vue";
-export { default as ExtHotkeyLink } from "./ExtHotkeyLink.vue";
-export { default as ExtIcon } from "./ExtIcon.vue";
-export { default as ExtInput } from "./ExtInput.vue";
-export { default as ExtLoader } from "./ExtLoader.vue";
-export { default as ExtModal } from "./ExtModal.vue";
-export { default as ExtNote } from "./ExtNote.vue";
-export { default as ExtNow } from "./ExtNow.vue";
-export { default as ExtOffer } from "./ExtOffer.vue";
-export { default as ExtPickRow } from "./ExtPickRow.vue";
-export { default as ExtPickSheet } from "./ExtPickSheet.vue";
-export { default as ExtSection } from "./ExtSection.vue";
-export { default as ExtSelect } from "./ExtSelect.vue";
-export { default as ExtSheetHead } from "./ExtSheetHead.vue";
-export { default as ExtSlot } from "./ExtSlot.vue";
-export { default as ExtStages } from "./ExtStages.vue";
-export { default as ExtSort } from "./ExtSort.vue";
-export { default as ExtSortHeader } from "./ExtSortHeader.vue";
-export { default as ExtStat } from "./ExtStat.vue";
-export { default as ExtSwitch } from "./ExtSwitch.vue";
-export { default as ExtStepRow } from "./ExtStepRow.vue";
-export { default as ExtTabs } from "./ExtTabs.vue";
-export { default as ExtTick } from "./ExtTick.vue";
-export { default as ExtWell } from "./ExtWell.vue";
-export { default as ExtWidgetLayout } from "./ExtWidgetLayout.vue";
+export { default as AppAlertIcon } from "./feedback/AppAlertIcon.vue";
+export { default as AppAsyncState } from "./feedback/AppAsyncState.vue";
+export { default as AppBadge } from "./ui/AppBadge.vue";
+export { default as AppTopicBand } from "./patterns/AppTopicBand.vue";
+export { default as AppWindowBanner } from "../layouts/AppWindowBanner.vue";
+export { default as AppButton } from "./ui/AppButton.vue";
+export { default as AppCatalogLayout } from "./patterns/AppCatalogLayout.vue";
+export {
+  default as AppCardGrid,
+  type AppCard,
+} from "./data-display/AppCardGrid.vue";
+export { default as AppCheckbox } from "./ui/AppCheckbox.vue";
+export { default as AppCompareCard } from "./patterns/AppCompareCard.vue";
+export { default as AppEmptyState } from "./feedback/AppEmptyState.vue";
+export { default as AppKeyValueList } from "./data-display/AppKeyValueList.vue";
+export {
+  default as AppKeyFigures,
+  type Figure,
+} from "./data-display/AppKeyFigures.vue";
+export { default as AppField } from "./ui/AppField.vue";
+export { default as AppCollapsible } from "./ui/AppCollapsible.vue";
+export { default as AppWindowFrame } from "../layouts/AppWindowFrame.vue";
+export { default as AppHotkeyLink } from "./ui/AppHotkeyLink.vue";
+export { default as AppIcon } from "./ui/AppIcon.vue";
+export { default as AppInput } from "./ui/AppInput.vue";
+export { default as AppLoader } from "./feedback/AppLoader.vue";
+export { default as AppModal } from "./feedback/AppModal.vue";
+export { default as AppCallout } from "./feedback/AppCallout.vue";
+export { default as AppNextActionBanner } from "./patterns/AppNextActionBanner.vue";
+export { default as AppTradeOfferRow } from "./patterns/AppTradeOfferRow.vue";
+export { default as AppSelectableRow } from "./patterns/AppSelectableRow.vue";
+export { default as AppMasterDetail } from "./patterns/AppMasterDetail.vue";
+export { default as AppScrollTop } from "./ui/AppScrollTop.vue";
+export { default as AppSection } from "./ui/AppSection.vue";
+export { default as AppSelect } from "./ui/AppSelect.vue";
+export { default as AppDetailHeader } from "./patterns/AppDetailHeader.vue";
+export { default as AppItemSlot } from "./ui/AppItemSlot.vue";
+export { default as AppStageTabs } from "./patterns/AppStageTabs.vue";
+export { default as AppSort } from "./data-display/AppSort.vue";
+export { default as AppSortHeader } from "./data-display/AppSortHeader.vue";
+export { default as AppStat } from "./data-display/AppStat.vue";
+export { default as AppSwitch } from "./ui/AppSwitch.vue";
+export { default as AppChecklistStep } from "./patterns/AppChecklistStep.vue";
+export { default as AppTabs } from "./ui/AppTabs.vue";
+export { default as AppCompletionCheck } from "./ui/AppCompletionCheck.vue";
+export { default as AppInsetGroup } from "./ui/AppInsetGroup.vue";
+export { default as AppWidgetLayout } from "../layouts/AppWidgetLayout.vue";

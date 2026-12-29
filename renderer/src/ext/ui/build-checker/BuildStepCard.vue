@@ -9,7 +9,7 @@
     role="status"
   >
     <template v-if="compactRow">
-      <ExtFrame class="ext-step__frame">
+      <AppWindowFrame class="ext-step__frame">
         <div ref="compactBar" class="ext-step__compact-bar">
           <strong class="ext-step__compact-title">{{
             currentStep
@@ -93,7 +93,7 @@
                   class="ext-step__prio-art"
                   alt=""
                 />
-                <ExtIcon
+                <AppIcon
                   v-else-if="item.icon"
                   :name="item.icon"
                   class="ext-step__prio-ico"
@@ -105,34 +105,34 @@
           </section>
 
           <div class="ext-step__compact-actions">
-            <ExtButton
+            <AppButton
               small
               :aria-expanded="openGroup === 'all'"
               :label="t('build_step.details')"
               @click="toggleGroup('all')"
             />
-            <ExtButton
+            <AppButton
               small
               variant="primary"
               icon="check"
               :label="t('build_step.done_short')"
               @click="finishStep"
             />
-            <ExtButton
+            <AppButton
               small
               icon="clock"
               :hint="t('build_step.snooze_hint')"
               :label="t('build_step.snooze_short', { n: SNOOZE_HOURS })"
               @click="snoozeStep"
             />
-            <ExtButton
+            <AppButton
               small
               :disabled="openingPob"
               :hint="t('build_step.pob_hint')"
               :label="t('build_step.pob_short')"
               @click="openPob"
             />
-            <ExtButton
+            <AppButton
               v-if="guideUrl"
               small
               icon="external"
@@ -141,13 +141,13 @@
             />
           </div>
         </div>
-      </ExtFrame>
+      </AppWindowFrame>
 
       <div v-if="openGroup" class="ext-step__pop" :style="popStyle">
         <div class="ext-step__pop-inner">
           <header class="ext-step__pop-head">
             <h3>{{ popTitle }}</h3>
-            <ExtButton
+            <AppButton
               small
               icon-only
               variant="ghost"
@@ -252,7 +252,7 @@
                   class="ext-step__gear-row"
                   :data-tone="gear.tone"
                 >
-                  <ExtSlot
+                  <AppItemSlot
                     size="2.25rem"
                     :image="gear.image"
                     :icon="gear.icon"
@@ -268,7 +268,7 @@
               </ul>
             </section>
             <div v-if="openGroup === 'priorities'" class="ext-step__pop-foot">
-              <ExtButton
+              <AppButton
                 small
                 variant="primary"
                 icon="external"
@@ -284,7 +284,7 @@
       </Teleport>
     </template>
 
-    <ExtFrame v-else class="ext-step__frame">
+    <AppWindowFrame v-else class="ext-step__frame">
       <div class="ext-step__inner">
         <header class="ext-step__head">
           <h3>
@@ -304,24 +304,24 @@
           <p v-if="currentStep?.stale">{{ t("build_step.stale") }}</p>
           <template v-if="open">
             <div class="ext-step__actions">
-              <ExtButton small icon="check" @click="finishStep">{{
+              <AppButton small icon="check" @click="finishStep">{{
                 t("build_step.done")
-              }}</ExtButton>
-              <ExtButton
+              }}</AppButton>
+              <AppButton
                 small
                 icon="clock"
                 :hint="t('build_step.snooze_hint')"
                 @click="snoozeStep"
-                >{{ t("build_step.snooze", { n: SNOOZE_HOURS }) }}</ExtButton
+                >{{ t("build_step.snooze", { n: SNOOZE_HOURS }) }}</AppButton
               >
-              <ExtButton
+              <AppButton
                 small
                 :disabled="openingPob"
                 :hint="t('build_step.pob_hint')"
                 :label="t('build_step.open_pob')"
                 @click="openPob"
               />
-              <ExtButton
+              <AppButton
                 v-if="guideUrl"
                 small
                 icon="external"
@@ -395,7 +395,7 @@
           </li>
         </ol>
       </div>
-    </ExtFrame>
+    </AppWindowFrame>
   </aside>
 </template>
 
@@ -431,7 +431,7 @@ import { gemToCut } from "../../core/reference/gems";
 import { pobApp } from "../../adapters/host/build-files-client";
 import { SNOOZE_HOURS } from "../../core/build-plan/stage-notice";
 import type { StepChange } from "../../core/build-plan/stage-step";
-import { ExtButton, ExtFrame, ExtIcon, ExtSlot } from "../components";
+import { AppButton, AppWindowFrame, AppIcon, AppItemSlot } from "../components";
 import type { IconName } from "../icons/icons";
 import { useDialog } from "../composables/use-dialog";
 import { useLeaveOverlay } from "../composables/use-leave-overlay";
@@ -880,7 +880,7 @@ const SkipButton = defineComponent({
   setup:
     (_, { emit }) =>
     () =>
-      h(ExtButton, {
+      h(AppButton, {
         class: "ext-step__skip",
         iconOnly: true,
         variant: "ghost",

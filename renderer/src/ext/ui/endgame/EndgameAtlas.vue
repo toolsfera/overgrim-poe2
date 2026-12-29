@@ -1,5 +1,5 @@
 <template>
-  <ExtNow
+  <AppNextActionBanner
     class="ext-atlas__now"
     :eyebrow="
       now
@@ -17,18 +17,18 @@
       </div>
     </template>
     <template v-if="now" #actions>
-      <ExtButton
+      <AppButton
         variant="cta"
         icon="check"
         :label="t('endgame.atlas.took', now.path.length)"
         @click="mark(now, true)"
       />
     </template>
-  </ExtNow>
+  </AppNextActionBanner>
 
   <section v-if="now" class="ext-part">
     <h4>{{ t("endgame.atlas.take", now.path.length) }}</h4>
-    <ExtCells round :cells="now.path.map(cellOf)" />
+    <AppCardGrid round :cells="now.path.map(cellOf)" />
   </section>
 
   <section class="ext-part">
@@ -46,14 +46,14 @@
       <li data-state="now">{{ t("endgame.atlas.key_now") }}</li>
       <li data-state="rest">{{ t("endgame.atlas.key_rest") }}</li>
     </ul>
-    <ExtCells v-if="picked" round :cells="[cellOf(picked)]" />
+    <AppCardGrid v-if="picked" round :cells="[cellOf(picked)]" />
     <template v-if="picked?.options.length">
       <small>{{ t("endgame.atlas.options") }}</small>
-      <ExtCells :cells="optionCells(picked)" />
+      <AppCardGrid :cells="optionCells(picked)" />
     </template>
   </section>
 
-  <ExtBand
+  <AppTopicBand
     :title="t('endgame.atlas.route')"
     :note="t('endgame.atlas.route_hint')"
   >
@@ -80,7 +80,7 @@
           </td>
           <td class="ext-table__num">{{ step.total }}</td>
           <td :data-label="t('endgame.atlas.have')">
-            <ExtTick
+            <AppCompletionCheck
               :on="isDone(step)"
               :label="t(isDone(step) ? 'endgame.undo' : 'endgame.done')"
               @click="mark(step, !isDone(step))"
@@ -90,9 +90,9 @@
       </tbody>
     </table>
     <p class="ext-atlas__muted">{{ say(guide.rest) }}</p>
-  </ExtBand>
+  </AppTopicBand>
 
-  <ExtBand
+  <AppTopicBand
     :title="t('endgame.atlas.points')"
     :note="t('endgame.atlas.points_hint')"
   >
@@ -112,9 +112,9 @@
         </tr>
       </tbody>
     </table>
-  </ExtBand>
+  </AppTopicBand>
 
-  <ExtBand
+  <AppTopicBand
     :title="t('endgame.atlas.choices')"
     :note="t('endgame.atlas.choices_hint')"
   >
@@ -145,14 +145,14 @@
         </tr>
       </tbody>
     </table>
-  </ExtBand>
+  </AppTopicBand>
 
-  <ExtBand
+  <AppTopicBand
     :title="t('endgame.atlas.trees')"
     :note="t('endgame.atlas.trees_hint')"
   >
-    <ExtCells :cells="trees" />
-  </ExtBand>
+    <AppCardGrid :cells="trees" />
+  </AppTopicBand>
 </template>
 
 <script lang="ts">
@@ -171,12 +171,12 @@ import type { AtlasGuide } from "../../core/endgame/guide";
 import type { LeagueMechanic } from "../../core/endgame/endgame";
 import type { EndgameMarks } from "../../core/endgame/progress";
 import {
-  ExtBand,
-  ExtButton,
-  ExtCells,
-  ExtNow,
-  ExtTick,
-  type ExtCell,
+  AppTopicBand,
+  AppButton,
+  AppCardGrid,
+  AppNextActionBanner,
+  AppCompletionCheck,
+  type AppCard,
 } from "../components";
 import { useExtI18n } from "../i18n";
 import { passiveIcon } from "../passive-icon";
@@ -225,7 +225,7 @@ const picked = computed(() => props.tree.nodes.get(pickedId.value ?? 0));
 
 const linesOf = ({ text }: AtlasOption) =>
   locale.value === "pt" ? text.pt : text.en;
-const cellOf = (node: AtlasNode): ExtCell => ({
+const cellOf = (node: AtlasNode): AppCard => ({
   key: node.id,
   title: name(node.name),
   image: passiveIcon(node.icon),
@@ -235,7 +235,7 @@ const cellOf = (node: AtlasNode): ExtCell => ({
 const optionName = (option: AtlasOption) =>
   name(option.name).split(": ").at(-1)!;
 const optionText = (option: AtlasOption) => linesOf(option).join(". ");
-const optionCells = (node: AtlasNode): ExtCell[] =>
+const optionCells = (node: AtlasNode): AppCard[] =>
   node.options.map((option) => ({
     key: option.name.en,
     title: optionName(option),
@@ -252,7 +252,7 @@ const choices = computed(() => {
   });
 });
 const trees = computed(() =>
-  props.guide.trees.map(({ mechanic, place, points }): ExtCell => {
+  props.guide.trees.map(({ mechanic, place, points }): AppCard => {
     const text = props.mechanics.find((m) => m.id === mechanic)?.name;
     return {
       key: mechanic,

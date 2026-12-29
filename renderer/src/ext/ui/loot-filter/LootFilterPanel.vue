@@ -1,17 +1,17 @@
 <template>
   <ToolPanel :title="t('loot_filter.title')" banner="loot-filter">
     <template #toolbar>
-      <ExtTabs v-model="active" nav :tabs="tabItems" />
+      <AppTabs v-model="active" nav :tabs="tabItems" />
     </template>
     <p v-if="loading" class="lf-muted" role="status">
       {{ t("loot_filter.loading") }}
     </p>
     <div v-else-if="loadError" class="lf-error" role="alert">
       <p>{{ t("loot_filter.load_error", [loadError]) }}</p>
-      <ExtButton @click="loadSource()"
-        ><ExtIcon name="refresh" class="lf-icon" />{{
+      <AppButton @click="loadSource()"
+        ><AppIcon name="refresh" class="lf-icon" />{{
           t("loot_filter.retry")
-        }}</ExtButton
+        }}</AppButton
       >
     </div>
     <component :is="current" v-else-if="sourceDoc" />
@@ -34,7 +34,7 @@ import PersonalHighlightsTab from "./PersonalHighlightsTab.vue";
 import SimulateTab from "./SimulateTab.vue";
 import { loadError, loading, loadSource, sourceDoc } from "./loot-filter-store";
 import { followMarketPrices } from "./use-market-protection";
-import { ExtButton, ExtIcon, ExtTabs } from "../components";
+import { AppButton, AppIcon, AppTabs } from "../components";
 
 const { t } = useExtI18n();
 

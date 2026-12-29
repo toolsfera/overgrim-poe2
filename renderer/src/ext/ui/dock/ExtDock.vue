@@ -25,7 +25,7 @@
       />
     </template>
     <span v-else class="ext-dock__cover" @mousedown="startMove" />
-    <ExtFrame class="ext-dock__frame">
+    <AppWindowFrame class="ext-dock__frame">
       <div class="ext-dock__inner">
         <div class="ext-dock__bar" @mousedown="startMove">
           <WindowAdvisor />
@@ -44,7 +44,7 @@
             :aria-label="t('side_panel.reopen')"
             @click="sideCollapsed = false"
           >
-            <ExtIcon name="columns" />
+            <AppIcon name="columns" />
           </button>
           <button
             v-if="tabs.length > 3"
@@ -54,7 +54,7 @@
             :aria-label="t('dock.close_others')"
             @click="closeOthers"
           >
-            <ExtIcon name="close" />
+            <AppIcon name="close" />
           </button>
           <button
             type="button"
@@ -63,7 +63,7 @@
             :aria-label="t('dock.side')"
             @click="switchSide"
           >
-            <ExtIcon name="swap" />
+            <AppIcon name="swap" />
           </button>
           <button
             type="button"
@@ -73,19 +73,19 @@
             :disabled="activeDockId == null"
             @click="undock"
           >
-            <ExtIcon name="external" />
+            <AppIcon name="external" />
           </button>
         </div>
         <AppNoticeBar />
         <GameDataNotice />
         <div ref="body" class="ext-dock__body" role="tabpanel" />
       </div>
-    </ExtFrame>
+    </AppWindowFrame>
   </div>
 </template>
 
 <script setup lang="ts">
-import ExtIcon from "../components/ExtIcon.vue";
+import AppIcon from "../components/ui/AppIcon.vue";
 import {
   computed,
   inject,
@@ -110,7 +110,7 @@ import { xpEditing } from "../leveling/xp-edit-store";
 import { movingHud } from "../hud/hud-mode";
 import { looseLayout } from "../layout/window-magnet";
 import WindowAdvisor from "../ai/WindowAdvisor.vue";
-import ExtFrame from "../components/ExtFrame.vue";
+import AppWindowFrame from "../layouts/AppWindowFrame.vue";
 import AppNoticeBar from "../app-notices/AppNoticeBar.vue";
 import { watchAppNotices } from "../app-notices/app-notices-store";
 import GameDataNotice from "../game-data/GameDataNotice.vue";

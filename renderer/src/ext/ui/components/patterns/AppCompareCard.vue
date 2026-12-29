@@ -9,7 +9,7 @@
       >
         <div class="ext-duel__piece">
           <img v-if="side.piece.image" :src="side.piece.image" alt="" />
-          <span v-else class="ext-duel__hole"><ExtIcon :name="icon" /></span>
+          <span v-else class="ext-duel__hole"><AppIcon :name="icon" /></span>
           <div class="ext-duel__text">
             <h4>{{ side.piece.label }}</h4>
             <strong :data-unique="side.piece.unique || undefined">{{
@@ -23,7 +23,7 @@
         <slot :name="side.id" />
       </section>
       <span class="ext-duel__seam" :data-same="same || undefined">
-        <ExtIcon :name="same ? 'check' : 'arrow-right'" />
+        <AppIcon :name="same ? 'check' : 'arrow-right'" />
       </span>
     </div>
   </div>
@@ -43,8 +43,8 @@ export interface DuelPiece {
 
 <script setup lang="ts">
 import { computed } from "vue";
-import type { IconName } from "../icons/icons";
-import ExtIcon from "./ExtIcon.vue";
+import type { IconName } from "../../icons/icons";
+import AppIcon from "../ui/AppIcon.vue";
 
 /**
  * Uma coisa contra a outra: a que se tem de um lado, a que se quer do outro, e a seta no encontro.

@@ -4,9 +4,9 @@
     move-handles="none"
     :removable="false"
   >
-    <ExtFrame>
+    <AppWindowFrame>
       <CraftLogPanel />
-    </ExtFrame>
+    </AppWindowFrame>
   </Widget>
 </template>
 
@@ -34,7 +34,7 @@ import type {
   WidgetManager,
   Widget as WidgetConfig,
 } from "../../adapters/ee2/overlay";
-import ExtFrame from "../components/ExtFrame.vue";
+import AppWindowFrame from "../layouts/AppWindowFrame.vue";
 import { useExtI18n } from "../i18n";
 import { showToast } from "../toast/toast-store";
 import { captureCraftItem } from "./craft-log-store";

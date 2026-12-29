@@ -1,7 +1,7 @@
 <template>
   <ul v-if="shown" class="ext-theme ext-gain" :title="hint">
     <li v-if="!gain" class="ext-gain__wait" role="status">
-      <ExtIcon name="spinner" spin :title="t('item_impact.measuring')" />
+      <AppIcon name="spinner" spin :title="t('item_impact.measuring')" />
     </li>
     <template v-else>
       <li v-if="worn" class="ext-gain__without">
@@ -34,7 +34,7 @@ import {
   selectedBuild,
   selectedBuildForEngine,
 } from "../build-checker/selected-build";
-import { ExtIcon } from "../components";
+import { AppIcon } from "../components";
 import { useExtI18n } from "../i18n";
 import { useItemComparison } from "./use-item-comparison";
 

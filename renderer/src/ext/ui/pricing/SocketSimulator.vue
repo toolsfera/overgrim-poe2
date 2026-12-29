@@ -2,11 +2,11 @@
   <section v-if="sockets" class="ext-theme ext-sockets">
     <header>
       <h4 class="ext-sockets__title">{{ t("sockets.title") }}</h4>
-      <ExtNote :text="t('sockets.intro')" />
+      <AppCallout :text="t('sockets.intro')" />
     </header>
 
     <div class="ext-sockets__row">
-      <ExtSlot
+      <AppItemSlot
         v-for="(augment, index) in sockets"
         :key="index"
         button
@@ -19,7 +19,7 @@
       />
       <div class="ext-sockets__current">
         <span>{{ current?.name ?? t("sockets.empty") }}</span>
-        <ExtButton
+        <AppButton
           v-if="current && !current.socketBound"
           small
           variant="ghost"
@@ -35,14 +35,14 @@
     </div>
 
     <div class="ext-sockets__filters">
-      <ExtTabs v-model="kind" :tabs="kindTabs" :label="t('sockets.kind')" />
-      <ExtTabs
+      <AppTabs v-model="kind" :tabs="kindTabs" :label="t('sockets.kind')" />
+      <AppTabs
         v-if="kind === 'Rune'"
         v-model="tier"
         :tabs="tierTabs"
         :label="t('sockets.tier')"
       />
-      <ExtSort
+      <AppSort
         :sort="sort"
         :options="[
           ...(fitBuild
@@ -61,8 +61,8 @@
       />
     </div>
 
-    <ExtNote v-if="!fitBuild" :text="t('sockets.no_build')" />
-    <ExtNote v-if="!sorted.length" :text="t('sockets.none')" />
+    <AppCallout v-if="!fitBuild" :text="t('sockets.no_build')" />
+    <AppCallout v-if="!sorted.length" :text="t('sockets.none')" />
     <ul class="ext-sockets__list">
       <li v-for="row in sorted" :key="row.augment.refName">
         <button
@@ -71,11 +71,11 @@
           :aria-pressed="row.augment.refName === current?.refName"
           @click="place(row.augment)"
         >
-          <ExtSlot size="2.25rem" :image="row.augment.icon" />
+          <AppItemSlot size="2.25rem" :image="row.augment.icon" />
           <span class="ext-sockets__text">
             <span class="ext-sockets__effect">{{ row.effect }}</span>
             <span class="ext-sockets__name">{{ row.augment.name }}</span>
-            <ExtBadge
+            <AppBadge
               v-for="(reason, i) in row.reasons.slice(0, 1)"
               :key="i"
               class="ext-sockets__fit"
@@ -91,15 +91,15 @@
 
     <footer class="ext-sockets__foot">
       <span :title="t('sockets.always_hint')">{{ t("sockets.always") }}</span>
-      <ExtSelect v-model="scope" :options="scopes" />
-      <ExtButton
+      <AppSelect v-model="scope" :options="scopes" />
+      <AppButton
         small
         icon="save"
         :disabled="!added.length || saved"
         :label="t(saved ? 'sockets.saved' : 'sockets.save')"
         @click="save"
       />
-      <ExtButton
+      <AppButton
         v-if="hasSaved"
         small
         variant="ghost"
@@ -125,13 +125,13 @@ import { augmentLines } from "../../adapters/ee2-item/augment-lines";
 import { dedupeReasons, fitWeight } from "../../core/build-checker/build-fit";
 import { useFitBuild } from "../build-checker/use-fit-build";
 import {
-  ExtBadge,
-  ExtButton,
-  ExtNote,
-  ExtSelect,
-  ExtSlot,
-  ExtSort,
-  ExtTabs,
+  AppBadge,
+  AppButton,
+  AppCallout,
+  AppSelect,
+  AppItemSlot,
+  AppSort,
+  AppTabs,
 } from "../components";
 import { useSort } from "../composables/sort";
 import { useItemClassName } from "../crafting/item-classes";

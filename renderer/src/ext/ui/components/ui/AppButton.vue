@@ -14,7 +14,7 @@
     :title="hint ?? (iconOnly ? label : undefined)"
     :aria-label="iconOnly ? label : undefined"
   >
-    <ExtIcon
+    <AppIcon
       :name="loading ? 'spinner' : icon!"
       :spin="loading"
       v-if="loading || icon"
@@ -22,7 +22,7 @@
     <slot
       ><template v-if="!iconOnly">{{ label }}</template></slot
     >
-    <ExtIcon
+    <AppIcon
       v-if="folds && !iconOnly"
       name="chevron-down"
       class="ext-chevron"
@@ -32,8 +32,8 @@
 
 <script setup lang="ts">
 import { computed, useAttrs } from "vue";
-import type { IconName } from "../icons/icons";
-import ExtIcon from "./ExtIcon.vue";
+import type { IconName } from "../../icons/icons";
+import AppIcon from "./AppIcon.vue";
 /**
  * Botão do addon. Com `href` vira link externo; só com ícone, `label` é a dica e o nome. Com `aria-expanded`,
  * abre e fecha algo: ganha a flecha, que gira.

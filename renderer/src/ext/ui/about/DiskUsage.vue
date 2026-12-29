@@ -1,5 +1,5 @@
 <template>
-  <ExtFold
+  <AppCollapsible
     v-if="usage"
     class="ext-disk"
     :label="t('about.disk.total', [total])"
@@ -11,7 +11,7 @@
       </div>
     </dl>
     <p>{{ t("about.disk.note") }}</p>
-  </ExtFold>
+  </AppCollapsible>
 </template>
 
 <script lang="ts">
@@ -23,7 +23,7 @@ import { computed, ref } from "vue";
 import type { DiskUsage } from "@ipc/ext/disk-usage";
 import { fetchDiskUsage } from "../../adapters/host/disk-usage-client";
 import { fileSize } from "../../core/about/file-size";
-import { ExtFold } from "../components";
+import { AppCollapsible } from "../components";
 import { useExtI18n } from "../i18n";
 
 /** Quanto o app ocupa no computador; aberto, mostra onde. */

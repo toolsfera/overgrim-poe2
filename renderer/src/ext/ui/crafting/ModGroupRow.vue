@@ -8,16 +8,16 @@
       'ext-mods-row--item': group.onItem,
     }"
   >
-    <ExtIcon :name="group.icon" class="ext-mods-row__theme" />
+    <AppIcon :name="group.icon" class="ext-mods-row__theme" />
     <span class="ext-mods-row__text">
-      <ExtIcon
+      <AppIcon
         name="check"
         v-if="group.onItem"
         class="ext-mods-row__check"
         :title="t('crafting.mods.on_item')"
       />
       <ModValueText :text="group.text" />
-      <ExtBadge
+      <AppBadge
         v-if="group.guideRank"
         tone="gold"
         icon="star"
@@ -41,7 +41,7 @@
         <b>T{{ best }}</b>
       </template>
       <template v-else
-        ><ExtIcon name="lock" /> {{ group.lockedLabel }}</template
+        ><AppIcon name="lock" /> {{ group.lockedLabel }}</template
       >
     </span>
   </button>
@@ -51,7 +51,7 @@
 import { computed } from "vue";
 import { useExtI18n } from "../i18n";
 import type { IconName } from "../icons/icons";
-import { ExtBadge, ExtIcon } from "../components";
+import { AppBadge, AppIcon } from "../components";
 import ModValueText from "./ModValueText";
 
 export interface ModGroupView {

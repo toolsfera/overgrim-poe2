@@ -6,7 +6,7 @@
     :data-quiet="joint?.active.value"
   >
     <h4>
-      <ExtIcon :name="ICON[tone]" />{{ t(`craft_log.advice.${advice}.title`) }}
+      <AppIcon :name="ICON[tone]" />{{ t(`craft_log.advice.${advice}.title`) }}
     </h4>
     <p>
       {{
@@ -29,7 +29,7 @@
 </template>
 
 <script setup lang="ts">
-import ExtIcon from "../components/ExtIcon.vue";
+import AppIcon from "../components/ui/AppIcon.vue";
 import { computed } from "vue";
 import type { ParsedItem } from "@/parser";
 import { useExtI18n } from "../i18n";

@@ -1,21 +1,21 @@
 <template>
   <div class="ext-theme ext-campnow">
-    <ExtBanner
+    <AppWindowBanner
       compact
       art="campaign"
       :title="t('reference.campaign.now.name')"
       :intro="live.charName || undefined"
     >
       <template v-if="sourceBadge" #aside>
-        <ExtBadge
+        <AppBadge
           :tone="sourceBadge.tone"
           :label="sourceBadge.label"
           :hint="sourceBadge.hint"
         />
       </template>
-    </ExtBanner>
+    </AppWindowBanner>
 
-    <ExtEmptyState
+    <AppEmptyState
       v-if="!logOn"
       scene="campaign"
       compact
@@ -23,13 +23,13 @@
       :title="t('missing.log')"
       :description="t('missing.log_gain.campaign')"
     >
-      <ExtButton
+      <AppButton
         small
         variant="primary"
         :label="t('missing.log_on')"
         @click="turnLogOn"
       />
-      <ExtButton
+      <AppButton
         v-if="openGuide"
         small
         variant="ghost"
@@ -37,7 +37,7 @@
         :label="t('reference.campaign.now.open_guide')"
         @click="open"
       />
-    </ExtEmptyState>
+    </AppEmptyState>
 
     <p v-else-if="error" class="ext-campnow__error">
       {{ t("reference.load_error", [error]) }}
@@ -46,7 +46,7 @@
       {{ t("reference.loading") }}
     </p>
 
-    <ExtEmptyState
+    <AppEmptyState
       v-else-if="!status"
       scene="campaign"
       compact
@@ -61,7 +61,7 @@
           : t('reference.campaign.now.outside')
       "
     >
-      <ExtButton
+      <AppButton
         v-if="openGuide"
         small
         variant="ghost"
@@ -69,10 +69,10 @@
         :label="t('reference.campaign.now.open_guide')"
         @click="open"
       />
-    </ExtEmptyState>
+    </AppEmptyState>
 
     <template v-else>
-      <ExtNow
+      <AppNextActionBanner
         :title="status.areaName"
         :note="
           t(
@@ -84,12 +84,12 @@
         "
       >
         <p v-if="expTone !== 'ok'">{{ expHint }}</p>
-        <template #side><ExtFigures :figures="figures" /></template>
-      </ExtNow>
+        <template #side><AppKeyFigures :figures="figures" /></template>
+      </AppNextActionBanner>
 
-      <ExtBand v-if="nextStop" :title="nextStop.title">
+      <AppTopicBand v-if="nextStop" :title="nextStop.title">
         <template v-if="nextStop.area.waypoint" #note>
-          <ExtBadge tone="gold" icon="pin" :label="nextStop.waypoint" />
+          <AppBadge tone="gold" icon="pin" :label="nextStop.waypoint" />
         </template>
         <div class="ext-campnow__stop">
           <strong>{{ nextStop.areaName }}</strong>
@@ -103,17 +103,17 @@
           <p v-if="loreHere.length">{{ t("lore.in_area", [loreNames]) }}</p>
         </div>
         <div v-if="openGuide" class="ext-campnow__actions">
-          <ExtButton icon="map" :label="nextStop.open" @click="openNextStop" />
-          <ExtButton
+          <AppButton icon="map" :label="nextStop.open" @click="openNextStop" />
+          <AppButton
             v-if="loreHere.length"
             icon="book"
             :label="t('lore.read')"
             @click="openLore"
           />
         </div>
-      </ExtBand>
+      </AppTopicBand>
 
-      <ExtBand
+      <AppTopicBand
         :title="
           t('reference.campaign.now.rewards', [
             status.takenInAct,
@@ -124,17 +124,21 @@
         :progress="actProgress"
       >
         <p v-if="!status.pending.length" class="ext-campnow__good">
-          <ExtIcon name="check" />
+          <AppIcon name="check" />
           {{ t("reference.campaign.now.all_taken") }}
         </p>
         <ul v-else class="ext-campnow__rewards">
-          <ExtStepRow v-for="row in pending" :key="row.key" :title="row.text">
-            <ExtBadge
+          <AppChecklistStep
+            v-for="row in pending"
+            :key="row.key"
+            :title="row.text"
+          >
+            <AppBadge
               v-if="row.here"
               tone="gold"
               :label="t('reference.campaign.now.here')"
             />
-            <ExtBadge
+            <AppBadge
               v-else-if="row.behind"
               tone="warn"
               :label="t('reference.campaign.now.behind')"
@@ -146,17 +150,17 @@
               >
             </p>
             <template #end>
-              <ExtTick
+              <AppCompletionCheck
                 :label="t('reference.campaign.now.mark', [row.quest])"
                 @click="mark(row.index)"
               />
             </template>
-          </ExtStepRow>
+          </AppChecklistStep>
         </ul>
         <p v-if="lastAuto" class="ext-campnow__muted">
           {{ t("reference.campaign.now.auto", [lastAuto]) }}
         </p>
-      </ExtBand>
+      </AppTopicBand>
 
       <button
         v-if="status.missedBefore"
@@ -165,16 +169,16 @@
         data-tone="care"
         @click="openMissing"
       >
-        <ExtIcon name="warning" />
+        <AppIcon name="warning" />
         <span>{{
           t("reference.campaign.now.missed_before", [status.missedBefore])
         }}</span>
-        <ExtIcon name="arrow-right" />
+        <AppIcon name="arrow-right" />
       </button>
 
       <div class="ext-campnow__actions">
         <ContextualAi topic="campaign" :context="aiContext" />
-        <ExtButton
+        <AppButton
           v-if="openGuide && !nextStop"
           icon="map"
           :label="t('reference.campaign.now.open_guide')"
@@ -215,16 +219,16 @@ import { campaignState } from "./campaign-store";
 import { useCampaignNames } from "./campaign-names";
 import { campaignRouteMessages as routeMessages } from "./campaign-route-messages";
 import {
-  ExtBadge,
-  ExtBand,
-  ExtBanner,
-  ExtButton,
-  ExtEmptyState,
-  ExtFigures,
-  ExtIcon,
-  ExtNow,
-  ExtStepRow,
-  ExtTick,
+  AppBadge,
+  AppTopicBand,
+  AppWindowBanner,
+  AppButton,
+  AppEmptyState,
+  AppKeyFigures,
+  AppIcon,
+  AppNextActionBanner,
+  AppChecklistStep,
+  AppCompletionCheck,
 } from "../components";
 
 /** Janela compacta da campanha ao vivo, para deixar aberta num canto enquanto joga. */
@@ -232,16 +236,16 @@ export default defineComponent({
   name: "ExtCampaignNowPanel",
   components: {
     ContextualAi,
-    ExtBadge,
-    ExtBand,
-    ExtBanner,
-    ExtButton,
-    ExtEmptyState,
-    ExtFigures,
-    ExtIcon,
-    ExtNow,
-    ExtStepRow,
-    ExtTick,
+    AppBadge,
+    AppTopicBand,
+    AppWindowBanner,
+    AppButton,
+    AppEmptyState,
+    AppKeyFigures,
+    AppIcon,
+    AppNextActionBanner,
+    AppChecklistStep,
+    AppCompletionCheck,
   },
   setup() {
     const { t, locale } = useExtI18n();

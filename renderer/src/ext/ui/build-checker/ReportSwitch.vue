@@ -13,7 +13,7 @@
       <span class="ext-rswitch__label">
         <strong>{{ option.label }}</strong>
         <small :data-done="option.count === 0">
-          <ExtIcon name="check" v-if="option.count === 0" />
+          <AppIcon name="check" v-if="option.count === 0" />
           {{ option.note }}
         </small>
       </span>
@@ -26,7 +26,7 @@ export default { name: "ExtReportSwitch" };
 </script>
 
 <script setup lang="ts">
-import ExtIcon from "../components/ExtIcon.vue";
+import AppIcon from "../components/ui/AppIcon.vue";
 import { widgetImage } from "../dock/widget-icons";
 
 /** Os lados do relatório, com o ícone de cada um e quanto falta. */

@@ -1,14 +1,14 @@
 <template>
   <div v-if="id === 'icons'" class="ext-psample__line ext-psample__icons">
-    <ExtIcon v-for="name in ICONS" :key="name" :name="name" />
+    <AppIcon v-for="name in ICONS" :key="name" :name="name" />
   </div>
   <div v-else-if="id === 'button'" class="ext-psample__line">
-    <ExtButton
+    <AppButton
       variant="cta"
       icon="search"
       :label="t('settings.pieces.sample_button')"
     />
-    <ExtButton icon="list" :label="t('settings.pieces.sample_other')" />
+    <AppButton icon="list" :label="t('settings.pieces.sample_other')" />
   </div>
   <table v-else-if="id === 'rows'" class="ext-table">
     <tbody>
@@ -19,9 +19,9 @@
     </tbody>
   </table>
   <div v-else-if="id === 'corners'" class="ext-psample__line">
-    <ExtButton icon="list" :label="t('settings.pieces.sample_other')" />
-    <ExtInput type="search" :placeholder="t('settings.pieces.sample_button')" />
-    <ExtSlot :image="itemIcon(BASES[0])" icon="armour" size="3rem" />
+    <AppButton icon="list" :label="t('settings.pieces.sample_other')" />
+    <AppInput type="search" :placeholder="t('settings.pieces.sample_button')" />
+    <AppItemSlot :image="itemIcon(BASES[0])" icon="armour" size="3rem" />
   </div>
   <div v-else-if="id === 'gear'" class="ext-gear">
     <GearList
@@ -31,7 +31,7 @@
       @pick="picked = $event"
     />
   </div>
-  <ExtBanner
+  <AppWindowBanner
     v-else-if="id === 'banner'"
     art="bases"
     :title="t('reference.bases.name')"
@@ -40,11 +40,11 @@
   <div v-else-if="id === 'gap'" class="ext-psample__boxes">
     <div v-for="n in 2" :key="n">
       <span>{{ t("settings.pieces.sample_item") }} {{ n }}</span>
-      <ExtButton icon="list" :label="t('settings.pieces.sample_other')" />
+      <AppButton icon="list" :label="t('settings.pieces.sample_other')" />
     </div>
   </div>
   <div v-else-if="id === 'frame'" class="ext-psample__line">
-    <ExtSlot
+    <AppItemSlot
       v-for="base in BASES"
       :key="base"
       :image="itemIcon(base)"
@@ -72,11 +72,11 @@ import type { EquipmentSlot } from "../../core/build-checker/types";
 import type { GearPiece } from "../build-checker/GearDetail.vue";
 import GearList from "../build-checker/GearList.vue";
 import {
-  ExtBanner,
-  ExtButton,
-  ExtIcon,
-  ExtInput,
-  ExtSlot,
+  AppWindowBanner,
+  AppButton,
+  AppIcon,
+  AppInput,
+  AppItemSlot,
 } from "../components";
 import { useExtI18n } from "../i18n";
 import type { IconName } from "../icons/icons";

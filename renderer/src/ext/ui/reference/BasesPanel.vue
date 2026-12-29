@@ -1,7 +1,7 @@
 <template>
-  <ExtWidgetLayout class="ext-theme ext-bases">
+  <AppWidgetLayout class="ext-theme ext-bases">
     <template #header>
-      <ExtBanner
+      <AppWindowBanner
         art="bases"
         :title="t('reference.bases.name')"
         :intro="t('reference.bases.intro')"
@@ -18,21 +18,21 @@
         @piece="piece = $event"
       />
       <div class="ext-filters">
-        <ExtTabs
+        <AppTabs
           v-if="profiles.length > 1"
           :model-value="profile"
           :tabs="profileTabs"
           :label="t('reference.bases.profile')"
           @update:model-value="state.profile = $event"
         />
-        <ExtSwitch
+        <AppSwitch
           v-if="build"
           v-model="state.forBuild"
           class="ext-bases__check"
           :title="wearHint"
-          >{{ t("reference.bases.for_build", [build.level]) }}</ExtSwitch
+          >{{ t("reference.bases.for_build", [build.level]) }}</AppSwitch
         >
-        <ExtButton
+        <AppButton
           small
           variant="ghost"
           icon="tune"
@@ -45,16 +45,16 @@
         }}</span>
       </div>
       <div v-if="state.more" class="ext-filters">
-        <ExtSwitch class="ext-bases__check" v-model="state.runic">{{
+        <AppSwitch class="ext-bases__check" v-model="state.runic">{{
           t("reference.bases.runic", [runicCount])
-        }}</ExtSwitch>
-        <ExtSwitch
+        }}</AppSwitch>
+        <AppSwitch
           class="ext-bases__check"
           v-model="state.communityOnly"
           :disabled="!community"
-          >{{ t("reference.bases.crafting.community_only") }}</ExtSwitch
+          >{{ t("reference.bases.crafting.community_only") }}</AppSwitch
         >
-        <ExtButton
+        <AppButton
           small
           :aria-expanded="state.editingFilter"
           @click="state.editingFilter = !state.editingFilter"
@@ -103,7 +103,7 @@
       />
 
       <!-- A pergunta da janela: qual é a sua e qual vem depois. -->
-      <ExtDuel
+      <AppCompareCard
         v-if="mine"
         class="ext-part ext-bases__mine"
         :mine="mine.piece"
@@ -120,24 +120,24 @@
             :label="t('reference.bases.buy')"
           />
         </template>
-      </ExtDuel>
+      </AppCompareCard>
 
-      <ExtEmptyState
+      <AppEmptyState
         v-if="!rows.length"
         scene="craft"
         :headline="t('empty_state.search_headline')"
         :title="t('guides.no_results', [query.trim()])"
         :description="t('empty_state.search_description')"
       >
-        <ExtButton
+        <AppButton
           small
           variant="ghost"
           icon="close"
           :label="t('empty_state.clear_search')"
           @click="query = ''"
         />
-      </ExtEmptyState>
-      <ExtCatalog v-else v-model:open="open">
+      </AppEmptyState>
+      <AppCatalogLayout v-else v-model:open="open">
         <table class="ext-table ext-bases__table">
           <thead>
             <tr>
@@ -271,7 +271,7 @@
           </tbody>
         </table>
         <template v-if="detail" #sheet>
-          <ExtSheetHead
+          <AppDetailHeader
             :image="detail.icon"
             :title="detail.label"
             :note="
@@ -344,7 +344,7 @@
               kind="base"
               :label="t('reference.bases.buy')"
             />
-            <ExtButton
+            <AppButton
               v-if="detail.hasMods"
               small
               icon="list"
@@ -354,10 +354,10 @@
             />
           </div>
         </template>
-      </ExtCatalog>
+      </AppCatalogLayout>
     </template>
     <p v-else class="ext-bases__muted">{{ t("reference.loading") }}</p>
-  </ExtWidgetLayout>
+  </AppWidgetLayout>
 </template>
 
 <script lang="ts">
@@ -404,16 +404,16 @@ import type { CommunityCraftingBases } from "../../core/reference/crafting-bases
 import { useToolStorage } from "../../adapters/host/tool-storage";
 import CraftingBaseFilter from "./CraftingBaseFilter.vue";
 import {
-  ExtBanner,
-  ExtButton,
-  ExtCatalog,
-  ExtDuel,
-  ExtEmptyState,
-  ExtIcon,
-  ExtSheetHead,
-  ExtSwitch,
-  ExtTabs,
-  ExtWidgetLayout,
+  AppWindowBanner,
+  AppButton,
+  AppCatalogLayout,
+  AppCompareCard,
+  AppEmptyState,
+  AppIcon,
+  AppDetailHeader,
+  AppSwitch,
+  AppTabs,
+  AppWidgetLayout,
 } from "../components";
 import BuyButton from "../trade/BuyButton.vue";
 import ItemClassPicker from "./ItemClassPicker.vue";
@@ -445,19 +445,19 @@ export default defineComponent({
   name: "ExtBasesPanel",
   components: {
     BuildHint,
-    ExtWidgetLayout,
+    AppWidgetLayout,
     GameDataStale,
-    ExtIcon,
+    AppIcon,
     BuyButton,
     CraftingBaseFilter,
-    ExtBanner,
-    ExtButton,
-    ExtCatalog,
-    ExtDuel,
-    ExtEmptyState,
-    ExtSheetHead,
-    ExtSwitch,
-    ExtTabs,
+    AppWindowBanner,
+    AppButton,
+    AppCatalogLayout,
+    AppCompareCard,
+    AppEmptyState,
+    AppDetailHeader,
+    AppSwitch,
+    AppTabs,
     GuideSearch,
     ItemClassPicker,
   },

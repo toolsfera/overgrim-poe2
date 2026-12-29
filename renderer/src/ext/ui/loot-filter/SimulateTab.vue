@@ -1,9 +1,9 @@
 <template>
-  <ExtPickSheet ref="layout" class="lf-test" @paste="onPaste">
+  <AppMasterDetail ref="layout" class="lf-test" @paste="onPaste">
     <template #list>
       <div class="ext-pick-group">
         <h3>{{ t("loot_filter_tabs.simulate.what") }}</h3>
-        <ExtInput
+        <AppInput
           v-model="query"
           type="search"
           :placeholder="t('loot_filter_tabs.simulate.search')"
@@ -14,7 +14,7 @@
           role="listbox"
           :aria-label="t('loot_filter_tabs.simulate.what')"
         >
-          <ExtPickRow
+          <AppSelectableRow
             v-for="option in query.trim() ? found : samples"
             :key="option.id"
             :image="option.icon"
@@ -32,7 +32,7 @@
     </template>
     <!-- A resposta antes da explicação: aparece ou não, por quê, e como fica no chão. -->
     <div v-if="item && result">
-      <ExtSheetHead
+      <AppDetailHeader
         :image="chosen?.icon ?? itemIcon(item.baseType)"
         :title="chosen?.name ?? groundName"
         :note="
@@ -43,7 +43,7 @@
       >
         <template #title>
           <span class="lf-test__answer" :data-hidden="hidden">
-            <ExtIcon :name="hidden ? 'eye-off' : 'eye'" />
+            <AppIcon :name="hidden ? 'eye-off' : 'eye'" />
             {{
               t(
                 hidden
@@ -56,7 +56,7 @@
           </span>
         </template>
         <template #actions>
-          <ExtButton
+          <AppButton
             v-if="canChange"
             :icon="hidden ? 'eye' : 'eye-off'"
             :label="
@@ -72,19 +72,19 @@
             @click="toggleRule"
           />
         </template>
-      </ExtSheetHead>
+      </AppDetailHeader>
       <div class="ext-part lf-test__settings">
         <label v-if="chosen?.kind === 'gear'">
           <span>{{ t("loot_filter_tabs.simulate.rarity") }}</span>
-          <ExtTabs v-model="rarity" :tabs="rarityTabs" />
+          <AppTabs v-model="rarity" :tabs="rarityTabs" />
         </label>
         <label>
           <span>{{ t("loot_filter_tabs.simulate.where") }}</span>
-          <ExtTabs v-model="areaLevel" :tabs="areaTabs" />
+          <AppTabs v-model="areaLevel" :tabs="areaTabs" />
         </label>
         <label v-if="chosen?.kind === 'other'">
           <span>{{ t("loot_filter_tabs.simulate.stack") }}</span>
-          <ExtInput
+          <AppInput
             v-model.number="stack"
             class="lf-test__number"
             type="number"
@@ -102,7 +102,7 @@
           ground
         />
         <span v-else>
-          <ExtIcon name="eye-off" />
+          <AppIcon name="eye-off" />
           {{ t("loot_filter_tabs.simulate.nothing") }}
         </span>
       </div>
@@ -138,7 +138,7 @@
               class="ext-piece__state"
               :data-tone="step.hidden ? 'bad' : 'good'"
             >
-              <ExtIcon :name="step.hidden ? 'eye-off' : 'eye'" />
+              <AppIcon :name="step.hidden ? 'eye-off' : 'eye'" />
               {{
                 t(
                   step.hidden
@@ -150,7 +150,7 @@
           </button>
         </div>
       </section>
-      <ExtNote
+      <AppCallout
         v-if="result.unevaluated.length"
         tone="warn"
         :text="
@@ -160,7 +160,7 @@
         "
       />
     </div>
-  </ExtPickSheet>
+  </AppMasterDetail>
 </template>
 
 <script setup lang="ts">
@@ -180,14 +180,14 @@ import { localizedBaseName } from "../../adapters/ee2-data/weapon-class";
 import { toFilterItem } from "../../adapters/ee2-item/loot-filter-item";
 import { itemIcon } from "../../adapters/ee2-data/crafting-text";
 import {
-  ExtButton,
-  ExtIcon,
-  ExtInput,
-  ExtNote,
-  ExtPickRow,
-  ExtPickSheet,
-  ExtSheetHead,
-  ExtTabs,
+  AppButton,
+  AppIcon,
+  AppInput,
+  AppCallout,
+  AppSelectableRow,
+  AppMasterDetail,
+  AppDetailHeader,
+  AppTabs,
 } from "../components";
 import { useExtI18n } from "../i18n";
 import { campaignLive } from "../reference/campaign-live";

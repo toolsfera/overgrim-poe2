@@ -21,17 +21,17 @@
         {{ t("unsaved.body") }}
       </p>
       <div class="unsaved-dialog__actions">
-        <ExtButton
+        <AppButton
           variant="ghost"
           :label="t('unsaved.back')"
           @click="answerUnsaved('back')"
         />
-        <ExtButton
+        <AppButton
           variant="danger"
           :label="t('unsaved.discard')"
           @click="answerUnsaved('discard')"
         />
-        <ExtButton
+        <AppButton
           variant="cta"
           :label="t('unsaved.save')"
           @click="answerUnsaved('save')"
@@ -44,7 +44,7 @@
 <script setup lang="ts">
 /** Diálogo "alterações não salvas": Salvar, Descartar ou continuar editando. */
 import { nextTick, ref, watch } from "vue";
-import { ExtButton } from "../../components";
+import { AppButton } from "../../components";
 import { useDialog } from "../../composables/use-dialog";
 import { useExtI18n } from "../../i18n";
 import { answerUnsaved, unsavedDialogOpen } from "./unsaved-store";

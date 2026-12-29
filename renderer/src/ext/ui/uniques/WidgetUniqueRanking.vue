@@ -1,19 +1,19 @@
 <template>
   <Widget :config="config" move-handles="corners">
-    <ExtFrame>
+    <AppWindowFrame>
       <UniqueRankingPanel
         v-model:category="config.category"
         :active="config.wmWants === 'show'"
         class="ext-ur-window"
       />
-    </ExtFrame>
+    </AppWindowFrame>
   </Widget>
 </template>
 
 <script lang="ts">
 import { defineComponent, inject, type PropType } from "vue";
 import Widget from "../../adapters/ee2/WidgetFrame";
-import ExtFrame from "../components/ExtFrame.vue";
+import AppWindowFrame from "../layouts/AppWindowFrame.vue";
 import type { WidgetManager, WidgetSpec } from "../../adapters/ee2/overlay";
 import { extKey } from "../i18n";
 import UniqueRankingPanel from "./UniqueRankingPanel.vue";
@@ -26,7 +26,7 @@ export default defineComponent({
     instances: "multi",
     trNameKey: extKey("uniques.name"),
   } satisfies WidgetSpec,
-  components: { Widget, ExtFrame, UniqueRankingPanel },
+  components: { Widget, AppWindowFrame, UniqueRankingPanel },
   props: {
     config: {
       type: Object as PropType<UniqueRankingWidget>,

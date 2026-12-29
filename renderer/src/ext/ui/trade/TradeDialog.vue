@@ -19,7 +19,7 @@
           <div class="ext-trade__title">
             <h2>{{ title }}</h2>
           </div>
-          <ExtButton
+          <AppButton
             icon-only
             variant="ghost"
             icon="close"
@@ -39,10 +39,10 @@
         </div>
 
         <footer class="ext-trade__travel">
-          <ExtSwitch
+          <AppSwitch
             v-model="travelOn"
             :title="t('trade_dialog.travel_hint')"
-            >{{ t("trade_dialog.travel") }}</ExtSwitch
+            >{{ t("trade_dialog.travel") }}</AppSwitch
           >
           <span>{{
             t(
@@ -51,7 +51,7 @@
                 : "trade_dialog.travel_needs",
             )
           }}</span>
-          <ExtButton
+          <AppButton
             v-if="tradeSignedIn === false"
             :disabled="loginOpen"
             icon="external"
@@ -81,7 +81,7 @@ import {
   getAddonSettings,
   setAddonSettings,
 } from "../../adapters/ee2-config/addon-settings";
-import { ExtButton, ExtSwitch } from "../components";
+import { AppButton, AppSwitch } from "../components";
 import { useDialog } from "../composables/use-dialog";
 import { useLeaveOverlay } from "../composables/use-leave-overlay";
 import { useExtI18n } from "../i18n";

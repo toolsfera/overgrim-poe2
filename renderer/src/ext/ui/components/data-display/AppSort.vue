@@ -12,7 +12,7 @@
       @click="emit('sort', option.key)"
     >
       {{ option.label }}
-      <ExtIcon
+      <AppIcon
         :name="sort.direction === 'asc' ? 'arrow-up' : 'arrow-down'"
         v-if="option.key === sort.key"
         class="ext-sort__dir"
@@ -22,8 +22,8 @@
 </template>
 
 <script setup lang="ts">
-import ExtIcon from "./ExtIcon.vue";
-import { useExtI18n } from "../i18n";
+import AppIcon from "../ui/AppIcon.vue";
+import { useExtI18n } from "../../i18n";
 
 /** Botões de ordenação de uma lista. Clicar no ativo inverte. Par do `useSort`. */
 defineProps<{

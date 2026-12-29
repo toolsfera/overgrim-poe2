@@ -1,5 +1,5 @@
 <template>
-  <ExtBand
+  <AppTopicBand
     :title="t('reference.campaign.act', [act.act])"
     :note="t('reference.campaign.levels', act.levels)"
     :progress="act.total ? act.done / act.total : 0"
@@ -17,14 +17,14 @@
         :data-slim="!row.places.length || undefined"
       >
         <span class="ext-act__node" aria-hidden="true"
-          ><ExtIcon
+          ><AppIcon
             v-if="NODE_ICON[stateOf(row)]"
             :name="NODE_ICON[stateOf(row)]!"
         /></span>
         <div>
           <strong>{{ row.name }}</strong>
           <small>{{ facts(row) }}</small>
-          <ExtBadge
+          <AppBadge
             v-if="row.area.id === here"
             tone="gold"
             icon="pin"
@@ -36,7 +36,7 @@
     </ul>
     <p v-if="brief && rest" class="ext-act__more">
       {{ t("reference.campaign.only_bonus") }}
-      <ExtButton
+      <AppButton
         small
         variant="ghost"
         :aria-expanded="all"
@@ -49,7 +49,7 @@
       />
     </p>
     <SightUpdatePanel :act="act.act" :areas="act.updateAreas" />
-  </ExtBand>
+  </AppTopicBand>
 </template>
 
 <script lang="ts">
@@ -59,7 +59,7 @@ export default { name: "ExtCampaignAct" };
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import SightUpdatePanel from "../area/SightUpdatePanel.vue";
-import { ExtBadge, ExtBand, ExtButton, ExtIcon } from "../components";
+import { AppBadge, AppTopicBand, AppButton, AppIcon } from "../components";
 import type { IconName } from "../icons/icons";
 import { useExtI18n } from "../i18n";
 import type { AreaRow } from "./campaign-areas";

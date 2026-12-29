@@ -2,7 +2,7 @@
   <span class="ext-hotkey-link">
     <span>{{ t("hotkeys.current") }}</span>
     <kbd v-if="hotkey">{{ hotkey }}</kbd>
-    <ExtButton
+    <AppButton
       small
       :label="t(hotkey ? 'hotkeys.change' : 'hotkeys.set')"
       :hint="t('hotkeys.where')"
@@ -13,9 +13,9 @@
 
 <script setup lang="ts">
 import { inject } from "vue";
-import type { WidgetManager } from "../../adapters/ee2/overlay";
-import { useExtI18n } from "../i18n";
-import ExtButton from "./ExtButton.vue";
+import type { WidgetManager } from "../../../adapters/ee2/overlay";
+import { useExtI18n } from "../../i18n";
+import AppButton from "./AppButton.vue";
 
 /** Tecla atual de um widget. A troca é sempre em Configurações → Teclas de atalho. */
 const props = defineProps<{ hotkey: string | null; widgetType: string }>();

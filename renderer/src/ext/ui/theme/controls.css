@@ -1,6 +1,6 @@
 /*
  * Controles do addon e do EE2 num visual só. As classes ficam globais de propósito: os
- * componentes de ext/ui/components (ExtButton, ExtInput...) e os Ui* do EE2 usam as mesmas.
+ * componentes de ext/ui/components (AppButton, AppInput...) e os Ui* do EE2 usam as mesmas.
  * Regra: tela nova usa o componente; classe solta só quando ele não atende.
  */
 
@@ -18,7 +18,7 @@
   -webkit-user-select: text;
 }
 
-/* --- Glifos (ExtIcon) --------------------------------------------------- */
+/* --- Glifos (AppIcon) --------------------------------------------------- */
 /* Um pouco maior que a letra: o entalhe do desenho some em 1em. */
 .ext-icon {
   flex: none;
@@ -121,7 +121,7 @@ textarea.ext-input {
   color: var(--ext-ink);
 }
 
-/* Campo com ícone à esquerda e botão de limpar à direita (ExtInput). */
+/* Campo com ícone à esquerda e botão de limpar à direita (AppInput). */
 .ext-inputbox {
   position: relative;
   display: inline-flex;
@@ -503,7 +503,7 @@ textarea.ext-input {
   --ext-tone: var(--ext-verdict-skip);
 }
 
-/* Barra de ordenação (ExtSort): o critério ativo mostra a direção. */
+/* Barra de ordenação (AppSort): o critério ativo mostra a direção. */
 .ext-sort {
   display: flex;
   flex-wrap: wrap;
@@ -520,7 +520,7 @@ textarea.ext-input {
   font-size: 0.625rem;
   text-align: center;
 }
-/* Cabeçalho de coluna que ordena (ExtSortHeader). */
+/* Cabeçalho de coluna que ordena (AppSortHeader). */
 .ext-sorthead {
   display: inline-flex;
   align-items: center;
@@ -538,7 +538,7 @@ textarea.ext-input {
 }
 
 /* --- Caixas ------------------------------------------------------------ */
-/* Compartimento rebaixado com o nome em cima (ExtWell). */
+/* Compartimento rebaixado com o nome em cima (AppInsetGroup). */
 .ext-well {
   display: flex;
   flex-direction: column;
@@ -558,7 +558,7 @@ textarea.ext-input {
   line-height: 1.2;
 }
 
-/* Encaixe do inventário do jogo: fundo fundo, luz no centro e chanfro por dentro (ExtSlot). */
+/* Encaixe do inventário do jogo: fundo fundo, luz no centro e chanfro por dentro (AppItemSlot). */
 .ext-slot {
   position: relative;
   display: grid;
@@ -620,7 +620,7 @@ button.ext-slot:hover:not(:disabled),
   );
 }
 
-/* Recado curto dentro de um painel (ExtNote). */
+/* Recado curto dentro de um painel (AppCallout). */
 .ext-note {
   margin: 0;
   color: var(--ext-muted);
@@ -993,7 +993,7 @@ details[open] > summary > .ext-chevron {
   transform: rotate(180deg);
 }
 
-/* Parte que abre com um clique (ExtFold). */
+/* Parte que abre com um clique (AppCollapsible). */
 .ext-fold > summary {
   display: flex;
   align-items: flex-start;

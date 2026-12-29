@@ -7,7 +7,7 @@
     :title="label"
     @click.stop="playAlertPreview(sound.id, sound.volume, type)"
   >
-    <ExtIcon name="play" />
+    <AppIcon name="play" />
     <!-- Só dos sons do Overgrim: os do jogo não vêm com o app. -->
     <svg
       v-if="customSounds"
@@ -40,7 +40,7 @@ const HEIGHT = 28;
 import { computed, ref, watch } from "vue";
 import { customSoundFile } from "../../core/loot-filter/custom-sounds";
 import type { FilterSound } from "../../core/loot-filter/types";
-import { ExtIcon } from "../components";
+import { AppIcon } from "../components";
 import { customSounds } from "./loot-filter-store";
 import { nowPlaying, playAlertPreview, soundPeaks } from "./sound-preview";
 

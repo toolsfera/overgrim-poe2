@@ -4,7 +4,7 @@
     <div class="ext-ppath__search">
       <span>{{ t("build_path.passives.search") }}</span>
       <code>{{ term }}</code>
-      <ExtButton
+      <AppButton
         small
         icon="copy"
         :label="
@@ -17,7 +17,7 @@
     <section>
       <header>
         <h4>{{ t("build_path.passives.notables") }}</h4>
-        <ExtSelect v-model="className" :options="classes" />
+        <AppSelect v-model="className" :options="classes" />
       </header>
       <ul v-if="notables.length">
         <li v-for="node in notables" :key="node.id">
@@ -54,7 +54,7 @@ import { loadPassiveTree } from "../../adapters/ext-data/load-crafting-data";
 import { baseClassOf } from "../../core/build-checker/live-match";
 import type { BuildPath } from "../../core/build-plan/build-paths";
 import type { PassiveTree } from "../../core/build-plan/passive-tree";
-import { ExtButton, ExtSelect } from "../components";
+import { AppButton, AppSelect } from "../components";
 import { gameLocale } from "../game-names";
 import { useExtI18n } from "../i18n";
 import { campaignLive } from "../reference/campaign-live";

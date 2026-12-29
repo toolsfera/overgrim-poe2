@@ -9,15 +9,15 @@
       :aria-label="t('controls.scroll_top')"
       @click="toTop"
     >
-      <ExtIcon name="arrow-up" />
+      <AppIcon name="arrow-up" />
     </button>
   </Transition>
 </template>
 
 <script setup lang="ts">
-import ExtIcon from "./ExtIcon.vue";
+import AppIcon from "./AppIcon.vue";
 import { onBeforeUnmount, onMounted, shallowRef } from "vue";
-import { useExtI18n } from "../i18n";
+import { useExtI18n } from "../../i18n";
 
 /**
  * Volta ao topo da tela que está rolando. Um só para o app inteiro: ele acha a área rolada (a última

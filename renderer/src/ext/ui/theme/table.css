@@ -75,7 +75,7 @@
 }
 /*
  * Sem largura para as colunas, cada linha vira um bloco: nome e preço em cima, o resto embaixo com o
- * nome da coluna (`data-label`). Vale dentro de um contêiner (`ExtCatalog`, `ExtWidgetLayout`).
+ * nome da coluna (`data-label`). Vale dentro de um contêiner (`AppCatalogLayout`, `AppWidgetLayout`).
  */
 @container (max-width: 46rem) {
   .ext-table--stack,

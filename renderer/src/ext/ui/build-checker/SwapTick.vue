@@ -1,5 +1,5 @@
 <template>
-  <ExtTick
+  <AppCompletionCheck
     class="ext-swap"
     :data-tick="JSON.stringify(mark)"
     :data-undo="waiting || undefined"
@@ -16,7 +16,7 @@ export default { name: "ExtSwapTick" };
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { ExtTick } from "../components";
+import { AppCompletionCheck } from "../components";
 import { useExtI18n } from "../i18n";
 import { isSwapPending, toggleSwap, type SwapMark } from "./gem-swaps-store";
 

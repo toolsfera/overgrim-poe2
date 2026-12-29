@@ -1,5 +1,5 @@
 <template>
-  <ExtPickSheet ref="layout" class="ext-gemv">
+  <AppMasterDetail ref="layout" class="ext-gemv">
     <template v-if="lowGems.length || !guideGems" #top>
       <p v-if="!guideGems" class="ext-gemv__guide">
         {{ t("build_checker.gems.no_guide") }}
@@ -24,7 +24,7 @@
       <section v-for="group in groups" :key="group.id" class="ext-gemv__group">
         <h3>{{ group.title }}</h3>
         <div role="listbox" :aria-label="group.title">
-          <ExtPickRow
+          <AppSelectableRow
             v-for="(card, index) in group.cards"
             :key="card.key"
             :rank="group.id === 'todo' ? index + 1 : undefined"
@@ -67,7 +67,7 @@
           </span>
           <BuyButton :item="current.ref" kind="gem" />
         </template>
-        <ExtButton
+        <AppButton
           v-if="pinned"
           :variant="pinned.shown.value ? 'default' : 'primary'"
           icon="pin"
@@ -140,7 +140,7 @@
           <p>
             {{ t("build_checker.gems.beyond_text", { skill: current.name }) }}
           </p>
-          <ExtButton
+          <AppButton
             icon="trend-up"
             :label="t('build_checker.gems.beyond_open')"
             @click="emit('impact')"
@@ -148,7 +148,7 @@
         </section>
       </div>
     </article>
-  </ExtPickSheet>
+  </AppMasterDetail>
 </template>
 
 <script lang="ts">
@@ -161,7 +161,7 @@ import type { Finding } from "../../core/build-checker/fundamentals";
 import type { CharacterSnapshot } from "../../core/build-checker/types";
 import type { PlannedGem } from "../../core/build-plan/types";
 import type { Gem } from "../../core/reference/gems";
-import { ExtButton, ExtPickRow, ExtPickSheet } from "../components";
+import { AppButton, AppSelectableRow, AppMasterDetail } from "../components";
 import { useOpenWidget } from "../composables/use-open-widget";
 import { useExtI18n } from "../i18n";
 import { gemsState } from "../reference/gems-store";

@@ -7,7 +7,7 @@
     ]"
     :style="[$attrs.style as string, width ? { width } : {}]"
   >
-    <ExtIcon :name="mark" v-if="mark" class="ext-inputbox__icon" />
+    <AppIcon :name="mark" v-if="mark" class="ext-inputbox__icon" />
     <input
       ref="el"
       v-bind="inputAttrs"
@@ -25,19 +25,19 @@
       :aria-label="t('controls.clear')"
       @click="clear"
     >
-      <ExtIcon name="close" />
+      <AppIcon name="close" />
     </button>
   </span>
 </template>
 
 <script lang="ts">
-import type { IconName } from "../icons/icons";
+import type { IconName } from "../../icons/icons";
 export default { inheritAttrs: false };
 </script>
 <script setup lang="ts">
-import ExtIcon from "./ExtIcon.vue";
+import AppIcon from "./AppIcon.vue";
 import { computed, ref, useAttrs } from "vue";
-import { useExtI18n } from "../i18n";
+import { useExtI18n } from "../../i18n";
 
 /**
  * Campo de uma linha. `v-model.number` e `v-model.trim` funcionam como no campo nativo

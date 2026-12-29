@@ -19,10 +19,10 @@
           class="ext-gemline__out"
           draggable="false"
         />
-        <span v-else class="ext-gemline__hole"><ExtIcon name="plus" /></span>
-        <ExtIcon name="arrow-right" class="ext-gemline__arrow" />
+        <span v-else class="ext-gemline__hole"><AppIcon name="plus" /></span>
+        <AppIcon name="arrow-right" class="ext-gemline__arrow" />
         <img v-if="pair.put" :src="pair.put.icon" alt="" draggable="false" />
-        <span v-else class="ext-gemline__hole"><ExtIcon name="close" /></span>
+        <span v-else class="ext-gemline__hole"><AppIcon name="close" /></span>
       </span>
       <img
         v-else-if="icon"
@@ -58,7 +58,7 @@
         /></small>
       </span>
       <span class="ext-gemline__end">
-        <ExtAlertIcon
+        <AppAlertIcon
           v-if="alert"
           :text="alert"
           :data-hud-act="hit ? undefined : `alert:${alert}`"
@@ -86,7 +86,7 @@ export default { name: "ExtGemSwapLine" };
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { ExtAlertIcon, ExtIcon } from "../components";
+import { AppAlertIcon, AppIcon } from "../components";
 import { useExtI18n } from "../i18n";
 import { useGemLine, type GemLine } from "./use-gem-line";
 

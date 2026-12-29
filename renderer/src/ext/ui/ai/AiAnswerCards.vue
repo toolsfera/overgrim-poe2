@@ -22,7 +22,7 @@
         class="ext-ai-cards__card"
         :data-kind="card.kind"
       >
-        <ExtIcon
+        <AppIcon
           :name="card.kind === 'risk' ? 'warning' : 'tip'"
           class="ext-ai-cards__icon"
           :title="t(`context_ai.kinds.${card.kind}`)"
@@ -35,7 +35,7 @@
 </template>
 
 <script setup lang="ts">
-import ExtIcon from "../components/ExtIcon.vue";
+import AppIcon from "../components/ui/AppIcon.vue";
 import { computed, defineComponent, h, type PropType } from "vue";
 import type { AiCard, StructuredAnswer } from "../../core/ai/structured-answer";
 import { useExtI18n } from "../i18n";

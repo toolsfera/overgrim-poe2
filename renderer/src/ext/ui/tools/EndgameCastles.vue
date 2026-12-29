@@ -9,7 +9,7 @@
           :title="t('tools_new.castles.updated_at', [updated])"
           >{{ ago(snapshot.updated) }}</span
         >
-        <ExtButton
+        <AppButton
           variant="ghost"
           icon="refresh"
           icon-only
@@ -23,17 +23,17 @@
 
     <!-- A liga já vem das configurações; o campo só aparece quando ela não responde. -->
     <form v-if="error" class="ext-castles__retry" @submit.prevent="refresh">
-      <ExtNote tone="bad" :text="t('tools_new.castles.failed', [error])" />
-      <ExtField :label="t('tools_new.castles.league')">
-        <ExtInput v-model.trim="league" maxlength="100" />
-      </ExtField>
-      <ExtButton
+      <AppCallout tone="bad" :text="t('tools_new.castles.failed', [error])" />
+      <AppField :label="t('tools_new.castles.league')">
+        <AppInput v-model.trim="league" maxlength="100" />
+      </AppField>
+      <AppButton
         type="submit"
         :disabled="busy || !league"
         :label="t('tools_new.castles.retry')"
       />
     </form>
-    <ExtNote v-else-if="!snapshot" :text="t('tools_new.loading')" />
+    <AppCallout v-else-if="!snapshot" :text="t('tools_new.loading')" />
 
     <template v-if="snapshot" #toolbar>
       <div class="ext-castles__filters">
@@ -63,13 +63,13 @@
               :aria-pressed="status === flag"
               @click="status = status === flag ? '' : flag"
             >
-              <ExtIcon :name="FLAG_ICONS[flag]" />
+              <AppIcon :name="FLAG_ICONS[flag]" />
               <span>{{ flagName(flag) }}</span>
               <strong>{{ flagCount[flag] }}</strong>
             </button>
           </template>
         </div>
-        <ExtInput
+        <AppInput
           v-model.trim="query"
           class="ext-castles__search"
           type="search"
@@ -107,7 +107,7 @@
         </div>
         <div class="ext-castles__side">
           <template v-if="selected">
-            <ExtSheetHead
+            <AppDetailHeader
               :title="
                 t('tools_new.castles.castle_of', [
                   selected.faction,
@@ -116,7 +116,7 @@
               "
             >
               <template #default>
-                <ExtBadge
+                <AppBadge
                   v-for="flag in flagsOf(selected)"
                   :key="flag"
                   tone="bad"
@@ -124,9 +124,9 @@
                   :label="flagName(flag)"
                 />
               </template>
-            </ExtSheetHead>
+            </AppDetailHeader>
             <section class="ext-part">
-              <ExtFacts :facts="facts" />
+              <AppKeyValueList :facts="facts" />
               <div v-if="neighbors.length" class="ext-castles__neighbors">
                 <span class="ext-tools-muted">{{
                   t("tools_new.castles.neighbors")
@@ -149,7 +149,7 @@
               data-tone="care"
             >
               <p>
-                <ExtIcon name="warning" /><span>{{
+                <AppIcon name="warning" /><span>{{
                   t("tools_new.castles.attack_note")
                 }}</span>
               </p>
@@ -169,7 +169,7 @@
                     }"
                     :aria-sort="ariaSort(col)"
                   >
-                    <ExtSortHeader
+                    <AppSortHeader
                       :sort="sort"
                       :k="col"
                       :label="t(`tools_new.castles.${col}`)"
@@ -195,7 +195,7 @@
                       <FactionMark :faction="castle.faction" />
                       {{ castle.faction }}
                       <span class="ext-tools-muted">#{{ castle.index }}</span>
-                      <ExtIcon
+                      <AppIcon
                         :name="FLAG_ICONS[flag]"
                         v-for="flag in flagsOf(castle)"
                         :key="flag"
@@ -216,14 +216,14 @@
                 </tr>
               </tbody>
             </table>
-            <ExtEmptyState
+            <AppEmptyState
               v-else
               scene="uniques"
               compact
               :headline="t('empty_state.search_headline')"
               :title="t('tools_new.castles.none')"
             >
-              <ExtButton
+              <AppButton
                 small
                 variant="ghost"
                 icon="close"
@@ -234,8 +234,8 @@
                   query = '';
                 "
               />
-            </ExtEmptyState>
-            <ExtButton
+            </AppEmptyState>
+            <AppButton
               v-if="shown.length > limit"
               variant="ghost"
               :label="t('tools_new.castles.more', [shown.length - limit])"
@@ -260,16 +260,16 @@ import CastleMapView from "./CastleMapView.vue";
 import FactionMark from "./FactionMark.vue";
 import ToolPanel from "./ToolPanel.vue";
 import {
-  ExtBadge,
-  ExtButton,
-  ExtEmptyState,
-  ExtFacts,
-  ExtField,
-  ExtIcon,
-  ExtInput,
-  ExtNote,
-  ExtSheetHead,
-  ExtSortHeader,
+  AppBadge,
+  AppButton,
+  AppEmptyState,
+  AppKeyValueList,
+  AppField,
+  AppIcon,
+  AppInput,
+  AppCallout,
+  AppDetailHeader,
+  AppSortHeader,
 } from "../components";
 import { useSort } from "../composables/sort";
 

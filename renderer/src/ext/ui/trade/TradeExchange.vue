@@ -2,17 +2,17 @@
   <section class="ext-swap">
     <p>{{ t("trade_dialog.exchange.why") }}</p>
     <template v-if="costs.length">
-      <ExtField
+      <AppField
         class="ext-swap__amount"
         :label="t('trade_dialog.exchange.want')"
       >
-        <ExtInput
+        <AppInput
           v-model.number="amount"
           type="number"
           min="1"
           inputmode="numeric"
         />
-      </ExtField>
+      </AppField>
       <ul>
         <li v-for="cost in costs" :key="cost.currency">
           <small>{{ t("trade_dialog.exchange.costs") }}</small>
@@ -27,12 +27,12 @@
       </small>
     </template>
     <div class="ext-swap__go">
-      <ExtButton
+      <AppButton
         :href="site"
         icon="external"
         :label="t('trade_dialog.exchange.site')"
       />
-      <ExtButton
+      <AppButton
         v-if="openWidget"
         icon="swap"
         :label="t('trade_dialog.exchange.rates')"
@@ -57,7 +57,7 @@ const PAY = [
 import { computed, ref } from "vue";
 import { usePoeninja } from "../../adapters/ee2/prices";
 import { poeWebApi } from "../../adapters/ee2/config";
-import { ExtButton, ExtField, ExtInput } from "../components";
+import { AppButton, AppField, AppInput } from "../components";
 import { useOpenWidget } from "../composables/use-open-widget";
 import { useExtI18n } from "../i18n";
 import PriceTag from "../pricing/PriceTag.vue";

@@ -3,7 +3,7 @@
     <header>
       <h2>{{ t("first_steps.title") }}</h2>
       <span>{{ t("first_steps.progress", [done]) }}</span>
-      <ExtButton
+      <AppButton
         variant="ghost"
         :label="t('first_steps.hide')"
         @click="hideFirstSteps"
@@ -24,14 +24,14 @@
             <kbd v-if="row.id === 'price'">{{ priceKey() }}</kbd></span
           >
         </div>
-        <ExtIcon v-if="row.done" name="check" />
-        <ExtButton
+        <AppIcon v-if="row.done" name="check" />
+        <AppButton
           v-else-if="row.id === 'log'"
           :variant="row.next ? 'primary' : 'default'"
           :label="t('first_steps.turn_on')"
           @click="turnLogOn"
         />
-        <ExtButton
+        <AppButton
           v-else-if="OPENS[row.id]"
           :variant="row.next ? 'primary' : 'default'"
           :label="t('first_steps.open')"
@@ -53,7 +53,7 @@ import {
   boxesOverlap,
   type FirstStep,
 } from "../../core/onboarding/first-steps";
-import { ExtButton, ExtIcon } from "../components";
+import { AppButton, AppIcon } from "../components";
 import { stepReady } from "../build-checker/stage-step-store";
 import { useOpenWidget } from "../composables/use-open-widget";
 import { overlayOpenedByHotkey, stripBox } from "../dock/dock-store";

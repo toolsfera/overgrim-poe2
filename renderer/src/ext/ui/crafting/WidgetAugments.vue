@@ -1,15 +1,15 @@
 <template>
   <Widget :config="config" move-handles="corners">
-    <ExtFrame>
+    <AppWindowFrame>
       <AugmentsPanel class="ext-aug-window" />
-    </ExtFrame>
+    </AppWindowFrame>
   </Widget>
 </template>
 
 <script lang="ts">
 import { defineComponent, inject, type PropType } from "vue";
 import Widget from "../../adapters/ee2/WidgetFrame";
-import ExtFrame from "../components/ExtFrame.vue";
+import AppWindowFrame from "../layouts/AppWindowFrame.vue";
 import type {
   WidgetManager,
   WidgetSpec,
@@ -26,7 +26,7 @@ export default defineComponent({
     instances: "multi",
     trNameKey: extKey("crafting.augments.name"),
   } satisfies WidgetSpec,
-  components: { Widget, ExtFrame, AugmentsPanel },
+  components: { Widget, AppWindowFrame, AugmentsPanel },
   props: {
     config: {
       type: Object as PropType<WidgetConfig & { anchor: Anchor }>,

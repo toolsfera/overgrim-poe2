@@ -13,7 +13,7 @@
             <h2>{{ title }}</h2>
             <p v-if="intro">{{ intro }}</p>
           </div>
-          <ExtButton
+          <AppButton
             icon-only
             variant="ghost"
             icon="close"
@@ -31,9 +31,9 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted } from "vue";
 import type { SkinBannerSlug } from "@ipc/ext/skins";
-import { useDialog } from "../composables/use-dialog";
-import { useExtI18n } from "../i18n";
-import ExtButton from "./ExtButton.vue";
+import { useDialog } from "../../composables/use-dialog";
+import { useExtI18n } from "../../i18n";
+import AppButton from "../ui/AppButton.vue";
 
 /**
  * Caixa por cima de tudo: título com a arte da skin, o conteúdo, que rola, e o rodapé, que fica.

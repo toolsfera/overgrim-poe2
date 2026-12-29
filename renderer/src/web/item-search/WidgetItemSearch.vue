@@ -6,9 +6,9 @@
     edit-mode="settings"
   >
     <!-- [ext] painel do addon no lugar da busca por tipo do EE2 -->
-    <ExtFrame corners-only v-if="showSearch || pricePins.length">
+    <AppWindowFrame corners-only v-if="showSearch || pricePins.length">
       <QuickPricePanel :active="showSearch" />
-    </ExtFrame>
+    </AppWindowFrame>
     <UiTimeout
       v-if="!showSearch"
       ref="showTimeout"
@@ -87,7 +87,7 @@ function fuzzyFindHeistGem(badStr: string) {
 import { shallowRef, nextTick, inject } from "vue";
 import { WidgetManager } from "../overlay/interfaces";
 import { Host } from "@/web/background/IPC";
-import ExtFrame from "@/ext/ui/components/ExtFrame.vue"; // [ext]
+import AppWindowFrame from "@/ext/ui/layouts/AppWindowFrame.vue"; // [ext]
 import { addPricePin, pricePins } from "@/ext/ui/floating/price-pins"; // [ext]
 import QuickPricePanel from "@/ext/ui/floating/QuickPricePanel.vue"; // [ext]
 

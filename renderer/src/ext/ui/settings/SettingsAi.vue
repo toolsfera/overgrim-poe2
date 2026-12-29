@@ -1,14 +1,14 @@
 <template>
   <div class="ext-theme ext-settings">
-    <ExtSection
+    <AppSection
       :title="t('settings.ai.use')"
       :intro="t('settings.ai.model_preset_hint')"
     >
-      <ExtSwitch id="ext-ai-enabled" v-model="ai.enabled"
+      <AppSwitch id="ext-ai-enabled" v-model="ai.enabled"
         >{{ t("settings.ai.enabled") }}<unsaved-dot :dirty="changed('enabled')"
-      /></ExtSwitch>
-      <ExtField :label="t('settings.ai.model_preset')">
-        <ExtSelect
+      /></AppSwitch>
+      <AppField :label="t('settings.ai.model_preset')">
+        <AppSelect
           :model-value="modelPreset"
           :disabled="!ai.enabled"
           @change="selectModelPreset"
@@ -27,31 +27,31 @@
               {{ t(`settings.ai.models.${preset.tier}`, [preset.model]) }}
             </option>
           </optgroup>
-        </ExtSelect>
-      </ExtField>
-      <ExtSwitch v-model="ai.translateNotes" :disabled="!ai.enabled"
+        </AppSelect>
+      </AppField>
+      <AppSwitch v-model="ai.translateNotes" :disabled="!ai.enabled"
         >{{ t("settings.ai.translate_notes")
         }}<unsaved-dot :dirty="changed('translateNotes')"
-      /></ExtSwitch>
-    </ExtSection>
+      /></AppSwitch>
+    </AppSection>
 
-    <ExtSection
+    <AppSection
       :title="t('settings.ai.fine')"
       :intro="t('settings.ai.fine_intro')"
     >
-      <ExtField :label="t('settings.ai.command')" :dirty="changed('command')">
-        <ExtInput
+      <AppField :label="t('settings.ai.command')" :dirty="changed('command')">
+        <AppInput
           id="ext-ai-command"
           v-model.trim="ai.command"
           :disabled="!ai.enabled"
         />
-      </ExtField>
-      <ExtField
+      </AppField>
+      <AppField
         :label="t('settings.ai.args')"
         :hint="t('settings.ai.args_hint')"
         :dirty="changed('args')"
       >
-        <ExtInput
+        <AppInput
           id="ext-ai-args"
           :model-value="argsText"
           :disabled="!ai.enabled"
@@ -59,12 +59,12 @@
             ai.args = splitArgs(($event.target as HTMLInputElement).value)
           "
         />
-      </ExtField>
-      <ExtField
+      </AppField>
+      <AppField
         :label="t('settings.ai.timeout')"
         :dirty="changed('timeoutSeconds')"
       >
-        <ExtInput
+        <AppInput
           id="ext-ai-timeout"
           :model-value="ai.timeoutSeconds"
           @change="setTimeoutSeconds($event)"
@@ -74,23 +74,23 @@
           :max="AI_TIMEOUT_LIMITS.max"
           :disabled="!ai.enabled"
         />
-      </ExtField>
-    </ExtSection>
+      </AppField>
+    </AppSection>
 
-    <ExtSection :title="t('settings.ai.test_title')">
+    <AppSection :title="t('settings.ai.test_title')">
       <div class="ext-settings__test-area">
-        <ExtField :label="t('settings.ai.test_preset')">
-          <ExtSelect v-model="testPreset" :disabled="aiTesting">
+        <AppField :label="t('settings.ai.test_preset')">
+          <AppSelect v-model="testPreset" :disabled="aiTesting">
             <option value="connection">
               {{ t("settings.ai.tests.connection") }}
             </option>
             <option value="translation">
               {{ t("settings.ai.tests.translation") }}
             </option>
-          </ExtSelect>
-        </ExtField>
+          </AppSelect>
+        </AppField>
         <div class="ext-settings__test">
-          <ExtButton
+          <AppButton
             :disabled="aiTesting || aiUnsaved"
             @click="testAi"
             :label="t(aiTesting ? 'settings.ai.testing' : 'settings.ai.test')"
@@ -119,7 +119,7 @@
           </a>
         </template>
       </p>
-    </ExtSection>
+    </AppSection>
   </div>
 </template>
 
@@ -151,12 +151,12 @@ import { runAi } from "../../adapters/host/ai-client";
 import { aiErrorMessage } from "../ai/ai-feedback";
 import type { AiSetting } from "../ai/ai-settings-target";
 import {
-  ExtButton,
-  ExtField,
-  ExtInput,
-  ExtSection,
-  ExtSelect,
-  ExtSwitch,
+  AppButton,
+  AppField,
+  AppInput,
+  AppSection,
+  AppSelect,
+  AppSwitch,
 } from "../components";
 import { useExtI18n } from "../i18n";
 import { useAddonSection } from "./use-addon-section";

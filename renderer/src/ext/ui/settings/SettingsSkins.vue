@@ -1,6 +1,6 @@
 <template>
   <div class="ext-theme ext-skins">
-    <ExtSection
+    <AppSection
       :title="t('settings.skins.title')"
       :intro="t('settings.skins.intro')"
       :dirty="appearanceChanged('skin')"
@@ -41,7 +41,7 @@
           <span class="ext-skins__card-tag">
             {{ t(`settings.skins.items.${skin.id}.tagline`) }}
           </span>
-          <ExtIcon
+          <AppIcon
             v-if="addon.appearance.skin === skin.id"
             name="check"
             class="ext-skins__badge"
@@ -93,7 +93,7 @@
           </div>
 
           <div class="ext-skins__icons">
-            <ExtSlot
+            <AppItemSlot
               v-for="slug in PREVIEW_ICONS"
               :key="slug"
               size="2.5rem"
@@ -122,10 +122,10 @@
       </SkinSample>
 
       <div class="ext-skins__option">
-        <ExtSwitch v-model="addon.appearance.ornateFrames"
+        <AppSwitch v-model="addon.appearance.ornateFrames"
           >{{ t("settings.skins.ornate_frames")
           }}<unsaved-dot :dirty="appearanceChanged('ornateFrames')"
-        /></ExtSwitch>
+        /></AppSwitch>
         <p class="ext-skins__hint">
           {{ t("settings.skins.ornate_frames_hint") }}
         </p>
@@ -133,9 +133,9 @@
           class="ext-skins__sample"
           :appearance="only('ornateFrames')"
         >
-          <ExtFrame class="ext-skins__frame">
+          <AppWindowFrame class="ext-skins__frame">
             <p>{{ t("settings.skins.fade_sample") }}</p>
-          </ExtFrame>
+          </AppWindowFrame>
         </SkinSample>
 
         <div class="ext-skins__slider">
@@ -221,7 +221,7 @@
           </div>
         </div>
       </div>
-    </ExtSection>
+    </AppSection>
 
     <PiecesSection v-model="addon.appearance.pieces" :saved="saved" />
   </div>
@@ -264,11 +264,11 @@ import {
 import { useExtI18n } from "../i18n";
 import { originalOf } from "./unsaved/unsaved-store";
 import {
-  ExtFrame,
-  ExtIcon,
-  ExtSection,
-  ExtSlot,
-  ExtSwitch,
+  AppWindowFrame,
+  AppIcon,
+  AppSection,
+  AppItemSlot,
+  AppSwitch,
 } from "../components";
 import PiecesSection from "./PiecesSection.vue";
 import SkinSample from "./SkinSample.vue";

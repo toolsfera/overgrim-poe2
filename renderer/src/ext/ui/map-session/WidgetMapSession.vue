@@ -1,9 +1,9 @@
 <template>
   <Widget :config="config" move-handles="corners">
-    <ExtFrame>
-      <ExtWidgetLayout class="ext-theme map-session">
+    <AppWindowFrame>
+      <AppWidgetLayout class="ext-theme map-session">
         <template #header>
-          <ExtBanner art="map-session" :title="t('map_session.name')">
+          <AppWindowBanner art="map-session" :title="t('map_session.name')">
             <span v-if="session" class="map-session__status">
               <span
                 class="map-session__dot"
@@ -14,17 +14,17 @@
                 t(session.segment ? "map_session.active" : "map_session.paused")
               }}
             </span>
-          </ExtBanner>
+          </AppWindowBanner>
         </template>
 
-        <ExtNow
+        <AppNextActionBanner
           v-if="!session"
           :image="widgetImage('timer')"
           :eyebrow="t('empty_state.map_session_headline')"
           :title="t('map_session.start_now')"
         >
           <p>{{ t("map_session.empty") }}</p>
-        </ExtNow>
+        </AppNextActionBanner>
 
         <div v-else-if="totals" class="map-session__live">
           <section class="map-session__part">
@@ -37,17 +37,17 @@
               </div>
               <dl class="map-session__stats">
                 <div :title="t('map_session.completed')">
-                  <ExtIcon name="map" />
+                  <AppIcon name="map" />
                   <dt class="sr-only">{{ t("map_session.completed") }}</dt>
                   <dd>{{ totals.completed }}</dd>
                 </div>
                 <div :title="t('map_session.per_hour')">
-                  <ExtIcon name="gauge" />
+                  <AppIcon name="gauge" />
                   <dt class="sr-only">{{ t("map_session.per_hour") }}</dt>
                   <dd>{{ number(totals.mapsPerHour) }}/h</dd>
                 </div>
                 <div :title="t('map_session.deaths')">
-                  <ExtIcon name="chaos" />
+                  <AppIcon name="chaos" />
                   <dt class="sr-only">{{ t("map_session.deaths") }}</dt>
                   <dd>{{ session.deaths }}</dd>
                 </div>
@@ -105,12 +105,12 @@
                     v-if="currentMap.outcome === 'pending'"
                     class="map-session__actions"
                   >
-                    <ExtButton
+                    <AppButton
                       @click="markMapOutcome(currentMap.id, 'completed')"
                       icon="check"
                       :label="t('map_session.complete_map')"
                     />
-                    <ExtButton
+                    <AppButton
                       @click="markMapOutcome(currentMap.id, 'failed')"
                       icon="close"
                       :label="t('map_session.fail_map')"
@@ -126,7 +126,7 @@
                 </p>
               </Transition>
               <template v-if="session.segment">
-                <ExtButton
+                <AppButton
                   v-if="!manualOpen"
                   small
                   icon-only
@@ -141,19 +141,19 @@
                   class="map-session__inline"
                   @submit.prevent="startManual"
                 >
-                  <ExtInput
+                  <AppInput
                     v-model.trim="manualMap"
                     maxlength="100"
                     :placeholder="t('map_session.map_name')"
                     :aria-label="t('map_session.map_name')"
                   />
-                  <ExtButton
+                  <AppButton
                     :hint="t('map_session.add_map')"
                     type="submit"
                     icon="play"
                     :label="t('map_session.go')"
                   />
-                  <ExtButton
+                  <AppButton
                     small
                     icon-only
                     variant="ghost"
@@ -199,7 +199,7 @@
               </div>
             </dl>
             <form class="map-session__entry" @submit.prevent="addValue('loot')">
-              <ExtInput
+              <AppInput
                 v-model.number="amount"
                 type="number"
                 min="0"
@@ -215,13 +215,13 @@
                   ])
                 "
               />
-              <ExtButton
+              <AppButton
                 :disabled="!validAmount"
                 type="submit"
                 icon="plus"
                 :label="t('map_session.loot')"
               />
-              <ExtButton
+              <AppButton
                 :disabled="!validAmount"
                 @click="addValue('cost')"
                 icon="minus"
@@ -235,7 +235,7 @@
               }}</span>
               <ul>
                 <li v-for="map in visits" :key="map.id">
-                  <ExtIcon
+                  <AppIcon
                     :name="outcomeIcon(map)"
                     :data-outcome="map.outcome"
                     :title="t(`map_session.${map.outcome}`)"
@@ -249,7 +249,7 @@
                       map.outcome === 'pending' && map.id !== currentMap?.id
                     "
                   >
-                    <ExtButton
+                    <AppButton
                       small
                       icon-only
                       variant="ghost"
@@ -257,7 +257,7 @@
                       :label="t('map_session.complete_map')"
                       @click="markMapOutcome(map.id, 'completed')"
                     />
-                    <ExtButton
+                    <AppButton
                       small
                       icon-only
                       variant="ghost"
@@ -275,7 +275,7 @@
 
         <!-- Durante a sessão, a janela solta fica sobre o jogo: o resumo espera um clique. -->
         <LogOff gain="session" />
-        <ExtFold
+        <AppCollapsible
           v-if="session && mapSessions.history.length"
           class="map-session__details"
           :open="docked"
@@ -284,7 +284,7 @@
           "
         >
           <SessionOverview :history="mapSessions.history" />
-        </ExtFold>
+        </AppCollapsible>
         <SessionOverview
           v-else-if="mapSessions.history.length"
           :history="mapSessions.history"
@@ -298,7 +298,7 @@
               t(`map_session.${session.currency}`)
             }}</span>
             <span class="map-session__tools">
-              <ExtButton
+              <AppButton
                 :variant="session.segment ? 'default' : 'primary'"
                 :icon="session.segment ? 'pause' : 'play'"
                 :label="
@@ -312,7 +312,7 @@
                   session.segment ? pauseMapSession() : resumeMapSession()
                 "
               />
-              <ExtButton
+              <AppButton
                 icon="flag"
                 :label="t('map_session.finish')"
                 @click="finishMapSession"
@@ -320,15 +320,15 @@
             </span>
           </template>
           <template v-else>
-            <ExtSelect
+            <AppSelect
               v-model="currency"
               :title="t('map_session.currency')"
               :aria-label="t('map_session.currency')"
             >
               <option value="exalted">{{ t("map_session.exalted") }}</option>
               <option value="divine">{{ t("map_session.divine") }}</option>
-            </ExtSelect>
-            <ExtButton
+            </AppSelect>
+            <AppButton
               class="map-session__tools"
               variant="cta"
               icon="play"
@@ -337,8 +337,8 @@
             />
           </template>
         </template>
-      </ExtWidgetLayout>
-    </ExtFrame>
+      </AppWidgetLayout>
+    </AppWindowFrame>
   </Widget>
 </template>
 
@@ -388,15 +388,15 @@ import {
   startMapSession,
 } from "./map-session-store";
 import {
-  ExtBanner,
-  ExtButton,
-  ExtFold,
-  ExtFrame,
-  ExtIcon,
-  ExtInput,
-  ExtNow,
-  ExtSelect,
-  ExtWidgetLayout,
+  AppWindowBanner,
+  AppButton,
+  AppCollapsible,
+  AppWindowFrame,
+  AppIcon,
+  AppInput,
+  AppNextActionBanner,
+  AppSelect,
+  AppWidgetLayout,
 } from "../components";
 
 const props = defineProps<{ config: WidgetConfig & { anchor: Anchor } }>();

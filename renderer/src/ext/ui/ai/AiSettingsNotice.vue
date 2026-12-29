@@ -1,6 +1,10 @@
 <template>
-  <ExtNote v-if="current" :tone="error ? 'bad' : 'warn'" class="ext-ai-notice">
-    <ExtIcon name="warning" />
+  <AppCallout
+    v-if="current"
+    :tone="error ? 'bad' : 'warn'"
+    class="ext-ai-notice"
+  >
+    <AppIcon name="warning" />
     <span class="ext-ai-notice__body">
       <span>{{ aiErrorMessage(current, t) }}</span>
       <a
@@ -12,14 +16,14 @@
         {{ t("loot_filter.open_ai_setting", [t("settings.ai." + target)]) }}
       </a>
     </span>
-  </ExtNote>
+  </AppCallout>
 </template>
 
 <script setup lang="ts">
 import { computed, inject } from "vue";
 import type { WidgetManager } from "../../adapters/ee2/overlay";
 import type { AiClientError } from "../../adapters/host/ai-client";
-import { ExtIcon, ExtNote } from "../components";
+import { AppIcon, AppCallout } from "../components";
 import { useExtI18n } from "../i18n";
 import { aiErrorMessage } from "./ai-feedback";
 import { AI_SETTINGS_FLAG, aiSettingForError } from "./ai-settings-target";

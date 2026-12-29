@@ -33,74 +33,95 @@
     </div>
 
     <!-- Janela do ranking de únicos (painel real, dados do retrato embutido). -->
-    <ExtFrame
+    <AppWindowFrame
       v-else-if="scene.startsWith('ranking')"
       class="showcase__frame showcase__frame--right"
     >
       <div class="showcase__ranking ext-theme">
         <UniqueRankingPanel v-model:category="rankingCategory" />
       </div>
-    </ExtFrame>
+    </AppWindowFrame>
 
     <!-- Guia de essências (painel real), rolado até o meio na cena "essences-scroll". -->
-    <ExtFrame v-else-if="scene.startsWith('essences')" class="showcase__frame">
+    <AppWindowFrame
+      v-else-if="scene.startsWith('essences')"
+      class="showcase__frame"
+    >
       <EssencesPanel class="showcase__wide" />
-    </ExtFrame>
+    </AppWindowFrame>
 
     <!-- Guia de presságios (painel real, preços reais do poe.ninja). -->
-    <ExtFrame v-else-if="scene.startsWith('omens')" class="showcase__frame">
+    <AppWindowFrame
+      v-else-if="scene.startsWith('omens')"
+      class="showcase__frame"
+    >
       <OmensPanel class="showcase__narrow" />
-    </ExtFrame>
-    <ExtFrame v-else-if="scene.startsWith('augments')" class="showcase__frame">
+    </AppWindowFrame>
+    <AppWindowFrame
+      v-else-if="scene.startsWith('augments')"
+      class="showcase__frame"
+    >
       <AugmentsPanel class="showcase__wide" />
-    </ExtFrame>
-    <ExtFrame v-else-if="scene === 'stash'" class="showcase__frame">
+    </AppWindowFrame>
+    <AppWindowFrame v-else-if="scene === 'stash'" class="showcase__frame">
       <StashGuidePanel class="showcase__wide" />
-    </ExtFrame>
+    </AppWindowFrame>
 
     <!-- Mods por base: base e nível de um item checado, com os mods dele marcados. -->
-    <ExtFrame v-else-if="scene.startsWith('mods')" class="showcase__frame">
+    <AppWindowFrame
+      v-else-if="scene.startsWith('mods')"
+      class="showcase__frame"
+    >
       <ModsByBasePanel class="showcase__narrow showcase__mods" />
-    </ExtFrame>
+    </AppWindowFrame>
 
     <!-- Guia de bases. -->
-    <ExtFrame v-else-if="scene === 'bases'" class="showcase__frame">
+    <AppWindowFrame v-else-if="scene === 'bases'" class="showcase__frame">
       <GameDataNotice />
       <BasesPanel class="showcase__wide" />
-    </ExtFrame>
+    </AppWindowFrame>
 
     <!-- Guia de gemas. -->
-    <ExtFrame v-else-if="scene.startsWith('gems')" class="showcase__frame">
+    <AppWindowFrame
+      v-else-if="scene.startsWith('gems')"
+      class="showcase__frame"
+    >
       <GemsPanel class="showcase__wide" />
-    </ExtFrame>
+    </AppWindowFrame>
 
     <!-- Guia da campanha. -->
-    <ExtFrame v-else-if="scene === 'campaign'" class="showcase__frame">
+    <AppWindowFrame v-else-if="scene === 'campaign'" class="showcase__frame">
       <CampaignPanel class="showcase__narrow showcase__mods" />
-    </ExtFrame>
+    </AppWindowFrame>
 
     <!-- Campanha ao vivo, como se o log do jogo tivesse dito a área. -->
-    <ExtFrame v-else-if="scene === 'campaign-now'" class="showcase__frame">
+    <AppWindowFrame
+      v-else-if="scene === 'campaign-now'"
+      class="showcase__frame"
+    >
       <CampaignNowPanel class="showcase__now" />
-    </ExtFrame>
+    </AppWindowFrame>
 
     <!-- História do jogo, aberta até onde o personagem de exemplo chegou. -->
-    <ExtFrame v-else-if="scene.startsWith('lore')" class="showcase__frame">
+    <AppWindowFrame
+      v-else-if="scene.startsWith('lore')"
+      class="showcase__frame"
+    >
       <LorePanel class="showcase__lore" />
-    </ExtFrame>
+    </AppWindowFrame>
 
     <!-- Busca geral nos guias. -->
-    <ExtFrame v-else-if="scene === 'lookup'" class="showcase__frame">
+    <AppWindowFrame v-else-if="scene === 'lookup'" class="showcase__frame">
       <LookupPanel class="showcase__lookup" />
-    </ExtFrame>
+    </AppWindowFrame>
 
     <!-- Gerador de busca do jogo (painel real, textos dos dados do EE2). -->
-    <ExtFrame
+    <AppWindowFrame
       v-else-if="scene.startsWith('game-search')"
       class="showcase__frame"
     >
       <GameSearchPanel class="showcase__narrow" />
-    </ExtFrame>
+    </AppWindowFrame>
 
     <!-- Galeria dos componentes compartilhados. -->
     <div v-else-if="scene === 'controls'" class="showcase__loose">
@@ -113,9 +134,9 @@
     </div>
 
     <!-- Antes e depois de cada orbe, com um craft de exemplo. -->
-    <ExtFrame v-else-if="scene === 'craft-log'" class="showcase__frame">
+    <AppWindowFrame v-else-if="scene === 'craft-log'" class="showcase__frame">
       <CraftLogPanel />
-    </ExtFrame>
+    </AppWindowFrame>
 
     <div
       v-else-if="scene.startsWith('price-window')"
@@ -128,9 +149,9 @@
       :config="craftWindow"
     />
 
-    <ExtFrame v-else-if="scene === 'exchange'" class="showcase__frame">
+    <AppWindowFrame v-else-if="scene === 'exchange'" class="showcase__frame">
       <CurrencyExchange />
-    </ExtFrame>
+    </AppWindowFrame>
     <!-- "-menu" mostra a faixa junto do menu, como na tela do jogo. -->
     <template v-else-if="scene.startsWith('build-step')">
       <WidgetMenuView v-if="scene.includes('-menu')" :config="menuConfig" />
@@ -223,7 +244,7 @@
         <span class="flex-1">{{
           t("settings.title").replace(UPSTREAM_NAME, APP_NAME)
         }}</span>
-        <ExtIcon name="close" class="text-gray-500" />
+        <AppIcon name="close" class="text-gray-500" />
       </div>
       <div class="flex min-h-0 flex-1">
         <ul class="w-48 shrink-0 bg-gray-900 py-2 text-gray-400">
@@ -252,12 +273,12 @@
         </div>
       </div>
     </div>
-    <ExtScrollTop />
+    <AppScrollTop />
   </div>
 </template>
 
 <script setup lang="ts">
-import ExtIcon from "../../ui/components/ExtIcon.vue";
+import AppIcon from "../../ui/components/ui/AppIcon.vue";
 import { computed, onMounted, provide, reactive, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { APP_NAME, UPSTREAM_NAME } from "@ipc/ext/brand";
@@ -303,7 +324,7 @@ import OmensPanel from "../../ui/crafting/OmensPanel.vue";
 import AugmentsPanel from "../../ui/crafting/AugmentsPanel.vue";
 import StashGuidePanel from "../../ui/stash-guide/StashGuidePanel.vue";
 import GameSearchPanel from "../../ui/search/GameSearchPanel.vue";
-import ExtFrame from "../../ui/components/ExtFrame.vue";
+import AppWindowFrame from "../../ui/layouts/AppWindowFrame.vue";
 import ModsByBasePanel from "../../ui/crafting/ModsByBasePanel.vue";
 import GameDataNotice from "../../ui/game-data/GameDataNotice.vue";
 import { setGameDataForPreview } from "../../ui/game-data/game-data-store";
@@ -367,7 +388,7 @@ import { captureCraftItem } from "../../ui/craft-log/craft-log-store";
 import SocketSimulator from "../../ui/pricing/SocketSimulator.vue";
 import { selectedBuild } from "../../ui/build-checker/selected-build";
 import { noteItemPlace } from "../../ui/build-checker/item-place-store";
-import ExtScrollTop from "../../ui/components/ExtScrollTop.vue";
+import AppScrollTop from "../../ui/components/ui/AppScrollTop.vue";
 import XpStrip from "../../ui/leveling/XpStrip.vue";
 import SightCard from "../../ui/area/SightCard.vue";
 import { shownChips } from "../../ui/area/sight-chips";

@@ -138,7 +138,7 @@
   --ext-halo: #000;
   /* O fundo das dicas e do que fica fixo sobre o jogo. */
   --ext-over: rgb(4 4 3 / 0.9);
-  /* Cada item de uma lista em colunas tem a sua caixa (ExtCells). */
+  /* Cada item de uma lista em colunas tem a sua caixa (AppCardGrid). */
   --ext-cell: color-mix(in srgb, var(--ext-ink) 5%, transparent);
   --ext-hover: color-mix(in srgb, var(--ext-gold) 9%, transparent);
   --ext-selected: color-mix(in srgb, var(--ext-gold) 16%, transparent);

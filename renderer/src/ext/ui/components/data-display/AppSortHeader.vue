@@ -7,7 +7,7 @@
     @click="emit('sort', k)"
   >
     <slot>{{ label }}</slot>
-    <ExtIcon
+    <AppIcon
       :name="
         !on ? 'sort' : sort.direction === 'asc' ? 'arrow-up' : 'arrow-down'
       "
@@ -17,9 +17,9 @@
 </template>
 
 <script setup lang="ts">
-import ExtIcon from "./ExtIcon.vue";
+import AppIcon from "../ui/AppIcon.vue";
 import { computed } from "vue";
-import { useExtI18n } from "../i18n";
+import { useExtI18n } from "../../i18n";
 
 /** Título de coluna que ordena a tabela; fica dentro do `<th>` (com `aria-sort` nele). */
 const props = withDefaults(

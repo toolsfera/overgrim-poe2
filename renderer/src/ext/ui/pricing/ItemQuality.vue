@@ -57,7 +57,7 @@
       />
       <p v-if="guideNote" class="ext-quality__muted">{{ guideNote }}</p>
       <!-- Uma parte por vez, com as abas sempre à vista: nada fica escondido no fim da coluna. -->
-      <ExtTabs
+      <AppTabs
         v-if="tabs.length > 1"
         nav
         class="ext-quality__tabs"
@@ -90,7 +90,7 @@
               class="ext-quality__row"
               :title="rowHint(row)"
             >
-              <ExtIcon
+              <AppIcon
                 :class="{ 'ext-quality__ok': row.fits }"
                 :name="
                   row.fits ? 'check' : group.id === 'maybe' ? 'plus' : 'minus'
@@ -127,7 +127,7 @@
           </ul>
         </section>
       </div>
-      <ExtButton
+      <AppButton
         v-if="compact && relevant.hidden"
         small
         class="ext-quality__more"
@@ -156,7 +156,7 @@
           <p v-if="compareHeaderText" class="ext-quality__muted">
             {{ compareHeaderText }}
           </p>
-          <ExtIcon
+          <AppIcon
             name="info"
             class="ext-quality__info"
             role="img"
@@ -164,7 +164,7 @@
             :title="t('quality.compare.note')"
             :aria-label="t('quality.compare.note')"
           />
-          <ExtBadge
+          <AppBadge
             v-if="guideCoverage"
             :tone="guideCoverageTone"
             :label="guideCoverage"
@@ -172,7 +172,7 @@
           />
         </div>
         <p v-if="guideBaseText && !baseSaid" class="ext-quality__guide-base">
-          <ExtIcon v-if="isGuideBase" name="check" class="ext-quality__ok" />
+          <AppIcon v-if="isGuideBase" name="check" class="ext-quality__ok" />
           <span>{{ guideBaseText }}</span>
         </p>
         <ItemCompare :rows="comparisonRows" :from-guide="fromGuide" />
@@ -227,7 +227,7 @@
 </template>
 
 <script setup lang="ts">
-import { ExtBadge, ExtButton, ExtIcon, ExtTabs } from "../components";
+import { AppBadge, AppButton, AppIcon, AppTabs } from "../components";
 import { computed, onMounted, shallowRef, watch } from "vue";
 import { ItemRarity, type ParsedItem } from "@/parser";
 import { AppConfig } from "../../adapters/ee2/config";

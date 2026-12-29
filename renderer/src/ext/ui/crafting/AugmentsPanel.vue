@@ -1,7 +1,7 @@
 <template>
-  <ExtWidgetLayout class="ext-theme ext-aug">
+  <AppWidgetLayout class="ext-theme ext-aug">
     <template #header>
-      <ExtBanner
+      <AppWindowBanner
         art="augments"
         :title="t('crafting.augments.name')"
         :intro="t('crafting.augments.intro')"
@@ -24,23 +24,23 @@
       :failure="t('crafting.augments.load_error', [error])"
       @retry="retry"
     />
-    <ExtEmptyState
+    <AppEmptyState
       v-if="total && !shown"
       scene="craft"
       :headline="t('empty_state.search_headline')"
       :title="t('guides.no_results', [query.trim()])"
       :description="t('empty_state.search_description')"
     >
-      <ExtButton
+      <AppButton
         small
         variant="ghost"
         icon="close"
         :label="t('empty_state.clear_search')"
         @click="query = ''"
       />
-    </ExtEmptyState>
+    </AppEmptyState>
 
-    <ExtCatalog v-if="sections.length" v-model:open="open">
+    <AppCatalogLayout v-if="sections.length" v-model:open="open">
       <table
         class="ext-table ext-table--stack ext-aug__table"
         :class="{ 'ext-table--top': !slot }"
@@ -54,7 +54,7 @@
         <thead>
           <tr>
             <th :aria-sort="ariaSort('name')">
-              <ExtSortHeader
+              <AppSortHeader
                 :sort="sort"
                 k="name"
                 :label="t('crafting.augments.col_name')"
@@ -76,7 +76,7 @@
               }}</span>
             </th>
             <th class="ext-table__num" :aria-sort="ariaSort('price')">
-              <ExtSortHeader
+              <AppSortHeader
                 :sort="sort"
                 k="price"
                 :label="t('crafting.augments.col_price')"
@@ -135,13 +135,13 @@
         </tbody>
       </table>
       <template v-if="slot && current" #sheet>
-        <ExtSheetHead
+        <AppDetailHeader
           :image="current.icon"
           :title="current.name"
           :note="current.tags || undefined"
         >
           <template #actions><PriceCell :item="current.id" /></template>
-        </ExtSheetHead>
+        </AppDetailHeader>
         <section class="ext-part" data-tone="goal">
           <h4>{{ slotName(slot) }}</h4>
           <AugmentLines :lines="current.cells[groups[0]]" />
@@ -154,13 +154,13 @@
           </div>
         </section>
       </template>
-    </ExtCatalog>
+    </AppCatalogLayout>
 
     <p v-if="total" class="ext-aug__muted ext-aug__foot">
       {{ t("crafting.augments.price_note") }}
       {{ t("crafting.augments.source") }}
     </p>
-  </ExtWidgetLayout>
+  </AppWidgetLayout>
 </template>
 
 <script lang="ts">
@@ -202,13 +202,13 @@ import { useCatalog } from "../composables/use-catalog";
 import GuideSearch from "./GuideSearch.vue";
 import SlotFilter from "./SlotFilter.vue";
 import {
-  ExtBanner,
-  ExtButton,
-  ExtCatalog,
-  ExtEmptyState,
-  ExtSheetHead,
-  ExtSortHeader,
-  ExtWidgetLayout,
+  AppWindowBanner,
+  AppButton,
+  AppCatalogLayout,
+  AppEmptyState,
+  AppDetailHeader,
+  AppSortHeader,
+  AppWidgetLayout,
 } from "../components";
 import { useSort } from "../composables/sort";
 
@@ -239,15 +239,15 @@ export default defineComponent({
   name: "ExtAugmentsPanel",
   components: {
     AppAsyncState,
-    ExtWidgetLayout,
+    AppWidgetLayout,
     GameDataStale,
     AugmentLines,
-    ExtBanner,
-    ExtButton,
-    ExtCatalog,
-    ExtEmptyState,
-    ExtSheetHead,
-    ExtSortHeader,
+    AppWindowBanner,
+    AppButton,
+    AppCatalogLayout,
+    AppEmptyState,
+    AppDetailHeader,
+    AppSortHeader,
     GuideSearch,
     PriceCell,
     SlotFilter,

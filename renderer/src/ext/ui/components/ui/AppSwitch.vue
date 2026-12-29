@@ -16,7 +16,7 @@
 <script setup lang="ts">
 import { nextTick } from "vue";
 
-/** Liga e desliga uma opção que vale na hora. Para escolher itens de uma lista, ExtCheckbox. */
+/** Liga e desliga uma opção que vale na hora. Para escolher itens de uma lista, AppCheckbox. */
 const props = withDefaults(
   defineProps<{
     modelValue?: boolean;

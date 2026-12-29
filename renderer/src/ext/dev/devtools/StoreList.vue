@@ -17,12 +17,12 @@
       </tr>
     </tbody>
   </table>
-  <ExtButton icon="refresh" label="Ler de novo" @click="read" />
+  <AppButton icon="refresh" label="Ler de novo" @click="read" />
 </template>
 
 <script setup lang="ts">
 import { shallowRef } from "vue";
-import { ExtButton } from "@/ext/ui/components";
+import { AppButton } from "@/ext/ui/components";
 import {
   listExtStores,
   type ExtStoreInfo,

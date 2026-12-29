@@ -5,7 +5,7 @@
         <h3 class="hl-title">{{ t("loot_filter.curation.title") }}</h3>
         <p class="hl-note">{{ t("loot_filter.curation.intro") }}</p>
       </div>
-      <ExtButton
+      <AppButton
         :disabled="busy || !!aiUnavailable || !eligible.length"
         @click="generate"
         :label="
@@ -30,7 +30,7 @@
     <p v-if="status" class="hl-note" role="status">{{ status }}</p>
 
     <div v-if="pending.length" class="hl-review">
-      <ExtCheckbox
+      <AppCheckbox
         :model-value="selectedChoices.length === pending.length"
         :indeterminate="
           selectedChoices.length > 0 && selectedChoices.length < pending.length
@@ -40,7 +40,7 @@
           selectedNames = $event ? pending.map(({ drop }) => drop.baseType) : []
         "
       />
-      <ExtButton
+      <AppButton
         :disabled="!selectedChoices.length"
         @click="apply"
         :label="
@@ -50,7 +50,7 @@
     </div>
     <ul v-if="pending.length" class="hl-grid loot-curation__grid">
       <li v-for="{ drop, choice, reason } in pending" :key="drop.baseType">
-        <ExtCheckbox
+        <AppCheckbox
           class="hl-item loot-curation__card"
           v-model="selectedNames"
           :value="drop.baseType"
@@ -68,7 +68,7 @@
                 ground
               />
               <span class="loot-curation__after">
-                <ExtIcon
+                <AppIcon
                   name="arrow-right"
                   :title="
                     t(
@@ -93,12 +93,12 @@
             </span>
             <span class="loot-curation__reason">{{ reason }}</span>
             <span v-if="drop.hidden" class="hl-detail">
-              <ExtIcon name="eye" />{{ t("loot_filter.curation.will_show") }}
+              <AppIcon name="eye" />{{ t("loot_filter.curation.will_show") }}
             </span>
             <span v-if="choice.style === 'marker'" class="hl-detail">
-              <ExtIcon name="map" />{{ t("loot_filter.curation.on_minimap") }}
+              <AppIcon name="map" />{{ t("loot_filter.curation.on_minimap") }}
             </span>
-          </span></ExtCheckbox
+          </span></AppCheckbox
         >
       </li>
     </ul>
@@ -129,7 +129,7 @@ import {
   overrides,
   setCuratedDrops,
 } from "./loot-filter-store";
-import { ExtButton, ExtCheckbox, ExtIcon } from "../components";
+import { AppButton, AppCheckbox, AppIcon } from "../components";
 
 const { t, locale } = useExtI18n();
 const prices = usePoeninja();

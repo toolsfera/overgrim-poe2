@@ -2,13 +2,13 @@
   <article class="ext-piece-view" :data-gear="row.gear">
     <header class="ext-piece-view__head">
       <h3>{{ piece.slotName }}</h3>
-      <ExtBadge
+      <AppBadge
         :tone="TONE[row.gear]"
         :label="t(`build_checker.gear.state.${row.gear}`)"
       />
       <p>{{ why }}</p>
       <!-- A busca só sai com o clique: cada uma conta no limite do site. -->
-      <ExtButton
+      <AppButton
         v-if="category"
         variant="cta"
         icon="search"
@@ -20,7 +20,7 @@
     </header>
 
     <!-- A minha peça contra a do guia, cada uma com os mods do lado dela. -->
-    <ExtDuel :mine="minePiece" :goal="goalPiece" :same="goal?.same">
+    <AppCompareCard :mine="minePiece" :goal="goalPiece" :same="goal?.same">
       <template #mine>
         <p v-if="!having.length && mods.length" class="ext-piece-view__none">
           {{ t("build_checker.gear.have_none", mods.length) }}
@@ -42,7 +42,7 @@
         />
       </template>
       <template #goal><PieceMods side="lack" :mods="lacking" /></template>
-    </ExtDuel>
+    </AppCompareCard>
 
     <section
       class="ext-piece-view__meanwhile"
@@ -53,7 +53,7 @@
           <h5>{{ t("build_checker.gear.usable_bases") }}</h5>
           <ul v-if="baseOptions.length">
             <li v-for="option in visibleBases" :key="option.ref">
-              <ExtOffer
+              <AppTradeOfferRow
                 :image="option.icon"
                 :name="option.name"
                 :note="[option.summary, option.lines.join(', ')]"
@@ -61,8 +61,8 @@
                 <template #buy
                   ><BuyButton :item="option.ref" kind="base"
                 /></template>
-              </ExtOffer>
-              <ExtFold
+              </AppTradeOfferRow>
+              <AppCollapsible
                 v-if="alternativesOpen && option.skills.length"
                 :label="option.skillLabel"
               >
@@ -74,7 +74,7 @@
                     }}</small>
                   </li>
                 </ul>
-              </ExtFold>
+              </AppCollapsible>
             </li>
           </ul>
           <p v-else>
@@ -86,7 +86,7 @@
               )
             }}
           </p>
-          <ExtButton
+          <AppButton
             v-if="openWidget && itemClass"
             small
             variant="ghost"
@@ -101,7 +101,7 @@
           <h5>{{ t("build_checker.gear.uniques") }}</h5>
           <ul v-if="uniqueOptions.length">
             <li v-for="option in visibleUniques" :key="option.ref">
-              <ExtOffer
+              <AppTradeOfferRow
                 :image="option.icon"
                 :name="option.name"
                 unique
@@ -118,7 +118,7 @@
                     :item="option.ref"
                     kind="unique"
                 /></template>
-              </ExtOffer>
+              </AppTradeOfferRow>
             </li>
           </ul>
           <p v-else>{{ t("build_checker.gear.uniques_none") }}</p>
@@ -129,7 +129,7 @@
           <p>{{ craft.verdict }}</p>
           <ul v-if="craft.step">
             <li>
-              <ExtOffer
+              <AppTradeOfferRow
                 :image="craft.step.icon"
                 icon="craft"
                 :name="craft.step.text"
@@ -141,7 +141,7 @@
             </li>
           </ul>
           <span v-if="openWidget" class="ext-piece-view__links">
-            <ExtButton
+            <AppButton
               v-if="worn"
               small
               variant="ghost"
@@ -149,7 +149,7 @@
               :label="t('build_checker.gear.workshop')"
               @click="openWorkshop"
             />
-            <ExtButton
+            <AppButton
               v-if="modsBase"
               small
               variant="ghost"
@@ -163,7 +163,7 @@
           </span>
         </div>
       </div>
-      <ExtButton
+      <AppButton
         v-if="hasMoreAlternatives"
         class="ext-piece-view__options-toggle"
         variant="ghost"
@@ -213,8 +213,14 @@ import {
   localUniqueName,
 } from "../../adapters/ee2-data/known-uniques";
 import { categoryOfBase } from "../../adapters/ee2-item/item-slot";
-import { ExtBadge, ExtButton, ExtDuel, ExtFold, ExtOffer } from "../components";
-import type { DuelPiece } from "../components/ExtDuel.vue";
+import {
+  AppBadge,
+  AppButton,
+  AppCompareCard,
+  AppCollapsible,
+  AppTradeOfferRow,
+} from "../components";
+import type { DuelPiece } from "../components/patterns/AppCompareCard.vue";
 import { useOpenWidget } from "../composables/use-open-widget";
 import { showBaseInModsByBase } from "../crafting/mods-by-base-store";
 import { formatNumber, useExtI18n } from "../i18n";

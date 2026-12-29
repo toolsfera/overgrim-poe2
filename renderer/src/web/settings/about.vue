@@ -1,7 +1,7 @@
 <template>
   <!-- [ext] uma faixa por assunto, como nas outras páginas -->
   <div class="ext-theme ext-settings">
-    <ExtNow
+    <AppNextActionBanner
       :image="APP_ICON"
       :title="APP_TITLE"
       :note="t('app.version', [version])"
@@ -11,15 +11,15 @@
         <p>{{ info.str2 }}</p>
       </template>
       <template v-if="info?.action" #actions>
-        <ExtButton
+        <AppButton
           variant="primary"
           icon="refresh"
           :label="info.actionText"
           @click="info.action"
         />
       </template>
-    </ExtNow>
-    <ExtSection :title="t('ext.settings.page.contact')">
+    </AppNextActionBanner>
+    <AppSection :title="t('ext.settings.page.contact')">
       <ul class="ext-settings__links">
         <li>
           <a class="ext-link" :href="APP_SITE_URL" target="_blank">{{
@@ -48,7 +48,7 @@
           >
         </li>
       </ul>
-      <ExtButton
+      <AppButton
         v-if="FEEDBACK_ON"
         class="ext-settings__action"
         icon="chat"
@@ -59,9 +59,9 @@
         t("app.report_bug")
       }}</a>
       <FeedbackDialog v-if="talking" @close="talking = false" />
-    </ExtSection>
+    </AppSection>
     <DiskUsage class="ext-part" />
-    <ExtSection :title="t('ext.about.title')">
+    <AppSection :title="t('ext.about.title')">
       <AboutAddon />
       <p>
         {{ t("ext.about.based_on") }}
@@ -70,12 +70,12 @@
         }}</a>
         (MIT)
       </p>
-      <ExtFold :label="t('ext.about.patrons')">
+      <AppCollapsible :label="t('ext.about.patrons')">
         <p class="ext-settings__hint">
           {{ patronNames }}
         </p>
-      </ExtFold>
-    </ExtSection>
+      </AppCollapsible>
+    </AppSection>
   </div>
 </template>
 
@@ -95,7 +95,7 @@ import {
 } from "@ipc/ext/brand";
 import DiskUsage from "@/ext/ui/about/DiskUsage.vue";
 import AboutAddon from "@/ext/ui/about/AboutAddon.vue";
-import { ExtButton, ExtFold, ExtNow, ExtSection } from "@/ext/ui/components";
+import { AppButton, AppCollapsible, AppNextActionBanner, AppSection } from "@/ext/ui/components";
 import FeedbackDialog from "@/ext/ui/feedback/FeedbackDialog.vue";
 import { FEEDBACK_ON } from "@/ext/ui/feedback/feedback-open";
 import { APP_PATRONS } from "@/assets/data";
@@ -127,10 +127,10 @@ export default defineComponent({
   components: {
     AboutAddon,
     DiskUsage,
-    ExtButton,
-    ExtFold,
-    ExtNow,
-    ExtSection,
+    AppButton,
+    AppCollapsible,
+    AppNextActionBanner,
+    AppSection,
     FeedbackDialog,
   }, // [ext]
   inheritAttrs: false,

@@ -1,7 +1,7 @@
 <template>
   <div class="ext-theme ext-settings">
-    <ExtNote :text="t('ext.settings.page.item_hotkeys_note')" />
-    <ExtSection :title="t('ext.settings.page.open_item')">
+    <AppCallout :text="t('ext.settings.page.item_hotkeys_note')" />
+    <AppSection :title="t('ext.settings.page.open_item')">
       <div class="ext-settings__row">
         <label
           >{{ t("item.open_on_wiki")
@@ -29,8 +29,8 @@
       <p v-if="isEnglish" class="ext-settings__hint">
         {{ t("ext.settings.page.open_filterblade_hint") }}
       </p>
-    </ExtSection>
-    <ExtSection :title="t('ext.settings.page.find_item')">
+    </AppSection>
+    <AppSection :title="t('ext.settings.page.find_item')">
       <div class="ext-settings__row">
         <label
           >{{ t("item.find_in_stash")
@@ -46,7 +46,7 @@
               isFieldDirty(itemCheck, 'samePricedType')
             "
         /></label>
-        <ExtSelect
+        <AppSelect
           v-model="samePricedType"
           :options="[
             { value: 'price', label: t('item.price') },
@@ -55,7 +55,7 @@
         />
         <hotkey-input v-model="samePricedKey" />
       </div>
-    </ExtSection>
+    </AppSection>
   </div>
 </template>
 
@@ -72,7 +72,7 @@ import { configProp, configModelValue, findWidget } from "../settings/utils.js";
 import type { ItemCheckWidget } from "./widget.js";
 import { isFieldDirty } from "@/ext/ui/settings/unsaved/unsaved-store"; // [ext]
 
-import { ExtNote, ExtSection, ExtSelect } from "@/ext/ui/components"; // [ext]
+import { AppCallout, AppSection, AppSelect } from "@/ext/ui/components"; // [ext]
 import HotkeyInput from "../settings/HotkeyInput.vue";
 
 const props = defineProps(configProp());

@@ -1,7 +1,7 @@
 <template>
   <div class="ext-gsearch">
     <div class="ext-gsearch__bar">
-      <ExtInput
+      <AppInput
         :model-value="modelValue"
         class="ext-gsearch__input"
         type="search"
@@ -10,7 +10,7 @@
         @input="onInput"
         @keydown.enter="save"
       />
-      <ExtButton
+      <AppButton
         :disabled="!canSave"
         :hint="isSaved ? t('guides.search.already_saved') : undefined"
         @click="save"
@@ -51,7 +51,7 @@ import { computed, defineComponent, nextTick } from "vue";
 import { useExtI18n } from "../i18n";
 import { showToast } from "../toast/toast-store";
 import { useSavedSearches } from "../composables/use-saved-searches";
-import { ExtButton, ExtInput } from "../components";
+import { AppButton, AppInput } from "../components";
 
 /**
  * Campo de busca dos guias com buscas salvas. Enter ou "Salvar busca" guarda o
@@ -59,7 +59,7 @@ import { ExtButton, ExtInput } from "../components";
  */
 export default defineComponent({
   name: "GuideSearch",
-  components: { ExtButton, ExtInput },
+  components: { AppButton, AppInput },
   props: {
     /** Id do guia, chave das buscas salvas (`essences`, `omens`...). */
     guide: { type: String, required: true },

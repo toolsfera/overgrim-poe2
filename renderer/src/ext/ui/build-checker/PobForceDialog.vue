@@ -1,5 +1,5 @@
 <template>
-  <ExtModal
+  <AppModal
     v-if="pobRateLimit"
     art="build-checker"
     :title="t('build_checker.pob_app.force_title')"
@@ -13,24 +13,24 @@
   >
     <p>{{ t("build_checker.pob_app.force_risk") }}</p>
     <template #footer>
-      <ExtButton
+      <AppButton
         variant="ghost"
         :label="t('build_checker.pob_app.force_cancel')"
         @click="close"
       />
-      <ExtButton
+      <AppButton
         icon="refresh"
         :loading="forcing"
         :label="t('build_checker.pob_app.force_confirm')"
         @click="force"
       />
     </template>
-  </ExtModal>
+  </AppModal>
 </template>
 
 <script setup lang="ts">
 import { ref } from "vue";
-import { ExtButton, ExtModal } from "../components";
+import { AppButton, AppModal } from "../components";
 import { useExtI18n } from "../i18n";
 import { pobRateLimit, usePobUpdate } from "./pob-update";
 

@@ -6,7 +6,7 @@
     :data-tone="tone"
     :role="tone === 'bad' ? 'alert' : tone === 'warn' ? 'status' : 'note'"
   >
-    <ExtIcon :name="icon ?? DEFAULT_ICON[tone]" class="ext-note__icon" />
+    <AppIcon :name="icon ?? DEFAULT_ICON[tone]" class="ext-note__icon" />
     <div class="ext-note__content">
       <strong v-if="title" class="ext-note__title">{{ title }}</strong>
       <span class="ext-note__body"
@@ -25,8 +25,8 @@
 </template>
 
 <script setup lang="ts">
-import type { IconName } from "../icons/icons";
-import ExtIcon from "./ExtIcon.vue";
+import type { IconName } from "../../icons/icons";
+import AppIcon from "../ui/AppIcon.vue";
 
 type NoteTone = "muted" | "tip" | "info" | "good" | "warn" | "bad";
 

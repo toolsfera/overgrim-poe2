@@ -1,8 +1,8 @@
 <template>
   <div class="ext-theme ext-settings">
-    <ExtSection :title="t('ext.settings.page.tips')">
-      <ExtField :label="t(':show_tips_frequency')"
-        ><ExtSelect
+    <AppSection :title="t('ext.settings.page.tips')">
+      <AppField :label="t(':show_tips_frequency')"
+        ><AppSelect
           v-model="tipsFrequency"
           :options="
             [1, 2, 3, 4, 5, 6].map((n) => ({
@@ -10,11 +10,11 @@
               label: t(`:tip_frequency_${n}`),
             }))
           "
-      /></ExtField>
-    </ExtSection>
-    <ExtSection :title="t(':tips_header')">
+      /></AppField>
+    </AppSection>
+    <AppSection :title="t(':tips_header')">
       <div class="ext-settings__tip">
-        <ExtButton
+        <AppButton
           icon-only
           icon="arrow-right"
           class="ext-settings__back"
@@ -22,14 +22,14 @@
           @click="showPrev"
         />
         <tip :selected="currentTip" />
-        <ExtButton
+        <AppButton
           icon-only
           icon="arrow-right"
           :label="t('ext.settings.page.next')"
           @click="showNext"
         />
       </div>
-    </ExtSection>
+    </AppSection>
   </div>
 </template>
 
@@ -37,10 +37,10 @@
 import { defineComponent, ref } from "vue";
 import { useI18nNs } from "@/web/i18n";
 import {
-  ExtButton,
-  ExtField,
-  ExtSection,
-  ExtSelect,
+  AppButton,
+  AppField,
+  AppSection,
+  AppSelect,
 } from "@/ext/ui/components"; // [ext]
 import { configModelValue, configProp } from "./utils";
 import Tip from "../help/Tip.vue";
@@ -48,7 +48,7 @@ import { TIP_COUNT } from "../help/tips";
 
 export default defineComponent({
   name: "settings.help",
-  components: { ExtButton, ExtField, ExtSection, ExtSelect, Tip },
+  components: { AppButton, AppField, AppSection, AppSelect, Tip },
   props: configProp(),
   setup(props) {
     const { t } = useI18nNs("settings");

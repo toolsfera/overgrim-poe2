@@ -18,7 +18,7 @@
       :aria-pressed="!selected.length"
       @click="pick('')"
     >
-      <ExtSlot size="2.75rem" icon="layers" :active="!selected.length" />
+      <AppItemSlot size="2.75rem" icon="layers" :active="!selected.length" />
       <span>{{ all }}</span>
     </button>
     <section
@@ -45,7 +45,7 @@
           :title="slot.hint ?? (slot.worn ? t('guides.slot.worn') : undefined)"
           @click="pick(slot.id)"
         >
-          <ExtSlot size="2.75rem" :image="slot.art" icon="weapon" />
+          <AppItemSlot size="2.75rem" :image="slot.art" icon="weapon" />
           <span>{{ slot.label }}</span>
           <small v-if="slot.worn" class="ext-slots__worn">{{
             t("guides.slot.in_use")
@@ -80,7 +80,7 @@
               :aria-pressed="selected.includes(slot.id)"
               @click="pick(slot.id)"
             >
-              <ExtSlot size="2.75rem" :image="slot.art" icon="weapon" />
+              <AppItemSlot size="2.75rem" :image="slot.art" icon="weapon" />
               <span>{{ slot.label }}</span>
             </button>
           </div>
@@ -96,7 +96,7 @@ export default { name: "ExtPiecePicker" };
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { ExtSlot } from "../components";
+import { AppItemSlot } from "../components";
 import { useExtI18n } from "../i18n";
 import { fitPieces, type PieceGroup } from "../../core/layout/fit-pieces";
 

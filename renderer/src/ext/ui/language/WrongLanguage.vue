@@ -4,7 +4,7 @@
     <p>
       {{ t("language.wrong.text", { game: name(language), now: name(now) }) }}
     </p>
-    <ExtButton
+    <AppButton
       variant="cta"
       icon="refresh"
       :label="t('language.wrong.use', [name(language)])"
@@ -24,7 +24,7 @@ import {
   getAddonSettings,
   setAddonSettings,
 } from "../../adapters/ee2-config/addon-settings";
-import { ExtButton } from "../components";
+import { AppButton } from "../components";
 import { useExtI18n } from "../i18n";
 
 /** O item copiado diz o idioma do jogo com certeza: um clique e o addon passa a ler nele. */

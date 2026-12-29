@@ -9,7 +9,7 @@
     <h3 v-else class="ext-decision__name">{{ item.info.name }}</h3>
     <p v-if="decision" class="ext-decision__text" role="status" :title="full">
       <strong class="ext-decision__action">
-        <ExtIcon :name="decisionIcon" class="ext-decision__ico" />
+        <AppIcon :name="decisionIcon" class="ext-decision__ico" />
         {{ action }}
         <span
           v-if="explain"
@@ -20,12 +20,12 @@
           :title="explain.body"
           :aria-label="explain.title"
         >
-          <ExtIcon name="info" />
+          <AppIcon name="info" />
         </span>
       </strong>
       <span v-if="why">{{ why }}</span>
     </p>
-    <ExtBadge
+    <AppBadge
       v-if="staleGameData"
       tone="warn"
       icon="warning"
@@ -34,7 +34,7 @@
     />
     <ItemImpact :item="item" class="ext-decision__gain" />
     <CompactToggle class="ext-decision__toggle" />
-    <ExtButton
+    <AppButton
       icon-only
       variant="ghost"
       icon="close"
@@ -46,7 +46,7 @@
 </template>
 
 <script setup lang="ts">
-import { ExtBadge, ExtButton, ExtIcon } from "../components";
+import { AppBadge, AppButton, AppIcon } from "../components";
 import { computed } from "vue";
 import { ItemRarity, type ParsedItem } from "@/parser";
 import { itemIcon, uniqueIcon } from "../../adapters/ee2-data/crafting-text";

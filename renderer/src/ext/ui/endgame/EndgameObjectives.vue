@@ -1,5 +1,5 @@
 <template>
-  <ExtNow
+  <AppNextActionBanner
     v-if="next"
     :image="endgameArt(next.art)"
     :eyebrow="t('endgame.now')"
@@ -13,19 +13,19 @@
       </div>
     </template>
     <template #actions>
-      <ExtButton
+      <AppButton
         v-if="next.boss"
         icon="boss"
         :label="t('endgame.see_boss')"
         @click="emit('boss', next.boss)"
       />
-      <ExtButton
+      <AppButton
         v-if="next.mechanic && canOpenMechanic"
         icon="book"
         :label="t('endgame.see_mechanic')"
         @click="emit('mechanic', next.mechanic)"
       />
-      <ExtButton
+      <AppButton
         variant="cta"
         icon="check"
         :label="t('endgame.mark')"
@@ -33,9 +33,9 @@
         @click="setEndgameDone(char, next.id, true)"
       />
     </template>
-  </ExtNow>
+  </AppNextActionBanner>
 
-  <ExtBand
+  <AppTopicBand
     v-for="group in groups"
     :key="group.id"
     :title="t(`endgame.groups.${group.id}`)"
@@ -46,7 +46,7 @@
       <small>{{ group.hint }}</small>
     </template>
     <ul class="ext-objs">
-      <ExtStepRow
+      <AppChecklistStep
         v-for="row in group.rows"
         :key="row.id"
         :image="endgameArt(row.art)"
@@ -61,7 +61,7 @@
             class="ext-objs__more"
             @click="emit('boss', row.boss)"
           >
-            {{ t("endgame.see_boss") }} <ExtIcon name="arrow-right" />
+            {{ t("endgame.see_boss") }} <AppIcon name="arrow-right" />
           </button>
           <button
             v-if="row.mechanic && canOpenMechanic"
@@ -69,7 +69,7 @@
             class="ext-objs__more"
             @click="emit('mechanic', row.mechanic)"
           >
-            {{ t("endgame.see_mechanic") }} <ExtIcon name="arrow-right" />
+            {{ t("endgame.see_mechanic") }} <AppIcon name="arrow-right" />
           </button>
         </p>
         <template
@@ -80,15 +80,15 @@
           <ObjectiveGives :gives="row.gives" :items="row.items" />
         </template>
         <template #end>
-          <ExtTick
+          <AppCompletionCheck
             :on="row.state === 'done'"
             :label="t(row.state === 'done' ? 'endgame.undo' : 'endgame.done')"
             @click="setEndgameDone(char, row.id, row.state !== 'done')"
           />
         </template>
-      </ExtStepRow>
+      </AppChecklistStep>
     </ul>
-  </ExtBand>
+  </AppTopicBand>
 </template>
 
 <script lang="ts">
@@ -103,12 +103,12 @@ import {
 } from "../../core/endgame/endgame";
 import { objectiveState, type EndgameMarks } from "../../core/endgame/progress";
 import {
-  ExtBand,
-  ExtButton,
-  ExtIcon,
-  ExtNow,
-  ExtStepRow,
-  ExtTick,
+  AppTopicBand,
+  AppButton,
+  AppIcon,
+  AppNextActionBanner,
+  AppChecklistStep,
+  AppCompletionCheck,
 } from "../components";
 import { useExtI18n } from "../i18n";
 import { setEndgameDone } from "./endgame-store";

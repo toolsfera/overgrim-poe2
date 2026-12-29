@@ -1,12 +1,12 @@
 <template>
   <div class="ext-theme ext-lang">
-    <ExtField :label="t('language.app')" :dirty="changed('appLanguage')">
-      <ExtSelect :model-value="app" @change="setApp">
+    <AppField :label="t('language.app')" :dirty="changed('appLanguage')">
+      <AppSelect :model-value="app" @change="setApp">
         <option value="pt">{{ GAME_LANGUAGES.pt }}</option>
         <option value="en">{{ GAME_LANGUAGES.en }}</option>
-      </ExtSelect>
-    </ExtField>
-    <ExtField
+      </AppSelect>
+    </AppField>
+    <AppField
       :label="t('language.game')"
       :hint="t('language.game_hint')"
       :dirty="
@@ -14,7 +14,7 @@
         originalOf(config)?.language !== config.language
       "
     >
-      <ExtSelect :model-value="game" @change="setGame">
+      <AppSelect :model-value="game" @change="setGame">
         <option value="">
           {{
             found
@@ -29,14 +29,14 @@
         >
           {{ name }}
         </option>
-      </ExtSelect>
-    </ExtField>
+      </AppSelect>
+    </AppField>
     <!-- O jogo deixa a interface num idioma e estes nomes em inglês. -->
     <fieldset v-if="config.language !== 'en'" class="ext-lang__names">
       <legend>
         {{ t("language.english") }}<unsaved-dot :dirty="namesChanged" />
       </legend>
-      <ExtSwitch
+      <AppSwitch
         v-for="key in NAMES"
         :key="key"
         :model-value="settings.englishNames[key]"
@@ -71,7 +71,7 @@ import {
 } from "../../adapters/ee2-config/addon-settings";
 import { appLanguage } from "../../adapters/ee2-config/app-language";
 import { fetchGameFiles } from "../../adapters/host/game-language";
-import { ExtField, ExtSelect, ExtSwitch } from "../components";
+import { AppField, AppSelect, AppSwitch } from "../components";
 import { useExtI18n } from "../i18n";
 import { originalOf } from "../settings/unsaved/unsaved-store";
 

@@ -2,7 +2,7 @@
   <div class="ext-preset-picker">
     <label v-for="axis in axes" :key="axis.key" class="ext-preset-picker__row">
       <span class="ext-preset-picker__label">{{ t(axis.label) }}</span>
-      <ExtSelect
+      <AppSelect
         class="ext-preset-picker__select"
         :model-value="settings[axis.key] ?? ''"
         @change="choose(axis.key, $event)"
@@ -15,7 +15,7 @@
         >
           {{ localize(preset.name, locale) }}
         </option>
-      </ExtSelect>
+      </AppSelect>
     </label>
   </div>
 </template>
@@ -25,7 +25,7 @@ import { computed } from "vue";
 import type { WaystoneSettings } from "../../core/waystone/settings";
 import type { WaystonePreset } from "../../core/waystone/types";
 import { localize, useExtI18n } from "../i18n";
-import { ExtSelect } from "../components";
+import { AppSelect } from "../components";
 
 /** Escolha dos presets de dano e de defesa. Usado no veredito e nas configurações. */
 const props = defineProps<{

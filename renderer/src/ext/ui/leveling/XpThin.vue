@@ -30,7 +30,7 @@
         <GameLevel v-else :level="level" :known="known" />
       </span>
       <AreaSights :editable="!!editable" :room="room" />
-      <ExtButton
+      <AppButton
         v-if="editable"
         variant="ghost"
         small
@@ -50,7 +50,7 @@
 import { computed } from "vue";
 import { useWindowSize } from "@vueuse/core";
 import { AppConfig } from "../../adapters/ee2/config";
-import ExtButton from "../components/ExtButton.vue";
+import AppButton from "../components/ui/AppButton.vue";
 import AreaSights from "../area/AreaSights.vue";
 import { useExtI18n } from "../i18n";
 import { rootFontPx } from "../layout/screen-scale";

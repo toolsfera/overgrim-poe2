@@ -6,13 +6,13 @@
     :data-tooltip-title="t('alert')"
     :title="text"
   >
-    <ExtIcon name="warning" />
+    <AppIcon name="warning" />
   </span>
 </template>
 
 <script setup lang="ts">
-import { useExtI18n } from "../i18n";
-import ExtIcon from "./ExtIcon.vue";
+import { useExtI18n } from "../../i18n";
+import AppIcon from "../ui/AppIcon.vue";
 /** Um cuidado a tomar numa linha: só o ícone, e o motivo ao passar o mouse. */
 defineProps<{ text: string }>();
 const { t } = useExtI18n();

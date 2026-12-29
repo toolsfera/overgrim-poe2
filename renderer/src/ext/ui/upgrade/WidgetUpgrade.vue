@@ -1,9 +1,9 @@
 <template>
   <Widget :config="config" move-handles="corners">
-    <ExtFrame>
-      <ExtWidgetLayout class="ext-theme ext-upgrade">
+    <AppWindowFrame>
+      <AppWidgetLayout class="ext-theme ext-upgrade">
         <template #header>
-          <ExtBanner
+          <AppWindowBanner
             art="upgrade"
             :title="t('upgrade.name')"
             :intro="t('upgrade.workshop.intro')"
@@ -12,16 +12,16 @@
 
         <template v-if="!hasBuild">
           <NeedsBuild gain="workshop" />
-          <ExtBand :title="t('missing.workshop_now')">
+          <AppTopicBand :title="t('missing.workshop_now')">
             <p>{{ t("missing.workshop_key", [priceKey()]) }}</p>
-          </ExtBand>
+          </AppTopicBand>
         </template>
-        <ExtNote
+        <AppCallout
           v-else-if="!worn.length"
           :text="t('upgrade.workshop.no_worn')"
         />
 
-        <ExtPickSheet v-if="selected" ref="layout">
+        <AppMasterDetail v-if="selected" ref="layout">
           <template #list>
             <div v-if="worn.length" class="ext-pick-group">
               <h3>{{ t("item_picker.worn") }}</h3>
@@ -30,7 +30,7 @@
                 role="listbox"
                 :aria-label="t('item_picker.worn')"
               >
-                <ExtPickRow
+                <AppSelectableRow
                   v-for="piece in worn"
                   :key="piece.slot"
                   :image="piece.icon"
@@ -59,7 +59,7 @@
                   :key="candidate.id"
                   class="ext-upgrade__pin"
                 >
-                  <ExtPickRow
+                  <AppSelectableRow
                     :image="iconOf(candidate)"
                     :name="candidate.name"
                     :note="
@@ -70,7 +70,7 @@
                     :selected="candidate.id === selected.id"
                     @click="choose(candidate.id)"
                   />
-                  <ExtButton
+                  <AppButton
                     icon-only
                     small
                     variant="ghost"
@@ -103,9 +103,9 @@
           <p v-else class="ext-part">
             {{ t("upgrade.workshop.repin") }}
           </p>
-        </ExtPickSheet>
-      </ExtWidgetLayout>
-    </ExtFrame>
+        </AppMasterDetail>
+      </AppWidgetLayout>
+    </AppWindowFrame>
   </Widget>
 </template>
 
@@ -136,14 +136,14 @@ import {
 import { useDiagnosis } from "./use-diagnosis";
 import { useWornCandidates, type WornCandidate } from "./worn-candidates";
 import {
-  ExtBanner,
-  ExtButton,
-  ExtBand,
-  ExtNote,
-  ExtFrame,
-  ExtPickRow,
-  ExtPickSheet,
-  ExtWidgetLayout,
+  AppWindowBanner,
+  AppButton,
+  AppTopicBand,
+  AppCallout,
+  AppWindowFrame,
+  AppSelectableRow,
+  AppMasterDetail,
+  AppWidgetLayout,
 } from "../components";
 
 /** Do que mais precisa de troca ao que já está bom. */
@@ -164,14 +164,14 @@ export default defineComponent({
   } satisfies WidgetSpec,
   components: {
     NeedsBuild,
-    ExtWidgetLayout,
-    ExtBanner,
-    ExtButton,
-    ExtBand,
-    ExtNote,
-    ExtFrame,
-    ExtPickRow,
-    ExtPickSheet,
+    AppWidgetLayout,
+    AppWindowBanner,
+    AppButton,
+    AppTopicBand,
+    AppCallout,
+    AppWindowFrame,
+    AppSelectableRow,
+    AppMasterDetail,
     ItemWorkshopPanel,
     Widget,
   },
@@ -218,7 +218,8 @@ export default defineComponent({
         neediest
       );
     });
-    const layout = useTemplateRef<InstanceType<typeof ExtPickSheet>>("layout");
+    const layout =
+      useTemplateRef<InstanceType<typeof AppMasterDetail>>("layout");
     function choose(id: string) {
       selectedCandidateId.value = id;
       return layout.value?.reveal();

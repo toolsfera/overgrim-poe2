@@ -6,7 +6,7 @@
         key="pob-update"
         class="ext-toast ext-toast--info ext-toast--progress"
       >
-        <ExtIcon name="spinner" spin class="ext-toast__icon" />
+        <AppIcon name="spinner" spin class="ext-toast__icon" />
         <p class="ext-toast__summary">
           {{ t("build_checker.pob_app.updating") }}
         </p>
@@ -19,7 +19,7 @@
         @mouseenter="pauseToast(toast.id)"
         @mouseleave="resumeToast(toast.id)"
       >
-        <ExtIcon :name="ICONS[toast.severity]" class="ext-toast__icon" />
+        <AppIcon :name="ICONS[toast.severity]" class="ext-toast__icon" />
         <div class="ext-toast__text">
           <p class="ext-toast__summary">
             {{ toast.undo ? tGlobal(toast.summary) : toast.summary }}
@@ -28,13 +28,13 @@
             {{ toast.detail }}
           </p>
         </div>
-        <ExtButton
+        <AppButton
           v-if="toast.undo"
           icon="undo"
           :label="t('undo.button')"
           @click="undo(toast)"
         />
-        <ExtButton
+        <AppButton
           small
           icon-only
           variant="ghost"
@@ -57,7 +57,7 @@
 <script setup lang="ts">
 import type { IconName } from "../icons/icons";
 import { useI18n } from "vue-i18n";
-import { ExtButton, ExtIcon } from "../components";
+import { AppButton, AppIcon } from "../components";
 import { useExtI18n } from "../i18n";
 import PobForceDialog from "../build-checker/PobForceDialog.vue";
 import { pobUpdating } from "../build-checker/pob-update";

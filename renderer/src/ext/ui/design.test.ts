@@ -22,7 +22,7 @@ const OWN_TABLES = [
 
 /** Botões que marcam algo na própria linha, não uma escolha entre opções. */
 const OWN_PICKS = [
-  "./components/ExtTick.vue",
+  "./components/ui/AppCompletionCheck.vue",
   "./crafting/GuideSearch.vue",
   "./loot-filter/HighlightList.vue",
   "./loot-filter/SavedCuratedDrops.vue",
@@ -55,11 +55,11 @@ describe("padrão visual", () => {
     expect(offenders(own, OWN_TABLES)).toEqual([]);
   });
 
-  it("ícone vem do ExtIcon, não de fonte", () => {
+  it("ícone vem do AppIcon, não de fonte", () => {
     expect(
       offenders(
         (code) => /class="[^"]*\bfa[srb]?\b/.test(code),
-        ["./components/ExtIcon.vue"],
+        ["./components/ui/AppIcon.vue"],
       ),
     ).toEqual([]);
   });
@@ -71,7 +71,7 @@ describe("padrão visual", () => {
       const end = code.lastIndexOf("</script>");
       const script = code.slice(start, end);
       const template = code.slice(0, start) + code.slice(end);
-      return [...template.matchAll(/<(Ext[A-Z]\w+)/g)].some(
+      return [...template.matchAll(/<((?:Ext|App)[A-Z]\w+)/g)].some(
         ([, name]) =>
           !script.includes(name) ||
           // Sem `script setup`, importar não basta: precisa estar em `components`.
@@ -83,12 +83,12 @@ describe("padrão visual", () => {
     expect(offenders(missing)).toEqual([]);
   });
 
-  it("parte que abre usa ExtFold", () => {
+  it("parte que abre usa AppCollapsible", () => {
     expect(
       offenders(
         (code) => /<details\b/.test(code),
         [
-          "./components/ExtFold.vue",
+          "./components/ui/AppCollapsible.vue",
           // A conta da janela de preço.
           "./pricing/ChargedItemReview.vue",
         ],
@@ -96,7 +96,7 @@ describe("padrão visual", () => {
     ).toEqual([]);
   });
 
-  it("escolha de opção usa ExtTabs, .ext-piece ou .ext-chip", () => {
+  it("escolha de opção usa AppTabs, .ext-piece ou .ext-chip", () => {
     const own = (code: string) =>
       [...code.matchAll(/<button\b(?:"[^"]*"|[^>"])*>/g)].some(
         ([tag]) =>
@@ -113,7 +113,7 @@ describe("padrão visual", () => {
       );
     // O aro do loader gira na cor da skin; a legenda dos castelos repete o anel do mapa.
     const allowed = [
-      "./components/ExtLoader.vue",
+      "./components/feedback/AppLoader.vue",
       "./tools/EndgameCastles.vue",
     ];
     expect(offenders(own).filter((f) => !allowed.includes(f))).toEqual([]);
@@ -150,11 +150,11 @@ describe("padrão visual", () => {
     expect(rem("text-title")).toBeGreaterThan(rem("text-box"));
   });
 
-  it("lista suspensa usa ExtSelect", () => {
+  it("lista suspensa usa AppSelect", () => {
     expect(
       offenders(
         (code) => /<select\b/.test(code),
-        ["./components/ExtSelect.vue", "./pricing/ChargedItemReview.vue"],
+        ["./components/ui/AppSelect.vue", "./pricing/ChargedItemReview.vue"],
       ),
     ).toEqual([]);
   });
@@ -173,7 +173,7 @@ describe("padrão visual", () => {
   });
 
   it("toda opção de peça muda alguma coisa no tema", () => {
-    // Os ícones são lidos direto por ExtIcon; estas opções são o desenho base.
+    // Os ícones são lidos direto por AppIcon; estas opções são o desenho base.
     const base = [
       "discreto",
       "reto",
@@ -197,11 +197,11 @@ describe("padrão visual", () => {
     });
   });
 
-  it("botão usa ExtButton, não classe ext-button na mão", () => {
+  it("botão usa AppButton, não classe ext-button na mão", () => {
     expect(
       offenders(
         (code) => /class="[^"]*\bext-button\b/.test(code),
-        ["./components/ExtButton.vue"],
+        ["./components/ui/AppButton.vue"],
       ),
     ).toEqual([]);
   });
@@ -224,31 +224,31 @@ describe("padrão visual", () => {
     expect(offenders((code) => /<hr\b/i.test(code))).toEqual([]);
   });
 
-  it("janela do painel usa ExtWidgetLayout", () => {
+  it("janela do painel usa AppWidgetLayout", () => {
     // A própria janela, ou o painel que ela mostra.
     const usesLayout = (path: string) => {
       const code = files[path];
-      if (/<(?:ExtWidgetLayout|ToolPanel)\b/.test(code)) return true;
+      if (/<(?:AppWidgetLayout|ToolPanel)\b/.test(code)) return true;
       const folder = path.slice(0, path.lastIndexOf("/") + 1);
       return [...code.matchAll(/from "\.\/(\w+\.vue)"/g)].some(([, name]) =>
-        /<(?:ExtWidgetLayout|ToolPanel)\b/.test(files[folder + name] ?? ""),
+        /<(?:AppWidgetLayout|ToolPanel)\b/.test(files[folder + name] ?? ""),
       );
     };
     const windows = Object.keys(files).filter(
       (path) =>
         /\/Widget\w+\.vue$/.test(path) &&
-        /ExtFrame|createToolWidget/.test(files[path]) &&
+        /AppWindowFrame|createToolWidget/.test(files[path]) &&
         !OWN_LAYOUT.includes(path),
     );
     expect(windows.length).toBeGreaterThan(15);
     expect(windows.filter((path) => !usesLayout(path))).toEqual([]);
   });
 
-  it("caixa por cima de tudo é o ExtModal", () => {
+  it("caixa por cima de tudo é o AppModal", () => {
     const own = (code: string) => /aria-modal="true"/.test(code);
     expect(
       offenders(own, [
-        "./components/ExtModal.vue",
+        "./components/feedback/AppModal.vue",
         // Aviso de três respostas, compra com lista própria e o cartão do tour, que segue o alvo.
         "./settings/unsaved/UnsavedDialog.vue",
         "./trade/TradeDialog.vue",
@@ -264,7 +264,8 @@ describe("padrão visual", () => {
   });
 
   it("o próximo passo é um só por tela", () => {
-    const many = (code: string) => [...code.matchAll(/<ExtNow\b/g)].length > 1;
+    const many = (code: string) =>
+      [...code.matchAll(/<AppNextActionBanner\b/g)].length > 1;
     expect(offenders(many)).toEqual([]);
   });
 

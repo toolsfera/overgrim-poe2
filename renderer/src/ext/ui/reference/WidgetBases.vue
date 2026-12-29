@@ -1,8 +1,8 @@
 <template>
   <Widget :config="config" move-handles="corners">
-    <ExtFrame>
+    <AppWindowFrame>
       <BasesPanel class="ext-bases-window" />
-    </ExtFrame>
+    </AppWindowFrame>
   </Widget>
 </template>
 
@@ -10,7 +10,7 @@
 import { defineComponent, inject, type PropType } from "vue";
 import Widget from "../../adapters/ee2/WidgetFrame";
 import type { WidgetManager, WidgetSpec } from "../../adapters/ee2/overlay";
-import ExtFrame from "../components/ExtFrame.vue";
+import AppWindowFrame from "../layouts/AppWindowFrame.vue";
 import { extKey } from "../i18n";
 import BasesPanel from "./BasesPanel.vue";
 import type { EssencesWidget } from "../crafting/widget";
@@ -22,7 +22,7 @@ export default defineComponent({
     instances: "multi",
     trNameKey: extKey("reference.bases.name"),
   } satisfies WidgetSpec,
-  components: { Widget, ExtFrame, BasesPanel },
+  components: { Widget, AppWindowFrame, BasesPanel },
   props: {
     config: {
       type: Object as PropType<EssencesWidget>,

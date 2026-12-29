@@ -1,7 +1,7 @@
 <template>
-  <ExtWidgetLayout class="ext-theme ext-ess">
+  <AppWidgetLayout class="ext-theme ext-ess">
     <template #header>
-      <ExtBanner
+      <AppWindowBanner
         art="essences"
         :title="t('crafting.essences.name')"
         :intro="t('crafting.essences.intro')"
@@ -37,21 +37,21 @@
       </div>
     </template>
 
-    <ExtEmptyState
+    <AppEmptyState
       v-if="allRows.length && !rows.length"
       scene="craft"
       :headline="t('empty_state.search_headline')"
       :title="t('guides.no_results', [query.trim()])"
       :description="t('empty_state.search_description')"
     >
-      <ExtButton
+      <AppButton
         small
         variant="ghost"
         icon="close"
         :label="t('empty_state.clear_search')"
         @click="query = ''"
       />
-    </ExtEmptyState>
+    </AppEmptyState>
 
     <AppAsyncState
       :status="status"
@@ -60,7 +60,7 @@
       @retry="retry"
     />
 
-    <ExtCatalog v-if="slot && families.length" v-model:open="open">
+    <AppCatalogLayout v-if="slot && families.length" v-model:open="open">
       <table class="ext-table ext-table--stack ext-ess__table">
         <colgroup>
           <col class="ext-ess__col-family" />
@@ -116,11 +116,11 @@
         </tbody>
       </table>
       <template v-if="current" #sheet>
-        <ExtSheetHead :image="current.icon" :title="current.name" />
+        <AppDetailHeader :image="current.icon" :title="current.name" />
         <section class="ext-part" data-tone="goal">
           <h4>{{ slotList([slot]) }}</h4>
           <p v-if="current.special">{{ here(current.rows[0]) }}</p>
-          <ExtFacts
+          <AppKeyValueList
             v-else
             :facts="
               current.rows.map((row) => ({
@@ -145,11 +145,11 @@
               }}</strong>
               <PriceCell :item="row.essence.name" />
             </header>
-            <ExtFacts :facts="everywhere(row)" />
+            <AppKeyValueList :facts="everywhere(row)" />
           </div>
         </section>
       </template>
-    </ExtCatalog>
+    </AppCatalogLayout>
 
     <table
       v-else-if="rows.length"
@@ -253,7 +253,7 @@
     <p v-if="allRows.length" class="ext-ess__muted ext-ess__foot">
       {{ t("crafting.essences.how") }} {{ t("crafting.essences.source") }}
     </p>
-  </ExtWidgetLayout>
+  </AppWidgetLayout>
 </template>
 
 <script lang="ts">
@@ -292,13 +292,13 @@ import { useCatalog } from "../composables/use-catalog";
 import GuideSearch from "./GuideSearch.vue";
 import SlotFilter from "./SlotFilter.vue";
 import {
-  ExtBanner,
-  ExtButton,
-  ExtCatalog,
-  ExtEmptyState,
-  ExtFacts,
-  ExtSheetHead,
-  ExtWidgetLayout,
+  AppWindowBanner,
+  AppButton,
+  AppCatalogLayout,
+  AppEmptyState,
+  AppKeyValueList,
+  AppDetailHeader,
+  AppWidgetLayout,
 } from "../components";
 
 /** Os dados das essências são fixos: carregam uma vez para todas as janelas. */
@@ -319,14 +319,14 @@ export default defineComponent({
   name: "ExtEssencesPanel",
   components: {
     AppAsyncState,
-    ExtWidgetLayout,
+    AppWidgetLayout,
     GameDataStale,
-    ExtBanner,
-    ExtButton,
-    ExtCatalog,
-    ExtEmptyState,
-    ExtFacts,
-    ExtSheetHead,
+    AppWindowBanner,
+    AppButton,
+    AppCatalogLayout,
+    AppEmptyState,
+    AppKeyValueList,
+    AppDetailHeader,
     GuideSearch,
     PriceCell,
     SlotFilter,

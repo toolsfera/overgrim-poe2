@@ -28,7 +28,7 @@
       <template v-if="!compact">
         <GemGuide :item="item" />
         <!-- [ext] aberta junto da build, a busca de peça barata começa recolhida -->
-        <ExtButton
+        <AppButton
           v-if="searchHidden"
           variant="cta"
           icon="search"
@@ -48,7 +48,7 @@
     <div v-show="!searchHidden && !compact" class="ext-price__filters">
       <div class="ext-price__filters-head">
         <h4 class="ext-price__filters-title">{{ msg.search.title }}</h4>
-        <ExtBadge
+        <AppBadge
           :tone="hasActiveSearchFilters ? 'gold' : 'muted'"
           :label="activeSearchSummary"
         />
@@ -84,7 +84,7 @@
       class="ext-price__actions flex items-center justify-between"
     >
       <div class="flex w-40" @mouseenter="handleSearchMouseenter">
-        <ExtButton
+        <AppButton
           variant="cta"
           icon="search"
           :label="t('Search')"
@@ -149,7 +149,7 @@ import StackValue from "./stack-value/StackValue.vue";
 import FilterName from "./filters/FilterName.vue";
 import Tip from "../help/Tip.vue";
 // [ext] estimativa local de raros do addon
-import { ExtBadge, ExtButton } from "@/ext/ui/components";
+import { AppBadge, AppButton } from "@/ext/ui/components";
 import RareEstimate from "@/ext/ui/pricing/RareEstimate.vue";
 import ItemBuildAi from "@/ext/ui/pricing/ItemBuildAi.vue";
 import ItemTitle from "@/ext/ui/pricing/ItemTitle.vue";
@@ -194,8 +194,8 @@ export default defineComponent({
     StackValue,
     Tip,
     ItemCheckLinks,
-    ExtBadge, // [ext]
-    ExtButton, // [ext]
+    AppBadge, // [ext]
+    AppButton, // [ext]
     RareEstimate, // [ext]
     ItemBuildAi, // [ext]
     ItemTitle, // [ext]

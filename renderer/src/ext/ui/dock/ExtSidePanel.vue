@@ -6,7 +6,7 @@
     :class="`ext-side-panel--${side}`"
     :style="panelStyle"
   >
-    <ExtFrame class="ext-side-panel__frame">
+    <AppWindowFrame class="ext-side-panel__frame">
       <div class="ext-side-panel__inner">
         <!-- Seletor agrupado dos widgets de apoio no topo da coluna lateral -->
         <nav
@@ -29,7 +29,7 @@
               }"
               @mouseleave="confirmId = null"
             >
-              <ExtSlot
+              <AppItemSlot
                 button
                 :image="item.image"
                 :icon="item.icon ?? 'windows'"
@@ -51,7 +51,7 @@
                 :aria-label="removeLabel(item)"
                 @click="removeWidget(item.wmId)"
               >
-                <ExtIcon :name="confirmId === item.wmId ? 'trash' : 'close'" />
+                <AppIcon :name="confirmId === item.wmId ? 'trash' : 'close'" />
               </button>
             </div>
           </div>
@@ -64,7 +64,7 @@
             class="ext-side-panel__art"
             alt=""
           />
-          <ExtIcon
+          <AppIcon
             v-else
             :name="activeMeta.icon ?? 'windows'"
             class="ext-side-panel__icon"
@@ -76,7 +76,7 @@
             }}</span>
           </div>
           <div class="ext-side-panel__actions">
-            <ExtButton
+            <AppButton
               small
               icon-only
               icon="pushpin"
@@ -84,7 +84,7 @@
               :variant="sidePinned ? 'primary' : 'ghost'"
               @click="setSidePinned(!sidePinned)"
             />
-            <ExtButton
+            <AppButton
               v-if="activeEditMode"
               small
               icon-only
@@ -93,7 +93,7 @@
               :variant="isInlineEditing ? 'primary' : 'ghost'"
               @click="toggleEdit"
             />
-            <ExtButton
+            <AppButton
               small
               icon-only
               icon="external"
@@ -101,7 +101,7 @@
               variant="ghost"
               @click="undock"
             />
-            <ExtButton
+            <AppButton
               small
               icon-only
               icon="close"
@@ -113,7 +113,7 @@
         </header>
         <div ref="body" class="ext-side__body" />
       </div>
-    </ExtFrame>
+    </AppWindowFrame>
   </aside>
 </template>
 
@@ -140,7 +140,7 @@ import {
   getAddonSettings,
 } from "../../adapters/ee2-config/addon-settings";
 import { overlayLayoutFor } from "../../core/layout/overlay-layout";
-import { ExtButton, ExtFrame, ExtIcon, ExtSlot } from "../components";
+import { AppButton, AppWindowFrame, AppIcon, AppItemSlot } from "../components";
 import { useExtI18n } from "../i18n";
 import { xpEditing } from "../leveling/xp-edit-store";
 import { offerUndo } from "../toast/toast-store";

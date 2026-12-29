@@ -1,27 +1,27 @@
 <template>
   <ToolPanel :title="t('tools_new.exchange.title')" banner="currency-exchange">
     <template #actions>
-      <ExtButton
+      <AppButton
         class="ex-icon-btn"
         :disabled="busy"
         :hint="t('tools_new.refresh')"
         :aria-label="t('tools_new.refresh')"
         @click="refresh"
-        ><ExtIcon name="refresh" :spin="busy"
-      /></ExtButton>
+        ><AppIcon name="refresh" :spin="busy"
+      /></AppButton>
     </template>
     <p v-if="busy" class="ex-muted" role="status">
       {{ t("tools_new.loading") }}
     </p>
     <p v-if="error" role="alert">{{ t("tools_new.error", [error]) }}</p>
-    <ExtPickSheet v-if="currencies.length" ref="layout" class="ex">
+    <AppMasterDetail v-if="currencies.length" ref="layout" class="ex">
       <template #list>
         <!-- Todos os favoritos com a taxa à vista; o clique só troca a ficha. -->
         <div v-if="rows.length" class="ext-pick-group">
           <h3>{{ t("tools_new.exchange.favorites") }}</h3>
           <div class="ext-pick-group__rows">
             <div v-for="row in rows" :key="row.key" class="ex-item">
-              <ExtPickRow
+              <AppSelectableRow
                 :image="icon(row.pair[0])"
                 :name="label(row.pair[0])"
                 :note="t('tools_new.exchange.in', [label(row.pair[1])])"
@@ -39,8 +39,8 @@
                     >
                   </span>
                 </template>
-              </ExtPickRow>
-              <ExtButton
+              </AppSelectableRow>
+              <AppButton
                 icon-only
                 small
                 variant="ghost"
@@ -53,15 +53,15 @@
         </div>
         <div class="ext-pick-group">
           <h3>{{ t("tools_new.exchange.other_pair") }}</h3>
-          <ExtField :label="t('tools_new.exchange.from')">
-            <ExtSelect v-model="from">
+          <AppField :label="t('tools_new.exchange.from')">
+            <AppSelect v-model="from">
               <option v-for="id in currencies" :key="id" :value="id">
                 {{ label(id) }}
               </option>
-            </ExtSelect>
-          </ExtField>
-          <ExtField :label="t('tools_new.exchange.to')">
-            <ExtSelect v-model="to">
+            </AppSelect>
+          </AppField>
+          <AppField :label="t('tools_new.exchange.to')">
+            <AppSelect v-model="to">
               <option
                 v-for="id in currencies"
                 :key="id"
@@ -70,15 +70,15 @@
               >
                 {{ label(id) }}
               </option>
-            </ExtSelect>
-          </ExtField>
+            </AppSelect>
+          </AppField>
           <div class="ex-row">
-            <ExtButton
+            <AppButton
               icon="swap"
               :label="t('tools_new.exchange.swap')"
               @click="swap"
             />
-            <ExtButton
+            <AppButton
               v-if="!favorited"
               icon="star"
               :disabled="!from || !to || from === to"
@@ -109,7 +109,7 @@
             <label class="ex-convert">
               <small>{{ t("tools_new.exchange.convert") }}</small>
               <span>
-                <ExtInput
+                <AppInput
                   v-model.number="amount"
                   class="ex-amount"
                   type="number"
@@ -222,7 +222,7 @@
             <h4>
               {{ t("tools_new.exchange.window", [trend.quotes.length]) }}
             </h4>
-            <ExtFacts :facts="summary" />
+            <AppKeyValueList :facts="summary" />
             <p v-if="newestHour" class="ex-muted">
               {{ t("tools_new.exchange.as_of", [league, date(newestHour)]) }}
               <template v-if="updatedAt">
@@ -232,14 +232,14 @@
           </section>
         </div>
       </div>
-      <ExtEmptyState
+      <AppEmptyState
         v-else
         scene="price"
         compact
         :headline="t('empty_state.price_headline')"
         :title="t('tools_new.exchange.no_pair')"
       />
-    </ExtPickSheet>
+    </AppMasterDetail>
     <p v-else-if="!busy && !error">
       {{ t("tools_new.exchange.no_data", [league]) }}
     </p>
@@ -267,15 +267,15 @@ import {
 import { formatNumber, intlLocale, useExtI18n } from "../i18n";
 import ToolPanel from "./ToolPanel.vue";
 import {
-  ExtButton,
-  ExtEmptyState,
-  ExtFacts,
-  ExtField,
-  ExtIcon,
-  ExtInput,
-  ExtPickRow,
-  ExtPickSheet,
-  ExtSelect,
+  AppButton,
+  AppEmptyState,
+  AppKeyValueList,
+  AppField,
+  AppIcon,
+  AppInput,
+  AppSelectableRow,
+  AppMasterDetail,
+  AppSelect,
 } from "../components";
 
 const { t, locale } = useExtI18n();

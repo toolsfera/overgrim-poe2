@@ -6,12 +6,12 @@
     </header>
 
     <div class="lf-market__bar">
-      <ExtSwitch v-model="marketAlways">{{
+      <AppSwitch v-model="marketAlways">{{
         t("loot_filter.market.toggle")
-      }}</ExtSwitch>
+      }}</AppSwitch>
       <label class="lf-market__min">
         {{ t("loot_filter.market.from") }}
-        <ExtInput
+        <AppInput
           type="number"
           min="1"
           step="1"
@@ -29,7 +29,7 @@
             date: updatedAt,
           })
         }}</span>
-        <ExtButton
+        <AppButton
           :disabled="refreshing || resting"
           :title="
             resting && !refreshing
@@ -38,14 +38,14 @@
           "
           @click="refresh"
         >
-          <ExtIcon
+          <AppIcon
             name="refresh"
             class="lf-market__rotate"
             :spin="refreshing"
           />{{
             t(`loot_filter.market.${refreshing ? "refreshing" : "refresh"}`)
           }}
-        </ExtButton>
+        </AppButton>
       </span>
     </div>
 
@@ -91,7 +91,7 @@
                 v-if="row.hidden"
                 class="hl-detail"
                 :class="{ 'lf-market__hidden': !marketAlways }"
-                ><ExtIcon :name="marketAlways ? 'eye' : 'eye-off'" />{{
+                ><AppIcon :name="marketAlways ? 'eye' : 'eye-off'" />{{
                   t(
                     `loot_filter.market.state.${marketAlways ? "protected" : "hidden"}`,
                   )
@@ -129,7 +129,7 @@ import {
   overrides,
 } from "./loot-filter-store";
 import { useMarketProtection } from "./use-market-protection";
-import { ExtButton, ExtIcon, ExtInput, ExtSwitch } from "../components";
+import { AppButton, AppIcon, AppInput, AppSwitch } from "../components";
 
 const { t, locale } = useExtI18n();
 const { prices, refresh, refreshing, resting, refreshFailed } =

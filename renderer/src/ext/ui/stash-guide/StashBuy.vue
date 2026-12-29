@@ -1,10 +1,10 @@
 <template>
-  <ExtTabs
+  <AppTabs
     v-model="state.style"
     :label="t('stash_guide.style')"
     :tabs="styles"
   />
-  <ExtNow
+  <AppNextActionBanner
     v-if="advice"
     :eyebrow="t('stash_guide.next')"
     :title="
@@ -33,7 +33,7 @@
         </div>
       </dl>
     </template>
-  </ExtNow>
+  </AppNextActionBanner>
 
   <p class="ext-stashg-hint">{{ t("stash_guide.mark") }}</p>
   <table class="ext-table ext-stashg-tabs">
@@ -57,7 +57,7 @@
           :data-on="tab.id === advice?.next?.id"
         >
           <td>
-            <ExtTick
+            <AppCompletionCheck
               :on="state.owned.includes(tab.id)"
               :label="t('stash_guide.have_tab', [name(tab.name)])"
               @click="toggleOwnedTab(tab.id)"
@@ -77,7 +77,7 @@
       </template>
     </tbody>
   </table>
-  <ExtNote :text="t('stash_guide.sale')" />
+  <AppCallout :text="t('stash_guide.sale')" />
 </template>
 
 <script lang="ts">
@@ -92,7 +92,12 @@ import {
   type StashTab,
 } from "../../core/reference/stash";
 import type { LocalizedText } from "../../core/waystone/types";
-import { ExtNote, ExtNow, ExtTabs, ExtTick } from "../components";
+import {
+  AppCallout,
+  AppNextActionBanner,
+  AppTabs,
+  AppCompletionCheck,
+} from "../components";
 import { useNames } from "../endgame/use-endgame-data";
 import { useExtI18n } from "../i18n";
 import { stashGuide as state, toggleOwnedTab } from "./stash-guide-store";

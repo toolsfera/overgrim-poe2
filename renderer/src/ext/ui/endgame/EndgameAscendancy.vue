@@ -1,7 +1,7 @@
 <template>
   <NeedsBuild v-if="!character" gain="ascendancy" />
   <template v-else-if="report">
-    <ExtNow
+    <AppNextActionBanner
       :eyebrow="
         next
           ? t(`endgame.asc.${next.ways.length > 1 ? 'now_either' : 'now'}`)
@@ -28,16 +28,16 @@
           }}</small>
         </div>
       </template>
-    </ExtNow>
+    </AppNextActionBanner>
     <div class="ext-asc__nodes">
       <div class="ext-parts">
         <section v-if="report.taken.length" class="ext-part" data-tone="mine">
           <h4>{{ t("endgame.asc.taken") }}</h4>
-          <ExtCells round :cells="report.taken.map(cellOf)" />
+          <AppCardGrid round :cells="report.taken.map(cellOf)" />
         </section>
         <section v-if="plan" class="ext-part" data-tone="goal">
           <h4>{{ t("endgame.asc.guide") }}</h4>
-          <ExtCells
+          <AppCardGrid
             v-if="report.guideMissing.length"
             round
             :cells="report.guideMissing.map(cellOf)"
@@ -55,7 +55,7 @@
   </template>
 
   <h3 class="ext-asc__where">{{ t("endgame.asc.where") }}</h3>
-  <ExtBand
+  <AppTopicBand
     v-for="trial in others"
     :key="trial.points"
     :title="pair(trial)"
@@ -67,7 +67,7 @@
     :class="{ 'ext-asc__done': isDone(trial.points) }"
   >
     <TrialWays :ways="trial.ways" />
-  </ExtBand>
+  </AppTopicBand>
   <p class="ext-asc__note">{{ t("endgame.asc.note") }}</p>
 </template>
 
@@ -88,7 +88,12 @@ import {
 } from "../../core/endgame/ascendancy";
 import type { AscendancyTrial } from "../../core/endgame/endgame";
 import { selectedBuild, selectedPlan } from "../build-checker/selected-build";
-import { ExtBand, ExtCells, ExtNow, type ExtCell } from "../components";
+import {
+  AppTopicBand,
+  AppCardGrid,
+  AppNextActionBanner,
+  type AppCard,
+} from "../components";
 import { useExtI18n } from "../i18n";
 import NeedsBuild from "../missing/NeedsBuild.vue";
 import { passiveIcon } from "../passive-icon";
@@ -122,7 +127,7 @@ const isDone = (points: number) =>
   Boolean(report.value && points <= report.value.used);
 const pair = (trial: AscendancyTrial) =>
   t("endgame.asc.points", [trial.points - 1, trial.points]);
-function cellOf(node: PassiveNode): ExtCell {
+function cellOf(node: PassiveNode): AppCard {
   const text = { en: node.name, pt: node.namePt };
   const note = notes.value?.get(node.id);
   return {

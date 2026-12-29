@@ -1,19 +1,19 @@
 <template>
-  <ExtWidgetLayout class="ext-theme ext-look" @keydown="onKey">
+  <AppWidgetLayout class="ext-theme ext-look" @keydown="onKey">
     <template #header>
-      <ExtBanner
+      <AppWindowBanner
         art="lookup"
         :title="t('lookup.name')"
         :intro="t('lookup.intro')"
       >
         <template #aside>
-          <ExtHotkeyLink :hotkey="hotkey" widget-type="ext-lookup" />
+          <AppHotkeyLink :hotkey="hotkey" widget-type="ext-lookup" />
         </template>
-      </ExtBanner>
+      </AppWindowBanner>
     </template>
 
     <template #toolbar>
-      <ExtInput
+      <AppInput
         ref="input"
         v-model="state.query"
         class="ext-look__input"
@@ -35,7 +35,7 @@
 
     <!-- Nada digitado: de onde partir, em vez de uma caixa vazia. -->
     <template v-else-if="!state.query.trim()">
-      <ExtBand v-if="recent.length" :title="t('lookup.recent')">
+      <AppTopicBand v-if="recent.length" :title="t('lookup.recent')">
         <div class="ext-look__chips">
           <button
             v-for="row in recent"
@@ -48,8 +48,8 @@
             {{ row.label }}
           </button>
         </div>
-      </ExtBand>
-      <ExtBand
+      </AppTopicBand>
+      <AppTopicBand
         v-if="fromBuild.length"
         :title="t('lookup.from_build')"
         :note="t('lookup.from_build_note')"
@@ -66,10 +66,10 @@
             {{ row.label }}
           </button>
         </div>
-      </ExtBand>
-      <ExtBand :title="t('lookup.try')" :note="t('lookup.try_note')">
+      </AppTopicBand>
+      <AppTopicBand :title="t('lookup.try')" :note="t('lookup.try_note')">
         <div class="ext-look__examples">
-          <ExtButton
+          <AppButton
             v-for="n in EXAMPLES"
             :key="n"
             icon="search"
@@ -77,8 +77,8 @@
             @click="search(t(`lookup.example.${n}`))"
           />
         </div>
-      </ExtBand>
-      <ExtBand v-if="openWidget" :title="t('lookup.guides')">
+      </AppTopicBand>
+      <AppTopicBand v-if="openWidget" :title="t('lookup.guides')">
         <div class="ext-look__guides">
           <button
             v-for="guide in guides"
@@ -88,34 +88,34 @@
             :style="{ '--art': `var(--ext-banner-${guide.art})` }"
             @click="openWidget?.(guide.widget)"
           >
-            <ExtSlot size="3rem" :image="guide.image" icon="book" />
+            <AppItemSlot size="3rem" :image="guide.image" icon="book" />
             <span>
               {{ guide.label }}
               <small>{{ t("lookup.count", [guide.count]) }}</small>
             </span>
           </button>
         </div>
-      </ExtBand>
+      </AppTopicBand>
     </template>
 
     <template v-else>
-      <ExtTabs v-if="kindTabs.length > 2" v-model="kind" :tabs="kindTabs" />
-      <ExtEmptyState
+      <AppTabs v-if="kindTabs.length > 2" v-model="kind" :tabs="kindTabs" />
+      <AppEmptyState
         v-if="!results.length"
         scene="search"
         :headline="t('empty_state.search_headline')"
         :title="t('guides.no_results', [state.query.trim()])"
         :description="t('empty_state.search_description')"
       >
-        <ExtButton
+        <AppButton
           small
           variant="ghost"
           icon="close"
           :label="t('empty_state.clear_search')"
           @click="state.query = ''"
         />
-      </ExtEmptyState>
-      <ExtCatalog v-else v-model:open="sheetOpen">
+      </AppEmptyState>
+      <AppCatalogLayout v-else v-model:open="sheetOpen">
         <table class="ext-table ext-look__table">
           <thead>
             <tr>
@@ -158,7 +158,7 @@
         </table>
         <!-- A resposta aqui mesmo: só abre outra janela quem quer mais. -->
         <template v-if="current" #sheet>
-          <ExtSheetHead
+          <AppDetailHeader
             :image="current.icon"
             :title="current.label"
             :unique="current.kind === 'unique'"
@@ -171,7 +171,7 @@
             <template v-if="priceOf(current)" #actions>
               <PriceTag :divines="priceOf(current)" />
             </template>
-          </ExtSheetHead>
+          </AppDetailHeader>
           <section v-if="lines.length" class="ext-part">
             <ul class="ext-look__lines">
               <li v-for="line in lines" :key="line">{{ line }}</li>
@@ -184,7 +184,7 @@
               :kind="buyKind(current.kind)"
               :label="t('build_checker.gear.buy_unique')"
             />
-            <ExtButton
+            <AppButton
               v-if="openWidget"
               small
               icon="external"
@@ -193,9 +193,9 @@
             />
           </div>
         </template>
-      </ExtCatalog>
+      </AppCatalogLayout>
     </template>
-  </ExtWidgetLayout>
+  </AppWidgetLayout>
 </template>
 
 <script lang="ts">
@@ -236,17 +236,17 @@ import { lookupState as state } from "./lookup-store";
 import PriceTag from "../pricing/PriceTag.vue";
 import BuyButton from "../trade/BuyButton.vue";
 import {
-  ExtBand,
-  ExtBanner,
-  ExtButton,
-  ExtCatalog,
-  ExtHotkeyLink,
-  ExtInput,
-  ExtEmptyState,
-  ExtSheetHead,
-  ExtSlot,
-  ExtTabs,
-  ExtWidgetLayout,
+  AppTopicBand,
+  AppWindowBanner,
+  AppButton,
+  AppCatalogLayout,
+  AppHotkeyLink,
+  AppInput,
+  AppEmptyState,
+  AppDetailHeader,
+  AppItemSlot,
+  AppTabs,
+  AppWidgetLayout,
 } from "../components";
 
 const EXAMPLES = ["mod", "gem", "area", "effect"] as const;
@@ -277,18 +277,18 @@ const PRICE_NS: Partial<Record<LookupKind, "ITEM" | "GEM" | "UNIQUE">> = {
 export default defineComponent({
   name: "ExtLookupPanel",
   components: {
-    ExtWidgetLayout,
+    AppWidgetLayout,
     BuyButton,
-    ExtBand,
-    ExtBanner,
-    ExtButton,
-    ExtCatalog,
-    ExtEmptyState,
-    ExtHotkeyLink,
-    ExtInput,
-    ExtSheetHead,
-    ExtSlot,
-    ExtTabs,
+    AppTopicBand,
+    AppWindowBanner,
+    AppButton,
+    AppCatalogLayout,
+    AppEmptyState,
+    AppHotkeyLink,
+    AppInput,
+    AppDetailHeader,
+    AppItemSlot,
+    AppTabs,
     PriceTag,
   },
   setup() {

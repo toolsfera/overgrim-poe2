@@ -16,7 +16,7 @@
           <span class="ext-urank__price">{{
             t("uniques.rank_price", { price })
           }}</span>
-          <ExtIcon
+          <AppIcon
             name="warning"
             v-if="thin"
             class="ext-urank__thin"
@@ -36,7 +36,7 @@ export default { name: "ExtUniqueRank" };
 </script>
 
 <script setup lang="ts">
-import ExtIcon from "../components/ExtIcon.vue";
+import AppIcon from "../components/ui/AppIcon.vue";
 import { computed } from "vue";
 import type { ParsedItem } from "@/parser";
 import { ItemRarity } from "@/parser";

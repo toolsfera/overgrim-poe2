@@ -2,7 +2,7 @@
   <form class="lf-base-form" @submit.prevent="save">
     <label class="lf-base-form__field lf-base-form__search">
       <span>{{ t("loot_filter.highlights.base") }}</span>
-      <ExtInput
+      <AppInput
         ref="searchInput"
         :model-value="query"
         type="search"
@@ -12,15 +12,15 @@
     </label>
     <label class="lf-base-form__field">
       <span>{{ t("loot_filter.highlights.purpose") }}</span>
-      <ExtSelect v-model="purpose">
+      <AppSelect v-model="purpose">
         <option v-for="value in PURPOSES" :key="value" :value="value">
           {{ t(`loot_filter.highlights.${value}`) }}
         </option>
-      </ExtSelect>
+      </AppSelect>
     </label>
     <label class="lf-base-form__field lf-base-form__level">
       <span>{{ t("loot_filter.highlights.min_level") }}</span>
-      <ExtInput
+      <AppInput
         v-model.number="minItemLevel"
         type="number"
         min="1"
@@ -30,7 +30,7 @@
       />
     </label>
     <div class="lf-base-form__buttons">
-      <ExtButton
+      <AppButton
         type="submit"
         :disabled="!selected || !isCraftingItemLevel(minItemLevel)"
         :label="
@@ -68,7 +68,7 @@ import type {
 import { isCraftingItemLevel } from "../../core/reference/crafting-bases";
 import { useExtI18n } from "../i18n";
 import type { BaseChoice } from "./base-catalog";
-import { ExtButton, ExtInput, ExtSelect } from "../components";
+import { AppButton, AppInput, AppSelect } from "../components";
 
 const PURPOSES: HighlightPurpose[] = ["build", "craft", "market"];
 

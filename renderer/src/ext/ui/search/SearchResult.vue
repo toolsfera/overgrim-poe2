@@ -15,7 +15,7 @@
       <p v-if="tooLong" class="ext-sr__over">{{ t("game_search.too_long") }}</p>
       <div class="ext-sr__bar">
         <form v-if="saving" class="ext-sr__save" @submit.prevent="save">
-          <ExtInput
+          <AppInput
             ref="nameField"
             v-model="saveName"
             class="ext-sr__name"
@@ -24,13 +24,13 @@
             maxlength="40"
             @keydown.esc.stop="saving = false"
           />
-          <ExtButton
+          <AppButton
             type="submit"
             :disabled="!saveName.trim()"
             :label="t('game_search.save')"
           />
         </form>
-        <ExtButton
+        <AppButton
           v-else
           class="ext-sr__save"
           variant="ghost"
@@ -38,20 +38,20 @@
           :label="t('game_search.save')"
           @click="startSaving"
         />
-        <ExtButton
+        <AppButton
           variant="ghost"
           icon="test"
           :hint="t('game_search.test_hint')"
           :label="t('game_search.test')"
           @click="$emit('test', text)"
         />
-        <ExtButton
+        <AppButton
           variant="ghost"
           :icon="copied ? 'check' : 'copy'"
           :label="copied ? t('game_search.copied') : t('game_search.copy')"
           @click="copy"
         />
-        <ExtButton
+        <AppButton
           variant="cta"
           icon="paste"
           :hint="t('game_search.paste_hint')"
@@ -67,12 +67,12 @@
 import { computed, defineComponent, nextTick, ref, watch } from "vue";
 import { pasteInGameSearch } from "../../adapters/host/game-search";
 import { useExtI18n } from "../i18n";
-import { ExtButton, ExtInput } from "../components";
+import { AppButton, AppInput } from "../components";
 
 /** Texto montado, tamanho contra o limite do jogo e as ações: colar, copiar, testar, salvar. */
 export default defineComponent({
   name: "ExtSearchResult",
-  components: { ExtButton, ExtInput },
+  components: { AppButton, AppInput },
   props: {
     text: { type: String, required: true },
     limit: { type: Number, required: true },
@@ -85,7 +85,7 @@ export default defineComponent({
     const saveName = ref(props.name);
     /** O campo do nome só aparece ao clicar em salvar, ou ao editar uma busca que já tem nome. */
     const saving = ref(Boolean(props.name));
-    const nameField = ref<InstanceType<typeof ExtInput> | null>(null);
+    const nameField = ref<InstanceType<typeof AppInput> | null>(null);
     watch(
       () => props.name,
       (value) => {

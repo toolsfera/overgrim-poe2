@@ -1,6 +1,6 @@
 /*
  * Páginas de Configurações, as do addon e as do EE2: `<div class="ext-theme ext-settings">` com um
- * ExtSection por assunto. Liga e desliga fica em `__switches`; escolha entre poucas opções, em
+ * AppSection por assunto. Liga e desliga fica em `__switches`; escolha entre poucas opções, em
  * `__choice`; atalho com o nome ao lado, em `__row`.
  */
 .ext-settings {

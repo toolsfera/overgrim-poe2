@@ -1,6 +1,6 @@
 <template>
   <div class="ext-path">
-    <ExtTabs
+    <AppTabs
       :model-value="shown"
       :tabs="stageTabs"
       :label="t('build_path.stages')"
@@ -27,10 +27,10 @@
         </div>
       </li>
     </ul>
-    <ExtNote v-if="nextText" class="ext-path__next">
+    <AppCallout v-if="nextText" class="ext-path__next">
       <strong>{{ nextText.title }}</strong>
       <span v-for="line in nextText.lines" :key="line">{{ line }}</span>
-    </ExtNote>
+    </AppCallout>
     <p>{{ t("build_path.measured") }}</p>
   </div>
 </template>
@@ -47,7 +47,7 @@ import {
   type BuildPath,
 } from "../../core/build-plan/build-paths";
 import { gemToCut } from "../../core/reference/gems";
-import { ExtNote, ExtTabs } from "../components";
+import { AppCallout, AppTabs } from "../components";
 import { useExtI18n } from "../i18n";
 
 /** As gemas de cada etapa do caminho, com os suportes na ordem de entrar, e o que muda na seguinte. */

@@ -17,7 +17,7 @@
         class="ext-next-upgrade__base"
         :title="t('next_upgrade.unique_hint')"
       >
-        <ExtIcon name="star" />
+        <AppIcon name="star" />
         {{ t("next_upgrade.unique", { name: uniqueTarget.name }) }}
       </p>
       <template v-else>
@@ -44,7 +44,7 @@
           class="ext-next-upgrade__base"
           :title="t('next_upgrade.base_hint')"
         >
-          <ExtIcon name="lock" />
+          <AppIcon name="lock" />
           {{ t("next_upgrade.base", { base: skillBase.name }) }}
         </p>
         <ul v-if="stats.length" class="ext-next-upgrade__stats">
@@ -56,7 +56,7 @@
       </template>
 
       <div class="ext-next-upgrade__actions">
-        <ExtButton
+        <AppButton
           :variant="results ? 'ghost' : 'primary'"
           :icon="results ? 'refresh' : 'search'"
           :loading="loading"
@@ -64,7 +64,7 @@
           :label="t(results ? 'next_upgrade.again' : 'next_upgrade.search')"
           @click="search"
         />
-        <ExtButton
+        <AppButton
           v-if="tradeUrl"
           small
           :href="tradeUrl"
@@ -91,7 +91,7 @@
         <HideoutNotice
           :needs-login="!auto && results.length > 0 && !signedIn"
         />
-        <ExtSort
+        <AppSort
           v-if="results.length > 1"
           :sort="sort"
           :options="sortOptions"
@@ -107,7 +107,7 @@
                   part
                 }}</small></span
               >
-              <ExtBadge
+              <AppBadge
                 :tone="row.useful ? 'good' : 'muted'"
                 :label="t('next_upgrade.useful', { n: row.useful })"
                 :hint="t('next_upgrade.useful_hint')"
@@ -122,7 +122,7 @@
                 :id="row.id"
                 :token="row.hideoutToken"
               />
-              <ExtButton
+              <AppButton
                 v-else-if="row.buyUrl"
                 small
                 :href="row.buyUrl"
@@ -138,7 +138,7 @@
                 :data-dim="!mod.reasons.length"
               >
                 <span>{{ mod.text }}</span>
-                <ExtBadge
+                <AppBadge
                   v-for="(reason, j) in mod.reasons"
                   :key="j"
                   :tone="reason.kind === 'priority' ? 'gold' : 'muted'"
@@ -148,7 +148,7 @@
             </ul>
           </li>
         </ol>
-        <ExtButton
+        <AppButton
           v-if="pendingIds.length"
           small
           variant="ghost"
@@ -208,7 +208,7 @@ import HideoutTravelButton from "./HideoutTravelButton.vue";
 import PriceTag from "./PriceTag.vue";
 import { plainPriority, usePriorityLabel } from "./priority-label";
 import { useTradeSearch } from "../trade/use-trade-search";
-import { ExtBadge, ExtButton, ExtIcon, ExtSort } from "../components";
+import { AppBadge, AppButton, AppIcon, AppSort } from "../components";
 import { useSort } from "../composables/sort";
 import { listingDivines } from "../../adapters/ee2-data/listing-value";
 

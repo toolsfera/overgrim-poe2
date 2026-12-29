@@ -1,21 +1,21 @@
 <template>
   <div class="ext-theme ext-settings">
     <!-- [ext] a escolha primeiro; a conta, só para quem quiser saber -->
-    <ExtSection :title="t('ext.xp.strip')">
-      <ExtField
+    <AppSection :title="t('ext.xp.strip')">
+      <AppField
         :label="t('ext.xp.format')"
         :hint="t('ext.xp.format_hint')"
         :dirty="isFieldDirty(xpWidget, 'thin')"
       >
-        <ExtSelect v-model="xpThin" :options="xpFormats" />
-      </ExtField>
+        <AppSelect v-model="xpThin" :options="xpFormats" />
+      </AppField>
       <div class="ext-settings__switches">
-        <ExtSwitch v-model="showExp"
+        <AppSwitch v-model="showExp"
           >{{ t(":show_exp") }}<unsaved-dot :obj="xpWidget" k="showExp"
-        /></ExtSwitch>
+        /></AppSwitch>
       </div>
-    </ExtSection>
-    <ExtSection :title="t('ext.xp.how')">
+    </AppSection>
+    <AppSection :title="t('ext.xp.how')">
       <p>{{ t("ext.xp.how_loss") }}</p>
       <p>{{ t("ext.xp.how_target") }}</p>
       <p class="ext-settings__hint">
@@ -27,17 +27,17 @@
           >PoE-Leveling-Guide</a
         >
       </p>
-    </ExtSection>
+    </AppSection>
   </div>
 </template>
 <script lang="ts">
 import { defineComponent, computed } from "vue";
 import { useI18nNs } from "@/web/i18n";
 import {
-  ExtField,
-  ExtSection,
-  ExtSelect,
-  ExtSwitch,
+  AppField,
+  AppSection,
+  AppSelect,
+  AppSwitch,
 } from "@/ext/ui/components"; // [ext]
 import { setXpFormat } from "@/ext/ui/leveling/xp-format"; // [ext]
 import { isFieldDirty } from "@/ext/ui/settings/unsaved/unsaved-store"; // [ext]
@@ -46,7 +46,7 @@ import { XpWidget } from "./widget.js";
 
 export default defineComponent({
   name: "ext.xp.settings_name", // [ext]
-  components: { ExtField, ExtSection, ExtSelect, ExtSwitch },
+  components: { AppField, AppSection, AppSelect, AppSwitch },
   props: configProp(),
   setup(props) {
     const configXpWidget = computed(() =>

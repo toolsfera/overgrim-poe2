@@ -6,7 +6,7 @@
     :data-tooltip-title="compact ? undefined : row.label"
     :title="compact ? undefined : tooltipBody"
   >
-    <ExtIcon
+    <AppIcon
       name="crown"
       v-if="row.grade === 'top'"
       class="ext-grade__crown"
@@ -23,7 +23,7 @@ export default { name: "ExtTierGrade" };
 
 <script setup lang="ts">
 import { computed } from "vue";
-import ExtIcon from "../components/ExtIcon.vue";
+import AppIcon from "../components/ui/AppIcon.vue";
 import { useExtI18n } from "../i18n";
 import { formatTierTooltipBody } from "./pricing-messages";
 import type { ModTierRow } from "./mod-tier-rows";

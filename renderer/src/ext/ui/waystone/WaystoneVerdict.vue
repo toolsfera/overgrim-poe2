@@ -44,7 +44,7 @@
           @click="editing = !editing"
         >
           {{ t(editing ? "waystone.done" : "waystone.change") }}
-          <ExtIcon name="chevron-down" class="ext-chevron" />
+          <AppIcon name="chevron-down" class="ext-chevron" />
         </button>
       </div>
       <WaystonePresetPicker
@@ -67,7 +67,7 @@ import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
 import { skinMemeUrl } from "../../core/skins/skins";
 import { valueBand } from "../../core/waystone/bands";
 import { setWaystoneSettings } from "../../adapters/ee2-config/waystone-settings";
-import { ExtIcon } from "../components";
+import { AppIcon } from "../components";
 import { useSlowFlag } from "../composables/use-slow-flag";
 import { formatNumber, localize, useExtI18n } from "../i18n";
 import { activeSkinId } from "../theme/use-skin";

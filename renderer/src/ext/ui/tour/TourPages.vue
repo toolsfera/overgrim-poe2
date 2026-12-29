@@ -18,7 +18,7 @@
           @click="emit('go', at)"
         >
           <img v-if="image" :src="image" alt="" />
-          <ExtIcon v-else :name="step.icon ?? 'dot'" />
+          <AppIcon v-else :name="step.icon ?? 'dot'" />
         </button>
       </div>
     </section>
@@ -27,7 +27,7 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { ExtIcon } from "../components";
+import { AppIcon } from "../components";
 import { widgetImage } from "../dock/widget-icons";
 import { useExtI18n } from "../i18n";
 import { TOUR_CHAPTERS, type TourStep } from "./tour-steps";

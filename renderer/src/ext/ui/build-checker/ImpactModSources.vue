@@ -14,7 +14,7 @@
         <ul class="ext-impact-sources__items">
           <li v-for="item in items" :key="item.type">
             <img v-if="item.icon" :src="item.icon" alt="" loading="lazy" />
-            <ExtIcon v-else name="armour" />
+            <AppIcon v-else name="armour" />
             {{ item.name }}
           </li>
         </ul>
@@ -28,7 +28,7 @@ import tippy, { type Instance } from "tippy.js";
 import "tippy.js/dist/tippy.css";
 import "../theme/tooltip.css";
 import { onBeforeUnmount, onMounted, ref } from "vue";
-import ExtIcon from "../components/ExtIcon.vue";
+import AppIcon from "../components/ui/AppIcon.vue";
 import { useExtI18n } from "../i18n";
 
 defineProps<{

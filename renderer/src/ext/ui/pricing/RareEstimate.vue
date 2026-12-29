@@ -32,9 +32,9 @@
           :title="calcTooltip.body"
           :aria-label="calcTooltip.title"
         >
-          <ExtIcon name="info" />
+          <AppIcon name="info" />
         </span>
-        <ExtButton
+        <AppButton
           v-if="brief"
           small
           icon-only
@@ -99,7 +99,7 @@ import { loadRareEstimateWeights } from "../../adapters/ext-data/load-rare-estim
 import { useSlowFlag } from "../composables/use-slow-flag";
 import { formatNumber, useExtI18n } from "../i18n";
 import { pickReaction } from "../../core/fun/reactions";
-import { ExtButton, ExtIcon } from "../components";
+import { AppButton, AppIcon } from "../components";
 import FunReaction from "../fun/FunReaction.vue";
 import ItemDestination from "./ItemDestination.vue";
 import { useJointView } from "./joint-view";

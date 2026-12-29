@@ -1,7 +1,7 @@
 <template>
-  <ExtWidgetLayout class="ext-theme ext-camp" ref="root">
+  <AppWidgetLayout class="ext-theme ext-camp" ref="root">
     <template #header>
-      <ExtBanner
+      <AppWindowBanner
         art="campaign"
         :title="t('reference.campaign.name')"
         :intro="t('reference.campaign.intro')"
@@ -9,7 +9,7 @@
     </template>
 
     <template v-if="data && !error" #toolbar>
-      <ExtStages
+      <AppStageTabs
         v-if="allActs.length > 1"
         v-model="selectedAct"
         :stages="stages"
@@ -17,11 +17,11 @@
       />
       <div class="ext-camp__filters">
         <GuideSearch v-model="query" guide="campaign" :results="resultCount" />
-        <ExtSwitch v-model="state.onlyRewards"
-          ><span>{{ t("reference.campaign.only_rewards") }}</span></ExtSwitch
+        <AppSwitch v-model="state.onlyRewards"
+          ><span>{{ t("reference.campaign.only_rewards") }}</span></AppSwitch
         >
-        <ExtSwitch v-model="state.onlyMissing"
-          ><span>{{ t("reference.campaign.only_missing") }}</span></ExtSwitch
+        <AppSwitch v-model="state.onlyMissing"
+          ><span>{{ t("reference.campaign.only_missing") }}</span></AppSwitch
         >
       </div>
     </template>
@@ -37,21 +37,21 @@
         @find="query = $event"
         @act="goToAct"
       />
-      <ExtEmptyState
+      <AppEmptyState
         v-if="!acts.length"
         scene="search"
         :headline="t('empty_state.search_headline')"
         :title="t('guides.no_results', [query.trim()])"
         :description="t('empty_state.search_description')"
       >
-        <ExtButton
+        <AppButton
           small
           variant="ghost"
           icon="close"
           :label="t('empty_state.clear_search')"
           @click="query = ''"
         />
-      </ExtEmptyState>
+      </AppEmptyState>
       <CampaignAct
         v-for="act in acts"
         :key="act.act"
@@ -60,14 +60,14 @@
         :here="hereId"
         :brief="brief"
       />
-      <ExtNote :text="t('reference.campaign.sources')" />
+      <AppCallout :text="t('reference.campaign.sources')" />
     </template>
-    <ExtLoader v-else :label="t('reference.loading')" />
+    <AppLoader v-else :label="t('reference.loading')" />
 
     <template v-if="data && !error" #footer>
       <ContextualAi topic="campaign" :context="aiContext" />
     </template>
-  </ExtWidgetLayout>
+  </AppWidgetLayout>
 </template>
 
 <script lang="ts">
@@ -99,31 +99,31 @@ import { selectedBuild } from "../build-checker/selected-build";
 import { campaignState as state } from "./campaign-store";
 import { campaignLive, sightState } from "./campaign-live";
 import {
-  ExtBanner,
-  ExtButton,
-  ExtEmptyState,
-  ExtLoader,
-  ExtNote,
-  ExtStages,
-  ExtSwitch,
-  ExtWidgetLayout,
+  AppWindowBanner,
+  AppButton,
+  AppEmptyState,
+  AppLoader,
+  AppCallout,
+  AppStageTabs,
+  AppSwitch,
+  AppWidgetLayout,
 } from "../components";
 
 /** Guia da campanha: áreas por ato com nível, teleporte e recompensas permanentes. */
 export default defineComponent({
   name: "ExtCampaignPanel",
   components: {
-    ExtWidgetLayout,
+    AppWidgetLayout,
     CampaignAct,
     CampaignOverview,
     ContextualAi,
-    ExtBanner,
-    ExtButton,
-    ExtEmptyState,
-    ExtLoader,
-    ExtNote,
-    ExtStages,
-    ExtSwitch,
+    AppWindowBanner,
+    AppButton,
+    AppEmptyState,
+    AppLoader,
+    AppCallout,
+    AppStageTabs,
+    AppSwitch,
     GuideSearch,
   },
   setup() {
@@ -291,7 +291,7 @@ export default defineComponent({
       selectedAct.value = act;
       state.focusAct = act;
     }
-    const root = ref<InstanceType<typeof ExtWidgetLayout> | null>(null);
+    const root = ref<InstanceType<typeof AppWidgetLayout> | null>(null);
     watch(
       () => [state.focusAct, allActs.value.length] as const,
       async ([act, loaded]) => {

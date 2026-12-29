@@ -19,7 +19,7 @@
           <tr class="text-left">
             <th v-if="item.stackSize" class="trade-table-heading">
               <div class="px-2">
-                <ExtSortHeader
+                <AppSortHeader
                   :sort="sort"
                   k="stock"
                   :label="t(':stock')"
@@ -29,7 +29,7 @@
             </th>
             <th v-if="filters.itemLevel" class="trade-table-heading">
               <div class="px-2">
-                <ExtSortHeader
+                <AppSortHeader
                   :sort="sort"
                   k="itemLevel"
                   :label="t(':item_level')"
@@ -42,7 +42,7 @@
               class="trade-table-heading"
             >
               <div class="px-2">
-                <ExtSortHeader
+                <AppSortHeader
                   :sort="sort"
                   k="level"
                   :label="t(':gem_level')"
@@ -52,7 +52,7 @@
             </th>
             <th v-if="isGem || grantsSkill" class="trade-table-heading">
               <div class="px-2">
-                <ExtSortHeader
+                <AppSortHeader
                   :sort="sort"
                   k="sockets"
                   :label="t(':gem_sockets')"
@@ -65,7 +65,7 @@
               class="trade-table-heading"
             >
               <div class="px-2">
-                <ExtSortHeader
+                <AppSortHeader
                   :sort="sort"
                   k="quality"
                   :label="t(':quality')"
@@ -75,7 +75,7 @@
             </th>
             <th class="trade-table-heading" :class="{ 'w-full': !showSeller }">
               <div class="pl-4 pr-2">
-                <ExtSortHeader
+                <AppSortHeader
                   class="ml-1 pl-1.5"
                   :sort="sort"
                   k="listed"
@@ -86,7 +86,7 @@
             </th>
             <th v-if="showSeller" class="trade-table-heading w-full">
               <div class="px-2">
-                <ExtSortHeader
+                <AppSortHeader
                   :sort="sort"
                   k="seller"
                   :label="t(':seller')"
@@ -97,7 +97,7 @@
             <!-- [ext] preço sempre na última coluna, como nas janelas do addon -->
             <th class="trade-table-heading">
               <div class="px-2 text-right">
-                <ExtSortHeader
+                <AppSortHeader
                   :sort="sort"
                   k="price"
                   :label="t(':price')"
@@ -212,7 +212,7 @@ import ItemSumPrice from "@/web/ui/ItemSumPrice.vue";
 import ExtractionValue from "./ExtractionValue.vue";
 import HideoutNotice from "@/ext/ui/pricing/HideoutNotice.vue"; // [ext]
 import { loginRevision, travelEnabled } from "@/ext/ui/pricing/hideout-travel"; // [ext]
-import { ExtSortHeader } from "@/ext/ui/components"; // [ext]
+import { AppSortHeader } from "@/ext/ui/components"; // [ext]
 import { useSort } from "@/ext/ui/composables/sort"; // [ext]
 import { listingDivines } from "@/ext/adapters/ee2-data/listing-value"; // [ext]
 import { rememberSeenPrice } from "@/ext/ui/pricing/seen-price"; // [ext]
@@ -223,7 +223,7 @@ const LOADING_ROWS = 6;
 
 export default defineComponent({
   components: {
-    ExtSortHeader, // [ext]
+    AppSortHeader, // [ext]
     HideoutNotice, // [ext]
     ExtractionValue,
     ItemQuickPrice,

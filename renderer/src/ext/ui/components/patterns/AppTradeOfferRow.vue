@@ -1,6 +1,6 @@
 <template>
   <div class="ext-offer">
-    <ExtSlot size="2.5rem" :image="image" :icon="icon" />
+    <AppItemSlot size="2.5rem" :image="image" :icon="icon" />
     <span class="ext-offer__text">
       <strong :data-unique="unique || undefined">{{ name }}</strong>
       <small v-for="line in lines" :key="line">{{ line }}</small>
@@ -11,8 +11,8 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
-import type { IconName } from "../icons/icons";
-import ExtSlot from "./ExtSlot.vue";
+import type { IconName } from "../../icons/icons";
+import AppItemSlot from "../ui/AppItemSlot.vue";
 
 /** Um item que dá para comprar ou fazer: arte, nome e, presos na ponta da linha, preço e carrinho. */
 const props = withDefaults(

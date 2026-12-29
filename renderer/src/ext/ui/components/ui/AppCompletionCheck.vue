@@ -7,13 +7,13 @@
     :title="label"
     :aria-label="label"
   >
-    <ExtIcon :name="icon" />
+    <AppIcon :name="icon" />
   </button>
 </template>
 
 <script setup lang="ts">
-import type { IconName } from "../icons/icons";
-import ExtIcon from "./ExtIcon.vue";
+import type { IconName } from "../../icons/icons";
+import AppIcon from "./AppIcon.vue";
 /** Marcar como feito na própria linha. Vazio até marcar: o visto só aparece com o mouse em cima. */
 withDefaults(defineProps<{ label: string; on?: boolean; icon?: IconName }>(), {
   icon: "check",

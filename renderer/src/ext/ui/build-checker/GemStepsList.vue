@@ -7,7 +7,7 @@
     />
 
     <p v-if="!queue.length" class="ext-geml__done">
-      <ExtIcon name="check" />
+      <AppIcon name="check" />
       {{ t("build_checker.gems.pinned_done") }}
     </p>
 
@@ -79,7 +79,7 @@
           "
           :flags="[]"
         />
-        <ExtButton
+        <AppButton
           small
           :label="t('build_checker.gems.outside.accept')"
           :data-hud-act="`accept:${card.skillId}`"
@@ -88,7 +88,7 @@
       </div>
     </section>
 
-    <ExtButton
+    <AppButton
       v-if="acceptedOutsideCount > 0 && (expanded || !queue.length)"
       small
       variant="ghost"
@@ -98,7 +98,7 @@
       @click="restoreAllOutside()"
     />
     <footer v-if="queue.length" class="ext-geml__foot">
-      <ExtButton
+      <AppButton
         small
         variant="ghost"
         :aria-expanded="expanded"
@@ -127,7 +127,7 @@ import type { Finding } from "../../core/build-checker/fundamentals";
 import type { CharacterSnapshot } from "../../core/build-checker/types";
 import type { PlannedGem } from "../../core/build-plan/types";
 import type { Gem } from "../../core/reference/gems";
-import { ExtButton, ExtIcon } from "../components";
+import { AppButton, AppIcon } from "../components";
 import { useExtI18n } from "../i18n";
 import GemCopyButton from "./GemCopyButton.vue";
 import GemSkillHead from "./GemSkillHead.vue";

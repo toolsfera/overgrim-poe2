@@ -1,5 +1,5 @@
 <template>
-  <ExtSection
+  <AppSection
     :title="t('settings.pieces.title')"
     :intro="t('settings.pieces.intro')"
     :dirty="PIECE_IDS.some(changed)"
@@ -8,7 +8,7 @@
       <span
         >{{ t(`settings.pieces.${id}`) }}<unsaved-dot :dirty="changed(id)"
       /></span>
-      <ExtTabs
+      <AppTabs
         :model-value="modelValue[id]"
         :label="t(`settings.pieces.${id}`)"
         :tabs="tabs(id)"
@@ -20,13 +20,13 @@
         <PieceSample :id="id" />
       </SkinSample>
     </div>
-  </ExtSection>
+  </AppSection>
 </template>
 
 <script setup lang="ts">
 import type { AppearanceSettings } from "@ipc/ext/addon-settings";
 import { PIECE_IDS, PIECES, type PieceId, type Pieces } from "@ipc/ext/pieces";
-import { ExtSection, ExtTabs } from "../components";
+import { AppSection, AppTabs } from "../components";
 import { useExtI18n } from "../i18n";
 import PieceSample from "./PieceSample.vue";
 import SkinSample from "./SkinSample.vue";

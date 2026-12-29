@@ -4,26 +4,26 @@
       {{ t("build_checker.impact.no_build") }}
     </p>
     <div v-else-if="skills.error" class="ext-impact__fail" role="alert">
-      <ExtIcon name="warning" />
+      <AppIcon name="warning" />
       <p>
         {{ t(`build_checker.impact.errors.${skills.error.kind}`) }}
         <small v-if="skills.error.kind === 'failed' && skills.error.detail">{{
           skills.error.detail
         }}</small>
       </p>
-      <ExtButton
+      <AppButton
         v-if="skills.error.kind === 'not-found'"
         :href="POB_DOWNLOAD"
         icon="external"
         :label="t('build_checker.impact.get_pob')"
       />
-      <ExtButton
+      <AppButton
         icon="refresh"
         :label="t('build_checker.impact.retry')"
         @click="retry"
       />
     </div>
-    <ExtLoader
+    <AppLoader
       v-else-if="!skills.data"
       :label="t('build_checker.impact.loading')"
     />
@@ -32,12 +32,12 @@
       {{ t("build_checker.impact.no_skills") }}
     </p>
 
-    <ExtPickSheet v-else ref="layout">
+    <AppMasterDetail v-else ref="layout">
       <template #list>
         <div class="ext-impact__list">
           <h3>{{ t("build_checker.impact.skills") }}</h3>
           <div role="listbox" :aria-label="t('build_checker.impact.skills')">
-            <ExtPickRow
+            <AppSelectableRow
               v-for="item in list"
               :key="item.index"
               :image="artOf(item.name)"
@@ -52,7 +52,7 @@
             />
           </div>
           <p v-if="skills.data.effectiveLife" class="ext-impact__life">
-            <ExtIcon name="life" />
+            <AppIcon name="life" />
             {{ t("build_checker.impact.effective_life") }}
             <strong>{{ number(skills.data.effectiveLife) }}</strong>
           </p>
@@ -83,7 +83,7 @@
                 )
               }}
             </p>
-            <ExtButton
+            <AppButton
               :label="
                 t('build_checker.impact.see_main', {
                   skill: helpedName(skill),
@@ -96,9 +96,9 @@
         </div>
 
         <div v-if="failure" class="ext-impact__fail" role="alert">
-          <ExtIcon name="warning" />
+          <AppIcon name="warning" />
           <p>{{ t(`build_checker.impact.errors.${failure.kind}`) }}</p>
-          <ExtButton
+          <AppButton
             variant="ghost"
             icon="refresh"
             :label="t('build_checker.impact.retry')"
@@ -127,7 +127,7 @@
           />
         </div>
       </article>
-    </ExtPickSheet>
+    </AppMasterDetail>
   </section>
 </template>
 
@@ -152,11 +152,11 @@ import {
 } from "../../adapters/ee2-data/gem-text";
 import { loadModTiers } from "../../adapters/ext-data/load-crafting-data";
 import {
-  ExtButton,
-  ExtIcon,
-  ExtLoader,
-  ExtPickRow,
-  ExtPickSheet,
+  AppButton,
+  AppIcon,
+  AppLoader,
+  AppSelectableRow,
+  AppMasterDetail,
 } from "../components";
 import { formatNumber, useExtI18n } from "../i18n";
 import ImpactMods from "./ImpactMods.vue";

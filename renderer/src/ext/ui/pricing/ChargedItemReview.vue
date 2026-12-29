@@ -18,7 +18,7 @@
       class="charged-review__mods"
     >
       <li v-for="(mod, index) in review.mods" :key="index">
-        <ExtIcon
+        <AppIcon
           name="check"
           v-if="mod.useful"
           class="text-green-400"
@@ -112,7 +112,7 @@
       >
         <summary>
           {{ t("charged_item.reference_mods") }}
-          <ExtIcon name="chevron-down" class="ext-chevron" />
+          <AppIcon name="chevron-down" class="ext-chevron" />
         </summary>
         <ul>
           <li v-for="line in reference.properties" :key="line">{{ line }}</li>
@@ -127,7 +127,7 @@
 </template>
 
 <script setup lang="ts">
-import ExtIcon from "../components/ExtIcon.vue";
+import AppIcon from "../components/ui/AppIcon.vue";
 import { computed, ref } from "vue";
 import { useToolStorage } from "../../adapters/host/tool-storage";
 import { ItemRarity, type ParsedItem } from "@/parser";

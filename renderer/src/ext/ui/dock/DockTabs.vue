@@ -22,7 +22,7 @@
         @click="activeDockId = tab.wmId"
       >
         <img v-if="tab.image" :src="tab.image" alt="" />
-        <ExtIcon v-else-if="tab.icon" :name="tab.icon" />
+        <AppIcon v-else-if="tab.icon" :name="tab.icon" />
         <span>{{ tab.name }}</span>
       </button>
       <button
@@ -32,7 +32,7 @@
         :aria-label="t('dock.close', [tab.name])"
         @click="emit('close', tab.wmId)"
       >
-        <ExtIcon name="close" />
+        <AppIcon name="close" />
       </button>
     </div>
 
@@ -45,7 +45,7 @@
       @click.stop="menuOpen = !menuOpen"
     >
       {{ t("dock.more_tabs", [tabs.length - visibleTabs.length]) }}
-      <ExtIcon name="chevron-down" class="ext-chevron" />
+      <AppIcon name="chevron-down" class="ext-chevron" />
     </button>
 
     <!-- Todas as janelas, abertas ou não, sempre no mesmo lugar. O título vazio tira daqui a dica de arrastar das abas. -->
@@ -58,7 +58,7 @@
     >
       <header>
         <h2>{{ t("dock.all_tabs") }}</h2>
-        <ExtButton
+        <AppButton
           icon-only
           variant="ghost"
           icon="close"
@@ -84,7 +84,7 @@
               @click="pick(tab)"
             >
               <img v-if="tab.image" :src="tab.image" alt="" />
-              <ExtIcon v-else-if="tab.icon" :name="tab.icon" />
+              <AppIcon v-else-if="tab.icon" :name="tab.icon" />
               <span>{{ tab.name }}</span>
             </button>
             <button
@@ -95,7 +95,7 @@
               :aria-label="t('dock.close', [tab.name])"
               @click="emit('close', tab.wmId)"
             >
-              <ExtIcon name="close" />
+              <AppIcon name="close" />
             </button>
           </div>
         </section>
@@ -106,7 +106,7 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { ExtButton, ExtIcon } from "../components";
+import { AppButton, AppIcon } from "../components";
 import { useDialog } from "../composables/use-dialog";
 import { useLeaveOverlay } from "../composables/use-leave-overlay";
 import { useExtI18n } from "../i18n";

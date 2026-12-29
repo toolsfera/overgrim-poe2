@@ -7,7 +7,7 @@
     :data-top="atTop || undefined"
     :style="barStyle"
   >
-    <ExtFrame class="ext-decisor__frame">
+    <AppWindowFrame class="ext-decisor__frame">
       <div class="ext-decisor__bar">
         <section class="ext-decisor__section">
           <span
@@ -23,7 +23,7 @@
               :aria-pressed="!onlyFixed"
               @click="onlyFixed = false"
             >
-              <ExtIcon name="columns" />
+              <AppIcon name="columns" />
               <span>{{ t("decisor.view_panel") }}</span>
             </button>
             <button
@@ -33,7 +33,7 @@
               :aria-pressed="onlyFixed"
               @click="onlyFixed = true"
             >
-              <ExtIcon name="eye" />
+              <AppIcon name="eye" />
               <span>{{ t("decisor.view_ingame") }}</span>
             </button>
           </div>
@@ -46,7 +46,7 @@
             >{{ t("decisor.hud_shortcuts") }}</span
           >
           <div class="ext-decisor__actions">
-            <ExtSlot
+            <AppItemSlot
               v-for="pin in pinWidgets"
               :key="pin.wmId"
               button
@@ -56,27 +56,27 @@
               :label="pin.name"
               @click="togglePin(pin)"
             />
-            <ExtSlot
+            <AppItemSlot
               button
               icon="pushpin"
               :active="pinning"
               :label="t(pinning ? 'pins.close' : 'pins.open')"
               @click="pinning = !pinning"
             />
-            <ExtSlot
+            <AppItemSlot
               button
               icon="windows"
               :label="t('widget_menu.organize')"
               @click="organizeWindows"
             />
-            <ExtSlot
+            <AppItemSlot
               button
               :image="skinIconUrl(activeSkinId, 'hud-move')"
               :active="movingHud"
               :label="t(movingHud ? 'hud.move_done' : 'hud.move')"
               @click="movingHud = !movingHud"
             />
-            <ExtSlot
+            <AppItemSlot
               v-if="canReopenSide"
               button
               icon="columns"
@@ -99,13 +99,13 @@
               {{ t("hud.move_esc_suffix") }}
             </span>
           </span>
-          <ExtButton
+          <AppButton
             small
             icon="undo"
             :label="t('hud.move_undo')"
             @click="undo"
           />
-          <ExtButton
+          <AppButton
             small
             variant="primary"
             icon="check"
@@ -114,7 +114,7 @@
           />
         </section>
       </div>
-    </ExtFrame>
+    </AppWindowFrame>
 
     <div
       v-if="pinning"
@@ -152,7 +152,7 @@ import {
 } from "../../adapters/ee2-config/addon-settings";
 import { overlayLayoutFor } from "../../core/layout/overlay-layout";
 import { skinIconUrl } from "../../core/skins/skins";
-import { ExtButton, ExtFrame, ExtIcon, ExtSlot } from "../components";
+import { AppButton, AppWindowFrame, AppIcon, AppItemSlot } from "../components";
 import { useDialog } from "../composables/use-dialog";
 import { useLeaveOverlay } from "../composables/use-leave-overlay";
 import { movingHud, onlyFixed } from "../hud/hud-mode";

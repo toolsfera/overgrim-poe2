@@ -1,13 +1,13 @@
 <template>
   <div class="ext-workshop">
     <!-- A resposta curta primeiro: vale mexer nesta peça? -->
-    <ExtSheetHead
+    <AppDetailHeader
       :image="icon"
       :title="slotName ?? candidate.name"
       :note="slotName ? candidate.name : undefined"
     >
       <template #actions>
-        <ExtButton
+        <AppButton
           icon="buy"
           variant="cta"
           :label="t('build_checker.gear.buy')"
@@ -20,7 +20,7 @@
             })
           "
         />
-        <ExtButton
+        <AppButton
           v-if="openWidget && candidate.diagnosis?.base"
           icon="list"
           :label="t('upgrade.workshop.see_mods')"
@@ -28,7 +28,7 @@
           @click="openMods"
         />
       </template>
-    </ExtSheetHead>
+    </AppDetailHeader>
     <div class="ext-part ext-workshop__verdict">
       <p>
         <strong v-if="state" :data-tone="state.tone"
@@ -69,17 +69,17 @@
                   : t('upgrade.workshop.no_help')
             "
           >
-            <ExtIcon
+            <AppIcon
               :name="mod.reasons.length ? 'check' : 'minus'"
               v-if="build"
             />
             <span class="ext-workshop__mod-label">{{ mod.label }}</span>
-            <ExtBadge
+            <AppBadge
               v-if="mod.rank"
               :label="`T${mod.rank}`"
               :hint="t('upgrade.workshop.tier_hint')"
             />
-            <ExtBadge
+            <AppBadge
               v-if="mod.fractured"
               :label="t('crafting.tiers.fractured')"
             />
@@ -96,9 +96,9 @@
         </h4>
         <ul v-if="missing.length" class="ext-workshop__mods">
           <li v-for="gap in missing" :key="gap.label">
-            <ExtIcon name="close" class="ext-workshop__bad" />
+            <AppIcon name="close" class="ext-workshop__bad" />
             <span class="ext-workshop__mod-label">{{ gap.label }}</span>
-            <ExtBadge
+            <AppBadge
               v-if="gap.rank"
               tone="gold"
               icon="star"
@@ -108,7 +108,7 @@
           </li>
         </ul>
         <p v-else class="ext-workshop__ok">
-          <ExtIcon name="check" />
+          <AppIcon name="check" />
           {{ t("upgrade.workshop.nothing_missing") }}
         </p>
       </section>
@@ -149,7 +149,7 @@
             <ul v-if="step.list.length" class="ext-workshop__list">
               <li v-for="line in step.list" :key="line">{{ line }}</li>
             </ul>
-            <ExtFold
+            <AppCollapsible
               v-for="pool in step.pools"
               :key="pool.side"
               class="ext-workshop__pool"
@@ -159,7 +159,7 @@
               <ul v-if="pool.useful.length" class="ext-workshop__list">
                 <li v-for="line in pool.useful" :key="line">{{ line }}</li>
               </ul>
-            </ExtFold>
+            </AppCollapsible>
             <!-- Essências e presságios que servem no passo, cada um com o carrinho. -->
             <ul
               v-if="step.picks.length || step.omens.length"
@@ -182,13 +182,13 @@
           <div class="ext-workshop__track">
             <BuyButton v-if="step.buy" :item="step.buy" />
             <template v-if="step.trackable">
-              <ExtCheckbox
+              <AppCheckbox
                 :model-value="progressOf(step.key).done"
                 @update:model-value="setDone(step.key, $event)"
-                >{{ t("upgrade.workshop.step_done") }}</ExtCheckbox
+                >{{ t("upgrade.workshop.step_done") }}</AppCheckbox
               >
               <!-- O gasto só interessa depois de feito. -->
-              <ExtInput
+              <AppInput
                 v-if="progressOf(step.key).done || progressOf(step.key).cost"
                 :model-value="progressOf(step.key).cost || ''"
                 type="number"
@@ -213,7 +213,7 @@
 
     <div class="ext-part">
       <!-- Todos os métodos, como no Craft of Exile: riscado = não funciona agora. -->
-      <ExtFold :label="t('upgrade.workshop.options')">
+      <AppCollapsible :label="t('upgrade.workshop.options')">
         <p class="ext-workshop__muted">
           {{ t("upgrade.workshop.options_hint") }}
         </p>
@@ -229,15 +229,15 @@
             <span>{{ option.name }}</span>
           </li>
         </ul>
-      </ExtFold>
+      </AppCollapsible>
 
-      <ExtFold
+      <AppCollapsible
         v-if="socketItem"
         :label="pricingMsg.workshop_runes_title"
         class="ext-workshop__runes"
       >
         <SocketSimulator :item="socketItem" />
-      </ExtFold>
+      </AppCollapsible>
 
       <ContextualAi
         topic="workshop"
@@ -281,13 +281,13 @@ import {
   guidePrioritiesFor,
 } from "../../adapters/ee2-item/item-slot";
 import {
-  ExtBadge,
-  ExtButton,
-  ExtCheckbox,
-  ExtFold,
-  ExtIcon,
-  ExtInput,
-  ExtSheetHead,
+  AppBadge,
+  AppButton,
+  AppCheckbox,
+  AppCollapsible,
+  AppIcon,
+  AppInput,
+  AppDetailHeader,
 } from "../components";
 
 type StateView = {

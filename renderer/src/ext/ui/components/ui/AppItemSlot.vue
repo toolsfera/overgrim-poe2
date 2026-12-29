@@ -10,15 +10,15 @@
     :aria-pressed="button ? active : undefined"
   >
     <img v-if="image" class="ext-slot__img" :src="image" alt="" />
-    <ExtIcon :name="icon" v-else-if="icon" />
+    <AppIcon :name="icon" v-else-if="icon" />
     <slot />
     <span v-if="mark !== undefined" class="ext-slot__mark">{{ mark }}</span>
   </component>
 </template>
 
 <script setup lang="ts">
-import type { IconName } from "../icons/icons";
-import ExtIcon from "./ExtIcon.vue";
+import type { IconName } from "../../icons/icons";
+import AppIcon from "./AppIcon.vue";
 /** Encaixe quadrado de inventário com a arte de um item ou widget. */
 withDefaults(
   defineProps<{

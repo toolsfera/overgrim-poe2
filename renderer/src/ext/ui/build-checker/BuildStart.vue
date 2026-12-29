@@ -1,8 +1,8 @@
 <template>
   <div class="ext-bstart">
-    <ExtTabs v-if="hasBuild" v-model="tab" nav :tabs="tabs" />
+    <AppTabs v-if="hasBuild" v-model="tab" nav :tabs="tabs" />
     <template v-if="tab === 'build'">
-      <ExtNow
+      <AppNextActionBanner
         v-if="!hasBuild"
         :image="widgetImage('ext-build-checker')"
         :eyebrow="t('build_checker.start.first')"
@@ -10,16 +10,16 @@
       >
         <p>{{ t("build_checker.start.gain") }}</p>
         <small>{{ t("build_checker.start.without") }}</small>
-      </ExtNow>
+      </AppNextActionBanner>
 
-      <ExtBand
+      <AppTopicBand
         v-for="way in ways"
         :key="way.key"
         :title="t(`build_checker.start.${way.id}.title`)"
         :note="t(`build_checker.start.${way.id}.text`)"
       >
         <template #note>
-          <ExtBadge
+          <AppBadge
             :tone="way.missing ? 'muted' : 'good'"
             :icon="way.missing ? undefined : 'check'"
             :label="
@@ -34,7 +34,7 @@
         <PobInstallGuide v-if="way.id === 'pob' && noPob" />
         <template v-else>
           <div v-if="way.files.length" class="ext-bstart__pick">
-            <ExtSelect
+            <AppSelect
               :model-value="way.file ?? ''"
               :aria-label="t(`build_checker.start.${way.id}.title`)"
               @change="emit('choose', way.key, $event)"
@@ -43,7 +43,7 @@
               <option v-for="f in way.files" :key="f.file" :value="f.file">
                 {{ f.file }}
               </option>
-            </ExtSelect>
+            </AppSelect>
             <PobOpenButton v-if="way.id === 'pob'" />
           </div>
           <template v-else>
@@ -59,7 +59,7 @@
             </p>
             <PobOpenButton v-if="way.id === 'pob'" />
           </template>
-          <ExtFold
+          <AppCollapsible
             v-if="way.files.length"
             :label="t('build_checker.start.how')"
           >
@@ -68,16 +68,16 @@
                 {{ t(`build_checker.start.${way.id}.steps.${n}`) }}
               </li>
             </ol>
-          </ExtFold>
+          </AppCollapsible>
         </template>
-      </ExtBand>
+      </AppTopicBand>
 
-      <ExtBand
+      <AppTopicBand
         :title="t('build_checker.start.link.title')"
         :note="t('build_checker.start.link.note')"
       >
         <form class="ext-bstart__pick" @submit.prevent="emit('load')">
-          <ExtInput
+          <AppInput
             :model-value="modelValue"
             :placeholder="t('build_checker.start.paste')"
             :aria-label="t('build_checker.start.paste')"
@@ -85,7 +85,7 @@
               emit('update:modelValue', String($event).trim())
             "
           />
-          <ExtButton
+          <AppButton
             type="submit"
             :variant="hasBuild ? 'primary' : 'cta'"
             :loading="busy"
@@ -99,19 +99,22 @@
         </p>
         <p v-else>{{ t("build_checker.start.accepts") }}</p>
         <slot name="pasted" />
-        <ExtFold :label="t('build_checker.start.how')">
+        <AppCollapsible :label="t('build_checker.start.how')">
           <ol>
             <li v-for="n in 3" :key="n">
               {{ t(`build_checker.start.link.steps.${n}`) }}
             </li>
           </ol>
-        </ExtFold>
-      </ExtBand>
+        </AppCollapsible>
+      </AppTopicBand>
 
       <BuildTemplateGuide v-if="!hasBuild && !planFile" />
-      <ExtFold v-if="!hasBuild" :label="t('build_checker.start.tabs.extras')">
+      <AppCollapsible
+        v-if="!hasBuild"
+        :label="t('build_checker.start.tabs.extras')"
+      >
         <slot name="extras" />
-      </ExtFold>
+      </AppCollapsible>
     </template>
     <slot v-else name="extras" />
   </div>
@@ -125,14 +128,14 @@ export default { name: "ExtBuildStart" };
 import { computed, ref } from "vue";
 import type { BuildFileEntry } from "@ipc/ext/build-files";
 import {
-  ExtBadge,
-  ExtBand,
-  ExtButton,
-  ExtFold,
-  ExtInput,
-  ExtNow,
-  ExtSelect,
-  ExtTabs,
+  AppBadge,
+  AppTopicBand,
+  AppButton,
+  AppCollapsible,
+  AppInput,
+  AppNextActionBanner,
+  AppSelect,
+  AppTabs,
 } from "../components";
 import { widgetImage } from "../dock/widget-icons";
 import { useExtI18n } from "../i18n";

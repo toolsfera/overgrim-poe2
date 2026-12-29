@@ -1,6 +1,6 @@
 <template>
   <component :is="tag" class="ext-stat" :data-tone="tone" :title="hint">
-    <ExtIcon :name="icon" v-if="icon" />
+    <AppIcon :name="icon" v-if="icon" />
     <span class="ext-stat__label">{{ label }}</span>
     <span class="ext-stat__value">
       <strong><slot /></strong>
@@ -14,8 +14,8 @@
 </template>
 
 <script setup lang="ts">
-import type { IconName } from "../icons/icons";
-import ExtIcon from "./ExtIcon.vue";
+import type { IconName } from "../../icons/icons";
+import AppIcon from "../ui/AppIcon.vue";
 /** Um número com nome, dentro de uma `<ul class="ext-stats">`. A cor (`tone`) diz se está em dia. */
 withDefaults(
   defineProps<{
