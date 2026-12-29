@@ -31,8 +31,8 @@
           <button
             type="button"
             class="ext-float__row"
-            :title="t('floating.price.check')"
-            @click="emit('check', $event, row.info)"
+            :title="t('trade_dialog.buy', { name: row.info.name })"
+            @click="openTradeDialog({ kind: row.kind, ref: row.info.refName })"
           >
             <ExtSlot size="2.25rem" :image="row.icon" icon="gem" />
             <span class="ext-float__name">
@@ -110,6 +110,7 @@ import { ExtButton, ExtEmptyState, ExtInput, ExtSlot } from "../components";
 import { useExtI18n } from "../i18n";
 import PriceTag from "../pricing/PriceTag.vue";
 import BuyButton from "../trade/BuyButton.vue";
+import { openTradeDialog } from "../trade/trade-store";
 import { formatChange } from "../uniques/format";
 import {
   addPricePin,
@@ -123,13 +124,10 @@ import {
 
 /**
  * Preço rápido: digita o nome, vê o preço. O alfinete deixa o item na lista, que continua à vista
- * durante o jogo; clicar no nome abre a busca de preço completa. Sem busca, as moedas mais usadas
- * já aparecem com o preço.
+ * durante o jogo; clicar no nome abre os anúncios por cima, e fechar volta para cá. Sem busca, as
+ * moedas mais usadas já aparecem com o preço.
  */
 const props = defineProps<{ active: boolean }>();
-const emit = defineEmits<{
-  (e: "check", event: MouseEvent, info: BaseType): void;
-}>();
 const { t, locale } = useExtI18n();
 const ninja = usePoeninja();
 ninja.queuePricesFetch();
@@ -168,8 +166,10 @@ const isPinned = (info: BaseType) =>
     (pin) => pin.ns === info.namespace && pin.ref === info.refName,
   );
 function rowOf(info: BaseType) {
+  // Moeda e runa também têm `craftable`: base é só o que não se troca em pilha.
   const kind: BuyKind =
-    KIND[info.namespace] ?? (info.craftable ? "base" : "item");
+    KIND[info.namespace] ??
+    (info.craftable && !info.tradeTag ? "base" : "item");
   return {
     key: `${info.namespace}:${info.refName}`,
     info,
@@ -177,12 +177,7 @@ function rowOf(info: BaseType) {
     pin: { ns: info.namespace, ref: info.refName } as PricePin,
     pinned: isPinned(info),
     icon: info.icon?.startsWith("https://") ? info.icon : undefined,
-    detail: [
-      info.refName === info.name ? "" : info.refName,
-      info.unique ? localBaseName(info.unique.base) : "",
-    ]
-      .filter(Boolean)
-      .join(", "),
+    detail: info.unique ? localBaseName(info.unique.base) : "",
     ...marketOf(info),
   };
 }

@@ -2,7 +2,7 @@
   <div class="ext-listings">
     <header class="ext-listings__head">
       <span class="ext-listings__muted">
-        <span v-if="reference" class="ext-listings__reference">
+        <span v-if="reference && !exchange" class="ext-listings__reference">
           {{ t("trade_dialog.reference") }}
           <PriceTag :divines="reference" />
         </span>
@@ -41,12 +41,18 @@
       :text="t('next_upgrade.error', { message: error })"
     />
 
+    <TradeExchange
+      v-if="exchange && league"
+      :item="target.ref"
+      :tag="exchange"
+      :league="league"
+    />
     <template v-if="rows">
       <HideoutNotice :needs-login="false" />
-      <p v-if="!rows.length" class="ext-listings__muted">
+      <p v-if="!rows.length && !tag" class="ext-listings__muted">
         {{ t("trade_dialog.none") }}
       </p>
-      <template v-else>
+      <template v-else-if="rows.length">
         <!-- O que não muda de um anúncio para outro aparece uma vez só. -->
         <p v-if="table.same.length" class="ext-listings__same">
           <span>{{ t("trade_dialog.same") }}</span>
@@ -79,7 +85,7 @@
                 <ExtSortHeader
                   :sort="sort"
                   :k="modKeys[i]"
-                  :label="labelOf(column.key)"
+                  :label="labelOf(column.label)"
                   @sort="sortBy"
                 />
               </th>
@@ -118,7 +124,7 @@
                   v-for="(cell, i) in row.cells"
                   :key="i"
                   class="ext-table__num ext-listings__value"
-                  :data-label="labelOf(table.columns[i].key)"
+                  :data-label="labelOf(table.columns[i].label)"
                   :data-best="(cell && cell.value === best[i]) || undefined"
                   :title="
                     cell && cell.value === best[i]
@@ -132,7 +138,7 @@
                   class="ext-listings__seller"
                   :data-label="t('trade_dialog.seller')"
                 >
-                  <span :title="row.seller">{{ row.seller }}</span>
+                  <span>{{ row.seller }}</span>
                   <small>{{ row.listed }}</small>
                 </td>
                 <td class="ext-listings__go">
@@ -182,6 +188,7 @@ export default { name: "ExtTradeListings" };
 
 <script setup lang="ts">
 import { computed, onMounted } from "vue";
+import { ITEM_BY_REF } from "@/assets/data";
 import type { PricingResult } from "@/web/price-check/trade/pathofexile-trade";
 import { ExtButton, ExtLoader, ExtNote, ExtSortHeader } from "../components";
 import { listingDivines } from "../../adapters/ee2-data/listing-value";
@@ -200,6 +207,7 @@ import HideoutTravelButton from "../pricing/HideoutTravelButton.vue";
 import PriceTag from "../pricing/PriceTag.vue";
 import { plainPriority } from "../pricing/priority-label";
 import { describeTarget, type TradeTarget } from "./trade-store";
+import TradeExchange from "./TradeExchange.vue";
 import { useTradeSearch } from "./use-trade-search";
 
 /** Anúncios de uma coisa pelo nome, do mais barato. Busca uma vez ao abrir: o clique foi no carrinho. */
@@ -209,6 +217,12 @@ const props = defineProps<{
 const { t } = useExtI18n();
 const described = computed(() => describeTarget(props.target));
 const query = computed(() => described.value.query);
+/** Moeda, essência, presságio...: tem código na troca em quantidade. */
+const tag = computed(() =>
+  props.target.kind === "item"
+    ? ITEM_BY_REF("ITEM", props.target.ref)?.[0]?.tradeTag
+    : undefined,
+);
 
 const {
   league,
@@ -223,6 +237,11 @@ const {
   search,
   loadMore,
 } = useTradeSearch(() => [query.value], rowOf);
+
+/** Sem anúncio avulso, a caixa mostra a cotação no lugar da lista. */
+const exchange = computed(() =>
+  error.value || rows.value?.length === 0 ? tag.value : undefined,
+);
 
 onMounted(() => {
   search().catch(() => undefined);

@@ -54,9 +54,13 @@ export function useTradeSearch<T>(
     siteUrl.value &&
     `${siteUrl.value}?q=${encodeURIComponent(JSON.stringify(query))}`;
 
-  /** O limite de pedidos do trade é a falha comum: diz quanto esperar, no idioma da tela. */
+  /** As falhas comuns do trade, no idioma da tela: quanto esperar, ou que falta entrar na conta. */
   function message(e: unknown): string {
     const text = e instanceof Error ? e.message : String(e);
+    if (/unauthorized/i.test(text)) {
+      tradeSignedIn.value = false;
+      return t("trade_dialog.sign_in");
+    }
     const wait = /Retry after (\d+)/i.exec(text)?.[1];
     return wait ? t("trade_dialog.wait", { n: wait }) : text;
   }

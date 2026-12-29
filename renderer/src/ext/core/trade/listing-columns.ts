@@ -7,8 +7,9 @@ export interface ListingMod {
 
 /** Um atributo que muda de anúncio para anúncio: vira coluna da tabela. */
 export interface ModColumn {
-  /** O texto com `#` no lugar dos números. */
   key: string;
+  /** O texto com `#` no lugar dos números. */
+  label: string;
   better?: 1 | -1;
 }
 
@@ -33,9 +34,13 @@ const MAX_COLUMNS = 5;
 /** Um atributo vira coluna quando está em pelo menos esta parte dos anúncios. */
 const MIN_SHARE = 0.6;
 
-export function modTemplate(text: string): string {
+function modTemplate(text: string): string {
   return text.replace(NUMBER, "#").trim();
 }
+
+/** "1 espaço" e "2 espaços" são o mesmo atributo. */
+const groupKey = (text: string) =>
+  modTemplate(text).replace(/(\p{L}{3,})s(?!\p{L})/gu, "$1");
 
 function cellOf(text: string): ModCell | undefined {
   const found = [...text.matchAll(NUMBER)];
@@ -60,7 +65,7 @@ export function listingTable(
     const map = new Map<string, ListingMod>();
     const extra: string[] = [];
     for (const mod of mods) {
-      const key = modTemplate(mod.text);
+      const key = groupKey(mod.text);
       if (map.has(key)) extra.push(mod.text);
       else map.set(key, mod);
     }
@@ -87,7 +92,7 @@ export function listingTable(
         texts.length >= listings.length * MIN_SHARE &&
         columns.length < MAX_COLUMNS
       )
-        columns.push({ key, better });
+        columns.push({ key, label: modTemplate(texts[0]), better });
       else continue;
       placed.add(key);
     }

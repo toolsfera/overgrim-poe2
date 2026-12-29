@@ -301,6 +301,7 @@ import { PRICE_REM } from "@/ext/core/pricing/item-columns"; // [ext]
 import { PRICE_ONLY_TARGET } from "@/ext/adapters/host/price-only-hotkey"; // [ext]
 import { COMPACT_REM, isCompact } from "@/ext/ui/pricing/compact-mode"; // [ext]
 import CompactToggle from "@/ext/ui/pricing/CompactToggle.vue"; // [ext]
+import { overlayOpenedByHotkey } from "@/ext/ui/dock/dock-store"; // [ext]
 import ColumnTitle from "@/ext/ui/pricing/ColumnTitle.vue"; // [ext]
 import ItemCompact from "@/ext/ui/pricing/ItemCompact.vue"; // [ext]
 import ItemDecision from "@/ext/ui/pricing/ItemDecision.vue"; // [ext]
@@ -602,6 +603,11 @@ export default defineComponent({
     });
 
     function closePriceCheck() {
+      // [ext] aberta por cima do overlay, fecha só ela; o foco só volta ao jogo se veio dele
+      if (overlayOpenedByHotkey.value) {
+        wm.hide(props.config.wmId);
+        return;
+      }
       if (AppConfig().overlayAlwaysClose) {
         Host.sendEvent({
           name: "OVERLAY->MAIN::focus-game",

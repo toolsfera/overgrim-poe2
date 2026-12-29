@@ -10,7 +10,7 @@ const gate = (block: number, taken: number): ListingMod[] => [
 describe("listingTable", () => {
   it("põe em colunas o que muda e mostra uma vez o que é igual", () => {
     const table = listingTable([gate(95, 32), gate(86, 27)]);
-    expect(table.columns.map((c) => c.key)).toEqual([
+    expect(table.columns.map((c) => c.label)).toEqual([
       "Chance de bloqueio aumentada em #%",
       "Você sofre #% do dano de ataques bloqueados",
     ]);
@@ -52,6 +52,18 @@ describe("listingTable", () => {
     expect(table.columns).toHaveLength(1);
     expect(table.rows.map((r) => r.rest)).toEqual([["+5 de força"], [], []]);
     expect(table.rows[0].cells[0]?.text).toBe("+10");
+  });
+
+  it("singular e plural ficam na mesma coluna", () => {
+    const table = listingTable([
+      [{ text: "Tem 1 espaço de patuá" }],
+      [{ text: "Tem 2 espaços de patuá" }],
+    ]);
+    expect(table.columns.map((c) => c.label)).toEqual([
+      "Tem # espaço de patuá",
+    ]);
+    expect(table.rows.map((r) => r.cells[0]?.text)).toEqual(["1", "2"]);
+    expect(table.rows.every((r) => !r.rest.length)).toBe(true);
   });
 
   it("com um anúncio só, mantém os mods nele", () => {

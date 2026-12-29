@@ -52,7 +52,7 @@
             )
           }}</span>
           <ExtButton
-            v-if="travelOn && tradeSignedIn === false"
+            v-if="tradeSignedIn === false"
             :disabled="loginOpen"
             icon="external"
             :label="
