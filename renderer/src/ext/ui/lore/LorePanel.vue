@@ -15,7 +15,7 @@
           :tabs="actTabs"
           nav
           :label="t('lore.name')"
-          @update:model-value="picked = $event"
+          @update:model-value="pickAct($event)"
         />
         <ExtTabs
           v-model="state.depth"
@@ -46,7 +46,7 @@
         <ExtButton
           variant="primary"
           :label="t('lore.already_passed')"
-          @click="state.openedThrough = act.act"
+          @click="gate.ask(act.act)"
         />
       </ExtEmptyState>
       <template v-else>
@@ -169,11 +169,7 @@
               ? t("lore.left_area", [act.locked, act.nextArea])
               : t("lore.left", [act.locked])
           }}</span>
-          <button
-            type="button"
-            class="ext-link"
-            @click="state.openedThrough = act.act"
-          >
+          <button type="button" class="ext-link" @click="gate.ask(act.act)">
             {{ t("lore.already_passed") }}
           </button>
         </p>
@@ -183,11 +179,20 @@
     </template>
 
     <template v-if="!error && lore && campaign && act" #footer>
-      <ExtSwitch v-if="!poe1" v-model="state.spoilers">{{
-        t("lore.spoilers")
-      }}</ExtSwitch>
+      <ExtSwitch
+        v-if="!poe1"
+        :model-value="state.spoilers"
+        @update:model-value="showAll($event)"
+        >{{ t("lore.spoilers") }}</ExtSwitch
+      >
       <ContextualAi topic="lore" :context="aiContext" />
     </template>
+    <SpoilerDialog
+      v-if="asking"
+      :scope="asking.scope"
+      @close="gate.cancel()"
+      @confirm="gate.confirm()"
+    />
   </ExtWidgetLayout>
 </template>
 
@@ -222,7 +227,7 @@ import {
 } from "../../adapters/ext-data/load-crafting-data";
 import { selectedBuild } from "../build-checker/selected-build";
 import { gameLocale } from "../game-names";
-import { localize, useExtI18n } from "../i18n";
+import { intlLocale, localize, useExtI18n } from "../i18n";
 import { logOn } from "../missing/game-log";
 import LogOff from "../missing/LogOff.vue";
 import {
@@ -232,6 +237,7 @@ import {
 import LorePortrait from "./LorePortrait.vue";
 import LoreText from "./LoreText.vue";
 import Poe1Overview from "./Poe1Overview.vue";
+import SpoilerDialog from "./SpoilerDialog.vue";
 import ContextualAi from "../ai/ContextualAi.vue";
 import {
   ExtBadge,
@@ -247,6 +253,7 @@ import {
   ExtWidgetLayout,
 } from "../components";
 import { loreState as state } from "./lore-store";
+import { useSpoilerGate } from "./spoiler-gate";
 
 /** Valor da aba do primeiro jogo; os atos usam o próprio número. */
 const POE1 = 0;
@@ -271,9 +278,12 @@ export default defineComponent({
     LorePortrait,
     LoreText,
     Poe1Overview,
+    SpoilerDialog,
   },
   setup() {
     const { t, locale } = useExtI18n();
+    const gate = useSpoilerGate();
+    const { openedThrough } = gate;
     const lore = ref<LoreData | null>(null);
     const campaign = ref<CampaignData | null>(null);
     const areaNames = ref<SightsByArea>(new Map());
@@ -334,17 +344,30 @@ export default defineComponent({
     );
     const progress = computed((): LoreProgress => {
       if (state.spoilers) return ALL_PROGRESS;
-      return state.openedThrough
+      return openedThrough.value
         ? furtherProgress(
             effectiveProgress.value,
-            progressThroughAct(areas.value, state.openedThrough),
+            progressThroughAct(areas.value, openedThrough.value),
           )
         : effectiveProgress.value;
     });
 
+    const when = (at: string) =>
+      new Intl.DateTimeFormat(intlLocale(locale.value), {
+        dateStyle: "short",
+        timeStyle: "short",
+      }).format(new Date(at));
     const limitHint = computed(() => {
-      if (state.spoilers) return t("lore.hint_spoilers");
-      if (logProgress.value.index >= 0 || state.openedThrough) {
+      if (state.spoilers) {
+        const consent = gate.consentOf("all");
+        return [
+          t("lore.hint_spoilers"),
+          consent && t("lore.spoiler.confirmed", [when(consent.at)]),
+        ]
+          .filter(Boolean)
+          .join(" ");
+      }
+      if (logProgress.value.index >= 0 || openedThrough.value) {
         const reached = areas.value[progress.value.index];
         if (reached)
           return t("lore.hint_reached", [areaLabel(reached.id, reached.name)]);
@@ -426,6 +449,15 @@ export default defineComponent({
       const wanted = picked.value ?? Math.max(1, effectiveProgress.value.act);
       return acts.value.find((a) => a.act === wanted) ?? acts.value[0];
     });
+    /** O primeiro jogo é contado até o final: também é spoiler. */
+    function pickAct(wanted: number) {
+      if (wanted === POE1) gate.ask("poe1", () => (picked.value = POE1));
+      else picked.value = wanted;
+    }
+    function showAll(on: boolean) {
+      if (on) gate.ask("all", () => (state.spoilers = true));
+      else state.spoilers = false;
+    }
     /** Quem se enfrenta ou encontra na área em que o personagem está. */
     const hereNow = computed(() => act.value?.met.find((c) => c.here));
     const poe1 = computed(() => picked.value === POE1);
@@ -516,7 +548,10 @@ export default defineComponent({
       poe1,
       full,
       depths,
-      picked,
+      gate,
+      asking: gate.asking,
+      pickAct,
+      showAll,
       aiContext,
       setCardRef,
     };
@@ -526,7 +561,7 @@ export default defineComponent({
 
 <style scoped>
 .ext-lore {
-  padding: var(--ext-space-3);
+  padding: var(--ext-window-pad);
   background: var(--ext-panel-surface);
   font-size: 0.875rem;
   color: var(--ext-ink);

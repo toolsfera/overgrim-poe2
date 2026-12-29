@@ -31,6 +31,7 @@ export const TOOL_STORAGE_KEYS = [
   "endgame",
   "stash-tabs",
   "lore-depth",
+  "lore-spoilers",
   "app-notices",
   "game-data",
   "feedback-draft",

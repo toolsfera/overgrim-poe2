@@ -5,6 +5,10 @@ All notable changes to Overgrim. The base app changes are in the [Exiled Exchang
 ## Unreleased
 
 - Windows: one structure for every panel window (header, filters, body, side column and a footer that stays in view), four button weights with a single highlighted action per screen, and neutral secondary buttons.
+- Open windows: tabs keep their place, and "More" opens a list of every open window by subject, always in the same order.
+- Tables: the row under the mouse and the chosen row now stand out in every skin. Cart, check and close icons also react to a click on the space around them.
+- Essences: the sheet shows what each version gives on the chosen piece, instead of only the strongest one.
+- Story: opening spoilers (the whole campaign, an act you have not reached or the first game) now asks first and keeps your confirmation on this computer, with date and time.
 - Settings: every page has a title and one line saying what it is for, the Addon page was split by subject (Windows, Waystones, AI, General, Price check and About), and the search now finds the option inside the page. The settings window from the tray fills its whole space.
 - Ctrl+D: the answer comes first with the item art, each part breathes, crafting advice sits under the price when the search is closed, and the window is only as tall as its content instead of covering the screen.
 - Campaign now, Experience and Gem swaps over the game: clearer order, larger numbers and more room between rows.
@@ -21,9 +25,9 @@ All notable changes to Overgrim. The base app changes are in the [Exiled Exchang
 - Endgame bosses and mechanics: a list on the left with the full sheet on the right, and the total cost of the entry keys.
 - Campaign: what you left behind is always open, and All acts lists only the areas with permanent bonuses until you ask for the rest.
 - Build Checker: your piece and the guide's now face each other, each with its own mods below it, and the sheet stays next to the list in small windows.
-- Build Checker: defences moved to a side column, only the three most urgent pieces use color, and the piece, what it lacks and the market search fit without scrolling.
+- Build Checker: defences sit in one row at the top, the chosen tab flows into its content, only the three most urgent pieces use color, and the piece, what it lacks and the market search fit without scrolling.
 - Gems tab and What helps: pick a skill on the left and read it on the right. Both tabs open on the same skill, and its name stays in view.
-- Gems over the game: the pinned list shrinks to the current swap and the next three, and Cut mode groups swaps by the uncut gem you need.
+- Gems over the game: the pinned list shrinks to the current swap and the next three. In both the list and Cut mode each skill is a painted band with its name, with its supports below and the uncut gem level on each row.
 - Gem swaps show the gem going out pointing at the one going in, free sockets are drawn, and cautions are a yellow icon with the reason on hover.
 - Fixed the button in Game search, Saved, showing an internal code instead of "Waystones".
 - Fixed the gem list asking to put in a support the guide wants and then to take it out again.

@@ -305,7 +305,6 @@ export const pt: ExtMessages = {
       total: "{0} essências",
       side: "Lado",
       versions: "Cada versão",
-      best: "{0}, com a versão {1}.",
       intro:
         "A mesma essência dá bônus diferentes conforme a peça. Cada linha é uma essência; cada coluna, um grupo de peças.",
       how: "Inferior, normal e superior transformam um item mágico em raro com o mod garantido. A perfeita troca um mod aleatório de um raro pelo dela.",
@@ -1596,6 +1595,18 @@ export const pt: ExtMessages = {
     limit_act: "Ato {0}",
     spoilers: "Mostrar tudo (spoilers)",
     hint_spoilers: "A campanha inteira está aberta, com spoilers.",
+    spoiler: {
+      title: "Abrir spoilers?",
+      all: "A campanha inteira, até o final, com todos os personagens e chefes.",
+      poe1: "A história do primeiro Path of Exile, com o final dele.",
+      act: "Tudo o que acontece até o fim do Ato {0}.",
+      text: "Isto conta o que você ainda pode descobrir jogando. Depois de ler, não tem volta.",
+      saved:
+        "A sua confirmação fica guardada só neste computador, com a data e a hora, e a pergunta não se repete.",
+      cancel: "Voltar sem spoilers",
+      confirm: "Entendi, pode contar",
+      confirmed: "Você confirmou em {0}.",
+    },
     hint_log_off: "Só o ato 1 abre sozinho.",
     hint_waiting:
       "Entre numa área da campanha para a história acompanhar você.",
@@ -2612,6 +2623,7 @@ export const pt: ExtMessages = {
     close: "Fechar {0}",
     close_others: "Fechar outras abas",
     more_tabs: "Mais {0}",
+    all_tabs: "Janelas abertas",
     side: "Trocar o painel de lado",
     undock: "Soltar esta aba como janela",
     redock: "Voltar ao painel com abas",
