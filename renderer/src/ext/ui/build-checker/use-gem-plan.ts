@@ -2,6 +2,7 @@ import { computed } from "vue";
 import type { Finding } from "../../core/build-checker/fundamentals";
 import {
   gemSteps,
+  socketOrb,
   stepsWeight,
   type GemStep,
 } from "../../core/build-checker/gem-steps";
@@ -25,6 +26,7 @@ import {
   localGemDescription,
   localGemName,
 } from "../../adapters/ee2-data/gem-text";
+import { itemIcon, localItemName } from "../../adapters/ee2-data/crafting-text";
 import { useExtI18n } from "../i18n";
 import { useGemCut } from "../reference/gem-cut";
 import { isOutsideAccepted } from "./accepted-outside-store";
@@ -106,12 +108,22 @@ export function useGemPlan(source: Readonly<GemPlanSource>) {
         : undefined,
     };
   }
+  function socketView(socket: number) {
+    const orb = socketOrb(socket);
+    return {
+      number: socket,
+      name: orb ? localItemName(orb) : "",
+      icon: orb ? itemIcon(orb) : undefined,
+    };
+  }
   function stepView(step: GemStep, skillRef?: string) {
     const putGem = step.put ? byName.value.get(step.put) : undefined;
     const takeGem = step.take ? byName.value.get(step.take) : undefined;
     return {
       kind: step.kind,
       useless: step.useless,
+      /** O encaixe que falta abrir e o orbe que abre. */
+      socket: step.socket ? socketView(step.socket) : undefined,
       incompatibleGuide: guideIncompatibility(skillRef, step.put, byName.value),
       role: stepRole(step, putGem, takeGem),
       attrAlert: attributeOverflow(
@@ -138,6 +150,7 @@ export function useGemPlan(source: Readonly<GemPlanSource>) {
             missing: guide?.missing ?? [],
             misfits: hint.misfits,
             extra: guide?.inGuide ? guide.extra : [],
+            linked: hint.used.length,
           },
           familyOf,
         );
@@ -187,7 +200,7 @@ export function useGemPlan(source: Readonly<GemPlanSource>) {
       urgency: "urgent" as const,
       count: "",
       steps: gemSteps(
-        { missing: skill.supports, misfits: [], extra: [] },
+        { missing: skill.supports, misfits: [], extra: [], linked: 0 },
         familyOf,
       ).map((step) => stepView(step, gemToCut(skill.name))),
       keep: [] as ReturnType<typeof gemView>[],

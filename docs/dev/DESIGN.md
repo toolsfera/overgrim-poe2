@@ -40,6 +40,9 @@ Uma janela nova começa por um destes. Misturar dois numa tela só, apenas em ab
 - **Janela com `ExtBanner`:** o recuo é `--ext-window-pad`, o mesmo que o cabeçalho sangra. Com outro, o título sai cortado.
 - **Etapas de um caminho** (atos, capítulos): `ExtStages` no alto, com o nome ou o progresso de cada uma.
 - **Poucos números que contam a história:** `ExtFigures`. Rótulo e valor em lista: `ExtFacts`.
+- **Coisas do mesmo tipo lado a lado:** `ExtCells`, ou o fundo `--ext-cell` na sua lista. Cada item tem caixa, figura, nome e o que faz: nomes
+  soltos em colunas não dizem onde um termina. Se todos têm os mesmos campos, é tabela, com o nome de cada coluna no alto.
+- **Texto corrido** usa a largura da janela: resumo de um lado e detalhes do outro quando cabe, nunca uma coluna estreita com metade vazia.
 - **Célula que vale por várias linhas** (`rowspan`) não acende com o mouse: passaria da linha apontada.
 - **Tabela em janela estreita:** `ext-table--stack`, com `data-label` em cada célula.
 
@@ -124,6 +127,7 @@ O `cta` tem a altura do nível 2, com 1rem dos lados e letra de 1rem. A letra da
   depois de escolher, chame `reveal()`.
 - **Uma coisa contra a outra:** `ExtDuel`. O que se tem à esquerda, o que se quer à direita, a seta no encontro.
 - **Item que dá para comprar ou fazer:** `ExtOffer`. Preço e carrinho ficam presos na ponta da linha, nunca soltos ao lado do nome.
+- **Ordinal:** a fonte do jogo não tem `º` nem `ª`, e o sinal some. Escreva "4 encaixes" ou "quarto".
 - **Cuidado numa linha:** `ExtAlertIcon`, um ícone amarelo com o motivo na dica. Nada de frase colorida no meio da lista.
 - **Troca de gema:** `GemSwapLine` com os textos de `use-gem-line.ts`, ou `GemStepRow` com copiar e "já troquei". Sobre o
   jogo, a habilidade é a faixa pintada de `GemSkillHead` e as trocas dela entram um pouco para dentro, também no Modo Corte. A que sai aponta para a que
@@ -146,8 +150,8 @@ O `cta` tem a altura do nível 2, com 1rem dos lados e letra de 1rem. A letra da
   acontece com a linha quando ela abre são da tela que o usa.
 - **Comparar ganhos:** `build-checker/ImpactRow.vue`: arte, nome, a porcentagem escrita e um traço fino
   embaixo com o tamanho do ganho, sempre nas mesmas colunas. Dourado soma, vermelho tira. Zero é "não muda o dano", nunca "inútil".
-- **Dica** (`ui/tooltip.ts`): como a do jogo, quase preta, filete fraco, cantos retos e texto no meio. Com mais de 4 linhas, à esquerda.
-- **Faixa sobre o jogo** (`XpThin`): um nome só, o do próximo a fazer, e inteiro; o resto é ícone com cartão no mouse. Nada de
+- **Dica** (`ui/tooltip.ts`): como a do jogo, quase preta, filete fraco, cantos retos e texto no meio. Com mais de 4 linhas, à esquerda. Sobre o jogo ela vem de `data-tip`, nunca de `title`, e abre fora da lista. Cartão que abre com o mouse por cima usa a classe `ext-hover-card`, com o mesmo visual: a moldura colorida da skin (`--ext-frame`) é só das janelas.
+- **Faixa sobre o jogo** (`XpThin`): chefes, raros e depois o resto. Chefe e raro têm retrato, e o nome inteiro enquanto couber; o resto é ícone com cartão no mouse. Nada de
   "…". O olho que esconde fica dentro dela, no elemento com `data-hud-corner`. Na cidade, some o que só vale em combate.
 - **Fixo sobre o jogo:** widget sem a flag `invisible-on-blur`, com `keep-size` e alças
   (`leveling/WidgetXpTracker.vue`, `build-checker/WidgetGemSteps.vue`). Só mostra, porque o mouse passa

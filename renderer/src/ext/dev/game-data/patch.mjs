@@ -173,7 +173,11 @@ function finish() {
   if (!has("--data-only")) {
     // Só quem reviu os textos muda a data deles e o retrato que serve de comparação.
     const today = new Date().toISOString().slice(0, 10);
-    for (const file of ["endgame/endgame.json", "endgame/mechanics.json"])
+    for (const file of [
+      "endgame/endgame.json",
+      "endgame/mechanics.json",
+      "endgame/guide.json",
+    ])
       stamp(file, { patch: game, reviewedAt: today }, 1);
     stamp("about/sources.json", { reviewedAt: today }, 2);
     saveSnapshot(snapshot);

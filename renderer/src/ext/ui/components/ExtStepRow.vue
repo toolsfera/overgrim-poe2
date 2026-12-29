@@ -59,7 +59,7 @@ withDefaults(
   font-size: var(--ext-text-sm);
 }
 .ext-step__text :deep(p) {
-  max-width: 56rem;
+  max-width: 84rem;
   margin: 0;
 }
 .ext-step__side {

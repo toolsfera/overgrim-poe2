@@ -101,6 +101,7 @@ export const checkerEn = {
       "Your PoB measures which supports and mods help {skill} the most today.",
     beyond_open: "See what helps",
     put_free: "Put it in the free socket",
+    open_socket: "Needs {0} sockets: {1}",
     take_out: {
       unused: "Take it out, the guide doesn't use it",
       useless: "Take it out, it does nothing here",
@@ -403,6 +404,7 @@ export const checkerPt: typeof checkerEn = {
       "O seu PoB mede quais reforços e mods mais ajudam {skill} hoje.",
     beyond_open: "Ver o que ajuda",
     put_free: "Ponha no encaixe livre",
+    open_socket: "Precisa de {0} encaixes: {1}",
     take_out: {
       unused: "Tire, o guia não usa",
       useless: "Tire, não faz nada aqui",

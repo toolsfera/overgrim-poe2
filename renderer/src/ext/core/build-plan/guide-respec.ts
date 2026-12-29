@@ -57,6 +57,7 @@ export function guideRespec(
       (id): PassiveNode =>
         // Nó de um patch mais novo que os nossos dados: o aviso vale mais que o nome.
         tree.byId.get(id) ?? {
+          id,
           hash: 0,
           name: id,
           namePt: id,

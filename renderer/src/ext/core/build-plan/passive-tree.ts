@@ -7,6 +7,8 @@ import {
 } from "../shared/json-reader";
 
 export interface PassiveNode {
+  /** O id de texto do guia e do jogo. */
+  id: string;
   /** O número do nó no jogo e no PoB; o guia usa o id de texto. */
   hash: number;
   name: string;
@@ -44,6 +46,7 @@ export function parsePassiveTree(
         throw new FieldError(`$.nodes.${id}`, "[hash, name, notable, ...]");
       const [hash, name, flags, ...neighbours] = row;
       byId.set(id, {
+        id,
         hash,
         name: names[name][0],
         namePt: names[name][1],

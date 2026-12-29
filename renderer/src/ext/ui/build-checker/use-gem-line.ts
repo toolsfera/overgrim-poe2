@@ -24,7 +24,7 @@ export interface GemLine {
   name: string;
   english?: string;
   icon?: string;
-  /** "No lugar de Excesso I", "Ponha no encaixe livre". */
+  /** "No lugar de Excesso I", "Ponha no encaixe livre", "Precisa de 4 encaixes". */
   why: string;
   /** Quem sai e quem entra. Sem um dos lados, o encaixe aparece vazio. */
   pair?: { take?: GemFace; put?: GemFace };
@@ -100,6 +100,11 @@ export function useGemLine() {
   }
 
   function whyOf(step: GemStepView): string {
+    if (step.socket)
+      return t("build_checker.gems.open_socket", [
+        step.socket.number,
+        step.socket.name,
+      ]);
     if (!step.take) return t("build_checker.gems.put_free");
     if (!step.put)
       return t(
@@ -118,7 +123,7 @@ export function useGemLine() {
       english: gem.english,
       icon: gem.icon,
       why: whyOf(step),
-      pair: { take: step.take, put: step.put },
+      pair: { take: step.take ?? step.socket, put: step.put },
       gain: gainOf(step.gain),
       ...roleOf(step.role, step.gain),
       flags: flagsOf(step),

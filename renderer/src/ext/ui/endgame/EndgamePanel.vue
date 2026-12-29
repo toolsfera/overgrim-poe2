@@ -15,8 +15,22 @@
       :text="t('reference.load_error', [error])"
     />
     <template v-else-if="data">
+      <EndgameStart
+        v-if="state.tab === 'start' && guide"
+        :guide="guide"
+        :marks="marks"
+        :char="char"
+      />
+      <EndgameAtlas
+        v-else-if="state.tab === 'atlas' && guide && tree"
+        :guide="guide.atlas"
+        :tree="tree"
+        :mechanics="mechanics?.mechanics ?? []"
+        :marks="marks"
+        :char="char"
+      />
       <EndgameObjectives
-        v-if="state.tab === 'objectives'"
+        v-else-if="state.tab === 'objectives'"
         :objectives="data.objectives"
         :marks="marks"
         :char="char"
@@ -36,7 +50,11 @@
         v-else-if="state.tab === 'ascendancy'"
         :trials="data.trials"
       />
-      <EndgameTips v-else :tips="data.tips" :one-try="data.oneTry" />
+      <EndgameTips
+        v-else-if="state.tab === 'tips'"
+        :tips="data.tips"
+        :one-try="data.oneTry"
+      />
       <ExtNote :text="t('endgame.reviewed', [data.patch])" />
     </template>
     <ExtNote v-else :text="t('reference.loading')" />
@@ -45,7 +63,12 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { loadEndgame } from "../../adapters/ext-data/load-crafting-data";
+import {
+  loadAtlasTree,
+  loadEndgame,
+  loadEndgameGuide,
+  loadMechanics,
+} from "../../adapters/ext-data/load-crafting-data";
 import { objectiveState } from "../../core/endgame/progress";
 import type { IconName } from "../icons/icons";
 import { ExtNote, ExtTabs } from "../components";
@@ -55,6 +78,7 @@ import { campaignLive } from "../reference/campaign-live";
 import GameDataStale from "../game-data/GameDataStale.vue";
 import ToolPanel from "../tools/ToolPanel.vue";
 import EndgameAscendancy from "./EndgameAscendancy.vue";
+import EndgameAtlas from "./EndgameAtlas.vue";
 import EndgameBosses from "./EndgameBosses.vue";
 import {
   ENDGAME_TABS,
@@ -63,17 +87,23 @@ import {
   type EndgameTab,
 } from "./endgame-store";
 import EndgameObjectives from "./EndgameObjectives.vue";
+import EndgameStart from "./EndgameStart.vue";
 import EndgameTips from "./EndgameTips.vue";
 import { useLoaded } from "./use-endgame-data";
 
 const { t } = useExtI18n();
 const openWidget = useOpenWidget();
 const { data, error } = useLoaded(loadEndgame);
+const { data: guide } = useLoaded(loadEndgameGuide);
+const { data: tree } = useLoaded(loadAtlasTree);
+const { data: mechanics } = useLoaded(loadMechanics);
 const char = computed(() => campaignLive.charName);
 const marks = computed(() => endgameMarks(char.value));
 
 const ICONS: Record<EndgameTab, IconName> = {
+  start: "flag",
   objectives: "list",
+  atlas: "star",
   bosses: "boss",
   ascendancy: "crown",
   tips: "map",

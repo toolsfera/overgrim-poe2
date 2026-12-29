@@ -63,6 +63,16 @@ export const STEPS = [
     outputs: ["reference/passives.json"],
   },
   {
+    id: "ascendencias",
+    script: "build-passive-notes.mjs",
+    outputs: ["reference/passive-notes.json"],
+  },
+  {
+    id: "arvore-do-atlas",
+    script: "build-atlas-tree.mjs",
+    outputs: ["endgame/atlas-tree.json"],
+  },
+  {
     // Uns 5 minutos no poe2db; a campanha só muda em versão grande.
     id: "campanha",
     script: "build-area-sights.mjs",

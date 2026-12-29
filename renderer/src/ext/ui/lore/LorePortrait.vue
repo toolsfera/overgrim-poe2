@@ -26,7 +26,7 @@
     <teleport to="body">
       <figure
         v-if="spot && loaded && shownSrc"
-        class="ext-theme ext-portrait__large ext-appear"
+        class="ext-theme ext-hover-card ext-portrait__large ext-appear"
         :style="spot"
       >
         <img :src="shownSrc" alt="" referrerpolicy="no-referrer" />
@@ -38,6 +38,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
+import "../theme/tooltip.css";
 import { portraitLoad, setPortraitLoad } from "./portrait-loads";
 
 const LORE_ART = `${import.meta.env.BASE_URL}images/ext/lore/`;
@@ -149,11 +150,6 @@ function show() {
   z-index: 1200;
   margin: 0;
   padding: var(--ext-space-2);
-  border: var(--ext-frame);
-  border-radius: var(--ext-radius);
-  background: var(--ext-panel);
-  box-shadow: var(--ext-shadow);
-  pointer-events: none;
 }
 .ext-portrait__large img {
   display: block;

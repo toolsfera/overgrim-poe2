@@ -9,6 +9,7 @@ import {
 } from "vue";
 import { Host } from "@/web/background/IPC";
 import { hudButtonWindow } from "@ipc/ext/hud-button";
+import { createGameTooltip } from "../tooltip";
 
 /** Lado do botão do canto, em px da tela. */
 const CORNER_PX = 28;
@@ -17,6 +18,7 @@ const STYLE = `
   html, body { margin: 0; overflow: hidden; background: transparent; user-select: none; -webkit-user-select: none; }
   button { position: absolute; box-sizing: border-box; display: grid; place-items: center;
     margin: 0; padding: 0; border: 1px solid; border-radius: 3px; cursor: pointer;
+    background: rgb(0 0 0 / 0.01);
     user-select: none; -webkit-user-select: none; }
   button[data-act="corner"] { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 4px;
     border-color: transparent; background: rgb(0 0 0 / 0.01); opacity: 0.85; transition: filter 120ms, opacity 120ms; }
@@ -81,6 +83,32 @@ export function useGameButtons(
   const body = shallowRef<HTMLElement | null>(null);
   const buttons = shallowRef<GameButton[]>([]);
   let child: Window | null = null;
+  const tooltip = createGameTooltip();
+  /** Onde a janelinha começa, na página do overlay. */
+  let origin = { x: 0, y: 0 };
+
+  /** A dica do botão (`data-tip`), ao lado do widget quando ele é uma lista em pé: não cobre as linhas. */
+  function showTip(button: HTMLElement | null) {
+    const text = button?.dataset.tip?.trim();
+    const box = widget.value?.getBoundingClientRect();
+    if (!button || !text || !box) return tooltip.hide();
+    const at = button.getBoundingClientRect();
+    const top = at.top + origin.y;
+    if (box.height <= box.width / 2) {
+      tooltip.show(
+        text,
+        new DOMRect(at.left + origin.x, top, at.width, at.height),
+        "top",
+      );
+      return;
+    }
+    const roomLeft = box.left > window.innerWidth - box.right;
+    tooltip.show(
+      text,
+      new DOMRect(box.left, top, box.width, at.height),
+      roomLeft ? "left" : "right",
+    );
+  }
 
   /** A faixa da direita do widget, do botão mais à esquerda até a borda. */
   function layout() {
@@ -191,6 +219,7 @@ export function useGameButtons(
     };
   }
   function close() {
+    tooltip.hide();
     options.onHover?.(undefined);
     body.value = null;
     child?.close();
@@ -200,6 +229,10 @@ export function useGameButtons(
     const at = live() ? layout() : null;
     if (!at) return close();
     buttons.value = at.buttons;
+    origin = {
+      x: at.window.x - window.screenX,
+      y: at.window.y - window.screenY,
+    };
     Host.sendEvent({
       name: "OVERLAY->MAIN::hud-button",
       payload: { window: hudButtonWindow(name), ...at.window },
@@ -212,21 +245,22 @@ export function useGameButtons(
     child.document.head.append(style);
     // Direto no documento: o Vue descarta o clique, porque o relógio dos eventos é o de outra janela.
     child.document.addEventListener("click", (e) => {
-      const act = (e.target as Element | null)
-        ?.closest("button")
-        ?.getAttribute("data-act");
-      if (act) onClick(act);
+      const button = (e.target as Element | null)?.closest("button");
+      const act = button?.getAttribute("data-act");
+      if (!act) return;
+      onClick(act);
+      // O clique costuma mudar o que o botão faz: "marcar" vira "desfazer".
+      nextTick(() => showTip(button ?? null)).catch(() => undefined);
     });
-    child.document.addEventListener("mouseover", (e) =>
-      options.onHover?.(
-        (e.target as Element | null)
-          ?.closest("button")
-          ?.getAttribute("data-act") ?? undefined,
-      ),
-    );
-    child.document.documentElement.addEventListener("mouseleave", () =>
-      options.onHover?.(undefined),
-    );
+    child.document.addEventListener("mouseover", (e) => {
+      const button = (e.target as Element | null)?.closest("button") ?? null;
+      options.onHover?.(button?.getAttribute("data-act") ?? undefined);
+      showTip(button);
+    });
+    child.document.documentElement.addEventListener("mouseleave", () => {
+      options.onHover?.(undefined);
+      tooltip.hide();
+    });
     body.value = child.document.body;
   }
 

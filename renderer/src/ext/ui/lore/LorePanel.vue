@@ -56,8 +56,11 @@
           <p v-if="act.act === 1" class="ext-lore__intro">
             {{ text(lore.intro) }}
           </p>
-          <LoreText class="ext-lore__lead" :text="text(act.summary)" />
-          <LoreText v-if="full && act.details" :text="text(act.details)" />
+          <!-- Lado a lado quando cabe: o resumo de um lado, a história inteira do outro. -->
+          <div class="ext-lore__summary">
+            <LoreText class="ext-lore__lead" :text="text(act.summary)" />
+            <LoreText v-if="full && act.details" :text="text(act.details)" />
+          </div>
           <template v-if="hereNow" #side>
             <div class="ext-lore__here">
               <LorePortrait
@@ -582,14 +585,24 @@ export default defineComponent({
   font-style: italic;
 }
 .ext-lore :deep(.ext-lore-text) {
-  max-width: 66ch;
+  max-width: 80rem;
+}
+.ext-lore__summary {
+  display: grid;
+  gap: var(--ext-space-2) calc(2 * var(--ext-space-5));
+  width: 100%;
+}
+@container (min-width: 64rem) {
+  .ext-lore__summary:has(> :nth-child(2)) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
 }
 .ext-lore small {
   color: var(--ext-muted);
   font-size: var(--ext-text-sm);
 }
 .ext-lore__lead {
-  font-size: var(--ext-text-lg);
+  font-size: var(--ext-text-box);
 }
 .ext-lore__here {
   display: flex;

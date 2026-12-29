@@ -14,7 +14,10 @@ import { parseLore } from "../../core/lore/lore";
 import { parsePoe1Lore } from "../../core/lore/poe1";
 import { parseCampaign } from "../../core/reference/areas";
 import { parseMapNames } from "../../core/reference/map-names";
+import { parseAtlasTree } from "../../core/endgame/atlas-tree";
 import { parseEndgame, parseMechanics } from "../../core/endgame/endgame";
+import { parseGuide } from "../../core/endgame/guide";
+import { parsePassiveNotes } from "../../core/build-plan/passive-notes";
 import { parseStash } from "../../core/reference/stash";
 import { parsePassiveTree } from "../../core/build-plan/passive-tree";
 import { parseAreaSights } from "../../core/reference/area-sights";
@@ -85,10 +88,19 @@ export const loadAreaSights = loader(
   "reference/area-sights.json",
   parseAreaSights,
 );
-/** Gerado por src/ext/dev/game-data/build-passives.mjs. */
 /** Fim de jogo e mecânicas da liga, escritos à mão: rever a cada versão (`patch` no arquivo). */
 export const loadEndgame = loader("endgame/endgame.json", parseEndgame);
 export const loadMechanics = loader("endgame/mechanics.json", parseMechanics);
+/** A ordem do que fazer e a rota das passivas do Atlas, escritas à mão. */
+export const loadEndgameGuide = loader("endgame/guide.json", parseGuide);
+/** Gerado por src/ext/dev/game-data/build-atlas-tree.mjs. */
+export const loadAtlasTree = loader("endgame/atlas-tree.json", parseAtlasTree);
+/** Figura e texto das notáveis de ascendência (build-passive-notes.mjs). */
+export const loadPassiveNotes = loader(
+  "reference/passive-notes.json",
+  parsePassiveNotes,
+);
+/** Gerado por src/ext/dev/game-data/build-passives.mjs. */
 export const loadPassiveTree = loader(
   "reference/passives.json",
   parsePassiveTree,

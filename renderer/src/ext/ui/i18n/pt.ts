@@ -246,7 +246,7 @@ export const pt: ExtMessages = {
       warstaff: "Bastões",
       theme_label: "Assunto do mod",
       guide: "guia {0}",
-      guide_hint: "O {0}º mod mais importante para o guia nesta peça",
+      guide_hint: "Mod número {0} em importância para o guia nesta peça",
       hint_prefix:
         "Um item raro tem até 3 prefixos. Com o Presságio da Exaltação Canhota, o Orbe Exaltado escolhe só entre eles. O jogo não publica a chance de cada mod.",
       hint_suffix:

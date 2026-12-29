@@ -194,7 +194,8 @@
           :key="button.act"
           type="button"
           :data-act="button.act"
-          :title="button.act === 'wallet' ? widgetName : eyeLabel"
+          :data-tip="button.act === 'wallet' ? widgetName : eyeLabel"
+          :aria-label="button.act === 'wallet' ? widgetName : eyeLabel"
           :style="{
             ...gameEyeStyle(button.act === 'corner'),
             ...button.style,

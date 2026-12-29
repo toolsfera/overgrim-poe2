@@ -26,8 +26,8 @@
     },
     {
       "type": "added",
-      "pt": "Faixa de experiência: só o próximo alvo com nome, inteiro, e o resto em ícones. Na cidade ela encolhe, e o botão de esconder fica dentro.",
-      "en": "Experience strip: only the next target is named, in full, and the rest are icons. It shrinks in town, with the hide button inside."
+      "pt": "Faixa de experiência: chefes, raros e depois o resto, sem nome cortado. Na cidade ela encolhe, e o botão de esconder fica dentro.",
+      "en": "Experience strip: bosses, rares, then the rest, with no cut names. It shrinks in town, with the hide button inside."
     },
     {
       "type": "added",
@@ -51,8 +51,8 @@
     },
     {
       "type": "changed",
-      "pt": "Endgame revisado: Ver mecânica, Templo de Atziri, chaves de Sevira, mestres do Atlas, avisos nos chefes e novas dicas.",
-      "en": "Endgame guide expanded: See mechanic links, Atziri's Temple, Sevira's keys, Atlas masters, boss notes and new map tips."
+      "pt": "Endgame ganhou Por onde começar e Passivas do Atlas: o que fazer em cada etapa e a árvore com a rota passo a passo.",
+      "en": "Endgame gained Where to start and Atlas passives: what to do at each stage and the tree with a step-by-step route."
     },
     {
       "type": "added",
@@ -81,8 +81,8 @@
     },
     {
       "type": "added",
-      "pt": "História exibe os 9 cards de silhueta aprovados como reserva quando falta o retrato da wiki.",
-      "en": "Lore displays the 9 approved silhouette cards as fallback when a wiki portrait is missing."
+      "pt": "Retratos próprios para os 110 chefes e monstros raros da campanha, na faixa de experiência e nas áreas.",
+      "en": "Our own portraits for the 110 campaign bosses and rare monsters, in the experience strip and in each area."
     },
     {
       "type": "changed",

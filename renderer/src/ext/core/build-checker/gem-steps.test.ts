@@ -1,9 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { gemSteps, stepsWeight } from "./gem-steps";
+import { gemSteps, socketOrb, stepsWeight } from "./gem-steps";
 
 const family = (name: string) => name.replace(/ I+$/, "");
-const plan = (missing: string[], misfits: string[], extra: string[]) =>
-  gemSteps({ missing, misfits, extra }, family);
+const plan = (
+  missing: string[],
+  misfits: string[],
+  extra: string[],
+  linked = misfits.length + extra.length,
+) => gemSteps({ missing, misfits, extra, linked }, family);
 
 describe("passos dos reforços", () => {
   it("a mesma gema mais forte entra no lugar da mais fraca", () => {
@@ -38,11 +42,27 @@ describe("passos dos reforços", () => {
     ]);
   });
 
+  it("com os encaixes de nascença ocupados, diz qual encaixe falta abrir", () => {
+    const steps = plan(["Rage III", "Loyalty"], [], [], 3);
+    expect(steps.map((s) => s.socket)).toEqual([4, 5]);
+    expect(steps.map((s) => socketOrb(s.socket!))).toEqual([
+      "Greater Jeweller's Orb",
+      "Perfect Jeweller's Orb",
+    ]);
+    expect(plan(["Loyalty"], [], [], 1)[0].socket).toBeUndefined();
+  });
+
+  it("abrir encaixe vem depois da troca", () => {
+    const steps = plan(["Rage III", "Loyalty"], [], ["Efficiency I"], 3);
+    expect(steps.map((s) => s.kind)).toEqual(["swap", "add"]);
+  });
+
   it("põe o que muda mais primeiro", () => {
     const steps = plan(
       ["Feeding Frenzy II", "Loyalty", "Last Gasp"],
       [],
       ["Feeding Frenzy I", "Efficiency I"],
+      0,
     );
     expect(steps.map((s) => s.kind)).toEqual(["add", "swap", "upgrade"]);
     expect(stepsWeight(steps)).toBe(6);

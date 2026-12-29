@@ -12,7 +12,7 @@
         cursor: isXp(button.act) ? 'default' : undefined,
         ...button.style,
       }"
-      :title="isLevel(button.act) ? t('xp.level_hint') : undefined"
+      :data-tip="isLevel(button.act) ? t('xp.level_hint') : undefined"
       :aria-label="
         isXp(button.act)
           ? explain

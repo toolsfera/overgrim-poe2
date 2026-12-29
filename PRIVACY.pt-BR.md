@@ -25,6 +25,7 @@ Como em qualquer site, cada um vê o seu endereço IP e o pedido.
 | `poe.ninja`, `pobb.in`, Maxroll e parecidos | Só quando você cola um link de build | O link |
 | `poeprices.info` | Só se você ligar a previsão de preço dele (vem desligada) | O texto do item |
 | `poe2wiki.net` | Retratos na janela de história | O nome do arquivo |
+| `cdn.poe2db.tw` | Figuras das passivas do Atlas e de ascendência | O nome do arquivo |
 | `toolsfera.com` | Só quando você envia um bug, sugestão ou elogio pelo app | O que você escreveu e o que a janela mostra |
 | `github.com` | Atualizações do app (só se você ligar atualização automática, desligada por padrão, ou conferir manualmente), dados novos do jogo, avisos do projeto e a base do filtro de loot | Nada sobre você |
 

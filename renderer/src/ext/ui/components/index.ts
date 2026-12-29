@@ -5,6 +5,7 @@ export { default as ExtBand } from "./ExtBand.vue";
 export { default as ExtBanner } from "./ExtBanner.vue";
 export { default as ExtButton } from "./ExtButton.vue";
 export { default as ExtCatalog } from "./ExtCatalog.vue";
+export { default as ExtCells, type ExtCell } from "./ExtCells.vue";
 export { default as ExtCheckbox } from "./ExtCheckbox.vue";
 export { default as ExtDuel } from "./ExtDuel.vue";
 export { default as ExtEmptyState } from "./ExtEmptyState.vue";

@@ -179,7 +179,22 @@ export function sightRows(
     if (rows.some((r) => r.key === key)) continue;
     rows.push({ key, kind: "gift", reward, state: stateOf(key) });
   }
-  // O que dá algo permanente vale mais que o chefe comum.
+  // Na campanha, o que dá algo permanente vale mais que o chefe comum.
   const rank = (r: SightRow) => (r.reward ? -1 : SIGHT_KINDS.indexOf(r.kind));
   return rows.sort((a, b) => rank(a) - rank(b));
 }
+
+/** Sobre o jogo, o que se enfrenta vem antes: chefes, raros e depois o resto. */
+export function fightsFirst(rows: readonly SightRow[]): SightRow[] {
+  const rank = ({ kind }: SightRow) =>
+    kind === "boss" ? 0 : kind === "rare" ? 1 : 2;
+  return [...rows].sort((a, b) => rank(a) - rank(b));
+}
+
+/** Nome do arquivo do retrato: "Beira of the Rotten Pack" vira "beira-of-the-rotten-pack". */
+export const portraitSlug = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/'/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");

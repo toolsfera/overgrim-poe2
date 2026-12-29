@@ -110,10 +110,15 @@ const slots = computed(() =>
 .ext-tguide ul {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-  gap: var(--ext-space-4);
+  gap: var(--ext-space-2);
   margin: 0;
   padding: 0;
   list-style: none;
+}
+.ext-tguide ul > li {
+  padding: var(--ext-pad-box);
+  border-radius: var(--ext-radius);
+  background: var(--ext-cell);
 }
 .ext-tguide b {
   color: var(--ext-gold);

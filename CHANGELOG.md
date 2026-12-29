@@ -13,9 +13,15 @@ All notable changes to Overgrim. The base app changes are in the [Exiled Exchang
 - Ctrl+D: price, build and craft are three separate panels with their own title bars. Price takes the full height on the left, so listings have room; the build sits on the right with the craft status pinned below it, no taller than it needs.
 - Ctrl+D: once you search, the estimate shrinks to one line and the mods fold when space is short, so many more listings fit.
 - Quick price: main currencies show their price and 7-day change before you search, a pin chooses what stays on screen in-game, and search also finds English names.
-- Experience strip over the game: only the next boss or chest has its name, never cut; the rest are icons. In town and in your hideout it shrinks to your level, and the hide button sits inside the strip.
-- Tooltips now look like the game's: near black, a thin faint border and centered text.
+- Experience strip over the game: names are never cut: what does not fit becomes an icon. In town and in your hideout it shrinks to your level, and the hide button sits inside the strip.
+- Tooltips now look like the game's: near black, a thin faint border and centered text. Buttons over the game use them too, beside the list instead of on top of it, in place of the Windows tooltip. The card for bosses, chests and places and the enlarged Story portrait share the same look, without the red frame.
 - Fixed the title cut at the top of the "Pinned in game" and "All windows" boxes, and the row highlight in Essences spilling over the whole family.
+- Endgame, new "Where to start" tab: seven stages from the first map to picking a mechanic, which map to open now, how to prepare each waystone and how much to risk.
+- Endgame, new "Atlas passives" tab: the whole tree drawn with a numbered route checked against the game's data, what each passive does, which options to pick and where points come from. Tick what you took and it shows the next step.
+- Ascendancy: each notable now has its picture and what it does.
+- Experience strip: bosses first, then rare monsters, then the rest, with a portrait of our own for each of the 110 campaign bosses and rares.
+- Story: summaries use the full width with larger text, and the detailed view puts the summary and the full story side by side.
+- Lists in columns (Search everything, Item Workshop, build templates, map tips) now have a box per item.
 - Windows list: tabs keep their place, and "More" opens every window by subject, always in the same order, with the closed ones dimmed and one click away.
 - Top bar: open windows get a line below the icon instead of a box around it, and every group fits on notebook screens.
 - Buying: the market box shows the price first and one line per listing, and the Build Checker market search now opens in it instead of at the bottom of the page.
@@ -43,8 +49,10 @@ All notable changes to Overgrim. The base app changes are in the [Exiled Exchang
 - Build Checker: defences sit in one row at the top, the chosen tab flows into its content, only the three most urgent pieces use color, and the piece, what it lacks and the market search fit without scrolling.
 - Gems tab and What helps: pick a skill on the left and read it on the right. Both tabs open on the same skill, and its name stays in view.
 - Gems over the game: the pinned list shrinks to the current swap and the next three. In both the list and Cut mode each skill is a painted band with its name, with its supports below and the uncut gem level on each row.
-- Gem swaps show the gem going out pointing at the one going in, free sockets are drawn, and cautions are a yellow icon with the reason on hover.
+- Gem swaps show the gem going out pointing at the one going in, and cautions are a yellow icon with the reason on hover.
 - Fixed the button in Game search, Saved, showing an internal code instead of "Waystones".
+- Fixed the gem list saying a skill had a free socket when it could not know that: it now says how many sockets you need and which Jeweller's Orb gives them.
+- Fixed the tick button over the game turning into a blank white box.
 - Fixed the gem list asking to put in a support the guide wants and then to take it out again.
 - Price check: the verdict shows once at the top, the build column is no longer clipped on the right, and filter numbers are no longer cut off.
 - Map Session: currency and the start, pause and finish buttons stay in the footer.

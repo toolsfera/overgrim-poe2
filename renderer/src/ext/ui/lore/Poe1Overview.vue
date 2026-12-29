@@ -98,11 +98,16 @@ const text = (v: LocalizedText) => localize(v, locale.value);
 .ext-poe1__essentials {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-  gap: var(--ext-space-4) var(--ext-space-5);
+  gap: var(--ext-space-2);
   width: 100%;
   margin: var(--ext-space-3) 0 0;
   padding: 0;
   list-style: none;
+}
+.ext-poe1__essentials > li {
+  padding: var(--ext-pad-box);
+  border-radius: var(--ext-radius);
+  background: var(--ext-cell);
 }
 .ext-poe1__essentials b {
   display: block;

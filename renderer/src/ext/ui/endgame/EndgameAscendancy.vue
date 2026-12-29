@@ -33,21 +33,15 @@
       <div class="ext-parts">
         <section v-if="report.taken.length" class="ext-part" data-tone="mine">
           <h4>{{ t("endgame.asc.taken") }}</h4>
-          <ul>
-            <li v-for="node in report.taken" :key="node.hash">
-              {{ nodeName(node) }}
-              <small>{{ nodeEnglish(node) }}</small>
-            </li>
-          </ul>
+          <ExtCells round :cells="report.taken.map(cellOf)" />
         </section>
         <section v-if="plan" class="ext-part" data-tone="goal">
           <h4>{{ t("endgame.asc.guide") }}</h4>
-          <ul v-if="report.guideMissing.length">
-            <li v-for="node in report.guideMissing" :key="node.hash">
-              {{ nodeName(node) }}
-              <small>{{ nodeEnglish(node) }}</small>
-            </li>
-          </ul>
+          <ExtCells
+            v-if="report.guideMissing.length"
+            round
+            :cells="report.guideMissing.map(cellOf)"
+          />
           <p v-else>{{ t("endgame.asc.guide_ok") }}</p>
         </section>
       </div>
@@ -83,7 +77,10 @@ export default { name: "ExtEndgameAscendancy" };
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { loadPassiveTree } from "../../adapters/ext-data/load-crafting-data";
+import {
+  loadPassiveNotes,
+  loadPassiveTree,
+} from "../../adapters/ext-data/load-crafting-data";
 import type { PassiveNode } from "../../core/build-plan/passive-tree";
 import {
   ASCENDANCY_POINTS,
@@ -91,17 +88,19 @@ import {
 } from "../../core/endgame/ascendancy";
 import type { AscendancyTrial } from "../../core/endgame/endgame";
 import { selectedBuild, selectedPlan } from "../build-checker/selected-build";
-import { ExtBand, ExtNow } from "../components";
+import { ExtBand, ExtCells, ExtNow, type ExtCell } from "../components";
 import { useExtI18n } from "../i18n";
 import NeedsBuild from "../missing/NeedsBuild.vue";
+import { passiveIcon } from "../passive-icon";
 import TrialWays from "./TrialWays.vue";
 import { useLoaded, useNames } from "./use-endgame-data";
 
 /** Os pontos de ascendência da build do PoB, o que o guia ainda pede e onde pegar os próximos. */
 const props = defineProps<{ trials: readonly AscendancyTrial[] }>();
-const { t } = useExtI18n();
+const { t, locale } = useExtI18n();
 const { name, english } = useNames();
 const { data: tree } = useLoaded(loadPassiveTree);
+const { data: notes } = useLoaded(loadPassiveNotes);
 
 const character = computed(() => selectedBuild.value?.character);
 const plan = selectedPlan;
@@ -123,9 +122,17 @@ const isDone = (points: number) =>
   Boolean(report.value && points <= report.value.used);
 const pair = (trial: AscendancyTrial) =>
   t("endgame.asc.points", [trial.points - 1, trial.points]);
-const nodeText = (node: PassiveNode) => ({ en: node.name, pt: node.namePt });
-const nodeName = (node: PassiveNode) => name(nodeText(node));
-const nodeEnglish = (node: PassiveNode) => english(nodeText(node));
+function cellOf(node: PassiveNode): ExtCell {
+  const text = { en: node.name, pt: node.namePt };
+  const note = notes.value?.get(node.id);
+  return {
+    key: node.hash,
+    title: name(text),
+    note: english(text),
+    image: passiveIcon(note?.icon ?? ""),
+    lines: locale.value === "pt" ? note?.pt : note?.en,
+  };
+}
 </script>
 
 <style scoped>
@@ -169,16 +176,6 @@ const nodeEnglish = (node: PassiveNode) => english(nodeText(node));
   overflow: hidden;
   border-radius: var(--ext-radius);
   background: var(--ext-surface);
-}
-.ext-asc__nodes ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--ext-space-3) var(--ext-space-5);
-}
-.ext-asc__nodes small {
-  display: block;
-  color: var(--ext-muted);
-  font-size: var(--ext-text-sm);
 }
 .ext-asc__nodes > p {
   padding: var(--ext-space-2) var(--ext-space-5) var(--ext-space-3);

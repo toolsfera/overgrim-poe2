@@ -477,13 +477,15 @@ export default defineComponent({
 .ext-look__chips {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
-  gap: var(--ext-space-2) var(--ext-space-4);
+  gap: var(--ext-space-2);
 }
 .ext-look__thing {
   display: flex;
   align-items: center;
   gap: var(--ext-space-3);
-  padding: var(--ext-space-1);
+  padding: var(--ext-space-2) var(--ext-space-3);
+  border-radius: var(--ext-radius);
+  background: var(--ext-cell);
   color: var(--ext-ink);
   text-align: start;
 }

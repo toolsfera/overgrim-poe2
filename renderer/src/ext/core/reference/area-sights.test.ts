@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { parseAreaSights, sightRows } from "./area-sights";
+import { fightsFirst, parseAreaSights, sightRows } from "./area-sights";
 import { parseCampaign, rewardKey, type QuestReward } from "./areas";
 
 const read = (file: string) =>
@@ -74,6 +74,26 @@ describe("linhas do cartão", () => {
       ["A:Sem ícone", "open"],
       ["sight:A:Chefe", "open"],
       ["sight:A:Baú", "likely"],
+    ]);
+  });
+
+  it("sobre o jogo, chefes e raros vêm antes do resto", () => {
+    const rows = sightRows(
+      "A",
+      [
+        { kind: "chest", name: text("Baú"), reward: "A:Baú" },
+        { kind: "rare", name: text("Raro") },
+        { kind: "camp", name: text("Acampamento") },
+        { kind: "boss", name: text("Chefe") },
+      ],
+      [reward("Baú")],
+      () => "open",
+    );
+    expect(fightsFirst(rows).map((r) => r.kind)).toEqual([
+      "boss",
+      "rare",
+      "chest",
+      "camp",
     ]);
   });
 });

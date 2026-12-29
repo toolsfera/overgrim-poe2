@@ -6,8 +6,10 @@ import {
 } from "../../adapters/storage/endgame-progress";
 
 export const ENDGAME_TABS = [
+  "start",
   "objectives",
   "bosses",
+  "atlas",
   "ascendancy",
   "tips",
 ] as const;
@@ -15,7 +17,7 @@ export type EndgameTab = (typeof ENDGAME_TABS)[number];
 
 /** O que estava aberto, mantido entre aberturas da janela; outra tela pode escolher o chefe. */
 export const endgameState = reactive({
-  tab: "objectives" as EndgameTab,
+  tab: "start" as EndgameTab,
   boss: "arbiter-ash",
   mechanic: "conquerors",
 });

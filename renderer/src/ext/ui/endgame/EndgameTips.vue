@@ -7,11 +7,15 @@
         {{ t("endgame.one_try_hint") }}
       </span>
     </p>
-    <ul>
-      <li v-for="map in oneTry" :key="map.en">
-        {{ name(map) }} <small>{{ english(map) }}</small>
-      </li>
-    </ul>
+    <ExtCells
+      :cells="
+        oneTry.map((map) => ({
+          key: map.en,
+          title: name(map),
+          note: english(map),
+        }))
+      "
+    />
   </section>
   <ExtBand
     v-for="group in groups"
@@ -19,21 +23,7 @@
     :title="t(`endgame.tip_groups.${group.id}`)"
     :note="t(`endgame.tip_groups.${group.id}_hint`)"
   >
-    <ul class="ext-tips">
-      <ExtStepRow
-        v-for="tip in group.tips"
-        :key="tip.id"
-        :image="tip.item ? itemIcon(tip.item) : endgameArt(tip.art!)"
-        :title="say(tip.name)"
-        :note="english(tip.name)"
-      >
-        <ul class="ext-tips__points">
-          <li v-for="(point, i) in tip.points" :key="i">
-            <RichText :text="point" />
-          </li>
-        </ul>
-      </ExtStepRow>
-    </ul>
+    <TipRows :tips="group.tips" />
   </ExtBand>
 </template>
 
@@ -43,13 +33,12 @@ export default { name: "ExtEndgameTips" };
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { itemIcon } from "../../adapters/ee2-data/crafting-text";
 import type { EndgameTip } from "../../core/endgame/endgame";
 import type { LocalizedText } from "../../core/waystone/types";
-import { ExtBand, ExtIcon, ExtStepRow } from "../components";
+import { ExtBand, ExtCells, ExtIcon } from "../components";
 import { useExtI18n } from "../i18n";
-import RichText from "./RichText.vue";
-import { endgameArt, useNames } from "./use-endgame-data";
+import TipRows from "./TipRows.vue";
+import { useNames } from "./use-endgame-data";
 
 /** Como tirar mais dos mapas, na ordem em que se decide: antes de abrir, para onde ir, o que enfrentar. */
 const props = defineProps<{
@@ -57,7 +46,7 @@ const props = defineProps<{
   oneTry: readonly LocalizedText[];
 }>();
 const { t } = useExtI18n();
-const { say, name, english } = useNames();
+const { name, english } = useNames();
 
 const BEFORE = ["waystones", "waystone-craft", "tablets"];
 const BOSSES = ["powerful", "cities"];
@@ -73,21 +62,6 @@ const groups = computed(() =>
 </script>
 
 <style scoped>
-.ext-tips,
-.ext-tips__points {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.ext-tips {
-  gap: var(--ext-space-4);
-}
-.ext-tips__points {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  gap: var(--ext-space-2) var(--ext-space-5);
-  margin-top: var(--ext-space-1);
-}
 .ext-tips__once {
   border-radius: var(--ext-radius);
 }
@@ -97,15 +71,5 @@ const groups = computed(() =>
 }
 .ext-tips__once p > span {
   display: grid;
-}
-.ext-tips__once ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--ext-space-2) var(--ext-space-5);
-  padding-inline-start: calc(1.25rem + var(--ext-space-2));
-}
-.ext-tips__once small {
-  color: var(--ext-muted);
-  font-size: var(--ext-text-sm);
 }
 </style>

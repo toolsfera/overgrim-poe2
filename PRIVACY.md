@@ -25,6 +25,7 @@ As with any site, each one sees your IP address and the request.
 | `poe.ninja`, `pobb.in`, Maxroll and similar | Only when you paste a build link | The link |
 | `poeprices.info` | Only if you turn on its price prediction (off by default) | The item text |
 | `poe2wiki.net` | Portraits in the story window | The file name |
+| `cdn.poe2db.tw` | Pictures of Atlas and ascendancy passives | The file name |
 | `toolsfera.com` | Only when you send a bug, suggestion or praise through the app | What you wrote and what the window shows |
 | `github.com` | App updates (only if you enable automatic updates, off by default, or check manually), new game data, project notices and the loot filter base | Nothing about you |
 

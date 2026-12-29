@@ -409,7 +409,12 @@ ui/reference/WidgetCampaign.vue         (widget "ext-campaign")
 
 O chefe, os baús e os outros ícones de cada área vêm de `reference/area-sights.json`, gerado por
 `dev/game-data/build-area-sights.mjs` a partir das páginas de área do poe2db, com nomes em inglês e
-português. `ui/area/AreaSights.vue` mostra a lista numa linha do painel de experiência.
+português. `ui/area/AreaSights.vue` mostra a lista numa linha do painel de experiência. Chefes e raros têm retrato em
+`images/ext/sights/heads/<nome em inglês>.webp`; sem ele, aparece o desenho do tipo.
+
+O guia de fim de jogo (`endgame/guide.json`) é escrito à mão: etapas, que mapa abrir e a rota das passivas do Atlas, que cita os nós pelo nome em
+inglês. A árvore vem do jogo (`build-atlas-tree.mjs`), e `core/endgame/atlas-tree.ts` calcula o caminho e os pontos de cada passo. O
+`guide.test.ts` falha se um patch mudar o custo da rota. Figura e texto das notáveis de ascendência: `build-passive-notes.mjs`.
 
 O jogo não escreve no log que um chefe morreu, mas escreve as falas dele. `core/reference/boss-fights.ts`
 usa isso: a fala de morte (`lastWords`, do RePoE) dá certeza; sem ela, quem ouviu duas falas e saiu da

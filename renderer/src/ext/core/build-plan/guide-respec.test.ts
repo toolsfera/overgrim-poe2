@@ -42,6 +42,7 @@ const old = ["slowed_enemies6", "slowed_enemies8", "slowed_enemies10"];
 it("lê os nós com o número do PoB, o nome nos dois idiomas e as ligações", () => {
   const army = tree.byId.get("minion_reservation2___");
   expect(army).toEqual({
+    id: "minion_reservation2___",
     hash: 47420,
     name: "Expendable Army",
     namePt: "Exército Descartável",

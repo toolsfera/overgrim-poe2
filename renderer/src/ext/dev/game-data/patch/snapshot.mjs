@@ -110,6 +110,7 @@ export const readBasis = () => readJson(path.join(HERE, "basis.json"));
 /** Todo texto escrito à mão, com o id que o basis.json usa e o nome para o relatório. */
 export function handWritten() {
   const endgame = readJson(path.join(EXT_DATA, "endgame/endgame.json"));
+  const guide = readJson(path.join(EXT_DATA, "endgame/guide.json"));
   const { mechanics } = readJson(path.join(EXT_DATA, "endgame/mechanics.json"));
   /** @type {(kind: string, list: any[], file: string) => { id: string, name: string, file: string, areas: string[] }[]} */
   const of = (kind, list, file) =>
@@ -125,5 +126,12 @@ export function handWritten() {
     ...of("objectives", endgame.objectives, "endgame/endgame.json"),
     ...of("trials", endgame.trials, "endgame/endgame.json"),
     ...of("tips", endgame.tips, "endgame/endgame.json"),
+    ...of("stages", guide.stages, "endgame/guide.json"),
+    ...of("rewards", guide.rewards, "endgame/guide.json"),
+    ...of(
+      "atlas",
+      [{ id: "route", name: { pt: "Rota das passivas do Atlas" } }],
+      "endgame/guide.json",
+    ),
   ];
 }

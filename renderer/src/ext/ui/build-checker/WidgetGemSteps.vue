@@ -107,12 +107,11 @@
         :data-over="button.over ? '' : undefined"
         :data-undo="waits(button.act) || undefined"
         :style="{
-          ...(button.over
-            ? undefined
-            : buttonStyle(button.act === 'corner' || waits(button.act))),
+          ...(button.over ? undefined : buttonStyle(button.act)),
           ...button.style,
         }"
-        :title="buttonTitle(button)"
+        :data-tip="buttonTitle(button)"
+        :aria-label="buttonTitle(button)"
       >
         <img
           v-if="button.act === 'corner' && !button.over && gemArt"
@@ -538,19 +537,16 @@ export default defineComponent({
       );
     }
 
-    function buttonStyle(corner: boolean) {
+    function buttonStyle(act: string) {
       const c = colors.value;
-      return c
-        ? corner
-          ? {
-              color: c.gold,
-            }
-          : {
-              color: c.done,
-              borderColor: c.line,
-              background: c.background,
-            }
-        : undefined;
+      if (!c) return undefined;
+      // O olho não tem caixa; marcar e desfazer têm, com o fundo da skin.
+      if (act === "corner") return { color: c.gold };
+      return {
+        color: waits(act) ? c.gold : c.done,
+        borderColor: c.line,
+        background: c.background,
+      };
     }
 
     return {

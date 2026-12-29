@@ -550,7 +550,7 @@ const aiContext = computed(() => ({
 .ext-workshop__picks {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-  gap: var(--ext-space-1) var(--ext-space-3);
+  gap: var(--ext-space-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -559,6 +559,9 @@ const aiContext = computed(() => ({
   display: flex;
   align-items: center;
   gap: var(--ext-space-2);
+  padding: var(--ext-space-2) var(--ext-space-3);
+  border-radius: var(--ext-radius);
+  background: var(--ext-cell);
 }
 .ext-workshop__picks li > span {
   display: grid;

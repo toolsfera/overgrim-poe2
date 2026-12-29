@@ -1,0 +1,713 @@
+{
+ "patch": "1.0.1",
+ "reviewedAt": "2026-12-29",
+ "sources": [
+  "repoe",
+  "outputlag",
+  "raiddex",
+  "mmogah"
+ ],
+ "stages": [
+  {
+   "id": "arrive",
+   "art": "tablet",
+   "name": {
+    "en": "Arrive and get ready",
+    "pt": "Chegue e se prepare"
+   },
+   "until": {
+    "en": "Your resistances are capped and your first map is done.",
+    "pt": "Suas resistências estão no máximo e o primeiro mapa está feito."
+   },
+   "points": [
+    {
+     "en": "At the *Ziggurat Refuge*, talk to Doryani, use the Book of Specialisation and take the first waystone.",
+     "pt": "No *Refúgio Zigurate*, fale com Doryani, use o Livro de Especialização e pegue a primeira pedra-guia."
+    },
+    {
+     "en": "Check your resistances again: maps take away more than the campaign did.",
+     "pt": "Confira as resistências de novo: os mapas tiram mais do que a campanha tirava."
+    },
+    {
+     "en": "Turn on a loot filter. Maps drop far more than the acts.",
+     "pt": "Ligue um filtro de saque. Mapa larga muito mais coisa que os atos."
+    },
+    {
+     "en": "Spend gold on waystones and trades first. A full passive reset can wait.",
+     "pt": "Gaste ouro primeiro com pedras-guia e trocas. Refazer a árvore inteira pode esperar."
+    }
+   ]
+  },
+  {
+   "id": "tower",
+   "art": "tower",
+   "name": {
+    "en": "First Precursor Tower",
+    "pt": "A primeira Torre Precursora"
+   },
+   "until": {
+    "en": "The beacon is on and the *Ancient Gateway* is open.",
+    "pt": "O farol está ligado e o *Portal Antigo* abriu."
+   },
+   "points": [
+    {
+     "en": "Go straight to the closest *Precursor Tower*, beat the boss and activate the beacon.",
+     "pt": "Vá direto à *Torre Precursora* mais próxima, vença o chefe e ative o farol."
+    },
+    {
+     "en": "It reveals the region and raises the Fortress, where the Atlas points are.",
+     "pt": "Ela revela a região e faz surgir a Fortaleza, onde estão os pontos do Atlas."
+    }
+   ]
+  },
+  {
+   "id": "fortress",
+   "art": "citadel",
+   "name": {
+    "en": "Climb inside the Fortress",
+    "pt": "Suba dentro da Fortaleza"
+   },
+   "until": {
+    "en": "You have the three Crisis Fragments.",
+    "pt": "Você tem os três Fragmentos de Crise."
+   },
+   "points": [
+    {
+     "en": "Follow Doryani's quest: *Ancient Gateway*, then the *Western* and *Eastern Gateways* and the *Enigma Chamber* behind each one.",
+     "pt": "Siga a missão do Doryani: *Portal Antigo*, depois os *Portais Ocidental* e *Oriental* e a *Câmara Enigma* atrás de cada um."
+    },
+    {
+     "en": "On the way, take the maps with an icon. Each one gives a passive point.",
+     "pt": "No caminho, faça os mapas com ícone. Cada um dá um ponto de passiva."
+    },
+    {
+     "en": "Go up one waystone tier at a time. Dying often? Stay where you are and improve your gear.",
+     "pt": "Suba um nível de pedra-guia por vez. Está morrendo muito? Fique onde está e melhore o equipamento."
+    },
+    {
+     "en": "The Enigma Chambers ask for a tier 11 waystone or higher.",
+     "pt": "As Câmaras Enigma pedem pedra-guia de nível 11 ou mais."
+    }
+   ]
+  },
+  {
+   "id": "nexus",
+   "art": "nexus",
+   "name": {
+    "en": "An extra revive from Doryani",
+    "pt": "Um renascimento extra com Doryani"
+   },
+   "until": {
+    "en": "Doryani is your active Atlas master.",
+    "pt": "Doryani é o seu mestre do Atlas ativo."
+   },
+   "points": [
+    {
+     "en": "As soon as a *Corrupted Nexus* shows up nearby, beat its boss.",
+     "pt": "Assim que um *Nexus Corrompido* aparecer por perto, vença o chefe dele."
+    },
+    {
+     "en": "It unlocks Doryani as a master, who can give one more revive in every map. While you climb, nothing helps more.",
+     "pt": "Isso libera Doryani como mestre, que pode dar mais um renascimento em todo mapa. Enquanto você sobe, nada ajuda mais."
+    }
+   ]
+  },
+  {
+   "id": "ash",
+   "art": "arbiter-ash",
+   "name": {
+    "en": "The Arbiter of Ash",
+    "pt": "O Árbitro das Cinzas"
+   },
+   "until": {
+    "en": "First win against him.",
+    "pt": "Primeira vitória contra ele."
+   },
+   "points": [
+    {
+     "en": "Place the fragments in the doors of *The Burning Monolith*. During the quest you can try as many times as you need.",
+     "pt": "Encaixe os fragmentos nas portas do *Monólito Ardente*. Durante a missão dá para tentar quantas vezes precisar."
+    },
+    {
+     "en": "Every win gives 3 passive points, but buying the key just for that is not worth it: three maps with an icon give the same.",
+     "pt": "Cada vitória dá 3 pontos de passiva, mas não compensa comprar a chave só por isso: três mapas com ícone dão o mesmo."
+    }
+   ]
+  },
+  {
+   "id": "divinity",
+   "art": "arbiter-divinity",
+   "name": {
+    "en": "Both Halls and the Arbiter of Divinity",
+    "pt": "Os dois Salões e o Árbitro da Divindade"
+   },
+   "until": {
+    "en": "The main quest is over.",
+    "pt": "A missão principal acabou."
+   },
+   "points": [
+    {
+     "en": "*The Patriarch Halls* and *The Matriarch Halls* ask for a tier 15 waystone and end on the first death. Go in ready.",
+     "pt": "*Os Salões Patriarcais* e *Os Salões Matriarcais* pedem pedra-guia de nível 15 e acabam na primeira morte. Entre pronto."
+    },
+    {
+     "en": "Their two keys become the [[Origin Core]], which opens the fight at the top of *The Origin Tower*.",
+     "pt": "As duas chaves deles viram o [[Origin Core]], que abre a luta no alto d'*A Torre da Origem*."
+    }
+   ]
+  },
+  {
+   "id": "mechanic",
+   "art": "ritual",
+   "name": {
+    "en": "Pick one mechanic",
+    "pt": "Escolha uma mecânica"
+   },
+   "until": {
+    "en": "The passive tree of that mechanic is full.",
+    "pt": "A árvore dessa mecânica está completa."
+   },
+   "points": [
+    {
+     "en": "Ritual, Expedition and Abyss are the gentlest start. Breach and Delirium ask for more damage.",
+     "pt": "Ritual, Expedição e Abismo são os começos mais tranquilos. Fenda e Delírio pedem mais dano."
+    },
+    {
+     "en": "Do its quest, use only its tablets and map near its home on the Atlas.",
+     "pt": "Faça a missão dela, use só as tábuas dela e jogue perto da casa dela no Atlas."
+    },
+    {
+     "en": "Only then open the second one. Spreading out makes every tree slow.",
+     "pt": "Só depois abra a segunda. Dividir a atenção deixa todas as árvores lentas."
+    }
+   ]
+  }
+ ],
+ "maps": [
+  {
+   "id": "icon",
+   "art": "tablet",
+   "name": {
+    "en": "Fortress map with an icon",
+    "pt": "Mapa da Fortaleza com ícone"
+   },
+   "when": {
+    "en": "While you still need Atlas points",
+    "pt": "Enquanto faltar ponto do Atlas"
+   },
+   "why": {
+    "en": "1 passive point each. A map with no icon gives none.",
+    "pt": "1 ponto de passiva em cada. Mapa sem ícone não dá nenhum."
+   }
+  },
+  {
+   "id": "powerful",
+   "art": "powerful",
+   "name": {
+    "en": "Powerful Map Boss",
+    "pt": "Chefe de Mapa Poderoso"
+   },
+   "when": {
+    "en": "Whenever you want a higher tier",
+    "pt": "Sempre que quiser subir de nível"
+   },
+   "why": {
+    "en": "Only he drops a waystone above the map's tier. Spend your best one here.",
+    "pt": "Só ele larga pedra-guia acima do nível do mapa. Gaste a sua melhor aqui."
+   }
+  },
+  {
+   "id": "tower",
+   "art": "tower",
+   "name": {
+    "en": "Precursor Tower",
+    "pt": "Torre Precursora"
+   },
+   "when": {
+    "en": "When you run out of good maps in sight",
+    "pt": "Quando acabarem os mapas bons à vista"
+   },
+   "why": {
+    "en": "Opens a whole region and gives a tablet.",
+    "pt": "Abre uma região inteira e dá uma tábua."
+   }
+  },
+  {
+   "id": "nexus",
+   "art": "nexus",
+   "name": {
+    "en": "Corrupted Nexus",
+    "pt": "Nexus Corrompido"
+   },
+   "when": {
+    "en": "Once, early on",
+    "pt": "Uma vez, logo cedo"
+   },
+   "why": {
+    "en": "Unlocks Doryani and cleanses the maps around it.",
+    "pt": "Libera Doryani e purifica os mapas em volta."
+   }
+  },
+  {
+   "id": "mechanic",
+   "art": "expedition",
+   "name": {
+    "en": "Map near your mechanic",
+    "pt": "Mapa perto da sua mecânica"
+   },
+   "when": {
+    "en": "After the main quest",
+    "pt": "Depois da missão principal"
+   },
+   "why": {
+    "en": "Maps close to its home give the points of its own tree.",
+    "pt": "Os mapas perto da casa dela dão os pontos da árvore própria."
+   }
+  },
+  {
+   "id": "passing",
+   "art": "shrine",
+   "name": {
+    "en": "Map with nothing marked",
+    "pt": "Mapa sem nada marcado"
+   },
+   "when": {
+    "en": "Only to reach another one",
+    "pt": "Só para chegar em outro"
+   },
+   "why": {
+    "en": "Use a cheap waystone and do not stop to clear it.",
+    "pt": "Use uma pedra-guia barata e não pare para limpar."
+   }
+  }
+ ],
+ "later": [
+  {
+   "en": "Castle battles: troops cost a lot of gold. Wait until your maps pay for them.",
+   "pt": "Batalhas de castelo: tropa custa muito ouro. Espere os mapas pagarem a conta."
+  },
+  {
+   "en": "Maps with six modifiers: one death ends everything.",
+   "pt": "Mapas com seis modificadores: uma morte encerra tudo."
+  },
+  {
+   "en": "Every map in the Fortress: there are more points than the tree needs.",
+   "pt": "Todos os mapas da Fortaleza: há mais pontos do que a árvore pede."
+  }
+ ],
+ "tiers": [
+  {
+   "tier": "1-5",
+   "level": "65-69",
+   "prepare": {
+    "en": "[[Orb of Transmutation]] and [[Orb of Augmentation]]",
+    "pt": "[[Orb of Transmutation]] e [[Orb of Augmentation]]"
+   },
+   "use": {
+    "en": "First tower and Ancient Gateway",
+    "pt": "Primeira torre e Portal Antigo"
+   }
+  },
+  {
+   "tier": "6-10",
+   "level": "70-74",
+   "prepare": {
+    "en": "[[Orb of Alchemy]]",
+    "pt": "[[Orb of Alchemy]]"
+   },
+   "use": {
+    "en": "Western and Eastern Gateways",
+    "pt": "Portais Ocidental e Oriental"
+   }
+  },
+  {
+   "tier": "11-14",
+   "level": "75-78",
+   "prepare": {
+    "en": "[[Orb of Alchemy]] and, from 14 on, [[Exalted Orb]]",
+    "pt": "[[Orb of Alchemy]] e, a partir da 14, [[Exalted Orb]]"
+   },
+   "use": {
+    "en": "Enigma Chambers. A good place to stop and gear up",
+    "pt": "Câmaras Enigma. Bom lugar para parar e se equipar"
+   }
+  },
+  {
+   "tier": "15",
+   "level": "79",
+   "prepare": {
+    "en": "Fill up to six modifiers when your build can take it",
+    "pt": "Complete até seis modificadores quando a build aguentar"
+   },
+   "use": {
+    "en": "Both Halls and the map boss tree",
+    "pt": "Os dois Salões e a árvore dos chefes de mapa"
+   }
+  },
+  {
+   "tier": "16",
+   "level": "80",
+   "prepare": {
+    "en": "Comes from using [[Vaal Orb]] on a tier 15",
+    "pt": "Sai de usar [[Vaal Orb]] numa de nível 15"
+   },
+   "use": {
+    "en": "The highest level there is",
+    "pt": "O nível mais alto que existe"
+   }
+  }
+ ],
+ "risk": [
+  {
+   "mods": "0-2",
+   "tablets": 1,
+   "revives": {
+    "en": "Up to 5",
+    "pt": "Até 5"
+   },
+   "use": {
+    "en": "Learning, or trying a new boss",
+    "pt": "Aprender, ou tentar um chefe novo"
+   }
+  },
+  {
+   "mods": "3-5",
+   "tablets": 2,
+   "revives": {
+    "en": "About 2",
+    "pt": "Cerca de 2"
+   },
+   "use": {
+    "en": "The best balance while you climb",
+    "pt": "O melhor equilíbrio enquanto você sobe"
+   }
+  },
+  {
+   "mods": "6",
+   "tablets": 3,
+   "revives": {
+    "en": "None",
+    "pt": "Nenhum"
+   },
+   "use": {
+    "en": "When you no longer die in that tier",
+    "pt": "Quando você já não morre naquele nível"
+   }
+  }
+ ],
+ "rewards": [
+  {
+   "id": "boss-last",
+   "art": "powerful",
+   "name": {
+    "en": "Boss at the end",
+    "pt": "Chefe por último"
+   },
+   "points": [
+    {
+     "en": "Clear the mechanic first. If you die in the boss arena, what was left in the map disappears.",
+     "pt": "Limpe a mecânica antes. Se você morrer na arena do chefe, some o que tinha sobrado no mapa."
+    }
+   ]
+  },
+  {
+   "id": "same-tablet",
+   "art": "tablet",
+   "name": {
+    "en": "Tablets of one kind",
+    "pt": "Tábuas do mesmo tipo"
+   },
+   "points": [
+    {
+     "en": "Repeating the same kind adds up. Look for quantity, rarity and pack size on them.",
+     "pt": "Repetir o mesmo tipo soma. Procure nelas quantidade, raridade e tamanho dos grupos."
+    },
+    {
+     "en": "Use them: each lasts 10 maps and gives nothing sitting in the stash.",
+     "pt": "Use: cada uma dura 10 mapas e parada no baú não rende nada."
+    }
+   ]
+  },
+  {
+   "id": "waystone-mods",
+   "item": "Waystone (Tier 15)",
+   "name": {
+    "en": "What to look for on a waystone",
+    "pt": "O que buscar na pedra-guia"
+   },
+   "points": [
+    {
+     "en": "Pack size, item rarity and more waystones.",
+     "pt": "Tamanho dos grupos, raridade de itens e mais pedras-guia."
+    },
+    {
+     "en": "Skip the ones that lower your maximum resistances or hit your build's weak spot.",
+     "pt": "Fuja das que baixam suas resistências máximas ou acertam o ponto fraco da build."
+    }
+   ]
+  },
+  {
+   "id": "supply",
+   "item": "Waystone (Tier 5)",
+   "name": {
+    "en": "Out of waystones",
+    "pt": "Acabaram as pedras-guia"
+   },
+   "points": [
+    {
+     "en": "Doryani sells them for gold, up to one tier below your best map.",
+     "pt": "Doryani vende por ouro, até um nível abaixo do seu melhor mapa."
+    },
+    {
+     "en": "Three of the same tier make one of the next at the bench.",
+     "pt": "Três do mesmo nível viram uma do seguinte na bancada."
+    }
+   ]
+  },
+  {
+   "id": "gold",
+   "art": "conquerors",
+   "name": {
+    "en": "Gold and commanders",
+    "pt": "Ouro e comandantes"
+   },
+   "points": [
+    {
+     "en": "Sell rares to the vendor instead of salvaging them.",
+     "pt": "Venda os raros ao vendedor em vez de desmanchar."
+    },
+    {
+     "en": "Before you log out, send your commanders out with spare waystones. They clear maps while you are away.",
+     "pt": "Antes de sair do jogo, mande os comandantes com as pedras-guia que sobraram. Eles fazem mapas enquanto você está fora."
+    }
+   ]
+  }
+ ],
+ "atlas": {
+  "total": 75,
+  "route": [
+   {
+    "target": "Eons of Contamination",
+    "via": [
+     "Scattered Relics"
+    ],
+    "why": {
+     "en": "Shrines make you stronger in every map, and more waystones drop.",
+     "pt": "Altares deixam você mais forte em todo mapa, e caem mais pedras-guia."
+    }
+   },
+   {
+    "target": "Eons of Domination",
+    "via": [
+     "Fellow Outcasts"
+    ],
+    "why": {
+     "en": "More waystones and better drops from bosses.",
+     "pt": "Mais pedras-guia e saque melhor dos chefes."
+    }
+   },
+   {
+    "target": "Adaptive Biology",
+    "via": [],
+    "why": {
+     "en": "More tablets and waystones. Rare monsters get harder: dying a lot? Leave it for later.",
+     "pt": "Mais tábuas e pedras-guia. Os raros ficam mais difíceis: se estiver morrendo muito, deixe para depois."
+    }
+   },
+   {
+    "target": "Eons of Escalation",
+    "via": [
+     "Grass Adept"
+    ],
+    "why": {
+     "en": "Closes the three Eons: from here on you should not run out of waystones.",
+     "pt": "Fecha as três Eras: daqui em diante não deve faltar pedra-guia."
+    }
+   },
+   {
+    "target": "Environment of the Exceptional",
+    "via": [
+     "Evolving Throngs",
+     "Healing the Land"
+    ],
+    "why": {
+     "en": "The biggest gain in waystones of the whole tree, and rare tablets.",
+     "pt": "O maior ganho de pedras-guia da árvore, e tábuas raras."
+    }
+   },
+   {
+    "target": "Spires of the Precursors",
+    "via": [
+     "Mountain Mastery"
+    ],
+    "why": {
+     "en": "Each tower starts to mark 3 maps with an icon: 3 points.",
+     "pt": "Cada torre passa a marcar 3 mapas com ícone: são 3 pontos."
+    }
+   },
+   {
+    "target": "Precursor Influence",
+    "via": [],
+    "why": {
+     "en": "Half of the maps with an icon create another one. The remaining points come faster.",
+     "pt": "Metade dos mapas com ícone cria outro. O resto dos pontos vem mais rápido."
+    }
+   },
+   {
+    "target": "Mutating Monsters",
+    "via": [
+     "Swamp Adept"
+    ],
+    "why": {
+     "en": "Same as Adaptive Biology, and they add up. Also makes rares harder.",
+     "pt": "Igual a Biologia Adaptativa, e as duas somam. Também endurece os raros."
+    }
+   },
+   {
+    "target": "Matriarch's Power",
+    "via": [
+     "Adversary's Hoard"
+    ],
+    "why": {
+     "en": "Tablets with more effect and bosses that drop more.",
+     "pt": "Tábuas com mais efeito e chefes que largam mais."
+    }
+   },
+   {
+    "target": "Divine Power",
+    "via": [],
+    "why": {
+     "en": "Some maps do not use up the tablet.",
+     "pt": "Alguns mapas não gastam a tábua."
+    }
+   }
+  ],
+  "rest": {
+   "en": "From here on you will take everything anyway. Start with the content you play the most, and leave summoning circles and Azmeri spirits for last.",
+   "pt": "Daqui em diante você vai pegar tudo de qualquer jeito. Comece pelo conteúdo que mais joga e deixe círculos de invocação e espíritos Azmeri por último."
+  },
+  "choices": [
+   {
+    "node": "The Journey Ahead",
+    "first": "The Journey Ahead: Pack Size",
+    "later": "The Journey Ahead: Effectiveness"
+   },
+   {
+    "node": "Nemesis Rising",
+    "first": "Nemesis Rising: Rarity",
+    "later": "Nemesis Rising: Additional Rare Monster"
+   },
+   {
+    "node": "Evolving Throngs",
+    "first": "Evolving Throngs: Swarm"
+   },
+   {
+    "node": "The Chosen Path",
+    "first": "The Chosen Path: Shrines"
+   },
+   {
+    "node": "Overlord's Influence",
+    "first": "Overlord's Influence: Shrine"
+   },
+   {
+    "node": "Mountain Mastery",
+    "first": "Mountain Mastery: Tablets"
+   },
+   {
+    "node": "Grass Mastery",
+    "first": "Grass Mastery: Greater Currency",
+    "later": "Grass Mastery: Effectiveness"
+   }
+  ],
+  "points": [
+   {
+    "from": {
+     "en": "Map with an icon",
+     "pt": "Mapa com ícone"
+    },
+    "gives": {
+     "en": "1 point",
+     "pt": "1 ponto"
+    },
+    "note": {
+     "en": "Most are inside the Fortress. It only counts if you opened the map.",
+     "pt": "A maioria fica na Fortaleza. Só conta se foi você que abriu o mapa."
+    }
+   },
+   {
+    "from": {
+     "en": "Crystalline Core, from the Fortress quest",
+     "pt": "Núcleo Cristalino, da missão da Fortaleza"
+    },
+    "gives": {
+     "en": "5 points",
+     "pt": "5 pontos"
+    },
+    "note": {
+     "en": "Right-click it in your inventory. It is easy to forget.",
+     "pt": "Clique com o botão direito nele, no inventário. É fácil esquecer."
+    }
+   },
+   {
+    "from": {
+     "en": "Win against an Arbiter",
+     "pt": "Vitória contra um Árbitro"
+    },
+    "gives": {
+     "en": "3 points",
+     "pt": "3 pontos"
+    },
+    "note": {
+     "en": "Ash or Divinity, every time.",
+     "pt": "O das Cinzas ou o da Divindade, toda vez."
+    }
+   }
+  ],
+  "trees": [
+   {
+    "mechanic": "ritual",
+    "place": {
+     "en": "Caer Tarth",
+     "pt": "Caer Tarth"
+    },
+    "points": 36
+   },
+   {
+    "mechanic": "breach",
+    "place": {
+     "en": "Monastery of the Keepers",
+     "pt": "Monastério dos Protetores"
+    },
+    "points": 32
+   },
+   {
+    "mechanic": "delirium",
+    "place": {
+     "en": "The Withered Willow",
+     "pt": "O Salgueiro Murcho"
+    },
+    "points": 31
+   },
+   {
+    "mechanic": "abyss",
+    "place": {
+     "en": "The Well of Souls",
+     "pt": "O Poço das Almas"
+    },
+    "points": 35
+   },
+   {
+    "mechanic": "temple",
+    "place": {
+     "en": "Vaal Ruins",
+     "pt": "Ruínas Vaal"
+    },
+    "points": 36
+   },
+   {
+    "mechanic": "expedition",
+    "points": 24
+   }
+  ]
+ }
+}

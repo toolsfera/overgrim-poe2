@@ -67,7 +67,7 @@ withDefaults(
   line-height: 1.5;
 }
 .ext-now__text :deep(p) {
-  max-width: 48rem;
+  max-width: 84rem;
   margin: 0;
 }
 .ext-now h3 {

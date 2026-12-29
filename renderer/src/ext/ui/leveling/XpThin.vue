@@ -29,7 +29,7 @@
         />
         <GameLevel v-else :level="level" :known="known" />
       </span>
-      <AreaSights :editable="!!editable" />
+      <AreaSights :editable="!!editable" :room="room" />
       <ExtButton
         v-if="editable"
         variant="ghost"
@@ -47,9 +47,13 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from "vue";
+import { useWindowSize } from "@vueuse/core";
+import { AppConfig } from "@/web/Config";
 import ExtButton from "../components/ExtButton.vue";
 import AreaSights from "../area/AreaSights.vue";
 import { useExtI18n } from "../i18n";
+import { rootFontPx } from "../layout/screen-scale";
 import GameLevel from "./GameLevel.vue";
 import LevelStepper from "./LevelStepper.vue";
 import { xpEditing } from "./xp-edit-store";
@@ -71,12 +75,22 @@ const emit = defineEmits<{
 }>();
 const { t } = useExtI18n();
 const { ready, expText, explain, rangeText, tone, headline } = useXpView(props);
+
+const { width } = useWindowSize();
+/** A mesma largura do CSS (38vw), menos o que vem antes e depois dos ícones, em rem. */
+const LINE = 0.38;
+const TAKEN = { game: 19.5, editable: 26 };
+const room = computed(
+  () =>
+    (width.value * LINE) / rootFontPx(AppConfig().fontSize) -
+    TAKEN[props.editable ? "editable" : "game"],
+);
 </script>
 
 <style scoped>
 .ext-xp-thin {
   --tone: var(--ext-muted);
-  --ext-sight-icon: 1.25rem;
+  --ext-sight-icon: 1.5rem;
   container-type: inline-size;
   /* O vão entre o relógio e o globo de mana, em 16:9. A largura fixa prende a linha à esquerda dele. */
   width: 38vw;
@@ -148,16 +162,16 @@ const { ready, expText, explain, rangeText, tone, headline } = useXpView(props);
   filter: grayscale(1) brightness(1.1);
   opacity: 0.6;
 }
-/* Tela estreita: sem lugar para o nome inteiro, fica só o ícone, nunca meio nome. */
 @container (max-width: 36rem) {
-  .ext-xp-thin :deep(:is(.ext-sight__name, .ext-sights__guide)) {
+  .ext-xp-thin :deep(.ext-sights__guide) {
     display: none;
   }
   .ext-xp-thin__line {
     gap: var(--ext-space-3);
   }
   .ext-xp-thin :deep(.ext-sights) {
-    gap: var(--ext-space-2);
+    --ext-sight-icon: 1.25rem;
+    gap: var(--ext-space-1) var(--ext-space-2);
   }
 }
 .ext-xp-thin__eye {

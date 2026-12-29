@@ -2,10 +2,11 @@ import { shallowRef } from "vue";
 import type { useExtI18n } from "../i18n";
 import { gameName } from "../game-names";
 import { localize } from "../i18n";
-import type {
-  SightKind,
-  SightRow,
-  SightState,
+import {
+  portraitSlug,
+  type SightKind,
+  type SightRow,
+  type SightState,
 } from "../../core/reference/area-sights";
 import { rewardText } from "../reference/reward-text";
 
@@ -13,11 +14,13 @@ export interface SightChip {
   key: string;
   state: SightState;
   icon: string;
+  /** O desenho do tipo, para quando o retrato ainda não existe. */
+  fallback: string;
+  /** Chefe ou raro: tem retrato, e o nome aparece se couber. */
+  fight: boolean;
   name: string;
   /** "Mektul, o Mestre da Forja" vira "Mektul". */
   shortName: string;
-  /** Vale o nome escrito mesmo onde falta espaço. */
-  main: boolean;
   title: string;
   /** O mesmo da dica, em partes, para o cartão que abre com o mouse durante o jogo. */
   kind: string;
@@ -30,15 +33,16 @@ export interface SightChip {
 /** Os lugares da área que estão na faixa agora. */
 export const shownChips = shallowRef<SightChip[]>([]);
 
-const MAIN: ReadonlySet<SightKind> = new Set([
-  "boss",
-  "chest",
-  "gift",
-  "battle",
-]);
-
 export const sightIcon = (kind: SightKind) =>
   `${import.meta.env.BASE_URL}images/ext/sights/${kind}.webp`;
+const portrait = (name: string) =>
+  `${import.meta.env.BASE_URL}images/ext/sights/heads/${portraitSlug(name)}.webp`;
+
+/** Chefe novo no jogo, ainda sem retrato: fica o desenho do tipo. */
+export function useFallback(event: Event, src: string): void {
+  const img = event.target as HTMLImageElement;
+  if (img.getAttribute("src") !== src) img.src = src;
+}
 
 /** Um lugar da área pronto para a tela, com a dica completa. */
 export function sightChip(
@@ -56,13 +60,15 @@ export function sightChip(
     `area_card.state.${state === "likely" && reward ? "likely_reward" : state}`,
   );
   const kindText = t(`area_card.kinds.${kind}`);
+  const fight = kind === "boss" || kind === "rare";
   return {
     key,
     state,
-    icon: sightIcon(kind),
+    icon: fight && sight ? portrait(sight.name.en) : sightIcon(kind),
+    fallback: sightIcon(kind),
+    fight,
     name,
     shortName: name.split(",")[0],
-    main: MAIN.has(kind) || !!reward,
     title: [`${kindText}: ${name}`, gain ?? hint, stateText]
       .filter(Boolean)
       .join("\n"),

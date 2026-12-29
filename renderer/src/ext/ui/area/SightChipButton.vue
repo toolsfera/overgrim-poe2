@@ -12,7 +12,11 @@
     @click="editable && setMarked(chip.key, chip.state !== 'done')"
   >
     <span class="ext-sight__icon">
-      <img :src="chip.icon" alt="" />
+      <img
+        :src="chip.icon"
+        alt=""
+        @error="useFallback($event, chip.fallback)"
+      />
       <ExtIcon
         :name="chip.state === 'done' ? 'check' : 'question'"
         v-if="chip.state !== 'open'"
@@ -25,7 +29,7 @@
 <script setup lang="ts">
 import ExtIcon from "../components/ExtIcon.vue";
 import { setMarked } from "../reference/campaign-live";
-import type { SightChip } from "./sight-chips";
+import { useFallback, type SightChip } from "./sight-chips";
 
 /**
  * Um chefe, baú ou outro lugar da área; um clique marca ou desmarca. Com o overlay fechado o clique vem
