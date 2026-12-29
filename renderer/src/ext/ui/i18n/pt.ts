@@ -1798,7 +1798,7 @@ export const pt: ExtMessages = {
     again: "Buscar de novo",
     open_site: "Abrir no site",
     open_site_hint: "A mesma busca no site do trade, para ajustar os filtros",
-    found: "{total} itens acharam; mostrando os {shown} mais baratos",
+    found: "{total} itens encontrados; mostrando os {shown} mais baratos",
     item_level: "nível do item {level}",
     buy: "Comprar no site",
     buy_title:
@@ -2623,7 +2623,8 @@ export const pt: ExtMessages = {
     close: "Fechar {0}",
     close_others: "Fechar outras abas",
     more_tabs: "Mais {0}",
-    all_tabs: "Janelas abertas",
+    all_tabs: "Todas as janelas",
+    open: "Abrir {0}",
     side: "Trocar o painel de lado",
     undock: "Soltar esta aba como janela",
     redock: "Voltar ao painel com abas",

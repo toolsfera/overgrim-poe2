@@ -23,7 +23,10 @@ import { computed } from "vue";
 import { skinMemeUrl } from "../../core/skins/skins";
 import { activeSkinId } from "../theme/use-skin";
 
-/** Loader característico do Overgrim: o Encapuzado girando dentro do aro rúnico. */
+/**
+ * Loader característico do Overgrim: o Encapuzado girando dentro do aro rúnico. Anda mesmo com as
+ * animações desligadas no Windows: parado, parece que o app travou.
+ */
 const props = withDefaults(
   defineProps<{
     label?: string;
@@ -144,16 +147,6 @@ const emoteUrl = computed(() =>
   }
   50% {
     opacity: 1;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ext-loader__ring,
-  .ext-loader__emote,
-  .ext-loader__dots i {
-    animation: none;
-  }
-  .ext-loader__dots i {
-    opacity: 0.8;
   }
 }
 </style>

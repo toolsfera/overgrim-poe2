@@ -69,7 +69,6 @@ export const checkerEn = {
     craft_none: "There is no piece here to improve.",
     craft_step: "First step",
     workshop: "Open in the workshop",
-    market: "On the market",
     search: "Search the market",
     buy: "Search a better one",
     buy_hint:
@@ -371,7 +370,6 @@ export const checkerPt: typeof checkerEn = {
     craft_none: "Não há peça aqui para melhorar.",
     craft_step: "Primeiro passo",
     workshop: "Abrir na Oficina",
-    market: "No mercado",
     search: "Buscar no mercado",
     buy: "Buscar melhor",
     buy_hint:

@@ -5,7 +5,11 @@ All notable changes to Overgrim. The base app changes are in the [Exiled Exchang
 ## Unreleased
 
 - Windows: one structure for every panel window (header, filters, body, side column and a footer that stays in view), four button weights with a single highlighted action per screen, and neutral secondary buttons.
-- Open windows: tabs keep their place, and "More" opens a list of every open window by subject, always in the same order.
+- Windows list: tabs keep their place, and "More" opens every window by subject, always in the same order, with the closed ones dimmed and one click away.
+- Top bar: open windows get a line below the icon instead of a box around it, and every group fits on notebook screens.
+- Buying: the market box shows the price first and one line per listing, and the Build Checker market search now opens in it instead of at the bottom of the page.
+- Opening the app: while your build is being read, the windows show a loader instead of the "bring your build" screen. The loader keeps moving even with Windows animations turned off.
+- Loot filter: in My highlights, click an item to change its look, with the remove button always in view, and opening the level comparison no longer pushes the page down.
 - Tables: the row under the mouse and the chosen row now stand out in every skin. Cart, check and close icons also react to a click on the space around them.
 - Essences: the sheet shows what each version gives on the chosen piece, instead of only the strongest one.
 - Story: opening spoilers (the whole campaign, an act you have not reached or the first game) now asks first and keeps your confirmation on this computer, with date and time.

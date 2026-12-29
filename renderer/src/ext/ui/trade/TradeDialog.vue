@@ -29,22 +29,24 @@
           />
         </header>
 
-        <div class="ext-trade__travel">
+        <div class="ext-trade__body">
+          <GuideUpgradeSearch
+            v-if="target.kind === 'slot'"
+            :key="target.category"
+            :category="target.category"
+            auto
+          />
+          <TradeListings v-else :key="listKey" :target="target" />
+        </div>
+
+        <footer class="ext-trade__travel">
           <ExtSwitch
             v-model="travelOn"
             :title="t('trade_dialog.travel_hint')"
             >{{ t("trade_dialog.travel") }}</ExtSwitch
           >
           <span v-if="!travelOn">{{ t("trade_dialog.travel_hint") }}</span>
-        </div>
-
-        <GuideUpgradeSearch
-          v-if="target.kind === 'slot'"
-          :key="target.category"
-          :category="target.category"
-          auto
-        />
-        <TradeListings v-else :key="listKey" :target="target" />
+        </footer>
       </section>
     </div>
   </Teleport>
@@ -151,12 +153,10 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKey, true));
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: var(--ext-space-3);
-  width: 44rem;
+  width: 48rem;
   max-width: calc(100vw - 2rem);
   max-height: calc(100vh - 4rem);
-  padding: var(--ext-space-4);
-  overflow-y: auto;
+  overflow: hidden;
   border: 1px solid var(--ext-bronze);
   border-radius: var(--ext-radius);
   outline: 0;
@@ -166,12 +166,18 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKey, true));
 }
 .ext-trade__header {
   display: flex;
+  flex: none;
   align-items: center;
-  gap: var(--ext-space-3);
+  gap: var(--ext-space-4);
+  padding: var(--ext-space-4) var(--ext-space-5);
+  background:
+    linear-gradient(90deg, var(--ext-panel) 45%, transparent 95%),
+    var(--ext-banner-unique-ranking) right center / auto 180% no-repeat,
+    var(--ext-panel);
 }
 .ext-trade__header img {
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 3.5rem;
+  height: 3.5rem;
   object-fit: contain;
 }
 .ext-trade__title {
@@ -181,17 +187,26 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKey, true));
 .ext-trade__title h2 {
   margin: 0;
   color: var(--ext-gold);
-  font: 1.25rem var(--ext-font-display);
+  font: 1.5rem / 1.2 var(--ext-font-display);
 }
 .ext-trade__title span,
 .ext-trade__travel > span {
   color: var(--ext-muted);
-  font-size: 0.8125rem;
+  font-size: var(--ext-text-sm);
+}
+.ext-trade__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: var(--ext-space-4) var(--ext-space-5);
+  overflow-y: auto;
 }
 .ext-trade__travel {
   display: flex;
+  flex: none;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--ext-space-1) var(--ext-space-3);
+  padding: var(--ext-space-3) var(--ext-space-5);
+  background: var(--ext-well);
 }
 </style>

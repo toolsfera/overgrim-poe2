@@ -179,15 +179,6 @@
         @click="alternativesOpen = !alternativesOpen"
       />
     </section>
-
-    <section
-      v-if="category && searches"
-      ref="market"
-      class="ext-piece-view__market"
-    >
-      <h4>{{ t("build_checker.gear.market") }}</h4>
-      <GuideUpgradeSearch :key="searches" auto :category="category" />
-    </section>
   </article>
 </template>
 
@@ -205,7 +196,7 @@ export default { name: "ExtGearDetail" };
 </script>
 
 <script setup lang="ts">
-import { computed, nextTick, ref, useId } from "vue";
+import { computed, ref, useId } from "vue";
 import { ItemCategory } from "@/parser";
 import type { EquipmentSlot } from "../../core/build-checker/types";
 import { usableBases } from "../../core/build-checker/usable-bases";
@@ -227,12 +218,12 @@ import type { DuelPiece } from "../components/ExtDuel.vue";
 import { useOpenWidget } from "../composables/use-open-widget";
 import { showBaseInModsByBase } from "../crafting/mods-by-base-store";
 import { formatNumber, useExtI18n } from "../i18n";
-import GuideUpgradeSearch from "../pricing/GuideUpgradeSearch.vue";
 import PriceTag from "../pricing/PriceTag.vue";
 import { plainPriority, usePriorityLabel } from "../pricing/priority-label";
 import { showBases } from "../reference/bases-store";
 import { useBases } from "../reference/use-worn-bases";
 import BuyButton from "../trade/BuyButton.vue";
+import { openTradeDialog } from "../trade/trade-store";
 import { selectedCandidateId } from "../upgrade/upgrade-candidates";
 import { useDiagnosis } from "../upgrade/use-diagnosis";
 import { useWorkshopSteps } from "../upgrade/workshop-steps";
@@ -516,13 +507,12 @@ const hasMoreAlternatives = computed(
 );
 
 /** Quantas vezes a pessoa clicou em buscar; zero não mostra nada. */
-const searches = ref(0);
-const market = ref<HTMLElement | null>(null);
 function searchMarket() {
-  searches.value += 1;
-  nextTick(() =>
-    market.value?.scrollIntoView({ block: "start", behavior: "smooth" }),
-  ).catch(() => undefined);
+  openTradeDialog({
+    kind: "slot",
+    category: category.value!,
+    title: props.piece.slotName,
+  });
 }
 function openBases() {
   showBases(itemClass.value!);
@@ -629,13 +619,6 @@ function openWorkshop() {
   display: flex;
   flex-wrap: wrap;
   gap: var(--ext-space-2);
-}
-.ext-piece-view__market {
-  padding: var(--ext-pad-part);
-}
-.ext-piece-view__market h4 {
-  color: var(--ext-muted);
-  font: normal var(--ext-text-sm) var(--ext-font-body);
 }
 @container (min-width: 44rem) {
   .ext-piece-view__options {

@@ -34,8 +34,13 @@
         <template v-for="{ entry, drop } in group.rows" :key="entry.baseType">
           <li>
             <div
-              class="hl-item hl-item--quiet"
-              :class="{ 'hl-item--plain': !dropIcon(entry.baseType) }"
+              class="hl-item"
+              :class="{
+                'hl-item--plain': !dropIcon(entry.baseType),
+                'hl-item--pick': drop,
+              }"
+              :data-on="styling === entry.baseType || undefined"
+              @click="drop && toggleStyling(entry.baseType)"
             >
               <img
                 v-if="dropIcon(entry.baseType)"
@@ -58,7 +63,7 @@
                   t("loot_filter.curation.unavailable")
                 }}</span>
               </div>
-              <div class="hl-actions">
+              <div class="hl-actions" @click.stop>
                 <button
                   v-if="drop"
                   type="button"

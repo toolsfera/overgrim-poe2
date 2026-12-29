@@ -19,3 +19,5 @@ export const awaitingBuildFile = shallowRef(false);
 /** Sobe quando outra tela pede para ler a build salva de novo; `buildBusy` diz se está lendo. */
 export const buildRefreshTick = shallowRef(0);
 export const buildBusy = shallowRef(false);
+/** Há uma build ou um guia escolhidos e a primeira leitura ainda não acabou: não dá para dizer que falta. */
+export const buildPending = shallowRef(false);

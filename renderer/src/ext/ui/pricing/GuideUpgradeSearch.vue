@@ -1,6 +1,8 @@
 <template>
-  <section class="ext-theme ext-next-upgrade">
-    <h4 class="ext-next-upgrade__title">{{ t("next_upgrade.title") }}</h4>
+  <section class="ext-theme ext-next-upgrade" :data-dialog="auto || undefined">
+    <h4 v-if="!auto" class="ext-next-upgrade__title">
+      {{ t("next_upgrade.title") }}
+    </h4>
 
     <p v-if="!build" class="ext-next-upgrade__muted">
       {{ t("next_upgrade.no_build") }}
@@ -55,8 +57,8 @@
 
       <div class="ext-next-upgrade__actions">
         <ExtButton
-          variant="primary"
-          icon="search"
+          :variant="results ? 'ghost' : 'primary'"
+          :icon="results ? 'refresh' : 'search'"
           :loading="loading"
           :disabled="!league"
           :label="t(results ? 'next_upgrade.again' : 'next_upgrade.search')"
@@ -96,7 +98,12 @@
           <li v-for="row in sorted" :key="row.id">
             <div class="ext-next-upgrade__head">
               <img v-if="row.icon" :src="row.icon" alt="" />
-              <span class="ext-next-upgrade__name">{{ row.name }}</span>
+              <span class="ext-next-upgrade__name"
+                >{{ row.name
+                }}<small v-for="part in row.meta" :key="part">{{
+                  part
+                }}</small></span
+              >
               <ExtBadge
                 :tone="row.useful ? 'good' : 'muted'"
                 :label="t('next_upgrade.useful', { n: row.useful })"
@@ -106,6 +113,19 @@
                 class="ext-next-upgrade__price"
                 :amount="row.amount"
                 :currency="row.currency"
+              />
+              <HideoutTravelButton
+                v-if="travelEnabled && row.hideoutToken"
+                :id="row.id"
+                :token="row.hideoutToken"
+              />
+              <ExtButton
+                v-else-if="row.buyUrl"
+                small
+                :href="row.buyUrl"
+                icon="external"
+                :hint="t('next_upgrade.buy_title')"
+                :label="t('next_upgrade.buy')"
               />
             </div>
             <ul class="ext-next-upgrade__mods">
@@ -123,24 +143,6 @@
                 />
               </li>
             </ul>
-            <p class="ext-next-upgrade__meta">
-              <span v-for="part in row.meta" :key="part">{{ part }}</span>
-              <HideoutTravelButton
-                v-if="travelEnabled && row.hideoutToken"
-                :id="row.id"
-                :token="row.hideoutToken"
-                class="ext-next-upgrade__buy"
-              />
-              <ExtButton
-                v-else-if="row.buyUrl"
-                small
-                :href="row.buyUrl"
-                icon="external"
-                class="ext-next-upgrade__buy"
-                :hint="t('next_upgrade.buy_title')"
-                :label="t('next_upgrade.buy')"
-              />
-            </p>
           </li>
         </ol>
         <ExtButton
@@ -198,7 +200,7 @@ import { travelEnabled } from "./hideout-travel";
 import HideoutNotice from "./HideoutNotice.vue";
 import HideoutTravelButton from "./HideoutTravelButton.vue";
 import PriceTag from "./PriceTag.vue";
-import { usePriorityLabel } from "./priority-label";
+import { plainPriority, usePriorityLabel } from "./priority-label";
 import { useTradeSearch } from "../trade/use-trade-search";
 import { ExtBadge, ExtButton, ExtIcon, ExtSort } from "../components";
 import { useSort } from "../composables/sort";
@@ -230,7 +232,9 @@ const category = computed(() =>
 const guideStats = computed(() =>
   guidePrioritiesFor(props.category, build.value?.slots).flatMap((p) => {
     const id = priorityTradeId(p);
-    return id ? [{ id, rank: p.rank, label: priorityLabel(p) }] : [];
+    return id
+      ? [{ id, rank: p.rank, label: plainPriority(priorityLabel(p)) }]
+      : [];
   }),
 );
 const fromGuide = computed(() => guideStats.value.length > 0);
@@ -490,27 +494,18 @@ function rowOf(result: PricingResult): ResultRow {
   overflow-y: auto;
   list-style: none;
 }
-.ext-next-upgrade__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--ext-space-1) var(--ext-space-3);
-  margin: 0;
-  color: var(--ext-muted);
-  font-size: 0.8125rem;
-}
 .ext-next-upgrade__list > li {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: var(--ext-pad-row);
+  gap: var(--ext-space-2);
+  padding: var(--ext-space-3);
   border-radius: var(--ext-radius);
   background: var(--ext-well);
 }
 .ext-next-upgrade__head {
   display: flex;
   align-items: center;
-  gap: var(--ext-space-2);
+  gap: var(--ext-space-3);
 }
 .ext-next-upgrade__head img {
   width: 1.75rem;
@@ -522,8 +517,15 @@ function rowOf(result: PricingResult): ResultRow {
   min-width: 0;
   color: var(--ext-rarity-rare);
 }
+.ext-next-upgrade__name small {
+  margin-inline-start: var(--ext-space-2);
+  color: var(--ext-muted);
+  font-size: var(--ext-text-xs);
+}
 .ext-next-upgrade__price {
   color: var(--ext-gold);
+  font-size: var(--ext-text-lg);
+  font-weight: 600;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
@@ -543,7 +545,14 @@ function rowOf(result: PricingResult): ResultRow {
 .ext-next-upgrade__mods li[data-dim="true"] {
   opacity: var(--ext-dim);
 }
-.ext-next-upgrade__buy {
-  margin-inline-start: auto;
+/* Na caixa de compra quem rola é ela, e o título já está no alto. */
+.ext-next-upgrade[data-dialog] {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.ext-next-upgrade[data-dialog] .ext-next-upgrade__list {
+  max-height: none;
+  padding: 0;
 }
 </style>

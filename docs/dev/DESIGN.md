@@ -48,6 +48,9 @@ Quem acabou de instalar não tem build, guia nem log. A tela nunca fica vazia ne
 | Build, só um extra | `BuildHint`  | A ficha funciona, mas diria mais com ela                                         |
 | Log do jogo        | `LogOff`     | Diz o que o log traz e liga ali mesmo (`game-log.ts` é o único que liga)         |
 
+Enquanto a primeira leitura não acaba (`buildPending`), aparece o `ExtLoader`: a tela só diz que falta quando sabe que falta. O loader
+anda mesmo com as animações desligadas no Windows, porque parado parece travado.
+
 Pendência de quem está começando é neutra. Vermelho é só para erro.
 
 ## Caixa por cima de tudo
@@ -141,8 +144,10 @@ O `cta` tem a altura do nível 2, com 1rem dos lados e letra de 1rem. A letra da
   (`leveling/WidgetXpTracker.vue`, `build-checker/WidgetGemSteps.vue`). Só mostra, porque o mouse passa
   direto para o jogo. O botão do canto (`hud/HudSwitch.vue`) isola esses widgets para arrumar a tela.
 - **Ícone que clica:** a área é toda a folga em volta dele, nunca só o desenho (`ExtOffer`, `ExtTick`, X das abas).
-- **Janelas abertas** (`dock/DockTabs.vue`): cada aba guarda o lugar dela. "Mais N" abre todas por assunto, na ordem do menu, e fecha ao
-  escolher.
+- **Janelas abertas** (`dock/DockTabs.vue`): cada aba guarda o lugar dela. "Mais N" abre todas por assunto, na ordem do menu,
+  com as fechadas apagadas, e some ao escolher.
+- **Comprar:** sempre na caixa de `trade/TradeDialog.vue` (`openTradeDialog`), nunca no meio da página. O preço vem primeiro na linha.
+- **Ação de um item fica à vista.** Botão que só aparece com o mouse em cima parece que não existe.
 - **Abrir mais:** `ExtFold`, nunca `<details>` direto.
 - **Tudo que abre e fecha tem a flecha:** para baixo fechado, para cima aberto, girando no clique. `ExtButton` e `ExtFold` já
   fazem isso com `aria-expanded`. Em botão próprio: `<ExtIcon name="chevron-down" class="ext-chevron" />` dentro dele.

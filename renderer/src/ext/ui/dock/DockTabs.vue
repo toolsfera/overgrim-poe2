@@ -48,7 +48,7 @@
       <ExtIcon name="chevron-down" class="ext-chevron" />
     </button>
 
-    <!-- Todas as abertas, sempre no mesmo lugar. O título vazio tira daqui a dica de arrastar das abas. -->
+    <!-- Todas as janelas, abertas ou não, sempre no mesmo lugar. O título vazio tira daqui a dica de arrastar das abas. -->
     <section
       v-if="menuOpen"
       class="ext-dtabs__all ext-appear"
@@ -74,18 +74,21 @@
             :key="tab.wmId"
             class="ext-dtabs__row"
             :data-on="tab.wmId === activeDockId || undefined"
+            :data-closed="isClosed(tab) || undefined"
           >
             <button
               type="button"
               class="ext-dtabs__pick"
               :aria-current="tab.wmId === activeDockId || undefined"
-              @click="pick(tab.wmId)"
+              :title="isClosed(tab) ? t('dock.open', [tab.name]) : undefined"
+              @click="pick(tab)"
             >
               <img v-if="tab.image" :src="tab.image" alt="" />
               <ExtIcon v-else-if="tab.icon" :name="tab.icon" />
               <span>{{ tab.name }}</span>
             </button>
             <button
+              v-if="!isClosed(tab)"
               type="button"
               class="ext-dtabs__drop"
               :title="t('dock.close', [tab.name])"
@@ -121,13 +124,17 @@ interface DockTabItem {
 }
 
 /**
- * As abas abertas que cabem, cada uma sempre no seu lugar. "Mais N" abre a lista de todas, por assunto e
- * na ordem do menu.
+ * As abas abertas que cabem, cada uma sempre no seu lugar. "Mais N" abre a lista de todas as janelas, por
+ * assunto e na ordem do menu; as fechadas ficam apagadas e abrem no clique.
  */
-const props = defineProps<{ tabs: ReadonlyArray<DockTabItem> }>();
+const props = defineProps<{
+  tabs: ReadonlyArray<DockTabItem>;
+  /** Todas as janelas do painel, na ordem do menu. */
+  all: ReadonlyArray<DockTabItem>;
+}>();
 const emit = defineEmits<{
   (e: "move", event: MouseEvent): void;
-  (e: "close", wmId: number): void;
+  (e: "close" | "open", wmId: number): void;
 }>();
 const { t } = useExtI18n();
 
@@ -158,10 +165,13 @@ watch(
 const visibleTabs = computed(() =>
   slots.value.flatMap((id) => props.tabs.find((tab) => tab.wmId === id) ?? []),
 );
-const groups = computed(() => groupByCategory(props.tabs, (tab) => tab.type));
+const groups = computed(() => groupByCategory(props.all, (tab) => tab.type));
+const isClosed = ({ wmId }: DockTabItem) =>
+  !props.tabs.some((tab) => tab.wmId === wmId);
 
-function pick(wmId: number) {
-  activeDockId.value = wmId;
+function pick(tab: DockTabItem) {
+  if (isClosed(tab)) emit("open", tab.wmId);
+  activeDockId.value = tab.wmId;
   menuOpen.value = false;
 }
 
@@ -354,6 +364,9 @@ onBeforeUnmount(() => {
 }
 .ext-dtabs__row:hover {
   border-color: var(--ext-bronze);
+}
+.ext-dtabs__row[data-closed]:not(:hover, :focus-within) > .ext-dtabs__pick {
+  opacity: var(--ext-dim);
 }
 .ext-dtabs__row[data-on] {
   border-color: var(--ext-gold);

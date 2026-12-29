@@ -112,7 +112,7 @@
             />
             <ExtSlot
               button
-              class="ext-menu__tool"
+              class="ext-menu__tool ext-menu__tool--search"
               icon="search"
               :active="adding && searchMode"
               :label="t('ext.widget_menu.search_open')"
@@ -568,7 +568,11 @@ export default defineComponent({
   border-color: var(--ext-line);
 }
 .ext-menu--compact {
-  --ext-slot-size: 2.125rem;
+  --ext-slot-size: 2rem;
+}
+/* O "+" abre o mesmo catálogo, com a busca dentro. */
+.ext-menu--compact .ext-menu__tool--search {
+  display: none;
 }
 .ext-menu--compact .ext-menu__bar {
   padding: var(--ext-space-1) var(--ext-space-2);
@@ -577,6 +581,13 @@ export default defineComponent({
 .ext-menu--compact .ext-menu__groups {
   gap: var(--ext-space-1);
   mask-image: linear-gradient(to right, #000 calc(100% - 1.25rem), transparent);
+}
+/* No notebook cabem todos os grupos: menos moldura em volta de cada um. */
+.ext-menu--compact .ext-menu__groups :deep(.ext-well) {
+  padding: 2px;
+}
+.ext-menu--compact .ext-menu__icons {
+  gap: 2px;
 }
 .ext-menu--compact .ext-menu__tools {
   padding-left: var(--ext-space-1);
@@ -611,6 +622,16 @@ export default defineComponent({
 }
 .ext-menu__slot {
   position: relative;
+}
+/* Aberta tem um traço embaixo; fechada fica apagada. Contorno em todas não destacava nenhuma. */
+.ext-menu__slot :deep(.ext-slot--on:not(.ext-slot--danger)) {
+  border-color: var(--ext-line);
+  box-shadow: inset 0 -2px 0 var(--ext-gold);
+}
+.ext-menu__slot
+  :deep(.ext-slot:not(.ext-slot--on, :hover, :focus-visible))
+  img {
+  opacity: 0.6;
 }
 .ext-menu__btn--text {
   width: auto;

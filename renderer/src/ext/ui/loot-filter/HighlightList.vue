@@ -77,8 +77,10 @@
           <template v-for="entry in group.entries" :key="entry.baseType">
             <li>
               <div
-                class="hl-item hl-item--quiet"
+                class="hl-item hl-item--pick"
                 :class="{ 'hl-item--plain': !itemIcon(entry.baseType) }"
+                :data-on="styling === entry.baseType || undefined"
+                @click="toggleStyling(entry.baseType)"
               >
                 <img
                   v-if="itemIcon(entry.baseType)"
@@ -110,7 +112,7 @@
                     {{ t("loot_filter.highlights.outside_build") }}
                   </span>
                 </div>
-                <div class="hl-actions">
+                <div class="hl-actions" @click.stop>
                   <button
                     type="button"
                     class="hl-action"

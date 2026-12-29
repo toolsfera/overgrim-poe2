@@ -126,6 +126,8 @@ export const lootFilterEn = {
     applied_count:
       "One drop added to your list. | {n} drops added to your list.",
     saved: "Highlighted drops",
+    saved_help:
+      "This is how they drop in the game. Click an item to change only its look, or the X to take it off the list.",
     unavailable: "Not in effect: this filter has no rule for it",
     group: {
       currency: "Currency",
@@ -392,6 +394,8 @@ export const lootFilterPt: typeof lootFilterEn = {
     applied_count:
       "Um drop entrou na sua lista. | {n} drops entraram na sua lista.",
     saved: "Drops destacados",
+    saved_help:
+      "É assim que caem no jogo. Clique num item para mudar só o visual dele, ou no X para tirar da lista.",
     unavailable: "Sem efeito: este filtro não tem regra para ele",
     group: {
       currency: "Moedas",

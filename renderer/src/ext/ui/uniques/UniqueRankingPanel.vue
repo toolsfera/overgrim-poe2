@@ -26,7 +26,7 @@
         <div
           class="ext-ur__tier-chips"
           role="group"
-          :aria-label="t('uniques.col.tier')"
+          :aria-label="t('uniques.col_tier')"
         >
           <button
             v-for="tt in tierTabs"

@@ -215,6 +215,7 @@ const soundTitle = computed(() => {
   box-sizing: border-box;
 }
 .ext-lf-label--ground .ext-lf-label__box {
+  padding-inline: 4px;
   font-size: min(var(--label-size), var(--ground-label-max, 16px));
   max-width: 100%;
   box-shadow: 0 1px 4px #000;

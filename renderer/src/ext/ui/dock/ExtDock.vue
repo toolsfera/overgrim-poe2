@@ -29,7 +29,13 @@
       <div class="ext-dock__inner">
         <div class="ext-dock__bar" @mousedown="startMove">
           <WindowAdvisor />
-          <DockTabs :tabs="tabs" @move="startMove" @close="wm.hide" />
+          <DockTabs
+            :tabs="tabs"
+            :all="windows"
+            @move="startMove"
+            @close="wm.hide"
+            @open="wm.show"
+          />
           <button
             v-if="sideCollapsed"
             type="button"
@@ -133,23 +139,23 @@ const { t: tGlobal } = useI18n();
 
 const layout = computed(() => getAddonSettings(AppConfig()).layout);
 
-const tabs = computed(() => {
+/** As janelas do painel, abertas ou não. */
+const windows = computed(() => {
   if (!layout.value.dock) return [];
-  return wm.widgets.value
-    .filter((w) => w.wmWants === "show" && isWidgetDocked(w))
-    .map((w) => {
-      const key = registry.widgets.find(
-        ({ widget }) => widget.type === w.wmType,
-      )?.widget.trNameKey;
-      return {
-        wmId: w.wmId,
-        type: w.wmType,
-        name: key ? tGlobal(key) : w.wmType,
-        icon: WIDGET_TYPE_ICONS[w.wmType],
-        image: widgetImage(w.wmType),
-      };
-    });
+  return wm.widgets.value.filter(isWidgetDocked).map((w) => {
+    const key = registry.widgets.find(({ widget }) => widget.type === w.wmType)
+      ?.widget.trNameKey;
+    return {
+      wmId: w.wmId,
+      type: w.wmType,
+      open: w.wmWants === "show",
+      name: key ? tGlobal(key) : w.wmType,
+      icon: WIDGET_TYPE_ICONS[w.wmType],
+      image: widgetImage(w.wmType),
+    };
+  });
 });
+const tabs = computed(() => windows.value.filter((w) => w.open));
 
 watchAppNotices(
   () => overlayOpenedByHotkey.value,

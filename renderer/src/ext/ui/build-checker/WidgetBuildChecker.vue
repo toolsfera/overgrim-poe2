@@ -32,7 +32,8 @@
           </ExtBanner>
         </template>
 
-        <p v-if="logOn && !liveChar && !analysis" class="ext-bc__live">
+        <ExtLoader v-if="reading" :label="t('build_checker.loading')" />
+        <p v-else-if="logOn && !liveChar && !analysis" class="ext-bc__live">
           {{
             liveError
               ? t(`build_checker.live.errors.${liveError}`)
@@ -45,7 +46,7 @@
 
         <FollowedGuide />
         <BuildStart
-          v-if="!analysis || editing"
+          v-if="(!analysis && !reading) || editing"
           v-model="code"
           :busy="busy"
           :guide-site="guideSite"
@@ -167,7 +168,7 @@
 
         <LogOff gain="checker" @on="refreshLive" />
 
-        <p v-if="slow" class="ext-bc__muted">
+        <p v-if="slow && !reading" class="ext-bc__muted">
           {{ t("build_checker.loading") }}
         </p>
         <p v-for="(e, i) in errors" :key="i" class="ext-bc__error">{{ e }}</p>
@@ -309,6 +310,7 @@ import { buildLinkUrl, type BuildCheckerWidget } from "./widget";
 import {
   awaitingBuildFile,
   buildBusy,
+  buildPending,
   buildRefreshTick,
   selectedBuild,
   selectedBuildKey,
@@ -329,6 +331,7 @@ import {
   ExtFrame,
   ExtHotkeyLink,
   ExtInput,
+  ExtLoader,
   ExtNote,
   ExtSelect,
   ExtWell,
@@ -360,6 +363,7 @@ export default defineComponent({
     ExtFrame,
     ExtHotkeyLink,
     ExtInput,
+    ExtLoader,
     ExtNote,
     ExtSelect,
     ExtWell,
@@ -386,6 +390,22 @@ export default defineComponent({
       props.config.planFile = null;
       props.config.wmFlags = ["invisible-on-blur"];
       wm.show(props.config.wmId);
+    }
+
+    /** Na abertura, antes de saber se há build: nem a tela de quem começa, nem a de quem já tem. */
+    const reading = ref(
+      Boolean(
+        props.config.pobFile || props.config.planFile || props.config.pobLink,
+      ),
+    );
+    let restoring = Boolean(props.config.pobLink);
+    watch(reading, (value) => (buildPending.value = value), {
+      immediate: true,
+      flush: "sync",
+    });
+    onBeforeUnmount(() => (buildPending.value = false));
+    function doneReading() {
+      if (!restoring) reading.value = false;
     }
 
     const pobFiles = ref<BuildFileEntry[]>([]);
@@ -629,6 +649,7 @@ export default defineComponent({
         // Sem falha aqui, fica na tela a da lista de arquivos.
         if (failures.length) errors.value = failures;
         busy.value = false;
+        doneReading();
         return;
       }
 
@@ -661,12 +682,14 @@ export default defineComponent({
       }
       errors.value = failures;
       busy.value = false;
+      doneReading();
     }
 
     /** Para chamadas sem await (eventos, watch): uma falha inesperada vira mensagem. */
     function inBackground(task: Promise<void>) {
       task.catch((e: unknown) => {
         busy.value = false;
+        reading.value = false;
         errors.value = [String(e)];
       });
     }
@@ -794,7 +817,11 @@ export default defineComponent({
     /** O link colado volta sozinho ao abrir o app, já com a versão mais nova da build. */
     async function restoreLink() {
       const link = props.config.pobLink;
-      if (link && !pastedXml.value && (await loadLink(link))) await analyze();
+      if (!link || pastedXml.value) return;
+      const loaded = await loadLink(link);
+      restoring = false;
+      if (loaded) await analyze();
+      else if (!busy.value) doneReading();
     }
     inBackground(restoreLink());
 
@@ -864,13 +891,12 @@ export default defineComponent({
           inBackground(refreshLists());
           inBackground(refreshPobStatus());
         }
-        if (vis || watchOn) {
-          startPolling();
-        } else {
-          stopPolling();
-          const { pobFile, planFile } = props.config;
-          if (!analysis.value && (pobFile || planFile)) inBackground(analyze());
-        }
+        if (vis || watchOn) startPolling();
+        else stopPolling();
+        // Fora de vista, a build ainda serve às outras janelas: lê uma vez.
+        const { pobFile, planFile } = props.config;
+        if (!vis && !analysis.value && !busy.value && (pobFile || planFile))
+          inBackground(analyze());
       },
       { immediate: true },
     );
@@ -918,6 +944,7 @@ export default defineComponent({
       guideSite,
       codeError,
       busy,
+      reading,
       slow,
       code,
       choose,

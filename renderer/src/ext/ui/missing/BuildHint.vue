@@ -1,6 +1,6 @@
 <template>
   <div
-    v-if="!selectedBuild && !selectedPlan && openWidget"
+    v-if="!buildPending && !selectedBuild && !selectedPlan && openWidget"
     class="ext-part ext-bhint"
     data-tone="soft"
   >
@@ -19,7 +19,11 @@ export default { name: "ExtBuildHint" };
 </script>
 
 <script setup lang="ts">
-import { selectedBuild, selectedPlan } from "../build-checker/selected-build";
+import {
+  buildPending,
+  selectedBuild,
+  selectedPlan,
+} from "../build-checker/selected-build";
 import { ExtButton } from "../components";
 import { useOpenWidget } from "../composables/use-open-widget";
 import { useExtI18n } from "../i18n";
