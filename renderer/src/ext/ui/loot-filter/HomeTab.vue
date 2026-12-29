@@ -1,73 +1,73 @@
 <template>
   <div class="lf-home">
-    <div class="lf-home__cols">
-      <section
-        v-if="saveState.kind === 'error'"
-        class="ext-part lf-blocked"
-        data-tone="care"
-        role="alert"
+    <section
+      v-if="saveState.kind === 'error'"
+      class="ext-part lf-blocked"
+      data-tone="care"
+      role="alert"
+    >
+      <p>
+        <ExtIcon name="warning" /><span>{{
+          t("loot_filter.save_error", [saveState.code])
+        }}</span>
+      </p>
+    </section>
+    <section
+      v-if="blocked"
+      class="ext-part lf-blocked"
+      data-tone="care"
+      role="alert"
+    >
+      <p class="lf-warn">
+        <ExtIcon name="armour" class="lf-icon" />{{
+          t("loot_filter.blocked_title")
+        }}
+      </p>
+      <p>{{ t("loot_filter.blocked_manual", [name]) }}</p>
+      <button
+        type="button"
+        class="lf-folder"
+        :title="t('loot_filter.open_folder')"
+        @click="openFolder"
       >
-        <p>
-          <ExtIcon name="warning" /><span>{{
-            t("loot_filter.save_error", [saveState.code])
-          }}</span>
-        </p>
-      </section>
-      <section
-        v-if="blocked"
-        class="ext-part lf-blocked"
-        data-tone="care"
-        role="alert"
-      >
-        <p class="lf-warn">
-          <ExtIcon name="armour" class="lf-icon" />{{
-            t("loot_filter.blocked_title")
-          }}
-        </p>
-        <p>{{ t("loot_filter.blocked_manual", [name]) }}</p>
-        <button
-          type="button"
-          class="lf-folder"
-          :title="t('loot_filter.open_folder')"
-          @click="openFolder"
+        <ExtIcon name="folder" class="lf-icon" /><span>{{
+          blocked.folder
+        }}</span>
+      </button>
+      <p v-if="folderError" class="lf-warn">{{ folderError }}</p>
+      <div class="lf-paste-head">
+        <span class="lf-muted"
+          ><ExtIcon name="note" class="lf-icon" />{{
+            t("loot_filter.paste_file", [name, lineCount])
+          }}</span
         >
-          <ExtIcon name="folder" class="lf-icon" /><span>{{
-            blocked.folder
-          }}</span>
-        </button>
-        <p v-if="folderError" class="lf-warn">{{ folderError }}</p>
-        <div class="lf-paste-head">
-          <span class="lf-muted"
-            ><ExtIcon name="note" class="lf-icon" />{{
-              t("loot_filter.paste_file", [name, lineCount])
-            }}</span
-          >
-          <ExtButton @click="copy"
-            ><ExtIcon name="copy" class="lf-icon" />{{
-              t("loot_filter.copy_all")
-            }}</ExtButton
-          >
-        </div>
-        <textarea
-          class="lf-paste"
-          readonly
-          rows="8"
-          spellcheck="false"
-          :value="generatedText"
-          :aria-label="t('loot_filter.paste_file', [name, lineCount])"
-          @focus="($event.target as HTMLTextAreaElement).select()"
-        />
-        <ExtFold class="lf-allow" :label="t('loot_filter.blocked_allow')">
-          <ol>
-            <li>{{ t("loot_filter.blocked_step1") }}</li>
-            <li>{{ t("loot_filter.blocked_step2") }}</li>
-            <li>
-              {{ t("loot_filter.blocked_step3") }}
-              <code class="lf-path">{{ blocked.appPath }}</code>
-            </li>
-          </ol>
-        </ExtFold>
-      </section>
+        <ExtButton @click="copy"
+          ><ExtIcon name="copy" class="lf-icon" />{{
+            t("loot_filter.copy_all")
+          }}</ExtButton
+        >
+      </div>
+      <textarea
+        class="lf-paste"
+        readonly
+        rows="8"
+        spellcheck="false"
+        :value="generatedText"
+        :aria-label="t('loot_filter.paste_file', [name, lineCount])"
+        @focus="($event.target as HTMLTextAreaElement).select()"
+      />
+      <ExtFold class="lf-allow" :label="t('loot_filter.blocked_allow')">
+        <ol>
+          <li>{{ t("loot_filter.blocked_step1") }}</li>
+          <li>{{ t("loot_filter.blocked_step2") }}</li>
+          <li>
+            {{ t("loot_filter.blocked_step3") }}
+            <code class="lf-path">{{ blocked.appPath }}</code>
+          </li>
+        </ol>
+      </ExtFold>
+    </section>
+    <div class="lf-home__cols">
       <ExtBand
         :title="t('loot_filter.strictness')"
         :note="t('loot_filter.strictness_note')"
@@ -324,6 +324,9 @@ onBeforeUnmount(() => clearTimeout(timer));
 
 <style scoped>
 .lf-home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ext-space-3);
   container-type: inline-size;
 }
 .lf-home__cols,
@@ -341,10 +344,9 @@ onBeforeUnmount(() => clearTimeout(timer));
 @container (min-width: 64rem) {
   .lf-home__cols {
     grid-template-columns: minmax(0, 1fr) minmax(22rem, 28%);
+    /* A sobra de altura da prévia fica toda na última linha: abrir a comparação não empurra nada. */
+    grid-template-rows: auto 1fr;
     align-items: start;
-  }
-  .lf-blocked {
-    grid-column: 1 / -1;
   }
   .lf-home__preview {
     position: sticky;
