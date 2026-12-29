@@ -82,7 +82,7 @@ const swapText = ({ take, put }: DoneSwap) =>
 }
 .ext-bc__worn li {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--ext-space-2);
 }
