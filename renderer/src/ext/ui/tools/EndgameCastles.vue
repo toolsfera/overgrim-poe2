@@ -251,7 +251,7 @@
 <script setup lang="ts">
 import type { IconName } from "../icons/icons";
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { AppConfig } from "@/web/Config";
+import { AppConfig } from "../../adapters/ee2/config";
 import { loadCastles } from "../../adapters/host/public-market";
 import { factionCounts } from "../../core/tools/castle-map";
 import type { Castle, CastleSnapshot } from "../../core/tools/public-market";

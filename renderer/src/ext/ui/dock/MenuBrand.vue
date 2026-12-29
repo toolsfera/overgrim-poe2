@@ -99,7 +99,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { APP_CHANGES_URL, APP_NAME } from "@ipc/ext/brand";
-import { Host } from "@/web/background/IPC";
+import { Host } from "../../adapters/ee2/ipc";
 import { skinEmblemUrl } from "../../core/skins/skins";
 import {
   currentNotice,

@@ -8,8 +8,8 @@
 
 <script lang="ts">
 import { defineComponent, inject, type PropType } from "vue";
-import Widget from "@/web/overlay/Widget.vue";
-import type { WidgetManager, WidgetSpec } from "@/web/overlay/interfaces";
+import Widget from "../../adapters/ee2/WidgetFrame";
+import type { WidgetManager, WidgetSpec } from "../../adapters/ee2/overlay";
 import ExtFrame from "../components/ExtFrame.vue";
 import { extKey } from "../i18n";
 import { BAND_FLAG } from "../layout/window-magnet";

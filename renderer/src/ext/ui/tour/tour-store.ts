@@ -1,5 +1,5 @@
 import { ref } from "vue";
-import { AppConfig, saveConfig } from "@/web/Config";
+import { AppConfig, saveConfig } from "../../adapters/ee2/config";
 import {
   getAddonSettings,
   setAddonSettings,

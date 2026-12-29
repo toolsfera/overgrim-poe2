@@ -1,4 +1,4 @@
-import type { Anchor, Widget } from "@/web/overlay/widgets";
+import type { Anchor, Widget } from "../../adapters/ee2/overlay";
 
 /** Config salva do widget do build checker (o EE2 guarda os widgets na config dele). */
 export interface BuildCheckerWidget extends Widget {

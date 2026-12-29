@@ -96,10 +96,9 @@ import {
   watch,
 } from "vue";
 import { useI18n } from "vue-i18n";
-import { AppConfig } from "@/web/Config";
-import type { WidgetManager } from "@/web/overlay/interfaces";
-import type { WidgetMenu } from "@/web/overlay/widgets";
-import { registry } from "@/web/overlay/widget-registry";
+import { AppConfig } from "../../adapters/ee2/config";
+import type { WidgetManager, WidgetMenu } from "../../adapters/ee2/overlay";
+import { registry } from "../../adapters/ee2/widget-registry";
 import { DOCK_WIDTH_LIMITS } from "../../core/settings/addon-settings";
 import {
   edgePadding,

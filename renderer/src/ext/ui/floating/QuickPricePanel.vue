@@ -103,7 +103,7 @@ export default { name: "ExtQuickPricePanel" };
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import type { BaseType } from "@/assets/data";
-import { usePoeninja } from "@/web/background/Prices";
+import { usePoeninja } from "../../adapters/ee2/prices";
 import type { BuyKind } from "../../core/trade/buy-query";
 import { localBaseName } from "../../adapters/ee2-data/known-uniques";
 import { ExtButton, ExtEmptyState, ExtInput, ExtSlot } from "../components";

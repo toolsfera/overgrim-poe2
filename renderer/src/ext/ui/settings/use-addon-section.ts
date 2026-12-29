@@ -1,5 +1,5 @@
 import { computed, reactive, watch } from "vue";
-import type { Config } from "@/web/Config";
+import type { Config } from "../../adapters/ee2/config";
 import {
   getAddonSettings,
   setAddonSettings,

@@ -8,7 +8,7 @@ import {
   watch,
   type Ref,
 } from "vue";
-import type { WidgetManager, WidgetMenu } from "@/web/overlay/interfaces";
+import type { WidgetManager, WidgetMenu } from "../../adapters/ee2/overlay";
 import { edgePadding } from "../../adapters/ee2-config/addon-settings";
 import { MENU_SELECTOR, stripBesideMenu, type Strip } from "./beside-menu";
 

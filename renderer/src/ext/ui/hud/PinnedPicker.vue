@@ -32,7 +32,7 @@
 
 <script setup lang="ts">
 import { computed, inject, nextTick } from "vue";
-import type { Widget, WidgetManager } from "@/web/overlay/interfaces";
+import type { Widget, WidgetManager } from "../../adapters/ee2/overlay";
 import { ExtBanner, ExtSlot, ExtSwitch } from "../components";
 import { WIDGET_TYPE_ICONS, widgetImage } from "../dock/widget-icons";
 import { useExtI18n } from "../i18n";

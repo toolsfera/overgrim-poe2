@@ -1,5 +1,5 @@
 import { defineComponent, onUnmounted } from "vue";
-import { MainProcess } from "@/web/background/IPC";
+import { MainProcess } from "../../adapters/ee2/ipc";
 import { BUILD_SEARCH_TARGET } from "../../adapters/host/build-search-hotkey";
 import { CRAFT_LOG_TARGET } from "../../adapters/host/craft-log-hotkey";
 import { HIDE_WIDGETS_TARGET } from "../../adapters/host/hide-widgets-hotkey";

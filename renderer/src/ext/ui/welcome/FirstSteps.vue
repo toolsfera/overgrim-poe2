@@ -48,7 +48,7 @@ export default { name: "ExtFirstSteps" };
 
 <script setup lang="ts">
 import { computed, inject, onBeforeUnmount, ref, watch } from "vue";
-import type { WidgetManager } from "@/web/overlay/interfaces";
+import type { WidgetManager } from "../../adapters/ee2/overlay";
 import {
   boxesOverlap,
   type FirstStep,

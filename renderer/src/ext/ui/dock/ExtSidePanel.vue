@@ -128,13 +128,13 @@ import {
   watch,
 } from "vue";
 import { useI18n } from "vue-i18n";
-import { AppConfig } from "@/web/Config";
+import { AppConfig } from "../../adapters/ee2/config";
 import type {
   Widget,
   WidgetManager,
   WidgetMenu,
-} from "@/web/overlay/interfaces";
-import { registry } from "@/web/overlay/widget-registry";
+} from "../../adapters/ee2/overlay";
+import { registry } from "../../adapters/ee2/widget-registry";
 import {
   edgePadding,
   getAddonSettings,

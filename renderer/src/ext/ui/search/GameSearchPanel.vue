@@ -192,8 +192,8 @@
 <script lang="ts">
 import { computed, defineComponent, reactive, ref, watch } from "vue";
 import { cleanEffect } from "../../adapters/ee2-data/clean-text";
-import { AppConfig } from "@/web/Config";
-import type { ItemCheckWidget } from "@/web/item-check/widget";
+import { AppConfig } from "../../adapters/ee2/config";
+import type { ItemCheckWidget } from "../../adapters/ee2/overlay";
 import {
   buildSearch,
   propertyFragment,

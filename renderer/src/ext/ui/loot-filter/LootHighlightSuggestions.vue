@@ -137,7 +137,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from "vue";
-import { getSavedConfig } from "@/web/Config";
+import { getSavedConfig } from "../../adapters/ee2/config";
 import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
 import { itemIcon } from "../../adapters/ee2-data/crafting-text";
 import {

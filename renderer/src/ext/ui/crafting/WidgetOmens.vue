@@ -8,10 +8,14 @@
 
 <script lang="ts">
 import { defineComponent, inject, type PropType } from "vue";
-import Widget from "@/web/overlay/Widget.vue";
+import Widget from "../../adapters/ee2/WidgetFrame";
 import ExtFrame from "../components/ExtFrame.vue";
-import type { WidgetManager, WidgetSpec } from "@/web/overlay/interfaces";
-import type { Anchor, Widget as WidgetConfig } from "@/web/overlay/widgets";
+import type {
+  WidgetManager,
+  WidgetSpec,
+  Anchor,
+  Widget as WidgetConfig,
+} from "../../adapters/ee2/overlay";
 import { extKey } from "../i18n";
 import OmensPanel from "./OmensPanel.vue";
 

@@ -1,5 +1,5 @@
 import { computed, shallowRef, toRaw } from "vue";
-import type { Config } from "@/web/Config";
+import type { Config } from "../../../adapters/ee2/config";
 import {
   getAddonSettings,
   setAddonSettings,
@@ -8,7 +8,7 @@ import {
   getWaystoneSettings,
   setWaystoneSettings,
 } from "../../../adapters/ee2-config/waystone-settings";
-import type { MapCheckConfig } from "@/web/map-check/common";
+import type { MapCheckConfig } from "../../../adapters/ee2/map-check";
 import { defineExtStore } from "../../stores/define-ext-store";
 
 /**

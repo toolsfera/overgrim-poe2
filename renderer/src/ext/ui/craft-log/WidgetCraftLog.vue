@@ -11,7 +11,7 @@
 </template>
 
 <script lang="ts">
-import type { WidgetSpec } from "@/web/overlay/interfaces";
+import type { WidgetSpec } from "../../adapters/ee2/overlay";
 import { craftLogWindow } from "../../adapters/ee2-config/craft-log-window";
 import { CRAFT_LOG_TARGET } from "../../adapters/host/craft-log-hotkey";
 import { extKey } from "../i18n";
@@ -28,10 +28,12 @@ export default {
 
 <script setup lang="ts">
 import { computed, inject, onUnmounted, ref } from "vue";
-import { MainProcess } from "@/web/background/IPC";
-import Widget from "@/web/overlay/Widget.vue";
-import type { WidgetManager } from "@/web/overlay/interfaces";
-import type { Widget as WidgetConfig } from "@/web/overlay/widgets";
+import { MainProcess } from "../../adapters/ee2/ipc";
+import Widget from "../../adapters/ee2/WidgetFrame";
+import type {
+  WidgetManager,
+  Widget as WidgetConfig,
+} from "../../adapters/ee2/overlay";
 import ExtFrame from "../components/ExtFrame.vue";
 import { useExtI18n } from "../i18n";
 import { showToast } from "../toast/toast-store";

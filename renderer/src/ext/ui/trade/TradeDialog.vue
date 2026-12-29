@@ -72,7 +72,11 @@ export default { name: "ExtTradeDialog" };
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
-import { AppConfig, pushHostConfig, saveConfig } from "@/web/Config";
+import {
+  AppConfig,
+  pushHostConfig,
+  saveConfig,
+} from "../../adapters/ee2/config";
 import {
   getAddonSettings,
   setAddonSettings,

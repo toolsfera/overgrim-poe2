@@ -187,7 +187,7 @@
 
 <script lang="ts">
 import { computed, defineComponent, ref } from "vue";
-import { useClientLog } from "@/web/client-log/client-log";
+import { useClientLog } from "../../adapters/ee2/client-log";
 import { rewardKey, type CampaignData } from "../../core/reference/areas";
 import { loadSights } from "../area/sights-store";
 import { campaignStatus } from "../../core/reference/campaign-progress";

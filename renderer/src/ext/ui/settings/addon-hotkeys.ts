@@ -1,4 +1,4 @@
-import type { Config } from "@/web/Config";
+import type { Config } from "../../adapters/ee2/config";
 import type { AddonSettings } from "../../core/settings/addon-settings";
 import {
   getAddonSettings,

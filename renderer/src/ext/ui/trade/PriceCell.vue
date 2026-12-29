@@ -14,7 +14,7 @@ export default { name: "ExtPriceCell" };
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { usePoeninja } from "@/web/background/Prices";
+import { usePoeninja } from "../../adapters/ee2/prices";
 import type { BuyKind } from "../../core/trade/buy-query";
 import { priceByName } from "../../adapters/ee2-data/known-uniques";
 import { useExtI18n } from "../i18n";

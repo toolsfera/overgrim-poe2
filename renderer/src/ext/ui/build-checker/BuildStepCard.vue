@@ -412,8 +412,8 @@ import {
   watch,
   watchEffect,
 } from "vue";
-import { AppConfig } from "@/web/Config";
-import type { WidgetManager } from "@/web/overlay/interfaces";
+import { AppConfig } from "../../adapters/ee2/config";
+import type { WidgetManager } from "../../adapters/ee2/overlay";
 import {
   edgePadding,
   getAddonSettings,

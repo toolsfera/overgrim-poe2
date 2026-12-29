@@ -1,6 +1,6 @@
 import { shallowReactive } from "vue";
 import type { ParsedItem } from "@/parser";
-import { usePoeninja } from "@/web/background/Prices";
+import { usePoeninja } from "../../adapters/ee2/prices";
 import { listingDivines } from "../../adapters/ee2-data/listing-value";
 import type { ValueLevel } from "../../core/crafting/base-value";
 

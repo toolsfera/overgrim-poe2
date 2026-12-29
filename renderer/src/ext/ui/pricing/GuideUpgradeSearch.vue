@@ -176,7 +176,7 @@ import type { ItemCategory } from "@/parser";
 import {
   CATEGORY_TO_TRADE_ID,
   type PricingResult,
-} from "@/web/price-check/trade/pathofexile-trade";
+} from "../../adapters/ee2/trade";
 import { priorityTradeId } from "../../adapters/ee2-data/trade-stat-id";
 import {
   skillBaseFor,

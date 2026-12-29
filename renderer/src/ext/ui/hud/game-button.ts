@@ -7,7 +7,7 @@ import {
   watch,
   type Ref,
 } from "vue";
-import { Host } from "@/web/background/IPC";
+import { Host } from "../../adapters/ee2/ipc";
 import { hudButtonWindow } from "@ipc/ext/hud-button";
 import { createGameTooltip } from "../tooltip";
 

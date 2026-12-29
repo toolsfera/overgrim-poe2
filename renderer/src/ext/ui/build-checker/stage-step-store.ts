@@ -1,5 +1,5 @@
 import { computed, ref, shallowRef, watch } from "vue";
-import { AppConfig } from "@/web/Config";
+import { AppConfig } from "../../adapters/ee2/config";
 import { fetchCurrentCharacter } from "../../adapters/host/build-files-client";
 import { loadPassiveTree } from "../../adapters/ext-data/load-crafting-data";
 import { useToolStorage } from "../../adapters/host/tool-storage";

@@ -115,7 +115,7 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { usePoeninja } from "@/web/background/Prices";
+import { usePoeninja } from "../../adapters/ee2/prices";
 import { itemIcon, uniqueIcon } from "../../adapters/ee2-data/crafting-text";
 import { gemIcon } from "../../adapters/ee2-data/gem-text";
 import { uniqueCatalog } from "../../adapters/ee2-data/known-uniques";

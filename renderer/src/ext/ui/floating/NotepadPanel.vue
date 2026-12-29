@@ -47,7 +47,7 @@ export default { name: "ExtNotepadPanel" };
 
 <script setup lang="ts">
 import { computed } from "vue";
-import type { NotepadWidget } from "@/web/overlay/interfaces";
+import type { NotepadWidget } from "../../adapters/ee2/overlay";
 import { ExtButton, ExtInput } from "../components";
 import { isDefaultTitle } from "../dock/widget-icons";
 import { useExtI18n } from "../i18n";

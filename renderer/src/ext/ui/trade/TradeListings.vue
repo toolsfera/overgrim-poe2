@@ -189,7 +189,7 @@ export default { name: "ExtTradeListings" };
 <script setup lang="ts">
 import { computed, onMounted } from "vue";
 import { ITEM_BY_REF } from "@/assets/data";
-import type { PricingResult } from "@/web/price-check/trade/pathofexile-trade";
+import type { PricingResult } from "../../adapters/ee2/trade";
 import { ExtButton, ExtLoader, ExtNote, ExtSortHeader } from "../components";
 import { listingDivines } from "../../adapters/ee2-data/listing-value";
 import { priceByName } from "../../adapters/ee2-data/known-uniques";

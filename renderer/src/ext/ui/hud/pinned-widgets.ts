@@ -1,4 +1,4 @@
-import type { Widget, WidgetManager } from "@/web/overlay/interfaces";
+import type { Widget, WidgetManager } from "../../adapters/ee2/overlay";
 import { isOffGame, OFF_GAME_FLAG } from "./hud-mode";
 
 /** Só servem na tela durante o jogo: abertos, já estão fixos. */

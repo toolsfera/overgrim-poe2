@@ -44,9 +44,9 @@ export default { name: "ext.settings.waystone.title" };
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import type { Config } from "@/web/Config";
-import type { ItemCheckWidget } from "@/web/item-check/widget";
-import { findWidget } from "@/web/settings/utils";
+import type { Config } from "../../adapters/ee2/config";
+import type { ItemCheckWidget } from "../../adapters/ee2/overlay";
+import { findWidget } from "../../adapters/ee2/settings";
 import {
   selectActivePresets,
   type WaystoneSettings,

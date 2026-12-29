@@ -93,7 +93,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
 import { toolStorageReady } from "../../adapters/host/tool-storage";
-import { getSavedConfig } from "@/web/Config";
+import { getSavedConfig } from "../../adapters/ee2/config";
 import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
 import { runAi } from "../../adapters/host/ai-client";
 import {

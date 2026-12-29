@@ -1,5 +1,5 @@
 import { computed, inject } from "vue";
-import type { WidgetManager } from "@/web/overlay/interfaces";
+import type { WidgetManager } from "../../adapters/ee2/overlay";
 import { isOffGame, OFF_GAME_FLAG } from "../hud/hud-mode";
 import { useExtI18n } from "../i18n";
 import { showToast } from "../toast/toast-store";

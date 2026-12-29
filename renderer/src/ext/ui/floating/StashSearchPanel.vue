@@ -121,8 +121,8 @@ export default { name: "ExtStashSearchPanel" };
 <script setup lang="ts">
 import { offerUndo } from "../toast/toast-store";
 import { computed, reactive, ref } from "vue";
-import { pushHostConfig, saveConfig } from "@/web/Config";
-import type { StashSearchWidget } from "@/web/stash-search/widget";
+import { pushHostConfig, saveConfig } from "../../adapters/ee2/config";
+import type { StashSearchWidget } from "../../adapters/ee2/overlay";
 import {
   ExtButton,
   ExtEmptyState,

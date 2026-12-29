@@ -344,7 +344,7 @@
 
 <script lang="ts">
 import type { IconName } from "../icons/icons";
-import type { WidgetSpec } from "@/web/overlay/interfaces";
+import type { WidgetSpec } from "../../adapters/ee2/overlay";
 import { extKey } from "../i18n";
 
 export default {
@@ -362,8 +362,8 @@ import type {
   Anchor,
   Widget as WidgetConfig,
   WidgetManager,
-} from "@/web/overlay/interfaces";
-import Widget from "@/web/overlay/Widget.vue";
+} from "../../adapters/ee2/overlay";
+import Widget from "../../adapters/ee2/WidgetFrame";
 import {
   sessionTotals,
   type MapVisit,

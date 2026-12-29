@@ -1,7 +1,7 @@
 import { computed, ref, toRaw, watch, type Ref } from "vue";
 import type { ParsedItem } from "@/parser";
 import type { ParsedModifier } from "@/parser/advanced-mod-desc";
-import { AppConfig } from "@/web/Config";
+import { AppConfig } from "../../adapters/ee2/config";
 import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
 import {
   canShowModTiers,

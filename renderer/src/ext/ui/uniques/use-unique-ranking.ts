@@ -1,5 +1,5 @@
 import { shallowRef } from "vue";
-import { useLeagues } from "@/web/background/Leagues";
+import { useLeagues } from "../../adapters/ee2/leagues";
 import {
   rankUniques,
   type MarketSnapshot,

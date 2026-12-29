@@ -55,8 +55,8 @@ const PAY = [
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { usePoeninja } from "@/web/background/Prices";
-import { poeWebApi } from "@/web/Config";
+import { usePoeninja } from "../../adapters/ee2/prices";
+import { poeWebApi } from "../../adapters/ee2/config";
 import { ExtButton, ExtField, ExtInput } from "../components";
 import { useOpenWidget } from "../composables/use-open-widget";
 import { useExtI18n } from "../i18n";

@@ -1,5 +1,5 @@
 import { computed, shallowRef } from "vue";
-import { Host } from "@/web/background/IPC";
+import { Host } from "../../adapters/ee2/ipc";
 import { scaleFor } from "../../core/layout/screen-scale";
 
 const height = shallowRef(typeof window === "undefined" ? 0 : innerHeight);

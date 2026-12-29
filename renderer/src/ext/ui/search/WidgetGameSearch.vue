@@ -8,9 +8,9 @@
 
 <script lang="ts">
 import { defineComponent, inject, type PropType } from "vue";
-import Widget from "@/web/overlay/Widget.vue";
+import Widget from "../../adapters/ee2/WidgetFrame";
 import ExtFrame from "../components/ExtFrame.vue";
-import type { WidgetManager, WidgetSpec } from "@/web/overlay/interfaces";
+import type { WidgetManager, WidgetSpec } from "../../adapters/ee2/overlay";
 import { extKey } from "../i18n";
 import GameSearchPanel from "./GameSearchPanel.vue";
 import type { GameSearchWidget } from "./widget";

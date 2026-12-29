@@ -13,7 +13,7 @@
 
 <script setup lang="ts">
 import { inject } from "vue";
-import type { WidgetManager } from "@/web/overlay/interfaces";
+import type { WidgetManager } from "../../adapters/ee2/overlay";
 import { useExtI18n } from "../i18n";
 import ExtButton from "./ExtButton.vue";
 

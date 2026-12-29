@@ -1,10 +1,10 @@
 import { computed, ref, shallowRef, watch, type Ref } from "vue";
-import { AppConfig, poeWebApi } from "@/web/Config";
+import { AppConfig, poeWebApi } from "../../adapters/ee2/config";
 import {
   requestResults,
   requestTradeResultList,
   type PricingResult,
-} from "@/web/price-check/trade/pathofexile-trade";
+} from "../../adapters/ee2/trade";
 import { useExtI18n } from "../i18n";
 import { loginRevision, tradeSignedIn } from "../pricing/hideout-travel";
 

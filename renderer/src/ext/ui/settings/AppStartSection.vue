@@ -29,7 +29,7 @@ export default { name: "ExtAppStartSection" };
 </script>
 
 <script setup lang="ts">
-import type { Config } from "@/web/Config";
+import type { Config } from "../../adapters/ee2/config";
 import { ExtSection, ExtSwitch } from "../components";
 import { useExtI18n } from "../i18n";
 import { useAddonFlag } from "./use-addon-section";

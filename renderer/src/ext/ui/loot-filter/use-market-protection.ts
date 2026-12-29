@@ -1,6 +1,6 @@
 import { computed, ref, watch } from "vue";
-import { AppConfig } from "@/web/Config";
-import { usePoeninja } from "@/web/background/Prices";
+import { AppConfig } from "../../adapters/ee2/config";
+import { usePoeninja } from "../../adapters/ee2/prices";
 import { pricedItems } from "../../adapters/ee2-data/priced-items";
 import { toolStorageReady } from "../../adapters/host/tool-storage";
 import {

@@ -12,7 +12,7 @@ export default { name: "ExtPriceTag" };
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { usePoeninja } from "@/web/background/Prices";
+import { usePoeninja } from "../../adapters/ee2/prices";
 import { TRADE_TAG_TO_REF } from "@/assets/data";
 import { displayPrice } from "../../core/uniques/ranking";
 import { itemIcon, localItemName } from "../../adapters/ee2-data/crafting-text";

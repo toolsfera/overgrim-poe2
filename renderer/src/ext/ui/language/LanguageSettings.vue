@@ -57,7 +57,7 @@ export default { name: "ExtLanguageSettings" };
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
-import { AppConfig, type Config } from "@/web/Config";
+import { AppConfig, type Config } from "../../adapters/ee2/config";
 import {
   GAME_LANGUAGES,
   type EnglishNames,

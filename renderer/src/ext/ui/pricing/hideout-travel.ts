@@ -1,7 +1,7 @@
 import { computed, ref } from "vue";
-import { AppConfig } from "@/web/Config";
-import { Host } from "@/web/background/IPC";
-import { forgetTradeResults } from "@/web/price-check/trade/pathofexile-trade";
+import { AppConfig } from "../../adapters/ee2/config";
+import { Host } from "../../adapters/ee2/ipc";
+import { forgetTradeResults } from "../../adapters/ee2/trade";
 import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
 import {
   openTradeLogin,

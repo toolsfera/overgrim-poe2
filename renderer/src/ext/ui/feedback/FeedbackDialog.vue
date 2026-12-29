@@ -164,8 +164,8 @@
 
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref, watch } from "vue";
-import { Host } from "@/web/background/IPC";
-import { AppConfig } from "@/web/Config";
+import { Host } from "../../adapters/ee2/ipc";
+import { AppConfig } from "../../adapters/ee2/config";
 import { APP_ISSUES_URL } from "@ipc/ext/brand";
 import {
   FEEDBACK_LIMITS,

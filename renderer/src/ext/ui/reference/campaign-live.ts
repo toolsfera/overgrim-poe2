@@ -1,7 +1,7 @@
 import { reactive } from "vue";
 import type { ClientLogEvent } from "@ipc/types";
 import { levelUpOf } from "@ipc/ext/current-character";
-import { parseClientLogText } from "@/web/client-log/client-log-parser";
+import { parseClientLogText } from "../../adapters/ee2/client-log-parser";
 import {
   findArea,
   restingPlace,

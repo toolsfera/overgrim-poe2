@@ -130,7 +130,7 @@ export default { name: "ext.settings.ai.name" };
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from "vue";
 import isDeepEqual from "fast-deep-equal";
-import { getSavedConfig, type Config } from "@/web/Config";
+import { getSavedConfig, type Config } from "../../adapters/ee2/config";
 import {
   AI_MODEL_PRESETS,
   AI_PROVIDERS,

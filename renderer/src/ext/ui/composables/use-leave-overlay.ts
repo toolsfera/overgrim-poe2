@@ -1,5 +1,5 @@
 import { inject, watch } from "vue";
-import type { WidgetManager } from "@/web/overlay/interfaces";
+import type { WidgetManager } from "../../adapters/ee2/overlay";
 
 /**
  * Roda quando a pessoa volta ao jogo. O Esc é tratado no processo principal e nunca chega aqui

@@ -1,6 +1,6 @@
 import { onBeforeUnmount, ref, type Ref } from "vue";
-import type { Anchor } from "@/web/overlay/interfaces";
-import { ownEdges, snapPoint } from "@/web/overlay/widget-snap";
+import type { Anchor } from "../../adapters/ee2/overlay";
+import { ownEdges, snapPoint } from "../../adapters/ee2/widget-snap";
 import {
   anchorFor,
   anchorPoint,

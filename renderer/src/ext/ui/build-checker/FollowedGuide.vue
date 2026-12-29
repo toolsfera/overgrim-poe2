@@ -34,7 +34,7 @@ export default { name: "ExtFollowedGuide" };
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { saveConfig } from "@/web/Config";
+import { saveConfig } from "../../adapters/ee2/config";
 import { useToolStorage } from "../../adapters/host/tool-storage";
 import { ExtButton, ExtIcon } from "../components";
 import { useExtI18n } from "../i18n";

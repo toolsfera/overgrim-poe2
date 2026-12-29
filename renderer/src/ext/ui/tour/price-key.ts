@@ -1,5 +1,5 @@
-import { AppConfig } from "@/web/Config";
-import type { PriceCheckWidget } from "@/web/overlay/widgets";
+import { AppConfig } from "../../adapters/ee2/config";
+import type { PriceCheckWidget } from "../../adapters/ee2/overlay";
 
 /** A tecla que abre o item: a da janela que fica aberta, ou a da que some sozinha. */
 export function priceKey(): string {

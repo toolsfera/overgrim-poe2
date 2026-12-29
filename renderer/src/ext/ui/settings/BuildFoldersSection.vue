@@ -22,7 +22,7 @@ export default { name: "ExtBuildFoldersSection" };
 </script>
 
 <script setup lang="ts">
-import type { Config } from "@/web/Config";
+import type { Config } from "../../adapters/ee2/config";
 import { ExtField, ExtInput, ExtSection } from "../components";
 import { useExtI18n } from "../i18n";
 import { useAddonSection } from "./use-addon-section";

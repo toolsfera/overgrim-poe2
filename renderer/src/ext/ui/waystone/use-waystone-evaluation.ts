@@ -1,6 +1,6 @@
 import { computed, ref } from "vue";
 import type { ParsedItem } from "@/parser";
-import type { MapCheckConfig } from "@/web/map-check/common";
+import type { MapCheckConfig } from "../../adapters/ee2/map-check";
 import { evaluateWaystone } from "../../core/waystone/evaluate-waystone";
 import { selectActivePresets } from "../../core/waystone/settings";
 import type { DangerHit } from "../../core/waystone/types";

@@ -1,7 +1,10 @@
 <script lang="ts">
 import { defineComponent, inject, onMounted, type PropType } from "vue";
-import type { WidgetManager, WidgetSpec } from "@/web/overlay/interfaces";
-import type { Widget as WidgetConfig } from "@/web/overlay/widgets";
+import type {
+  WidgetManager,
+  WidgetSpec,
+  Widget as WidgetConfig,
+} from "../../adapters/ee2/overlay";
 import { useOpenWidget } from "../composables/use-open-widget";
 import { extKey } from "../i18n";
 

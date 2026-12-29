@@ -230,7 +230,7 @@
 import { ExtBadge, ExtButton, ExtIcon, ExtTabs } from "../components";
 import { computed, onMounted, shallowRef, watch } from "vue";
 import { ItemRarity, type ParsedItem } from "@/parser";
-import { AppConfig } from "@/web/Config";
+import { AppConfig } from "../../adapters/ee2/config";
 import { ModifierType } from "@/parser/modifiers";
 import {
   buildFit,

@@ -39,9 +39,11 @@
 <script setup lang="ts">
 import { computed, inject } from "vue";
 import type { ParsedItem } from "@/parser";
-import type { ItemCheckWidget } from "@/web/item-check/widget";
-import MapCheck from "@/web/map-check/MapCheck.vue";
-import type { WidgetManager } from "@/web/overlay/interfaces";
+import type {
+  ItemCheckWidget,
+  WidgetManager,
+} from "../../adapters/ee2/overlay";
+import MapCheck from "../../adapters/ee2/MapCheck";
 import { isChargedItem } from "../../adapters/ee2-item/charged-item";
 import { ExtBadge } from "../components";
 import { useExtI18n } from "../i18n";

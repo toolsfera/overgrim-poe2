@@ -165,14 +165,14 @@ import {
   watch,
   type PropType,
 } from "vue";
-import Widget from "@/web/overlay/Widget.vue";
-import { Host } from "@/web/background/IPC";
+import Widget from "../../adapters/ee2/WidgetFrame";
+import { Host } from "../../adapters/ee2/ipc";
 import type {
   Anchor,
   Widget as WidgetConfig,
   WidgetManager,
   WidgetSpec,
-} from "@/web/overlay/interfaces";
+} from "../../adapters/ee2/overlay";
 import {
   gemIcon,
   genericGemIcon,

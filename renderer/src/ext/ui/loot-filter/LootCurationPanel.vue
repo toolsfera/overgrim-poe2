@@ -107,9 +107,9 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from "vue";
-import { getSavedConfig } from "@/web/Config";
-import { useLeagues } from "@/web/background/Leagues";
-import { usePoeninja } from "@/web/background/Prices";
+import { getSavedConfig } from "../../adapters/ee2/config";
+import { useLeagues } from "../../adapters/ee2/leagues";
+import { usePoeninja } from "../../adapters/ee2/prices";
 import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
 import { localizedBaseName } from "../../adapters/ee2-data/weapon-class";
 import { runAi, type AiClientError } from "../../adapters/host/ai-client";

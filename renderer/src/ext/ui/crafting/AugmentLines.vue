@@ -49,7 +49,7 @@ export default { name: "ExtAugmentLines" };
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { AppConfig } from "@/web/Config";
+import { AppConfig } from "../../adapters/ee2/config";
 import { useExtI18n } from "../i18n";
 
 interface Line {

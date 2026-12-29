@@ -1,5 +1,5 @@
 import { onScopeDispose, watch } from "vue";
-import { Host } from "@/web/background/IPC";
+import { Host } from "../../adapters/ee2/ipc";
 
 /** Os diálogos abertos, do primeiro ao que está por cima. */
 const opened: Array<() => void> = [];

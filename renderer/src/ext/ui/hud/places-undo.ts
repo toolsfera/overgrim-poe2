@@ -1,6 +1,6 @@
 import { watch } from "vue";
-import { AppConfig } from "@/web/Config";
-import type { Anchor, Widget } from "@/web/overlay/interfaces";
+import { AppConfig } from "../../adapters/ee2/config";
+import type { Anchor, Widget } from "../../adapters/ee2/overlay";
 import {
   getAddonSettings,
   setAddonSettings,

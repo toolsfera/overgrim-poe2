@@ -56,7 +56,7 @@ export default { name: "ExtGameDataNotice" };
 <script setup lang="ts">
 import { computed } from "vue";
 import { APP_RELEASES_URL } from "@ipc/ext/brand";
-import { Host } from "@/web/background/IPC";
+import { Host } from "../../adapters/ee2/ipc";
 import { ExtButton, ExtIcon } from "../components";
 import { useExtI18n } from "../i18n";
 import {

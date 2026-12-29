@@ -18,7 +18,7 @@ export default { name: "ExtWrongLanguage" };
 </script>
 
 <script setup lang="ts">
-import { AppConfig, saveConfig } from "@/web/Config";
+import { AppConfig, saveConfig } from "../../adapters/ee2/config";
 import { GAME_LANGUAGES, type GameLanguage } from "@ipc/ext/game-language";
 import {
   getAddonSettings,

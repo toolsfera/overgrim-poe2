@@ -31,8 +31,8 @@ export default { name: "ExtXpGameButtons" };
 
 <script setup lang="ts">
 import { computed, inject, ref, toRef } from "vue";
-import { Host } from "@/web/background/IPC";
-import type { Anchor, Widget, WidgetManager } from "@/web/overlay/interfaces";
+import { Host } from "../../adapters/ee2/ipc";
+import type { Anchor, Widget, WidgetManager } from "../../adapters/ee2/overlay";
 import { shownChips } from "../area/sight-chips";
 import SightCard from "../area/SightCard.vue";
 import { widgetImage } from "../dock/widget-icons";

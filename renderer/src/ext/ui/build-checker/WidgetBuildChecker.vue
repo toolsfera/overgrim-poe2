@@ -268,8 +268,8 @@ import {
   watch,
   type PropType,
 } from "vue";
-import Widget from "@/web/overlay/Widget.vue";
-import type { WidgetManager, WidgetSpec } from "@/web/overlay/interfaces";
+import Widget from "../../adapters/ee2/WidgetFrame";
+import type { WidgetManager, WidgetSpec } from "../../adapters/ee2/overlay";
 import type { BuildFileEntry, BuildFileKind } from "@ipc/ext/build-files";
 import {
   analyzeBuild,
@@ -295,8 +295,8 @@ import type {
   CurrentCharacter,
   CurrentCharacterResponse,
 } from "@ipc/ext/current-character";
-import { AppConfig, saveConfig } from "@/web/Config";
-import { Host } from "@/web/background/IPC";
+import { AppConfig, saveConfig } from "../../adapters/ee2/config";
+import { Host } from "../../adapters/ee2/ipc";
 import type { EquipmentSlot } from "../../core/build-checker/types";
 import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
 import { compareWithLive } from "../../core/build-checker/live-match";

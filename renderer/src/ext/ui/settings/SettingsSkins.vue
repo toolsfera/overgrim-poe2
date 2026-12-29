@@ -240,7 +240,7 @@ import {
   type SkinId,
   type SkinMemeSlug,
 } from "@ipc/ext/skins";
-import type { Config } from "@/web/Config";
+import type { Config } from "../../adapters/ee2/config";
 import {
   FADE_LIMITS,
   readAddonSettings,

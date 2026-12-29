@@ -17,7 +17,7 @@
 
 <script setup lang="ts">
 import { computed, inject } from "vue";
-import type { WidgetManager } from "@/web/overlay/interfaces";
+import type { WidgetManager } from "../../adapters/ee2/overlay";
 import type { AiClientError } from "../../adapters/host/ai-client";
 import { ExtIcon, ExtNote } from "../components";
 import { useExtI18n } from "../i18n";

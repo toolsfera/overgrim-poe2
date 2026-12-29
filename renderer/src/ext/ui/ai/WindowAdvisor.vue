@@ -75,9 +75,9 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref } from "vue";
 import { useI18n } from "vue-i18n";
-import { AppConfig, getSavedConfig } from "@/web/Config";
-import { registry } from "@/web/overlay/widget-registry";
-import type { PriceCheckWidget } from "@/web/overlay/widgets";
+import { AppConfig, getSavedConfig } from "../../adapters/ee2/config";
+import { registry } from "../../adapters/ee2/widget-registry";
+import type { PriceCheckWidget } from "../../adapters/ee2/overlay";
 import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
 import { runAi } from "../../adapters/host/ai-client";
 import { AI_QUESTION_LIMIT } from "../../core/ai/contextual-answer";

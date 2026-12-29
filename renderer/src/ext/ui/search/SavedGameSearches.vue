@@ -121,7 +121,7 @@
 
 <script lang="ts">
 import { computed, defineComponent, type PropType } from "vue";
-import HotkeyInput from "@/web/settings/HotkeyInput.vue";
+import HotkeyInput from "../../adapters/ee2/HotkeyInput";
 import {
   repeatedHotkeys,
   type SavedGameSearch,

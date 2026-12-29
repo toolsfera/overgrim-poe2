@@ -1,4 +1,4 @@
-import type { Anchor, Widget } from "@/web/overlay/widgets";
+import type { Anchor, Widget } from "../../adapters/ee2/overlay";
 
 /** Config salva do widget do guia de essências. */
 export interface EssencesWidget extends Widget {

@@ -1,5 +1,5 @@
 import { computed, ref } from "vue";
-import { Host } from "@/web/background/IPC";
+import { Host } from "../../adapters/ee2/ipc";
 import { useToolStorage } from "../../adapters/host/tool-storage";
 import {
   confirmedAct,

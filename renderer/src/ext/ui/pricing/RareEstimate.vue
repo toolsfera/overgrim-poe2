@@ -84,7 +84,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
 import type { ParsedItem } from "@/parser";
-import { AppConfig } from "@/web/Config";
+import { AppConfig } from "../../adapters/ee2/config";
 import {
   estimateRare,
   type RareEstimateWeights,

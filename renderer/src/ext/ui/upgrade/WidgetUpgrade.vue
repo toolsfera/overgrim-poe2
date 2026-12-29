@@ -118,8 +118,8 @@ import {
   useTemplateRef,
   type PropType,
 } from "vue";
-import Widget from "@/web/overlay/Widget.vue";
-import type { WidgetManager, WidgetSpec } from "@/web/overlay/interfaces";
+import Widget from "../../adapters/ee2/WidgetFrame";
+import type { WidgetManager, WidgetSpec } from "../../adapters/ee2/overlay";
 import { itemIcon, uniqueIcon } from "../../adapters/ee2-data/crafting-text";
 import { selectedBuild } from "../build-checker/selected-build";
 import type { EssencesWidget } from "../crafting/widget";

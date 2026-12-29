@@ -89,8 +89,8 @@ import {
   watch,
   type ComponentPublicInstance,
 } from "vue";
-import { AppConfig } from "@/web/Config";
-import type { WidgetManager } from "@/web/overlay/interfaces";
+import { AppConfig } from "../../adapters/ee2/config";
+import type { WidgetManager } from "../../adapters/ee2/overlay";
 import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
 import { placeCallout } from "../../core/layout/callout";
 import type { Box } from "../../core/layout/free-spot";

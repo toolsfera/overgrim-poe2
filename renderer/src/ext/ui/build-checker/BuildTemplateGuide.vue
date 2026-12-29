@@ -45,7 +45,7 @@ export default { name: "ExtBuildTemplateGuide" };
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { saveConfig } from "@/web/Config";
+import { saveConfig } from "../../adapters/ee2/config";
 import { ExtBand, ExtTabs } from "../components";
 import { useExtI18n } from "../i18n";
 import { plainPriority, usePriorityLabel } from "../pricing/priority-label";

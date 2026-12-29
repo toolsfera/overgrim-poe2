@@ -164,8 +164,12 @@ export default { name: "ExtWelcomeScreen" };
 
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from "vue";
-import { AppConfig, pushHostConfig, saveConfig } from "@/web/Config";
-import { useLeagues } from "@/web/background/Leagues";
+import {
+  AppConfig,
+  pushHostConfig,
+  saveConfig,
+} from "../../adapters/ee2/config";
+import { useLeagues } from "../../adapters/ee2/leagues";
 import {
   GAME_LANGUAGES,
   type GameFilesResponse,

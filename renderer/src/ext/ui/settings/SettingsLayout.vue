@@ -57,7 +57,7 @@ export default { name: "ext.settings.layout.name" };
 </script>
 
 <script setup lang="ts">
-import type { Config } from "@/web/Config";
+import type { Config } from "../../adapters/ee2/config";
 import {
   DOCK_WIDTH_LIMITS,
   readAddonSettings,

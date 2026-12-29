@@ -256,7 +256,7 @@ import {
   watch,
 } from "vue";
 import { useToolStorage } from "../../adapters/host/tool-storage";
-import { AppConfig } from "@/web/Config";
+import { AppConfig } from "../../adapters/ee2/config";
 import { loadExchangeHour } from "../../adapters/host/public-market";
 import { itemIcon, localItemName } from "../../adapters/ee2-data/crafting-text";
 import {

@@ -135,7 +135,7 @@ import {
   searchHaystack,
   searchTerms,
 } from "../../core/crafting/guide-search";
-import { usePoeninja } from "@/web/background/Prices";
+import { usePoeninja } from "../../adapters/ee2/prices";
 import {
   OMEN_AIMS,
   omenAim,

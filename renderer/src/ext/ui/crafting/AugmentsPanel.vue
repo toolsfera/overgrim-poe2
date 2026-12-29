@@ -166,7 +166,7 @@
 <script lang="ts">
 import { computed, defineComponent, ref, toRef } from "vue";
 import { guideQueries } from "./guide-query-store";
-import { usePoeninja } from "@/web/background/Prices";
+import { usePoeninja } from "../../adapters/ee2/prices";
 import {
   AUGMENT_GROUP_IDS,
   AUGMENT_GROUP_SLOTS,

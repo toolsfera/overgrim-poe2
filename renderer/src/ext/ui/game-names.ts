@@ -1,4 +1,4 @@
-import { AppConfig } from "@/web/Config";
+import { AppConfig } from "../adapters/ee2/config";
 import type { LocalizedText } from "../core/waystone/types";
 import { localize } from "./i18n";
 

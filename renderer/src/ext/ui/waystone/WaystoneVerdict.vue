@@ -61,8 +61,8 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import type { ParsedItem } from "@/parser";
-import type { MapCheckConfig } from "@/web/map-check/common";
-import { AppConfig } from "@/web/Config";
+import type { MapCheckConfig } from "../../adapters/ee2/map-check";
+import { AppConfig } from "../../adapters/ee2/config";
 import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
 import { skinMemeUrl } from "../../core/skins/skins";
 import { valueBand } from "../../core/waystone/bands";

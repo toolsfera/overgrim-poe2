@@ -40,7 +40,7 @@ import ExtIcon from "../components/ExtIcon.vue";
 import { computed } from "vue";
 import type { ParsedItem } from "@/parser";
 import { ItemRarity } from "@/parser";
-import { AppConfig } from "@/web/Config";
+import { AppConfig } from "../../adapters/ee2/config";
 import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
 import {
   destinationInput,

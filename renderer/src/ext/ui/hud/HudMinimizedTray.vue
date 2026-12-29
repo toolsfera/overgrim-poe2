@@ -14,7 +14,7 @@
 
 <script setup lang="ts">
 import { computed, inject } from "vue";
-import type { WidgetManager } from "@/web/overlay/interfaces";
+import type { WidgetManager } from "../../adapters/ee2/overlay";
 import { gameWidgetsHidden } from "./game-widgets";
 import { minimizedDockLayout } from "./minimized-dock";
 

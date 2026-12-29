@@ -1,7 +1,7 @@
 import { offerUndo } from "../toast/toast-store";
 import { noteFirstStep } from "../welcome/first-steps-store";
 import { computed, shallowRef, watch } from "vue";
-import { AppConfig } from "@/web/Config";
+import { AppConfig } from "../../adapters/ee2/config";
 import {
   isValidFilterName,
   type LootFilterSourceResponse,

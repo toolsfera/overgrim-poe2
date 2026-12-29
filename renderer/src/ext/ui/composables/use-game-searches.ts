@@ -1,5 +1,9 @@
 import { computed } from "vue";
-import { AppConfig, pushHostConfig, saveConfig } from "@/web/Config";
+import {
+  AppConfig,
+  pushHostConfig,
+  saveConfig,
+} from "../../adapters/ee2/config";
 import type { GameSearchSettings } from "../../core/settings/addon-settings";
 import {
   getAddonSettings,

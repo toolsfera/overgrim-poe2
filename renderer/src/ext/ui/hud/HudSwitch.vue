@@ -63,8 +63,8 @@ import {
   ref,
   watch,
 } from "vue";
-import type { Anchor, Widget, WidgetManager } from "@/web/overlay/interfaces";
-import { AppConfig } from "@/web/Config";
+import type { Anchor, Widget, WidgetManager } from "../../adapters/ee2/overlay";
+import { AppConfig } from "../../adapters/ee2/config";
 import {
   edgePadding,
   getAddonSettings,

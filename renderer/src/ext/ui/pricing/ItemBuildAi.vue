@@ -59,9 +59,9 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
-import { getSavedConfig } from "@/web/Config";
+import { getSavedConfig } from "../../adapters/ee2/config";
 import { ItemCategory, ItemRarity, type ParsedItem } from "@/parser";
-import ItemEditorV2 from "@/web/price-check/item-editor/ItemEditorV2.vue";
+import ItemEditorV2 from "../../adapters/ee2/ItemEditor";
 import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
 import { itemAiContext } from "../../adapters/ee2-item/item-ai-context";
 import { loadModTiers } from "../../adapters/ext-data/load-crafting-data";

@@ -49,7 +49,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { useWindowSize } from "@vueuse/core";
-import { AppConfig } from "@/web/Config";
+import { AppConfig } from "../../adapters/ee2/config";
 import ExtButton from "../components/ExtButton.vue";
 import AreaSights from "../area/AreaSights.vue";
 import { useExtI18n } from "../i18n";

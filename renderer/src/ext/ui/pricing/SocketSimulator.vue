@@ -116,14 +116,11 @@ import { GROUPED_AUGMENTS } from "@/assets/data";
 import type { ParsedItem } from "@/parser";
 import type { EditorItem } from "@/parser/ParsedItem";
 import { ARMOUR, ItemCategory, MARTIAL_WEAPON } from "@/parser/meta";
-import { AppConfig, saveConfig } from "@/web/Config";
-import { usePoeninja } from "@/web/background/Prices";
-import type { PriceCheckWidget } from "@/web/overlay/widgets";
-import {
-  getCategoryGroups,
-  useAugment,
-} from "@/web/price-check/item-editor/augment";
-import ItemSumPrice from "@/web/ui/ItemSumPrice.vue";
+import { AppConfig, saveConfig } from "../../adapters/ee2/config";
+import { usePoeninja } from "../../adapters/ee2/prices";
+import type { PriceCheckWidget } from "../../adapters/ee2/overlay";
+import { getCategoryGroups, useAugment } from "../../adapters/ee2/augment";
+import ItemSumPrice from "../../adapters/ee2/ItemSumPrice";
 import { augmentLines } from "../../adapters/ee2-item/augment-lines";
 import { dedupeReasons, fitWeight } from "../../core/build-checker/build-fit";
 import { useFitBuild } from "../build-checker/use-fit-build";

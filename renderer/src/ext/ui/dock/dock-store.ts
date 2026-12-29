@@ -1,5 +1,5 @@
 import { ref, shallowRef, type InjectionKey, type Ref } from "vue";
-import { AppConfig } from "@/web/Config";
+import { AppConfig } from "../../adapters/ee2/config";
 import {
   getAddonSettings,
   setAddonSettings,

@@ -193,7 +193,7 @@ import {
 import { guideQueries } from "../crafting/guide-query-store";
 import GuideSearch from "../crafting/GuideSearch.vue";
 import { DateTime } from "luxon";
-import { useLeagues } from "@/web/background/Leagues";
+import { useLeagues } from "../../adapters/ee2/leagues";
 import type { RankedUnique, UniqueCategory } from "../../core/uniques/ranking";
 import { useSlowFlag } from "../composables/use-slow-flag";
 import { formatNumber, useExtI18n } from "../i18n";

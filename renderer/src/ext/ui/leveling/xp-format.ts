@@ -1,4 +1,4 @@
-import type { XpWidget } from "@/web/leveling/widget";
+import type { XpWidget } from "../../adapters/ee2/overlay";
 
 type XpLayout = Pick<XpWidget, "anchor" | "otherAnchor" | "thin">;
 

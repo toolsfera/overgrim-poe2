@@ -1,5 +1,5 @@
 import { inject } from "vue";
-import type { WidgetManager } from "@/web/overlay/interfaces";
+import type { WidgetManager } from "../../adapters/ee2/overlay";
 import { activeDockId, isWidgetDocked } from "../dock/dock-store";
 
 /**
