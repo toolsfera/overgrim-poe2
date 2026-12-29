@@ -35,6 +35,19 @@
                 data-hud-act="mode"
                 @click="toggleMode"
               />
+              <!-- Só abre: ao voltar para o jogo, a build que você salvou entra sozinha. -->
+              <ExtButton
+                v-if="pobStatus?.exe"
+                small
+                icon-only
+                variant="ghost"
+                icon="refresh"
+                :loading="openingPob || busy"
+                :label="t('build_checker.gems.open_pob')"
+                :data-alert="t('build_checker.gems.open_pob')"
+                data-hud-act="open-pob"
+                @click="openPob"
+              />
               <button
                 type="button"
                 class="ext-gemw__eye"
@@ -59,7 +72,12 @@
             {{ t("build_checker.gems.pinned_lag", lag) }}
           </p>
 
-          <template v-if="build?.guideGems">
+          <!-- Só na primeira leitura: depois a lista fica na tela enquanto atualiza. -->
+          <ExtLoader
+            v-if="!build && (buildPending || busy)"
+            :label="t('build_checker.loading')"
+          />
+          <template v-else-if="build?.guideGems">
             <GemCutOverlay
               v-if="mode === 'cut'"
               :character="build.character"
@@ -168,7 +186,7 @@ import { loadGems } from "../../adapters/ext-data/load-crafting-data";
 import { supportReport } from "../../core/build-checker/impact";
 import type { Gem } from "../../core/reference/gems";
 import { extKey, useExtI18n } from "../i18n";
-import { ExtButton, ExtFrame, ExtIcon } from "../components";
+import { ExtButton, ExtFrame, ExtIcon, ExtLoader } from "../components";
 import { useGameButtons, type GameButton } from "../hud/game-button";
 import { gameWidgetsHidden } from "../hud/game-widgets";
 import { BEHIND, isOffGame, OFF_GAME_FLAG } from "../hud/hud-mode";
@@ -187,7 +205,14 @@ import { copyGemName } from "./copy-gem";
 import GemCutOverlay, { type PobSupportsState } from "./GemCutOverlay.vue";
 import GemStepsList from "./GemStepsList.vue";
 import { isSwapPending, toggleSwap, type SwapMark } from "./gem-swaps-store";
-import { selectedBuild, selectedBuildForEngine } from "./selected-build";
+import {
+  buildBusy,
+  buildPending,
+  selectedBuild,
+  selectedBuildForEngine,
+} from "./selected-build";
+import { openPobApp, pobStatus, refreshPobStatus } from "./pob-app-store";
+import { showToast } from "../toast/toast-store";
 import { buildLag } from "./stage-step-store";
 import { GEM_STEPS_TYPE } from "./use-pinned-gems";
 
@@ -213,6 +238,7 @@ export default defineComponent({
     ExtButton,
     ExtFrame,
     ExtIcon,
+    ExtLoader,
     GemCutOverlay,
     GemStepsList,
     Widget,
@@ -438,6 +464,20 @@ export default defineComponent({
       wm.setFlag(props.config.wmId, OFF_GAME_FLAG, !off.value);
     }
 
+    const openingPob = ref(false);
+    async function openPob() {
+      if (openingPob.value) return;
+      openingPob.value = true;
+      const detail = await openPobApp();
+      openingPob.value = false;
+      if (detail)
+        showToast({
+          severity: "error",
+          summary: t("build_checker.pob_app.failed", { detail }),
+        });
+    }
+    refreshPobStatus().catch(() => undefined);
+
     function handleHudAction(act: string) {
       if (act === "corner") {
         toggleOff();
@@ -445,6 +485,8 @@ export default defineComponent({
         bringToFrontWallet(props.config.wmId);
       } else if (act === "mode") {
         toggleMode();
+      } else if (act === "open-pob") {
+        openPob().catch(() => undefined);
       } else if (act.startsWith("copy:")) {
         copyGemName(act.slice(5));
       } else if (act === "expand") {
@@ -554,6 +596,11 @@ export default defineComponent({
       mode,
       gems,
       build: selectedBuild,
+      buildPending,
+      busy: buildBusy,
+      pobStatus,
+      openingPob,
+      openPob,
       lag: buildLag,
       root,
       gemArt,

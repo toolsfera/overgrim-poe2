@@ -16,6 +16,15 @@ export async function refreshPobStatus(): Promise<void> {
   pobStatus.value = res.isOk() && res.value.ok ? res.value : null;
 }
 
+/** Abre o PoB, ou traz a janela dele para a frente; devolve o motivo quando não deu. */
+export async function openPobApp(): Promise<string | undefined> {
+  const res = await pobApp("open");
+  if (res.isErr()) return res.error.detail;
+  if (!res.value.ok) return res.value.detail ?? res.value.error;
+  pobStatus.value = res.value;
+  return undefined;
+}
+
 /** Abre ou fecha o PoB; devolve o motivo quando não deu. */
 export async function togglePobApp(): Promise<string | undefined> {
   const status = pobStatus.value;

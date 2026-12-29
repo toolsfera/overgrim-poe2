@@ -289,6 +289,7 @@ import type {
   CurrentCharacterResponse,
 } from "@ipc/ext/current-character";
 import { AppConfig, saveConfig } from "@/web/Config";
+import { Host } from "@/web/background/IPC";
 import type { EquipmentSlot } from "../../core/build-checker/types";
 import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
 import { compareWithLive } from "../../core/build-checker/live-match";
@@ -874,8 +875,31 @@ export default defineComponent({
           (w) => w.wmType === GEM_STEPS_TYPE && w.wmWants === "show",
         ),
     );
-    // Pedido de outra tela para ler a build de novo.
-    watch(buildRefreshTick, () => inBackground(refreshLists()));
+    // Pedido de outra tela para ler a build de novo; a de um link é baixada outra vez.
+    watch(buildRefreshTick, () =>
+      inBackground(
+        (async () => {
+          const link = props.config.pobLink;
+          if (link && pastedXml.value) await loadLink(link);
+          await refreshLists();
+          await refreshPobStatus();
+        })(),
+      ),
+    );
+    // De volta ao jogo vindo de outro programa: confere os arquivos na hora, e só refaz a conta
+    // se a build ou o guia mudou.
+    let away = false;
+    const focusSub = Host.onEvent(
+      "MAIN->OVERLAY::focus-change",
+      ({ game, overlay }) => {
+        const back = away && (game || overlay);
+        away = !game && !overlay;
+        if (!back) return;
+        inBackground(pollFiles());
+        if (logOn.value) inBackground(refreshLive());
+      },
+    );
+    onBeforeUnmount(() => focusSub.abort());
     watch(busy, (value) => (buildBusy.value = value), { immediate: true });
 
     // Só roda polling quando a aba está realmente visível (não quando inativa no dock) ou observando PoB/gemas.

@@ -128,6 +128,8 @@ O `cta` tem a altura do nível 2, com 1rem dos lados e letra de 1rem. A letra da
 - **Uma coisa contra a outra:** `ExtDuel`. O que se tem à esquerda, o que se quer à direita, a seta no encontro.
 - **Item que dá para comprar ou fazer:** `ExtOffer`. Preço e carrinho ficam presos na ponta da linha, nunca soltos ao lado do nome.
 - **Ordinal:** a fonte do jogo não tem `º` nem `ª`, e o sinal some. Escreva "4 encaixes" ou "quarto".
+- **Loader:** `ExtLoader`, sempre no centro do espaço onde aparece, na largura e na altura. O que já está na tela fica enquanto atualiza.
+- **Anúncios iguais:** o que varia vira coluna (`core/trade/listing-columns.ts`), com o melhor valor em destaque; o que é igual em todos aparece uma vez.
 - **Cuidado numa linha:** `ExtAlertIcon`, um ícone amarelo com o motivo na dica. Nada de frase colorida no meio da lista.
 - **Troca de gema:** `GemSwapLine` com os textos de `use-gem-line.ts`, ou `GemStepRow` com copiar e "já troquei". Sobre o
   jogo, a habilidade é a faixa pintada de `GemSkillHead` e as trocas dela entram um pouco para dentro, também no Modo Corte. A que sai aponta para a que

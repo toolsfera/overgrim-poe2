@@ -6,7 +6,7 @@ import {
   type PricingResult,
 } from "@/web/price-check/trade/pathofexile-trade";
 import { useExtI18n } from "../i18n";
-import { loginRevision } from "../pricing/hideout-travel";
+import { loginRevision, tradeSignedIn } from "../pricing/hideout-travel";
 
 type TradeBody = Parameters<typeof requestTradeResultList>[0];
 
@@ -69,6 +69,7 @@ export function useTradeSearch<T>(
     });
     pending.value = pending.value.slice(PAGE);
     signedIn.value ||= found.some((result) => result.hideoutToken);
+    if (found.length) tradeSignedIn.value = signedIn.value;
     return found.map(toRow);
   }
 

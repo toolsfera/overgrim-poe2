@@ -25,7 +25,8 @@ import { activeSkinId } from "../theme/use-skin";
 
 /**
  * Loader característico do Overgrim: o Encapuzado girando dentro do aro rúnico. Anda mesmo com as
- * animações desligadas no Windows: parado, parece que o app travou.
+ * animações desligadas no Windows: parado, parece que o app travou. Fica sempre no centro do espaço
+ * onde aparece: ocupa a sobra de um pai flex ou grid.
  */
 const props = withDefaults(
   defineProps<{
@@ -46,9 +47,13 @@ const emoteUrl = computed(() =>
 
 <style scoped>
 .ext-loader {
+  box-sizing: border-box;
   display: grid;
+  flex: 1 1 auto;
   place-items: center;
+  place-self: stretch;
   align-content: center;
+  width: 100%;
   gap: var(--ext-space-3);
   min-height: 12rem;
   padding: var(--ext-space-4);
@@ -56,12 +61,12 @@ const emoteUrl = computed(() =>
   text-align: center;
 }
 .ext-loader--compact {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  justify-content: center;
   gap: var(--ext-space-2);
   min-height: 0;
-  padding: var(--ext-space-2) 0;
-  text-align: left;
+  padding: var(--ext-space-4) 0;
 }
 .ext-loader__stage {
   position: relative;

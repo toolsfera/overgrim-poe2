@@ -26,6 +26,9 @@ All notable changes to Overgrim. The base app changes are in the [Exiled Exchang
 - Top bar: open windows get a line below the icon instead of a box around it, and every group fits on notebook screens.
 - Buying: the market box shows the price first and one line per listing, and the Build Checker market search now opens in it instead of at the bottom of the page.
 - Opening the app: while your build is being read, the windows show a loader instead of the "bring your build" screen. The loader keeps moving even with Windows animations turned off.
+- Buying: listings of a unique became a table with one column per mod that varies. Sort by any of them, the best value stands out, and mods that are the same in all show once. Going to the hideout now says it needs your trade account, next to the sign in button.
+- Gems over the game: a button opens Path of Building in front of the game (or brings it back), and the build you saved is read as soon as you return.
+- The loader now always sits in the middle of the space it fills.
 - Loot filter: in My highlights, click an item to change its look, with the remove button always in view, and opening the level comparison no longer pushes the page down.
 - Tables: the row under the mouse and the chosen row now stand out in every skin. Cart, check and close icons also react to a click on the space around them.
 - Essences: the sheet shows what each version gives on the chosen piece, instead of only the strongest one.

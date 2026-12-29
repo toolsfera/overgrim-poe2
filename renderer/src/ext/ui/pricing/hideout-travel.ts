@@ -20,6 +20,8 @@ export const travelEnabled = computed(
 export const traveling = ref<string>();
 export const travelError = ref<TravelError>();
 export const loginOpen = ref(false);
+/** A última busca veio com o código da viagem, que o trade só manda para quem entrou. */
+export const tradeSignedIn = ref<boolean>();
 /** Muda quando a janela de login fecha: quem mostra anúncios busca de novo. */
 export const loginRevision = ref(0);
 

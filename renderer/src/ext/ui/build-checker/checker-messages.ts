@@ -136,6 +136,8 @@ export const checkerEn = {
     pinned_done: "Gems are up to date",
     cut_name: "Gem Cutting",
     mode_cut: "Cut mode",
+    open_pob:
+      "Update in PoB\nOpens Path of Building to import your character and save. Back in the game, the list updates by itself.",
     mode_skills: "Skills",
     copy: "Copy",
     copied: "Copied",
@@ -437,6 +439,8 @@ export const checkerPt: typeof checkerEn = {
     pinned_done: "Gemas em dia",
     cut_name: "Corte de gemas",
     mode_cut: "Modo Corte",
+    open_pob:
+      "Atualizar no PoB\nAbre o Path of Building para você importar o personagem e salvar. De volta ao jogo, a lista se atualiza sozinha.",
     mode_skills: "Habilidades",
     copy: "Copiar",
     copied: "Copiado",

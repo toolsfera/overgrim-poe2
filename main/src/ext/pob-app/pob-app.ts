@@ -2,6 +2,7 @@ import { execFile, spawn } from "child_process";
 import type { Dirent } from "fs";
 import fs from "fs/promises";
 import path from "path";
+import { allowNextToFront, bringToFront } from "./front-window";
 import { searchPobExe } from "../build-files/detect-pob";
 import type { PobAppResponse } from "../../../../ipc/ext/pob-app";
 
@@ -60,6 +61,16 @@ export function tasklistHasImage(output: string, image: string): boolean {
     .some((line) => line.startsWith(needle));
 }
 
+/** Os processos da mesma saída: o segundo campo de cada linha com o nome. */
+export function tasklistPids(output: string, image: string): number[] {
+  const needle = `"${image.toLowerCase()}","`;
+  return output
+    .split(/\r?\n/)
+    .filter((line) => line.toLowerCase().startsWith(needle))
+    .map((line) => Number.parseInt(line.slice(needle.length), 10))
+    .filter((pid) => pid > 0);
+}
+
 async function run(file: string, args: string[]): Promise<string> {
   return await new Promise((resolve, reject) => {
     execFile(file, args, { windowsHide: true }, (error, stdout) => {
@@ -69,15 +80,14 @@ async function run(file: string, args: string[]): Promise<string> {
   });
 }
 
-async function isRunning(image: string): Promise<boolean> {
-  const out = await run("tasklist", [
+async function listProcesses(image: string): Promise<string> {
+  return await run("tasklist", [
     "/FI",
     `IMAGENAME eq ${image}`,
     "/FO",
     "CSV",
     "/NH",
   ]);
-  return tasklistHasImage(out, image);
 }
 
 export interface PobAppOptions {
@@ -93,19 +103,29 @@ export async function pobAppStatus(
   if (process.platform !== "win32") return { ok: false, error: "unsupported" };
   const exe = await findPobExe(opts);
   try {
-    const running = await isRunning(exe ? path.basename(exe) : DEFAULT_EXE);
+    const image = exe ? path.basename(exe) : DEFAULT_EXE;
+    const running = tasklistHasImage(await listProcesses(image), image);
     return { ok: true, exe, running };
   } catch (e) {
     return { ok: false, error: "failed", detail: (e as Error).message };
   }
 }
 
-/** Abre o PoB fora do app (o processo não morre junto com o overlay). */
+/**
+ * Abre o PoB fora do app (o processo não morre junto com o overlay). Já aberto, traz a janela
+ * dele para a frente do jogo.
+ */
 export async function openPobApp(opts: PobAppOptions): Promise<PobAppResponse> {
   const status = await pobAppStatus(opts);
-  if (!status.ok || status.running) return status;
+  if (!status.ok) return status;
+  if (status.running) {
+    const image = status.exe ? path.basename(status.exe) : DEFAULT_EXE;
+    await bringToFront(tasklistPids(await listProcesses(image), image));
+    return status;
+  }
   if (!status.exe) return { ok: false, error: "not-found" };
   try {
+    await allowNextToFront();
     const child = spawn(status.exe, [], {
       cwd: path.dirname(status.exe),
       detached: true,

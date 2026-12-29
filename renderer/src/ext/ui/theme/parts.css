@@ -147,3 +147,15 @@
   color: var(--ext-muted);
   font-size: var(--ext-text-sm);
 }
+
+/* --- Loader sozinho na janela ------------------------------------------- */
+/* Fica no meio da altura que sobra, e não colado no alto. */
+.ext-widget-layout__body:has(
+  > .ext-widget-layout__main > .ext-loader:only-child
+),
+.ext-widget-layout__body:has(
+    > .ext-widget-layout__main > .ext-loader:only-child
+  )
+  > .ext-widget-layout__main {
+  align-content: stretch;
+}

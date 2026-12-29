@@ -45,7 +45,22 @@
             :title="t('trade_dialog.travel_hint')"
             >{{ t("trade_dialog.travel") }}</ExtSwitch
           >
-          <span v-if="!travelOn">{{ t("trade_dialog.travel_hint") }}</span>
+          <span>{{
+            t(
+              tradeSignedIn && travelOn
+                ? "trade_dialog.travel_hint"
+                : "trade_dialog.travel_needs",
+            )
+          }}</span>
+          <ExtButton
+            v-if="travelOn && tradeSignedIn === false"
+            :disabled="loginOpen"
+            icon="external"
+            :label="
+              t(loginOpen ? 'next_upgrade.login_open' : 'next_upgrade.login')
+            "
+            @click="login"
+          />
         </footer>
       </section>
     </div>
@@ -68,7 +83,12 @@ import { useDialog } from "../composables/use-dialog";
 import { useLeaveOverlay } from "../composables/use-leave-overlay";
 import { useExtI18n } from "../i18n";
 import GuideUpgradeSearch from "../pricing/GuideUpgradeSearch.vue";
-import { travelEnabled } from "../pricing/hideout-travel";
+import {
+  login,
+  loginOpen,
+  tradeSignedIn,
+  travelEnabled,
+} from "../pricing/hideout-travel";
 import TradeListings from "./TradeListings.vue";
 import { describeTarget, tradeTarget } from "./trade-store";
 
@@ -153,7 +173,7 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKey, true));
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  width: 48rem;
+  width: 64rem;
   max-width: calc(100vw - 2rem);
   max-height: calc(100vh - 4rem);
   overflow: hidden;
@@ -195,10 +215,14 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKey, true));
   font-size: var(--ext-text-sm);
 }
 .ext-trade__body {
+  container-type: inline-size;
   flex: 1 1 auto;
   min-height: 0;
   padding: var(--ext-space-4) var(--ext-space-5);
   overflow-y: auto;
+}
+.ext-trade__travel > span {
+  flex: 1 1 14rem;
 }
 .ext-trade__travel {
   display: flex;
@@ -206,6 +230,7 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKey, true));
   flex-wrap: wrap;
   align-items: center;
   gap: var(--ext-space-1) var(--ext-space-3);
+  min-height: 2.25rem;
   padding: var(--ext-space-3) var(--ext-space-5);
   background: var(--ext-well);
 }

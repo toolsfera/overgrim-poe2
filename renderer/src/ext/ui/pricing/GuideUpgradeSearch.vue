@@ -87,7 +87,10 @@
           </template>
           {{ t("next_upgrade.found", { total, shown: results.length }) }}
         </p>
-        <HideoutNotice :needs-login="results.length > 0 && !signedIn" />
+        <!-- Na caixa de compra, o pedido de entrar na conta fica no rodapé dela. -->
+        <HideoutNotice
+          :needs-login="!auto && results.length > 0 && !signedIn"
+        />
         <ExtSort
           v-if="results.length > 1"
           :sort="sort"
@@ -154,7 +157,10 @@
           :label="t('next_upgrade.more')"
           @click="loadMore"
         />
-        <p v-if="!travelEnabled || !signedIn" class="ext-next-upgrade__muted">
+        <p
+          v-if="!auto && (!travelEnabled || !signedIn)"
+          class="ext-next-upgrade__muted"
+        >
           {{ t("next_upgrade.buy_hint") }}
         </p>
       </template>
