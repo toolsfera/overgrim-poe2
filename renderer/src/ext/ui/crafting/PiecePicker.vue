@@ -3,6 +3,7 @@
     ref="root"
     class="ext-slots"
     :data-wrap="wraps || undefined"
+    :data-over="over || undefined"
     role="group"
     :aria-label="t('guides.slot.label')"
     @mouseenter="hover(true)"
@@ -54,7 +55,7 @@
     </section>
     <!-- O que não coube, cada peça embaixo do cartão do grupo dela, por cima da tabela. -->
     <div
-      v-if="open && cards.some(({ rest }) => rest.length)"
+      v-if="over"
       class="ext-slots__pop ext-appear"
       :style="wraps ? undefined : { gridTemplateColumns: columns }"
     >
@@ -116,16 +117,21 @@ const props = defineProps<{
 const emit = defineEmits<{ (e: "pick", id: string): void }>();
 const { t } = useExtI18n();
 
-/** Só passar o mouse a caminho da tabela não abre; sair por um instante não fecha. */
-const HOVER_MS = 120;
+/** Só passar o mouse a caminho da tabela não abre; ao sair das peças, fecha na hora. */
+const OPEN_MS = 120;
+/** O bastante para cruzar o vão entre dois cartões. */
+const CLOSE_MS = 40;
 const open = ref(false);
 let timer: ReturnType<typeof setTimeout> | undefined;
 function hover(on: boolean) {
   clearTimeout(timer);
-  timer = setTimeout(() => {
-    if (on) measure();
-    open.value = on;
-  }, HOVER_MS);
+  timer = setTimeout(
+    () => {
+      if (on) measure();
+      open.value = on;
+    },
+    on ? OPEN_MS : CLOSE_MS,
+  );
 }
 
 /** Medidas do estilo abaixo, em rem: cada peça com o vão, a de "Todas" e as bordas do cartão. */
@@ -186,6 +192,10 @@ const cards = computed(() => {
   );
   return props.groups.map(({ label }, i) => ({ label, ...fitted[i] }));
 });
+/** Há peças abertas por cima da tela. */
+const over = computed(
+  () => open.value && cards.value.some(({ rest }) => rest.length),
+);
 /** Janela tão estreita que nem as vestidas cabem: aí os cartões descem, inteiros. */
 const wraps = computed(
   () => cards.value.reduce((n, { face }) => n + face.length, 0) > room.value,
@@ -200,6 +210,14 @@ const wraps = computed(
   display: flex;
   gap: var(--ext-space-2);
   margin: var(--ext-space-2) 0;
+}
+.ext-slots[data-over]::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  box-shadow: var(--ext-scrim);
+  content: "";
+  pointer-events: none;
 }
 .ext-slots[data-wrap] {
   flex-wrap: wrap;
@@ -273,8 +291,11 @@ const wraps = computed(
   display: grid;
   align-items: start;
   column-gap: var(--ext-space-2);
+  /* O vazio embaixo de um grupo curto não segura o menu aberto. */
+  pointer-events: none;
 }
 .ext-slots__pop > section {
+  pointer-events: auto;
   padding: var(--ext-space-1) var(--ext-space-2);
   border: 1px solid var(--ext-line);
   border-top: none;

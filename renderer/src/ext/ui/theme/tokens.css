@@ -126,6 +126,11 @@
   --ext-hover: color-mix(in srgb, var(--ext-gold) 9%, transparent);
   --ext-selected: color-mix(in srgb, var(--ext-gold) 16%, transparent);
   --ext-shadow: 0 2px 10px rgb(0 0 0 / 0.7);
+  /*
+   * O fundo escuro atrás de tudo que abre por cima. É uma sombra enorme: não pega o mouse, não cria
+   * rolagem e para na borda da janela que rola.
+   */
+  --ext-scrim: 0 0 0 100vmax rgb(0 0 0 / 0.55);
 
   /*
    * Textura do painel: um tile de 512 px mostrado em 256 px que se repete, sem esticar.

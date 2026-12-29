@@ -324,7 +324,7 @@ onBeforeUnmount(() => {
   border: 1px solid var(--ext-edge);
   border-radius: var(--ext-radius);
   background: var(--ext-panel);
-  box-shadow: 0 16px 40px rgb(0 0 0 / 0.85);
+  box-shadow: var(--ext-scrim);
   cursor: default;
 }
 .ext-dtabs__all > header {
