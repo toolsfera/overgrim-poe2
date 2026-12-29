@@ -636,7 +636,7 @@ export default defineComponent({
 
 <style scoped>
 .ext-gs {
-  padding: var(--ext-space-3);
+  padding: var(--ext-window-pad);
   background: var(--ext-panel-surface);
   color: var(--ext-ink);
   font-size: 0.875rem;

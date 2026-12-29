@@ -1,29 +1,31 @@
 <template>
   <div class="ext-report">
     <ReportSwitch v-model="tab" :options="options" />
-    <GearView
-      v-show="tab === 'gear'"
-      :rows="gear"
-      :has-guide="Boolean(analysis.slots)"
-    />
-    <GemView
-      v-show="tab === 'gems'"
-      ref="gemView"
-      :character="analysis.character"
-      :findings="analysis.findings"
-      :gems="gems"
-      :guide-gems="analysis.guideGems"
-      @pending="gemsPending = $event"
-      @low="gemsLow = $event"
-      @impact="tab = 'impact'"
-    />
-    <ImpactView
-      v-show="tab === 'impact'"
-      ref="impactView"
-      :active="tab === 'impact'"
-      :analysis="analysis"
-      :gems="gems"
-    />
+    <div class="ext-report__body">
+      <GearView
+        v-show="tab === 'gear'"
+        :rows="gear"
+        :has-guide="Boolean(analysis.slots)"
+      />
+      <GemView
+        v-show="tab === 'gems'"
+        ref="gemView"
+        :character="analysis.character"
+        :findings="analysis.findings"
+        :gems="gems"
+        :guide-gems="analysis.guideGems"
+        @pending="gemsPending = $event"
+        @low="gemsLow = $event"
+        @impact="tab = 'impact'"
+      />
+      <ImpactView
+        v-show="tab === 'impact'"
+        ref="impactView"
+        :active="tab === 'impact'"
+        :analysis="analysis"
+        :gems="gems"
+      />
+    </div>
   </div>
 </template>
 
@@ -59,7 +61,7 @@ import ReportSwitch from "./ReportSwitch.vue";
 
 /**
  * O que melhorar, em três lados: o equipamento, as gemas e o que mais ajuda cada habilidade. As
- * defesas ficam na lateral da janela. Cada assunto aparece uma vez só.
+ * defesas ficam no alto da janela. Cada assunto aparece uma vez só.
  */
 const props = defineProps<{ analysis: BuildAnalysis }>();
 const { t } = useExtI18n();
@@ -143,5 +145,10 @@ const options = computed(() => {
   --ext-report-surface: var(--ext-panel-raised);
   --ext-report-hairline: 1px solid
     color-mix(in srgb, var(--ext-line), transparent);
+}
+/* A cor da aba escolhida continua por cima do conteúdo: os dois são uma peça só. */
+.ext-report__body {
+  padding-top: var(--ext-space-3);
+  background: var(--ext-report-surface);
 }
 </style>

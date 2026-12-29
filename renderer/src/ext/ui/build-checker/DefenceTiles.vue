@@ -75,14 +75,16 @@ const shown = computed(() =>
 
 <style scoped>
 .ext-defences {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--ext-space-2);
 }
-/* Nome, número e a barra de quanto falta, uma defesa por linha. */
+/* Nome e número na mesma linha, e embaixo a barra de quanto falta. */
 .ext-defences .ext-stat {
   grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: var(--ext-space-1) var(--ext-space-2);
-  padding: var(--ext-space-2) var(--ext-space-3);
+  gap: var(--ext-space-2);
+  padding: var(--ext-space-3);
   border: 0;
+  background: var(--ext-surface);
 }
 .ext-defences .ext-stat :deep(.ext-stat__value) {
   grid-column: auto;
@@ -94,14 +96,15 @@ const shown = computed(() =>
 .ext-defences .ext-stat[data-tone="ok"] :deep(.ext-stat__bar) {
   opacity: 0.5;
 }
-@container widget-layout (min-width: 64rem) {
+/* As seis cabem numa fileira só, ou em duas iguais: nunca sobra uma sozinha. */
+@container widget-layout (min-width: 40rem) {
   .ext-defences {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
-@container widget-layout (max-width: 63.99rem) {
+@container widget-layout (min-width: 78rem) {
   .ext-defences {
-    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 </style>

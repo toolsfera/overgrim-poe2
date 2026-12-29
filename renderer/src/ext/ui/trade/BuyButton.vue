@@ -39,3 +39,15 @@ const name = computed(
   () => describeTarget({ kind: props.kind, ref: props.item }).name,
 );
 </script>
+
+<style scoped>
+/* O carrinho é pequeno: o clique vale também na folga em volta. */
+.ext-buy {
+  position: relative;
+}
+.ext-buy::after {
+  position: absolute;
+  inset: calc(-1 * var(--ext-space-1));
+  content: "";
+}
+</style>

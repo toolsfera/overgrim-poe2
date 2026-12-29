@@ -34,6 +34,11 @@
 .ext-icon:not(.fas)::before {
   content: "\200b";
 }
+/* Num ícone em grade, o caractere e o desenho dividem a mesma célula. */
+.ext-icon:not(.fas)::before,
+.ext-icon > svg {
+  grid-area: 1 / 1;
+}
 .ext-icon > svg {
   flex: none;
   width: 1.2em;
@@ -656,8 +661,15 @@ button.ext-slot:hover:not(:disabled),
 .ext-note--callout[data-tone="bad"] {
   --ext-callout-tone: var(--ext-verdict-skip);
 }
+/* O ícone tem a altura de uma linha do texto: fica no meio da primeira, com uma ou com várias. */
 .ext-note--callout .ext-note__icon {
-  margin-top: 0.125rem;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.25rem;
+  height: calc(var(--ext-text-sm) * 1.45);
+  /* As letras da fonte ficam um pouco acima do meio da linha. */
+  margin-top: -0.15rem;
   color: var(--ext-callout-tone);
   font-size: 1rem;
 }

@@ -61,10 +61,9 @@ export function useGemQueue(todo: Readonly<Ref<readonly GemCard[]>>) {
     key: `miss-${card.key}`,
     skill: card,
     line: {
-      name: card.name,
-      english: card.english,
+      name: t("build_checker.gems.cut.missing_tag"),
       icon: card.icon,
-      why: t("build_checker.gems.cut.missing_tag"),
+      why: t("build_checker.gems.get_skill"),
       flags: [],
     },
     gem: card,
@@ -77,4 +76,16 @@ export function useGemQueue(todo: Readonly<Ref<readonly GemCard[]>>) {
       .flatMap((card) => (card.missing ? [missingRow(card)] : stepRows(card)))
       .sort((a, b) => b.score - a.score),
   );
+}
+
+/** As linhas debaixo da habilidade delas, sem mudar a ordem: a primeira troca continua no alto. */
+export function bySkill(rows: readonly GemQueueRow[]) {
+  const groups = new Map<GemQueueRow["skill"], GemQueueRow[]>();
+  for (const row of rows)
+    groups.set(row.skill, [...(groups.get(row.skill) ?? []), row]);
+  return [...groups].map(([skill, list]) => ({
+    key: list[0].key,
+    skill,
+    rows: list,
+  }));
 }

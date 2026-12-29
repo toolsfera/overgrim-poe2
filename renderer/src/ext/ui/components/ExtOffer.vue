@@ -66,8 +66,9 @@ const lines = computed(() => props.note.filter(Boolean));
   color: var(--ext-muted);
   font-size: var(--ext-text-sm);
 }
-/* Preço e carrinho são uma coisa só: a ponta da linha, na altura toda. */
+/* Preço e carrinho são uma coisa só: a ponta da linha, na altura toda, e ela inteira é o botão. */
 .ext-offer__buy {
+  position: relative;
   display: flex;
   flex: none;
   align-items: center;
@@ -76,5 +77,16 @@ const lines = computed(() => props.note.filter(Boolean));
   min-width: 2.5rem;
   padding: 0 var(--ext-space-2);
   background: color-mix(in srgb, var(--ext-ink) 6%, transparent);
+}
+.ext-offer__buy:has(:deep(.ext-buy)):hover {
+  background: var(--ext-selected);
+}
+.ext-offer__buy :deep(.ext-buy) {
+  position: static;
+}
+.ext-offer__buy :deep(.ext-buy)::after {
+  position: absolute;
+  inset: 0;
+  content: "";
 }
 </style>

@@ -123,18 +123,16 @@
         />
         <section class="ext-part" data-tone="goal">
           <h4>{{ slotList([slot]) }}</h4>
-          <p>
-            {{
-              current.special
-                ? here(current.rows[0])
-                : t("crafting.essences.best", [
-                    here(current.best),
-                    t(
-                      `crafting.essences.grade.${current.best.grade}`,
-                    ).toLowerCase(),
-                  ])
-            }}
-          </p>
+          <p v-if="current.special">{{ here(current.rows[0]) }}</p>
+          <ExtFacts
+            v-else
+            :facts="
+              current.rows.map((row) => ({
+                label: t(`crafting.essences.grade.${row.grade}`),
+                value: here(row),
+              }))
+            "
+          />
         </section>
         <section class="ext-part">
           <h4>{{ t("crafting.essences.versions") }}</h4>
@@ -488,7 +486,6 @@ export default defineComponent({
           icon: first.icon,
           special: first.special,
           rows: list,
-          best: list.at(-1)!,
           side: first.cells[groups.value[0]].lines[0]?.effects[0].gen,
           full: allRows.value.filter((row) => row.family.main.id === id),
         };
@@ -548,7 +545,7 @@ export default defineComponent({
 
 <style scoped>
 .ext-ess {
-  padding: var(--ext-space-3);
+  padding: var(--ext-window-pad);
   background: var(--ext-panel-surface);
 }
 .ext-ess__muted {

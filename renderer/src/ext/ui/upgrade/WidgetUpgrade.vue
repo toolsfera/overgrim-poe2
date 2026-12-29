@@ -277,7 +277,7 @@ export default defineComponent({
   width: min(60rem, 94vw);
   max-height: 84vh;
   overflow: auto;
-  padding: var(--ext-space-3);
+  padding: var(--ext-window-pad);
   background: var(--ext-panel-surface);
   color: var(--ext-ink);
   border: var(--ext-frame);

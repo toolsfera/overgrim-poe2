@@ -30,9 +30,6 @@ const waiting = computed(() => isSwapPending(props.mark));
 </script>
 
 <style scoped>
-.ext-swap {
-  position: relative;
-}
 .ext-swap[data-undo] {
   border-color: var(--ext-gold);
   color: var(--ext-gold);

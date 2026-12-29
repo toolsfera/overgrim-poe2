@@ -464,7 +464,7 @@ export default defineComponent({
 
 <style scoped>
 .ext-look {
-  padding: var(--ext-space-3);
+  padding: var(--ext-window-pad);
   background: var(--ext-panel-surface);
 }
 .ext-look__muted {

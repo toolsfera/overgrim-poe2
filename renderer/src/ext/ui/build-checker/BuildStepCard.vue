@@ -938,9 +938,9 @@ async function openPob() {
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
-  gap: var(--ext-space-3);
+  gap: var(--ext-space-4);
   width: 100%;
-  padding: var(--ext-space-1) var(--ext-space-3);
+  padding: var(--ext-space-2) var(--ext-space-4);
   border: var(--ext-frame);
   border-radius: var(--ext-radius);
   background: var(--ext-panel-surface);
@@ -973,7 +973,7 @@ async function openPob() {
 .ext-step__pills {
   display: flex;
   align-items: center;
-  gap: var(--ext-space-1);
+  gap: var(--ext-space-2);
   flex-shrink: 0;
 }
 .ext-step__pill {

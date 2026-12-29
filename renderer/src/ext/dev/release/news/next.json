@@ -11,8 +11,8 @@
     },
     {
       "type": "changed",
-      "pt": "Gemas sobre o jogo: a lista fixa mostra a troca de agora e as próximas, e o Modo Corte agrupa pela gema bruta que você tem.",
-      "en": "Gems over the game: the pinned list shows the current swap and the next ones, and Cut mode groups by uncut gem."
+      "pt": "Gemas sobre o jogo: a lista fixa mostra a troca de agora e as próximas e, também no Modo Corte, cada habilidade tem o nome no alto.",
+      "en": "Gems over the game: the pinned list shows the current swap and the next ones and, in Cut mode too, each skill has its name on top."
     },
     {
       "type": "changed",

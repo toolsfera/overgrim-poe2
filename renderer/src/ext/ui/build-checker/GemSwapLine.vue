@@ -47,7 +47,6 @@
         }}</span>
       </span>
       <span class="ext-gemline__why">
-        <template v-if="$slots.before"><slot name="before" /> · </template>
         <span
           class="ext-gemline__action"
           :data-swap="Boolean(pair?.take && pair.put) || undefined"
@@ -139,7 +138,7 @@ const alert = computed(() => alertOf(props));
   text-align: start;
 }
 .ext-gemline[data-size="big"] {
-  --art: 2.5rem;
+  --art: 2.125rem;
 }
 button.ext-gemline {
   cursor: pointer;
@@ -210,11 +209,11 @@ button.ext-gemline {
   color: var(--ext-muted);
   font-size: var(--ext-text-sm);
 }
-/* Com descrição, ela usa a largura toda embaixo do nome. */
+/* O ganho tem a coluna dele, no meio da altura: nunca fica por cima do nome nem do nível. */
 .ext-gemline[data-size="duel"] .ext-gemline__grid {
   grid-template:
     "art name end" auto
-    "art why why" auto / auto minmax(0, 1fr) auto;
+    "art why end" auto / auto minmax(0, 1fr) auto;
 }
 .ext-gemline__about {
   display: block;
@@ -248,8 +247,8 @@ button.ext-gemline {
     --art: 2.5rem;
     grid-template:
       "from art name end" auto
-      "from art why why" auto / 26% auto minmax(0, 1fr) auto;
-    gap: 0 var(--ext-space-3);
+      "from art why end" auto / 24% auto minmax(0, 1fr) minmax(7rem, auto);
+    gap: var(--ext-space-1) var(--ext-space-4);
   }
   .ext-gemline[data-size="duel"] .ext-gemline__from {
     grid-area: from;

@@ -30,7 +30,7 @@ defineProps<{
 .ext-tool {
   width: min(56rem, 94vw);
   max-height: 82vh;
-  padding: var(--ext-space-3);
+  padding: var(--ext-window-pad);
   overflow: auto;
   background: var(--ext-panel-surface);
   color: var(--ext-ink);

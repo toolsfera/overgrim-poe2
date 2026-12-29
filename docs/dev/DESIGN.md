@@ -6,13 +6,13 @@ Uma tela nova se monta com as peças abaixo. O que muda entre telas é o conteú
 
 Toda janela do painel usa `ExtWidgetLayout` na raiz, com a classe dela. Cada coisa tem um lugar:
 
-| Lugar     | O que vai                                                                                            | Nunca                       |
-| --------- | ---------------------------------------------------------------------------------------------------- | --------------------------- |
-| `header`  | `ExtBanner` com o nome, de quem são os dados e, em `actions`, os atalhos da janela                   | Aviso longo, segundo título |
-| `toolbar` | O que muda o conteúdo: peça, abas, filtros e busca, na mesma fileira quando couber                   | Texto de explicação         |
-| corpo     | A decisão primeiro, depois o conteúdo. Dicas e fontes no fim                                         | Título que repete a aba     |
-| `aside`   | O que se consulta enquanto lê: defesas, ficha do escolhido. `aside="before"` sobe em janela estreita | Ação principal              |
-| `footer`  | Só controles, presos à vista                                                                         | Dicas                       |
+| Lugar     | O que vai                                                                                     | Nunca                       |
+| --------- | --------------------------------------------------------------------------------------------- | --------------------------- |
+| `header`  | `ExtBanner` com o nome, de quem são os dados e, em `actions`, os atalhos da janela            | Aviso longo, segundo título |
+| `toolbar` | O que muda o conteúdo: peça, abas, filtros e busca, na mesma fileira quando couber            | Texto de explicação         |
+| corpo     | A decisão primeiro, depois o conteúdo. Dicas e fontes no fim                                  | Título que repete a aba     |
+| `aside`   | O que se consulta enquanto lê: a ficha do escolhido. `aside="before"` sobe em janela estreita | Ação principal              |
+| `footer`  | Só controles, presos à vista                                                                  | Dicas                       |
 
 A lateral abre a partir de 64rem de largura da janela. Ferramentas usam `ToolPanel`, que já traz tudo isso.
 Caixa dentro de caixa: no máximo um fundo por nível, sem contorno. O contorno marca a escolhida ou um aviso.
@@ -30,6 +30,9 @@ Uma janela nova começa por um destes. Misturar dois numa tela só, apenas em ab
 
 - **Superfície:** cada parte é um `.ext-part` (ou uma das peças acima) com `--ext-surface`, `--ext-pad-part` e `--ext-space-3` entre
   uma e outra. `data-tone="mine|goal|care|soft"` diz de quem é a parte. Sem contorno e sem linha.
+- **Respiro da janela:** `--ext-window-pad` em volta de tudo e `--ext-space-3` depois do cabeçalho. O número que resume a tela (as defesas,
+  no Verificador) fica no alto, de ponta a ponta, não na lateral.
+- **Aba e conteúdo são uma peça só:** a cor da aba escolhida continua numa faixa por cima do conteúdo (`BuildCheckerReport.vue`).
 - **`ExtNow` é um só por tela.** Leva o próximo passo, onde se está ou o que falta.
 - **Poucos números que contam a história:** `ExtFigures`. Rótulo e valor em lista: `ExtFacts`.
 - **Tabela em janela estreita:** `ext-table--stack`, com `data-label` em cada célula.
@@ -113,10 +116,12 @@ O `cta` tem a altura do nível 2, com 1rem dos lados e letra de 1rem. A letra da
 - **Uma coisa contra a outra:** `ExtDuel`. O que se tem à esquerda, o que se quer à direita, a seta no encontro.
 - **Item que dá para comprar ou fazer:** `ExtOffer`. Preço e carrinho ficam presos na ponta da linha, nunca soltos ao lado do nome.
 - **Cuidado numa linha:** `ExtAlertIcon`, um ícone amarelo com o motivo na dica. Nada de frase colorida no meio da lista.
-- **Troca de gema:** `GemSwapLine` com os textos de `use-gem-line.ts`, ou `GemStepRow` com copiar e "já troquei". A que sai aponta para a que
+- **Troca de gema:** `GemSwapLine` com os textos de `use-gem-line.ts`, ou `GemStepRow` com copiar e "já troquei". Sobre o
+  jogo, a habilidade é a faixa pintada de `GemSkillHead` e as trocas dela entram um pouco para dentro, também no Modo Corte. A que sai aponta para a que
   entra, e o nome forte é o da que se procura no jogo. Encaixe tracejado com "+" é lugar livre; com "×", lugar que fica vazio.
 - **Tabela:** `<table class="ext-table">` (`theme/table.css`). Número e preço levam `ext-table__num`,
   título de grupo `ext-table__group`, linha escolhida `data-on`. Preço sempre na última coluna.
+  Mouse em cima é `--ext-hover` e escolhida é `--ext-selected`, sempre mais claras que a linha listrada.
 - **Trocar de tela dentro da janela:** `<ExtTabs nav>`, o mais forte.
 - **Escolher uma opção:** `ExtTabs`.
 - **Escolher pela arte:** `.ext-pieces` com `.ext-piece`; a faixa de estado é `.ext-piece__state`
@@ -130,11 +135,14 @@ O `cta` tem a altura do nível 2, com 1rem dos lados e letra de 1rem. A letra da
 - **Escolher um item, gema ou busca:** `.ext-chip`, ícone e nome.
 - **Perguntar à IA:** `ContextualAi`. O botão é um `ExtButton` sem margem: o espaço em volta e o que
   acontece com a linha quando ela abre são da tela que o usa.
-- **Comparar ganhos:** `build-checker/ImpactRow.vue`: arte, nome, barra de um tom só e a porcentagem escrita,
-  sempre nas mesmas colunas. Dourado soma, vermelho tira. Zero é "não muda o dano", nunca "inútil".
+- **Comparar ganhos:** `build-checker/ImpactRow.vue`: arte, nome, a porcentagem escrita e um traço fino
+  embaixo com o tamanho do ganho, sempre nas mesmas colunas. Dourado soma, vermelho tira. Zero é "não muda o dano", nunca "inútil".
 - **Fixo sobre o jogo:** widget sem a flag `invisible-on-blur`, com `keep-size` e alças
   (`leveling/WidgetXpTracker.vue`, `build-checker/WidgetGemSteps.vue`). Só mostra, porque o mouse passa
   direto para o jogo. O botão do canto (`hud/HudSwitch.vue`) isola esses widgets para arrumar a tela.
+- **Ícone que clica:** a área é toda a folga em volta dele, nunca só o desenho (`ExtOffer`, `ExtTick`, X das abas).
+- **Janelas abertas** (`dock/DockTabs.vue`): cada aba guarda o lugar dela. "Mais N" abre todas por assunto, na ordem do menu, e fecha ao
+  escolher.
 - **Abrir mais:** `ExtFold`, nunca `<details>` direto.
 - **Tudo que abre e fecha tem a flecha:** para baixo fechado, para cima aberto, girando no clique. `ExtButton` e `ExtFold` já
   fazem isso com `aria-expanded`. Em botão próprio: `<ExtIcon name="chevron-down" class="ext-chevron" />` dentro dele.

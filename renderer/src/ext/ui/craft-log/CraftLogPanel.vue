@@ -397,7 +397,7 @@ const timeline = computed(() =>
   gap: var(--ext-space-3);
   width: 28rem;
   max-height: 90vh;
-  padding: var(--ext-space-3);
+  padding: var(--ext-window-pad);
   overflow-y: auto;
   background: var(--ext-panel-surface);
   font-size: var(--ext-text-md);

@@ -596,7 +596,7 @@ export default defineComponent({
 .ext-gemw {
   box-sizing: border-box;
   width: max-content;
-  min-width: min(30rem, 90vw);
+  min-width: min(33rem, 90vw);
   max-width: min(44rem, 92vw);
   padding: var(--ext-space-4);
   border-radius: var(--ext-radius);

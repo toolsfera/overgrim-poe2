@@ -1,7 +1,7 @@
 <template>
   <Widget :config="config" move-handles="corners">
     <ExtFrame>
-      <ExtWidgetLayout class="ext-theme ext-bc" aside="before">
+      <ExtWidgetLayout class="ext-theme ext-bc">
         <template #header>
           <ExtBanner art="build-checker" :title="t('build_checker.name')">
             <!-- Com a build escolhida, o cabeçalho diz qual é; o formulário só abre para trocar. -->
@@ -171,6 +171,59 @@
           {{ t("build_checker.loading") }}
         </p>
         <p v-for="(e, i) in errors" :key="i" class="ext-bc__error">{{ e }}</p>
+        <!-- Quem é o personagem, antes do que melhorar nele: vale para as três abas. -->
+        <div v-if="analysis" class="ext-bc__self">
+          <DefenceTiles
+            v-if="analysis.defences.length"
+            :rows="analysis.defences"
+            :level="analysis.character.level"
+            :aria-label="t('build_checker.defence.title')"
+          />
+          <ExtNote
+            v-if="mismatchText"
+            callout
+            tone="warn"
+            role="status"
+            :text="mismatchText"
+          />
+          <ExtWell
+            v-if="analysis.worn.length + analysis.swaps.length > 0"
+            :title="t('build_checker.worn.title')"
+          >
+            <div class="ext-bc__worn">
+              <ul>
+                <li v-for="w in analysis.worn" :key="w.item.slot">
+                  <span class="ext-bc__muted">{{
+                    t(`build_checker.slot.${w.item.slot}`)
+                  }}</span>
+                  <span>{{ w.label }}</span>
+                  <ExtButton
+                    icon-only
+                    small
+                    variant="ghost"
+                    icon="undo"
+                    :label="t('build_checker.worn.undo')"
+                    @click="undoWorn(w.item.slot)"
+                  />
+                </li>
+                <li v-for="swap in analysis.swaps" :key="swap.at">
+                  <span class="ext-bc__muted">{{
+                    t("build_checker.gems.swapped_name")
+                  }}</span>
+                  <span>{{ swapText(swap) }}</span>
+                  <ExtButton
+                    icon-only
+                    small
+                    variant="ghost"
+                    icon="undo"
+                    :label="t('build_checker.gems.swapped_undo')"
+                    @click="undoSwap(swap.at)"
+                  />
+                </li>
+              </ul>
+            </div>
+          </ExtWell>
+        </div>
         <BuildCheckerReport v-if="analysis" ref="report" :analysis="analysis" />
         <BuildReportTips
           v-if="analysis"
@@ -180,65 +233,6 @@
             analysis.swaps.length ? t('build_checker.gems.swapped_note') : '',
           ]"
         />
-
-        <!-- Quem é o personagem: consulta-se enquanto se lê a peça ou a gema. -->
-        <template v-if="analysis" #aside>
-          <div class="ext-bc__aside">
-            <section v-if="analysis.defences.length">
-              <h3 class="ext-caption">
-                {{ t("build_checker.defence.title") }}
-              </h3>
-              <DefenceTiles
-                :rows="analysis.defences"
-                :level="analysis.character.level"
-              />
-            </section>
-            <ExtNote
-              v-if="mismatchText"
-              callout
-              tone="warn"
-              role="status"
-              :text="mismatchText"
-            />
-            <ExtWell
-              v-if="analysis.worn.length + analysis.swaps.length > 0"
-              :title="t('build_checker.worn.title')"
-            >
-              <div class="ext-bc__worn">
-                <ul>
-                  <li v-for="w in analysis.worn" :key="w.item.slot">
-                    <span class="ext-bc__muted">{{
-                      t(`build_checker.slot.${w.item.slot}`)
-                    }}</span>
-                    <span>{{ w.label }}</span>
-                    <ExtButton
-                      icon-only
-                      small
-                      variant="ghost"
-                      icon="undo"
-                      :label="t('build_checker.worn.undo')"
-                      @click="undoWorn(w.item.slot)"
-                    />
-                  </li>
-                  <li v-for="swap in analysis.swaps" :key="swap.at">
-                    <span class="ext-bc__muted">{{
-                      t("build_checker.gems.swapped_name")
-                    }}</span>
-                    <span>{{ swapText(swap) }}</span>
-                    <ExtButton
-                      icon-only
-                      small
-                      variant="ghost"
-                      icon="undo"
-                      :label="t('build_checker.gems.swapped_undo')"
-                      @click="undoSwap(swap.at)"
-                    />
-                  </li>
-                </ul>
-              </div>
-            </ExtWell>
-          </div>
-        </template>
 
         <template v-if="analysis" #footer>
           <div class="ext-bc__tools">
@@ -945,7 +939,7 @@ export default defineComponent({
   width: 30rem;
   max-height: 75vh;
   overflow-y: auto;
-  padding: var(--ext-space-3);
+  padding: var(--ext-window-pad);
   background: var(--ext-panel-surface);
   color: var(--ext-ink);
   border: var(--ext-frame);
@@ -1024,13 +1018,10 @@ export default defineComponent({
   color: var(--ext-ink);
   font: normal var(--ext-text-lg) var(--ext-font-display);
 }
-.ext-bc__aside {
+.ext-bc__self {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--ext-space-3);
-}
-.ext-bc__aside > section {
-  display: grid;
-  gap: var(--ext-space-1);
 }
 .ext-bc__live {
   display: flex;

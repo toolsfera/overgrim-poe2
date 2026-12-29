@@ -171,8 +171,6 @@ export const checkerEn = {
     },
     cut: {
       best_supports: "Best supports for {skill}",
-      remove_group: "Take out",
-      no_cut: "Not cut",
       hide_supports: "Hide PoB supports",
       loading_pob: "Asking PoB…",
       no_pob: "No PoB engine available for this build.",
@@ -474,8 +472,6 @@ export const checkerPt: typeof checkerEn = {
     },
     cut: {
       best_supports: "Melhores reforços para {skill}",
-      remove_group: "Tirar",
-      no_cut: "Não se corta",
       hide_supports: "Fechar reforços do PoB",
       loading_pob: "Consultando o PoB…",
       no_pob: "Motor do PoB indisponível para esta build.",

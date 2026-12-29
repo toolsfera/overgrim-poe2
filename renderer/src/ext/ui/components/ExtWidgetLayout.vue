@@ -55,6 +55,7 @@ withDefaults(
 .ext-widget-layout__header {
   grid-area: header;
   min-width: 0;
+  margin-bottom: var(--ext-space-3);
 }
 .ext-widget-layout__toolbar {
   grid-area: toolbar;
@@ -88,16 +89,16 @@ withDefaults(
 .ext-widget-layout__footer {
   grid-area: footer;
   position: sticky;
-  bottom: calc(-1 * var(--ext-layout-pad, var(--ext-space-3)));
+  bottom: calc(-1 * var(--ext-layout-pad, var(--ext-window-pad)));
   z-index: 2;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--ext-space-2);
   min-width: 0;
-  margin: var(--ext-space-3) calc(-1 * var(--ext-space-3))
-    calc(-1 * var(--ext-space-3));
-  padding: var(--ext-space-2) var(--ext-space-3);
+  margin: var(--ext-space-4) calc(-1 * var(--ext-window-pad))
+    calc(-1 * var(--ext-window-pad));
+  padding: var(--ext-space-3) var(--ext-window-pad);
   background: color-mix(in srgb, var(--ext-bg) 60%, var(--ext-panel));
   box-shadow: 0 -0.5rem 0.75rem -0.5rem rgb(0 0 0 / 0.6);
 }

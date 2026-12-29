@@ -298,7 +298,7 @@ function openGem(name: string) {
   align-items: center;
   justify-content: space-between;
   gap: var(--ext-space-1) var(--ext-space-4);
-  padding: var(--ext-space-2) var(--ext-space-4);
+  padding: var(--ext-space-3) var(--ext-space-5);
   background: color-mix(in srgb, var(--ext-verdict-caution) 7%, transparent);
   color: var(--ext-verdict-caution);
 }
@@ -317,7 +317,7 @@ function openGem(name: string) {
   height: 1.5rem;
 }
 .ext-gemv__group {
-  padding: var(--ext-space-3);
+  padding: var(--ext-space-4);
 }
 .ext-gemv__group + .ext-gemv__group {
   padding-top: 0;
@@ -342,8 +342,8 @@ function openGem(name: string) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--ext-space-2) var(--ext-space-3);
-  padding: var(--ext-pad-box);
+  gap: var(--ext-space-3) var(--ext-space-4);
+  padding: var(--ext-pad-part);
 }
 .ext-gemv__sheet > header > img {
   width: 3.25rem;
@@ -377,9 +377,9 @@ function openGem(name: string) {
 .ext-gemv__swaps li {
   display: flex;
   align-items: center;
-  gap: var(--ext-space-3);
-  min-height: 3.5rem;
-  padding: var(--ext-space-1) var(--ext-space-4);
+  gap: var(--ext-space-4);
+  min-height: 4rem;
+  padding: var(--ext-space-3) var(--ext-space-5);
 }
 /* Marcada: a linha recua e só o "Desfazer" continua aceso. */
 .ext-gemv__swaps li[data-waiting] > :not(.ext-swap) {
@@ -389,8 +389,8 @@ function openGem(name: string) {
   display: flex;
   flex: none;
   align-items: center;
-  gap: 2px;
-  min-width: 4.75rem;
+  gap: var(--ext-space-2);
+  min-width: 5.5rem;
   color: var(--ext-muted);
   font-size: var(--ext-text-sm);
   white-space: nowrap;
@@ -424,8 +424,8 @@ function openGem(name: string) {
 .ext-gemv__rest {
   display: grid;
   align-content: start;
-  gap: var(--ext-space-4);
-  padding: var(--ext-pad-box);
+  gap: var(--ext-space-5);
+  padding: var(--ext-pad-part);
   background: color-mix(in srgb, var(--ext-ink) 4%, transparent);
 }
 .ext-gemv__rest h4 {
@@ -442,12 +442,12 @@ function openGem(name: string) {
 }
 .ext-gemv__rest ul {
   display: grid;
-  gap: var(--ext-space-3);
+  gap: var(--ext-space-4);
 }
 .ext-gemv__rest li {
   display: flex;
   align-items: flex-start;
-  gap: var(--ext-space-2);
+  gap: var(--ext-space-3);
 }
 .ext-gemv__rest strong {
   display: block;
@@ -468,9 +468,9 @@ function openGem(name: string) {
   .ext-gemv__sides {
     display: grid;
     /* A mesma emenda das linhas: a largura delas sem o nível, o carrinho e o quadradinho. */
-    grid-template-columns: calc((100% - 10rem) * 0.26) 6.75rem minmax(0, 1fr);
-    gap: var(--ext-space-3);
-    padding: var(--ext-space-2) var(--ext-space-4) 0;
+    grid-template-columns: calc((100% - 13.5rem) * 0.24) 6.75rem minmax(0, 1fr);
+    gap: var(--ext-space-4);
+    padding: var(--ext-space-4) var(--ext-space-5) 0;
     color: var(--ext-muted);
     font-family: var(--ext-font-display);
   }

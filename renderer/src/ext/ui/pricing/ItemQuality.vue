@@ -1046,7 +1046,7 @@ function reasonNote(reason: Exclude<FitReason, { kind: "priority" }>): Note {
   display: flex;
   flex-direction: column;
   gap: var(--ext-space-4);
-  padding: var(--ext-space-3);
+  padding: var(--ext-window-pad);
   background: var(--ext-panel);
   color: var(--ext-ink);
   font-family: var(--ext-font-body);

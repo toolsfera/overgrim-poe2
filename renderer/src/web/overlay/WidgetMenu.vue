@@ -538,7 +538,8 @@ export default defineComponent({
 .ext-menu--v3 .ext-menu__bar {
   width: 100%;
   align-items: center;
-  padding: var(--ext-space-2) var(--ext-space-3);
+  gap: var(--ext-space-3);
+  padding: var(--ext-space-3) var(--ext-space-4);
 }
 .ext-menu--v3 .ext-menu__groups {
   flex: 0 1 auto;

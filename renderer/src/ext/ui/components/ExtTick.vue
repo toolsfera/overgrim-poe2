@@ -22,6 +22,7 @@ withDefaults(defineProps<{ label: string; on?: boolean; icon?: IconName }>(), {
 
 <style scoped>
 .ext-tick {
+  position: relative;
   display: grid;
   flex: none;
   place-items: center;
@@ -30,6 +31,12 @@ withDefaults(defineProps<{ label: string; on?: boolean; icon?: IconName }>(), {
   border: 1px solid var(--ext-field-line);
   border-radius: var(--ext-radius);
   color: var(--ext-verdict-run);
+}
+/* O quadrado é pequeno: o clique vale também na folga em volta. */
+.ext-tick::before {
+  position: absolute;
+  inset: calc(-1 * var(--ext-space-2));
+  content: "";
 }
 .ext-tick .ext-icon {
   opacity: 0;

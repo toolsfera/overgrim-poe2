@@ -503,7 +503,7 @@ function addValue(field: "loot" | "cost") {
   width: min(29rem, 92vw);
   max-height: 82vh;
   overflow-y: auto;
-  padding: var(--ext-space-3);
+  padding: var(--ext-window-pad);
   background: var(--ext-panel-surface);
   border: var(--ext-frame);
 }

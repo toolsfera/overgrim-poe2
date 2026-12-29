@@ -559,7 +559,7 @@ function openWorkshop() {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--ext-space-2) var(--ext-space-3);
-  padding: var(--ext-pad-box);
+  padding: var(--ext-pad-part);
 }
 /* O motivo tem espaço para quebrar antes de disputar largura com a busca. */
 .ext-piece-view__head p {
@@ -589,7 +589,7 @@ function openWorkshop() {
 .ext-piece-view__options {
   display: grid;
   gap: var(--ext-space-4);
-  padding: var(--ext-pad-box);
+  padding: var(--ext-pad-part);
 }
 .ext-piece-view__options > div {
   display: grid;
@@ -631,7 +631,7 @@ function openWorkshop() {
   gap: var(--ext-space-2);
 }
 .ext-piece-view__market {
-  padding: var(--ext-pad-box);
+  padding: var(--ext-pad-part);
 }
 .ext-piece-view__market h4 {
   color: var(--ext-muted);

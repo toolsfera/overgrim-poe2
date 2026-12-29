@@ -6,14 +6,10 @@
       :level="lowExpected"
     />
 
-    <!-- Com a gema bruta na mão, o que dá para cortar com ela. -->
-    <ol v-if="groups.length" class="ext-gemc__groups">
-      <li v-for="group in groups" :key="group.key" :data-uncut="group.uncut">
-        <div class="ext-gemc__uncut" :title="group.hint">
-          <img v-if="group.icon" :src="group.icon" alt="" draggable="false" />
-          <ExtIcon v-else name="minus" />
-          <strong>{{ group.label }}</strong>
-        </div>
+    <!-- Cada habilidade com o que cortar para ela, igual à lista fixa e à tela do jogo. -->
+    <ol v-if="groups.length">
+      <li v-for="group in groups" :key="group.key">
+        <GemSkillHead :name="group.skill.name" :icon="group.skill.icon" />
         <ul>
           <GemStepRow
             v-for="row in group.rows"
@@ -21,7 +17,9 @@
             :line="row.line"
             :gem="row.gem"
             :mark="row.mark"
-            :skill="row.uncut === 'skill' ? undefined : row.skill.name"
+            :level="levelOf(row)"
+            :cut-icon="iconOf(row)"
+            :cut-hint="hintOf(row)"
             :selected="focused?.key === row.key"
             :act="`focus:${row.key}`"
             @pick="emit('focus-step', row.key)"
@@ -178,6 +176,7 @@ import type { Gem } from "../../core/reference/gems";
 import { ExtButton, ExtIcon } from "../components";
 import { useExtI18n } from "../i18n";
 import GemCopyButton from "./GemCopyButton.vue";
+import GemSkillHead from "./GemSkillHead.vue";
 import GemStatusBar from "./GemStatusBar.vue";
 import GemStepRow from "./GemStepRow.vue";
 import {
@@ -187,7 +186,7 @@ import {
 } from "./accepted-outside-store";
 import { useGemLine } from "./use-gem-line";
 import { useGemPlan } from "./use-gem-plan";
-import { useGemQueue, type GemQueueRow } from "./use-gem-queue";
+import { bySkill, useGemQueue, type GemQueueRow } from "./use-gem-queue";
 
 export interface PobSupportItem {
   name: string;
@@ -204,7 +203,7 @@ export interface PobSupportsState {
   items: PobSupportItem[];
 }
 
-/** O que falta fazer ao lado da tela de Lapidação, pelo nível da gema bruta que cada corte pede. */
+/** O que falta fazer ao lado da tela de Lapidação, habilidade por habilidade. */
 const props = defineProps<{
   character: CharacterSnapshot;
   findings: Finding[];
@@ -236,37 +235,19 @@ const { todo, outsideCards, capacity, lowGems, lowExpected, uncut } =
 const queue = useGemQueue(todo);
 
 /** Quantas cabem sem cobrir a tela do jogo. */
-const FIRST = 8;
-const ORDER = { skill: 0, support: 1, none: 2 };
-
-const groups = computed(() => {
-  const rows = props.expanded ? queue.value : queue.value.slice(0, FIRST);
-  const byUncut = new Map<string, GemQueueRow[]>();
-  for (const row of rows) {
-    const key = `${row.uncut}-${row.uncut === "none" ? 0 : row.gem.tier}`;
-    byUncut.set(key, [...(byUncut.get(key) ?? []), row]);
-  }
-  return [...byUncut]
-    .map(([key, list]) => {
-      const [{ uncut: kind, gem }] = list;
-      return {
-        key,
-        uncut: kind,
-        tier: gem.tier,
-        rows: list,
-        icon: kind === "none" ? undefined : uncut.value[kind],
-        label:
-          kind === "none"
-            ? t("build_checker.gems.cut.remove_group")
-            : shortLevel(gem.tier) || t("build_checker.gems.cut.no_cut"),
-        hint:
-          kind === "none"
-            ? undefined
-            : t(`build_checker.gems.guide.uncut_${kind}`, [gem.tier]),
-      };
-    })
-    .sort((a, b) => ORDER[a.uncut] - ORDER[b.uncut] || b.tier - a.tier);
-});
+const FIRST = 6;
+const groups = computed(() =>
+  bySkill(props.expanded ? queue.value : queue.value.slice(0, FIRST)),
+);
+/** De que gema bruta a troca sai; o que só se tira não se corta. */
+const levelOf = (row: GemQueueRow) =>
+  row.uncut === "none" ? "" : shortLevel(row.gem.tier);
+const iconOf = (row: GemQueueRow) =>
+  row.uncut === "none" ? undefined : uncut.value[row.uncut];
+const hintOf = (row: GemQueueRow) =>
+  row.uncut === "none"
+    ? undefined
+    : t(`build_checker.gems.guide.uncut_${row.uncut}`, [row.gem.tier]);
 
 const focused = computed(
   () =>
@@ -315,39 +296,9 @@ const nextStage = computed(() =>
 .ext-gemc > :deep(.ext-gemstatus) {
   padding: 0 var(--ext-space-4) var(--ext-space-2);
 }
-.ext-gemc__groups > li {
-  display: grid;
-  grid-template-columns: 4.25rem minmax(0, 1fr);
-}
-.ext-gemc__groups > li:nth-child(odd) {
-  background: color-mix(in srgb, var(--ext-ink) 5%, transparent);
-}
-.ext-gemc__groups ul {
-  align-self: center;
-  min-width: 0;
-}
-.ext-gemc__uncut {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  padding: var(--ext-space-1);
-  background: color-mix(in srgb, var(--ext-bronze) 16%, transparent);
-}
-[data-uncut="none"] > .ext-gemc__uncut {
-  background: none;
-  color: var(--ext-muted);
-}
-.ext-gemc__uncut img {
-  width: 2rem;
-  height: 2rem;
-  object-fit: contain;
-}
-.ext-gemc__uncut strong {
-  color: var(--ext-gold);
-  font: normal var(--ext-text-md) var(--ext-font-display);
-}
-[data-uncut="none"] > .ext-gemc__uncut strong {
-  color: inherit;
+/* As trocas entram um pouco para dentro: são da habilidade da faixa de cima. */
+.ext-gemc ol ul {
+  --row-in: calc(var(--ext-space-4) + var(--ext-space-3));
 }
 .ext-gemc__empty {
   display: flex;

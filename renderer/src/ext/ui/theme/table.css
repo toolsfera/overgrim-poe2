@@ -45,10 +45,14 @@
 .ext-table__pick {
   cursor: pointer;
 }
-.ext-table > tbody > tr:not(.ext-table__group):hover > * {
-  background: color-mix(in srgb, var(--ext-gold) 3.5%, transparent);
+/* O mouse clareia por cima do que a linha já tem; a escolhida continua a mais forte. */
+.ext-table > tbody > tr:not(.ext-table__group, .ext-table__aside):hover > * {
+  background: var(--ext-hover);
 }
-.ext-table > tbody > tr[data-on="true"] > * {
+.ext-table
+  > tbody
+  > tr:is([data-on="true"], [data-on="true"]:hover):not(.ext-table__group)
+  > * {
   background: var(--ext-selected);
 }
 /* Linha sem fundo próprio: a ficha que abre embaixo da escolhida. */

@@ -9,7 +9,7 @@
       <template #actions>
         <ExtButton
           icon="buy"
-          :variant="skip ? 'cta' : 'default'"
+          variant="cta"
           :label="t('build_checker.gear.buy')"
           :hint="t('build_checker.gear.buy_hint')"
           @click="

@@ -13,42 +13,39 @@
 
     <!-- Recolhida: a troca de agora em destaque e as próximas, para cobrir pouco do jogo. -->
     <template v-else-if="!expanded">
-      <section class="ext-geml__now">
-        <header>
-          <img :src="now.skill.icon" alt="" draggable="false" />
-          <h4>{{ now.skill.name }}</h4>
-          <span>{{ t("build_checker.gems.pending_count", queue.length) }}</span>
-        </header>
+      <section
+        v-for="(group, at) in first"
+        :key="group.key"
+        :class="at === 0 && 'ext-geml__now'"
+      >
+        <GemSkillHead :name="group.skill.name" :icon="group.skill.icon">
+          <span v-if="at === 0">{{
+            t("build_checker.gems.pending_count", queue.length)
+          }}</span>
+        </GemSkillHead>
         <ul>
           <GemStepRow
-            size="big"
-            :line="now.line"
-            :gem="now.gem"
-            :mark="now.mark"
-            :level="levelOf(now)"
+            v-for="(row, index) in group.rows"
+            :key="row.key"
+            :size="at === 0 && index === 0 ? 'big' : undefined"
+            :line="row.line"
+            :gem="row.gem"
+            :mark="row.mark"
+            :level="levelOf(row)"
           />
         </ul>
       </section>
-      <ol v-if="next.length" class="ext-geml__next">
-        <GemStepRow
-          v-for="row in next"
-          :key="row.key"
-          :line="row.line"
-          :gem="row.gem"
-          :mark="row.mark"
-          :level="levelOf(row)"
-          :skill="row.skill.name"
-        />
-      </ol>
     </template>
 
     <!-- Aberta: tudo, por habilidade, como a tela do jogo mostra. -->
     <ol v-else class="ext-geml__list">
-      <li v-for="(card, index) in todo" :key="card.key" class="ext-geml__card">
-        <header :title="card.english">
-          <b>{{ index + 1 }}</b>
-          <img :src="card.icon" alt="" draggable="false" />
-          <h4>{{ card.name }}</h4>
+      <li v-for="(card, index) in todo" :key="card.key">
+        <GemSkillHead
+          :name="card.name"
+          :icon="card.icon"
+          :order="index + 1"
+          :title="card.english"
+        >
           <template v-if="card.missing">
             <small :title="card.cut?.hint">{{ shortLevel(card.tier) }}</small>
             <GemCopyButton
@@ -56,7 +53,7 @@
               :hint="card.cut?.hint || card.english"
             />
           </template>
-        </header>
+        </GemSkillHead>
         <p v-if="card.missing" class="ext-geml__miss">
           {{ t("build_checker.gems.get_skill") }} {{ card.becomes }}
         </p>
@@ -142,6 +139,7 @@ import type { Gem } from "../../core/reference/gems";
 import { ExtButton, ExtIcon } from "../components";
 import { useExtI18n } from "../i18n";
 import GemCopyButton from "./GemCopyButton.vue";
+import GemSkillHead from "./GemSkillHead.vue";
 import GemStatusBar from "./GemStatusBar.vue";
 import GemStepRow from "./GemStepRow.vue";
 import GemSwapLine from "./GemSwapLine.vue";
@@ -152,7 +150,7 @@ import {
 } from "./accepted-outside-store";
 import { useGemLine } from "./use-gem-line";
 import { useGemPlan } from "./use-gem-plan";
-import { useGemQueue, type GemQueueRow } from "./use-gem-queue";
+import { bySkill, useGemQueue, type GemQueueRow } from "./use-gem-queue";
 
 /** A lista fixa: a troca de agora e as próximas ou, aberta, todas por habilidade. */
 const props = defineProps<{
@@ -170,9 +168,9 @@ const { todo, outsideCards, capacity, lowGems, lowExpected } =
   useGemPlan(props);
 const queue = useGemQueue(todo);
 
-const NEXT = 3;
-const now = computed(() => queue.value[0]);
-const next = computed(() => queue.value.slice(1, 1 + NEXT));
+/** A troca de agora e as três seguintes. */
+const FIRST = 4;
+const first = computed(() => bySkill(queue.value.slice(0, FIRST)));
 /** O que sai não se corta: sem nível para mostrar. */
 const levelOf = (row: GemQueueRow) =>
   row.line.leaving ? "" : shortLevel(row.gem.tier);
@@ -196,51 +194,27 @@ const outsideShown = computed(
 .ext-geml > :deep(.ext-gemstatus) {
   padding: 0 var(--ext-space-4) var(--ext-space-2);
 }
+/* As trocas entram um pouco para dentro: são da habilidade da faixa de cima. */
+.ext-geml ul {
+  --row-in: calc(var(--ext-space-4) + var(--ext-space-3));
+}
+.ext-geml__now ul {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--ext-bronze) 16%, transparent)
+  );
+}
 .ext-geml h4 {
-  flex: 1;
-  min-width: 0;
   color: var(--ext-ink);
   font: normal var(--ext-text-md) var(--ext-font-display);
 }
-.ext-geml header {
-  display: flex;
-  align-items: center;
-  gap: var(--ext-space-2);
-  padding: var(--ext-space-2) var(--ext-space-4) 0;
-  color: var(--ext-muted);
-}
-.ext-geml header img {
-  width: 1.5rem;
-  height: 1.5rem;
-  object-fit: contain;
-}
-.ext-geml header b {
-  min-width: 1rem;
-  color: var(--ext-gold);
-  font: normal var(--ext-text-md) var(--ext-font-display);
-  text-align: center;
-}
-.ext-geml__now {
-  padding-bottom: var(--ext-space-1);
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--ext-bronze) 8%, transparent),
-    color-mix(in srgb, var(--ext-bronze) 26%, transparent)
-  );
-}
-.ext-geml__now h4 {
-  font-size: var(--ext-text-lg);
-}
-.ext-geml__next,
-.ext-geml__card:nth-child(odd),
 .ext-geml__outside {
   background: color-mix(in srgb, var(--ext-ink) 5%, transparent);
 }
-.ext-geml__card {
-  padding-bottom: var(--ext-space-1);
-}
 .ext-geml .ext-geml__miss {
-  padding: 0 var(--ext-space-4) var(--ext-space-1);
+  padding: var(--ext-space-2) var(--ext-space-4) 0
+    calc(var(--ext-space-4) + var(--ext-space-3));
   color: var(--ext-muted);
 }
 .ext-geml .ext-geml__done {

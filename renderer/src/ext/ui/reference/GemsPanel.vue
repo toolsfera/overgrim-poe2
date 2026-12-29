@@ -455,7 +455,7 @@ export default defineComponent({
 
 <style scoped>
 .ext-gems {
-  padding: var(--ext-space-3);
+  padding: var(--ext-window-pad);
   background: var(--ext-panel-surface);
   font-size: 0.875rem;
 }

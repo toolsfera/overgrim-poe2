@@ -66,6 +66,8 @@
   /* Acompanha a peça "Espaço": quem aperta a tela aperta tudo junto. */
   --ext-space-5: calc(var(--ext-space-4) * 1.25);
   /* Respiro de cada tipo de caixa: conteúdo, linha clicável ou número, e etiqueta. */
+  /** O recuo da janela inteira; o cabeçalho e o rodapé encostam nas bordas descontando ele. */
+  --ext-window-pad: var(--ext-space-4);
   --ext-pad-box: var(--ext-space-3) var(--ext-space-4);
   --ext-pad-row: var(--ext-space-2) var(--ext-space-3);
   --ext-pad-chip: var(--ext-space-1) var(--ext-space-2);

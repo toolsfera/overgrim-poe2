@@ -64,7 +64,7 @@ const showsMods = ({ row, unique }: GearPiece) =>
   gap: var(--ext-space-2);
   align-content: start;
   margin: 0;
-  padding: var(--ext-space-3);
+  padding: var(--ext-space-4);
   list-style: none;
 }
 .ext-gear__pick {

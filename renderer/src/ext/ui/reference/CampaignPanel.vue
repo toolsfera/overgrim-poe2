@@ -363,7 +363,7 @@ export default defineComponent({
 
 <style scoped>
 .ext-camp {
-  padding: var(--ext-space-3);
+  padding: var(--ext-window-pad);
   background: var(--ext-panel-surface);
   font-size: 0.875rem;
 }

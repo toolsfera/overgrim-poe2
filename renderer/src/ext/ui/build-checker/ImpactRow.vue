@@ -1,5 +1,5 @@
 <template>
-  <!-- O número diz tudo; a barra ao fundo só deixa comparar de relance. -->
+  <!-- O número diz tudo; o traço embaixo só deixa comparar de relance. -->
   <div
     class="ext-impact-row"
     :data-tone="tone"
@@ -31,7 +31,7 @@ import { changes, type toneAt } from "../../core/build-checker/impact";
 import { useExtI18n } from "../i18n";
 import { useGainText } from "./impact-text";
 
-/** Uma linha de ganho: arte, nome e porcentagem, com a barra ao fundo. */
+/** Uma linha de ganho: arte, nome e porcentagem, com um traço embaixo do tamanho do ganho. */
 const props = defineProps<{
   /** Ganho em %. */
   gain: number;
@@ -54,19 +54,18 @@ const width = computed(() =>
 
 <style scoped>
 .ext-impact-row {
-  --tint: var(--ext-ink);
+  --tint: var(--ext-muted);
   display: flex;
   align-items: center;
-  gap: var(--ext-space-2);
-  min-height: 2.75rem;
-  padding: var(--ext-space-1) var(--ext-space-4);
-  background: linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--tint) 4%, transparent),
-      color-mix(in srgb, var(--tint) 12%, transparent)
-    )
-    0 0 / var(--bar) 100% no-repeat;
-  line-height: 1.3;
+  gap: var(--ext-space-3) var(--ext-space-4);
+  min-height: 3.25rem;
+  padding: var(--ext-space-2) var(--ext-space-3);
+  border-radius: var(--ext-radius);
+  /* Um traço fino embaixo compara de relance sem passar por trás do texto. */
+  background:
+    linear-gradient(var(--tint), var(--tint)) 0 100% / var(--bar) 2px no-repeat,
+    var(--ext-well);
+  line-height: 1.4;
 }
 .ext-impact-row[data-tone="top"] {
   --tint: var(--ext-verdict-run);
@@ -83,7 +82,7 @@ const width = computed(() =>
   overflow-wrap: anywhere;
 }
 .ext-impact-row__name :deep(em) {
-  margin-inline-start: var(--ext-space-1);
+  margin-inline-start: var(--ext-space-2);
   color: var(--ext-muted);
   font-size: var(--ext-text-sm);
   font-style: normal;
@@ -114,6 +113,6 @@ const width = computed(() =>
   display: flex;
   flex: none;
   align-items: center;
-  gap: var(--ext-space-2);
+  gap: var(--ext-space-4);
 }
 </style>

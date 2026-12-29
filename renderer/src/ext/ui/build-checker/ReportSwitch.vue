@@ -48,14 +48,14 @@ const emit = defineEmits<{ (e: "update:modelValue", value: string): void }>();
 .ext-rswitch {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--ext-space-1);
+  gap: var(--ext-space-2);
 }
 .ext-rswitch__option {
   display: flex;
   align-items: center;
-  gap: var(--ext-space-2);
+  gap: var(--ext-space-3);
   min-width: 0;
-  padding: var(--ext-space-1) var(--ext-space-3);
+  padding: var(--ext-space-3) var(--ext-space-4);
   border: 0;
   border-radius: var(--ext-radius) var(--ext-radius) 0 0;
   background: var(--ext-well);
