@@ -2,50 +2,50 @@
   <footer
     v-show="visible"
     ref="root"
-    class="ext-theme ext-decisor"
-    :class="`ext-decisor--${layoutSpec.tier}`"
+    class="ext-theme ext-decider"
+    :class="`ext-decider--${layoutSpec.tier}`"
     :data-top="atTop || undefined"
     :style="barStyle"
   >
-    <AppWindowFrame class="ext-decisor__frame">
-      <div class="ext-decisor__bar">
-        <section class="ext-decisor__section">
+    <AppWindowFrame class="ext-decider__frame">
+      <div class="ext-decider__bar">
+        <section class="ext-decider__section">
           <span
-            v-if="layoutSpec.showDecisorHeaders"
-            class="ext-decisor__label"
-            >{{ t("decisor.view_label") }}</span
+            v-if="layoutSpec.showDeciderHeaders"
+            class="ext-decider__label"
+            >{{ t("decider.view_label") }}</span
           >
-          <div class="ext-decisor__views" role="group">
+          <div class="ext-decider__views" role="group">
             <button
               type="button"
-              class="ext-chip ext-decisor__view"
-              :class="{ 'ext-decisor__view--active': !onlyFixed }"
+              class="ext-chip ext-decider__view"
+              :class="{ 'ext-decider__view--active': !onlyFixed }"
               :aria-pressed="!onlyFixed"
               @click="onlyFixed = false"
             >
               <AppIcon name="columns" />
-              <span>{{ t("decisor.view_panel") }}</span>
+              <span>{{ t("decider.view_panel") }}</span>
             </button>
             <button
               type="button"
-              class="ext-chip ext-decisor__view"
-              :class="{ 'ext-decisor__view--active': onlyFixed }"
+              class="ext-chip ext-decider__view"
+              :class="{ 'ext-decider__view--active': onlyFixed }"
               :aria-pressed="onlyFixed"
               @click="onlyFixed = true"
             >
               <AppIcon name="eye" />
-              <span>{{ t("decisor.view_ingame") }}</span>
+              <span>{{ t("decider.view_ingame") }}</span>
             </button>
           </div>
         </section>
 
-        <section class="ext-decisor__section ext-decisor__section--sep">
+        <section class="ext-decider__section ext-decider__section--sep">
           <span
-            v-if="layoutSpec.showDecisorHeaders"
-            class="ext-decisor__label"
-            >{{ t("decisor.hud_shortcuts") }}</span
+            v-if="layoutSpec.showDeciderHeaders"
+            class="ext-decider__label"
+            >{{ t("decider.hud_shortcuts") }}</span
           >
-          <div class="ext-decisor__actions">
+          <div class="ext-decider__actions">
             <AppItemSlot
               v-for="pin in pinWidgets"
               :key="pin.wmId"
@@ -88,13 +88,13 @@
 
         <section
           v-if="movingHud"
-          class="ext-decisor__section ext-decisor__section--sep ext-decisor__move"
+          class="ext-decider__section ext-decider__section--sep ext-decider__move"
           role="status"
         >
-          <span class="ext-decisor__move-hint">
+          <span class="ext-decider__move-hint">
             <span>{{ t("hud.move_drag_hint") }}</span>
-            <span class="ext-decisor__hint-sep" aria-hidden="true" />
-            <span class="ext-decisor__kbd">
+            <span class="ext-decider__hint-sep" aria-hidden="true" />
+            <span class="ext-decider__kbd">
               <kbd>Esc</kbd>
               {{ t("hud.move_esc_suffix") }}
             </span>
@@ -118,16 +118,16 @@
 
     <div
       v-if="pinning"
-      class="ext-decisor__pop"
+      class="ext-decider__pop"
       :style="{ '--pop-room': `${popRoom}px` }"
     >
       <PinnedPicker :name-of="nameOf" />
     </div>
     <Teleport v-if="pinning" to="#overlay-window">
-      <div class="ext-decisor-shade" @click="pinning = false" />
+      <div class="ext-decider-shade" @click="pinning = false" />
     </Teleport>
     <Teleport v-if="visible && (onlyFixed || movingHud)" to="#overlay-window">
-      <div class="ext-decisor-grid" aria-hidden="true" />
+      <div class="ext-decider-grid" aria-hidden="true" />
     </Teleport>
   </footer>
 </template>
@@ -163,11 +163,11 @@ import { useExtI18n } from "../i18n";
 import { organizeWindows } from "../layout/window-magnet";
 import { xpEditing } from "../leveling/xp-edit-store";
 import { activeSkinId } from "../theme/use-skin";
-import { isSideWidgetType } from "./decisor-groups";
+import { isSideWidgetType } from "./decider-groups";
 import { overlayOpenedByHotkey } from "./dock-store";
 import {
   activeSideId,
-  decisorHeight,
+  deciderHeight,
   focusSideWidget,
   sideCollapsed,
 } from "./side-store";
@@ -249,7 +249,7 @@ function togglePin(pin: { wmId: number; on: boolean }) {
 
 const pinning = ref(false);
 const popRoom = computed(() =>
-  Math.max(220, screen.value.height - decisorHeight.value - 48),
+  Math.max(220, screen.value.height - deciderHeight.value - 48),
 );
 useLeaveOverlay(() => {
   pinning.value = false;
@@ -282,7 +282,7 @@ function publishHeightNow() {
     !visible.value || atTop.value || !root.value
       ? 0
       : Math.ceil(root.value.getBoundingClientRect().height);
-  if (decisorHeight.value !== next) decisorHeight.value = next;
+  if (deciderHeight.value !== next) deciderHeight.value = next;
 }
 function publishHeight() {
   if (publishRaf) cancelAnimationFrame(publishRaf);
@@ -300,7 +300,7 @@ onMounted(() => {
 });
 onBeforeUnmount(() => {
   if (publishRaf) cancelAnimationFrame(publishRaf);
-  decisorHeight.value = 0;
+  deciderHeight.value = 0;
   window.removeEventListener("resize", readScreen);
   observer.disconnect();
 });
@@ -319,7 +319,7 @@ watch(
 </script>
 
 <style scoped>
-.ext-decisor {
+.ext-decider {
   position: absolute;
   left: 50%;
   z-index: 901;
@@ -327,12 +327,12 @@ watch(
   width: fit-content;
   transform: translateX(-50%);
 }
-.ext-decisor__frame {
+.ext-decider__frame {
   display: flex;
   width: fit-content;
   max-width: 100%;
 }
-.ext-decisor__bar {
+.ext-decider__bar {
   display: flex;
   align-items: center;
   gap: var(--ext-space-3);
@@ -343,17 +343,17 @@ watch(
   border: var(--ext-frame);
   border-radius: var(--ext-radius);
 }
-.ext-decisor__section {
+.ext-decider__section {
   display: flex;
   align-items: center;
   gap: var(--ext-space-2);
   flex-shrink: 0;
 }
-.ext-decisor__section--sep {
+.ext-decider__section--sep {
   padding-left: var(--ext-space-3);
   border-left: 1px solid var(--ext-line);
 }
-.ext-decisor__label {
+.ext-decider__label {
   color: var(--ext-muted);
   font-size: 0.7rem;
   font-family: var(--ext-font-display);
@@ -361,12 +361,12 @@ watch(
   text-transform: uppercase;
   white-space: nowrap;
 }
-.ext-decisor__views {
+.ext-decider__views {
   display: flex;
   align-items: center;
   gap: var(--ext-space-1);
 }
-.ext-decisor__view {
+.ext-decider__view {
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
@@ -381,20 +381,20 @@ watch(
   font-size: var(--ext-control-sm-text);
   white-space: nowrap;
 }
-.ext-decisor__section :deep(.ext-button) {
+.ext-decider__section :deep(.ext-button) {
   height: var(--ext-control);
   min-height: var(--ext-control);
 }
-.ext-decisor__view:hover {
+.ext-decider__view:hover {
   border-color: var(--ext-edge-on);
   color: var(--ext-ink);
 }
-.ext-decisor__view--active {
+.ext-decider__view--active {
   border-color: var(--ext-edge-on);
   background: color-mix(in srgb, var(--ext-glow) 16%, var(--ext-panel-raised));
   color: var(--ext-gold);
 }
-.ext-decisor__move-hint {
+.ext-decider__move-hint {
   display: inline-flex;
   align-items: center;
   gap: var(--ext-space-2);
@@ -402,17 +402,17 @@ watch(
   font-size: var(--ext-control-sm-text);
   white-space: nowrap;
 }
-.ext-decisor__hint-sep {
+.ext-decider__hint-sep {
   width: 1px;
   height: 0.85rem;
   background: var(--ext-line);
 }
-.ext-decisor__kbd {
+.ext-decider__kbd {
   display: inline-flex;
   align-items: center;
   gap: var(--ext-space-1);
 }
-.ext-decisor__move-hint kbd {
+.ext-decider__move-hint kbd {
   padding: 0 0.35rem;
   border: 1px solid var(--ext-field-line);
   border-radius: var(--ext-radius);
@@ -420,12 +420,12 @@ watch(
   color: var(--ext-gold);
   font: 600 0.72rem / 1.45 var(--ext-font-body);
 }
-.ext-decisor__actions {
+.ext-decider__actions {
   display: flex;
   align-items: center;
   gap: var(--ext-space-1);
 }
-.ext-decisor__pop {
+.ext-decider__pop {
   position: absolute;
   bottom: calc(100% + 6px);
   right: 0;
@@ -438,20 +438,20 @@ watch(
   background: var(--ext-panel-surface);
   box-shadow: 0 10px 24px rgb(0 0 0 / calc(0.7 * var(--ext-shade)));
 }
-.ext-decisor[data-top] .ext-decisor__pop {
+.ext-decider[data-top] .ext-decider__pop {
   top: calc(100% + 6px);
   bottom: auto;
 }
 </style>
 
 <style>
-.ext-decisor-shade {
+.ext-decider-shade {
   position: absolute;
   inset: 0;
   z-index: 900;
   background: rgb(0 0 0 / 0.65);
 }
-.ext-decisor-grid {
+.ext-decider-grid {
   position: absolute;
   inset: 0;
   z-index: -2;
@@ -469,7 +469,7 @@ watch(
   opacity: 0.16;
   pointer-events: none;
 }
-#overlay-window:has(> .ext-decisor-shade) .ext-decisor {
+#overlay-window:has(> .ext-decider-shade) .ext-decider {
   z-index: 902;
 }
 </style>

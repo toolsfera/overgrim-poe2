@@ -94,7 +94,7 @@ export const shellEn = {
     move: "Drag here to move the panel. Drop it against the screen edge to pin it to that side.",
     resize: "Drag to change the width",
   },
-  decisor: {
+  decider: {
     groups: {
       quick_trade: "Quick trade",
       craft_notes: "Craft & notes",

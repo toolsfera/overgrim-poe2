@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
-  decisorGroup,
-  groupForDecisor,
+  deciderGroup,
+  groupForDecider,
   isSideWidgetType,
-} from "./decisor-groups";
+} from "./decider-groups";
 
-describe("grupos de O Decisor", () => {
+describe("grupos da barra inferior", () => {
   it("reconhece apenas widgets de apoio como laterais", () => {
     expect(isSideWidgetType("item-search")).toBe(true);
     expect(isSideWidgetType("stash-search")).toBe(true);
@@ -32,18 +32,18 @@ describe("grupos de O Decisor", () => {
       "ext-campaign-now",
       "stash-search",
     ];
-    expect(groupForDecisor(items, (t) => t)).toEqual([
+    expect(groupForDecider(items, (t) => t)).toEqual([
       { group: "quick_trade", items: ["item-search", "stash-search"] },
       { group: "craft_notes", items: ["notepad"] },
       { group: "session", items: ["timer", "ext-campaign-now"] },
     ]);
-    expect(groupForDecisor(["notepad"], (t) => t)).toEqual([
+    expect(groupForDecider(["notepad"], (t) => t)).toEqual([
       { group: "craft_notes", items: ["notepad"] },
     ]);
   });
 
   it("tipo solto desconhecido cai em craft e notas", () => {
-    expect(decisorGroup("library")).toBe("craft_notes");
-    expect(decisorGroup("widget-futuro")).toBe("craft_notes");
+    expect(deciderGroup("library")).toBe("craft_notes");
+    expect(deciderGroup("widget-futuro")).toBe("craft_notes");
   });
 });

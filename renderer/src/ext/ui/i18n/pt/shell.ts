@@ -92,7 +92,7 @@ export const shellPt = {
     move: "Arraste por aqui para mover o painel. Solte encostado na borda da tela para prender na lateral.",
     resize: "Arraste para mudar a largura",
   },
-  decisor: {
+  decider: {
     groups: {
       quick_trade: "Comércio rápido",
       craft_notes: "Craft e notas",

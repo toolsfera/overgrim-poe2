@@ -27,7 +27,7 @@
       <ext-dock v-if="!settingsWindow" />
       <ext-side-panel v-if="!settingsWindow" />
     </div>
-    <ext-decisor-bar v-if="!settingsWindow" />
+    <ext-decider-bar v-if="!settingsWindow" />
     <!-- [ext] avisos curtos no canto direito ("Configurações salvas") -->
     <ext-toaster />
     <template v-for="widget of shownWidgets" :key="widget.wmId">
@@ -113,7 +113,7 @@ import DevWidget from "./DevWidget.vue";
 import ExtOverlayHooks from "@/ext/ui/lookup/ExtOverlayHooks";
 import ExtDock from "@/ext/ui/dock/ExtDock.vue";
 import ExtSidePanel from "@/ext/ui/dock/ExtSidePanel.vue"; // [ext]
-import ExtDecisorBar from "@/ext/ui/dock/ExtDecisorBar.vue"; // [ext]
+import ExtDeciderBar from "@/ext/ui/dock/ExtDeciderBar.vue"; // [ext]
 import { overlayOpenedByHotkey } from "@/ext/ui/dock/dock-store"; // [ext]
 import BuildStepCard from "@/ext/ui/build-checker/BuildStepCard.vue"; // [ext]
 import { stepPushed } from "@/ext/ui/build-checker/stage-step-store"; // [ext]
@@ -145,7 +145,7 @@ export default defineComponent({
     ExtOverlayHooks,
     ExtDock,
     ExtSidePanel, // [ext]
-    ExtDecisorBar, // [ext]
+    ExtDeciderBar, // [ext]
     ExtToaster,
     BuildStepCard,
     HudSwitch,

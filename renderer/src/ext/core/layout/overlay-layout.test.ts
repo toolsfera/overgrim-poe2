@@ -8,8 +8,8 @@ describe("overlayLayoutFor", () => {
       sideWidth: 460,
       showMenuLabels: true,
       showStepInline: true,
-      showDecisorHeaders: true,
-      showDecisorSubs: true,
+      showDeciderHeaders: true,
+      showDeciderSubs: true,
       narrowWidth: false,
     });
     expect(overlayLayoutFor({ width: 2560, height: 1440 }).sideWidth).toBe(460);
@@ -18,8 +18,8 @@ describe("overlayLayoutFor", () => {
       sideWidth: 442,
       showMenuLabels: true,
       showStepInline: true,
-      showDecisorHeaders: true,
-      showDecisorSubs: true,
+      showDeciderHeaders: true,
+      showDeciderSubs: true,
       narrowWidth: false,
     });
   });
@@ -30,8 +30,8 @@ describe("overlayLayoutFor", () => {
       sideWidth: 390,
       showMenuLabels: false,
       showStepInline: false,
-      showDecisorHeaders: true,
-      showDecisorSubs: true,
+      showDeciderHeaders: true,
+      showDeciderSubs: true,
       narrowWidth: false,
     });
     expect(overlayLayoutFor({ width: 1680, height: 1050 }).tier).toBe(
@@ -45,8 +45,8 @@ describe("overlayLayoutFor", () => {
       sideWidth: 360,
       showMenuLabels: false,
       showStepInline: false,
-      showDecisorHeaders: false,
-      showDecisorSubs: false,
+      showDeciderHeaders: false,
+      showDeciderSubs: false,
       narrowWidth: false,
     });
     expect(overlayLayoutFor({ width: 1366, height: 768 })).toEqual({
@@ -54,8 +54,8 @@ describe("overlayLayoutFor", () => {
       sideWidth: 340,
       showMenuLabels: false,
       showStepInline: false,
-      showDecisorHeaders: false,
-      showDecisorSubs: false,
+      showDeciderHeaders: false,
+      showDeciderSubs: false,
       narrowWidth: true,
     });
     expect(overlayLayoutFor({ width: 1280, height: 720 }).narrowWidth).toBe(

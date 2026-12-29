@@ -53,7 +53,7 @@ const IGNORED = new Set([
 ]);
 /** Tudo que ocupa lugar na tela com o overlay aberto. */
 export const OCCUPIED_SELECTOR =
-  "[data-wm-widget], .ext-dock, .ext-step, .ext-side-panel, .ext-decisor";
+  "[data-wm-widget], .ext-dock, .ext-step, .ext-side-panel, .ext-decider";
 /** O que fica por cima das janelas: nada pode ir parar atrás. */
 const COVERS_SELECTOR = `${MENU_SELECTOR}, .ext-step`;
 /** Rodadas no mesmo quadro; mais que isto, duas janelas estão se empurrando. */

@@ -378,16 +378,16 @@
   }
   :scope .ext-theme .ext-dock__inner,
   :scope .ext-theme .ext-side-panel__inner,
-  :scope .ext-theme .ext-decisor__bar,
+  :scope .ext-theme .ext-decider__bar,
   :scope .ext-theme .ext-step__compact-bar {
     background: var(--ext-panel);
   }
-  :scope :is(.ext-side-panel, .ext-decisor, .ext-step) .ext-frame {
+  :scope :is(.ext-side-panel, .ext-decider, .ext-step) .ext-frame {
     padding: 0;
   }
-  :scope :is(.ext-side-panel, .ext-decisor, .ext-step) .ext-frame::before,
+  :scope :is(.ext-side-panel, .ext-decider, .ext-step) .ext-frame::before,
   :scope
-    :is(.ext-side-panel, .ext-decisor, .ext-step)
+    :is(.ext-side-panel, .ext-decider, .ext-step)
     :is(
       .ext-frame__rail,
       .ext-frame__img-corner,
@@ -401,7 +401,7 @@
     display: none;
   }
   :scope
-    :is(.ext-side-panel__inner, .ext-decisor__bar, .ext-step__compact-bar) {
+    :is(.ext-side-panel__inner, .ext-decider__bar, .ext-step__compact-bar) {
     border: 1px solid var(--ext-line);
     box-shadow: 0 8px 24px rgb(0 0 0 / calc(0.45 * var(--ext-shade)));
   }

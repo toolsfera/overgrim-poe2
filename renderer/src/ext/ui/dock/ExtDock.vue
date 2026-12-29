@@ -126,7 +126,7 @@ import {
   UNDOCKED_FLAG,
   stripBox,
 } from "./dock-store";
-import { decisorHeight, sideCollapsed, sideColumnWidth } from "./side-store";
+import { deciderHeight, sideCollapsed, sideColumnWidth } from "./side-store";
 import { MENU_SELECTOR, XP_SELECTOR } from "./beside-menu";
 import DockTabs from "./DockTabs.vue";
 import { WIDGET_TYPE_ICONS, widgetImage } from "./widget-icons";
@@ -383,7 +383,7 @@ const dockStyle = computed(() => {
   const style: Record<string, string> = { width: `${width.value}vw` };
   const edge = edgePadding();
   const bottomEdge =
-    edge + (decisorHeight.value ? decisorHeight.value + 12 : 0);
+    edge + (deciderHeight.value ? deciderHeight.value + 12 : 0);
   if (space.value) {
     style.width = `${space.value.width}px`;
     style.left = `${space.value.left + edge}px`;
@@ -502,7 +502,7 @@ watch(
     edgePadding(),
     visible.value,
     stripBox.value,
-    decisorHeight.value,
+    deciderHeight.value,
     sideColumnWidth.value,
     (
       wm.widgets.value.find((w) => w.wmType === "menu") as

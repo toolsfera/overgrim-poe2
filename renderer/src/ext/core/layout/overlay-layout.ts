@@ -5,8 +5,8 @@ export interface OverlayLayoutSpec {
   sideWidth: number;
   showMenuLabels: boolean;
   showStepInline: boolean;
-  showDecisorHeaders: boolean;
-  showDecisorSubs: boolean;
+  showDeciderHeaders: boolean;
+  showDeciderSubs: boolean;
   narrowWidth: boolean;
 }
 
@@ -25,8 +25,8 @@ export function overlayLayoutFor(screen: {
       sideWidth: Math.min(460, Math.max(390, Math.round(width * 0.23))),
       showMenuLabels: true,
       showStepInline: true,
-      showDecisorHeaders: true,
-      showDecisorSubs: true,
+      showDeciderHeaders: true,
+      showDeciderSubs: true,
       narrowWidth: false,
     };
   }
@@ -36,8 +36,8 @@ export function overlayLayoutFor(screen: {
       sideWidth: 390,
       showMenuLabels: false,
       showStepInline: false,
-      showDecisorHeaders: true,
-      showDecisorSubs: true,
+      showDeciderHeaders: true,
+      showDeciderSubs: true,
       narrowWidth: false,
     };
   }
@@ -46,8 +46,8 @@ export function overlayLayoutFor(screen: {
     sideWidth: width <= 1400 ? 340 : 360,
     showMenuLabels: false,
     showStepInline: false,
-    showDecisorHeaders: false,
-    showDecisorSubs: false,
+    showDeciderHeaders: false,
+    showDeciderSubs: false,
     narrowWidth: width <= 1400,
   };
 }

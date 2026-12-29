@@ -7,7 +7,7 @@ import {
   saveSidePinned,
 } from "../../adapters/storage/side-pinned";
 import { isHudLayer } from "../hud/hud-mode";
-import { isSideWidgetType } from "./decisor-groups";
+import { isSideWidgetType } from "./decider-groups";
 import { overlayOpenedByHotkey, UNDOCKED_FLAG } from "./dock-store";
 import { defineExtStore } from "../stores/define-ext-store";
 
@@ -27,7 +27,7 @@ export const {
   sideCollapsed,
   sidePinned,
   sideEditingId,
-  decisorHeight,
+  deciderHeight,
   sideColumnWidth,
   stepChipOpen,
   sideMeta,
@@ -44,8 +44,8 @@ export const {
     sidePinned: ref(loadSidePinned()),
     /** Widget lateral com edição inline ligada pelo cabeçalho da coluna. */
     sideEditingId: ref<number | null>(null),
-    /** Altura medida da barra inferior O Decisor, em px (0 = escondida). */
-    decisorHeight: ref(0),
+    /** Altura medida da barra inferior, em px (0 = escondida). */
+    deciderHeight: ref(0),
     /** Largura medida da coluna lateral quando visível, em px (0 = recolhida/vazia). */
     sideColumnWidth: ref(0),
     /** Abre ou fecha a faixa da Etapa da build quando ela está recolhida em chip (1680 e notebooks). */
@@ -113,7 +113,7 @@ export function focusSideWidget(
   sideCollapsed.value = false;
 }
 
-/** Clique na miniatura de O Decisor: recolhe se já está focado e visível; senão foca. */
+/** Clique na miniatura da barra inferior: recolhe se já está focado e visível; senão foca. */
 export function toggleSideWidget(
   wm: Pick<WidgetManager, "setFlag" | "show">,
   wmId: number,

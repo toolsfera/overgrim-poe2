@@ -95,7 +95,7 @@
   }
 
   /* A escolhida da barra de baixo e o brilho do logo: preto cheio e nada de rosa. */
-  :scope .ext-decisor .ext-decisor__view--active {
+  :scope .ext-decider .ext-decider__view--active {
     background: var(--ext-gold);
     color: #fff;
   }

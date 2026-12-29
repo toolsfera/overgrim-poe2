@@ -18,7 +18,7 @@
             v-for="entry in switcherGroups"
             :key="entry.group"
             class="ext-side-panel__sgroup"
-            :title="t(`decisor.groups.${entry.group}`)"
+            :title="t(`decider.groups.${entry.group}`)"
           >
             <div
               v-for="item in entry.items"
@@ -145,7 +145,7 @@ import { useExtI18n } from "../i18n";
 import { xpEditing } from "../leveling/xp-edit-store";
 import { offerUndo } from "../toast/toast-store";
 import { MENU_SELECTOR } from "./beside-menu";
-import { groupForDecisor, isSideWidgetType } from "./decisor-groups";
+import { groupForDecider, isSideWidgetType } from "./decider-groups";
 import {
   activeDockId,
   dockTabWidth,
@@ -155,7 +155,7 @@ import {
 } from "./dock-store";
 import {
   activeSideId,
-  decisorHeight,
+  deciderHeight,
   isWidgetSided,
   setSidePinned,
   sideCollapsed,
@@ -221,7 +221,7 @@ const switcherItems = computed(() =>
 );
 
 const switcherGroups = computed(() =>
-  groupForDecisor(switcherItems.value, (item) => item.wmType),
+  groupForDecider(switcherItems.value, (item) => item.wmType),
 );
 
 const confirmId = ref<number | null>(null);
@@ -425,7 +425,7 @@ function publishWidth() {
 const panelStyle = computed(() => {
   const edge = edgePadding();
   const top = menuBottom.value ? Math.ceil(menuBottom.value) + 6 : edge;
-  const bottom = edge + (decisorHeight.value ? decisorHeight.value + 12 : 0);
+  const bottom = edge + (deciderHeight.value ? deciderHeight.value + 12 : 0);
   return {
     [side.value]: `${edge}px`,
     top: `${top}px`,
@@ -461,7 +461,7 @@ watch(
     visible.value,
     layout.value.dockSide,
     layoutSpec.value.sideWidth,
-    decisorHeight.value,
+    deciderHeight.value,
     edgePadding(),
     stripBox.value,
     (

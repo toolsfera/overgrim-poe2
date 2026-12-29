@@ -5,7 +5,7 @@
     class="ext-theme ext-hud"
     :style="{
       left: `${left}px`,
-      bottom: `${edgePadding() + (movingHud && decisorHeight ? decisorHeight + 8 : 0)}px`,
+      bottom: `${edgePadding() + (movingHud && deciderHeight ? deciderHeight + 8 : 0)}px`,
     }"
   >
     <AppItemSlot
@@ -74,7 +74,7 @@ import { AppButton, AppItemSlot } from "../components";
 import { useDialog } from "../composables/use-dialog";
 import { useLeaveOverlay } from "../composables/use-leave-overlay";
 import { overlayOpenedByHotkey } from "../dock/dock-store";
-import { decisorHeight } from "../dock/side-store";
+import { deciderHeight } from "../dock/side-store";
 import { useExtI18n } from "../i18n";
 import { xpEditing } from "../leveling/xp-edit-store";
 import { activeSkinId } from "../theme/use-skin";

@@ -135,7 +135,7 @@
               button
               :image="settingsArt"
               icon="settings"
-              :label="t('ext.decisor.settings')"
+              :label="t('ext.decider.settings')"
               @click="openSettings"
             />
           </div>
@@ -224,7 +224,12 @@ import { widgetCategory } from "@/ext/ui/dock/widget-categories"; // [ext]
 import PinnedPicker from "@/ext/ui/hud/PinnedPicker.vue"; // [ext]
 import { isPinKind, isPinned, pinWidget } from "@/ext/ui/hud/pinned-widgets"; // [ext]
 import WidgetCatalog from "@/ext/ui/dock/WidgetCatalog.vue"; // [ext]
-import { AppButton, AppWindowFrame, AppItemSlot, AppInsetGroup } from "@/ext/ui/components"; // [ext]
+import {
+  AppButton,
+  AppWindowFrame,
+  AppItemSlot,
+  AppInsetGroup,
+} from "@/ext/ui/components"; // [ext]
 
 /** [ext] Folga entre o que abre e a borda da tela. */
 const POP_GAP_PX = 16;
