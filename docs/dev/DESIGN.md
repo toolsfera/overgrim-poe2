@@ -4,7 +4,7 @@ Uma tela nova se monta com as peças abaixo. O que muda entre telas é o conteú
 
 ## Estrutura da janela
 
-Toda janela do painel usa `AppWidgetLayout` na raiz, com a classe dela. Cada coisa tem um lugar:
+Toda janela do painel usa `AppView` na raiz: ela traz o cabeçalho, a superfície e o respiro. Cada coisa tem um lugar:
 
 | Lugar     | O que vai                                                                                     | Nunca                       |
 | --------- | --------------------------------------------------------------------------------------------- | --------------------------- |
@@ -14,7 +14,7 @@ Toda janela do painel usa `AppWidgetLayout` na raiz, com a classe dela. Cada coi
 | `aside`   | O que se consulta enquanto lê: a ficha do escolhido. `aside="before"` sobe em janela estreita | Ação principal              |
 | `footer`  | Só controles, presos à vista                                                                  | Dicas                       |
 
-A lateral abre a partir de 64rem de largura da janela. Ferramentas usam `ToolPanel`, que já traz tudo isso.
+A lateral abre a partir de 64rem de largura da janela. `sized` dá à janela solta a medida padrão.
 Caixa dentro de caixa: no máximo um fundo por nível, sem contorno. O contorno marca a escolhida ou um aviso.
 
 ## Os quatro desenhos

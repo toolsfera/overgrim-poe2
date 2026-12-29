@@ -1,13 +1,10 @@
 <template>
-  <AppWidgetLayout class="ext-theme ext-ur">
-    <template #header>
-      <AppWindowBanner
-        art="unique-ranking"
-        :title="t('uniques.name')"
-        :intro="t('uniques.intro')"
-      />
-    </template>
-
+  <AppView
+    class="ext-ur"
+    art="unique-ranking"
+    :title="t('uniques.name')"
+    :intro="t('uniques.intro')"
+  >
     <template v-if="ranking && snapshot" #toolbar>
       <div class="ext-filters">
         <AppTabs v-model="view" nav :tabs="viewTabs" />
@@ -177,7 +174,7 @@
         <p class="ext-ur__unpriced-list">{{ unpriced.join(", ") }}</p>
       </AppCollapsible>
     </template>
-  </AppWidgetLayout>
+  </AppView>
 </template>
 
 <script lang="ts">
@@ -214,7 +211,6 @@ import { tierModText } from "../../adapters/ee2-data/crafting-text";
 import NeedsBuild from "../missing/NeedsBuild.vue";
 import {
   AppBadge,
-  AppWindowBanner,
   AppButton,
   AppCatalogLayout,
   AppEmptyState,
@@ -222,7 +218,7 @@ import {
   AppIcon,
   AppSortHeader,
   AppTabs,
-  AppWidgetLayout,
+  AppView,
 } from "../components";
 import { useCatalog } from "../composables/use-catalog";
 import { useSort } from "../composables/sort";
@@ -278,11 +274,10 @@ export default defineComponent({
   name: "ExtUniqueRankingPanel",
   components: {
     NeedsBuild,
-    AppWidgetLayout,
+    AppView,
     AppCollapsible,
     AppIcon,
     AppBadge,
-    AppWindowBanner,
     AppButton,
     AppCatalogLayout,
     AppEmptyState,
@@ -583,10 +578,6 @@ export default defineComponent({
 </script>
 
 <style scoped>
-.ext-ur {
-  padding: var(--ext-window-pad);
-  background: var(--ext-panel-surface);
-}
 .ext-ur__muted {
   margin: var(--ext-space-2) 0;
   color: var(--ext-muted);

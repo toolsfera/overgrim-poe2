@@ -1,11 +1,11 @@
 <template>
-  <AppWidgetLayout class="ext-theme ext-mods">
-    <template #header>
-      <AppWindowBanner
-        art="mods-by-base"
-        :title="t('crafting.mods.name')"
-        :intro="t('crafting.mods.intro')"
-      />
+  <AppView
+    class="ext-mods"
+    art="mods-by-base"
+    :title="t('crafting.mods.name')"
+    :intro="t('crafting.mods.intro')"
+  >
+    <template #notice>
       <GameDataStale />
     </template>
 
@@ -130,7 +130,9 @@
             </AppCollapsible>
           </section>
         </div>
-        <template v-if="current" #sheet><ModSheet :group="current" /></template>
+        <template v-if="current" #sheet
+          ><ModSheet :group="current" />
+        </template>
       </AppCatalogLayout>
     </template>
 
@@ -141,7 +143,7 @@
         @click="openBases"
       />
     </template>
-  </AppWidgetLayout>
+  </AppView>
 </template>
 
 <script lang="ts">
@@ -189,7 +191,6 @@ import ModSheet from "./ModSheet.vue";
 import { useCatalog } from "../composables/use-catalog";
 import { modsByBaseState as state } from "./mods-by-base-store";
 import {
-  AppWindowBanner,
   AppButton,
   AppCatalogLayout,
   AppEmptyState,
@@ -197,7 +198,7 @@ import {
   AppIcon,
   AppInput,
   AppTabs,
-  AppWidgetLayout,
+  AppView,
 } from "../components";
 
 /** Níveis em que tiers importantes abrem; acima do último não abre mais nenhum. */
@@ -224,12 +225,11 @@ const THEME_ICONS: Record<ModTheme, IconName> = {
 export default defineComponent({
   name: "ExtModsByBasePanel",
   components: {
-    AppWidgetLayout,
+    AppView,
     GameDataStale,
     AppEmptyState,
     AppCollapsible,
     AppIcon,
-    AppWindowBanner,
     AppButton,
     AppCatalogLayout,
     AppInput,
@@ -521,8 +521,6 @@ export default defineComponent({
 
 <style scoped>
 .ext-mods {
-  padding: var(--ext-window-pad);
-  background: var(--ext-panel-surface);
   font-size: 0.875rem;
 }
 .ext-mods__subtitle {

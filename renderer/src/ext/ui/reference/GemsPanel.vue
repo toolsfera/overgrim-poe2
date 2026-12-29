@@ -1,11 +1,11 @@
 <template>
-  <AppWidgetLayout class="ext-theme ext-gems">
-    <template #header>
-      <AppWindowBanner
-        art="gems"
-        :title="t('reference.gems.name')"
-        :intro="t('reference.gems.intro')"
-      />
+  <AppView
+    class="ext-gems"
+    art="gems"
+    :title="t('reference.gems.name')"
+    :intro="t('reference.gems.intro')"
+  >
+    <template #notice>
       <GameDataStale />
     </template>
 
@@ -185,7 +185,7 @@
       </AppCatalogLayout>
     </template>
     <p v-else class="ext-gems__muted">{{ t("reference.loading") }}</p>
-  </AppWidgetLayout>
+  </AppView>
 </template>
 
 <script lang="ts">
@@ -228,7 +228,6 @@ import { gemUse } from "./gem-use";
 import { useCatalog } from "../composables/use-catalog";
 import {
   AppTabs,
-  AppWindowBanner,
   AppButton,
   AppCatalogLayout,
   AppEmptyState,
@@ -236,7 +235,7 @@ import {
   AppDetailHeader,
   AppSortHeader,
   AppSwitch,
-  AppWidgetLayout,
+  AppView,
 } from "../components";
 import { useSort } from "../composables/sort";
 
@@ -254,12 +253,11 @@ export default defineComponent({
   name: "ExtGemsPanel",
   components: {
     BuildHint,
-    AppWidgetLayout,
+    AppView,
     GameDataStale,
     AppTabs,
     BuyButton,
     PriceCell,
-    AppWindowBanner,
     AppButton,
     AppCatalogLayout,
     AppEmptyState,
@@ -455,8 +453,6 @@ export default defineComponent({
 
 <style scoped>
 .ext-gems {
-  padding: var(--ext-window-pad);
-  background: var(--ext-panel-surface);
   font-size: 0.875rem;
 }
 .ext-gems__muted {

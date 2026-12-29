@@ -1,35 +1,37 @@
 <template>
   <Widget :config="config" move-handles="corners">
     <AppWindowFrame>
-      <AppWidgetLayout class="ext-theme ext-bc">
-        <template #header>
-          <AppWindowBanner art="build-checker" :title="t('build_checker.name')">
-            <!-- Com a build escolhida, o cabeçalho diz qual é; o formulário só abre para trocar. -->
-            <p v-if="analysis" class="ext-bc__who">
-              <strong>{{ t("build_checker.summary", who) }}</strong>
-              <span v-if="analysis.planName">{{
-                t("build_checker.guide_name", [analysis.planName])
-              }}</span>
-              <span v-if="liveNote">{{ liveNote }}</span>
-            </p>
-            <template #actions>
-              <PobActions
-                secondary
-                :busy="busy"
-                :no-open="!analysis || editing"
-                @refresh="refreshLists"
-              />
-              <AppButton
-                v-if="analysis"
-                icon="tune"
-                :aria-expanded="editing"
-                :label="t('build_checker.change_build')"
-                :data-pending="!hasGuide || undefined"
-                :hint="hasGuide ? undefined : t('build_checker.start.no_guide')"
-                @click="editing = !editing"
-              />
-            </template>
-          </AppWindowBanner>
+      <AppView
+        class="ext-bc"
+        art="build-checker"
+        :title="t('build_checker.name')"
+      >
+        <template #heading>
+          <!-- Com a build escolhida, o cabeçalho diz qual é; o formulário só abre para trocar. -->
+          <p v-if="analysis" class="ext-bc__who">
+            <strong>{{ t("build_checker.summary", who) }}</strong>
+            <span v-if="analysis.planName">{{
+              t("build_checker.guide_name", [analysis.planName])
+            }}</span>
+            <span v-if="liveNote">{{ liveNote }}</span>
+          </p>
+        </template>
+        <template #actions>
+          <PobActions
+            secondary
+            :busy="busy"
+            :no-open="!analysis || editing"
+            @refresh="refreshLists"
+          />
+          <AppButton
+            v-if="analysis"
+            icon="tune"
+            :aria-expanded="editing"
+            :label="t('build_checker.change_build')"
+            :data-pending="!hasGuide || undefined"
+            :hint="hasGuide ? undefined : t('build_checker.start.no_guide')"
+            @click="editing = !editing"
+          />
         </template>
 
         <AppLoader v-if="reading" :label="t('build_checker.loading')" />
@@ -253,7 +255,7 @@
             <ContextualAi topic="build" :context="aiContext" />
           </div>
         </template>
-      </AppWidgetLayout>
+      </AppView>
     </AppWindowFrame>
   </Widget>
 </template>
@@ -333,7 +335,6 @@ import { offerUndo } from "../toast/toast-store";
 import { GEM_STEPS_TYPE } from "./use-pinned-gems";
 import { activeDockId, isWidgetDocked } from "../dock/dock-store";
 import {
-  AppWindowBanner,
   AppButton,
   AppField,
   AppWindowFrame,
@@ -343,7 +344,7 @@ import {
   AppCallout,
   AppSelect,
   AppInsetGroup,
-  AppWidgetLayout,
+  AppView,
 } from "../components";
 
 /**
@@ -365,7 +366,6 @@ export default defineComponent({
     BuildStart,
     ContextualAi,
     DefenceTiles,
-    AppWindowBanner,
     AppButton,
     AppField,
     AppWindowFrame,
@@ -375,7 +375,7 @@ export default defineComponent({
     AppCallout,
     AppSelect,
     AppInsetGroup,
-    AppWidgetLayout,
+    AppView,
     FollowedGuide,
     PobActions,
     Widget,
@@ -1002,8 +1002,6 @@ export default defineComponent({
   width: 30rem;
   max-height: 75vh;
   overflow-y: auto;
-  padding: var(--ext-window-pad);
-  background: var(--ext-panel-surface);
   color: var(--ext-ink);
   border: var(--ext-frame);
   border-radius: var(--ext-radius);

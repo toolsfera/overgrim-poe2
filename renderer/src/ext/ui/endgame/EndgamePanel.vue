@@ -1,5 +1,5 @@
 <template>
-  <ToolPanel :title="t('endgame.title')" banner="map-session">
+  <AppView :title="t('endgame.title')" art="map-session" sized>
     <template v-if="data && !error" #toolbar>
       <AppTabs
         v-model="state.tab"
@@ -8,7 +8,9 @@
         :label="t('endgame.title')"
       />
     </template>
-    <template #notice><GameDataStale /></template>
+    <template #notice>
+      <GameDataStale />
+    </template>
     <AppCallout
       v-if="error"
       tone="bad"
@@ -58,7 +60,7 @@
       <AppCallout :text="t('endgame.reviewed', [data.patch])" />
     </template>
     <AppCallout v-else :text="t('reference.loading')" />
-  </ToolPanel>
+  </AppView>
 </template>
 
 <script setup lang="ts">
@@ -76,7 +78,7 @@ import { useOpenWidget } from "../composables/use-open-widget";
 import { useExtI18n } from "../i18n";
 import { campaignLive } from "../reference/campaign-live";
 import GameDataStale from "../game-data/GameDataStale.vue";
-import ToolPanel from "../tools/ToolPanel.vue";
+import AppView from "../layouts/AppView.vue";
 import EndgameAscendancy from "./EndgameAscendancy.vue";
 import EndgameAtlas from "./EndgameAtlas.vue";
 import EndgameBosses from "./EndgameBosses.vue";

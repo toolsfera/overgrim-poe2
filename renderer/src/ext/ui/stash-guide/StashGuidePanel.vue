@@ -1,5 +1,5 @@
 <template>
-  <ToolPanel :title="t('stash_guide.title')" banner="game-search">
+  <AppView :title="t('stash_guide.title')" art="game-search" sized>
     <template v-if="data && !error" #toolbar>
       <AppTabs
         v-model="state.tab"
@@ -30,7 +30,7 @@
       />
     </template>
     <AppCallout v-else :text="t('reference.loading')" />
-  </ToolPanel>
+  </AppView>
 </template>
 
 <script setup lang="ts">
@@ -40,7 +40,7 @@ import { AppButton, AppCallout, AppTabs } from "../components";
 import { useOpenWidget } from "../composables/use-open-widget";
 import { useLoaded } from "../endgame/use-endgame-data";
 import { useExtI18n } from "../i18n";
-import ToolPanel from "../tools/ToolPanel.vue";
+import AppView from "../layouts/AppView.vue";
 import { STASH_GUIDE_TABS, stashGuide as state } from "./stash-guide-store";
 import StashAffinity from "./StashAffinity.vue";
 import StashBuy from "./StashBuy.vue";

@@ -1,11 +1,11 @@
 <template>
-  <AppWidgetLayout class="ext-theme ext-omen">
-    <template #header>
-      <AppWindowBanner
-        art="omens"
-        :title="t('crafting.omens.name')"
-        :intro="t('crafting.omens.intro')"
-      />
+  <AppView
+    class="ext-omen"
+    art="omens"
+    :title="t('crafting.omens.name')"
+    :intro="t('crafting.omens.intro')"
+  >
+    <template #notice>
       <GameDataStale />
     </template>
     <template v-if="total" #toolbar>
@@ -124,7 +124,7 @@
     <p v-if="sections.length" class="ext-omen__muted ext-omen__foot">
       {{ t("crafting.omens.price_note") }} {{ t("crafting.omens.source") }}
     </p>
-  </AppWidgetLayout>
+  </AppView>
 </template>
 
 <script lang="ts">
@@ -162,14 +162,13 @@ import OmenEffect from "./OmenEffect.vue";
 import { useCatalog } from "../composables/use-catalog";
 import GuideSearch from "./GuideSearch.vue";
 import {
-  AppWindowBanner,
   AppButton,
   AppCatalogLayout,
   AppEmptyState,
   AppDetailHeader,
   AppSortHeader,
   AppTabs,
-  AppWidgetLayout,
+  AppView,
 } from "../components";
 import { useSort } from "../composables/sort";
 
@@ -205,9 +204,8 @@ export default defineComponent({
   name: "ExtOmensPanel",
   components: {
     AppAsyncState,
-    AppWidgetLayout,
+    AppView,
     GameDataStale,
-    AppWindowBanner,
     AppButton,
     AppCatalogLayout,
     AppEmptyState,
@@ -358,10 +356,6 @@ export default defineComponent({
 </script>
 
 <style scoped>
-.ext-omen {
-  padding: var(--ext-window-pad);
-  background: var(--ext-panel-surface);
-}
 .ext-omen__muted {
   margin: var(--ext-space-1) 0;
   color: var(--ext-muted);

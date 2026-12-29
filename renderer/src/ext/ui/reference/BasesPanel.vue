@@ -1,11 +1,11 @@
 <template>
-  <AppWidgetLayout class="ext-theme ext-bases">
-    <template #header>
-      <AppWindowBanner
-        art="bases"
-        :title="t('reference.bases.name')"
-        :intro="t('reference.bases.intro')"
-      />
+  <AppView
+    class="ext-bases"
+    art="bases"
+    :title="t('reference.bases.name')"
+    :intro="t('reference.bases.intro')"
+  >
+    <template #notice>
       <GameDataStale />
     </template>
 
@@ -357,7 +357,7 @@
       </AppCatalogLayout>
     </template>
     <p v-else class="ext-bases__muted">{{ t("reference.loading") }}</p>
-  </AppWidgetLayout>
+  </AppView>
 </template>
 
 <script lang="ts">
@@ -404,7 +404,6 @@ import type { CommunityCraftingBases } from "../../core/reference/crafting-bases
 import { useToolStorage } from "../../adapters/host/tool-storage";
 import CraftingBaseFilter from "./CraftingBaseFilter.vue";
 import {
-  AppWindowBanner,
   AppButton,
   AppCatalogLayout,
   AppCompareCard,
@@ -413,7 +412,7 @@ import {
   AppDetailHeader,
   AppSwitch,
   AppTabs,
-  AppWidgetLayout,
+  AppView,
 } from "../components";
 import BuyButton from "../trade/BuyButton.vue";
 import ItemClassPicker from "./ItemClassPicker.vue";
@@ -445,12 +444,11 @@ export default defineComponent({
   name: "ExtBasesPanel",
   components: {
     BuildHint,
-    AppWidgetLayout,
+    AppView,
     GameDataStale,
     AppIcon,
     BuyButton,
     CraftingBaseFilter,
-    AppWindowBanner,
     AppButton,
     AppCatalogLayout,
     AppCompareCard,
@@ -1028,8 +1026,6 @@ export default defineComponent({
 
 <style scoped>
 .ext-bases {
-  padding: var(--ext-window-pad);
-  background: var(--ext-panel-surface);
   font-size: 0.875rem;
 }
 .ext-bases__up {

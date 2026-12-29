@@ -45,4 +45,5 @@ export { default as AppChecklistStep } from "./patterns/AppChecklistStep.vue";
 export { default as AppTabs } from "./ui/AppTabs.vue";
 export { default as AppCompletionCheck } from "./ui/AppCompletionCheck.vue";
 export { default as AppInsetGroup } from "./ui/AppInsetGroup.vue";
+export { default as AppView } from "../layouts/AppView.vue";
 export { default as AppWidgetLayout } from "../layouts/AppWidgetLayout.vue";

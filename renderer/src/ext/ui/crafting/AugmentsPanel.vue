@@ -1,11 +1,11 @@
 <template>
-  <AppWidgetLayout class="ext-theme ext-aug">
-    <template #header>
-      <AppWindowBanner
-        art="augments"
-        :title="t('crafting.augments.name')"
-        :intro="t('crafting.augments.intro')"
-      />
+  <AppView
+    class="ext-aug"
+    art="augments"
+    :title="t('crafting.augments.name')"
+    :intro="t('crafting.augments.intro')"
+  >
+    <template #notice>
       <GameDataStale />
     </template>
     <template v-if="total" #toolbar>
@@ -140,7 +140,7 @@
           :title="current.name"
           :note="current.tags || undefined"
         >
-          <template #actions><PriceCell :item="current.id" /></template>
+          <template #actions><PriceCell :item="current.id" /> </template>
         </AppDetailHeader>
         <section class="ext-part" data-tone="goal">
           <h4>{{ slotName(slot) }}</h4>
@@ -160,7 +160,7 @@
       {{ t("crafting.augments.price_note") }}
       {{ t("crafting.augments.source") }}
     </p>
-  </AppWidgetLayout>
+  </AppView>
 </template>
 
 <script lang="ts">
@@ -202,13 +202,12 @@ import { useCatalog } from "../composables/use-catalog";
 import GuideSearch from "./GuideSearch.vue";
 import SlotFilter from "./SlotFilter.vue";
 import {
-  AppWindowBanner,
   AppButton,
   AppCatalogLayout,
   AppEmptyState,
   AppDetailHeader,
   AppSortHeader,
-  AppWidgetLayout,
+  AppView,
 } from "../components";
 import { useSort } from "../composables/sort";
 
@@ -239,10 +238,9 @@ export default defineComponent({
   name: "ExtAugmentsPanel",
   components: {
     AppAsyncState,
-    AppWidgetLayout,
+    AppView,
     GameDataStale,
     AugmentLines,
-    AppWindowBanner,
     AppButton,
     AppCatalogLayout,
     AppEmptyState,
@@ -469,10 +467,6 @@ export default defineComponent({
 </script>
 
 <style scoped>
-.ext-aug {
-  padding: var(--ext-window-pad);
-  background: var(--ext-panel-surface);
-}
 .ext-aug__muted {
   margin: var(--ext-space-1) 0;
   color: var(--ext-muted);

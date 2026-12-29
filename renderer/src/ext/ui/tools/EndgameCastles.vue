@@ -1,5 +1,5 @@
 <template>
-  <ToolPanel :title="t('tools_new.castles.title')" banner="endgame-castles">
+  <AppView :title="t('tools_new.castles.title')" art="endgame-castles" sized>
     <template #actions>
       <span class="ext-castles__source">
         <span>{{ league }}</span>
@@ -245,7 +245,7 @@
         </div>
       </div>
     </div>
-  </ToolPanel>
+  </AppView>
 </template>
 
 <script setup lang="ts">
@@ -258,7 +258,7 @@ import type { Castle, CastleSnapshot } from "../../core/tools/public-market";
 import { formatNumber, intlLocale, useExtI18n } from "../i18n";
 import CastleMapView from "./CastleMapView.vue";
 import FactionMark from "./FactionMark.vue";
-import ToolPanel from "./ToolPanel.vue";
+import AppView from "../layouts/AppView.vue";
 import {
   AppBadge,
   AppButton,

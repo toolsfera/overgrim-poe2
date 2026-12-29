@@ -1,15 +1,12 @@
 <template>
   <Widget :config="config" move-handles="corners">
     <AppWindowFrame>
-      <AppWidgetLayout class="ext-theme ext-upgrade">
-        <template #header>
-          <AppWindowBanner
-            art="upgrade"
-            :title="t('upgrade.name')"
-            :intro="t('upgrade.workshop.intro')"
-          />
-        </template>
-
+      <AppView
+        class="ext-upgrade"
+        art="upgrade"
+        :title="t('upgrade.name')"
+        :intro="t('upgrade.workshop.intro')"
+      >
         <template v-if="!hasBuild">
           <NeedsBuild gain="workshop" />
           <AppTopicBand :title="t('missing.workshop_now')">
@@ -104,7 +101,7 @@
             {{ t("upgrade.workshop.repin") }}
           </p>
         </AppMasterDetail>
-      </AppWidgetLayout>
+      </AppView>
     </AppWindowFrame>
   </Widget>
 </template>
@@ -136,14 +133,13 @@ import {
 import { useDiagnosis } from "./use-diagnosis";
 import { useWornCandidates, type WornCandidate } from "./worn-candidates";
 import {
-  AppWindowBanner,
   AppButton,
   AppTopicBand,
   AppCallout,
   AppWindowFrame,
   AppSelectableRow,
   AppMasterDetail,
-  AppWidgetLayout,
+  AppView,
 } from "../components";
 
 /** Do que mais precisa de troca ao que já está bom. */
@@ -164,8 +160,7 @@ export default defineComponent({
   } satisfies WidgetSpec,
   components: {
     NeedsBuild,
-    AppWidgetLayout,
-    AppWindowBanner,
+    AppView,
     AppButton,
     AppTopicBand,
     AppCallout,
@@ -278,8 +273,6 @@ export default defineComponent({
   width: min(60rem, 94vw);
   max-height: 84vh;
   overflow: auto;
-  padding: var(--ext-window-pad);
-  background: var(--ext-panel-surface);
   color: var(--ext-ink);
   border: var(--ext-frame);
   border-radius: var(--ext-radius);

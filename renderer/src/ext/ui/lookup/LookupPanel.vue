@@ -1,15 +1,13 @@
 <template>
-  <AppWidgetLayout class="ext-theme ext-look" @keydown="onKey">
-    <template #header>
-      <AppWindowBanner
-        art="lookup"
-        :title="t('lookup.name')"
-        :intro="t('lookup.intro')"
-      >
-        <template #aside>
-          <AppHotkeyLink :hotkey="hotkey" widget-type="ext-lookup" />
-        </template>
-      </AppWindowBanner>
+  <AppView
+    class="ext-look"
+    @keydown="onKey"
+    art="lookup"
+    :title="t('lookup.name')"
+    :intro="t('lookup.intro')"
+  >
+    <template #badge>
+      <AppHotkeyLink :hotkey="hotkey" widget-type="ext-lookup" />
     </template>
 
     <template #toolbar>
@@ -195,7 +193,7 @@
         </template>
       </AppCatalogLayout>
     </template>
-  </AppWidgetLayout>
+  </AppView>
 </template>
 
 <script lang="ts">
@@ -237,7 +235,6 @@ import PriceTag from "../pricing/PriceTag.vue";
 import BuyButton from "../trade/BuyButton.vue";
 import {
   AppTopicBand,
-  AppWindowBanner,
   AppButton,
   AppCatalogLayout,
   AppHotkeyLink,
@@ -246,7 +243,7 @@ import {
   AppDetailHeader,
   AppItemSlot,
   AppTabs,
-  AppWidgetLayout,
+  AppView,
 } from "../components";
 
 const EXAMPLES = ["mod", "gem", "area", "effect"] as const;
@@ -277,10 +274,9 @@ const PRICE_NS: Partial<Record<LookupKind, "ITEM" | "GEM" | "UNIQUE">> = {
 export default defineComponent({
   name: "ExtLookupPanel",
   components: {
-    AppWidgetLayout,
+    AppView,
     BuyButton,
     AppTopicBand,
-    AppWindowBanner,
     AppButton,
     AppCatalogLayout,
     AppEmptyState,
@@ -463,10 +459,6 @@ export default defineComponent({
 </script>
 
 <style scoped>
-.ext-look {
-  padding: var(--ext-window-pad);
-  background: var(--ext-panel-surface);
-}
 .ext-look__muted {
   color: var(--ext-muted);
 }

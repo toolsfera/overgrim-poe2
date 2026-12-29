@@ -224,14 +224,14 @@ describe("padrão visual", () => {
     expect(offenders((code) => /<hr\b/i.test(code))).toEqual([]);
   });
 
-  it("janela do painel usa AppWidgetLayout", () => {
+  it("janela do painel usa AppView", () => {
     // A própria janela, ou o painel que ela mostra.
     const usesLayout = (path: string) => {
       const code = files[path];
-      if (/<(?:AppWidgetLayout|ToolPanel)\b/.test(code)) return true;
+      if (/<AppView\b/.test(code)) return true;
       const folder = path.slice(0, path.lastIndexOf("/") + 1);
       return [...code.matchAll(/from "\.\/(\w+\.vue)"/g)].some(([, name]) =>
-        /<(?:AppWidgetLayout|ToolPanel)\b/.test(files[folder + name] ?? ""),
+        /<AppView\b/.test(files[folder + name] ?? ""),
       );
     };
     const windows = Object.keys(files).filter(

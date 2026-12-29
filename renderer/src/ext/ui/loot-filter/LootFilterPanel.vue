@@ -1,5 +1,5 @@
 <template>
-  <ToolPanel :title="t('loot_filter.title')" banner="loot-filter">
+  <AppView :title="t('loot_filter.title')" art="loot-filter" sized>
     <template #toolbar>
       <AppTabs v-model="active" nav :tabs="tabItems" />
     </template>
@@ -19,12 +19,12 @@
     <template v-if="sourceDoc && !loading && !loadError" #footer>
       <HighlightSaveBar />
     </template>
-  </ToolPanel>
+  </AppView>
 </template>
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
-import ToolPanel from "../tools/ToolPanel.vue";
+import AppView from "../layouts/AppView.vue";
 import { useExtI18n } from "../i18n";
 import BuildTab from "./BuildTab.vue";
 import CustomizeTab from "./CustomizeTab.vue";

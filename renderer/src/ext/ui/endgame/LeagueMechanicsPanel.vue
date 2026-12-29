@@ -1,6 +1,6 @@
 <template>
-  <ToolPanel :title="t('league_mechanics.title')" banner="endgame-castles">
-    <template #notice><GameDataStale /></template>
+  <AppView :title="t('league_mechanics.title')" art="endgame-castles" sized>
+    <template #notice><GameDataStale /> </template>
     <AppCallout
       v-if="error"
       tone="bad"
@@ -105,7 +105,7 @@
       <AppCallout :text="t('endgame.reviewed', [data.patch])" />
     </template>
     <AppCallout v-else :text="t('reference.loading')" />
-  </ToolPanel>
+  </AppView>
 </template>
 
 <script setup lang="ts">
@@ -123,7 +123,7 @@ import {
 import { useOpenWidget } from "../composables/use-open-widget";
 import { useExtI18n } from "../i18n";
 import GameDataStale from "../game-data/GameDataStale.vue";
-import ToolPanel from "../tools/ToolPanel.vue";
+import AppView from "../layouts/AppView.vue";
 import { endgameState as state } from "./endgame-store";
 import ItemPrices from "./ItemPrices.vue";
 import RichText from "./RichText.vue";

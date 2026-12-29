@@ -1,19 +1,16 @@
 <template>
-  <AppWidgetLayout class="ext-theme ext-lore">
-    <template #header>
-      <AppWindowBanner
-        art="lore"
-        :title="t('lore.name')"
-        :intro="poe1 ? t('lore.poe1.hint') : limitHint"
-      >
-        <template #actions>
-          <AppTabs
-            v-model="state.depth"
-            :tabs="depths"
-            :label="t('lore.depth.label')"
-          />
-        </template>
-      </AppWindowBanner>
+  <AppView
+    class="ext-lore"
+    art="lore"
+    :title="t('lore.name')"
+    :intro="poe1 ? t('lore.poe1.hint') : limitHint"
+  >
+    <template #actions>
+      <AppTabs
+        v-model="state.depth"
+        :tabs="depths"
+        :label="t('lore.depth.label')"
+      />
     </template>
 
     <template v-if="!error && lore && campaign && act" #toolbar>
@@ -203,7 +200,7 @@
       @close="gate.cancel()"
       @confirm="gate.confirm()"
     />
-  </AppWidgetLayout>
+  </AppView>
 </template>
 
 <script lang="ts">
@@ -251,7 +248,6 @@ import SpoilerDialog from "./SpoilerDialog.vue";
 import ContextualAi from "../ai/ContextualAi.vue";
 import {
   AppBadge,
-  AppWindowBanner,
   AppButton,
   AppEmptyState,
   AppIcon,
@@ -260,7 +256,7 @@ import {
   AppStageTabs,
   AppSwitch,
   AppTabs,
-  AppWidgetLayout,
+  AppView,
 } from "../components";
 import { loreState as state } from "./lore-store";
 import { useSpoilerGate } from "./spoiler-gate";
@@ -273,11 +269,10 @@ export default defineComponent({
   name: "ExtLorePanel",
   components: {
     LogOff,
-    AppWidgetLayout,
+    AppView,
     AppIcon,
     ContextualAi,
     AppBadge,
-    AppWindowBanner,
     AppButton,
     AppEmptyState,
     AppCallout,
@@ -567,8 +562,6 @@ export default defineComponent({
 
 <style scoped>
 .ext-lore {
-  padding: var(--ext-window-pad);
-  background: var(--ext-panel-surface);
   font-size: 0.875rem;
   color: var(--ext-ink);
 }

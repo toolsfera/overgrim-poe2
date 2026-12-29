@@ -1,13 +1,11 @@
 <template>
-  <AppWidgetLayout class="ext-theme ext-camp" ref="root">
-    <template #header>
-      <AppWindowBanner
-        art="campaign"
-        :title="t('reference.campaign.name')"
-        :intro="t('reference.campaign.intro')"
-      />
-    </template>
-
+  <AppView
+    class="ext-camp"
+    ref="root"
+    art="campaign"
+    :title="t('reference.campaign.name')"
+    :intro="t('reference.campaign.intro')"
+  >
     <template v-if="data && !error" #toolbar>
       <AppStageTabs
         v-if="allActs.length > 1"
@@ -67,7 +65,7 @@
     <template v-if="data && !error" #footer>
       <ContextualAi topic="campaign" :context="aiContext" />
     </template>
-  </AppWidgetLayout>
+  </AppView>
 </template>
 
 <script lang="ts">
@@ -99,25 +97,23 @@ import { selectedBuild } from "../build-checker/selected-build";
 import { campaignState as state } from "./campaign-store";
 import { campaignLive, sightState } from "./campaign-live";
 import {
-  AppWindowBanner,
   AppButton,
   AppEmptyState,
   AppLoader,
   AppCallout,
   AppStageTabs,
   AppSwitch,
-  AppWidgetLayout,
+  AppView,
 } from "../components";
 
 /** Guia da campanha: áreas por ato com nível, teleporte e recompensas permanentes. */
 export default defineComponent({
   name: "ExtCampaignPanel",
   components: {
-    AppWidgetLayout,
+    AppView,
     CampaignAct,
     CampaignOverview,
     ContextualAi,
-    AppWindowBanner,
     AppButton,
     AppEmptyState,
     AppLoader,
@@ -291,7 +287,7 @@ export default defineComponent({
       selectedAct.value = act;
       state.focusAct = act;
     }
-    const root = ref<InstanceType<typeof AppWidgetLayout> | null>(null);
+    const root = ref<InstanceType<typeof AppView> | null>(null);
     watch(
       () => [state.focusAct, allActs.value.length] as const,
       async ([act, loaded]) => {
@@ -370,8 +366,6 @@ export default defineComponent({
 
 <style scoped>
 .ext-camp {
-  padding: var(--ext-window-pad);
-  background: var(--ext-panel-surface);
   font-size: 0.875rem;
 }
 .ext-camp__error {

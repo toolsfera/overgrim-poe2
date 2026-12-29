@@ -1,11 +1,11 @@
 <template>
-  <AppWidgetLayout class="ext-theme ext-ess">
-    <template #header>
-      <AppWindowBanner
-        art="essences"
-        :title="t('crafting.essences.name')"
-        :intro="t('crafting.essences.intro')"
-      />
+  <AppView
+    class="ext-ess"
+    art="essences"
+    :title="t('crafting.essences.name')"
+    :intro="t('crafting.essences.intro')"
+  >
+    <template #notice>
       <GameDataStale />
     </template>
     <template v-if="allRows.length" #toolbar>
@@ -253,7 +253,7 @@
     <p v-if="allRows.length" class="ext-ess__muted ext-ess__foot">
       {{ t("crafting.essences.how") }} {{ t("crafting.essences.source") }}
     </p>
-  </AppWidgetLayout>
+  </AppView>
 </template>
 
 <script lang="ts">
@@ -292,13 +292,12 @@ import { useCatalog } from "../composables/use-catalog";
 import GuideSearch from "./GuideSearch.vue";
 import SlotFilter from "./SlotFilter.vue";
 import {
-  AppWindowBanner,
   AppButton,
   AppCatalogLayout,
   AppEmptyState,
   AppKeyValueList,
   AppDetailHeader,
-  AppWidgetLayout,
+  AppView,
 } from "../components";
 
 /** Os dados das essências são fixos: carregam uma vez para todas as janelas. */
@@ -319,9 +318,8 @@ export default defineComponent({
   name: "ExtEssencesPanel",
   components: {
     AppAsyncState,
-    AppWidgetLayout,
+    AppView,
     GameDataStale,
-    AppWindowBanner,
     AppButton,
     AppCatalogLayout,
     AppEmptyState,
@@ -529,10 +527,6 @@ export default defineComponent({
 </script>
 
 <style scoped>
-.ext-ess {
-  padding: var(--ext-window-pad);
-  background: var(--ext-panel-surface);
-}
 .ext-ess__muted {
   margin: var(--ext-space-1) 0;
   color: var(--ext-muted);

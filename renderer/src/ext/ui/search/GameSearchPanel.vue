@@ -1,13 +1,10 @@
 <template>
-  <AppWidgetLayout class="ext-theme ext-gs">
-    <template #header>
-      <AppWindowBanner
-        art="game-search"
-        :title="t('game_search.name')"
-        :intro="t('game_search.intro')"
-      />
-    </template>
-
+  <AppView
+    class="ext-gs"
+    art="game-search"
+    :title="t('game_search.name')"
+    :intro="t('game_search.intro')"
+  >
     <template v-if="blocks" #toolbar>
       <AppTabs
         v-model="tab"
@@ -186,7 +183,7 @@
         @test="test"
       />
     </template>
-  </AppWidgetLayout>
+  </AppView>
 </template>
 
 <script lang="ts">
@@ -234,14 +231,13 @@ import SearchTester from "./SearchTester.vue";
 import {
   AppBadge,
   AppTopicBand,
-  AppWindowBanner,
   AppButton,
   AppCheckbox,
   AppCollapsible,
   AppInput,
   AppCallout,
   AppTabs,
-  AppWidgetLayout,
+  AppView,
 } from "../components";
 
 type Corrupted = "any" | "yes" | "no";
@@ -263,11 +259,10 @@ const VENDOR_GROUPS: Record<string, string[]> = {
 export default defineComponent({
   name: "ExtGameSearchPanel",
   components: {
-    AppWidgetLayout,
+    AppView,
     AppCollapsible,
     AppBadge,
     AppTopicBand,
-    AppWindowBanner,
     AppButton,
     AppCheckbox,
     AppInput,
@@ -636,8 +631,6 @@ export default defineComponent({
 
 <style scoped>
 .ext-gs {
-  padding: var(--ext-window-pad);
-  background: var(--ext-panel-surface);
   color: var(--ext-ink);
   font-size: 0.875rem;
 }

@@ -1,20 +1,22 @@
 <template>
   <Widget :config="config" move-handles="corners">
     <AppWindowFrame>
-      <AppWidgetLayout class="ext-theme map-session">
-        <template #header>
-          <AppWindowBanner art="map-session" :title="t('map_session.name')">
-            <span v-if="session" class="map-session__status">
-              <span
-                class="map-session__dot"
-                :data-recording="!!session.segment"
-                aria-hidden="true"
-              ></span>
-              {{
-                t(session.segment ? "map_session.active" : "map_session.paused")
-              }}
-            </span>
-          </AppWindowBanner>
+      <AppView
+        class="map-session"
+        art="map-session"
+        :title="t('map_session.name')"
+      >
+        <template #heading>
+          <span v-if="session" class="map-session__status">
+            <span
+              class="map-session__dot"
+              :data-recording="!!session.segment"
+              aria-hidden="true"
+            ></span>
+            {{
+              t(session.segment ? "map_session.active" : "map_session.paused")
+            }}
+          </span>
         </template>
 
         <AppNextActionBanner
@@ -337,7 +339,7 @@
             />
           </template>
         </template>
-      </AppWidgetLayout>
+      </AppView>
     </AppWindowFrame>
   </Widget>
 </template>
@@ -388,7 +390,6 @@ import {
   startMapSession,
 } from "./map-session-store";
 import {
-  AppWindowBanner,
   AppButton,
   AppCollapsible,
   AppWindowFrame,
@@ -396,7 +397,7 @@ import {
   AppInput,
   AppNextActionBanner,
   AppSelect,
-  AppWidgetLayout,
+  AppView,
 } from "../components";
 
 const props = defineProps<{ config: WidgetConfig & { anchor: Anchor } }>();
@@ -503,8 +504,6 @@ function addValue(field: "loot" | "cost") {
   width: min(29rem, 92vw);
   max-height: 82vh;
   overflow-y: auto;
-  padding: var(--ext-window-pad);
-  background: var(--ext-panel-surface);
   border: var(--ext-frame);
 }
 .map-session__status,

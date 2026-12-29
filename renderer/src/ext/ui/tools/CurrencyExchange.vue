@@ -1,5 +1,5 @@
 <template>
-  <ToolPanel :title="t('tools_new.exchange.title')" banner="currency-exchange">
+  <AppView :title="t('tools_new.exchange.title')" art="currency-exchange" sized>
     <template #actions>
       <AppButton
         class="ex-icon-btn"
@@ -243,7 +243,7 @@
     <p v-else-if="!busy && !error">
       {{ t("tools_new.exchange.no_data", [league]) }}
     </p>
-  </ToolPanel>
+  </AppView>
 </template>
 
 <script setup lang="ts">
@@ -265,7 +265,7 @@ import {
   type ExchangeHour,
 } from "../../core/tools/public-market";
 import { formatNumber, intlLocale, useExtI18n } from "../i18n";
-import ToolPanel from "./ToolPanel.vue";
+import AppView from "../layouts/AppView.vue";
 import {
   AppButton,
   AppEmptyState,
