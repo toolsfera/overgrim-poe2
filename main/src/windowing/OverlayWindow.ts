@@ -10,6 +10,7 @@ import type { GameWindow } from "./GameWindow";
 import { APP_NAME } from "../../../ipc/ext/brand"; // [ext]
 import { uIOhook, UiohookKey } from "uiohook-napi"; // [ext]
 import { hudButtonOptions, watchHudButton } from "../ext/windowing/hud-button"; // [ext]
+import { watchGemScreen } from "../ext/windowing/gem-screen"; // [ext]
 
 /** [ext] Quanto tempo a tela do overlay fica carregada sem o jogo aberto. */
 const UNLOAD_AFTER_MS = 3 * 60 * 1000;
@@ -145,8 +146,22 @@ export class OverlayWindow {
       this.window,
       () => this.poeWindow.isActive && !this.isInteractable,
     );
-    this.syncHudButton = hudButton.sync;
+    const gemScreen = watchGemScreen(
+      this.poeWindow,
+      this.server,
+      () => this.poeWindow.isActive && !this.isInteractable,
+    );
+    this.syncHudButton = () => {
+      hudButton.sync();
+      gemScreen.sync();
+    };
     this.server.onEventAnyClient("OVERLAY->MAIN::hud-button", hudButton.place);
+    this.server.onEventAnyClient(
+      "OVERLAY->MAIN::gem-screen-watch",
+      ({ active }) => {
+        gemScreen.setWatching(active);
+      },
+    );
     this.window.webContents.setWindowOpenHandler((details) => {
       // [ext]
       const overrideBrowserWindowOptions = hudButtonOptions(details.frameName);

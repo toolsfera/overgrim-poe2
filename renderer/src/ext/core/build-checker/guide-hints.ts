@@ -218,6 +218,8 @@ export interface SkillSupportHint {
   /** O id dela no jogo (`SkillGemSummonSpectre`), que o PoB também usa. */
   gemId: string;
   label?: string;
+  /** Habilidade concedida nativamente por um item equipado (não ocupa slot de gema). */
+  fromItem?: boolean;
   /** Suportes do grupo que servem na habilidade. */
   used: string[];
   /** Suportes do grupo que não servem nela (o PoB os ignora no cálculo). */
@@ -323,6 +325,7 @@ export function skillSupportHints(
       skill,
       gemId,
       label: group.label,
+      ...(group.fromItem ? { fromItem: true } : {}),
       used,
       misfits,
       fitting: supportsFor(skill, gems).length,

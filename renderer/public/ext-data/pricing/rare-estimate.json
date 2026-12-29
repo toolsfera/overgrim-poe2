@@ -5,7 +5,8 @@
   "tierPoints": {
     "1": 3,
     "2": 2,
-    "3": 1
+    "3": 1,
+    "4": 0.5
   },
   "defaultTagWeight": 0.2,
   "tagWeights": {
@@ -39,7 +40,8 @@
     "helmet": {
       "life": 1,
       "energy shield": 1,
-      "resistance": 0.7
+      "resistance": 0.7,
+      "minion": 1.2
     },
     "body": {
       "life": 1.1,
@@ -61,7 +63,8 @@
     "amulet": {
       "gem": 1.5,
       "critical": 1,
-      "life": 0.9
+      "life": 0.9,
+      "minion": 1.2
     },
     "shield": {
       "defences": 0.9,
@@ -92,6 +95,7 @@
     "weapon-caster": {
       "caster": 1.2,
       "gem": 1.6,
+      "minion": 1.4,
       "damage": 1,
       "critical": 0.9,
       "speed": 1,
@@ -185,6 +189,29 @@
       ],
       "tags": {
         "critical": 2
+      },
+      "bonus": 1.5
+    },
+    {
+      "id": "sceptre-minion-gem",
+      "slots": [
+        "weapon-caster",
+        "amulet",
+        "focus"
+      ],
+      "tags": {
+        "gem": 1,
+        "minion": 1
+      },
+      "bonus": 2
+    },
+    {
+      "id": "sceptre-minion-pair",
+      "slots": [
+        "weapon-caster"
+      ],
+      "tags": {
+        "minion": 2
       },
       "bonus": 1.5
     }

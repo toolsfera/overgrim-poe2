@@ -1,18 +1,21 @@
 <template>
   <Widget :config="config" move-handles="corners">
     <ExtFrame>
-      <div class="ext-theme ext-bc">
-        <header
-          class="ext-banner ext-bc__head"
-          style="--ext-banner: var(--ext-banner-build-checker)"
-        >
-          <h2 class="ext-bc__title">{{ t("build_checker.name") }}</h2>
-          <PobActions
-            :busy="busy"
-            :no-open="!analysis || editing"
-            @refresh="refreshLists"
-          />
-        </header>
+      <ExtWidgetLayout class="ext-theme ext-bc">
+        <template #header>
+          <header
+            class="ext-banner ext-bc__head"
+            style="--ext-banner: var(--ext-banner-build-checker)"
+          >
+            <h2 class="ext-bc__title">{{ t("build_checker.name") }}</h2>
+            <PobActions
+              secondary
+              :busy="busy"
+              :no-open="!analysis || editing"
+              @refresh="refreshLists"
+            />
+          </header>
+        </template>
 
         <!-- Com a build escolhida, uma linha diz qual é; o formulário só abre para trocar. -->
         <section v-if="analysis" class="ext-bc__chosen">
@@ -222,30 +225,33 @@
                 />
               </li>
             </ul>
-            <ExtNote
-              v-if="analysis.worn.length"
-              :text="t('build_checker.worn.estimate')"
-            />
-            <ExtNote
-              v-if="analysis.swaps.length"
-              :text="t('build_checker.gems.swapped_note')"
-            />
           </div>
         </ExtWell>
         <BuildCheckerReport
           v-if="analysis"
+          ref="report"
           :analysis="analysis"
+          external-tips
           class="ext-bc__report"
         />
-        <div v-if="analysis" class="ext-bc__tools">
-          <ExtButton
-            v-if="openWidget"
-            @click="openWidget('ext-upgrade')"
-            :label="t('upgrade.name')"
+        <template v-if="analysis" #footer>
+          <div class="ext-bc__tools">
+            <ExtButton
+              v-if="openWidget"
+              @click="openWidget('ext-upgrade')"
+              :label="t('upgrade.name')"
+            />
+            <ContextualAi topic="build" :context="aiContext" />
+          </div>
+          <BuildReportTips
+            :notes="[
+              ...(report?.tips ?? []),
+              analysis.worn.length ? t('build_checker.worn.estimate') : '',
+              analysis.swaps.length ? t('build_checker.gems.swapped_note') : '',
+            ]"
           />
-          <ContextualAi topic="build" :context="aiContext" />
-        </div>
-      </div>
+        </template>
+      </ExtWidgetLayout>
     </ExtFrame>
   </Widget>
 </template>
@@ -299,6 +305,7 @@ import PobActions from "./PobActions.vue";
 import { pobStatus, refreshPobStatus } from "./pob-app-store";
 import { extKey, useExtI18n } from "../i18n";
 import BuildCheckerReport from "./BuildCheckerReport.vue";
+import BuildReportTips from "./BuildReportTips.vue";
 import BuildStart from "./BuildStart.vue";
 import FollowedGuide from "./FollowedGuide.vue";
 import { buildLinkUrl, type BuildCheckerWidget } from "./widget";
@@ -324,9 +331,9 @@ import {
   ExtFrame,
   ExtHotkeyLink,
   ExtInput,
-  ExtNote,
   ExtSelect,
   ExtWell,
+  ExtWidgetLayout,
 } from "../components";
 
 /**
@@ -343,6 +350,7 @@ export default defineComponent({
   } satisfies WidgetSpec,
   components: {
     BuildCheckerReport,
+    BuildReportTips,
     BuildStart,
     ContextualAi,
     ExtButton,
@@ -350,9 +358,9 @@ export default defineComponent({
     ExtFrame,
     ExtHotkeyLink,
     ExtInput,
-    ExtNote,
     ExtSelect,
     ExtWell,
+    ExtWidgetLayout,
     FollowedGuide,
     PobActions,
     Widget,
@@ -367,6 +375,7 @@ export default defineComponent({
     const wm = inject<WidgetManager>("wm")!;
     const { t } = useExtI18n();
     const openWidget = useOpenWidget();
+    const report = ref<InstanceType<typeof BuildCheckerReport> | null>(null);
 
     if (props.config.wmFlags[0] === "uninitialized") {
       props.config.anchor = { pos: "tl", x: 10, y: 15 };
@@ -874,6 +883,7 @@ export default defineComponent({
     const hasGuide = computed(() => !!selectedPlan.value);
 
     return {
+      report,
       hasGuide,
       t,
       openWidget,

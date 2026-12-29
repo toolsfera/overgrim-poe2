@@ -1,8 +1,9 @@
 <template>
   <span class="ext-pob">
-    <PobOpenButton v-if="!noOpen" :small="small" />
+    <PobOpenButton v-if="!noOpen" :small="small" :secondary="secondary" />
     <ExtButton
       :small="small"
+      :variant="secondary ? 'ghost' : 'default'"
       :loading="busy"
       icon="refresh"
       :hint="t('build_checker.refresh_hint')"
@@ -21,6 +22,7 @@ import PobOpenButton from "./PobOpenButton.vue";
 defineProps<{
   small?: boolean;
   busy?: boolean;
+  secondary?: boolean;
   /** O botão de abrir já está na caixa do personagem. */
   noOpen?: boolean;
 }>();

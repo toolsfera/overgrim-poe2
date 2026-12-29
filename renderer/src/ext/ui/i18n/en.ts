@@ -1088,10 +1088,6 @@ export const en = {
         "Prices, campaign, guides and the loot filter work without a build.",
     },
     change_build: "Change build",
-    next_priority: "Next priority",
-    see_piece: "View piece",
-    decision_ok: "Gear is up to date with the guide.",
-    decision_gap: "{0} of {1} guide mods",
     crit_guide_missing: "Guide asks for ({0})",
     crit_guide_hint:
       "Build Checker counts every mod requested by the guide; Workshop focuses on craftable/defensive gaps on this piece.",

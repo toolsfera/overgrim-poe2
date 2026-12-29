@@ -22,3 +22,4 @@ export { default as ExtSwitch } from "./ExtSwitch.vue";
 export { default as ExtTabs } from "./ExtTabs.vue";
 export { default as ExtTick } from "./ExtTick.vue";
 export { default as ExtWell } from "./ExtWell.vue";
+export { default as ExtWidgetLayout } from "./ExtWidgetLayout.vue";

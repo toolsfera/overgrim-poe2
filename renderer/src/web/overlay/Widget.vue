@@ -266,6 +266,11 @@ import { Host } from "@/web/background/IPC"; // [ext]
 import { registry } from "./widget-registry"; // [ext]
 import ExtIcon from "@/ext/ui/components/ExtIcon.vue"; // [ext]
 import { useGameButtons } from "@/ext/ui/hud/game-button"; // [ext]
+import {
+  minimizedSignature,
+  minimizedSlotFor,
+  setMinimizedWidget,
+} from "@/ext/ui/hud/minimized-dock"; // [ext]
 import { gameWidgetsHidden } from "@/ext/ui/hud/game-widgets"; // [ext]
 import {
   bringToFrontWallet,
@@ -705,12 +710,28 @@ export default defineComponent({
         ),
     );
     const offInGame = computed(() => offGame.value && inGame.value);
+    const eyeId = `hud-eye-${props.config.wmId}`;
+    watch(
+      () =>
+        [
+          Host.isElectron &&
+            hudLayer.value &&
+            !props.ownGameEye &&
+            offInGame.value &&
+            !docked.value &&
+            !sided.value,
+          widgetArt.value ? 50 : 28,
+        ] as const,
+      ([hidden, width]) => setMinimizedWidget(eyeId, hidden, width),
+      { immediate: true },
+    );
+    onUnmounted(() => setMinimizedWidget(eyeId, false, 0));
     const {
       body: gameEyeHost,
       buttons: gameEyeButtons,
       colors: gameEyeColors,
     } = useGameButtons(
-      `hud-eye-${props.config.wmId}`,
+      eyeId,
       walletCardEl,
       () =>
         Host.isElectron &&
@@ -724,6 +745,7 @@ export default defineComponent({
         wm.size.value,
         walletPlacement.value?.offsetY,
         walletPlacement.value?.depth,
+        minimizedSignature.value,
       ],
       () => offGame.value,
       (act) => {
@@ -737,6 +759,7 @@ export default defineComponent({
         cornerWidth: () => (widgetArt.value ? 50 : 28),
         includeWalletTabs: true,
         noTicks: true,
+        offCornerRect: () => minimizedSlotFor(eyeId, wm.size.value),
       },
     );
     function gameEyeStyle(corner: boolean) {
@@ -745,8 +768,8 @@ export default defineComponent({
       return c
         ? {
             color: c.gold,
-            borderColor: c.gold,
-            background: c.background,
+            borderColor: `color-mix(in srgb, ${c.bronze} 58%, transparent)`,
+            background: c.raised || c.background,
           }
         : undefined;
     }

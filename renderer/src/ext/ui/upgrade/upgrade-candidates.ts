@@ -25,6 +25,8 @@ export interface UpgradeCandidate {
   weaponDps?: number;
   /** Dados para o diagnóstico da Oficina (raridade, lado e tier de cada mod). */
   diagnosis?: DiagnosisItem;
+  /** Texto copiado do item, para simular runas/encaixes direto na Oficina. */
+  rawText?: string;
 }
 
 function isMod(value: unknown): value is ItemModForFit {
@@ -62,7 +64,8 @@ function isCandidate(value: unknown): value is UpgradeCandidate {
     typeof candidate.category === "string" &&
     Array.isArray(candidate.mods) &&
     candidate.mods.every(isMod) &&
-    (candidate.diagnosis === undefined || isDiagnosis(candidate.diagnosis))
+    (candidate.diagnosis === undefined || isDiagnosis(candidate.diagnosis)) &&
+    (candidate.rawText === undefined || typeof candidate.rawText === "string")
   );
 }
 
@@ -114,6 +117,7 @@ export function makeUpgradeCandidate(
     ...candidate,
     id: JSON.stringify(candidate),
     diagnosis: diagnosisItemOf(item, tiers),
+    rawText: item.rawText,
   };
 }
 

@@ -30,7 +30,6 @@
             <strong :data-unique="piece.unique || undefined">{{
               piece.name
             }}</strong>
-            <small v-if="piece.english">{{ piece.english }}</small>
             <small v-if="mineNote">{{ mineNote }}</small>
           </span>
         </div>
@@ -57,7 +56,6 @@
             <strong :data-unique="goal.unique || undefined">{{
               goal.name
             }}</strong>
-            <small v-if="goal.english">{{ goal.english }}</small>
             <small v-if="goal.note">{{ goal.note }}</small>
             <small v-if="goal.warn" class="ext-piece-view__warn">{{
               goal.warn
@@ -106,17 +104,49 @@
 
     <section>
       <h4>{{ t("build_checker.gear.alternatives") }}</h4>
-      <div class="ext-piece-view__options">
+      <div
+        :id="alternativesId"
+        ref="alternativesPanel"
+        class="ext-piece-view__options"
+        :data-expanded="alternativesOpen"
+      >
         <div>
           <h5>{{ t("build_checker.gear.usable_bases") }}</h5>
           <ul v-if="baseOptions.length">
-            <li v-for="option in baseOptions" :key="option.ref">
+            <li
+              v-for="option in visibleBases"
+              :key="option.ref"
+              class="ext-piece-view__base"
+            >
               <ExtSlot size="2.5rem" :image="option.icon" />
               <span>
                 {{ option.name }}
-                <small>{{ option.note }}</small>
+                <small>{{ option.summary }}</small>
               </span>
               <BuyButton :item="option.ref" kind="base" />
+              <div
+                v-if="
+                  alternativesOpen &&
+                  (option.lines.length || option.skills.length)
+                "
+                class="ext-piece-view__base-details"
+              >
+                <ul v-if="option.lines.length">
+                  <li v-for="(line, index) in option.lines" :key="index">
+                    {{ line }}
+                  </li>
+                </ul>
+                <ExtFold v-if="option.skills.length" :label="option.skillLabel">
+                  <ul class="ext-piece-view__base-skills">
+                    <li v-for="skill in option.skills" :key="skill.variant">
+                      <span>{{ localGemName(skill.name) }}</span>
+                      <small v-if="!option.sharedRange">{{
+                        skillLevels(skill.range)
+                      }}</small>
+                    </li>
+                  </ul>
+                </ExtFold>
+              </div>
             </li>
           </ul>
           <p v-else>
@@ -129,7 +159,7 @@
             }}
           </p>
           <ExtButton
-            v-if="openWidget && itemClass"
+            v-if="alternativesOpen && openWidget && itemClass"
             small
             variant="ghost"
             icon="table"
@@ -142,7 +172,7 @@
         <div>
           <h5>{{ t("build_checker.gear.uniques") }}</h5>
           <ul v-if="uniqueOptions.length">
-            <li v-for="option in uniqueOptions" :key="option.ref">
+            <li v-for="option in visibleUniques" :key="option.ref">
               <ExtSlot size="2.5rem" :image="option.icon" />
               <span>
                 <span data-unique>{{ option.name }}</span>
@@ -164,7 +194,7 @@
         <div>
           <h5>{{ t("build_checker.gear.craft") }}</h5>
           <p>{{ craft.verdict }}</p>
-          <ul v-if="craft.step">
+          <ul v-if="alternativesOpen && craft.step">
             <li>
               <ExtSlot size="2.5rem" :image="craft.step.icon" icon="craft" />
               <span>
@@ -176,9 +206,12 @@
               </span>
             </li>
           </ul>
-          <span class="ext-piece-view__links">
+          <span
+            v-if="alternativesOpen && openWidget"
+            class="ext-piece-view__links"
+          >
             <ExtButton
-              v-if="openWidget && worn"
+              v-if="worn"
               small
               variant="ghost"
               icon="craft"
@@ -186,7 +219,7 @@
               @click="openWorkshop"
             />
             <ExtButton
-              v-if="openWidget && modsBase"
+              v-if="modsBase"
               small
               variant="ghost"
               icon="list"
@@ -199,6 +232,21 @@
           </span>
         </div>
       </div>
+      <ExtButton
+        v-if="hasMoreAlternatives"
+        class="ext-piece-view__options-toggle"
+        variant="ghost"
+        :aria-controls="alternativesId"
+        :aria-expanded="alternativesOpen"
+        :label="
+          t(
+            alternativesOpen
+              ? 'build_checker.gear.alternatives_less'
+              : 'build_checker.gear.alternatives_more',
+          )
+        "
+        @click="toggleAlternatives"
+      />
     </section>
 
     <section v-if="category && searches" ref="market">
@@ -215,7 +263,6 @@ export interface GearPiece {
   row: GearRow;
   slotName: string;
   name: string;
-  english: string;
   icon?: string;
   unique: boolean;
 }
@@ -223,7 +270,7 @@ export default { name: "ExtGearDetail" };
 </script>
 
 <script setup lang="ts">
-import { computed, nextTick, ref } from "vue";
+import { computed, nextTick, ref, useId } from "vue";
 import { ItemCategory } from "@/parser";
 import type { EquipmentSlot } from "../../core/build-checker/types";
 import { usableBases } from "../../core/build-checker/usable-bases";
@@ -234,12 +281,13 @@ import {
   tierModText,
   uniqueIcon,
 } from "../../adapters/ee2-data/crafting-text";
+import { localGemName } from "../../adapters/ee2-data/gem-text";
 import {
   localBaseName,
   localUniqueName,
 } from "../../adapters/ee2-data/known-uniques";
 import { categoryOfBase } from "../../adapters/ee2-item/item-slot";
-import { ExtBadge, ExtButton, ExtIcon, ExtSlot } from "../components";
+import { ExtBadge, ExtButton, ExtFold, ExtIcon, ExtSlot } from "../components";
 import { useOpenWidget } from "../composables/use-open-widget";
 import { showBaseInModsByBase } from "../crafting/mods-by-base-store";
 import { formatNumber, useExtI18n } from "../i18n";
@@ -318,18 +366,22 @@ const why = computed(() => {
 });
 
 const STATS = ["dps", "armour", "evasion", "energyShield"] as const;
-/** "Escudo de energia 68", ou o implícito quando a base não tem número próprio. */
-function statsText(base: BaseItem): string {
-  const parts = STATS.filter((k) => base.stats[k]).map(
+const baseStats = (base: BaseItem) =>
+  STATS.filter((k) => base.stats[k]).map(
     (k) =>
       `${t(`reference.bases.stat.${k}`)} ${formatNumber(base.stats[k]!, locale.value)}`,
   );
+/** "Escudo de energia 68", ou o implícito quando a base não tem número próprio. */
+function statsText(base: BaseItem): string {
+  const parts = baseStats(base);
   return parts.length
     ? parts.join(", ")
     : base.implicits.map((line) => tierModText(line).text).join(", ");
 }
 const levelText = (base: BaseItem) =>
   t("build_checker.hints.required", [base.level]);
+const skillLevels = (range: string) =>
+  t("build_checker.gear.skill_levels", { range: range.replace("-", "–") });
 const join = (...parts: string[]) => parts.filter(Boolean).join(" · ");
 const mineNote = computed(() => {
   const base = row.value.current;
@@ -346,7 +398,6 @@ const goal = computed(() => {
     return {
       ref: guideUnique,
       name,
-      english: name === guideUnique ? "" : guideUnique,
       icon: uniqueIcon(guideUnique),
       unique: true,
       same: item?.name === guideUnique,
@@ -363,7 +414,6 @@ const goal = computed(() => {
     outgrown,
     ref: guideBase.name,
     name,
-    english: name === guideBase.name ? "" : guideBase.name,
     icon: itemIcon(guideBase.name),
     unique: false,
     same: row.value.current?.name === guideBase.name,
@@ -400,18 +450,51 @@ const baseOptions = computed(() => {
   const character = selectedBuild.value?.character;
   if (!character) return [];
   return usableBases(row.value, knownBases.value, character).map(
-    ({ base, gain }) => ({
-      ref: base.name,
-      name: localBaseName(base.name),
-      icon: itemIcon(base.name),
-      note: join(
-        statsText(base),
+    ({ base, gain }) => {
+      const summary = join(
         gain
           ? t("build_checker.gear.gain", [formatNumber(gain, locale.value)])
           : "",
         levelText(base),
-      ),
-    }),
+      );
+      const stats = baseStats(base);
+      const implicits = [];
+      const skills = [];
+      for (const implicit of base.implicits) {
+        const match =
+          /^\{variant:(\d+)\}Grants Skill: Level \(([\d-]+)\) (.+)$/i.exec(
+            implicit,
+          );
+        if (match) {
+          const [, variant, range, name] = match;
+          skills.push({ variant, range, name });
+        } else {
+          implicits.push(
+            tierModText(implicit.replace(/^\{variant:\d+\}/, "")).text,
+          );
+        }
+      }
+      const range = skills[0]?.range;
+      const sharedRange =
+        range && skills.every((skill) => skill.range === range) ? range : "";
+      return {
+        ref: base.name,
+        name: localBaseName(base.name),
+        icon: itemIcon(base.name),
+        lines: stats.length ? stats : implicits,
+        skills,
+        sharedRange,
+        skillLabel: join(
+          t(
+            "build_checker.gear.variant_skills",
+            { n: skills.length },
+            skills.length,
+          ),
+          sharedRange ? skillLevels(sharedRange) : "",
+        ),
+        summary,
+      };
+    },
   );
 });
 const uniquesFor = useSlotUniques();
@@ -457,6 +540,35 @@ const craft = computed(
 const modsBase = computed(
   () => baseOptions.value[0]?.ref ?? mainBase.value?.name,
 );
+const alternativesId = useId();
+const alternativesOpen = ref(false);
+const alternativesPanel = ref<HTMLElement | null>(null);
+const visibleBases = computed(() =>
+  alternativesOpen.value ? baseOptions.value : baseOptions.value.slice(0, 1),
+);
+const visibleUniques = computed(() =>
+  alternativesOpen.value
+    ? uniqueOptions.value
+    : uniqueOptions.value.slice(0, 1),
+);
+const hasMoreAlternatives = computed(
+  () =>
+    baseOptions.value.some(
+      ({ lines, skills }) => lines.length || skills.length,
+    ) ||
+    baseOptions.value.length > 1 ||
+    uniqueOptions.value.length > 1 ||
+    Boolean(
+      craft.value.step ||
+      (openWidget && (itemClass.value || worn.value || modsBase.value)),
+    ),
+);
+function toggleAlternatives() {
+  if (alternativesOpen.value && alternativesPanel.value)
+    alternativesPanel.value.scrollTop = 0;
+  alternativesOpen.value = !alternativesOpen.value;
+}
+
 /** Quantas vezes a pessoa clicou em buscar; zero não mostra nada. */
 const searches = ref(0);
 const market = ref<HTMLElement | null>(null);
@@ -487,8 +599,8 @@ function openWorkshop() {
   display: grid;
   gap: calc(var(--ext-space-4) * 1.5);
   min-width: 0;
-  padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-line);
+  padding: clamp(1rem, 2cqi, 1.625rem);
+  border: var(--ext-report-hairline);
   border-radius: var(--ext-radius);
   background: var(--ext-well);
 }
@@ -530,13 +642,13 @@ function openWorkshop() {
 }
 .ext-piece-view__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--ext-space-1) var(--ext-space-3);
+  gap: var(--ext-space-2) var(--ext-space-3);
 }
-/* O motivo quebra linha; o botão fica sempre na linha do título. */
+/* O motivo tem espaço para quebrar antes de disputar largura com a busca. */
 .ext-piece-view__head p {
-  flex: 1;
-  min-width: 0;
+  flex: 1 1 15rem;
   font-size: 1rem;
 }
 .ext-piece-view__head h3 {
@@ -557,7 +669,7 @@ function openWorkshop() {
 .ext-piece-view__item {
   height: 100%;
   padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-line);
+  border: var(--ext-report-hairline);
   border-radius: var(--ext-radius);
   background: var(--ext-well);
 }
@@ -607,7 +719,7 @@ function openWorkshop() {
   align-content: start;
   gap: var(--ext-space-3);
   padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-line);
+  border: var(--ext-report-hairline);
   border-radius: var(--ext-radius);
   background: var(--ext-well);
 }
@@ -618,8 +730,8 @@ function openWorkshop() {
   --side: var(--ext-verdict-run);
 }
 .ext-piece-view__mods > [data-kind] {
-  border-color: color-mix(in srgb, var(--side) 40%, var(--ext-bg));
-  background: color-mix(in srgb, var(--side) 9%, var(--ext-bg));
+  border: 0;
+  background: color-mix(in srgb, var(--side) 4%, var(--ext-well));
 }
 .ext-piece-view__mods h5 {
   color: var(--side);
@@ -647,9 +759,31 @@ function openWorkshop() {
   font-weight: normal;
   text-align: center;
 }
+.ext-piece-view__options {
+  align-items: start;
+  gap: var(--ext-space-2);
+  max-block-size: 14rem;
+  overflow: auto;
+}
+.ext-piece-view__options[data-expanded="true"] {
+  max-block-size: 26rem;
+}
 .ext-piece-view__options > div {
-  display: flex;
-  flex-direction: column;
+  gap: var(--ext-space-2);
+  min-width: 0;
+  padding: var(--ext-space-3);
+  border: 0;
+}
+.ext-piece-view__options h5 {
+  font-size: var(--ext-text-lg);
+}
+.ext-piece-view .ext-piece-view__options-toggle {
+  width: 100%;
+  margin-top: var(--ext-space-2);
+  background: color-mix(in srgb, var(--ext-field) 50%, #000);
+}
+.ext-piece-view .ext-piece-view__options-toggle:hover {
+  background: var(--ext-field);
 }
 .ext-piece-view__options p {
   color: var(--ext-muted);
@@ -662,11 +796,40 @@ function openWorkshop() {
 .ext-piece-view__options li > span:nth-child(2) {
   flex: 1;
   min-width: 0;
+  overflow-wrap: anywhere;
 }
-.ext-piece-view__options > div > .ext-button,
+.ext-piece-view__options .ext-piece-view__base {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+}
+.ext-piece-view__base-details {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--ext-space-2);
+  padding: var(--ext-space-2);
+  border-radius: var(--ext-radius);
+  background: var(--ext-well);
+}
+.ext-piece-view__base-details > ul {
+  gap: var(--ext-space-1);
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
+}
+.ext-piece-view__base-skills li {
+  align-items: baseline;
+  justify-content: space-between;
+}
+.ext-piece-view__base-skills li small {
+  flex: none;
+}
+.ext-piece-view__options > div > .ext-button {
+  justify-self: start;
+}
 .ext-piece-view__links {
-  align-self: start;
-  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ext-space-1);
 }
 /* O único dourado cheio da tela: é o que se faz depois de olhar a peça. */
 .ext-piece-view .ext-piece-view__search {
@@ -684,7 +847,7 @@ function openWorkshop() {
     grid-auto-flow: column;
   }
 }
-@container (min-width: 62rem) {
+@container (min-width: 52rem) {
   .ext-piece-view__options {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

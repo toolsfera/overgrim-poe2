@@ -68,8 +68,17 @@ export function useImpactQueries(
               (error) => ({ data: null, loading: false, error }),
             );
           })
-          // `askPobEngine` já devolve a falha como valor.
-          .catch(() => undefined);
+          .catch((error: unknown) => {
+            if (id !== last) return;
+            target.value = {
+              data: null,
+              loading: false,
+              error: {
+                kind: "failed",
+                detail: error instanceof Error ? error.message : undefined,
+              },
+            };
+          });
       },
       clear() {
         last++;
@@ -99,20 +108,31 @@ export function useImpactQueries(
     () => (leaving.value = null),
   );
 
-  const skillsAsker = asker<{ op: "skills" }, EngineSkills>(skills, (r) => ({
-    ...r,
-    skills: r.skills.map((s) => ({ ...s, name: gameSkillName(s) })),
-  }));
+  const skillsAsker = asker<{ op: "skills" }, EngineSkills>(skills, (r) => {
+    if (!Array.isArray(r?.skills))
+      throw new Error("Invalid PoB skills response");
+    return {
+      ...r,
+      skills: r.skills.map((s) => ({ ...s, name: gameSkillName(s) })),
+    };
+  });
   const optionsAsker = asker<
     Extract<EngineQuery, { op: "supports" }>,
     EngineOptions
-  >(options, (r) => r);
+  >(options, (r) => {
+    if (!Array.isArray(r?.options))
+      throw new Error("Invalid PoB supports response");
+    return r;
+  });
 
   let probes: ModProbe[] = [];
   const modsAsker = asker<
     Extract<EngineQuery, { op: "mods" }>,
     { probes: ModProbe[]; gains: EngineModGain[] }
-  >(mods, (gains) => ({ probes, gains }));
+  >(mods, (gains) => {
+    if (!Array.isArray(gains)) throw new Error("Invalid PoB mods response");
+    return { probes, gains };
+  });
 
   let measured: EngineBuild | null = null;
   watch(

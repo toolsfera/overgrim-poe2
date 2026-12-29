@@ -14,44 +14,33 @@
       <ExtTabs v-model="side" :tabs="tabs" />
     </header>
     <ExtLoader
-      v-if="!report"
+      v-if="!report && !failed"
       compact
       :label="t('build_checker.impact.measuring')"
     />
-    <template v-else>
+    <template v-else-if="report">
       <p v-if="!rows.length" class="ext-impact__muted">
         {{ t("build_checker.impact.no_mods") }}
       </p>
       <ul class="ext-list" :data-stale="loading || undefined">
         <li v-for="(row, at) in shown" :key="row.key">
-          <ImpactRow :tone="toneAt(at, row[side])" :gain="row[side]" :max="max">
-            <ExtModValueText :text="textOf(row)" />
-            <template v-if="priorityFor(row.text, priorities)" #tags>
-              <ExtBadge tone="good">{{
-                t("build_checker.impact.in_guide")
-              }}</ExtBadge>
-            </template>
-            <template #end>
-              <span
-                class="ext-impact__types"
-                :title="
-                  t('build_checker.impact.where', {
-                    types: row.types.map(className).join(', '),
-                  })
-                "
-              >
-                <img
-                  v-for="art in artsOf(row)"
-                  :key="art.src"
-                  :src="art.src"
-                  :alt="art.name"
-                />
-                <small v-if="row.types.length > ARTS"
-                  >+{{ row.types.length - ARTS }}</small
-                >
-              </span>
-            </template>
-          </ImpactRow>
+          <ImpactModSources :items="sourcesOf(row)">
+            <ImpactRow
+              :tone="toneAt(at, row[side])"
+              :gain="row[side]"
+              :max="max"
+            >
+              <ExtModValueText :text="textOf(row)" />
+              <template v-if="priorityFor(row.text, priorities)" #tags>
+                <ExtBadge tone="good">{{
+                  t("build_checker.impact.in_guide")
+                }}</ExtBadge>
+              </template>
+              <template #end
+                ><ExtIcon name="info" class="ext-impact__info"
+              /></template>
+            </ImpactRow>
+          </ImpactModSources>
         </li>
       </ul>
       <ExtButton
@@ -120,12 +109,14 @@ import {
 import { useItemClassName } from "../crafting/item-classes";
 import ExtModValueText from "../crafting/ModValueText";
 import { useExtI18n } from "../i18n";
+import ImpactModSources from "./ImpactModSources.vue";
 import ImpactRow from "./ImpactRow.vue";
 
 /** Os mods do jogo pelo que rendem à habilidade, e os que não fazem nada por ela. */
 const props = defineProps<{
   report: ModReport | null;
   loading: boolean;
+  failed?: boolean;
   skillName: string;
   /** O que o guia procura nas peças, em qualquer lugar. */
   priorities: readonly StatPriority[];
@@ -133,9 +124,8 @@ const props = defineProps<{
 const { t } = useExtI18n();
 const className = useItemClassName();
 
-/** Quantos aparecem antes de "Mostrar mais", e quantas peças têm o desenho na linha. */
+/** Quantos aparecem antes de "Mostrar mais". */
 const FIRST = 10;
-const ARTS = 4;
 const side = ref<"damage" | "life">("damage");
 const all = ref(false);
 const tabs = computed(() =>
@@ -160,15 +150,12 @@ const FILTER_CLASS: Record<string, string> = {
   Trap: "Traps",
   Claw: "Claws",
 };
-const artsOf = (row: ModRow) =>
-  row.types
-    .flatMap((type) => {
-      const src = artOfClass(
-        filterClassOfCategory(type) ?? FILTER_CLASS[type] ?? "",
-      );
-      return src ? [{ src, name: className(type) }] : [];
-    })
-    .slice(0, ARTS);
+const sourcesOf = (row: ModRow) =>
+  row.types.map((type) => ({
+    type,
+    name: className(type),
+    icon: artOfClass(filterClassOfCategory(type) ?? FILTER_CLASS[type] ?? ""),
+  }));
 </script>
 
 <style scoped src="./impact.css"></style>

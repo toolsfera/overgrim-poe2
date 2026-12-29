@@ -21,6 +21,9 @@
           {{ t(`rare_estimate.verdict.${estimate.verdict}`) }}
         </span>
       </div>
+      <p v-if="!compact" class="ext-rare__explain">
+        {{ msg.rare_estimate_explain }}
+      </p>
       <ul v-if="highlights.length && !compact" class="ext-rare__reasons">
         <li
           v-for="reason in highlights"
@@ -30,7 +33,10 @@
           {{ reason.label }}
         </li>
       </ul>
-      <FunReaction v-if="reaction && !compact" :reaction="reaction" />
+      <FunReaction
+        v-if="reaction && !compact && !isWorn"
+        :reaction="reaction"
+      />
       <p v-if="openAffixes && !compact" class="ext-rare__muted">
         {{ openAffixes }}
       </p>
@@ -48,7 +54,10 @@
       <p v-if="combosText && !compact" class="ext-rare__muted">
         {{ combosText }}
       </p>
-      <ItemDestination v-if="destination" :destination="destination" />
+      <ItemDestination
+        v-if="destination && !isWorn"
+        :destination="destination"
+      />
     </template>
   </div>
 </template>
@@ -73,6 +82,8 @@ import { formatNumber, useExtI18n } from "../i18n";
 import { pickReaction } from "../../core/fun/reactions";
 import FunReaction from "../fun/FunReaction.vue";
 import ItemDestination from "./ItemDestination.vue";
+import { useJointView } from "./joint-view";
+import { usePricingMessages } from "./pricing-messages";
 import { itemDestination } from "../../core/pricing/item-destination";
 import { destinationInput } from "../../adapters/ee2-item/item-slot";
 
@@ -84,6 +95,9 @@ const props = defineProps<{
 }>();
 
 const { t, locale } = useExtI18n();
+const msg = usePricingMessages();
+const joint = useJointView();
+const isWorn = computed(() => Boolean(joint?.answer.value?.worn));
 const num = (value: number) => formatNumber(value, locale.value);
 
 /** Quantos mods aparecem como destaque: os que mais pesam no veredito. */
@@ -146,7 +160,7 @@ const combosText = computed(() =>
   estimate.value?.combos.length
     ? t("rare_estimate.combos", [
         estimate.value.combos
-          .map((id) => t(`rare_estimate.combo.${id}`))
+          .map((id) => msg.value.combo[id] ?? t(`rare_estimate.combo.${id}`))
           .join(t("rare_estimate.and")),
       ])
     : "",
@@ -188,6 +202,12 @@ const reaction = computed(() =>
   display: flex;
   align-items: baseline;
   gap: var(--ext-space-3);
+}
+.ext-rare__explain {
+  margin: 0.2rem 0 0;
+  color: var(--ext-muted);
+  font-size: var(--ext-text-xs);
+  line-height: 1.35;
 }
 .ext-rare__title {
   font-family: var(--ext-font-display);

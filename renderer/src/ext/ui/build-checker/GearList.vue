@@ -11,12 +11,7 @@
         :data-urgent="urgent.has(piece.row.slot) || undefined"
         @click="emit('pick', piece.row.slot)"
       >
-        <ExtSlot
-          size="3rem"
-          :image="piece.icon"
-          icon="armour"
-          :active="piece.row.slot === selected"
-        />
+        <ExtSlot size="3rem" :image="piece.icon" icon="armour" />
         <span class="ext-gear__names">
           <small>{{ piece.slotName }}</small>
           <span :data-unique="piece.unique || undefined">{{ piece.name }}</span>
@@ -72,42 +67,35 @@ const showsMods = ({ row, unique }: GearPiece) =>
   list-style: none;
 }
 .ext-gear__pick {
-  /* A cor diz a urgência: vermelho cheio nas primeiras, âmbar no resto a trocar. */
   --state: var(--ext-verdict-caution);
+  --surface: var(--ext-well);
   display: flex;
   align-items: center;
   gap: var(--ext-space-3);
   width: 100%;
   padding: var(--ext-pad-chip);
   border: none;
-  border-inline-start: 5px solid var(--state);
   border-radius: var(--ext-radius);
-  background: var(--ext-well);
+  background: var(--surface);
   text-align: start;
 }
 .ext-gear__pick[data-urgent] {
   --state: var(--ext-verdict-skip);
-  background: linear-gradient(
-    100deg,
-    color-mix(in srgb, var(--ext-verdict-skip) 27%, var(--ext-bg)),
-    color-mix(in srgb, var(--ext-verdict-skip) 5%, var(--ext-bg)) 75%
-  );
+  --surface: color-mix(in srgb, var(--state) 8%, var(--ext-well));
 }
-.ext-gear__pick[data-gear="improve"] {
-  --state: var(--ext-field-line);
-}
-/* Em dia não pede nada: recua, para sobrar só o que precisa de ação. */
-.ext-gear__pick[data-gear="good"] {
-  --state: color-mix(in srgb, var(--ext-verdict-run) 55%, var(--ext-bg));
-}
-.ext-gear__pick[data-gear="good"]:not(:hover, [aria-selected="true"]) {
+/* Os estados continuam escritos; a seleção usa o fundo da peça. */
+.ext-gear__pick[data-gear="good"]:not(
+    :hover,
+    :focus-visible,
+    [aria-selected="true"]
+  ) {
   opacity: var(--ext-dim);
 }
 .ext-gear__pick:hover {
-  box-shadow: inset 0 0 0 1px var(--ext-bronze);
+  background: color-mix(in srgb, var(--ext-gold) 7%, var(--surface));
 }
 .ext-gear__pick[aria-selected="true"] {
-  box-shadow: inset 0 0 0 2px var(--ext-gold);
+  background: var(--ext-selected);
 }
 .ext-gear__names {
   display: grid;
@@ -118,9 +106,6 @@ const showsMods = ({ row, unique }: GearPiece) =>
 .ext-gear__names small {
   color: var(--ext-muted);
   font-size: 0.8125rem;
-}
-.ext-gear__pick[aria-selected="true"] small {
-  color: var(--ext-gold);
 }
 .ext-gear__state {
   color: var(--ext-muted);

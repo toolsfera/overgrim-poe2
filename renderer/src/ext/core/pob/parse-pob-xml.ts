@@ -95,6 +95,7 @@ function readSkills(skills: XmlElement | undefined): SnapshotSkill[] {
   return childrenNamed(container, "Skill").map((skill) => ({
     label: skill.attrs.label || undefined,
     enabled: skill.attrs.enabled !== "false",
+    ...(skill.attrs.source ? { fromItem: true } : {}),
     gems: childrenNamed(skill, "Gem")
       .filter((gem) => gem.attrs.gemId)
       .map((gem) => ({

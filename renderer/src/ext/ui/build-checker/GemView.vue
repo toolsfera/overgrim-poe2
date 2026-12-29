@@ -13,7 +13,6 @@
             named: { level: lowExpected },
           })
         }}</strong>
-        <small>{{ t("build_checker.gems.levels_how", [lowExpected]) }}</small>
       </p>
       <ul>
         <li v-for="gem in lowGems" :key="gem.name" :title="gem.name">
@@ -59,7 +58,6 @@
                 @click="openGem(card.name)"
                 >{{ card.name }}</component
               >
-              <small>{{ card.english }}</small>
             </span>
             <template v-if="card.missing">
               <span class="ext-gemv__cut" :title="card.cut?.hint">
@@ -79,47 +77,47 @@
               v-for="step in card.steps"
               :key="`${step.take?.ref}>${step.put?.ref}`"
               :data-kind="step.kind"
-              :data-idle="isIdle(step.gain) || undefined"
               :data-waiting="
                 (step.mark && isSwapPending(step.mark)) || undefined
               "
             >
               <span class="ext-gemv__do">{{ step.action }}</span>
-              <span v-if="step.take" class="ext-gemv__gem" data-out>
-                <img v-if="step.take.icon" :src="step.take.icon" alt="" />
-                <span>
-                  {{ step.take.name }}
-                  <small>{{ step.take.english }}</small>
+              <div class="ext-gemv__change">
+                <span v-if="step.take" class="ext-gemv__gem" data-out>
+                  <img v-if="step.take.icon" :src="step.take.icon" alt="" />
+                  <span>{{ step.take.name }}</span>
                 </span>
-              </span>
-              <ExtIcon name="arrow-right" v-if="step.take && step.put" />
-              <button
-                v-if="step.put"
-                type="button"
-                class="ext-gemv__gem"
-                :title="openHint(step.put.name)"
-                @click="openGem(step.put.name)"
+                <ExtIcon v-if="step.take && step.put" name="arrow-right" />
+                <button
+                  v-if="step.put"
+                  type="button"
+                  class="ext-gemv__gem"
+                  :title="openHint(step.put.name)"
+                  @click="openGem(step.put.name)"
+                >
+                  <img v-if="step.put.icon" :src="step.put.icon" alt="" />
+                  <span>{{ step.put.name }}</span>
+                </button>
+              </div>
+              <div
+                v-if="step.gain || step.put || step.mark"
+                class="ext-gemv__meta"
               >
-                <img v-if="step.put.icon" :src="step.put.icon" alt="" />
-                <span>
-                  {{ step.put.name }}
-                  <small>{{ step.put.english }}</small>
+                <SwapGain v-if="step.gain" :gain="step.gain" />
+                <span
+                  v-if="step.put?.cut"
+                  class="ext-gemv__cut"
+                  :title="step.put.cut.hint"
+                >
+                  <img :src="uncut.support" alt="" />
+                  {{ step.put.cut.level }}
                 </span>
-              </button>
-              <span v-if="step.reason" class="ext-gemv__reason">{{
-                step.reason
-              }}</span>
-              <SwapGain v-if="step.gain" :gain="step.gain" />
-              <span
-                v-if="step.put"
-                class="ext-gemv__cut"
-                :title="step.put.cut?.hint"
-              >
-                <img :src="uncut.support" alt="" />
-                {{ step.put.cut?.level }}
-              </span>
-              <BuyButton v-if="step.put" :item="step.put.ref" kind="gem" />
-              <SwapTick v-if="step.mark" :mark="step.mark" />
+                <BuyButton v-if="step.put" :item="step.put.ref" kind="gem" />
+                <SwapTick v-if="step.mark" :mark="step.mark" />
+              </div>
+              <p v-if="step.reason" class="ext-gemv__reason">
+                {{ step.reason }}
+              </p>
             </li>
           </ul>
           <p v-if="card.keep.length" class="ext-gemv__keep">
@@ -140,16 +138,10 @@
           )
         }}
       </h3>
-      <p v-if="group.id === 'outside_title'" class="ext-gemv__muted">
-        {{ t("build_checker.gems.outside_hint") }}
-      </p>
       <ul class="ext-gemv__chips">
         <li v-for="card in group.cards" :key="card.key">
           <ExtSlot size="2.25rem" :image="card.icon" icon="gem" />
-          <span>
-            {{ card.name }}
-            <small>{{ card.english }}</small>
-          </span>
+          <span>{{ card.name }}</span>
         </li>
       </ul>
     </template>
@@ -161,7 +153,7 @@ export default { name: "ExtGemView" };
 </script>
 
 <script setup lang="ts">
-import { watch } from "vue";
+import { computed, watch } from "vue";
 import type { Finding } from "../../core/build-checker/fundamentals";
 import type { CharacterSnapshot } from "../../core/build-checker/types";
 import type { PlannedGem } from "../../core/build-plan/types";
@@ -174,7 +166,6 @@ import BuyButton from "../trade/BuyButton.vue";
 import SwapGain from "./SwapGain.vue";
 import SwapTick from "./SwapTick.vue";
 import { isSwapPending } from "./gem-swaps-store";
-import { isIdle } from "./use-swap-gains";
 import { useGemPlan } from "./use-gem-plan";
 import { usePinnedGems } from "./use-pinned-gems";
 
@@ -192,6 +183,17 @@ const { t } = useExtI18n();
 const openWidget = useOpenWidget();
 const pinned = usePinnedGems();
 const { uncut, lowGems, lowExpected, todo, rest } = useGemPlan(props);
+const tips = computed(() =>
+  [
+    lowGems.value.length
+      ? t("build_checker.gems.levels_how", [lowExpected.value])
+      : "",
+    rest.value.some((group) => group.id === "outside_title")
+      ? t("build_checker.gems.outside_hint")
+      : "",
+  ].filter(Boolean),
+);
+defineExpose({ tips });
 watch(
   () => todo.value.length,
   (count) => emit("pending", count),
@@ -260,9 +262,18 @@ function openGem(name: string) {
   align-items: center;
   gap: var(--ext-space-3);
   padding: var(--ext-pad-row);
-  border: 1px solid var(--ext-line);
+  border: 1px solid
+    color-mix(
+      in srgb,
+      color-mix(in srgb, var(--ext-verdict-caution) 38%, var(--ext-line)),
+      transparent
+    );
   border-radius: var(--ext-radius);
-  background: var(--ext-well);
+  background: color-mix(
+    in srgb,
+    var(--ext-verdict-caution) 6%,
+    var(--ext-well)
+  );
 }
 .ext-gemv__levels p {
   flex: 1 1 20rem;
@@ -286,48 +297,57 @@ function openGem(name: string) {
 }
 .ext-gemv__grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--ext-space-2);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--ext-space-3);
+}
+@container build-report (min-width: 78rem) {
+  .ext-gemv__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .ext-gemv__card {
   display: flex;
   flex-direction: column;
   gap: var(--ext-space-2);
-  --state: var(--ext-verdict-caution);
+  min-width: 0;
   padding: var(--ext-pad-box);
-  border: 1px solid color-mix(in srgb, var(--state) 45%, var(--ext-line));
+  border: var(--ext-report-hairline);
   border-radius: var(--ext-radius);
   background: var(--ext-well);
+  container: gem-card / inline-size;
 }
-/* As mesmas cores das peças: vermelho nas primeiras, âmbar no resto, e o que não rende recua. */
 .ext-gemv__card[data-urgency="urgent"] {
-  --state: var(--ext-verdict-skip);
-  background: linear-gradient(
-    100deg,
-    color-mix(in srgb, var(--ext-verdict-skip) 24%, var(--ext-bg)),
-    color-mix(in srgb, var(--ext-verdict-skip) 5%, var(--ext-bg)) 60%
+  border-color: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--ext-verdict-caution) 40%, var(--ext-line)),
+    transparent
   );
-}
-.ext-gemv__card[data-urgency="calm"] {
-  --state: var(--ext-field-line);
-}
-.ext-gemv__card[data-urgency="calm"]:not(:hover, :focus-within) {
-  opacity: var(--ext-dim);
-}
-.ext-gemv__card:not([data-urgency="calm"]) li[data-idle] {
-  opacity: var(--ext-dim);
+  background: color-mix(
+    in srgb,
+    var(--ext-verdict-caution) 7%,
+    var(--ext-well)
+  );
 }
 /* Marcada: a linha recua e só o "Desfazer" continua aceso. */
 .ext-gemv__steps li[data-waiting] {
   opacity: 1;
 }
-.ext-gemv__steps li[data-waiting] > :not(.ext-swap) {
+.ext-gemv__steps
+  li[data-waiting]
+  :is(
+    .ext-gemv__do,
+    .ext-gemv__change,
+    .ext-gemv__reason,
+    .ext-gemv__meta > :not(.ext-swap)
+  ) {
   opacity: var(--ext-dim);
 }
 .ext-gemv__card header {
   display: flex;
   align-items: center;
   gap: var(--ext-space-3);
+  padding-bottom: var(--ext-space-2);
 }
 .ext-gemv__card header b {
   min-width: 1.25rem;
@@ -338,6 +358,7 @@ function openGem(name: string) {
 .ext-gemv__name {
   flex: 1;
   min-width: 0;
+  overflow-wrap: anywhere;
   font-size: 1.0625rem;
   font-weight: 600;
 }
@@ -345,21 +366,48 @@ function openGem(name: string) {
   color: var(--ext-verdict-skip);
 }
 .ext-gemv__steps li {
-  display: flex;
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--ext-space-2);
+  gap: var(--ext-space-1) var(--ext-space-2);
   min-height: 3rem;
-  padding: var(--ext-space-1) var(--ext-space-2);
+  padding: var(--ext-space-2);
+  border-radius: var(--ext-radius);
 }
-/* O que fazer, sempre na mesma coluna. */
 .ext-gemv__do {
-  flex: 0 0 4.5rem;
   color: var(--ext-muted);
   font-size: 0.875rem;
 }
-.ext-gemv__steps li > i {
+.ext-gemv__change,
+.ext-gemv__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-2);
+  min-width: 0;
+}
+.ext-gemv__change > i {
   flex: none;
   color: var(--ext-gold);
+}
+.ext-gemv__meta {
+  justify-self: end;
+}
+@container gem-card (max-width: 33rem) {
+  .ext-gemv__steps li {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+  }
+  .ext-gemv__meta {
+    grid-column: 2;
+  }
+}
+@container gem-card (max-width: 21rem) {
+  .ext-gemv__steps li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ext-gemv__meta {
+    grid-column: 1;
+    justify-self: start;
+  }
 }
 .ext-gemv__gem {
   display: flex;
@@ -369,6 +417,7 @@ function openGem(name: string) {
   min-width: 0;
   line-height: 1.3;
   text-align: start;
+  overflow-wrap: anywhere;
 }
 .ext-gemv__gem img {
   flex: none;
@@ -384,7 +433,9 @@ button.ext-gemv__gem:hover,
   color: var(--ext-gold);
 }
 .ext-gemv__reason {
-  flex: 0 1 9rem;
+  grid-column: 1 / -1;
+  min-width: 0;
+  overflow-wrap: anywhere;
   color: var(--ext-muted);
   font-size: 0.8125rem;
   line-height: 1.3;
@@ -394,7 +445,6 @@ button.ext-gemv__gem:hover,
   flex: none;
   align-items: center;
   gap: 2px;
-  min-width: 4.75rem;
   color: var(--ext-muted);
   font-size: 0.8125rem;
   white-space: nowrap;
@@ -406,6 +456,7 @@ button.ext-gemv__gem:hover,
 }
 .ext-gemv__keep {
   margin-top: auto;
+  padding-top: var(--ext-space-2);
   color: var(--ext-muted);
   font-size: 0.875rem;
 }
@@ -418,7 +469,7 @@ button.ext-gemv__gem:hover,
   gap: var(--ext-space-2);
   padding: var(--ext-space-1) var(--ext-space-3) var(--ext-space-1)
     var(--ext-space-1);
-  border: 1px solid var(--ext-line);
+  background: var(--ext-well);
   border-radius: var(--ext-radius);
 }
 </style>

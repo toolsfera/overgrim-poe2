@@ -49,6 +49,8 @@
     <first-steps v-if="!settingsWindow" />
     <!-- [ext] troca entre as janelas e só o que fica fixo no jogo -->
     <hud-switch v-if="!settingsWindow" />
+    <!-- [ext] espaço reservado em linha para widgets fixos ocultos no jogo -->
+    <hud-minimized-tray v-if="!settingsWindow" />
     <!-- [ext] anúncios do trade por cima das janelas -->
     <trade-dialog v-if="!settingsWindow" />
     <!-- [ext] tour de apresentação, por cima de tudo -->
@@ -123,6 +125,7 @@ import { toasts } from "@/ext/ui/toast/toast-store"; // [ext]
 import { isHiddenInGame } from "@/ext/ui/hud/game-widgets"; // [ext]
 import { edgePadding } from "@/ext/adapters/ee2-config/addon-settings"; // [ext]
 import HudSwitch from "@/ext/ui/hud/HudSwitch.vue"; // [ext]
+import HudMinimizedTray from "@/ext/ui/hud/HudMinimizedTray.vue"; // [ext]
 import FirstSteps from "@/ext/ui/welcome/FirstSteps.vue"; // [ext]
 import {
   BEHIND,
@@ -145,6 +148,7 @@ export default defineComponent({
     ExtToaster,
     BuildStepCard,
     HudSwitch,
+    HudMinimizedTray,
     FirstSteps, // [ext]
     TourOverlay,
     TradeDialog,

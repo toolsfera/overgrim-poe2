@@ -11,6 +11,7 @@ import { loadModTiers } from "../../adapters/ext-data/load-crafting-data";
 import type { ModTierData, TierReport } from "../../core/crafting/mod-tiers";
 import { tierGrade, type TierGrade } from "../../core/pricing/tier-grade";
 import { formatNumber, useExtI18n } from "../i18n";
+import { formatTierTooltipBody } from "./pricing-messages";
 
 export { tierGrade };
 
@@ -31,6 +32,8 @@ export interface ModTierRow {
   tierHint: string;
   statusText: string;
   statusHint: string;
+  bestRankAtLevel?: number;
+  nextLevel?: number;
   roll?: string;
   rollPct?: number;
   rollHint?: string;
@@ -99,6 +102,26 @@ export function tierRowHint(row: ModTierRow, t: Translate): string {
     .join("\n");
 }
 
+export function tierTooltipTitle(rows: readonly ModTierRow[]): string {
+  return rows
+    .map((r) => r.label)
+    .filter(Boolean)
+    .join(" · ");
+}
+
+export function tierTooltipBody(
+  rows: readonly ModTierRow[],
+  locale: string,
+): string {
+  return rows
+    .map((row) => {
+      const body = formatTierTooltipBody(row, locale);
+      return rows.length > 1 ? `${row.label}\n${body}` : body;
+    })
+    .filter(Boolean)
+    .join("\n\n");
+}
+
 /** Uma linha por mod do item que bate com algum tier conhecido da base. */
 export function buildModTierRows(
   item: ParsedItem,
@@ -144,6 +167,8 @@ export function buildModTierRows(
               level: report.nextLevel,
             })
           : t("crafting.tiers.best_hint", { level: report.best.level }),
+        bestRankAtLevel: report.bestRankAtLevel,
+        nextLevel: report.nextLevel,
         ...rollText(report, t, num),
       };
     });

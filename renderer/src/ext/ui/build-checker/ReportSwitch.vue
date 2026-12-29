@@ -7,11 +7,10 @@
       role="tab"
       class="ext-rswitch__option"
       :aria-selected="option.value === modelValue"
-      :style="{ '--art': `var(--ext-banner-${BANNER[option.art]})` }"
       @click="emit('update:modelValue', option.value)"
     >
       <img :src="widgetImage(`ext-${option.art}`)" alt="" />
-      <span>
+      <span class="ext-rswitch__label">
         <strong>{{ option.label }}</strong>
         <small :data-done="option.count === 0">
           <ExtIcon name="check" v-if="option.count === 0" />
@@ -36,7 +35,7 @@ import ExtIcon from "../components/ExtIcon.vue";
 import { widgetImage } from "../dock/widget-icons";
 import { useExtI18n } from "../i18n";
 
-/** Os lados do relatório, com a arte de cada um e quanto falta. */
+/** Os lados do relatório, com o ícone de cada um e quanto falta. */
 defineProps<{
   modelValue: string;
   options: ReadonlyArray<{
@@ -48,7 +47,6 @@ defineProps<{
     art: "bases" | "gems" | "impact";
   }>;
 }>();
-const BANNER = { bases: "bases", gems: "gems", impact: "upgrade" } as const;
 const { t } = useExtI18n();
 const emit = defineEmits<{ (e: "update:modelValue", value: string): void }>();
 </script>
@@ -56,32 +54,21 @@ const emit = defineEmits<{ (e: "update:modelValue", value: string): void }>();
 <style scoped>
 .ext-rswitch {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--ext-space-2);
 }
 .ext-rswitch__option {
-  position: relative;
-  isolation: isolate;
   display: flex;
   align-items: center;
   gap: var(--ext-space-2);
   min-width: 0;
   overflow: hidden;
   padding: var(--ext-pad-row);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
+  border: 0;
+  border-radius: var(--ext-radius) var(--ext-radius) 0 0;
   background: var(--ext-well);
   color: var(--ext-ink);
   text-align: start;
-}
-.ext-rswitch__option::before {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--art) right center / cover no-repeat;
-  mask-image: linear-gradient(to right, transparent 45%, #000 85%);
-  opacity: 0.12;
-  content: "";
 }
 .ext-rswitch__option img {
   flex: none;
@@ -89,7 +76,7 @@ const emit = defineEmits<{ (e: "update:modelValue", value: string): void }>();
   height: 2.5rem;
   object-fit: contain;
 }
-.ext-rswitch__option > span:not(.ext-rswitch__go) {
+.ext-rswitch__label {
   display: grid;
   flex: 1;
   gap: 2px;
@@ -112,7 +99,20 @@ const emit = defineEmits<{ (e: "update:modelValue", value: string): void }>();
   }
 }
 @container (max-width: 48rem) {
+  .ext-rswitch__option {
+    gap: var(--ext-space-1);
+    padding: var(--ext-space-2);
+  }
+  .ext-rswitch__option img {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
   .ext-rswitch__go {
+    display: none;
+  }
+}
+@container (max-width: 29rem) {
+  .ext-rswitch__option img {
     display: none;
   }
 }
@@ -120,33 +120,23 @@ const emit = defineEmits<{ (e: "update:modelValue", value: string): void }>();
   color: var(--ext-gold);
 }
 .ext-rswitch__option strong {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
   font: normal 1.0625rem var(--ext-font-display);
 }
 .ext-rswitch__option small {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
   font-size: var(--ext-text-xs);
 }
 .ext-rswitch__option small[data-done="true"] {
   color: var(--ext-verdict-run);
 }
 .ext-rswitch__option:hover {
-  border-color: var(--ext-gold);
+  background: var(--ext-hover);
+}
+.ext-rswitch__option[aria-selected="false"] > :is(img, .ext-rswitch__label) {
+  opacity: 0.7;
 }
 .ext-rswitch__option[aria-selected="true"] {
-  border-color: var(--ext-line);
-  background: var(--ext-panel-raised);
-  box-shadow: inset 0 -3px 0 var(--ext-gold);
-  color: var(--ext-ink);
-}
-.ext-rswitch__option[aria-selected="true"] strong {
-  color: var(--ext-gold);
-}
-.ext-rswitch__option[aria-selected="true"]::before {
-  opacity: 0.45;
+  background: var(--ext-report-surface);
 }
 </style>

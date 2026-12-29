@@ -1091,10 +1091,6 @@ export const pt: ExtMessages = {
       without: "Preço, campanha, guias e filtro de loot funcionam sem build.",
     },
     change_build: "Trocar build",
-    next_priority: "Próxima prioridade",
-    see_piece: "Ver peça",
-    decision_ok: "Equipamento em dia com o guia.",
-    decision_gap: "{0} de {1} mods do guia",
     crit_guide_missing: "O guia pede ({0})",
     crit_guide_hint:
       "O Verificador conta todos os mods que o guia pede; a Oficina foca nas lacunas defensivas e de craft desta peça.",

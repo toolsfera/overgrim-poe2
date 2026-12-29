@@ -3,7 +3,8 @@
     v-if="best"
     class="ext-theme ext-ftier"
     :data-stacked="stacked"
-    :title="hint"
+    :data-tooltip-title="tooltipTitle"
+    :title="tooltipBody"
   >
     <span
       v-if="showsRoll(best)"
@@ -27,7 +28,12 @@ export default { name: "ExtFilterTierBadge" };
 <script setup lang="ts">
 import { computed } from "vue";
 import { useExtI18n } from "../i18n";
-import { showsRoll, tierRowHint, type ModTierRow } from "./mod-tier-rows";
+import {
+  showsRoll,
+  tierTooltipBody,
+  tierTooltipTitle,
+  type ModTierRow,
+} from "./mod-tier-rows";
 import TierGrade from "./TierGrade.vue";
 
 /**
@@ -41,7 +47,7 @@ const props = defineProps<{
   stacked?: boolean;
 }>();
 
-const { t } = useExtI18n();
+const { t, locale } = useExtI18n();
 const ORDER = ["weak", "fair", "good", "top"];
 const best = computed(
   () =>
@@ -49,9 +55,8 @@ const best = computed(
       (a, b) => ORDER.indexOf(b.grade ?? "") - ORDER.indexOf(a.grade ?? ""),
     )[0],
 );
-const hint = computed(() =>
-  props.rows.map((row) => tierRowHint(row, t)).join("\n\n"),
-);
+const tooltipTitle = computed(() => tierTooltipTitle(props.rows));
+const tooltipBody = computed(() => tierTooltipBody(props.rows, locale.value));
 </script>
 
 <style scoped>

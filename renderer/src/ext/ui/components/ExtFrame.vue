@@ -3,11 +3,16 @@
   <div v-if="docked" class="ext-frame--docked">
     <slot />
   </div>
-  <div v-else ref="frame" class="ext-frame">
+  <div
+    v-else
+    ref="frame"
+    class="ext-frame"
+    :class="{ 'ext-frame--rails-only': railsOnly }"
+  >
     <slot />
 
     <!-- Molduras pintadas da skin ativa (desligável em Configurações → Skins). -->
-    <template v-if="ornate">
+    <template v-if="ornate || railsOnly">
       <!-- Barras metálicas contínuas chanfradas ligando os 4 cantos -->
       <span class="ext-frame__rail ext-frame__rail--top" aria-hidden="true" />
       <span
@@ -16,16 +21,18 @@
       />
       <span class="ext-frame__rail ext-frame__rail--left" aria-hidden="true" />
       <span class="ext-frame__rail ext-frame__rail--right" aria-hidden="true" />
-      <img
-        v-for="corner in CORNERS"
-        :key="corner"
-        class="ext-frame__img-corner"
-        :class="`ext-frame__img-corner--${corner}`"
-        :src="frameUrls.corner"
-        alt=""
-        aria-hidden="true"
-      />
-      <template v-if="!cornersOnly">
+      <template v-if="ornate && !railsOnly">
+        <img
+          v-for="corner in CORNERS"
+          :key="corner"
+          class="ext-frame__img-corner"
+          :class="`ext-frame__img-corner--${corner}`"
+          :src="frameUrls.corner"
+          alt=""
+          aria-hidden="true"
+        />
+      </template>
+      <template v-if="ornate && !cornersOnly && !railsOnly">
         <img
           v-if="edges.top"
           class="ext-frame__img-crest"
@@ -229,6 +236,8 @@ export default defineComponent({
   props: {
     /** Janelinhas flutuantes: o brasão e as laterais ficam maiores que o conteúdo. */
     cornersOnly: { type: Boolean, default: false },
+    /** Só os trilhos horizontais e verticais da moldura, sem os cantos ornamentais. */
+    railsOnly: { type: Boolean, default: false },
   },
   setup() {
     // Ids dos gradientes únicos por moldura: várias janelas abertas ao mesmo tempo.
@@ -330,6 +339,16 @@ export default defineComponent({
 .ext-frame__rail--right {
   right: 2px;
   transform: scaleX(-1);
+}
+.ext-frame--rails-only .ext-frame__rail--top,
+.ext-frame--rails-only .ext-frame__rail--bottom {
+  left: 2px;
+  right: 2px;
+}
+.ext-frame--rails-only .ext-frame__rail--left,
+.ext-frame--rails-only .ext-frame__rail--right {
+  top: 2px;
+  bottom: 2px;
 }
 .ext-frame__img-corner,
 .ext-frame__img-crest,

@@ -25,8 +25,7 @@ import { ref } from "vue";
 import type { EquipmentSlot } from "../../core/build-checker/types";
 
 /** A peça aberta continua a mesma enquanto o app estiver aberto. */
-export const selectedGearSlot = ref<EquipmentSlot>();
-const selected = selectedGearSlot;
+const selected = ref<EquipmentSlot>();
 export default { name: "ExtGearView" };
 </script>
 
@@ -69,7 +68,6 @@ const pieces = computed(() =>
       unique,
       slotName: t(`build_checker.slot.${row.slot}`),
       name: row.item ? name : t("build_checker.hints.empty_slot"),
-      english: row.item && name !== ref ? ref : "",
       icon: unique ? uniqueIcon(ref) : itemIcon(ref),
     };
   }),
@@ -84,9 +82,13 @@ const current = computed(
 <style scoped>
 .ext-gear {
   container-type: inline-size;
+  padding: var(--ext-space-3);
+  border-radius: 0 0 var(--ext-radius) var(--ext-radius);
+  background: var(--ext-report-surface);
 }
 .ext-gear__muted {
-  margin: 0 0 var(--ext-space-2);
+  margin: 0;
+  padding: var(--ext-space-2);
   color: var(--ext-muted);
   font-size: 0.8125rem;
 }

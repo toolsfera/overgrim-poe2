@@ -2,6 +2,7 @@
 export const undoEn = {
   button: "Undo",
   swap_undone: "Gem swap removed",
+  outside_skill_accepted: "Off-guide skill kept",
   step: "Stage marked as done",
   skip: "Change dismissed",
   build: "Pasted build removed",
@@ -25,6 +26,7 @@ export type UndoKind = Exclude<keyof typeof undoEn, "button">;
 export const undoPt: typeof undoEn = {
   button: "Desfazer",
   swap_undone: "Troca de gema tirada",
+  outside_skill_accepted: "Skill fora do guia mantida",
   step: "Etapa marcada como feita",
   skip: "Mudança dispensada",
   build: "Build colada removida",

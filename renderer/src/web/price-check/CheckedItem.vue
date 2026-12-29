@@ -35,14 +35,14 @@
       />
     </div>
     <!-- [ext] aberta junto da build, a busca de peça barata começa recolhida -->
-    <button
+    <ExtButton
       v-if="searchHidden && !compact"
-      type="button"
-      class="ext-button self-start"
+      variant="primary"
+      icon="search"
+      class="self-start"
+      :label="t('ext.item_decision.search_anyway')"
       @click="searchAnyway = true"
-    >
-      {{ t("ext.item_decision.search_anyway") }}
-    </button>
+    />
     <div v-show="!searchHidden && !compact" class="ext-price__filters">
       <filter-name :filters="itemFilters" :item="item" />
       <filters-block
@@ -141,6 +141,7 @@ import StackValue from "./stack-value/StackValue.vue";
 import FilterName from "./filters/FilterName.vue";
 import Tip from "../help/Tip.vue";
 // [ext] estimativa local de raros do addon
+import { ExtButton } from "@/ext/ui/components";
 import RareEstimate from "@/ext/ui/pricing/RareEstimate.vue";
 import ItemBuildAi from "@/ext/ui/pricing/ItemBuildAi.vue";
 import ItemTitle from "@/ext/ui/pricing/ItemTitle.vue";
@@ -180,6 +181,7 @@ export default defineComponent({
     StackValue,
     Tip,
     ItemCheckLinks,
+    ExtButton, // [ext]
     RareEstimate, // [ext]
     ItemBuildAi, // [ext]
     ItemTitle, // [ext]

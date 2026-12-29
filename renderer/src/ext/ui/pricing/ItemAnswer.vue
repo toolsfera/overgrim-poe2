@@ -81,12 +81,20 @@ const ICON: Record<AnswerTone, IconName> = {
   line-height: 1.35;
 }
 [data-quiet="true"] .ext-answer__head {
-  color: var(--ext-ink);
-  font: 0.875rem/1.35 var(--ext-font-body);
+  align-items: center;
+  padding: 0.45rem 0.65rem;
+  border-inline-start: 3px solid var(--tone);
+  border-radius: var(--ext-radius);
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+  color: var(--ext-gold);
+  font: 600 0.9375rem/1.3 var(--ext-font-body);
 }
 .ext-answer__head > i {
   margin-top: 0.2rem;
   color: var(--tone);
+}
+[data-quiet="true"] .ext-answer__head > i {
+  margin-top: 0;
 }
 .ext-answer__pills {
   display: grid;

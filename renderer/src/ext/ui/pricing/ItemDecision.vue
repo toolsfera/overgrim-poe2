@@ -7,7 +7,10 @@
     <ItemTitle v-if="item.rarity" :item="item" class="ext-decision__item" />
     <h3 v-else class="ext-decision__name">{{ item.info.name }}</h3>
     <p v-if="decision" class="ext-decision__text" role="status" :title="full">
-      <strong>{{ action }}</strong>
+      <strong class="ext-decision__action">
+        <ExtIcon :name="decisionIcon" class="ext-decision__ico" />
+        {{ action }}
+      </strong>
       <span v-if="why">{{ why }}</span>
     </p>
     <ExtBadge
@@ -31,7 +34,7 @@
 </template>
 
 <script setup lang="ts">
-import { ExtBadge, ExtButton } from "../components";
+import { ExtBadge, ExtButton, ExtIcon } from "../components";
 import { computed } from "vue";
 import type { ParsedItem } from "@/parser";
 import { itemDecision } from "../../core/pricing/item-decision";
@@ -63,6 +66,13 @@ const decision = computed(() =>
     orb: joint?.orb.value,
     destination: joint?.destination.value?.kind,
   }),
+);
+const decisionIcon = computed(() =>
+  decision.value?.tone === "go"
+    ? "check"
+    : decision.value?.tone === "no"
+      ? "close"
+      : "contrast",
 );
 const action = computed(() =>
   decision.value ? t(`item_decision.action.${decision.value.action}`) : "",
@@ -101,7 +111,11 @@ const full = computed(() => [action.value, why.value].join(": "));
   height: 100%;
   padding: 0 var(--ext-space-3);
   border-bottom: 1px solid var(--ext-bronze);
-  background: var(--ext-bg);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--tone) 16%, var(--ext-bg)) 0%,
+    var(--ext-bg) 58%
+  );
   color: var(--ext-ink);
   font-family: var(--ext-font-body);
 }
@@ -133,15 +147,23 @@ const full = computed(() => [action.value, why.value].join(": "));
   border-inline-start: 3px solid var(--tone);
   line-height: 1.3;
 }
-.ext-decision__text strong {
+.ext-decision__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   color: var(--tone);
-  font: 1.125rem/1.3 var(--ext-font-display);
+  font: 1.3rem/1.15 var(--ext-font-display);
+  letter-spacing: 0.03em;
+}
+.ext-decision__ico {
+  flex: none;
+  font-size: 0.9em;
 }
 .ext-decision__text span {
   display: -webkit-box;
-  color: var(--ext-muted);
+  color: var(--ext-ink);
   font-size: var(--ext-text-sm);
-  line-height: 1.2;
+  line-height: 1.25;
   white-space: normal;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;

@@ -112,6 +112,22 @@ Iron Ring</Item><Slot name="Ring 1" itemId="1"/></Items>
       },
     ]);
   });
+
+  it("marca skills concedidas por item (atributo source)", () => {
+    const withItemSkill = parsePobXml(`<PathOfBuilding2>
+      <Build level="60" className="Witch" ascendClassName="Lich"/>
+      <Skills>
+        <Skill source="Item:1:Vigilant Shield" enabled="true">
+          <Gem gemId="Metadata/Items/Gems/SkillGemRaiseShield" nameSpec="Raise Shield" level="14"/>
+        </Skill>
+        <Skill enabled="true">
+          <Gem gemId="Metadata/Items/Gems/SkillGemFrostBomb" nameSpec="Frost Bomb" level="15"/>
+        </Skill>
+      </Skills>
+    </PathOfBuilding2>`)._unsafeUnwrap();
+    expect(withItemSkill.skills[0].fromItem).toBe(true);
+    expect(withItemSkill.skills[1].fromItem).toBeUndefined();
+  });
 });
 
 describe("readItemText", () => {

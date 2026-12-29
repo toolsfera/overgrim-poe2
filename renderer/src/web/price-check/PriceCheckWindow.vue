@@ -12,160 +12,174 @@
       class="layout-column shrink-0"
       style="width: var(--game-panel)"
     ></div>
-    <!-- [ext] item e decisão por cima das duas metades -->
-    <item-decision
-      v-if="showDecision && item?.isOk()"
-      class="pointer-events-auto absolute top-0 z-10"
+    <!-- [ext] moldura com os cantos envolvendo decisão, preço e comparação -->
+    <ExtFrame
+      corners-only
+      class="ext-pc-frame pointer-events-auto shrink-0"
+      :class="{ 'ext-pc-frame--compact': compact }"
       :style="{
-        height: DECISION_HEIGHT,
-        width: `min(${halfRem ? halfRem * 2 : WINDOW_WIDTH_REM}rem, calc(100vw - var(--game-panel, 0px)))`,
-        [clickPosition === 'inventory' ? 'right' : 'left']:
-          'var(--game-panel, 0px)',
-      }"
-      :item="item.value"
-      @close="closePriceCheck"
-    />
-    <!-- [ext] mais larga que no EE2 (28.75rem): a coluna do vendedor cabe nos anúncios -->
-    <div
-      id="price-window"
-      class="layout-column pointer-events-auto shrink-0 text-gray-200"
-      :style="{
-        width: `min(${halfRem ?? windowRem}rem, calc(100vw - var(--game-panel, 0px)))`,
-        order: halfOrder.price,
-        // [ext] o compacto só ocupa a altura que precisa
-        ...(compact
-          ? { height: 'auto', alignSelf: 'flex-start', maxHeight: '100%' }
-          : {}),
-        paddingTop: showDecision ? DECISION_HEIGHT : undefined,
+        maxWidth: isBrowserShown
+          ? undefined
+          : 'calc(100vw - var(--game-panel, 0px))',
       }"
     >
-      <!-- [ext] a mesma faixa das partes ao lado, na mesma altura -->
-      <column-title v-if="halfRem && !compact && item?.isOk()" id="sell" />
-      <!-- [ext] no compacto, a faixa do item faz as vezes do título -->
-      <AppTitleBar
-        v-if="!compact"
-        :hide-close="showDecision"
-        @close="closePriceCheck"
-        @click="openLeagueSelection"
-        :title="title"
-      >
-        <div class="flex items-center">
-          <!-- [ext] sem a faixa do item, o botão do compacto fica aqui -->
-          <compact-toggle
-            v-if="canCompact && !showDecision"
-            style="height: 1.5rem"
-          />
-          <ui-popover
-            v-if="stableOrbCost && xchgRateCurrency?.id"
-            trigger="click"
-            boundary="#price-window"
-          >
-            <template #target>
-              <button>
-                <i class="fas fa-exchange-alt" /> {{ stableOrbCost }}
-              </button>
-            </template>
-            <template #content>
-              <item-quick-price
-                class="text-base"
-                :price="{
-                  min: stableOrbCost,
-                  max: stableOrbCost,
-                  currency: xchgRateCurrency.id,
-                }"
-                item-img="/images/divine.png"
-              />
-              <div v-for="i in 9" :key="i">
-                <div class="pl-1">
-                  {{ i / 10 }} div ⇒ {{ Math.round((stableOrbCost * i) / 10) }}
-                  {{ xchgRateCurrency.abbrev }}
-                </div>
-              </div>
-            </template>
-          </ui-popover>
-          <i v-else-if="xchgRateLoading()" class="fas fa-dna fa-spin px-2" />
-          <div v-else class="w-8" />
-        </div>
-      </AppTitleBar>
-      <div class="layout-column min-h-0 grow bg-gray-800">
-        <background-info />
-        <check-position-circle
-          v-if="showCheckPos"
-          :position="checkPosition"
-          style="z-index: -1"
+      <div class="ext-pc-shell">
+        <!-- [ext] item e decisão por cima das duas metades -->
+        <item-decision
+          v-if="showDecision && item?.isOk()"
+          class="shrink-0"
+          :style="{ height: DECISION_HEIGHT }"
+          :item="item.value"
+          @close="closePriceCheck"
         />
-        <template v-if="item?.isErr()">
-          <!-- [ext] item em outro idioma: um clique resolve -->
-          <wrong-language
-            v-if="item.error.gameLanguage"
-            :language="item.error.gameLanguage"
-          />
-          <ui-error-box v-else class="m-4">
-            <template #name>{{ t(item.error.name) }}</template>
-            <template #actions
-              ><reload-trade-data
-                :item-text="item.error.rawText"
-                :pos="checkPosition"
-            /></template>
-            <p>
-              {{
-                item.error.format
-                  ? t(item.error.message, item.error.format)
-                  : t(item.error.message)
-              }}
-            </p>
-          </ui-error-box>
-          <pre class="m-4 overflow-x-hidden rounded bg-gray-900 p-2">{{
-            item.error.rawText
-          }}</pre>
-        </template>
-        <template v-else-if="item?.isOk()">
-          <unidentified-resolver
-            :item="item.value"
-            @identify="handleIdentification($event)"
-          />
-          <!-- [ext] só a decisão, os mods que importam e o preço -->
-          <item-compact
-            v-if="compact"
-            :item="item.value"
-            @close="closePriceCheck"
-          />
-          <!-- [ext] sem espaço ao lado, o resto do item vira uma aba -->
-          <item-view-tabs v-if="tabbed" v-model="itemTab" />
-          <checked-item
-            v-if="isLeagueSelected"
-            v-show="!tabbed || itemTab === 'price'"
-            :item="item.value"
-            :advanced-check="advancedCheck"
-            :compact="compact"
-          />
+        <div class="ext-pc-body">
+          <!-- [ext] mais larga que no EE2 (28.75rem): a coluna do vendedor cabe nos anúncios -->
+          <div
+            id="price-window"
+            class="layout-column min-w-0 shrink-0 text-gray-200"
+            :style="{
+              width: `min(${halfRem ?? windowRem}rem, calc(100vw - var(--game-panel, 0px) - 20px))`,
+              // [ext] o compacto só ocupa a altura que precisa
+              ...(compact
+                ? { height: 'auto', alignSelf: 'flex-start', maxHeight: '100%' }
+                : {}),
+            }"
+          >
+            <!-- [ext] a mesma faixa das partes ao lado, na mesma altura -->
+            <column-title
+              v-if="halfRem && !compact && item?.isOk()"
+              id="sell"
+            />
+            <!-- [ext] no compacto, a faixa do item faz as vezes do título -->
+            <AppTitleBar
+              v-if="!compact"
+              :hide-close="showDecision"
+              @close="closePriceCheck"
+              @click="openLeagueSelection"
+              :title="title"
+            >
+              <div class="flex items-center">
+                <!-- [ext] sem a faixa do item, o botão do compacto fica aqui -->
+                <compact-toggle
+                  v-if="canCompact && !showDecision"
+                  style="height: 1.5rem"
+                />
+                <ui-popover
+                  v-if="stableOrbCost && xchgRateCurrency?.id"
+                  trigger="click"
+                  boundary="#price-window"
+                >
+                  <template #target>
+                    <button>
+                      <i class="fas fa-exchange-alt" /> {{ stableOrbCost }}
+                    </button>
+                  </template>
+                  <template #content>
+                    <item-quick-price
+                      class="text-base"
+                      :price="{
+                        min: stableOrbCost,
+                        max: stableOrbCost,
+                        currency: xchgRateCurrency.id,
+                      }"
+                      item-img="/images/divine.png"
+                    />
+                    <div v-for="i in 9" :key="i">
+                      <div class="pl-1">
+                        {{ i / 10 }} div ⇒
+                        {{ Math.round((stableOrbCost * i) / 10) }}
+                        {{ xchgRateCurrency.abbrev }}
+                      </div>
+                    </div>
+                  </template>
+                </ui-popover>
+                <i
+                  v-else-if="xchgRateLoading()"
+                  class="fas fa-dna fa-spin px-2"
+                />
+                <div v-else class="w-8" />
+              </div>
+            </AppTitleBar>
+            <div class="layout-column min-h-0 grow bg-gray-800">
+              <background-info />
+              <check-position-circle
+                v-if="showCheckPos"
+                :position="checkPosition"
+                style="z-index: -1"
+              />
+              <template v-if="item?.isErr()">
+                <!-- [ext] item em outro idioma: um clique resolve -->
+                <wrong-language
+                  v-if="item.error.gameLanguage"
+                  :language="item.error.gameLanguage"
+                />
+                <ui-error-box v-else class="m-4">
+                  <template #name>{{ t(item.error.name) }}</template>
+                  <template #actions
+                    ><reload-trade-data
+                      :item-text="item.error.rawText"
+                      :pos="checkPosition"
+                  /></template>
+                  <p>
+                    {{
+                      item.error.format
+                        ? t(item.error.message, item.error.format)
+                        : t(item.error.message)
+                    }}
+                  </p>
+                </ui-error-box>
+                <pre class="m-4 overflow-x-hidden rounded bg-gray-900 p-2">{{
+                  item.error.rawText
+                }}</pre>
+              </template>
+              <template v-else-if="item?.isOk()">
+                <unidentified-resolver
+                  :item="item.value"
+                  @identify="handleIdentification($event)"
+                />
+                <!-- [ext] só a decisão, os mods que importam e o preço -->
+                <item-compact
+                  v-if="compact"
+                  :item="item.value"
+                  @close="closePriceCheck"
+                />
+                <!-- [ext] sem espaço ao lado, o resto do item vira uma aba -->
+                <item-view-tabs v-if="tabbed" v-model="itemTab" />
+                <checked-item
+                  v-if="isLeagueSelected"
+                  v-show="!tabbed || itemTab === 'price'"
+                  :item="item.value"
+                  :advanced-check="advancedCheck"
+                  :compact="compact"
+                />
+                <item-side
+                  v-if="tabbed"
+                  v-show="itemTab === 'side'"
+                  class="min-h-0 flex-1"
+                  :item="item.value"
+                />
+              </template>
+              <div v-if="isBrowserShown" class="truncate bg-gray-900 px-6 py-2">
+                <i18n-t keypath="app.toggle_browser_hint" tag="div">
+                  <span class="rounded bg-gray-400 px-1 text-gray-900">{{
+                    overlayKey
+                  }}</span>
+                </i18n-t>
+              </div>
+            </div>
+          </div>
+          <!-- [ext] serve para a build e antes/depois, empilhados ao lado do preço -->
           <item-side
-            v-if="tabbed"
-            v-show="itemTab === 'side'"
-            class="min-h-0 flex-1"
+            v-if="halfRem && item?.isOk() && !isBrowserShown"
+            class="h-full min-w-0 shrink-0"
+            :style="{
+              width: `min(${halfRem}rem, calc((100vw - var(--game-panel, 0px) - 20px) / 2))`,
+            }"
             :item="item.value"
           />
-        </template>
-        <div v-if="isBrowserShown" class="truncate bg-gray-900 px-6 py-2">
-          <i18n-t keypath="app.toggle_browser_hint" tag="div">
-            <span class="rounded bg-gray-400 px-1 text-gray-900">{{
-              overlayKey
-            }}</span>
-          </i18n-t>
         </div>
       </div>
-    </div>
-    <!-- [ext] serve para a build e antes/depois, empilhados ao lado do preço -->
-    <item-side
-      v-if="halfRem && item?.isOk() && !isBrowserShown"
-      class="pointer-events-auto h-full shrink-0"
-      :style="{
-        width: `${halfRem}rem`,
-        order: halfOrder.side,
-        paddingTop: showDecision ? DECISION_HEIGHT : undefined,
-      }"
-      :item="item.value"
-    />
+    </ExtFrame>
     <webview
       v-if="isBrowserShown"
       ref="iframeEl"
@@ -173,11 +187,7 @@
       width="100%"
       height="100%"
     />
-    <div
-      v-else
-      class="layout-column min-w-0 flex-1"
-      :style="{ order: halfOrder.rest }"
-    >
+    <div v-else class="layout-column min-w-0 flex-1">
       <div
         class="flex"
         :class="{
@@ -248,6 +258,7 @@ import ItemViewTabs from "@/ext/ui/pricing/ItemViewTabs.vue"; // [ext]
 import WrongLanguage from "@/ext/ui/language/WrongLanguage.vue"; // [ext]
 import { isGameLanguage, type GameLanguage } from "@ipc/ext/game-language"; // [ext]
 import { isWaystone, useItemViews } from "@/ext/ui/pricing/use-item-views"; // [ext]
+import ExtFrame from "@/ext/ui/components/ExtFrame.vue"; // [ext]
 
 /** [ext] Largura da janela, usada no template e na área que segue o mouse. */
 const WINDOW_WIDTH_REM = PRICE_REM;
@@ -307,6 +318,7 @@ export default defineComponent({
   components: {
     AppTitleBar,
     CheckedItem,
+    ExtFrame, // [ext]
     UnidentifiedResolver,
     BackgroundInfo,
     RelatedItems,
@@ -515,15 +527,6 @@ export default defineComponent({
         computed(() => showDecision.value && itemViews.halfRem.value !== null),
       ),
     );
-    // [ext] Preço sempre à esquerda e a build à direita. Com o inventário aberto a linha
-    // corre da direita para a esquerda, então a ordem se inverte.
-    const halfOrder = computed(() =>
-      !itemViews.halfRem.value
-        ? { price: 0, side: 0, rest: 0 }
-        : clickPosition.value === "inventory"
-          ? { price: 2, side: 1, rest: 3 }
-          : { price: 1, side: 2, rest: 3 },
-    );
 
     watch(isBrowserShown, (isShown) => {
       if (isShown) {
@@ -581,7 +584,6 @@ export default defineComponent({
       compact, // [ext]
       canCompact, // [ext]
       halfRem: itemViews.halfRem, // [ext]
-      halfOrder, // [ext]
       showDecision, // [ext]
       DECISION_HEIGHT, // [ext]
       tabbed: itemViews.tabbed, // [ext]
@@ -606,3 +608,31 @@ export default defineComponent({
   },
 });
 </script>
+
+<style scoped>
+.ext-pc-frame {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.ext-pc-frame--compact {
+  height: auto;
+  max-height: 100%;
+  align-self: flex-start;
+}
+.ext-pc-shell {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+.ext-pc-body {
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+</style>

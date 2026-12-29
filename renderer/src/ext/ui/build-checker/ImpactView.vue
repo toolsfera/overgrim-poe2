@@ -30,20 +30,8 @@
 
     <template v-else>
       <header class="ext-impact__source">
-        <p>
-          {{ t("build_checker.impact.source", { level: skills.data.level }) }}
-          <ExtIcon
-            name="info"
-            class="ext-impact__info"
-            role="img"
-            :title="t('build_checker.impact.source_hint')"
-            :aria-label="t('build_checker.impact.source_hint')"
-          />
-        </p>
-        <span
-          v-if="skills.data.effectiveLife"
-          :title="t('build_checker.impact.effective_life_hint')"
-        >
+        <h3>{{ t("build_checker.impact.skills") }}</h3>
+        <span v-if="skills.data.effectiveLife">
           <ExtIcon name="life" /> {{ t("build_checker.impact.effective_life") }}
           <strong>{{ number(skills.data.effectiveLife) }}</strong>
         </span>
@@ -62,24 +50,26 @@
           class="ext-chip ext-impact__skill"
           :data-idle="!(item.damage > 0 || helps(item)) || undefined"
           :aria-checked="item === skill"
-          :title="englishGemName(item.name)"
+          :title="
+            !stateOf(item) ? t('build_checker.impact.no_math') : undefined
+          "
           @click="choose(item.name)"
         >
           <img :src="artOf(item.name)" alt="" />
-          <span class="ext-impact__skill-name">{{
-            localGemName(item.name)
-          }}</span>
-          <small class="ext-impact__skill-stat">{{ stateOf(item) }}</small>
+          <span class="ext-impact__skill-copy">
+            <strong>{{ localGemName(item.name) }}</strong>
+            <small v-if="stateOf(item)">{{ stateOf(item) }}</small>
+          </span>
         </button>
       </div>
 
+      <p v-if="!list.length" class="ext-impact__muted">
+        {{ t("build_checker.impact.no_skills") }}
+      </p>
       <template v-if="skill">
         <header class="ext-impact__hero">
-          <ExtSlot size="3.5rem" :image="artOf(skill.name)" icon="gem" />
-          <h2>
-            {{ localGemName(skill.name) }}
-            <small>{{ englishGemName(skill.name) }}</small>
-          </h2>
+          <ExtSlot size="2.75rem" :image="artOf(skill.name)" icon="gem" />
+          <h2>{{ localGemName(skill.name) }}</h2>
           <p v-if="skill.damage > 0" class="ext-impact__dps">
             <strong>{{ number(skill.damage) }}</strong>
             {{ t(`build_checker.impact.damage_of.${skill.owner}`) }}
@@ -97,6 +87,7 @@
               }}
             </p>
             <ExtButton
+              variant="ghost"
               :label="
                 t('build_checker.impact.see_main', {
                   skill: helpedName(skill),
@@ -105,13 +96,21 @@
               @click="choose(helped(skill)!.name)"
             />
           </template>
+          <p v-else class="ext-impact__muted">
+            {{ t("build_checker.impact.no_math") }}
+          </p>
         </header>
 
-        <ExtNote
-          v-if="failure"
-          tone="bad"
-          :text="t(`build_checker.impact.errors.${failure.kind}`)"
-        />
+        <div v-if="failure" class="ext-impact__fail" role="alert">
+          <ExtIcon name="warning" />
+          <p>{{ t(`build_checker.impact.errors.${failure.kind}`) }}</p>
+          <ExtButton
+            variant="ghost"
+            icon="refresh"
+            :label="t('build_checker.impact.retry')"
+            @click="retry"
+          />
+        </div>
         <div v-if="skill.damage > 0" class="ext-impact__sides">
           <ImpactSupports
             :skill="skill"
@@ -119,6 +118,7 @@
             :slot="slot"
             :options="options.data"
             :loading="options.loading"
+            :failed="Boolean(options.error)"
             :gems="byName"
             :known="known"
             :guide="guideOf(skill.name)"
@@ -127,6 +127,7 @@
           <ImpactMods
             :report="report"
             :loading="mods.loading"
+            :failed="Boolean(mods.error)"
             :skill-name="localGemName(skill.name)"
             :priorities="priorities"
           />
@@ -151,13 +152,12 @@ import { changes, modReport } from "../../core/build-checker/impact";
 import type { ModTierData } from "../../core/crafting/mod-tiers";
 import type { Gem } from "../../core/reference/gems";
 import {
-  englishGemName,
   gemIcon,
   genericGemIcon,
   localGemName,
 } from "../../adapters/ee2-data/gem-text";
 import { loadModTiers } from "../../adapters/ext-data/load-crafting-data";
-import { ExtButton, ExtIcon, ExtLoader, ExtNote, ExtSlot } from "../components";
+import { ExtButton, ExtIcon, ExtLoader, ExtSlot } from "../components";
 import { formatNumber, useExtI18n } from "../i18n";
 import ImpactMods from "./ImpactMods.vue";
 import ImpactSupports from "./ImpactSupports.vue";
@@ -191,6 +191,19 @@ loadModTiers()
 const build = selectedBuildForEngine;
 const { skills, options, mods, list, skill, slot, retry, choose, leave } =
   useImpactQueries(build, toRef(props, "active"), tiers);
+
+const tips = computed(() => {
+  const { data, error } = skills.value;
+  if (!build.value || !data || error) return [];
+  return [
+    [
+      t("build_checker.impact.source", { level: data.level }),
+      t("build_checker.impact.source_hint"),
+    ].join(" "),
+    data.effectiveLife ? t("build_checker.impact.effective_life_hint") : "",
+  ].filter(Boolean);
+});
+defineExpose({ tips });
 
 const report = computed(() => {
   const { data } = mods.value;
@@ -238,7 +251,7 @@ function stateOf(item: EngineSkill): string {
         gain: gainText(item.helps.gain),
         skill: helpedName(item),
       })
-    : t("build_checker.impact.no_math");
+    : "";
 }
 </script>
 

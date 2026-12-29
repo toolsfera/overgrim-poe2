@@ -4,12 +4,9 @@
     <template v-else>
       <section class="ext-side__cell ext-side__cell--build">
         <ColumnTitle id="build" inset>
-          <PobActions
-            v-if="selectedBuild"
-            small
-            :busy="buildBusy"
-            @refresh="buildRefreshTick++"
-          />
+          <div v-if="selectedBuild" class="ext-side__utility">
+            <PobActions small :busy="buildBusy" @refresh="buildRefreshTick++" />
+          </div>
           <ExtBadge
             v-else-if="guide"
             tone="gold"
@@ -110,5 +107,14 @@ const hasSteps = computed(
 }
 .ext-side__cell--half {
   flex-basis: 50%;
+}
+.ext-side__utility :deep(button) {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ext-muted);
+}
+.ext-side__utility :deep(button:hover) {
+  background: var(--ext-hover);
+  color: var(--ext-gold);
 }
 </style>

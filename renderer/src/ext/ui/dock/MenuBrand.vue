@@ -1,10 +1,13 @@
 <template>
-  <!-- Quem é o app: o ícone, igual em todas as skins, o nome, a versão dos dados e a build seguida. -->
+  <!-- Quem é o app: emblema da skin ativa, nome, versão/dados discretos e a build seguida. -->
   <div
     class="ext-brand"
     :class="{ 'ext-brand--tall': vertical, 'ext-brand--compact': compact }"
   >
-    <img class="ext-brand__logo" src="/images/ext/app-icon.webp" alt="" />
+    <span class="ext-brand__emblem">
+      <img class="ext-brand__logo" :src="emblemUrl" alt="" draggable="false" />
+    </span>
+    <span v-if="!vertical" class="ext-brand__bar" aria-hidden="true" />
     <div class="ext-brand__body">
       <div class="ext-brand__top">
         <strong class="ext-brand__name">{{ APP_NAME }}</strong>
@@ -15,7 +18,7 @@
           >v{{ appVersion }}</span
         >
         <a
-          v-if="!vertical && data"
+          v-if="compact && !vertical && data"
           class="ext-brand__ver"
           :class="{
             'ext-brand__old': staleGameData,
@@ -29,7 +32,7 @@
           >{{ t("game_data.stale_short", [data]) }}</a
         >
       </div>
-      <template v-if="!compact && !vertical">
+      <div v-if="!compact && !vertical" class="ext-brand__sub">
         <button
           v-if="followed"
           type="button"
@@ -39,8 +42,23 @@
         >
           {{ followed.name }}
         </button>
-        <span v-else>Path of Exile 2</span>
-      </template>
+        <span v-else class="ext-brand__game">Path of Exile 2</span>
+        <span v-if="data" class="ext-brand__dot" aria-hidden="true">·</span>
+        <a
+          v-if="data"
+          class="ext-brand__ver"
+          :class="{
+            'ext-brand__old': staleGameData,
+            'ext-brand__new': fresh,
+          }"
+          :href="APP_CHANGES_URL"
+          target="_blank"
+          rel="noopener"
+          :title="versionTooltip"
+          @click="fresh && dismissNotice()"
+          >{{ t("game_data.stale_short", [data]) }}</a
+        >
+      </div>
       <template v-else-if="vertical">
         <span>Path of Exile 2</span>
         <span>Overlay by Toolsfera</span>
@@ -82,6 +100,7 @@
 import { computed } from "vue";
 import { APP_CHANGES_URL, APP_NAME } from "@ipc/ext/brand";
 import { Host } from "@/web/background/IPC";
+import { skinEmblemUrl } from "../../core/skins/skins";
 import {
   currentNotice,
   dismissNotice,
@@ -92,9 +111,12 @@ import { useModGuide } from "../build-checker/mod-guide";
 import { selectedBuild } from "../build-checker/selected-build";
 import { useOpenWidget } from "../composables/use-open-widget";
 import { useExtI18n } from "../i18n";
+import { useAppearance } from "../theme/use-skin";
 
 defineProps<{ vertical?: boolean; compact?: boolean }>();
 const { t } = useExtI18n();
+const appearance = useAppearance();
+const emblemUrl = computed(() => skinEmblemUrl(appearance.value.skin));
 const appVersion = computed(() =>
   Host.version.value && Host.version.value !== "0.0.00000"
     ? Host.version.value
@@ -138,10 +160,10 @@ const followed = computed(() => {
   flex: none;
   align-items: center;
   justify-content: flex-start;
-  gap: var(--ext-space-2);
+  gap: 0.65rem;
   width: auto;
-  min-width: 8.5rem;
-  max-width: 13.5rem;
+  min-width: 9rem;
+  max-width: 17.5rem;
   color: var(--ext-muted);
   font-size: 0.75rem;
   line-height: 1.25;
@@ -153,58 +175,117 @@ const followed = computed(() => {
   width: 8.5rem;
   text-align: center;
 }
-.ext-brand__logo {
-  width: 2.5rem;
-  height: 2.5rem;
-  flex-shrink: 0;
+.ext-brand__emblem {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
 }
-.ext-brand--tall .ext-brand__logo {
+.ext-brand__emblem::before {
+  position: absolute;
+  inset: -0.3rem;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--ext-glow) 30%, transparent),
+    transparent 68%
+  );
+  content: "";
+  pointer-events: none;
+}
+.ext-brand__logo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 8px rgb(0 0 0 / 0.85));
+}
+.ext-brand--tall .ext-brand__emblem {
   width: 4rem;
   height: 4rem;
+}
+.ext-brand__bar {
+  flex-shrink: 0;
+  width: 2px;
+  height: 2.15rem;
+  border-radius: 1px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    var(--ext-bronze) 28%,
+    var(--ext-glow) 50%,
+    var(--ext-bronze) 72%,
+    transparent
+  );
+}
+.ext-brand--compact .ext-brand__bar {
+  height: 1.45rem;
 }
 .ext-brand__body {
   display: flex;
   flex-direction: column;
+  gap: 2px;
   min-width: 0;
 }
 .ext-brand__top {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: baseline;
-  gap: 0 var(--ext-space-1);
+  gap: 0.4rem;
+  min-width: 0;
 }
 .ext-brand__app-ver {
-  color: var(--ext-muted);
+  flex-shrink: 0;
+  color: color-mix(in srgb, var(--ext-muted) 68%, transparent);
   font-size: 0.68rem;
   font-variant-numeric: tabular-nums;
 }
 .ext-brand--tall .ext-brand__top {
   justify-content: center;
 }
+.ext-brand__sub {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.ext-brand__dot {
+  flex-shrink: 0;
+  color: color-mix(in srgb, var(--ext-muted) 42%, transparent);
+}
+.ext-brand__game {
+  overflow: hidden;
+  color: var(--ext-ink);
+  font-size: 0.78rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .ext-brand__ver {
-  padding: 0 0.3rem;
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
+  flex-shrink: 0;
   color: var(--ext-muted);
   font-size: 0.68rem;
-  line-height: 1.35;
+  line-height: 1.3;
   text-decoration: none;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .ext-brand__ver:hover {
-  border-color: var(--ext-bronze);
   color: var(--ext-gold);
 }
 .ext-brand__follow-inline {
+  min-width: 0;
   overflow: hidden;
   padding: 0;
+  border: 0;
+  background: transparent;
   color: var(--ext-ink);
   font: inherit;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   text-align: left;
   text-overflow: ellipsis;
   white-space: nowrap;
+  cursor: pointer;
 }
 .ext-brand__follow-inline:hover {
   color: var(--ext-gold);
@@ -212,20 +293,20 @@ const followed = computed(() => {
 .ext-brand--compact {
   min-width: 0;
   max-width: none;
-  gap: var(--ext-space-1);
+  gap: 0.45rem;
 }
-.ext-brand--compact .ext-brand__logo {
-  width: 1.75rem;
-  height: 1.75rem;
+.ext-brand--compact .ext-brand__emblem {
+  width: 1.9rem;
+  height: 1.9rem;
 }
 .ext-brand--compact .ext-brand__name {
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 .ext-brand__data {
   width: 100%;
-  margin-top: var(--ext-space-1);
-  padding-top: var(--ext-space-2);
-  border-top: 1px solid var(--ext-line);
+  margin-top: var(--ext-space-2);
+  padding-top: 0;
+  border-top: 0;
 }
 .ext-brand__data span {
   color: var(--ext-ink);
@@ -250,6 +331,7 @@ const followed = computed(() => {
 }
 .ext-brand__name {
   color: var(--ext-gold);
-  font: normal var(--ext-text-title) / 1.05 var(--ext-font-display);
+  font: normal 1.3rem / 1 var(--ext-font-display);
+  letter-spacing: 0.06em;
 }
 </style>

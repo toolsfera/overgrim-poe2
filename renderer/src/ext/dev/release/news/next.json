@@ -5,6 +5,11 @@
   },
   "changes": [
     {
+      "type": "changed",
+      "pt": "Verificador de build com gemas em colunas, fontes dos mods ao passar o mouse e opção de tentar de novo se o PoB travar.",
+      "en": "Build Checker has responsive gem columns, mod sources on hover, and a retry when the PoB engine stalls."
+    },
+    {
       "type": "added",
       "pt": "Overlays fixos em jogo ganharam pílula com ícone e olho unificada e efeito wallet clicável quando empilham.",
       "en": "Pinned in-game overlays now share an icon + eye toggle pill and a clickable wallet stack when overlapping."

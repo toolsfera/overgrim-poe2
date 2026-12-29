@@ -239,6 +239,14 @@
       </ul>
     </ExtFold>
 
+    <ExtFold
+      v-if="socketItem"
+      :label="pricingMsg.workshop_runes_title"
+      class="ext-workshop__runes"
+    >
+      <SocketSimulator :item="socketItem" />
+    </ExtFold>
+
     <ContextualAi
       topic="workshop"
       :context="aiContext"
@@ -249,7 +257,7 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
-import type { ItemCategory } from "@/parser";
+import { parseClipboard, type ItemCategory } from "@/parser";
 import { useToolStorage } from "../../adapters/host/tool-storage";
 import { itemIcon, localItemName } from "../../adapters/ee2-data/crafting-text";
 import type { BuildAnalysis } from "../../core/build-checker/analyze-build";
@@ -269,6 +277,8 @@ import {
 import { useExtI18n } from "../i18n";
 import { plainPriority, usePriorityLabel } from "../pricing/priority-label";
 import PriceTag from "../pricing/PriceTag.vue";
+import { usePricingMessages } from "../pricing/pricing-messages";
+import SocketSimulator from "../pricing/SocketSimulator.vue";
 import BuyButton from "../trade/BuyButton.vue";
 import { openTradeDialog } from "../trade/trade-store";
 import type { UpgradeCandidate } from "./upgrade-candidates";
@@ -304,8 +314,17 @@ const props = defineProps<{
 }>();
 
 const { t } = useExtI18n();
+const pricingMsg = usePricingMessages();
 const openWidget = useOpenWidget();
 const priorityLabel = usePriorityLabel();
+const socketItem = computed(() => {
+  if (!props.candidate.rawText) return null;
+  const parsed = parseClipboard(props.candidate.rawText);
+  if (!parsed.isOk()) return null;
+  return (parsed.value.augmentSockets?.augments.length ?? 0) > 0
+    ? parsed.value
+    : null;
+});
 
 const useful = computed(
   () => props.diagnosis.mods.filter((mod) => mod.reasons.length).length,

@@ -24,7 +24,6 @@
               : 'weak'
         "
         :max="usingMax"
-        :sub="englishGemName(support.name)"
         @click="emit('leave', support.slot)"
       >
         <template #art><img :src="artOf(support.name)" alt="" /></template>
@@ -81,11 +80,11 @@
       {{ line }}
     </p>
     <ExtLoader
-      v-if="!report"
+      v-if="!report && !failed"
       compact
       :label="t('build_checker.impact.measuring')"
     />
-    <template v-else>
+    <template v-else-if="report">
       <p
         v-if="!report.better.some((row) => row.gain > 0)"
         class="ext-impact__muted"
@@ -98,7 +97,6 @@
             :gain="row.gain"
             :tone="toneAt(at, row.gain)"
             :max="Math.max(0, report.better[0].gain)"
-            :sub="englishGemName(row.name)"
             :title="hintOf(row.name, row.gain)"
           >
             <template #art><img :src="artOf(row.name)" alt="" /></template>
@@ -152,10 +150,7 @@
             :title="localGemDescription(row.name)"
           >
             <img :src="artOf(row.name)" alt="" />
-            <span>
-              {{ localGemName(row.name) }}
-              <small>{{ englishGemName(row.name) }}</small>
-            </span>
+            <span>{{ localGemName(row.name) }}</span>
           </li>
         </ul>
       </ExtFold>
@@ -180,7 +175,6 @@ import {
 } from "../../core/build-checker/impact";
 import type { Gem } from "../../core/reference/gems";
 import {
-  englishGemName,
   gemIcon,
   genericGemIcon,
   localGemDescription,
@@ -209,6 +203,7 @@ const props = defineProps<{
   slot: number;
   options: EngineOptions | null;
   loading: boolean;
+  failed?: boolean;
   gems: ReadonlyMap<string, Gem>;
   /** Todos os reforços que a pessoa usa e os que o guia pede agora: dizem o nível de gema dela. */
   known: readonly string[];

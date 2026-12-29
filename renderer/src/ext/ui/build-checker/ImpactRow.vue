@@ -82,35 +82,41 @@ const width = computed(() =>
 <style scoped>
 .ext-impact-row {
   display: grid;
-  grid-template-columns:
-    auto minmax(0, 1fr) auto minmax(3rem, 22%) 4.25rem
-    auto;
+  grid-template-columns: auto minmax(0, 1fr) auto 16% 4.25rem auto;
   align-items: center;
-  gap: var(--ext-space-3);
+  gap: var(--ext-space-2);
   width: 100%;
   min-height: 3rem;
   padding: var(--ext-space-1) var(--ext-space-2);
+  border-radius: var(--ext-radius);
   line-height: 1.25;
   text-align: start;
 }
-.ext-impact-row[data-tone="top"] {
-  border: 1px solid
-    color-mix(in srgb, var(--ext-verdict-run) 45%, var(--ext-line));
-  border-radius: var(--ext-radius);
-  background: color-mix(in srgb, var(--ext-verdict-run) 12%, var(--ext-well));
+.ext-impact-row.ext-chip {
+  border: var(--ext-report-hairline);
+  background: transparent;
+}
+.ext-impact-row.ext-chip:hover {
+  background: var(--ext-hover);
+}
+.ext-impact-row[data-tone="top"],
+.ext-impact-row.ext-chip[data-tone="top"] {
+  background: color-mix(in srgb, var(--ext-verdict-run) 8%, transparent);
 }
 .ext-impact-row[data-tone="top"] .ext-impact-row__gain {
   color: var(--ext-verdict-run);
 }
-.ext-impact-row[data-tone="weak"] {
-  border: 1px solid
-    color-mix(in srgb, var(--ext-verdict-caution) 45%, var(--ext-line));
-  border-radius: var(--ext-radius);
-  background: color-mix(
+.ext-impact-row.ext-chip[data-tone="weak"] {
+  background: color-mix(in srgb, var(--ext-verdict-caution) 5%, transparent);
+}
+.ext-impact-row.ext-chip[aria-pressed="true"] {
+  box-shadow: none;
+  border-color: color-mix(
     in srgb,
-    var(--ext-verdict-caution) 8%,
-    var(--ext-well)
+    color-mix(in srgb, var(--ext-gold) 45%, var(--ext-line)),
+    transparent
   );
+  background: var(--ext-selected);
 }
 .ext-impact-row[data-tone="idle"]:not(:hover, [aria-pressed="true"]) {
   opacity: var(--ext-dim);
@@ -156,7 +162,7 @@ const width = computed(() =>
 .ext-impact-row[data-tone="top"] .ext-impact-row__bar > span {
   background: var(--ext-verdict-run);
 }
-.ext-impact-row__bar > [data-loss] {
+.ext-impact-row .ext-impact-row__bar > [data-loss] {
   background: var(--ext-verdict-skip);
 }
 .ext-impact-row__gain {

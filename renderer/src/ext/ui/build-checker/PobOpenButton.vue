@@ -2,6 +2,7 @@
   <ExtButton
     v-if="pobStatus?.exe"
     :small="small"
+    :variant="secondary ? 'ghost' : 'default'"
     :disabled="toggling"
     :hint="hint"
     :icon="pobStatus.running ? 'close' : 'external'"
@@ -18,7 +19,7 @@ import { showToast } from "../toast/toast-store";
 import { pobStatus, refreshPobStatus, togglePobApp } from "./pob-app-store";
 
 /** Abre e fecha o PoB instalado; sem ele, não há botão. */
-defineProps<{ small?: boolean }>();
+defineProps<{ small?: boolean; secondary?: boolean }>();
 const { t } = useExtI18n();
 
 const toggling = ref(false);

@@ -24,6 +24,7 @@
         })
       }}
     </p>
+    <EndgameFinish v-if="showFinish" :item="item" />
   </section>
 </template>
 
@@ -34,6 +35,7 @@ import type { ParsedItem } from "@/parser";
 import { useExtI18n } from "../i18n";
 import { useJointView } from "../pricing/joint-view";
 import { useOrbAdvice } from "../pricing/use-orb-advice";
+import EndgameFinish from "./EndgameFinish.vue";
 
 /** Mais um orbe ou parar? A mesma conta do Ctrl+E, resumida em uma decisão. */
 const props = defineProps<{ item: ParsedItem }>();
@@ -41,6 +43,12 @@ const { t } = useExtI18n();
 
 const { advice, potential, otherPiece } = useOrbAdvice(() => props.item);
 const joint = useJointView();
+const showFinish = computed(
+  () =>
+    advice.value === "equip" ||
+    advice.value === "full" ||
+    Boolean(joint?.answer.value?.worn),
+);
 
 const TONE = {
   "equip": "good",

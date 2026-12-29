@@ -1,5 +1,9 @@
 <template>
-  <ul v-if="rows.length" class="ext-stats ext-defences">
+  <ul
+    v-if="rows.length"
+    class="ext-stats ext-defences"
+    :class="{ 'ext-defences--quiet': quiet }"
+  >
     <ExtStat
       v-for="row in shown"
       :key="row.id"
@@ -26,7 +30,11 @@ import { formatNumber, useExtI18n } from "../i18n";
 import { ExtStat } from "../components";
 
 /** As defesas do personagem lado a lado, com o alvo do nível. A cor diz o que está em dia. */
-const props = defineProps<{ rows: DefenceRow[]; level: number }>();
+const props = defineProps<{
+  rows: DefenceRow[];
+  level: number;
+  quiet?: boolean;
+}>();
 const { t, locale } = useExtI18n();
 
 const ICONS: Record<DefenceRow["id"], IconName> = {
@@ -102,5 +110,19 @@ const shown = computed(() =>
 .ext-defences .ext-stat[data-tone="bad"] :deep(strong) {
   font-size: 1.5rem;
   line-height: 1.1;
+}
+.ext-defences--quiet .ext-stat {
+  border: 0;
+  background: var(--ext-well);
+}
+.ext-defences--quiet .ext-stat[data-tone="low"] {
+  background: color-mix(
+    in srgb,
+    var(--ext-verdict-caution) 6%,
+    var(--ext-well)
+  );
+}
+.ext-defences--quiet .ext-stat[data-tone="bad"] {
+  background: color-mix(in srgb, var(--ext-verdict-skip) 10%, var(--ext-well));
 }
 </style>

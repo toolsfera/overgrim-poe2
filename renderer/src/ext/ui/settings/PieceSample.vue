@@ -119,7 +119,6 @@ const gear = computed(() =>
     },
     slotName: t(`build_checker.slot.${slot}`),
     name: localBaseName(base),
-    english: "",
     icon: itemIcon(base),
     unique: false,
   })),

@@ -4,6 +4,7 @@ All notable changes to Overgrim. The base app changes are in the [Exiled Exchang
 
 ## Unreleased
 
+- Build Checker: responsive gem columns, mod sources on hover, compact gear alternatives, and a retry when the PoB engine stalls.
 - Find the XP bar format at the top of Experience settings or switch it from the widget header.
 - Show Edit only on widgets with an editor.
 - League mechanics: every mechanic now explains its rewards and how to use them, with inline item icons and a full Expedition guide (runeshapes, Verisium Anvil, Sagas, Crests, Fluxes, Starlit Ore and Alloys).

@@ -4,6 +4,20 @@
  * Regra: tela nova usa o componente; classe solta só quando ele não atende.
  */
 
+/* Evita seleção acidental de textos e arrasto fantasma de ícones nos widgets. */
+.ext-theme {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.ext-theme img,
+.ext-theme svg {
+  -webkit-user-drag: none;
+}
+.ext-theme :is(input, textarea, [contenteditable="true"], .ext-selectable) {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
 /* --- Glifos (ExtIcon) --------------------------------------------------- */
 /* Um pouco maior que a letra: o entalhe do desenho some em 1em. */
 .ext-icon {

@@ -96,6 +96,34 @@ describe("estimateRare por tipo de peça", () => {
     expect(estimateRare(speed, weights).score).toBe(3.6);
   });
 
+  it("cetro de lacaios com +3 skills, velocidade e dano T4 não vira vendor", () => {
+    const r = estimateRare(
+      {
+        canCraft: false,
+        slot: "weapon-caster",
+        mods: [
+          mod(
+            "prefix",
+            2,
+            ["Minion", "gem"],
+            "+3 to Level of all Minion Skills",
+          ),
+          mod(
+            "suffix",
+            2,
+            ["Minion", "Speed"],
+            "12% increased Ally Attack Speed",
+          ),
+          mod("prefix", 4, ["Minion", "Damage"], "74% increased Ally Damage"),
+        ],
+      },
+      weights,
+    );
+    expect(r.combos).toContain("sceptre-minion-gem");
+    expect(r.combos).toContain("sceptre-minion-pair");
+    expect(r.verdict).toBe("promising");
+  });
+
   it("vida com duas resistências soma o bônus de combinação", () => {
     const r = estimateRare(
       {

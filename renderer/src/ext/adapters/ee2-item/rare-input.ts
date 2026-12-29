@@ -31,15 +31,26 @@ export function rareInputFromItem(item: ParsedItem): RareEstimateInput {
     itemLevel: item.itemLevel,
     mods: item.newMods
       .filter((m) => ROLLED.has(m.info.type))
-      .map((m) => ({
-        generation:
-          m.info.generation === "prefix" || m.info.generation === "suffix"
-            ? m.info.generation
-            : undefined,
-        tier: m.info.tier,
-        tags: m.info.tags,
-        label: modLabel(m, itemLines(item)),
-      })),
+      .map((m) => {
+        const hasGemLevel = m.stats.some((s) =>
+          /\blevel of all .*skills?\b/i.test(
+            `${s.translation.string} ${s.stat.ref}`,
+          ),
+        );
+        const tags =
+          hasGemLevel && !m.info.tags.some((tag) => tag.toLowerCase() === "gem")
+            ? [...m.info.tags, "gem"]
+            : m.info.tags;
+        return {
+          generation:
+            m.info.generation === "prefix" || m.info.generation === "suffix"
+              ? m.info.generation
+              : undefined,
+          tier: m.info.tier,
+          tags,
+          label: modLabel(m, itemLines(item)),
+        };
+      }),
   };
 }
 

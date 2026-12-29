@@ -161,32 +161,6 @@
         <!-- [ext] atalho para os mods da base deste item -->
         <ext-base-mods-link v-if="hasStats" :item="item" />
       </div>
-      <div
-        v-if="showItemEditor !== 'none'"
-        class="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-gray-500 bg-gray-900"
-      >
-        <popover :delay="[0, 500]" placement="right">
-          <template #target>
-            <i
-              v-if="canHaveCatalyst && !currentCatalyst"
-              class="fas fa-question-circle text-xl text-gray-400" />
-            <img
-              v-else-if="currentCatalyst"
-              :src="currentCatalyst.icon"
-              class="max-h-full max-w-full overflow-hidden" /><img
-              v-else
-              :src="
-                item.augmentSockets?.augments.some((a) => a)
-                  ? '/images/augments/rune.png'
-                  : '/images/augments/empty-socket.png'
-              "
-              class="max-h-full max-w-full overflow-hidden"
-          /></template>
-          <template #content>
-            <item-editor-v2 :item="item" />
-          </template>
-        </popover>
-      </div>
     </div>
     <!-- Handled parse error -->
     <div v-if="!statsVisibility.disabled && hasStats" class="mt-2">
@@ -289,24 +263,14 @@ import {
 } from "vue";
 import { useI18n } from "vue-i18n";
 import UiToggle from "@/web/ui/UiToggle.vue";
-import ItemEditorV2 from "@/web/price-check/item-editor/ItemEditorV2.vue";
 import FilterModifier from "./FilterModifier.vue";
 import FilterBtnNumeric from "./FilterBtnNumeric.vue";
 import FilterBtnLogical from "./FilterBtnLogical.vue";
 import UnknownModifier from "./UnknownModifier.vue";
 import { ItemFilters, StatFilter } from "./interfaces";
-import {
-  ParsedItem,
-  ItemRarity,
-  ItemCategory,
-  itemIsModifiable,
-} from "@/parser";
+import { ParsedItem, ItemRarity, ItemCategory } from "@/parser";
 import FilterBtnDropdown from "./FilterBtnDropdown.vue";
 import { ModifierType } from "@/parser/modifiers";
-import Popover from "@/web/ui/Popover.vue";
-import { getItemEditorType } from "../item-editor/item-editor.js";
-import { ItemEditorType } from "@/parser/meta.js";
-import { CATALYST_TYPES } from "@/assets/data/index.js";
 import ExtBaseModsLink from "@/ext/ui/pricing/BaseModsLink.vue"; // [ext]
 import ExtStatsToggle from "@/ext/ui/pricing/StatsToggle.vue"; // [ext]
 
@@ -318,9 +282,7 @@ export default defineComponent({
     FilterBtnNumeric,
     FilterBtnLogical,
     FilterBtnDropdown,
-    ItemEditorV2,
     UnknownModifier,
-    Popover,
     UiToggle,
     ExtBaseModsLink, // [ext]
     ExtStatsToggle, // [ext]
@@ -366,16 +328,6 @@ export default defineComponent({
         ),
     );
 
-    const showItemEditor = computed(() => {
-      if (!itemIsModifiable(props.item)) {
-        // can still change socketed items on non-modifiable items
-        return (props.item.augmentSockets?.augments.length ?? 0) > 0
-          ? getItemEditorType(props.item)
-          : ItemEditorType.None;
-      }
-
-      return getItemEditorType(props.item);
-    });
     // For handling filling augments
     // watch(
     //   () => props.filters.itemEditorSelection?.value,
@@ -462,29 +414,6 @@ export default defineComponent({
             (calc) => calc.type === ModifierType.Fractured,
           )
         );
-      }),
-      showItemEditor,
-      canHaveCatalyst: computed(() => {
-        return (
-          props.item.category === ItemCategory.Ring ||
-          props.item.category === ItemCategory.Amulet ||
-          props.item.category === ItemCategory.Jewel
-        );
-      }),
-      currentCatalyst: computed(() => {
-        if (
-          !props.item.qualityType ||
-          !props.item.quality ||
-          showItemEditor.value !== ItemEditorType.Catalyst
-        )
-          return undefined;
-
-        const catalysts =
-          props.item.category === ItemCategory.Jewel
-            ? CATALYST_TYPES.Refined
-            : CATALYST_TYPES.Normal;
-
-        return catalysts.find((c) => c.tags[1] === props.item.qualityType);
       }),
     };
   },

@@ -1,13 +1,31 @@
+import { shallowRef } from "vue";
 import {
   itemIcon,
   localItemName,
   tierModText,
 } from "../../adapters/ee2-data/crafting-text";
+import { loadOmenTranslations } from "../../adapters/ext-data/load-crafting-data";
 import type { FitReason } from "../../core/build-checker/build-fit";
 import type { CraftOptionId } from "../../core/crafting/craft-options";
 import type { Advice } from "../../core/crafting/item-diagnosis";
-import type { Omen } from "../../core/crafting/omens";
+import {
+  omenEffect,
+  type Omen,
+  type OmenTranslations,
+} from "../../core/crafting/omens";
 import { useExtI18n } from "../i18n";
+
+const omenTranslations = shallowRef<OmenTranslations>({});
+let omenTranslationsLoaded = false;
+function ensureOmenTranslations() {
+  if (omenTranslationsLoaded) return;
+  omenTranslationsLoaded = true;
+  loadOmenTranslations()
+    .then((result) => {
+      if (result.isOk()) omenTranslations.value = result.value;
+    })
+    .catch(() => undefined);
+}
 
 /**
  * Texto, ícone e chips de cada passo do diagnóstico de crafting. A Oficina mostra o
@@ -113,7 +131,8 @@ const COMMON = new Set<string>([
 ]);
 
 export function useWorkshopSteps() {
-  const { t } = useExtI18n();
+  const { t, locale } = useExtI18n();
+  ensureOmenTranslations();
   const currencyName = (id: keyof typeof CURRENCY) =>
     localItemName(CURRENCY[id]);
 
@@ -152,7 +171,7 @@ export function useWorkshopSteps() {
       name: localItemName(omen.name),
       ref: omen.name,
       icon: itemIcon(omen.name),
-      detail: omen.text,
+      detail: omenEffect(omen, omenTranslations.value, locale.value).text,
     }));
   const side = (value: "prefix" | "suffix" | "any") =>
     t(`upgrade.workshop.side.${value}`);

@@ -93,6 +93,8 @@ export type IpcEvent =
   | IpcDialogOpen // [ext]
   | IpcCloseDialog // [ext]
   | IpcHudButton // [ext]
+  | IpcGemScreenWatch // [ext]
+  | IpcGemScreen // [ext]
   | IpcTrackArea
   // events used by any type of Client:
   | IpcSaveConfig
@@ -153,6 +155,15 @@ type IpcCloseDialog = Event<"MAIN->OVERLAY::close-dialog">;
 type IpcHudButton = Event<
   "OVERLAY->MAIN::hud-button",
   { window: string; x: number; y: number; width: number; height: number }
+>;
+// [ext] troca automática entre Habilidades e Lapidação de Gemas (detecção passiva local)
+type IpcGemScreenWatch = Event<
+  "OVERLAY->MAIN::gem-screen-watch",
+  { active: boolean }
+>;
+type IpcGemScreen = Event<
+  "MAIN->OVERLAY::gem-screen",
+  { screen: "skills" | "cut" }
 >;
 
 type IpcTrackArea = Event<
