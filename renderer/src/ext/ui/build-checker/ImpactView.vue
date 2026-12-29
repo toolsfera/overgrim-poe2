@@ -28,54 +28,51 @@
       :label="t('build_checker.impact.loading')"
     />
 
-    <template v-else>
-      <header class="ext-impact__source">
-        <h3>{{ t("build_checker.impact.skills") }}</h3>
-        <span v-if="skills.data.effectiveLife">
-          <ExtIcon name="life" /> {{ t("build_checker.impact.effective_life") }}
-          <strong>{{ number(skills.data.effectiveLife) }}</strong>
-        </span>
-      </header>
+    <p v-else-if="!skill" class="ext-impact__muted">
+      {{ t("build_checker.impact.no_skills") }}
+    </p>
 
-      <div
-        class="ext-impact__skills"
-        role="radiogroup"
-        :aria-label="t('build_checker.impact.skills')"
-      >
-        <button
-          v-for="item in list"
-          :key="item.index"
-          type="button"
-          role="radio"
-          class="ext-chip ext-impact__skill"
-          :data-idle="!(item.damage > 0 || helps(item)) || undefined"
-          :aria-checked="item === skill"
-          :title="
-            !stateOf(item) ? t('build_checker.impact.no_math') : undefined
-          "
-          @click="choose(item.name)"
-        >
-          <img :src="artOf(item.name)" alt="" />
-          <span class="ext-impact__skill-copy">
-            <strong>{{ localGemName(item.name) }}</strong>
-            <small v-if="stateOf(item)">{{ stateOf(item) }}</small>
-          </span>
-        </button>
-      </div>
+    <ExtPickSheet v-else ref="layout">
+      <template #list>
+        <div class="ext-impact__list">
+          <h3>{{ t("build_checker.impact.skills") }}</h3>
+          <div role="listbox" :aria-label="t('build_checker.impact.skills')">
+            <ExtPickRow
+              v-for="item in list"
+              :key="item.index"
+              :image="artOf(item.name)"
+              :name="localGemName(item.name)"
+              :note="stateOf(item)"
+              :selected="item === skill"
+              :quiet="!(item.damage > 0 || helps(item))"
+              :hint="
+                !stateOf(item) ? t('build_checker.impact.no_math') : undefined
+              "
+              @click="pick(item.name)"
+            />
+          </div>
+          <p v-if="skills.data.effectiveLife" class="ext-impact__life">
+            <ExtIcon name="life" />
+            {{ t("build_checker.impact.effective_life") }}
+            <strong>{{ number(skills.data.effectiveLife) }}</strong>
+          </p>
+        </div>
+      </template>
 
-      <p v-if="!list.length" class="ext-impact__muted">
-        {{ t("build_checker.impact.no_skills") }}
-      </p>
-      <template v-if="skill">
+      <article class="ext-impact__sheet">
+        <!-- Fica preso no alto: rolando as listas, ainda se sabe de qual habilidade se fala. -->
         <header class="ext-impact__hero">
-          <ExtSlot size="2.75rem" :image="artOf(skill.name)" icon="gem" />
+          <img :src="artOf(skill.name)" alt="" />
           <h2>{{ localGemName(skill.name) }}</h2>
           <p v-if="skill.damage > 0" class="ext-impact__dps">
             <strong>{{ number(skill.damage) }}</strong>
             {{ t(`build_checker.impact.damage_of.${skill.owner}`) }}
           </p>
-          <template v-else-if="skill.helps">
-            <p class="ext-impact__muted">
+        </header>
+
+        <div v-if="skill.damage <= 0" class="ext-impact__note">
+          <template v-if="skill.helps">
+            <p>
               {{
                 t(
                   `build_checker.impact.${helps(skill) ? "support_skill" : "support_skill_zero"}`,
@@ -87,19 +84,16 @@
               }}
             </p>
             <ExtButton
-              variant="ghost"
               :label="
                 t('build_checker.impact.see_main', {
                   skill: helpedName(skill),
                 })
               "
-              @click="choose(helped(skill)!.name)"
+              @click="pick(helped(skill)!.name)"
             />
           </template>
-          <p v-else class="ext-impact__muted">
-            {{ t("build_checker.impact.no_math") }}
-          </p>
-        </header>
+          <p v-else>{{ t("build_checker.impact.no_math") }}</p>
+        </div>
 
         <div v-if="failure" class="ext-impact__fail" role="alert">
           <ExtIcon name="warning" />
@@ -132,8 +126,8 @@
             :priorities="priorities"
           />
         </div>
-      </template>
-    </template>
+      </article>
+    </ExtPickSheet>
   </section>
 </template>
 
@@ -143,7 +137,7 @@ export default { name: "ExtImpactView" };
 
 <script setup lang="ts">
 import { POB_DOWNLOAD } from "./pob-app-store";
-import { computed, shallowRef, toRef } from "vue";
+import { computed, shallowRef, toRef, useTemplateRef, watch } from "vue";
 import type { EngineSkill } from "@ipc/ext/pob-engine";
 import type { BuildAnalysis } from "../../core/build-checker/analyze-build";
 import { guideSkillsMissing } from "../../core/build-checker/guide-hints";
@@ -157,12 +151,19 @@ import {
   localGemName,
 } from "../../adapters/ee2-data/gem-text";
 import { loadModTiers } from "../../adapters/ext-data/load-crafting-data";
-import { ExtButton, ExtIcon, ExtLoader, ExtSlot } from "../components";
+import {
+  ExtButton,
+  ExtIcon,
+  ExtLoader,
+  ExtPickRow,
+  ExtPickSheet,
+} from "../components";
 import { formatNumber, useExtI18n } from "../i18n";
 import ImpactMods from "./ImpactMods.vue";
 import ImpactSupports from "./ImpactSupports.vue";
 import { useImpactQueries } from "./impact-queries";
 import { useGainText } from "./impact-text";
+import { openSkill } from "./open-skill";
 import { selectedBuildForEngine } from "./selected-build";
 
 /**
@@ -191,6 +192,22 @@ loadModTiers()
 const build = selectedBuildForEngine;
 const { skills, options, mods, list, skill, slot, retry, choose, leave } =
   useImpactQueries(build, toRef(props, "active"), tiers);
+
+/** A mesma habilidade aberta na aba Gemas; a que o PoB não mede deixa a escolha como estava. */
+watch(
+  [openSkill, list],
+  ([name]) => {
+    const open = list.value.find((item) => item.name.split(": ")[0] === name);
+    if (open) choose(open.name);
+  },
+  { immediate: true },
+);
+const layout = useTemplateRef("layout");
+function pick(name: string) {
+  openSkill.value = name.split(": ")[0];
+  choose(name);
+  return layout.value?.reveal();
+}
 
 const tips = computed(() => {
   const { data, error } = skills.value;

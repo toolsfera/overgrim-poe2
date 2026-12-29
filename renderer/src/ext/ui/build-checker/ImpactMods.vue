@@ -1,8 +1,8 @@
 <template>
-  <section class="ext-impact__box">
+  <section class="ext-impact__part">
     <header class="ext-impact__head">
       <h3>
-        {{ t("build_checker.impact.mods") }}
+        {{ t("build_checker.impact.mods_of", { skill: skillName }) }}
         <ExtIcon
           name="info"
           class="ext-impact__info"
@@ -32,9 +32,7 @@
             >
               <ExtModValueText :text="textOf(row)" />
               <template v-if="priorityFor(row.text, priorities)" #tags>
-                <ExtBadge tone="good">{{
-                  t("build_checker.impact.in_guide")
-                }}</ExtBadge>
+                <em data-guide>{{ t("build_checker.impact.in_guide") }}</em>
               </template>
               <template #end
                 ><ExtIcon name="info" class="ext-impact__info"
@@ -98,7 +96,6 @@ import {
 import { priorityFor } from "../../core/build-plan/slot-priorities";
 import type { StatPriority } from "../../core/build-plan/stat-priority";
 import {
-  ExtBadge,
   ExtButton,
   ExtFold,
   ExtIcon,

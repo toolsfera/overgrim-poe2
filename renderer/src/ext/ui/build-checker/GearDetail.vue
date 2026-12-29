@@ -20,134 +20,61 @@
     </header>
 
     <!-- A minha peça contra a do guia, cada uma com os mods do lado dela. -->
-    <div class="ext-duel">
-      <section class="ext-duel__side">
-        <div class="ext-duel__piece">
-          <img v-if="piece.icon" :src="piece.icon" alt="" />
-          <ExtSlot v-else size="4.5rem" icon="armour" />
-          <div>
-            <h4>{{ t("build_checker.gear.mine") }}</h4>
-            <strong :data-unique="piece.unique || undefined">{{
-              piece.name
-            }}</strong>
-            <small v-if="mineNote">{{ mineNote }}</small>
-          </div>
-        </div>
-        <template v-if="having.length">
-          <h5 data-kind="have">
-            {{ t("build_checker.gear.have", [having.length]) }}
-          </h5>
-          <ol>
-            <li v-for="mod in having" :key="mod.rank">
-              <b :title="t('build_checker.gear.rank_hint', [mod.rank])">{{
-                mod.rank
-              }}</b>
-              <span>{{ mod.label }}</span>
-            </li>
-          </ol>
-        </template>
-      </section>
-
-      <span class="ext-duel__seam" :data-same="goal?.same || undefined">
-        <ExtIcon :name="goal?.same ? 'check' : 'arrow-right'" />
-      </span>
-
-      <section class="ext-duel__side" data-goal>
-        <div class="ext-duel__piece">
-          <img v-if="goal?.icon" :src="goal.icon" alt="" />
-          <ExtSlot v-else size="4.5rem" icon="armour" />
-          <div>
-            <h4>{{ t("build_checker.gear.guide") }}</h4>
-            <template v-if="goal">
-              <strong :data-unique="goal.unique || undefined">{{
-                goal.name
-              }}</strong>
-              <small v-if="goal.note">{{ goal.note }}</small>
-              <small v-if="goal.warn" class="ext-duel__warn">{{
-                goal.warn
-              }}</small>
-              <small v-if="goal.same" class="ext-duel__ok">{{
-                t("build_checker.gear.same")
-              }}</small>
-              <BuyButton
-                v-else-if="!goal.outgrown"
-                :item="goal.ref"
-                :kind="goal.unique ? 'unique' : 'base'"
-                :label="t('build_checker.gear.buy_unique')"
-              />
-            </template>
-            <small v-else>{{
-              t(
-                hasGuide
-                  ? "build_checker.gear.guide_any"
-                  : "build_checker.gear.guide_none",
-              )
-            }}</small>
-          </div>
-        </div>
-        <template v-if="lacking.length">
-          <h5 data-kind="lack">
-            {{ t("build_checker.gear.lack", [lacking.length]) }}
-          </h5>
-          <ol>
-            <li v-for="mod in lacking" :key="mod.rank">
-              <b :title="t('build_checker.gear.rank_hint', [mod.rank])">{{
-                mod.rank
-              }}</b>
-              <span>{{ mod.label }}</span>
-            </li>
-          </ol>
-        </template>
-      </section>
-    </div>
+    <ExtDuel :mine="minePiece" :goal="goalPiece" :same="goal?.same">
+      <template #mine>
+        <p v-if="!having.length && mods.length" class="ext-piece-view__none">
+          {{ t("build_checker.gear.have_none", mods.length) }}
+        </p>
+        <PieceMods v-else side="have" :mods="having" />
+      </template>
+      <template #goal-note>
+        <small v-if="goal?.warn" class="ext-piece-view__warn">{{
+          goal.warn
+        }}</small>
+        <small v-if="goal?.same" class="ext-piece-view__ok">{{
+          t("build_checker.gear.same")
+        }}</small>
+        <BuyButton
+          v-else-if="goal && !goal.outgrown"
+          :item="goal.ref"
+          :kind="goal.unique ? 'unique' : 'base'"
+          :label="t('build_checker.gear.buy_unique')"
+        />
+      </template>
+      <template #goal><PieceMods side="lack" :mods="lacking" /></template>
+    </ExtDuel>
 
     <section
       class="ext-piece-view__meanwhile"
       :aria-label="t('build_checker.gear.alternatives')"
     >
-      <div
-        :id="alternativesId"
-        ref="alternativesPanel"
-        class="ext-piece-view__options"
-        :data-expanded="alternativesOpen"
-      >
+      <div :id="alternativesId" class="ext-piece-view__options">
         <div>
           <h5>{{ t("build_checker.gear.usable_bases") }}</h5>
           <ul v-if="baseOptions.length">
-            <li
-              v-for="option in visibleBases"
-              :key="option.ref"
-              class="ext-piece-view__base"
-            >
-              <ExtSlot size="2.5rem" :image="option.icon" />
-              <span>
-                {{ option.name }}
-                <small>{{ option.summary }}</small>
-              </span>
-              <BuyButton :item="option.ref" kind="base" />
-              <div
-                v-if="
-                  alternativesOpen &&
-                  (option.lines.length || option.skills.length)
-                "
-                class="ext-piece-view__base-details"
+            <li v-for="option in visibleBases" :key="option.ref">
+              <ExtOffer
+                :image="option.icon"
+                :name="option.name"
+                :note="[option.summary, option.lines.join(', ')]"
               >
-                <ul v-if="option.lines.length">
-                  <li v-for="(line, index) in option.lines" :key="index">
-                    {{ line }}
+                <template #buy
+                  ><BuyButton :item="option.ref" kind="base"
+                /></template>
+              </ExtOffer>
+              <ExtFold
+                v-if="alternativesOpen && option.skills.length"
+                :label="option.skillLabel"
+              >
+                <ul class="ext-piece-view__base-skills">
+                  <li v-for="skill in option.skills" :key="skill.variant">
+                    <span>{{ localGemName(skill.name) }}</span>
+                    <small v-if="!option.sharedRange">{{
+                      skillLevels(skill.range)
+                    }}</small>
                   </li>
                 </ul>
-                <ExtFold v-if="option.skills.length" :label="option.skillLabel">
-                  <ul class="ext-piece-view__base-skills">
-                    <li v-for="skill in option.skills" :key="skill.variant">
-                      <span>{{ localGemName(skill.name) }}</span>
-                      <small v-if="!option.sharedRange">{{
-                        skillLevels(skill.range)
-                      }}</small>
-                    </li>
-                  </ul>
-                </ExtFold>
-              </div>
+              </ExtFold>
             </li>
           </ul>
           <p v-else>
@@ -160,7 +87,7 @@
             }}
           </p>
           <ExtButton
-            v-if="alternativesOpen && openWidget && itemClass"
+            v-if="openWidget && itemClass"
             small
             variant="ghost"
             icon="table"
@@ -174,19 +101,24 @@
           <h5>{{ t("build_checker.gear.uniques") }}</h5>
           <ul v-if="uniqueOptions.length">
             <li v-for="option in visibleUniques" :key="option.ref">
-              <ExtSlot size="2.5rem" :image="option.icon" />
-              <span>
-                <span data-unique>{{ option.name }}</span>
-                <small>{{
+              <ExtOffer
+                :image="option.icon"
+                :name="option.name"
+                unique
+                :note="[
                   t(
-                    "build_checker.gear.unique_note",
+                    'build_checker.gear.unique_note',
                     { n: option.matches, level: option.level },
                     option.matches,
-                  )
-                }}</small>
-              </span>
-              <PriceTag :divines="option.divines" />
-              <BuyButton :item="option.ref" kind="unique" />
+                  ),
+                ]"
+              >
+                <template #buy
+                  ><PriceTag :divines="option.divines" /><BuyButton
+                    :item="option.ref"
+                    kind="unique"
+                /></template>
+              </ExtOffer>
             </li>
           </ul>
           <p v-else>{{ t("build_checker.gear.uniques_none") }}</p>
@@ -195,22 +127,20 @@
         <div>
           <h5>{{ t("build_checker.gear.craft") }}</h5>
           <p>{{ craft.verdict }}</p>
-          <ul v-if="alternativesOpen && craft.step">
+          <ul v-if="craft.step">
             <li>
-              <ExtSlot size="2.5rem" :image="craft.step.icon" icon="craft" />
-              <span>
-                <small>{{ t("build_checker.gear.craft_step") }}</small>
-                {{ craft.step.text }}
-                <small v-if="craft.step.list.length">{{
-                  craft.step.list.join(", ")
-                }}</small>
-              </span>
+              <ExtOffer
+                :image="craft.step.icon"
+                icon="craft"
+                :name="craft.step.text"
+                :note="[
+                  t('build_checker.gear.craft_step'),
+                  craft.step.list.join(', '),
+                ]"
+              />
             </li>
           </ul>
-          <span
-            v-if="alternativesOpen && openWidget"
-            class="ext-piece-view__links"
-          >
+          <span v-if="openWidget" class="ext-piece-view__links">
             <ExtButton
               v-if="worn"
               small
@@ -246,7 +176,7 @@
               : 'build_checker.gear.alternatives_more',
           )
         "
-        @click="toggleAlternatives"
+        @click="alternativesOpen = !alternativesOpen"
       />
     </section>
 
@@ -292,7 +222,8 @@ import {
   localUniqueName,
 } from "../../adapters/ee2-data/known-uniques";
 import { categoryOfBase } from "../../adapters/ee2-item/item-slot";
-import { ExtBadge, ExtButton, ExtFold, ExtIcon, ExtSlot } from "../components";
+import { ExtBadge, ExtButton, ExtDuel, ExtFold, ExtOffer } from "../components";
+import type { DuelPiece } from "../components/ExtDuel.vue";
 import { useOpenWidget } from "../composables/use-open-widget";
 import { showBaseInModsByBase } from "../crafting/mods-by-base-store";
 import { formatNumber, useExtI18n } from "../i18n";
@@ -306,6 +237,7 @@ import { selectedCandidateId } from "../upgrade/upgrade-candidates";
 import { useDiagnosis } from "../upgrade/use-diagnosis";
 import { useWorkshopSteps } from "../upgrade/workshop-steps";
 import { useWornCandidates } from "../upgrade/worn-candidates";
+import PieceMods from "./PieceMods.vue";
 import { selectedBuild } from "./selected-build";
 import { useSlotUniques } from "./use-slot-uniques";
 
@@ -432,6 +364,23 @@ const goal = computed(() => {
   };
 });
 
+const minePiece = computed((): DuelPiece => ({
+  label: t("build_checker.gear.mine"),
+  name: props.piece.name,
+  image: props.piece.icon,
+  note: mineNote.value,
+  unique: props.piece.unique,
+}));
+const goalPiece = computed((): DuelPiece => ({
+  label: t("build_checker.gear.guide"),
+  name: goal.value?.name ?? "",
+  image: goal.value?.icon,
+  note:
+    goal.value?.note ??
+    t(`build_checker.gear.guide_${props.hasGuide ? "any" : "none"}`),
+  unique: goal.value?.unique,
+}));
+
 /** O que já tem mostra o número da peça; o que falta, só o nome do mod. */
 const mods = computed(() =>
   row.value.wanted.map((mod, index) => ({
@@ -547,32 +496,24 @@ const modsBase = computed(
 );
 const alternativesId = useId();
 const alternativesOpen = ref(false);
-const alternativesPanel = ref<HTMLElement | null>(null);
+/** Quantas de cada tipo aparecem antes de "Ver mais". */
+const FIRST = 3;
 const visibleBases = computed(() =>
-  alternativesOpen.value ? baseOptions.value : baseOptions.value.slice(0, 1),
+  alternativesOpen.value
+    ? baseOptions.value
+    : baseOptions.value.slice(0, FIRST),
 );
 const visibleUniques = computed(() =>
   alternativesOpen.value
     ? uniqueOptions.value
-    : uniqueOptions.value.slice(0, 1),
+    : uniqueOptions.value.slice(0, FIRST),
 );
 const hasMoreAlternatives = computed(
   () =>
-    baseOptions.value.some(
-      ({ lines, skills }) => lines.length || skills.length,
-    ) ||
-    baseOptions.value.length > 1 ||
-    uniqueOptions.value.length > 1 ||
-    Boolean(
-      craft.value.step ||
-      (openWidget && (itemClass.value || worn.value || modsBase.value)),
-    ),
+    baseOptions.value.some(({ skills }) => skills.length) ||
+    baseOptions.value.length > FIRST ||
+    uniqueOptions.value.length > FIRST,
 );
-function toggleAlternatives() {
-  if (alternativesOpen.value && alternativesPanel.value)
-    alternativesPanel.value.scrollTop = 0;
-  alternativesOpen.value = !alternativesOpen.value;
-}
 
 /** Quantas vezes a pessoa clicou em buscar; zero não mostra nada. */
 const searches = ref(0);
@@ -598,13 +539,12 @@ function openWorkshop() {
 </script>
 
 <style scoped>
-/* Uma superfície só, de ponta a ponta: as partes se separam pelo tom, sem caixa solta. */
 .ext-piece-view {
   container-type: inline-size;
-  align-content: start;
+  align-content: stretch;
   display: grid;
+  grid-template-rows: auto auto 1fr;
   min-width: 0;
-  background: color-mix(in srgb, var(--ext-bg) 72%, var(--ext-panel));
 }
 .ext-piece-view :is(h3, h4, h5, p) {
   margin: 0;
@@ -613,25 +553,6 @@ function openWorkshop() {
   flex: none;
   color: var(--ext-gold);
   font: normal var(--ext-text-hero) var(--ext-font-display);
-}
-.ext-piece-view h4 {
-  color: var(--ext-muted);
-  font: normal var(--ext-text-sm) var(--ext-font-body);
-}
-.ext-piece-view h5 {
-  color: var(--ext-ink);
-  font: normal var(--ext-text-lg) var(--ext-font-display);
-}
-.ext-piece-view small {
-  display: block;
-  color: var(--ext-muted);
-  font-size: 0.875rem;
-  font-weight: normal;
-  line-height: 1.5;
-  text-wrap: pretty;
-}
-.ext-piece-view [data-unique] {
-  color: var(--ext-rarity-unique);
 }
 .ext-piece-view__head {
   display: flex;
@@ -648,124 +569,27 @@ function openWorkshop() {
 .ext-piece-view__search {
   flex: none;
 }
-.ext-piece-view__market {
-  padding: var(--ext-pad-box);
+.ext-piece-view__none {
+  color: var(--ext-muted);
 }
-
-/* --- Duelo --- */
-.ext-duel {
-  position: relative;
-  display: grid;
-}
-.ext-duel__side {
-  display: grid;
-  align-content: start;
-  gap: var(--ext-space-2);
-  min-width: 0;
-  padding: var(--ext-pad-box);
-}
-/* Empilhado, a emenda cai no eixo das artes: cada lado abre espaço para ela não cobrir texto. */
-.ext-duel__side:not([data-goal]) {
-  padding-block-end: 1.75rem;
-}
-.ext-duel__side[data-goal] {
-  padding-block-start: 1.75rem;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--ext-bronze) 20%, transparent),
-    transparent 85%
-  );
-}
-.ext-duel__piece {
-  display: flex;
-  align-items: center;
-  gap: var(--ext-space-4);
-}
-.ext-duel__piece > div {
-  flex: 1;
-  min-width: 0;
-}
-.ext-duel__piece > div > .ext-buy {
-  margin-top: var(--ext-space-1);
-}
-/* As artes do jogo são escuras: clareia para a peça sair do fundo. */
-.ext-duel__piece > img {
-  flex: none;
-  width: 5rem;
-  height: 5rem;
-  object-fit: contain;
-  filter: brightness(1.35) drop-shadow(0 4px 10px rgb(0 0 0 / 0.8));
-}
-.ext-duel__piece strong {
-  color: var(--ext-ink);
-  font-size: 1.125rem;
-}
-.ext-piece-view .ext-duel__warn {
+.ext-piece-view__warn {
   color: var(--ext-verdict-caution);
 }
-.ext-piece-view .ext-duel__ok {
+.ext-piece-view__ok {
   color: var(--ext-verdict-run);
 }
-.ext-duel h5[data-kind="have"] {
-  color: var(--ext-verdict-run);
+.ext-piece-view :is(.ext-piece-view__warn, .ext-piece-view__ok) {
+  font-size: var(--ext-text-md);
+  line-height: 1.5;
 }
-.ext-duel h5[data-kind="lack"] {
-  color: var(--ext-verdict-skip);
-}
-.ext-duel ol {
-  display: grid;
-  gap: var(--ext-space-1);
-  margin: 0;
-  padding: 0;
-  font-size: 0.9375rem;
-  list-style: none;
-}
-.ext-duel li {
-  display: flex;
-  align-items: baseline;
-  gap: var(--ext-space-2);
-}
-/* A ordem de importância do guia. */
-.ext-duel li b {
-  flex: none;
-  width: 1rem;
-  color: var(--ext-muted);
-  font-weight: normal;
-  text-align: center;
-}
-.ext-duel__seam {
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  margin: -1.25rem 0 -1.25rem calc(var(--ext-space-3) + 1.25rem);
-  border: 1px solid var(--ext-bronze);
-  border-radius: 50%;
-  background: var(--ext-bg);
-  color: var(--ext-gold);
-}
-.ext-duel__seam:not([data-same]) .ext-icon {
-  transform: rotate(90deg);
-}
-.ext-duel__seam[data-same] {
-  border-color: var(--ext-verdict-run);
-  color: var(--ext-verdict-run);
-}
-
-/* --- O que serve enquanto isso --- */
+/* O que serve enquanto isso: é a parte que ocupa a altura que sobrar. */
 .ext-piece-view__meanwhile {
   background: color-mix(in srgb, var(--ext-ink) 4%, transparent);
 }
 .ext-piece-view__options {
   display: grid;
-  align-items: start;
   gap: var(--ext-space-4);
   padding: var(--ext-pad-box);
-}
-.ext-piece-view__options[data-expanded="true"] {
-  max-block-size: 26rem;
-  overflow: auto;
 }
 .ext-piece-view__options > div {
   display: grid;
@@ -774,108 +598,46 @@ function openWorkshop() {
   min-width: 0;
 }
 .ext-piece-view__options h5 {
-  color: var(--ext-muted);
-  font-size: var(--ext-text-md);
+  color: var(--ext-ink);
+  font: normal var(--ext-text-lg) var(--ext-font-display);
 }
 .ext-piece-view__options ul {
   display: grid;
-  align-content: start;
-  gap: var(--ext-space-2);
+  gap: var(--ext-space-1);
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.ext-piece-view .ext-piece-view__options-toggle {
-  width: 100%;
-}
 .ext-piece-view__options p {
   color: var(--ext-muted);
 }
-.ext-piece-view__options li {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--ext-space-2);
-}
-.ext-piece-view__options li > span:nth-child(2) {
-  flex: 1;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.ext-piece-view__options .ext-piece-view__base {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-}
-.ext-piece-view__base-details {
-  grid-column: 1 / -1;
-  display: grid;
-  gap: var(--ext-space-2);
-  padding: var(--ext-space-2);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
-}
-.ext-piece-view__base-details > ul {
-  gap: var(--ext-space-1);
-  color: var(--ext-muted);
-  font-size: var(--ext-text-sm);
-}
-.ext-piece-view__base-skills li {
-  align-items: baseline;
-  justify-content: space-between;
-}
-.ext-piece-view__base-skills li small {
-  flex: none;
-}
 .ext-piece-view__options > div > .ext-button {
   justify-self: start;
+}
+.ext-piece-view .ext-piece-view__options-toggle {
+  width: 100%;
+}
+.ext-piece-view__base-skills li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ext-space-2);
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
 }
 .ext-piece-view__links {
   display: flex;
   flex-wrap: wrap;
   gap: var(--ext-space-1);
 }
-/* Com largura, frente a frente: a minha se lê de fora para dentro e as artes se encontram no meio. */
+.ext-piece-view__market {
+  padding: var(--ext-pad-box);
+}
+.ext-piece-view__market h4 {
+  color: var(--ext-muted);
+  font: normal var(--ext-text-sm) var(--ext-font-body);
+}
 @container (min-width: 44rem) {
-  .ext-duel {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .ext-duel__side:not([data-goal]) {
-    padding: var(--ext-space-4) 2.75rem var(--ext-space-4) var(--ext-space-4);
-    background: linear-gradient(
-      90deg,
-      transparent 40%,
-      color-mix(in srgb, var(--ext-ink) 5%, transparent)
-    );
-    text-align: end;
-  }
-  .ext-duel__side[data-goal] {
-    padding: var(--ext-space-4) var(--ext-space-4) var(--ext-space-4) 2.75rem;
-    background: linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--ext-bronze) 22%, transparent),
-      transparent 75%
-    );
-  }
-  .ext-duel__piece {
-    min-height: 6.5rem;
-  }
-  .ext-duel__piece > img {
-    width: 6.5rem;
-    height: 6.5rem;
-  }
-  .ext-duel__side:not([data-goal]) :is(.ext-duel__piece, li) {
-    flex-direction: row-reverse;
-  }
-  .ext-duel__seam {
-    position: absolute;
-    top: calc(var(--ext-space-4) + 3.25rem);
-    left: 50%;
-    margin: 0;
-    transform: translate(-50%, -50%);
-  }
-  .ext-duel__seam:not([data-same]) .ext-icon {
-    transform: none;
-  }
   .ext-piece-view__options {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

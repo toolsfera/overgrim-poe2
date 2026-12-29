@@ -8,7 +8,6 @@
     />
     <GemView
       v-show="tab === 'gems'"
-      class="ext-report__panel"
       ref="gemView"
       :character="analysis.character"
       :findings="analysis.findings"
@@ -16,10 +15,10 @@
       :guide-gems="analysis.guideGems"
       @pending="gemsPending = $event"
       @low="gemsLow = $event"
+      @impact="tab = 'impact'"
     />
     <ImpactView
       v-show="tab === 'impact'"
-      class="ext-report__panel"
       ref="impactView"
       :active="tab === 'impact'"
       :analysis="analysis"
@@ -144,11 +143,5 @@ const options = computed(() => {
   --ext-report-surface: var(--ext-panel-raised);
   --ext-report-hairline: 1px solid
     color-mix(in srgb, var(--ext-line), transparent);
-}
-.ext-report__panel {
-  min-width: 0;
-  padding: var(--ext-space-3);
-  border-radius: 0 0 var(--ext-radius) var(--ext-radius);
-  background: var(--ext-report-surface);
 }
 </style>

@@ -1,63 +1,90 @@
 <template>
-  <section class="ext-impact__box">
+  <ExtDuel
+    v-if="best"
+    class="ext-impact__duel"
+    icon="plus"
+    :mine="{
+      label: t('build_checker.impact.leaves'),
+      name: leaving
+        ? localGemName(leaving.name)
+        : t('build_checker.gems.free_slot'),
+      image: leaving && artOf(leaving.name),
+      note: leaving
+        ? changes(leaving.gain)
+          ? t('build_checker.impact.today', { gain: gainText(leaving.gain) })
+          : t('build_checker.impact.no_damage')
+        : undefined,
+    }"
+    :goal="{
+      label: t('build_checker.impact.enters'),
+      name: localGemName(best.name),
+      image: artOf(best.name),
+    }"
+  >
+    <template #goal-note>
+      <ExtBadge v-if="best.inGuide" tone="good">{{
+        t("build_checker.impact.in_guide")
+      }}</ExtBadge>
+      <ExtAlertIcon v-if="cautions.length" :text="cautions.join('\n\n')" />
+    </template>
+    <template #goal-end>
+      <span class="ext-impact__gain">
+        <strong>{{ gainText(best.gain) }}</strong>
+        <small>{{ t("build_checker.gems.gain.damage") }}</small>
+      </span>
+    </template>
+  </ExtDuel>
+
+  <section class="ext-impact__part">
     <header class="ext-impact__head">
-      <h3>
-        {{ t("build_checker.impact.using") }}
-        <small>{{ t("build_checker.impact.using_hint") }}</small>
-      </h3>
+      <h3>{{ t("build_checker.impact.supports_of", { skill: name }) }}</h3>
+      <small>{{ t("build_checker.impact.using_hint") }}</small>
     </header>
-    <p v-if="!skill.supports.length" class="ext-impact__muted">
-      {{ t("build_checker.impact.none") }}
-    </p>
     <div class="ext-impact__using">
-      <ImpactRow
+      <button
         v-for="support in skill.supports"
         :key="support.slot"
-        pick
-        :picked="support.slot === slot"
-        :gain="support.gain"
-        :tone="
-          changes(support.gain)
-            ? undefined
-            : guide.has(support.name)
-              ? 'idle'
-              : 'weak'
-        "
-        :max="usingMax"
+        type="button"
+        class="ext-chip ext-impact__use"
+        :aria-pressed="support.slot === slot"
         @click="emit('leave', support.slot)"
       >
-        <template #art><img :src="artOf(support.name)" alt="" /></template>
-        {{ localGemName(support.name) }}
-        <template v-if="guide.has(support.name)" #tags>
-          <ExtBadge tone="good">{{
+        <img :src="artOf(support.name)" alt="" />
+        <span>
+          {{ localGemName(support.name) }}
+          <em v-if="guide.has(support.name)">{{
             t("build_checker.impact.in_guide")
-          }}</ExtBadge>
-        </template>
-        <template #end>
-          <span class="ext-impact__out" :data-on="support.slot === slot">{{
-            t("build_checker.impact.leaves")
-          }}</span>
-        </template>
-      </ImpactRow>
-      <ImpactRow
-        pick
-        :picked="slot === 0"
-        :max="0"
-        :sub="t('build_checker.impact.extra_hint')"
+          }}</em>
+          <small>{{
+            changes(support.gain)
+              ? t("build_checker.impact.today", {
+                  gain: gainText(support.gain),
+                })
+              : t("build_checker.impact.no_damage")
+          }}</small>
+        </span>
+      </button>
+      <button
+        type="button"
+        class="ext-chip ext-impact__use"
+        :aria-pressed="slot === 0"
         @click="emit('leave', 0)"
       >
-        <template #art
-          ><ExtIcon name="plus" class="ext-impact__plus"
-        /></template>
-        {{ t("build_checker.impact.extra") }}
-      </ImpactRow>
+        <ExtIcon name="plus" />
+        <span>
+          {{ t("build_checker.impact.extra") }}
+          <small>{{ t("build_checker.impact.extra_hint") }}</small>
+        </span>
+      </button>
     </div>
 
     <header class="ext-impact__head">
       <h3 :title="t('build_checker.impact.swap_hint')">
         {{
           leaving
-            ? t("build_checker.impact.swap", { name: localGemName(leaving) })
+            ? t("build_checker.impact.swap", {
+                name: localGemName(leaving.name),
+              })
             : t("build_checker.impact.swap_extra")
         }}
       </h3>
@@ -76,9 +103,6 @@
       v-model="uncuttable"
       :label="t('build_checker.impact.uncuttable')"
     />
-    <p v-for="line in cautions" :key="line" class="ext-impact__caution">
-      {{ line }}
-    </p>
     <ExtLoader
       v-if="!report && !failed"
       compact
@@ -102,12 +126,12 @@
             <template #art><img :src="artOf(row.name)" alt="" /></template>
             {{ localGemName(row.name) }}
             <template #tags>
-              <ExtBadge v-if="row.inGuide" tone="good">{{
+              <em v-if="row.inGuide" data-guide>{{
                 t("build_checker.impact.in_guide")
-              }}</ExtBadge>
-              <ExtBadge v-if="row.lineage">{{
+              }}</em>
+              <em v-if="row.lineage">{{
                 t("build_checker.impact.lineage")
-              }}</ExtBadge>
+              }}</em>
             </template>
             <template #end>
               <span v-if="row.tier" class="ext-impact__cut">
@@ -181,8 +205,10 @@ import {
   localGemName,
 } from "../../adapters/ee2-data/gem-text";
 import {
+  ExtAlertIcon,
   ExtBadge,
   ExtButton,
+  ExtDuel,
   ExtFold,
   ExtIcon,
   ExtLoader,
@@ -193,6 +219,7 @@ import {
 import { formatNumber, useExtI18n } from "../i18n";
 import BuyButton from "../trade/BuyButton.vue";
 import ImpactRow from "./ImpactRow.vue";
+import { useGainText } from "./impact-text";
 
 /** Os reforços da habilidade: quanto cada um rende e quais renderiam mais no lugar de um deles. */
 const props = defineProps<{
@@ -212,6 +239,7 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ (e: "leave", slot: number): void }>();
 const { t, locale } = useExtI18n();
+const gainText = useGainText();
 const number = (value: number) => formatNumber(value, locale.value);
 
 const FIRST = 8;
@@ -229,11 +257,9 @@ watch(
 );
 
 const artOf = (name: string) => gemIcon(name) ?? genericGemIcon(true);
-const usingMax = computed(() =>
-  Math.max(0, ...props.skill.supports.map((s) => Math.abs(s.gain))),
-);
-const leaving = computed(
-  () => props.skill.supports.find((s) => s.slot === props.slot)?.name,
+const name = computed(() => localGemName(props.skill.name));
+const leaving = computed(() =>
+  props.skill.supports.find((s) => s.slot === props.slot),
 );
 /** O que a porcentagem esconde: habilidade de pouco dano, ou um reforço que está ali para proteger. */
 const cautions = computed(() => {
@@ -272,6 +298,11 @@ const report = computed(() =>
       })
     : null,
 );
+/** A troca que mais rende. Enquanto a conta não volta, ou se nada supera, não há o que pôr em destaque. */
+const best = computed(() => {
+  const top = report.value?.better[0];
+  return top && top.gain > 0 && changes(top.gain) ? top : undefined;
+});
 const shown = computed(() =>
   // Os do guia aparecem sempre, mesmo rendendo menos que os primeiros.
   (report.value?.better ?? []).filter(

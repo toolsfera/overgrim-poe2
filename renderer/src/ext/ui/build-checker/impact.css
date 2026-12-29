@@ -1,14 +1,11 @@
 /* "O que ajuda", no Verificador: a mesma folha para a tela e os dois lados dela. */
-.ext-impact {
-  display: grid;
-  gap: var(--ext-space-3);
-  container: impact / inline-size;
-}
-.ext-impact p,
-.ext-impact h2,
-.ext-impact h3,
-.ext-impact__box h3 {
+.ext-impact :is(p, h2, h3, ul) {
   margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ext-impact > :is(.ext-impact__muted, .ext-loader) {
+  padding: var(--ext-pad-box);
 }
 .ext-impact__muted {
   color: var(--ext-muted);
@@ -40,172 +37,6 @@
   display: block;
   color: var(--ext-muted);
   overflow-wrap: anywhere;
-}
-.ext-impact__source {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--ext-space-1) var(--ext-space-4);
-  color: var(--ext-muted);
-  font-size: var(--ext-text-md);
-}
-.ext-impact__source h3 {
-  color: var(--ext-ink);
-  font: normal var(--ext-text-box) var(--ext-font-display);
-}
-.ext-impact__source strong {
-  margin-left: var(--ext-space-1);
-  color: var(--ext-ink);
-  font-size: var(--ext-text-lg);
-}
-.ext-impact__skills {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr));
-  gap: var(--ext-space-1);
-}
-.ext-impact__skill {
-  display: flex;
-  align-items: center;
-  gap: var(--ext-space-2);
-  min-width: 0;
-  min-height: 2.75rem;
-  padding: var(--ext-space-1) var(--ext-space-2);
-  border: 1px solid color-mix(in srgb, var(--ext-line) 35%, transparent);
-  background: var(--ext-well);
-  font-size: var(--ext-text-sm);
-  text-align: start;
-}
-.ext-impact__skill img {
-  flex: none;
-  width: 1.375rem;
-  height: 1.375rem;
-  object-fit: contain;
-}
-.ext-impact__skill-copy {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.ext-impact__skill-copy strong {
-  color: var(--ext-ink);
-  font-weight: 600;
-}
-.ext-impact__skill-copy small {
-  color: var(--ext-muted);
-  font-size: var(--ext-text-xs);
-  font-variant-numeric: tabular-nums;
-}
-.ext-impact__skill[data-idle]:not(:hover, [aria-checked="true"]) strong {
-  color: var(--ext-muted);
-}
-.ext-impact__skill:hover {
-  background: var(--ext-hover);
-}
-.ext-impact__skill[aria-checked="true"] {
-  border-color: color-mix(
-    in srgb,
-    color-mix(in srgb, var(--ext-gold) 45%, var(--ext-line)),
-    transparent
-  );
-  background: var(--ext-selected);
-}
-.ext-impact__hero {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--ext-space-3) var(--ext-space-4);
-  padding: var(--ext-pad-box);
-  border: var(--ext-report-hairline);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
-}
-.ext-impact__hero h2 {
-  color: var(--ext-gold);
-  font: normal var(--ext-text-hero) / 1.2 var(--ext-font-display);
-}
-.ext-impact__hero > p:not(.ext-impact__dps) {
-  flex: 1 1 20rem;
-}
-.ext-impact__dps {
-  color: var(--ext-muted);
-}
-.ext-impact__dps strong {
-  margin-right: var(--ext-space-1);
-  color: var(--ext-ink);
-  font: normal 1.5rem/1 var(--ext-font-display);
-}
-.ext-impact__sides {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr));
-  align-items: start;
-  gap: var(--ext-space-3);
-}
-.ext-impact__box {
-  display: grid;
-  gap: var(--ext-space-2);
-  min-width: 0;
-  padding: var(--ext-pad-box);
-  border: var(--ext-report-hairline);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
-  container: impact / inline-size;
-}
-.ext-impact__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ext-space-2);
-}
-.ext-impact__using + .ext-impact__head {
-  margin-top: var(--ext-space-3);
-}
-.ext-impact__head h3 {
-  color: var(--ext-ink);
-  font: normal var(--ext-text-box) var(--ext-font-display);
-}
-.ext-impact__head h3 small {
-  margin-left: var(--ext-space-2);
-  color: var(--ext-muted);
-  font: var(--ext-text-sm) var(--ext-font-body);
-}
-.ext-impact__filter {
-  display: flex;
-  align-items: center;
-  gap: var(--ext-space-2);
-  color: var(--ext-muted);
-  font-size: var(--ext-text-sm);
-}
-.ext-impact__using {
-  display: grid;
-  gap: var(--ext-space-1);
-}
-.ext-impact__box ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-/* A conta nova está a caminho: a lista antiga fica, apagada. */
-.ext-impact__box [data-stale] {
-  opacity: var(--ext-dim);
-}
-.ext-impact__out {
-  padding: 0 var(--ext-space-2);
-  border-radius: var(--ext-radius);
-  background: color-mix(in srgb, var(--ext-gold) 12%, var(--ext-well));
-  color: var(--ext-gold);
-  font-size: var(--ext-text-sm);
-}
-/* Guarda o lugar, para a coluna não andar quando a escolha muda. */
-.ext-impact__out[data-on="false"] {
-  visibility: hidden;
-}
-.ext-impact__plus {
-  justify-content: center;
-  width: 2rem;
-  color: var(--ext-gold);
 }
 .ext-impact__cut {
   display: flex;
@@ -262,11 +93,172 @@
   break-inside: avoid;
   padding: 2px 0;
 }
-.ext-impact__caution {
-  margin: 0;
-  padding-inline-start: var(--ext-space-2);
-  border-inline-start: 2px solid
-    color-mix(in srgb, var(--ext-verdict-caution), transparent);
-  color: var(--ext-verdict-caution);
-  font-size: 0.875rem;
+
+/* --- Lista das habilidades --- */
+.ext-impact__list {
+  padding: var(--ext-space-3);
+}
+.ext-impact__list h3 {
+  padding: 0 var(--ext-space-1) var(--ext-space-2);
+  color: var(--ext-ink);
+  font: normal var(--ext-text-lg) var(--ext-font-display);
+}
+.ext-impact__list > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  gap: var(--ext-space-1);
+}
+.ext-impact__list > .ext-impact__life {
+  padding: var(--ext-space-3) var(--ext-space-1) 0;
+  color: var(--ext-muted);
+}
+.ext-impact__life strong {
+  color: var(--ext-ink);
+}
+
+/* --- Ficha da escolhida --- */
+.ext-impact__sheet {
+  container: impact / inline-size;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ext-impact__hero {
+  position: sticky;
+  top: var(--ext-sticky-top, 0px);
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ext-space-1) var(--ext-space-3);
+  padding: var(--ext-pad-box);
+  background: color-mix(in srgb, var(--ext-bg) 72%, var(--ext-panel));
+}
+.ext-impact__hero img {
+  width: 3.25rem;
+  height: 3.25rem;
+  object-fit: contain;
+}
+.ext-impact__hero h2 {
+  flex: 1 1 10rem;
+  min-width: 0;
+  color: var(--ext-gold);
+  font: normal var(--ext-text-hero) / 1.2 var(--ext-font-display);
+}
+.ext-impact__dps {
+  color: var(--ext-muted);
+}
+.ext-impact__dps strong {
+  color: var(--ext-ink);
+  font: normal var(--ext-text-hero) / 1 var(--ext-font-display);
+}
+.ext-impact__note {
+  display: grid;
+  justify-items: start;
+  gap: var(--ext-space-3);
+  max-width: 44rem;
+  padding: var(--ext-pad-box);
+  color: var(--ext-muted);
+}
+.ext-impact__sides {
+  display: grid;
+  flex: 1;
+}
+.ext-impact__duel {
+  --ext-duel-art: 3.5rem;
+  --ext-duel-art-wide: 4.5rem;
+}
+.ext-impact__gain {
+  text-align: end;
+}
+.ext-impact__gain strong {
+  color: var(--ext-verdict-run);
+  font: normal 1.75rem/1.1 var(--ext-font-display);
+}
+.ext-impact__part {
+  min-width: 0;
+  padding-block: var(--ext-space-2);
+}
+.ext-impact__part + .ext-impact__part {
+  background: color-mix(in srgb, var(--ext-ink) 4%, transparent);
+}
+.ext-impact__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ext-space-1) var(--ext-space-3);
+  min-height: 2.75rem;
+  padding: var(--ext-space-1) var(--ext-space-4);
+}
+.ext-impact__head h3 {
+  color: var(--ext-ink);
+  font: normal var(--ext-text-box) var(--ext-font-display);
+}
+.ext-impact__head > small,
+.ext-impact__filter {
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
+}
+.ext-impact__filter {
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-2);
+}
+.ext-impact__part ul:not(.ext-impact__chips, .ext-impact__nothing) {
+  display: grid;
+  gap: 2px;
+}
+.ext-impact__part
+  > :is(.ext-impact__muted, .ext-switch, .ext-fold, .ext-loader) {
+  margin-inline: var(--ext-space-4);
+}
+/* A conta nova está a caminho: a lista antiga fica, apagada. */
+.ext-impact__part [data-stale] {
+  opacity: var(--ext-dim);
+}
+.ext-impact__using {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ext-space-1);
+  padding: 0 var(--ext-space-4) var(--ext-space-2);
+}
+.ext-impact__use {
+  gap: var(--ext-space-2);
+  min-height: 2.75rem;
+  text-align: start;
+}
+.ext-impact__use img {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+}
+.ext-impact__use .ext-icon {
+  flex: none;
+  justify-content: center;
+  width: 2rem;
+  color: var(--ext-gold);
+}
+.ext-impact__use span {
+  color: var(--ext-ink);
+  line-height: 1.3;
+}
+.ext-impact__use em {
+  color: var(--ext-verdict-run);
+  font-size: var(--ext-text-sm);
+  font-style: normal;
+}
+.ext-impact__use small {
+  display: block;
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
+}
+@container impact (min-width: 50rem) {
+  .ext-impact__sides {
+    grid-template: auto 1fr / repeat(2, minmax(0, 1fr));
+  }
+  .ext-impact__duel {
+    grid-column: 1 / -1;
+  }
 }

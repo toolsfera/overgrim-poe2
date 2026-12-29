@@ -20,6 +20,7 @@ import { upgradePt } from "../upgrade/upgrade-messages";
 
 /** Textos do addon em português (locale `pt` do EE2). */
 export const pt: ExtMessages = {
+  alert: "Alerta",
   map_session: mapSessionPt,
   loot_filter: lootFilterPt,
   loot_filter_tabs: lootFilterTabsPt,

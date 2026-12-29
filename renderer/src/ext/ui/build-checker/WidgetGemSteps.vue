@@ -67,12 +67,12 @@
               :gems="gems"
               :guide-gems="build.guideGems"
               :plan="build.plan"
-              :selected-key="selectedSkillKey"
               :focused-step-key="focusedStepKey"
               :pob-open="pobOpen"
               :pob-state="pobState"
               :notes-open="notesOpen"
-              @select-skill="onSelectSkill"
+              :expanded="expanded"
+              @expand="toggleExpanded"
               @focus-step="onFocusStep"
               @toggle-pob="onTogglePob"
               @toggle-notes="onToggleNotes"
@@ -85,6 +85,8 @@
               :findings="build.findings"
               :gems="gems"
               :guide-gems="build.guideGems"
+              :expanded="expanded"
+              @expand="toggleExpanded"
               @vue:updated="placeButtons"
             />
           </template>
@@ -256,7 +258,8 @@ export default defineComponent({
     );
     const gemArt = computed(() => widgetImage(GEM_STEPS_TYPE));
 
-    const selectedSkillKey = ref("");
+    /** Recolhida, só a troca de agora e as próximas; aberta, todas. */
+    const expanded = useToolStorage<boolean>("gem-overlay-expanded", false);
     const focusedStepKey = ref("");
     const pobOpen = ref(false);
     const notesOpen = ref(false);
@@ -274,6 +277,9 @@ export default defineComponent({
     function onActiveTarget(
       target: { skillId: string; skillRef: string } | null,
     ) {
+      // Outra habilidade em foco: o que o PoB respondeu da anterior não vale mais.
+      if (target?.skillId !== activeTarget.value?.skillId)
+        pobOpen.value = false;
       activeTarget.value = target;
     }
 
@@ -338,10 +344,8 @@ export default defineComponent({
       }
     });
 
-    function onSelectSkill(key: string) {
-      selectedSkillKey.value = key;
-      focusedStepKey.value = "";
-      pobOpen.value = false;
+    function toggleExpanded() {
+      expanded.value = !expanded.value;
       nextTick(placeButtons).catch(() => undefined);
     }
 
@@ -444,8 +448,10 @@ export default defineComponent({
         toggleMode();
       } else if (act.startsWith("copy:")) {
         copyGemName(act.slice(5));
-      } else if (act.startsWith("skill:")) {
-        onSelectSkill(act.slice(6));
+      } else if (act === "expand") {
+        toggleExpanded();
+      } else if (act.startsWith("alert:")) {
+        // Só mostra a dica.
       } else if (act.startsWith("focus:")) {
         onFocusStep(act.slice(6));
       } else if (act.startsWith("accept:")) {
@@ -490,7 +496,7 @@ export default defineComponent({
         props.config.anchor,
         wm.size.value,
         mode.value,
-        selectedSkillKey.value,
+        expanded.value,
         focusedStepKey.value,
         pobOpen.value,
         notesOpen.value,
@@ -508,7 +514,7 @@ export default defineComponent({
       },
     );
 
-    watch([mode, selectedSkillKey, pobOpen, notesOpen], () =>
+    watch([mode, expanded, pobOpen, notesOpen], () =>
       nextTick(placeButtons).catch(() => undefined),
     );
 
@@ -517,7 +523,14 @@ export default defineComponent({
       isSwapAct(act) && isSwapPending(JSON.parse(act) as SwapMark);
 
     function buttonTitle(button: GameButton) {
-      if (button.over) return "";
+      if (button.act.startsWith("alert:")) return button.act.slice(6);
+      // O botão por cima da linha esconde a dica dela: o motivo do alerta vai nele.
+      if (button.over)
+        return (
+          root.value?.querySelector<HTMLElement>(
+            `[data-hud-act="${CSS.escape(button.act)}"]`,
+          )?.dataset.alert ?? ""
+        );
       if (button.act === "corner")
         return t(off.value ? "hud.show_in_game" : "hud.hide_in_game");
       return t(
@@ -560,12 +573,12 @@ export default defineComponent({
       buttonStyle,
       toggleMode,
       toggleOff,
-      selectedSkillKey,
+      expanded,
       focusedStepKey,
       pobOpen,
       pobState,
       notesOpen,
-      onSelectSkill,
+      toggleExpanded,
       onFocusStep,
       onTogglePob,
       onToggleNotes,

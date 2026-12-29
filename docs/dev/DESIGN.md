@@ -6,26 +6,26 @@ Uma tela nova se monta com as peças abaixo. O que muda entre telas é o conteú
 
 Toda janela do painel usa `ExtWidgetLayout` na raiz, com a classe dela. Cada coisa tem um lugar:
 
-| Lugar | O que vai | Nunca |
-| --- | --- | --- |
-| `header` | `ExtBanner` com o nome, de quem são os dados e, em `actions`, os atalhos da janela | Aviso longo, segundo título |
-| `toolbar` | O que muda o conteúdo: peça, abas, filtros e busca, na mesma fileira quando couber | Texto de explicação |
-| corpo | A decisão primeiro, depois o conteúdo. Dicas e fontes no fim | Título que repete a aba |
-| `aside` | O que se consulta enquanto lê: defesas, ficha do escolhido. `aside="before"` sobe em janela estreita | Ação principal |
-| `footer` | Só controles, presos à vista | Dicas |
+| Lugar     | O que vai                                                                                            | Nunca                       |
+| --------- | ---------------------------------------------------------------------------------------------------- | --------------------------- |
+| `header`  | `ExtBanner` com o nome, de quem são os dados e, em `actions`, os atalhos da janela                   | Aviso longo, segundo título |
+| `toolbar` | O que muda o conteúdo: peça, abas, filtros e busca, na mesma fileira quando couber                   | Texto de explicação         |
+| corpo     | A decisão primeiro, depois o conteúdo. Dicas e fontes no fim                                         | Título que repete a aba     |
+| `aside`   | O que se consulta enquanto lê: defesas, ficha do escolhido. `aside="before"` sobe em janela estreita | Ação principal              |
+| `footer`  | Só controles, presos à vista                                                                         | Dicas                       |
 
 A lateral abre a partir de 64rem de largura da janela. Ferramentas usam `ToolPanel`, que já traz tudo isso.
 Caixa dentro de caixa: no máximo um fundo por nível, sem contorno. O contorno marca a escolhida ou um aviso.
 
 ## Peso dos botões
 
-| Peso | Uso | Quantos |
-| --- | --- | --- |
-| `cta` | O que se veio fazer na tela: buscar no mercado, salvar no jogo, iniciar a sessão | Um à vista por tela |
-| `primary` | A ação de uma seção: comprar a base da ficha, fixar na tela, copiar o nome | Um por seção |
-| sem `variant` | Secundário: abre, troca, volta. Neutro, sem a cor da skin | À vontade |
-| `ghost` | Atalho e utilidade: ícone de linha, atualizar, fechar, limpar | À vontade |
-| `danger` | Apaga algo de verdade | Só na confirmação |
+| Peso          | Uso                                                                              | Quantos             |
+| ------------- | -------------------------------------------------------------------------------- | ------------------- |
+| `cta`         | O que se veio fazer na tela: buscar no mercado, salvar no jogo, iniciar a sessão | Um à vista por tela |
+| `primary`     | A ação de uma seção: comprar a base da ficha, fixar na tela, copiar o nome       | Um por seção        |
+| sem `variant` | Secundário: abre, troca, volta. Neutro, sem a cor da skin                        | À vontade           |
+| `ghost`       | Atalho e utilidade: ícone de linha, atualizar, fechar, limpar                    | À vontade           |
+| `danger`      | Apaga algo de verdade                                                            | Só na confirmação   |
 
 A cor da skin (`--ext-bronze`) aparece no mouse, na escolhida e no `primary`. Se tudo tem contorno, nada chama.
 A peça "Botão principal" das skins desenha o `cta`.
@@ -37,6 +37,7 @@ botão principal, linhas das tabelas, cantos, peças do Verificador, cabeçalho,
 espaço, arte dos itens e títulos. A escolha vale para o app inteiro e aparece na hora.
 
 Para criar uma peça ou uma opção:
+
 1. uma linha em `PIECES`;
 2. o desenho em `renderer/src/ext/ui/theme/pieces.css`, pelo atributo `data-ext-<peça>`;
 3. o nome em `settings.pieces` (`pt.ts` e `en.ts`).
@@ -47,14 +48,14 @@ As cores saem dos tokens da skin (`--ext-gold`, `--ext-glow`...). Nenhuma opçã
 
 Cada nível é menor que o de cima. Os números ficam só em `theme/tokens.css`; tela nenhuma fixa os seus.
 
-| Nível | Altura | Lados | Letra | Tokens |
-| --- | --- | --- | --- | --- |
-| Título da tela | | | 1.25rem | `--ext-text-title` |
-| Título de seção ou caixa | | | 1.125rem | `--ext-text-box` |
-| 1. Aba de tela (`<ExtTabs nav>`) | 2.25rem | 0.875rem | 1rem | `--ext-nav*` |
-| 2. Opção (`ExtTabs`), etiqueta e botão `cta` | 2rem | 0.75rem | 0.875rem | `--ext-option*` |
-| 3. Botão, campo e lista suspensa | 1.75rem | 0.625rem | 0.875rem | `--ext-control*` |
-| 4. Pequeno (`sm`) e opções nas janelas soltas | 1.5rem | 0.5rem | 0.8125rem | `--ext-control-sm*` |
+| Nível                                         | Altura  | Lados    | Letra     | Tokens              |
+| --------------------------------------------- | ------- | -------- | --------- | ------------------- |
+| Título da tela                                |         |          | 1.25rem   | `--ext-text-title`  |
+| Título de seção ou caixa                      |         |          | 1.125rem  | `--ext-text-box`    |
+| 1. Aba de tela (`<ExtTabs nav>`)              | 2.25rem | 0.875rem | 1rem      | `--ext-nav*`        |
+| 2. Opção (`ExtTabs`), etiqueta e botão `cta`  | 2rem    | 0.75rem  | 0.875rem  | `--ext-option*`     |
+| 3. Botão, campo e lista suspensa              | 1.75rem | 0.625rem | 0.875rem  | `--ext-control*`    |
+| 4. Pequeno (`sm`) e opções nas janelas soltas | 1.5rem  | 0.5rem   | 0.8125rem | `--ext-control-sm*` |
 
 O `cta` tem a altura do nível 2, com 1rem dos lados e letra de 1rem. A letra das opções é igual
 à dos botões porque é a comum, que já parece maior que o versalete.
@@ -64,7 +65,15 @@ O `cta` tem a altura do nível 2, com 1rem dos lados e letra de 1rem. A letra da
 - **Ícone:** `<ExtIcon name="..." />`. Glifo novo entra em `ui/icons/glyphs.ts`, nos dois estilos. Os ícones de fonte das telas do EE2 são trocados por fora,
   em `ui/icons/ee2-icons.ts`.
 - **Botão:** `ExtButton`, com os pesos acima.
-- **Troca de gema:** `GemSwapLine` com os textos de `use-gem-line.ts`. A gema que entra vem primeiro e é o texto forte. Copiar é `GemCopyButton`.
+- **Lista e ficha:** `ExtPickSheet`, com `ExtPickRow` na lista. Escolhe-se de um lado e lê-se do outro, numa superfície só:
+  as partes se separam pelo tom, sem caixa solta. A última parte da ficha ocupa a altura que sobrar. A ficha começa pela arte e
+  pelo nome do que foi escolhido, e os títulos de dentro repetem esse nome ("Reforços de Enxame Voraz"). Sem largura, ela desce;
+  depois de escolher, chame `reveal()`.
+- **Uma coisa contra a outra:** `ExtDuel`. O que se tem à esquerda, o que se quer à direita, a seta no encontro.
+- **Item que dá para comprar ou fazer:** `ExtOffer`. Preço e carrinho ficam presos na ponta da linha, nunca soltos ao lado do nome.
+- **Cuidado numa linha:** `ExtAlertIcon`, um ícone amarelo com o motivo na dica. Nada de frase colorida no meio da lista.
+- **Troca de gema:** `GemSwapLine` com os textos de `use-gem-line.ts`, ou `GemStepRow` com copiar e "já troquei". A que sai aponta para a que
+  entra, e o nome forte é o da que se procura no jogo. Encaixe tracejado com "+" é lugar livre; com "×", lugar que fica vazio.
 - **Tabela:** `<table class="ext-table">` (`theme/table.css`). Número e preço levam `ext-table__num`,
   título de grupo `ext-table__group`, linha escolhida `data-on`. Preço sempre na última coluna.
 - **Trocar de tela dentro da janela:** `<ExtTabs nav>`, o mais forte.
@@ -126,13 +135,13 @@ O `cta` tem a altura do nível 2, com 1rem dos lados e letra de 1rem. A letra da
 
 O overlay cobre do 4K ao notebook. A escala vertical já sai de `renderer/src/ext/core/layout/screen-scale.ts` (`ROOMY_HEIGHT = 850`, `MIN_SCALE = 0.85`), que encolhe letras e controles abaixo de `850px` de altura. As faixas abaixo orientam a largura das colunas e o colapso de barras em CSS px (já considerando o DPI do Windows):
 
-| Faixa | Física | Windows (DPI) | CSS px útil | Regra de layout |
-| --- | --- | --- | --- | --- |
-| 4K | 3840×2160 | 150%–200% (ou 100%) | 2560×1440 / 1920×1080 (ou 3840×2160) | Folga ampla. Limitar `max-width` da coluna direita (~`440–480px`) e dos grupos do rodapé para nada esticar pela tela inteira. |
-| Quad HD | 2560×1440 | 100%–125% | 2560×1440 / 2048×1152 | Modo confortável completo: topo, painel principal, coluna direita e rodapé com respiro. |
-| Full HD | 1920×1080 | 100% | 1920×1080 | Referência principal de desenho e capturas. Comporta as 4 zonas (topo em 1 ou 2 linhas, painel à esquerda, coluna direita ~`420–440px`, barra inferior). |
-| 1680 | 1680×1080 / 1680×1050 | 100% | 1680×1080 / 1680×1050 | 240 px mais estreito que Full HD. Topo compacto em 1 linha (esconde rótulos secundários se faltar largura) e coluna direita em ~`380–400px` para preservar o painel principal (~`1240px`). |
-| Notebooks | 1920×1080 (@125% / @150%) e HD | 100%–150% | 1536×864, 1366×768, 1280×720 | `scaleFor(height)` reduz até `0.85` abaixo de `850px` de altura. Topo e rodapé sempre em 1 linha compacta (etapa da build vira chip único, sem 2ª faixa fixa). Em largura `<= 1400px`, coluna direita estreita (~`340–360px`) ou alternável sobre o painel quando uma tabela larga (Bases, Augments, Mercado) estiver aberta; grupos do rodapé em pílulas compactas (ícone + título, sem subtítulo). |
+| Faixa     | Física                         | Windows (DPI)       | CSS px útil                          | Regra de layout                                                                                                                                                                                                                                                                                                                                                                                      |
+| --------- | ------------------------------ | ------------------- | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 4K        | 3840×2160                      | 150%–200% (ou 100%) | 2560×1440 / 1920×1080 (ou 3840×2160) | Folga ampla. Limitar `max-width` da coluna direita (~`440–480px`) e dos grupos do rodapé para nada esticar pela tela inteira.                                                                                                                                                                                                                                                                        |
+| Quad HD   | 2560×1440                      | 100%–125%           | 2560×1440 / 2048×1152                | Modo confortável completo: topo, painel principal, coluna direita e rodapé com respiro.                                                                                                                                                                                                                                                                                                              |
+| Full HD   | 1920×1080                      | 100%                | 1920×1080                            | Referência principal de desenho e capturas. Comporta as 4 zonas (topo em 1 ou 2 linhas, painel à esquerda, coluna direita ~`420–440px`, barra inferior).                                                                                                                                                                                                                                             |
+| 1680      | 1680×1080 / 1680×1050          | 100%                | 1680×1080 / 1680×1050                | 240 px mais estreito que Full HD. Topo compacto em 1 linha (esconde rótulos secundários se faltar largura) e coluna direita em ~`380–400px` para preservar o painel principal (~`1240px`).                                                                                                                                                                                                           |
+| Notebooks | 1920×1080 (@125% / @150%) e HD | 100%–150%           | 1536×864, 1366×768, 1280×720         | `scaleFor(height)` reduz até `0.85` abaixo de `850px` de altura. Topo e rodapé sempre em 1 linha compacta (etapa da build vira chip único, sem 2ª faixa fixa). Em largura `<= 1400px`, coluna direita estreita (~`340–360px`) ou alternável sobre o painel quando uma tabela larga (Bases, Augments, Mercado) estiver aberta; grupos do rodapé em pílulas compactas (ícone + título, sem subtítulo). |
 
 Toda tela nova ou rearranjo de overlay deve ser revisado ao menos em `1920×1080`, `1680×1080` e um viewport de notebook (`1366×768` ou `1536×864`).
 

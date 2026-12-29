@@ -314,12 +314,19 @@ export function skillSupportHints(
       .find(({ skill }) => skill !== undefined && !skill.support);
     if (!found?.skill) continue;
     const { skill, gemId } = found;
+    const guide = guideGems
+      ? guideDiff(active, guideGems, character)
+      : undefined;
+    /** Se o guia pede, não se manda tirar: a troca seguinte seria pôr de volta, sem fim. */
+    const asked = (name: string) =>
+      guide?.inGuide === true && !guide.extra.includes(name);
     const used: string[] = [];
     const misfits: string[] = [];
     for (const gem of active.filter((g) => g.isSupport)) {
       const support = byName.get(gem.name);
       if (!support) continue;
-      (canSupport(support, skill) ? used : misfits).push(support.name);
+      const stays = canSupport(support, skill) || asked(gem.name);
+      (stays ? used : misfits).push(support.name);
     }
     out.push({
       skill,
@@ -329,7 +336,7 @@ export function skillSupportHints(
       used,
       misfits,
       fitting: supportsFor(skill, gems).length,
-      guide: guideGems ? guideDiff(active, guideGems, character) : undefined,
+      guide,
     });
   }
   return out;

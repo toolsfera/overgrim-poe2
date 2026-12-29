@@ -1,23 +1,23 @@
 <template>
-  <section class="ext-gear">
-    <p v-if="!hasGuide" class="ext-gear__muted">
-      {{ t("build_checker.gear.no_guide") }}
-    </p>
-    <div ref="cols" class="ext-gear__cols">
+  <ExtPickSheet ref="layout" class="ext-gear">
+    <template v-if="!hasGuide" #top>
+      <p class="ext-gear__muted">{{ t("build_checker.gear.no_guide") }}</p>
+    </template>
+    <template #list>
       <GearList
         :pieces="pieces"
         :urgent="urgent"
         :selected="current?.row.slot"
         @pick="pick"
       />
-      <GearDetail
-        v-if="current"
-        :key="current.row.slot"
-        :piece="current"
-        :has-guide="hasGuide"
-      />
-    </div>
-  </section>
+    </template>
+    <GearDetail
+      v-if="current"
+      :key="current.row.slot"
+      :piece="current"
+      :has-guide="hasGuide"
+    />
+  </ExtPickSheet>
 </template>
 
 <script lang="ts">
@@ -30,7 +30,7 @@ export default { name: "ExtGearView" };
 </script>
 
 <script setup lang="ts">
-import { computed, nextTick, useTemplateRef } from "vue";
+import { computed, useTemplateRef } from "vue";
 import {
   urgentSlots,
   type GearRow,
@@ -40,6 +40,7 @@ import {
   localBaseName,
   localUniqueName,
 } from "../../adapters/ee2-data/known-uniques";
+import { ExtPickSheet } from "../components";
 import { useExtI18n } from "../i18n";
 import GearList from "./GearList.vue";
 import GearDetail, { type GearPiece } from "./GearDetail.vue";
@@ -78,34 +79,18 @@ const current = computed(
     pieces.value[0],
 );
 
-const cols = useTemplateRef("cols");
-/** Com a ficha embaixo da lista, a escolha leva até ela; lado a lado, nada se mexe. */
-async function pick(slot: EquipmentSlot) {
+const layout = useTemplateRef("layout");
+function pick(slot: EquipmentSlot) {
   selected.value = slot;
-  await nextTick();
-  const [list, sheet] = cols.value?.children ?? [];
-  if (
-    sheet &&
-    sheet.getBoundingClientRect().top >= list.getBoundingClientRect().bottom
-  )
-    sheet.scrollIntoView({ block: "start" });
+  return layout.value?.reveal();
 }
 </script>
 
 <style scoped>
-.ext-gear {
-  container-type: inline-size;
-  overflow: hidden;
-  border-radius: 0 0 var(--ext-radius) var(--ext-radius);
-  background: var(--ext-report-surface);
-}
 .ext-gear__muted {
   margin: 0;
-  padding: var(--ext-space-2);
+  padding: var(--ext-pad-box);
   color: var(--ext-muted);
-  font-size: 0.8125rem;
-}
-.ext-gear__cols {
-  display: grid;
+  font-size: var(--ext-text-sm);
 }
 </style>

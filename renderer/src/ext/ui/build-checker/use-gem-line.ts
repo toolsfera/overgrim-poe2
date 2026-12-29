@@ -14,13 +14,20 @@ export interface GemGainText {
   hint: string;
 }
 
+interface GemFace {
+  name: string;
+  icon?: string;
+}
+
 /** Uma troca de gema numa linha: quem entra, no lugar de quem, e o que muda. */
 export interface GemLine {
   name: string;
   english?: string;
   icon?: string;
-  /** "No lugar de Excesso I", "Coloque". */
+  /** "No lugar de Excesso I", "Ponha no encaixe livre". */
   why: string;
+  /** Quem sai e quem entra. Sem um dos lados, o encaixe aparece vazio. */
+  pair?: { take?: GemFace; put?: GemFace };
   gain?: GemGainText;
   /** Sem ganho para mostrar, para que a gema serve. */
   role?: string;
@@ -92,19 +99,26 @@ export function useGemLine() {
     return flags;
   }
 
+  function whyOf(step: GemStepView): string {
+    if (!step.take) return t("build_checker.gems.put_free");
+    if (!step.put)
+      return t(
+        `build_checker.gems.take_out.${step.useless ? "useless" : "unused"}`,
+      );
+    return t(
+      `build_checker.gems.guide.${step.kind === "upgrade" ? "upgrade" : "swap"}`,
+      [step.take.name],
+    );
+  }
+
   function lineOf(step: GemStepView): GemLine {
     const gem = step.put ?? step.take!;
     return {
       name: gem.name,
       english: gem.english,
       icon: gem.icon,
-      why:
-        step.put && step.take
-          ? t(
-              `build_checker.gems.guide.${step.kind === "upgrade" ? "upgrade" : "swap"}`,
-              [step.take.name],
-            )
-          : step.action,
+      why: whyOf(step),
+      pair: { take: step.take, put: step.put },
       gain: gainOf(step.gain),
       ...roleOf(step.role, step.gain),
       flags: flagsOf(step),
@@ -112,8 +126,21 @@ export function useGemLine() {
     };
   }
 
+  /** Tudo que pede cuidado na linha, num texto só: vai na dica do ícone de alerta. */
+  const alertOf = ({ gain, flags }: Pick<GemLine, "gain" | "flags">) =>
+    [
+      gain?.way === "down"
+        ? [gain.text, t("build_checker.gems.gain.down_hint")].join("\n")
+        : "",
+      ...flags.map(({ label, hint }) =>
+        [label, hint].filter(Boolean).join("\n"),
+      ),
+    ]
+      .filter(Boolean)
+      .join("\n\n");
+
   const shortLevel = (tier?: number) =>
     tier ? t("build_checker.gems.short_level", [tier]) : "";
 
-  return { gainOf, roleOf, lineOf, shortLevel };
+  return { gainOf, roleOf, lineOf, alertOf, shortLevel };
 }

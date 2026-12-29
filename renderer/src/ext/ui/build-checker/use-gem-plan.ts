@@ -106,14 +106,7 @@ export function useGemPlan(source: Readonly<GemPlanSource>) {
         : undefined,
     };
   }
-  const REASONS: Record<GemStep["kind"], string> = {
-    add: "",
-    swap: "",
-    upgrade: "",
-    remove: "unused",
-  };
   function stepView(step: GemStep, skillRef?: string) {
-    const reason = step.useless ? "useless" : REASONS[step.kind];
     const putGem = step.put ? byName.value.get(step.put) : undefined;
     const takeGem = step.take ? byName.value.get(step.take) : undefined;
     return {
@@ -127,8 +120,6 @@ export function useGemPlan(source: Readonly<GemPlanSource>) {
         capacity.value,
         byName.value,
       ),
-      action: t(`build_checker.gems.action.${step.kind}`),
-      reason: reason && t(`build_checker.gems.reason.${reason}`),
       put: step.put ? gemView(step.put, true) : undefined,
       take: step.take ? gemView(step.take, true) : undefined,
       gain: undefined as SwapGain | undefined,
@@ -169,7 +160,7 @@ export function useGemPlan(source: Readonly<GemPlanSource>) {
           steps: steps.map((step) => stepView(step, hint.skill.name)),
           keep: hint.used
             .filter((name) => !leaving.has(name))
-            .map((name) => localGemName(name)),
+            .map((name) => gemView(name, true)),
         };
       },
     ),
@@ -199,7 +190,7 @@ export function useGemPlan(source: Readonly<GemPlanSource>) {
         { missing: skill.supports, misfits: [], extra: [] },
         familyOf,
       ).map((step) => stepView(step, gemToCut(skill.name))),
-      keep: [] as string[],
+      keep: [] as ReturnType<typeof gemView>[],
     })),
   );
 

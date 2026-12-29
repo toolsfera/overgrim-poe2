@@ -217,7 +217,7 @@
 
 @container (min-width: 52rem) {
   @scope ([data-ext-gear="lista"]) to (:scope .ext-sample) {
-    :scope .ext-gear .ext-gear__cols {
+    :scope .ext-gear .ext-pick-sheet__cols {
       grid-template-columns: 22.5rem minmax(0, 1fr);
     }
     :scope .ext-gear .ext-gear__list {
@@ -229,7 +229,7 @@
    coluna estreita preservando espaço amplo para o detalhe da peça. */
 @container (min-width: 560px) and (max-width: 1079px) {
   @scope ([data-ext-gear="grade"]) to (:scope .ext-sample) {
-    :scope .ext-gear .ext-gear__cols {
+    :scope .ext-gear .ext-pick-sheet__cols {
       grid-template-columns: clamp(14rem, 28cqi, 16rem) minmax(0, 1fr);
     }
     :scope .ext-gear .ext-gear__list {
@@ -294,7 +294,7 @@
 @container (min-width: 1080px) {
   /* Duas colunas ao lado: as dez peças e os detalhes da escolhida cabem juntos. */
   @scope ([data-ext-gear="grade"]) to (:scope .ext-sample) {
-    :scope .ext-gear .ext-gear__cols {
+    :scope .ext-gear .ext-pick-sheet__cols {
       grid-template-columns: 28.5rem minmax(0, 1fr);
     }
     :scope .ext-gear .ext-gear__list {

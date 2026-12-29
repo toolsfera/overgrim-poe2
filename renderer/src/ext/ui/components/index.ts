@@ -1,8 +1,10 @@
 /** Componentes do addon. Tela nova monta com estes; estilo deles em theme/controls.css. */
+export { default as ExtAlertIcon } from "./ExtAlertIcon.vue";
 export { default as ExtBadge } from "./ExtBadge.vue";
 export { default as ExtBanner } from "./ExtBanner.vue";
 export { default as ExtButton } from "./ExtButton.vue";
 export { default as ExtCheckbox } from "./ExtCheckbox.vue";
+export { default as ExtDuel } from "./ExtDuel.vue";
 export { default as ExtEmptyState } from "./ExtEmptyState.vue";
 export { default as ExtField } from "./ExtField.vue";
 export { default as ExtFold } from "./ExtFold.vue";
@@ -12,6 +14,9 @@ export { default as ExtIcon } from "./ExtIcon.vue";
 export { default as ExtInput } from "./ExtInput.vue";
 export { default as ExtLoader } from "./ExtLoader.vue";
 export { default as ExtNote } from "./ExtNote.vue";
+export { default as ExtOffer } from "./ExtOffer.vue";
+export { default as ExtPickRow } from "./ExtPickRow.vue";
+export { default as ExtPickSheet } from "./ExtPickSheet.vue";
 export { default as ExtSection } from "./ExtSection.vue";
 export { default as ExtSelect } from "./ExtSelect.vue";
 export { default as ExtSlot } from "./ExtSlot.vue";

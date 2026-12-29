@@ -19,6 +19,7 @@ import { upgradeEn } from "../upgrade/upgrade-messages";
 
 /** Textos do addon em inglês. É a referência: `pt.ts` precisa ter as mesmas chaves. */
 export const en = {
+  alert: "Alert",
   map_session: mapSessionEn,
   loot_filter: lootFilterEn,
   loot_filter_tabs: lootFilterTabsEn,

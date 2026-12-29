@@ -422,6 +422,16 @@ describe("gemas comparadas com o guia", () => {
     ]);
   });
 
+  it("não manda tirar o suporte que o guia pede, mesmo sem servir", () => {
+    const [own] = skillSupportHints(witch, GEMS);
+    expect(own.misfits).toEqual(["Rapid Attacks I"]);
+    const [guided] = skillSupportHints(witch, GEMS, [
+      planned("SkillGemFireball", ["SupportGemPierce", "SupportGemRapid"]),
+    ]);
+    expect(guided.misfits).toEqual([]);
+    expect(guided.used).toEqual(["Pierce I", "Rapid Attacks I"]);
+  });
+
   it("sem guia, não compara", () => {
     expect(skillSupportHints(witch, GEMS)[0].guide).toBeUndefined();
   });

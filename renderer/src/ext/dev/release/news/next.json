@@ -11,8 +11,8 @@
     },
     {
       "type": "changed",
-      "pt": "Trocas de gemas mostram primeiro a gema que entra, igual no Verificador, na lista fixa, no Modo Corte e no Ctrl+D.",
-      "en": "Gem swaps show the gem to put in first, the same way in the Build Checker, pinned list, Cut mode and Ctrl+D."
+      "pt": "Gemas sobre o jogo: a lista fixa mostra a troca de agora e as próximas, e o Modo Corte agrupa pela gema bruta que você tem.",
+      "en": "Gems over the game: the pinned list shows the current swap and the next ones, and Cut mode groups by uncut gem."
     },
     {
       "type": "fixed",
@@ -21,8 +21,8 @@
     },
     {
       "type": "changed",
-      "pt": "Verificador de build: sua peça frente a frente com a do guia, gemas em colunas, fontes dos mods e nova tentativa se o PoB travar.",
-      "en": "Build Checker: your piece facing the guide's, gems in columns, mod sources on hover, and a retry when the PoB engine stalls."
+      "pt": "Verificador de build: sua peça frente a frente com a do guia, e Gemas e O que ajuda com a habilidade escolhida sempre à vista.",
+      "en": "Build Checker: your piece facing the guide's, and Gems and What helps keep the chosen skill in view."
     },
     {
       "type": "added",
