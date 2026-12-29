@@ -20,6 +20,7 @@ import { upgradeEn } from "../upgrade/upgrade-messages";
 /** Textos do addon em inglês. É a referência: `pt.ts` precisa ter as mesmas chaves. */
 export const en = {
   alert: "Alert",
+  close_sheet: "Close",
   map_session: mapSessionEn,
   loot_filter: lootFilterEn,
   loot_filter_tabs: lootFilterTabsEn,
@@ -606,6 +607,9 @@ export const en = {
       reward: "What is there",
       town: "town",
       choose: "choose one:",
+      only_bonus: "Only areas with a permanent bonus.",
+      see_areas: "See all {0} areas",
+      level_n: "level {0}",
       sources:
         "Areas from RePoE, rewards from Path of Building and map places from PoE2DB, all with data from the game files.",
       here: "you are here",
@@ -613,6 +617,8 @@ export const en = {
       mark_taken: "Mark {0} as taken",
       overview: {
         name: "Overview",
+        you_are_in: "You are in",
+        nowhere: "Waiting for the game",
         no_area:
           "Enter the game to see where your character is and what was left behind.",
         area_level: "level {0} area",
@@ -1470,6 +1476,8 @@ export const en = {
     bosses: "Bosses",
     here: "in this area",
     you_are_here: "you are here",
+    in_short: "In short",
+    in_act: "{0} in this act",
     places: "Places",
     depth: {
       label: "How much to tell",
@@ -1483,6 +1491,7 @@ export const en = {
       tab_hint: "What happened in the first game, if you did not play it",
       hint: "The first game, for those who did not play it. Includes its ending.",
       essentials: "The least you need to follow PoE 2",
+      essentials_hint: "Start here",
       story: "The story, in order",
       people: "Who is who",
     },

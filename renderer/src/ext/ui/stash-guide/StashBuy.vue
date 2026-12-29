@@ -4,32 +4,36 @@
     :label="t('stash_guide.style')"
     :tabs="styles"
   />
-  <section v-if="advice" class="ext-stashg-next">
-    <div>
-      <span>{{ t("stash_guide.next") }}</span>
-      <template v-if="advice.waiting">
-        <p>{{ say(advice.waiting) }}</p>
-      </template>
-      <template v-else-if="advice.next">
-        <h3>
-          {{ name(advice.next.name) }}
-          <small>{{ t("stash_guide.points", [advice.next.points]) }}</small>
-        </h3>
-        <p>{{ say(advice.next.holds) }}</p>
-      </template>
-      <p v-else>{{ t("stash_guide.enough") }}</p>
-    </div>
-    <dl>
-      <template v-if="advice.then.length">
-        <dt>{{ t("stash_guide.then") }}</dt>
-        <dd>{{ names(advice.then) }}</dd>
-      </template>
-      <template v-if="advice.skip.length">
-        <dt>{{ t("stash_guide.skip") }}</dt>
-        <dd>{{ names(advice.skip) }}</dd>
-      </template>
-    </dl>
-  </section>
+  <ExtNow
+    v-if="advice"
+    :eyebrow="t('stash_guide.next')"
+    :title="
+      advice.next && !advice.waiting
+        ? name(advice.next.name)
+        : t('stash_guide.none_now')
+    "
+    :note="
+      advice.next && !advice.waiting
+        ? t('stash_guide.points', [advice.next.points])
+        : undefined
+    "
+  >
+    <p v-if="advice.waiting">{{ say(advice.waiting) }}</p>
+    <p v-else-if="advice.next">{{ say(advice.next.holds) }}</p>
+    <p v-else>{{ t("stash_guide.enough") }}</p>
+    <template v-if="advice.then.length || advice.skip.length" #side>
+      <dl class="ext-stashg-then">
+        <div v-if="advice.then.length">
+          <dt>{{ t("stash_guide.then") }}</dt>
+          <dd>{{ names(advice.then) }}</dd>
+        </div>
+        <div v-if="advice.skip.length">
+          <dt>{{ t("stash_guide.skip") }}</dt>
+          <dd>{{ names(advice.skip) }}</dd>
+        </div>
+      </dl>
+    </template>
+  </ExtNow>
 
   <p class="ext-stashg-hint">{{ t("stash_guide.mark") }}</p>
   <table class="ext-table ext-stashg-tabs">
@@ -50,7 +54,7 @@
         <tr
           v-for="tab in group.tabs"
           :key="tab.id"
-          :data-on="tab.id === advice?.next?.id && !advice.waiting"
+          :data-on="tab.id === advice?.next?.id"
         >
           <td>
             <ExtTick
@@ -88,7 +92,7 @@ import {
   type StashTab,
 } from "../../core/reference/stash";
 import type { LocalizedText } from "../../core/waystone/types";
-import { ExtNote, ExtTabs, ExtTick } from "../components";
+import { ExtNote, ExtNow, ExtTabs, ExtTick } from "../components";
 import { useNames } from "../endgame/use-endgame-data";
 import { useExtI18n } from "../i18n";
 import { stashGuide as state, toggleOwnedTab } from "./stash-guide-store";
@@ -133,40 +137,21 @@ const names = (tabs: readonly StashTab[]) =>
 </script>
 
 <style scoped>
-.ext-stashg-next {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  gap: var(--ext-space-3) var(--ext-space-4);
-  padding: var(--ext-pad-box);
-  border: 1px solid
-    color-mix(in srgb, var(--ext-verdict-run) 45%, var(--ext-line));
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
-}
-.ext-stashg-next > div {
-  flex: 1 1 20rem;
-}
-.ext-stashg-next :is(h3, p, dl, dd) {
+.ext-stashg-then {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ext-space-3) var(--ext-space-5);
   margin: 0;
-  line-height: 1.45;
 }
-.ext-stashg-next h3 {
-  color: var(--ext-gold);
-  font: normal var(--ext-text-hero) / 1.2 var(--ext-font-display);
+.ext-stashg-then > div {
+  max-width: 16rem;
 }
-.ext-stashg-next h3 small {
-  color: var(--ext-ink);
-  font: 1rem var(--ext-font-body);
-}
-.ext-stashg-next :is(span, dt) {
+.ext-stashg-then dt {
   color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
 }
-.ext-stashg-next dl {
-  display: grid;
-  flex: 1 1 14rem;
-  grid-template-columns: auto 1fr;
-  align-content: start;
-  gap: var(--ext-space-1) var(--ext-space-3);
+.ext-stashg-then dd {
+  margin: 0;
 }
 .ext-stashg-hint {
   margin: 0;

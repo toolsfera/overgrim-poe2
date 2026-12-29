@@ -63,10 +63,14 @@
   --ext-space-2: 0.5rem;
   --ext-space-3: 0.75rem;
   --ext-space-4: 1rem;
+  /* Acompanha a peça "Espaço": quem aperta a tela aperta tudo junto. */
+  --ext-space-5: calc(var(--ext-space-4) * 1.25);
   /* Respiro de cada tipo de caixa: conteúdo, linha clicável ou número, e etiqueta. */
   --ext-pad-box: var(--ext-space-3) var(--ext-space-4);
   --ext-pad-row: var(--ext-space-2) var(--ext-space-3);
   --ext-pad-chip: var(--ext-space-1) var(--ext-space-2);
+  /* Parte de uma ficha ou faixa: é o respiro que separa os assuntos dentro de uma superfície. */
+  --ext-pad-part: var(--ext-space-4) var(--ext-space-5);
   /* Título de seção ou caixa, e nome em destaque. */
   --ext-text-box: 1.125rem;
   --ext-text-hero: 1.375rem;
@@ -103,6 +107,8 @@
   /* Campo e encaixe: rebaixados, mais escuros que o painel. */
   --ext-field: color-mix(in srgb, var(--ext-bg) 82%, #000);
   --ext-well: color-mix(in srgb, var(--ext-bg) 55%, transparent);
+  /* Onde se lê: ficha, faixa e o "faça agora". */
+  --ext-surface: color-mix(in srgb, var(--ext-bg) 72%, var(--ext-panel));
   --ext-well-shadow:
     inset 0 1px 3px rgb(0 0 0 / 0.55), 0 1px 0 rgb(255 255 255 / 0.03);
   --ext-hover: color-mix(in srgb, var(--ext-gold) 9%, transparent);

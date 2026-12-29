@@ -21,6 +21,7 @@ import { upgradePt } from "../upgrade/upgrade-messages";
 /** Textos do addon em português (locale `pt` do EE2). */
 export const pt: ExtMessages = {
   alert: "Alerta",
+  close_sheet: "Fechar",
   map_session: mapSessionPt,
   loot_filter: lootFilterPt,
   loot_filter_tabs: lootFilterTabsPt,
@@ -609,6 +610,9 @@ export const pt: ExtMessages = {
       reward: "O que tem",
       town: "cidade",
       choose: "escolha uma:",
+      only_bonus: "Só as áreas com bônus permanente.",
+      see_areas: "Ver as {0} áreas",
+      level_n: "nível {0}",
       sources:
         "Áreas do RePoE, recompensas do Path of Building e lugares do mapa do PoE2DB, todos com dados dos arquivos do jogo.",
       here: "você está aqui",
@@ -616,6 +620,8 @@ export const pt: ExtMessages = {
       mark_taken: "Marcar {0} como pega",
       overview: {
         name: "Visão geral",
+        you_are_in: "Você está em",
+        nowhere: "Campanha parada",
         no_area:
           "Entre no jogo para ver onde o personagem está e o que ficou para trás.",
         area_level: "área de nível {0}",
@@ -1478,6 +1484,8 @@ export const pt: ExtMessages = {
     bosses: "Chefes",
     here: "nesta área",
     you_are_here: "você está aqui",
+    in_short: "Em resumo",
+    in_act: "{0} neste ato",
     places: "Lugares",
     depth: {
       label: "Quanto contar",
@@ -1492,6 +1500,7 @@ export const pt: ExtMessages = {
       tab_hint: "O que aconteceu no primeiro jogo, para quem não jogou",
       hint: "O primeiro jogo, para quem não jogou. Conta o final dele.",
       essentials: "O mínimo para entender o PoE 2",
+      essentials_hint: "Comece por aqui",
       story: "A história, na ordem",
       people: "Quem é quem",
     },

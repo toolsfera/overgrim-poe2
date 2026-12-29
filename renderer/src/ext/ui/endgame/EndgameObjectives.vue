@@ -1,64 +1,96 @@
 <template>
-  <section v-for="group in groups" :key="group.id" class="ext-objs">
-    <header>
-      <h3>{{ t(`endgame.groups.${group.id}`) }}</h3>
-      <span>{{ t("endgame.progress", [group.done, group.rows.length]) }}</span>
-    </header>
-    <p v-if="group.hint">{{ group.hint }}</p>
-    <ul>
-      <li
+  <ExtNow
+    v-if="next"
+    :image="endgameArt(next.art)"
+    :eyebrow="t('endgame.now')"
+    :title="name(next.name)"
+    :note="english(next.name)"
+  >
+    <p><RichText :text="next.do" /></p>
+    <template v-if="next.gives || next.items?.length" #side>
+      <div class="ext-objs__gives">
+        <small>{{ t("endgame.you_get") }}</small>
+        <ObjectiveGives :gives="next.gives" :items="next.items" />
+      </div>
+    </template>
+    <template #actions>
+      <ExtButton
+        v-if="next.boss"
+        icon="boss"
+        :label="t('endgame.see_boss')"
+        @click="emit('boss', next.boss)"
+      />
+      <ExtButton
+        v-if="next.mechanic && canOpenMechanic"
+        icon="book"
+        :label="t('endgame.see_mechanic')"
+        @click="emit('mechanic', next.mechanic)"
+      />
+      <ExtButton
+        variant="cta"
+        icon="check"
+        :label="t('endgame.mark')"
+        :title="t('endgame.done')"
+        @click="setEndgameDone(char, next.id, true)"
+      />
+    </template>
+  </ExtNow>
+
+  <ExtBand
+    v-for="group in groups"
+    :key="group.id"
+    :title="t(`endgame.groups.${group.id}`)"
+    :note="group.count"
+    :progress="group.progress"
+  >
+    <template v-if="group.hint" #note>
+      <small>{{ group.hint }}</small>
+    </template>
+    <ul class="ext-objs">
+      <ExtStepRow
         v-for="row in group.rows"
         :key="row.id"
-        :data-state="row.state"
-        :data-next="row.id === next || undefined"
+        :image="endgameArt(row.art)"
+        :title="name(row.name)"
+        :note="english(row.name)"
+        :done="row.state === 'done'"
       >
-        <img :src="endgameArt(row.art)" alt="" />
-        <div class="ext-objs__text">
-          <strong>{{ name(row.name) }}</strong>
-          <small>{{ english(row.name) }}</small>
-          <p><RichText :text="row.do" /></p>
-          <div
-            v-if="row.boss || (row.mechanic && canOpenMechanic)"
-            class="ext-objs__links"
+        <p>
+          <RichText :text="row.do" />
+          <button
+            v-if="row.boss"
+            type="button"
+            class="ext-objs__more"
+            @click="emit('boss', row.boss)"
           >
-            <button
-              v-if="row.boss"
-              type="button"
-              class="ext-objs__more"
-              @click="emit('boss', row.boss)"
-            >
-              {{ t("endgame.see_boss") }} <ExtIcon name="arrow-right" />
-            </button>
-            <button
-              v-if="row.mechanic && canOpenMechanic"
-              type="button"
-              class="ext-objs__more"
-              @click="emit('mechanic', row.mechanic)"
-            >
-              {{ t("endgame.see_mechanic") }} <ExtIcon name="arrow-right" />
-            </button>
-          </div>
-        </div>
-        <div class="ext-objs__side">
-          <span v-if="row.id === next" class="ext-objs__next">{{
-            t("endgame.next")
-          }}</span>
-          <span v-if="row.state === 'seen'" class="ext-objs__seen">{{
-            t("endgame.seen")
-          }}</span>
-          <span v-if="row.gives">{{ say(row.gives) }}</span>
-          <span v-for="item in row.items" :key="item" :title="item">
-            <img :src="itemIcon(item)" alt="" />{{ localItemName(item) }}
-          </span>
-        </div>
-        <ExtTick
-          :on="row.state === 'done'"
-          :label="t(row.state === 'done' ? 'endgame.undo' : 'endgame.done')"
-          @click="setEndgameDone(char, row.id, row.state !== 'done')"
-        />
-      </li>
+            {{ t("endgame.see_boss") }} <ExtIcon name="arrow-right" />
+          </button>
+          <button
+            v-if="row.mechanic && canOpenMechanic"
+            type="button"
+            class="ext-objs__more"
+            @click="emit('mechanic', row.mechanic)"
+          >
+            {{ t("endgame.see_mechanic") }} <ExtIcon name="arrow-right" />
+          </button>
+        </p>
+        <template
+          v-if="row.gives || row.items?.length || row.state === 'seen'"
+          #side
+        >
+          <small v-if="row.state === 'seen'">{{ t("endgame.seen") }}</small>
+          <ObjectiveGives :gives="row.gives" :items="row.items" />
+        </template>
+        <template #end>
+          <ExtTick
+            :on="row.state === 'done'"
+            :label="t(row.state === 'done' ? 'endgame.undo' : 'endgame.done')"
+            @click="setEndgameDone(char, row.id, row.state !== 'done')"
+          />
+        </template>
+      </ExtStepRow>
     </ul>
-  </section>
+  </ExtBand>
 </template>
 
 <script lang="ts">
@@ -67,19 +99,26 @@ export default { name: "ExtEndgameObjectives" };
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { itemIcon, localItemName } from "../../adapters/ee2-data/crafting-text";
 import {
   OBJECTIVE_GROUPS,
   type EndgameObjective,
 } from "../../core/endgame/endgame";
 import { objectiveState, type EndgameMarks } from "../../core/endgame/progress";
-import { ExtIcon, ExtTick } from "../components";
+import {
+  ExtBand,
+  ExtButton,
+  ExtIcon,
+  ExtNow,
+  ExtStepRow,
+  ExtTick,
+} from "../components";
 import { useExtI18n } from "../i18n";
 import { setEndgameDone } from "./endgame-store";
+import ObjectiveGives from "./ObjectiveGives.vue";
 import RichText from "./RichText.vue";
 import { endgameArt, useNames } from "./use-endgame-data";
 
-/** O que fazer no Atlas, na ordem em que abre. Só o próximo passo tem cor; o que foi feito recua. */
+/** O que fazer no Atlas, na ordem em que abre: o próximo passo no alto e as etapas embaixo. */
 const props = defineProps<{
   objectives: readonly EndgameObjective[];
   marks: EndgameMarks;
@@ -88,7 +127,7 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ (e: "boss" | "mechanic", id: string): void }>();
 const { t } = useExtI18n();
-const { say, name, english } = useNames();
+const { name, english } = useNames();
 
 const rows = computed(() =>
   props.objectives.map((o) => ({
@@ -96,16 +135,18 @@ const rows = computed(() =>
     state: objectiveState(o, props.marks),
   })),
 );
-const next = computed(
-  () => rows.value.find((r) => r.group === "path" && r.state !== "done")?.id,
+const next = computed(() =>
+  rows.value.find((r) => r.group === "path" && r.state !== "done"),
 );
 const groups = computed(() =>
   OBJECTIVE_GROUPS.map((id) => {
     const list = rows.value.filter((r) => r.group === id);
+    const done = list.filter((r) => r.state === "done").length;
     return {
       id,
-      rows: list,
-      done: list.filter((r) => r.state === "done").length,
+      rows: list.filter((r) => r.id !== next.value?.id),
+      progress: done / list.length,
+      count: t("endgame.progress", [done, list.length]),
       hint:
         id === "permanent"
           ? t("endgame.permanent_hint")
@@ -120,123 +161,25 @@ const groups = computed(() =>
 <style scoped>
 .ext-objs {
   display: grid;
-  gap: var(--ext-space-2);
-}
-.ext-objs + .ext-objs {
-  margin-top: var(--ext-space-3);
-}
-.ext-objs :is(h3, p, ul) {
+  gap: var(--ext-space-3);
   margin: 0;
   padding: 0;
-}
-.ext-objs > header {
-  display: flex;
-  align-items: baseline;
-  gap: var(--ext-space-3);
-  color: var(--ext-muted);
-}
-.ext-objs h3 {
-  color: var(--ext-gold);
-  font: normal var(--ext-text-box) var(--ext-font-display);
-}
-.ext-objs > p {
-  color: var(--ext-muted);
-}
-.ext-objs ul {
-  display: grid;
-  grid-template-columns: repeat(
-    auto-fill,
-    minmax(min(100%, max(34rem, 45%)), 1fr)
-  );
-  gap: var(--ext-space-2) var(--ext-space-3);
   list-style: none;
 }
-.ext-objs li {
-  display: flex;
-  align-items: center;
-  gap: var(--ext-space-3);
-  padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
-}
-.ext-objs li[data-next] {
-  border-color: var(--ext-verdict-caution);
-  background: color-mix(
-    in srgb,
-    var(--ext-verdict-caution) 10%,
-    var(--ext-well)
-  );
-}
-.ext-objs li[data-state="done"]:not(:hover, :focus-within) {
-  opacity: var(--ext-dim);
-}
-.ext-objs li > img {
-  flex: none;
-  width: 3.25rem;
-  height: 3.25rem;
-  object-fit: contain;
-}
-.ext-objs__text {
-  flex: 1;
-  min-width: 0;
-}
-.ext-objs__text strong {
-  font-size: 1.0625rem;
-  font-weight: 600;
-}
-.ext-objs__text small {
-  margin-inline-start: var(--ext-space-2);
+.ext-objs small {
   color: var(--ext-muted);
-  font-size: 0.8125rem;
+  font-size: var(--ext-text-sm);
 }
-.ext-objs__text p {
-  margin-top: var(--ext-space-1);
-  line-height: 1.45;
-}
-.ext-objs__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--ext-space-1) var(--ext-space-3);
-  margin-top: var(--ext-space-1);
+.ext-objs__gives {
+  display: grid;
+  gap: var(--ext-space-1);
 }
 .ext-objs__more {
-  color: var(--ext-muted);
-  font-size: 0.875rem;
+  margin-inline-start: var(--ext-space-1);
+  color: var(--ext-ink);
+  white-space: nowrap;
 }
 .ext-objs__more:hover {
   color: var(--ext-gold);
-}
-.ext-objs__side {
-  display: grid;
-  flex: 0 0 11.5rem;
-  gap: var(--ext-space-1);
-  font-size: 0.875rem;
-}
-.ext-objs__side > span:has(img) {
-  display: flex;
-  align-items: center;
-  gap: var(--ext-space-2);
-}
-.ext-objs__side img {
-  width: 1.75rem;
-  height: 1.75rem;
-  object-fit: contain;
-}
-.ext-objs__next {
-  color: var(--ext-verdict-caution);
-  font-family: var(--ext-font-display);
-  font-size: 1rem;
-}
-.ext-objs__seen {
-  color: var(--ext-muted);
-}
-@container (max-width: 34rem) {
-  .ext-objs li {
-    flex-wrap: wrap;
-  }
-  .ext-objs__side {
-    flex-basis: calc(100% - 3rem);
-  }
 }
 </style>

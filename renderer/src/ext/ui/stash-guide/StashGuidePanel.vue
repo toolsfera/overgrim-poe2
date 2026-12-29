@@ -23,15 +23,7 @@
     <template v-else-if="data">
       <StashBuy v-if="state.tab === 'buy'" :data="data" />
       <StashLayouts v-else-if="state.tab === 'layouts'" :data="data" />
-      <section v-else class="ext-stashg-affinity">
-        <p>{{ t("stash_guide.affinity_intro") }}</p>
-        <StepList :steps="data.affinity" />
-        <ul>
-          <li v-for="note in data.affinityNotes" :key="note.en">
-            <ExtIcon name="info" /><RichText :text="note" />
-          </li>
-        </ul>
-      </section>
+      <StashAffinity v-else :data="data" />
       <ExtNote
         v-if="state.tab !== 'affinity'"
         :text="t('stash_guide.reviewed', [reviewedAt])"
@@ -44,14 +36,13 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { loadStash } from "../../adapters/ext-data/load-crafting-data";
-import { ExtButton, ExtIcon, ExtNote, ExtTabs } from "../components";
+import { ExtButton, ExtNote, ExtTabs } from "../components";
 import { useOpenWidget } from "../composables/use-open-widget";
-import RichText from "../endgame/RichText.vue";
-import StepList from "../endgame/StepList.vue";
 import { useLoaded } from "../endgame/use-endgame-data";
 import { useExtI18n } from "../i18n";
 import ToolPanel from "../tools/ToolPanel.vue";
 import { STASH_GUIDE_TABS, stashGuide as state } from "./stash-guide-store";
+import StashAffinity from "./StashAffinity.vue";
 import StashBuy from "./StashBuy.vue";
 import StashLayouts from "./StashLayouts.vue";
 
@@ -72,31 +63,3 @@ const reviewedAt = computed(() =>
     : "",
 );
 </script>
-
-<style scoped>
-.ext-stashg-affinity {
-  display: grid;
-  gap: var(--ext-space-4);
-  max-width: 66ch;
-}
-.ext-stashg-affinity :is(p, ul) {
-  margin: 0;
-  padding: 0;
-  line-height: 1.5;
-  list-style: none;
-}
-.ext-stashg-affinity ul {
-  display: grid;
-  gap: var(--ext-space-2);
-}
-.ext-stashg-affinity li {
-  display: grid;
-  grid-template-columns: 1.5rem 1fr;
-  gap: var(--ext-space-3);
-}
-.ext-stashg-affinity li > .ext-icon {
-  justify-self: center;
-  margin-top: 0.25em;
-  color: var(--ext-muted);
-}
-</style>

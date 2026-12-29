@@ -12,6 +12,7 @@ export const stashGuideEn = {
   skip: "Skip",
   enough:
     "You have the ones that matter for this. Buy another only when a tab fills up.",
+  none_now: "None, for now",
   points: "{0} points",
   mark: "Tick the tabs you already own and the advice skips them.",
   have: "Own",
@@ -31,6 +32,18 @@ export const stashGuideEn = {
   zero: "free",
   affinity_intro:
     "Affinity tells the game which tab each kind of item belongs to. Set it once and one click puts everything away.",
+  affinity_once: "Do it once",
+  affinity_title: "One click puts everything away",
+  affinity_how: "How to set it up",
+  affinity_how_note: "Takes about a minute per tab.",
+  affinity_start: "Where to start",
+  affinity_start_note: "The four free tabs already cover it.",
+  affinity_know: "Worth knowing",
+  no_affinity: "no affinity",
+  see_layouts: "See ready-made layouts",
+  see_affinity: "How to turn on affinity",
+  tab_affinity: "Affinity: {0}",
+  daily: "Using it day to day",
   reviewed: "Shop prices checked on {0}.",
 };
 
@@ -48,6 +61,7 @@ export const stashGuidePt: typeof stashGuideEn = {
   skip: "Pule",
   enough:
     "Você já tem as que fazem diferença aqui. Compre outra só quando uma aba encher.",
+  none_now: "Nenhuma, por enquanto",
   points: "{0} pontos",
   mark: "Marque as abas que você já tem, e a sugestão pula essas.",
   have: "Tenho",
@@ -68,5 +82,33 @@ export const stashGuidePt: typeof stashGuideEn = {
   zero: "grátis",
   affinity_intro:
     "A afinidade diz ao jogo em que aba cada tipo de item mora. Configure uma vez e um clique guarda tudo no lugar.",
+  affinity_once: "Faça uma vez só",
+  affinity_title: "Um clique guarda tudo no lugar",
+  affinity_how: "Como configurar",
+  affinity_how_note: "Leva cerca de um minuto por aba.",
+  affinity_start: "Por onde começar",
+  affinity_start_note: "As quatro abas grátis já resolvem.",
+  affinity_know: "Vale saber",
+  no_affinity: "sem afinidade",
+  see_layouts: "Ver baús prontos",
+  see_affinity: "Como ligar a afinidade",
+  tab_affinity: "Afinidade: {0}",
+  daily: "Como usar no dia a dia",
   reviewed: "Preços da loja conferidos em {0}.",
 };
+
+/* Como usar qualquer um dos baús prontos depois de montado. */
+export const STASH_DAILY = [
+  {
+    en: "Back from an area, *Ctrl + click* everything: items with an affinity go to the right tab.",
+    pt: "Na volta de cada área, use *Ctrl + clique* em tudo: o que tem afinidade vai para a aba certa.",
+  },
+  {
+    en: "The rest lands in the open tab. Leave the last one open.",
+    pt: "O resto cai na aba aberta. Deixe a última aberta.",
+  },
+  {
+    en: "Full? Decide: use, sell or disenchant.",
+    pt: "Encheu? Decida: usar, vender ou desencantar.",
+  },
+];

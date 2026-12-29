@@ -31,7 +31,13 @@
       {{ t("reference.load_error", [error]) }}
     </p>
     <template v-else-if="data">
-      <CampaignOverview :data="data" :acts="allActs" @find="query = $event" />
+      <CampaignOverview
+        :data="data"
+        :acts="allActs"
+        :act="selectedAct"
+        @find="query = $event"
+        @act="goToAct"
+      />
       <ExtEmptyState
         v-if="!acts.length"
         scene="search"
@@ -47,120 +53,15 @@
           @click="query = ''"
         />
       </ExtEmptyState>
-      <section
+      <CampaignAct
         v-for="act in acts"
         :key="act.act"
-        class="ext-camp__act"
         :data-act="act.act"
-      >
-        <header class="ext-camp__act-head">
-          <h3 class="ext-camp__act-title">
-            {{ t("reference.campaign.act", [act.act]) }}
-            <span class="ext-camp__muted-inline">{{
-              t("reference.campaign.levels", act.levels)
-            }}</span>
-            <span class="ext-camp__muted-inline">{{
-              t("reference.campaign.progress", [act.done, act.total])
-            }}</span>
-          </h3>
-          <SightUpdatePanel :act="act.act" :areas="act.updateAreas" />
-        </header>
-        <table class="ext-table ext-table--top ext-camp__table">
-          <colgroup>
-            <col class="ext-camp__col-area" />
-            <col class="ext-camp__col-level" />
-            <col class="ext-camp__col-wp" />
-            <col />
-          </colgroup>
-          <thead>
-            <tr>
-              <th>{{ t("reference.campaign.area") }}</th>
-              <th class="ext-table__num">
-                {{ t("reference.campaign.level") }}
-              </th>
-              <th>{{ t("reference.campaign.waypoint") }}</th>
-              <th>{{ t("reference.campaign.reward") }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr
-              v-for="row in act.areas"
-              :key="row.area.id"
-              :data-on="row.area.id === hereId"
-              :class="{
-                'ext-camp__town': row.area.town,
-              }"
-            >
-              <th scope="row">
-                {{ row.name }}
-                <span v-if="row.area.town" class="ext-camp__tag">{{
-                  t("reference.campaign.town")
-                }}</span>
-                <span
-                  v-if="row.area.id === hereId"
-                  class="ext-camp__here-tag"
-                  >{{ t("reference.campaign.here") }}</span
-                >
-              </th>
-              <td class="ext-table__num">{{ row.area.level }}</td>
-              <td>
-                <span
-                  v-if="row.area.waypoint"
-                  class="ext-camp__yes"
-                  :aria-label="t('reference.campaign.has_waypoint')"
-                  >✓</span
-                >
-              </td>
-              <td>
-                <div class="ext-camp__sights">
-                  <div
-                    v-for="place in row.places"
-                    :key="place.chip.key"
-                    class="ext-camp__place"
-                    :class="{ 'ext-camp__place--wide': place.reward }"
-                  >
-                    <SightChipButton
-                      :chip="place.chip"
-                      :label="place.chip.name"
-                      editable
-                    />
-                    <template v-if="place.reward">
-                      <span
-                        v-for="(line, i) in place.reward.stats"
-                        :key="`s${i}`"
-                        class="ext-camp__stat"
-                        >{{ line.text
-                        }}<span v-if="!line.translated" class="ext-camp__en">{{
-                          t("crafting.mods.untranslated")
-                        }}</span></span
-                      >
-                      <template v-if="place.reward.options.length">
-                        <span class="ext-camp__muted-inline">{{
-                          t("reference.campaign.choose")
-                        }}</span>
-                        <span
-                          v-for="(option, i) in place.reward.options"
-                          :key="`o${i}`"
-                          class="ext-camp__option"
-                          >{{ option.text
-                          }}<span
-                            v-if="!option.translated"
-                            class="ext-camp__en"
-                            >{{ t("crafting.mods.untranslated") }}</span
-                          ></span
-                        >
-                      </template>
-                    </template>
-                  </div>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-      <p class="ext-camp__muted ext-camp__foot">
-        {{ t("reference.campaign.sources") }}
-      </p>
+        :act="act"
+        :here="hereId"
+        :brief="brief"
+      />
+      <ExtNote :text="t('reference.campaign.sources')" />
     </template>
     <ExtLoader v-else :label="t('reference.loading')" />
 
@@ -177,7 +78,6 @@ import {
   findArea,
   type CampaignArea,
   type CampaignData,
-  type QuestReward,
 } from "../../core/reference/areas";
 import { sightRows } from "../../core/reference/area-sights";
 import {
@@ -186,13 +86,12 @@ import {
   searchTerms,
 } from "../../core/crafting/guide-search";
 import { loadCampaign } from "../../adapters/ext-data/load-crafting-data";
-import { tierModText } from "../../adapters/ee2-data/crafting-text";
 import { gameName } from "../game-names";
 import { useExtI18n } from "../i18n";
 import { sightChip } from "../area/sight-chips";
 import CampaignOverview from "./CampaignOverview.vue";
-import SightChipButton from "../area/SightChipButton.vue";
-import SightUpdatePanel from "../area/SightUpdatePanel.vue";
+import CampaignAct from "./CampaignAct.vue";
+import { rewardView, type AreaRow } from "./campaign-areas";
 import { areaSights, loadSights } from "../area/sights-store";
 import GuideSearch from "../crafting/GuideSearch.vue";
 import ContextualAi from "../ai/ContextualAi.vue";
@@ -205,43 +104,28 @@ import {
   ExtButton,
   ExtEmptyState,
   ExtLoader,
+  ExtNote,
   ExtSwitch,
   ExtTabs,
   ExtWidgetLayout,
 } from "../components";
-
-/** Várias linhas de uma recompensa numa frase só, no idioma do jogo. */
-function joinLines(lines: string[]) {
-  const views = lines.map(tierModText);
-  return {
-    text: views.map((v) => v.text).join(", "),
-    translated: views.every((v) => v.translated),
-  };
-}
-
-function rewardView(r: QuestReward) {
-  return {
-    stats: r.stats.map(tierModText),
-    options: r.options.map(joinLines),
-  };
-}
 
 /** Guia da campanha: áreas por ato com nível, teleporte e recompensas permanentes. */
 export default defineComponent({
   name: "ExtCampaignPanel",
   components: {
     ExtWidgetLayout,
+    CampaignAct,
     CampaignOverview,
     ContextualAi,
     ExtBanner,
     ExtButton,
     ExtEmptyState,
     ExtLoader,
+    ExtNote,
     ExtSwitch,
     ExtTabs,
     GuideSearch,
-    SightChipButton,
-    SightUpdatePanel,
   },
   setup() {
     const { t, locale } = useExtI18n();
@@ -266,7 +150,7 @@ export default defineComponent({
         : undefined,
     );
     /** Uma área (ou batalha da liga) com tudo o que há nela. */
-    function areaView(area: CampaignArea) {
+    function areaView(area: CampaignArea): AreaRow {
       const known = areaSights.value.get(area.id);
       const name = known ? gameName(known.name) : area.name;
       const places = sightRows(
@@ -387,6 +271,14 @@ export default defineComponent({
         }))
         .filter((act) => act.areas.length);
     });
+    /** Com tudo na tela e nada filtrado, cada ato abre só com os bônus permanentes. */
+    const brief = computed(
+      () =>
+        selectedAct.value === 0 &&
+        !terms.value.length &&
+        !state.onlyRewards &&
+        !state.onlyMissing,
+    );
     function goToAct(act: number) {
       query.value = "";
       selectedAct.value = act;
@@ -455,6 +347,7 @@ export default defineComponent({
       state,
       query,
       acts,
+      brief,
       selectedAct,
       actTabs,
       root,
@@ -474,17 +367,6 @@ export default defineComponent({
   background: var(--ext-panel-surface);
   font-size: 0.875rem;
 }
-.ext-camp__muted {
-  margin: var(--ext-space-1) 0;
-  color: var(--ext-muted);
-  font-size: 0.8125rem;
-}
-.ext-camp__muted-inline {
-  margin-left: var(--ext-space-2);
-  color: var(--ext-muted);
-  font-family: var(--ext-font-body);
-  font-size: 0.8125rem;
-}
 .ext-camp__error {
   color: var(--ext-verdict-skip);
 }
@@ -497,83 +379,5 @@ export default defineComponent({
 .ext-camp__filters > :first-child {
   flex: 1 1 16rem;
   max-width: 28rem;
-}
-.ext-camp__act {
-  margin-top: var(--ext-space-3);
-}
-/* O título e o botão dividem a linha; a resposta da IA, quando vem, desce inteira. */
-.ext-camp__act-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0 var(--ext-space-3);
-}
-.ext-camp__act-title {
-  margin: 0;
-  color: var(--ext-gold);
-  font: normal var(--ext-text-box) var(--ext-font-display);
-}
-.ext-camp__table {
-  table-layout: fixed;
-}
-.ext-camp__col-area {
-  width: 18rem;
-}
-.ext-camp__col-level {
-  width: 4.5rem;
-}
-.ext-camp__col-wp {
-  width: 7rem;
-}
-.ext-camp__town th {
-  color: var(--ext-gold);
-}
-.ext-camp__tag {
-  margin-left: var(--ext-space-1);
-  color: var(--ext-muted);
-  font-size: 0.75rem;
-}
-.ext-camp__yes {
-  color: var(--ext-verdict-run);
-}
-.ext-camp__here-tag {
-  margin-left: var(--ext-space-2);
-  color: var(--ext-gold);
-  font-size: 0.75rem;
-}
-.ext-camp__sights {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--ext-space-1) var(--ext-space-3);
-}
-.ext-camp__place {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-}
-.ext-camp__place--wide {
-  flex-basis: 100%;
-}
-.ext-camp__stat {
-  margin-left: var(--ext-space-2);
-  color: color-mix(in srgb, var(--ext-gold) 72%, var(--ext-ink));
-}
-.ext-camp__stat + .ext-camp__stat::before {
-  content: ", ";
-  color: var(--ext-muted);
-}
-.ext-camp__option {
-  flex-basis: 100%;
-  padding-left: var(--ext-space-3);
-  color: color-mix(in srgb, var(--ext-gold) 72%, var(--ext-ink));
-}
-.ext-camp__en {
-  margin-left: var(--ext-space-1);
-  color: var(--ext-muted);
-  font-size: 0.75rem;
-}
-.ext-camp__foot {
-  margin-top: var(--ext-space-3);
 }
 </style>

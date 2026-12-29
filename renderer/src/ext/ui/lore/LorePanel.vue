@@ -49,114 +49,117 @@
         />
       </ExtEmptyState>
       <template v-else>
-        <p v-if="act.act === 1" class="ext-lore__intro">
-          {{ text(lore.intro) }}
-        </p>
-        <h3 class="ext-lore__act-title">{{ text(act.title) }}</h3>
-        <LoreText :text="text(act.summary)" />
-        <LoreText v-if="full && act.details" :text="text(act.details)" />
+        <ExtNow
+          :eyebrow="t(hereNow ? 'lore.you_are_here' : 'lore.in_short')"
+          :title="text(act.title)"
+        >
+          <p v-if="act.act === 1" class="ext-lore__intro">
+            {{ text(lore.intro) }}
+          </p>
+          <LoreText :text="text(act.summary)" />
+          <LoreText v-if="full && act.details" :text="text(act.details)" />
+          <template v-if="hereNow" #side>
+            <div class="ext-lore__here">
+              <LorePortrait
+                :id="hereNow.id"
+                class="ext-lore__portrait"
+                :name="hereNow.shown"
+                :act="hereNow.act"
+                :image="hereNow.image"
+              />
+              <div>
+                <small>{{ t("lore.here") }}</small>
+                <strong>{{ hereNow.shown }}</strong>
+                <span>{{ text(hereNow.role) }}</span>
+              </div>
+            </div>
+          </template>
+        </ExtNow>
 
-        <div class="ext-lore__groups">
-          <section v-for="group in act.groups" :key="group.kind">
-            <h4 class="ext-lore__group">
-              {{
-                group.kind === "boss" ? t("lore.bosses") : t("lore.characters")
-              }}
-            </h4>
-            <ul
-              class="ext-lore__cards"
-              :class="{ 'ext-lore__cards--full': full }"
+        <ExtBand
+          v-for="group in act.groups"
+          :key="group.kind"
+          :title="
+            group.kind === 'boss' ? t('lore.bosses') : t('lore.characters')
+          "
+          :note="t('lore.in_act', [group.list.length])"
+        >
+          <ul class="ext-lore__cards" :data-full="full || undefined">
+            <li
+              v-for="c in group.list"
+              :key="c.id"
+              :ref="(el) => setCardRef(c.id, el)"
+              class="ext-lore__card"
             >
-              <li
-                v-for="c in group.list"
-                :key="c.id"
-                :ref="(el) => setCardRef(c.id, el)"
-                class="ext-lore__card"
-                :class="{ 'ext-lore__card--here': c.here }"
-              >
-                <LorePortrait
-                  :id="c.id"
-                  class="ext-lore__portrait"
-                  :name="c.shown"
-                  :act="c.act"
-                  :image="c.image"
-                />
-                <div class="ext-lore__body">
-                  <div class="ext-lore__name-row">
-                    <span class="ext-lore__name">{{ c.shown }}</span>
-                    <ExtBadge
-                      v-if="c.here"
-                      tone="gold"
-                      icon="pin"
-                      :label="t('lore.here')"
-                    />
-                    <ExtBadge
-                      v-if="c.status === 'draft'"
-                      tone="warn"
-                      :label="t('lore.draft')"
-                      :hint="t('lore.draft_note')"
-                    />
-                    <a
-                      class="ext-lore__wiki"
-                      :href="c.wiki"
-                      target="_blank"
-                      rel="noopener"
-                      :title="t('lore.wiki')"
-                      :aria-label="t('lore.wiki_of', [c.shown])"
-                      ><ExtIcon name="external"
-                    /></a>
-                  </div>
-                  <span v-if="c.english" class="ext-lore__english">{{
-                    c.english
-                  }}</span>
-                  <span class="ext-lore__role">{{ text(c.role) }}</span>
-                  <LoreText :text="text(c.summary)" />
-                  <LoreText v-if="full && c.details" :text="text(c.details)" />
-                  <span
-                    v-if="c.areaName && !c.here"
-                    class="ext-line ext-lore__area"
-                  >
-                    <ExtIcon name="pin" />
-                    {{ c.areaName }}
-                  </span>
-                </div>
-              </li>
-            </ul>
-          </section>
-
-          <section v-if="act.places.length">
-            <h4 class="ext-lore__group">{{ t("lore.places") }}</h4>
-            <ul
-              class="ext-lore__cards ext-lore__cards--places"
-              :class="{ 'ext-lore__cards--full': full }"
-            >
-              <li
-                v-for="place in act.places"
-                :key="place.area"
-                class="ext-lore__card ext-lore__place"
-                :class="{ 'ext-lore__card--here': place.here }"
-              >
+              <LorePortrait
+                :id="c.id"
+                class="ext-lore__portrait"
+                :name="c.shown"
+                :act="c.act"
+                :image="c.image"
+              />
+              <div class="ext-lore__body">
                 <div class="ext-lore__name-row">
-                  <span class="ext-lore__name">{{ place.name }}</span>
-                  <span v-if="place.english" class="ext-lore__english">{{
-                    place.english
-                  }}</span>
+                  <span class="ext-lore__name">{{ c.shown }}</span>
                   <ExtBadge
-                    v-if="place.here"
+                    v-if="c.here"
                     tone="gold"
                     icon="pin"
-                    :label="t('lore.you_are_here')"
+                    :label="t('lore.here')"
                   />
+                  <ExtBadge
+                    v-if="c.status === 'draft'"
+                    tone="warn"
+                    :label="t('lore.draft')"
+                    :hint="t('lore.draft_note')"
+                  />
+                  <a
+                    class="ext-lore__wiki"
+                    :href="c.wiki"
+                    target="_blank"
+                    rel="noopener"
+                    :title="t('lore.wiki')"
+                    :aria-label="t('lore.wiki_of', [c.shown])"
+                    ><ExtIcon name="external"
+                  /></a>
                 </div>
-                <LoreText
-                  :text="
-                    full ? text(place.text) : text(place.summary ?? place.text)
-                  "
+                <small v-if="c.english">{{ c.english }}</small>
+                <span class="ext-lore__role">{{ text(c.role) }}</span>
+                <LoreText :text="text(c.summary)" />
+                <LoreText v-if="full && c.details" :text="text(c.details)" />
+                <small v-if="c.areaName && !c.here" class="ext-lore__area">
+                  <ExtIcon name="pin" /> {{ c.areaName }}
+                </small>
+              </div>
+            </li>
+          </ul>
+        </ExtBand>
+
+        <ExtBand
+          v-if="act.places.length"
+          :title="t('lore.places')"
+          :note="t('lore.in_act', [act.places.length])"
+        >
+          <ul class="ext-lore__cards" :data-full="full || undefined">
+            <li v-for="place in act.places" :key="place.area">
+              <div class="ext-lore__name-row">
+                <span class="ext-lore__name">{{ place.name }}</span>
+                <small v-if="place.english">{{ place.english }}</small>
+                <ExtBadge
+                  v-if="place.here"
+                  tone="gold"
+                  icon="pin"
+                  :label="t('lore.you_are_here')"
                 />
-              </li>
-            </ul>
-          </section>
-        </div>
+              </div>
+              <LoreText
+                :text="
+                  full ? text(place.text) : text(place.summary ?? place.text)
+                "
+              />
+            </li>
+          </ul>
+        </ExtBand>
         <!-- Quem falta vira uma linha só, sem cartão vazio. -->
         <p v-if="act.locked" class="ext-lore__left">
           <ExtIcon name="lock" />
@@ -175,7 +178,7 @@
         </p>
       </template>
 
-      <ExtNote class="ext-lore__credit" :text="t('lore.credit')" />
+      <ExtNote :text="t('lore.credit')" />
     </template>
 
     <template v-if="!error && lore && campaign && act" #footer>
@@ -230,11 +233,13 @@ import Poe1Overview from "./Poe1Overview.vue";
 import ContextualAi from "../ai/ContextualAi.vue";
 import {
   ExtBadge,
+  ExtBand,
   ExtBanner,
   ExtButton,
   ExtEmptyState,
   ExtIcon,
   ExtNote,
+  ExtNow,
   ExtSwitch,
   ExtTabs,
   ExtWidgetLayout,
@@ -252,10 +257,12 @@ export default defineComponent({
     ExtIcon,
     ContextualAi,
     ExtBadge,
+    ExtBand,
     ExtBanner,
     ExtButton,
     ExtEmptyState,
     ExtNote,
+    ExtNow,
     ExtSwitch,
     ExtTabs,
     LorePortrait,
@@ -418,6 +425,8 @@ export default defineComponent({
       const wanted = picked.value ?? Math.max(1, effectiveProgress.value.act);
       return acts.value.find((a) => a.act === wanted) ?? acts.value[0];
     });
+    /** Quem se enfrenta ou encontra na área em que o personagem está. */
+    const hereNow = computed(() => act.value?.met.find((c) => c.here));
     const poe1 = computed(() => picked.value === POE1);
     const full = computed(() => state.depth === "full");
     const actTabs = computed(() => [
@@ -500,6 +509,7 @@ export default defineComponent({
       text,
       limitHint,
       act,
+      hereNow,
       actTabs,
       POE1,
       poe1,
@@ -529,89 +539,58 @@ export default defineComponent({
 .ext-lore__depth {
   margin-left: auto;
 }
-.ext-lore__closed {
-  display: grid;
-  justify-items: center;
-  gap: var(--ext-space-2);
-  padding: var(--ext-space-4) var(--ext-space-3);
-  color: var(--ext-muted);
-  text-align: center;
-}
-.ext-lore__closed > i {
-  font-size: 1.5rem;
-}
-.ext-lore__closed p {
-  margin: 0;
-}
 .ext-lore__intro {
-  max-width: 66ch;
-  line-height: 1.6;
-  margin: var(--ext-space-3) 0 0;
   color: var(--ext-muted);
   font-style: italic;
 }
 .ext-lore :deep(.ext-lore-text) {
   max-width: 66ch;
 }
-.ext-lore__act-title {
-  margin: 0;
-  color: var(--ext-gold);
-  font: normal var(--ext-text-hero) var(--ext-font-display);
+.ext-lore small {
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
 }
-.ext-lore__group {
-  margin: var(--ext-space-3) 0 var(--ext-space-2);
-  color: var(--ext-gold);
-  font: normal var(--ext-text-box) var(--ext-font-display);
-}
-/* Personagens, chefes e lugares em faixas horizontais de largura inteira. */
-.ext-lore__groups {
+.ext-lore__here {
   display: flex;
-  flex-direction: column;
-  gap: var(--ext-space-2);
+  gap: var(--ext-space-3);
+  max-width: 24rem;
 }
+.ext-lore__here > div {
+  display: grid;
+  align-content: center;
+  gap: var(--ext-space-1);
+}
+.ext-lore__here strong,
+.ext-lore__name {
+  color: var(--ext-ink);
+  font: normal 1.125rem/1.3 var(--ext-font-display);
+}
+.ext-lore__here small::first-letter {
+  text-transform: uppercase;
+}
+.ext-lore__here .ext-lore__portrait {
+  width: 4.5rem;
+}
+/* Sem moldura: o retrato e o espaço já separam uma pessoa da outra. */
 .ext-lore__cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-  gap: var(--ext-space-2);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--ext-space-5);
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.ext-lore__cards--full {
+.ext-lore__cards[data-full] {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
 }
-.ext-lore__cards--places {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-}
-.ext-lore__cards--places.ext-lore__cards--full {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-}
 .ext-lore__card {
-  position: relative;
   display: flex;
-  gap: var(--ext-space-3);
-  padding: var(--ext-pad-row);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
-}
-.ext-lore__place {
-  flex-direction: column;
-  gap: var(--ext-space-1);
-}
-.ext-lore__place .ext-lore__name-row {
-  padding-right: 0;
-}
-.ext-lore__place :deep(.ext-lore-text) {
-  margin-top: 0;
-}
-.ext-lore__card--here {
-  border-color: var(--ext-gold);
-  background: var(--ext-hover);
+  gap: var(--ext-space-4);
 }
 .ext-lore__portrait {
   flex: none;
-  width: 6rem;
+  align-self: start;
+  width: 5.5rem;
 }
 .ext-lore__body {
   flex: 1;
@@ -622,51 +601,34 @@ export default defineComponent({
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0 var(--ext-space-2);
-  padding-right: 1.5rem;
-}
-.ext-lore__name {
-  font-family: var(--ext-font-display);
-  font-size: 1.125rem;
 }
 .ext-lore__wiki {
-  position: absolute;
-  top: var(--ext-space-1);
-  right: var(--ext-space-1);
-  padding: var(--ext-space-1);
+  margin-inline-start: auto;
+  padding: 0 var(--ext-space-1);
   color: var(--ext-muted);
-  font-size: 0.75rem;
+  font-size: var(--ext-text-sm);
 }
 .ext-lore__wiki:hover {
   color: var(--ext-gold);
 }
-.ext-lore__english {
-  display: block;
-  color: var(--ext-muted);
-  font-size: 0.75rem;
-}
+.ext-lore__body > small,
 .ext-lore__role {
   display: block;
+}
+.ext-lore__role {
   color: var(--ext-gold);
-  font-size: 0.8125rem;
+  font-size: var(--ext-text-sm);
 }
 .ext-lore__area {
-  margin-top: var(--ext-space-1);
-  color: var(--ext-muted);
-  font-size: 0.75rem;
-}
-.ext-lore__area i {
-  margin-right: var(--ext-space-1);
+  margin-top: var(--ext-space-2);
 }
 .ext-lore__left {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: var(--ext-space-1) var(--ext-space-2);
-  margin: var(--ext-space-3) 0 0;
+  margin: 0;
   color: var(--ext-muted);
-  font-size: 0.8125rem;
-}
-.ext-lore__credit {
-  margin-top: var(--ext-space-3);
+  font-size: var(--ext-text-sm);
 }
 </style>

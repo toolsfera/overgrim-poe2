@@ -1,59 +1,61 @@
 <template>
   <section class="ext-sess">
     <h3>{{ t("map_session.overview") }}</h3>
-    <ul class="ext-stats">
-      <ExtStat icon="clock" :label="t('map_session.total_time')">{{
-        shortTime(view.duration)
-      }}</ExtStat>
-      <ExtStat
-        icon="map"
-        :label="t('map_session.maps')"
-        :note="
-          view.completed
-            ? t('map_session.maps_done', [view.completed])
-            : undefined
-        "
-        >{{ view.maps }}</ExtStat
-      >
-      <ExtStat
-        icon="clock"
-        :label="t('map_session.average')"
-        :note="t('map_session.per_hour_short', [number(view.mapsPerHour)])"
-        >{{ minutes(view.averageMap) }}</ExtStat
-      >
-      <ExtStat
-        icon="hourglass"
-        :label="t('map_session.in_maps')"
-        :hint="t('map_session.in_maps_hint')"
-        :ratio="view.inMaps * 100"
-        >{{ Math.round(view.inMaps * 100) }}%</ExtStat
-      >
-      <ExtStat
-        icon="chaos"
-        :label="t('map_session.deaths')"
-        :note="
-          view.maps
-            ? t('map_session.per_map', [number(view.deaths / view.maps)])
-            : undefined
-        "
-        >{{ view.deaths }}</ExtStat
-      >
-      <ExtStat
-        v-for="row in view.money"
-        :key="row.currency"
-        icon="coins"
-        :label="t('map_session.net')"
-        :tone="row.net < 0 ? 'bad' : 'ok'"
-        :note="t('map_session.net_per_hour', [number(row.perHour)])"
-        ><ExtPriceTag :amount="row.net" :currency="row.currency"
-      /></ExtStat>
-    </ul>
-    <p v-if="!view.money.length" class="ext-sess__muted">
-      {{ t("map_session.no_money") }}
-    </p>
+    <div class="ext-sess__part">
+      <ul class="ext-stats">
+        <ExtStat icon="clock" :label="t('map_session.total_time')">{{
+          shortTime(view.duration)
+        }}</ExtStat>
+        <ExtStat
+          icon="map"
+          :label="t('map_session.maps')"
+          :note="
+            view.completed
+              ? t('map_session.maps_done', [view.completed])
+              : undefined
+          "
+          >{{ view.maps }}</ExtStat
+        >
+        <ExtStat
+          icon="clock"
+          :label="t('map_session.average')"
+          :note="t('map_session.per_hour_short', [number(view.mapsPerHour)])"
+          >{{ minutes(view.averageMap) }}</ExtStat
+        >
+        <ExtStat
+          icon="hourglass"
+          :label="t('map_session.in_maps')"
+          :hint="t('map_session.in_maps_hint')"
+          :ratio="view.inMaps * 100"
+          >{{ Math.round(view.inMaps * 100) }}%</ExtStat
+        >
+        <ExtStat
+          icon="chaos"
+          :label="t('map_session.deaths')"
+          :note="
+            view.maps
+              ? t('map_session.per_map', [number(view.deaths / view.maps)])
+              : undefined
+          "
+          >{{ view.deaths }}</ExtStat
+        >
+        <ExtStat
+          v-for="row in view.money"
+          :key="row.currency"
+          icon="coins"
+          :label="t('map_session.net')"
+          :tone="row.net < 0 ? 'bad' : 'ok'"
+          :note="t('map_session.net_per_hour', [number(row.perHour)])"
+          ><ExtPriceTag :amount="row.net" :currency="row.currency"
+        /></ExtStat>
+      </ul>
+      <p v-if="!view.money.length" class="ext-sess__muted">
+        {{ t("map_session.no_money") }}
+      </p>
+    </div>
 
     <div class="ext-sess__tables">
-      <div>
+      <div class="ext-sess__part">
         <h4>{{ t("map_session.session_history", [history.length]) }}</h4>
         <div class="ext-sess__scroll">
           <table class="ext-table">
@@ -90,7 +92,7 @@
           </table>
         </div>
       </div>
-      <div v-if="view.byMap.length">
+      <div v-if="view.byMap.length" class="ext-sess__part">
         <h4>{{ t("map_session.by_map") }}</h4>
         <div class="ext-sess__scroll">
           <table class="ext-table">
@@ -179,8 +181,15 @@ const date = (at: number) => dateFormat.value.format(at);
   font-size: 1.0625rem;
 }
 .ext-sess h4 {
-  margin-bottom: var(--ext-space-1);
   font-size: 0.9375rem;
+}
+.ext-sess__part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ext-space-3);
+  padding: var(--ext-pad-part);
+  border-radius: var(--ext-radius);
+  background: var(--ext-surface);
 }
 .ext-sess__muted {
   margin: 0;
@@ -190,7 +199,7 @@ const date = (at: number) => dateFormat.value.format(at);
 .ext-sess__tables {
   display: grid;
   align-items: start;
-  gap: var(--ext-space-4);
+  gap: var(--ext-space-3);
 }
 @container (min-width: 48rem) {
   .ext-sess__tables {

@@ -22,252 +22,261 @@
           <ExtButton @click="enableLog" :label="t('map_session.enable_log')" />
         </div>
 
-        <ExtEmptyState
+        <ExtNow
           v-if="!session"
-          class="map-session__empty"
-          scene="session"
-          compact
-          :headline="t('empty_state.map_session_headline')"
-          :title="t('map_session.empty')"
-        />
+          :image="widgetImage('timer')"
+          :eyebrow="t('empty_state.map_session_headline')"
+          :title="t('map_session.start_now')"
+        >
+          <p>{{ t("map_session.empty") }}</p>
+        </ExtNow>
 
-        <template v-else-if="totals">
-          <div class="map-session__hero">
-            <div class="map-session__clock">
-              <span class="map-session__label">{{
-                t("map_session.elapsed")
-              }}</span>
-              <strong>{{ duration(totals.duration) }}</strong>
+        <div v-else-if="totals" class="map-session__live">
+          <section class="map-session__part">
+            <div class="map-session__hero">
+              <div class="map-session__clock">
+                <span class="map-session__label">{{
+                  t("map_session.elapsed")
+                }}</span>
+                <strong>{{ duration(totals.duration) }}</strong>
+              </div>
+              <dl class="map-session__stats">
+                <div :title="t('map_session.completed')">
+                  <ExtIcon name="map" />
+                  <dt class="sr-only">{{ t("map_session.completed") }}</dt>
+                  <dd>{{ totals.completed }}</dd>
+                </div>
+                <div :title="t('map_session.per_hour')">
+                  <ExtIcon name="gauge" />
+                  <dt class="sr-only">{{ t("map_session.per_hour") }}</dt>
+                  <dd>{{ number(totals.mapsPerHour) }}/h</dd>
+                </div>
+                <div :title="t('map_session.deaths')">
+                  <ExtIcon name="chaos" />
+                  <dt class="sr-only">{{ t("map_session.deaths") }}</dt>
+                  <dd>{{ session.deaths }}</dd>
+                </div>
+              </dl>
             </div>
-            <dl class="map-session__stats">
-              <div :title="t('map_session.completed')">
-                <ExtIcon name="map" />
-                <dt class="sr-only">{{ t("map_session.completed") }}</dt>
-                <dd>{{ totals.completed }}</dd>
-              </div>
-              <div :title="t('map_session.per_hour')">
-                <ExtIcon name="gauge" />
-                <dt class="sr-only">{{ t("map_session.per_hour") }}</dt>
-                <dd>{{ number(totals.mapsPerHour) }}/h</dd>
-              </div>
-              <div :title="t('map_session.deaths')">
-                <ExtIcon name="chaos" />
-                <dt class="sr-only">{{ t("map_session.deaths") }}</dt>
-                <dd>{{ session.deaths }}</dd>
-              </div>
-            </dl>
-          </div>
 
-          <div class="map-session__split">
-            <div
-              class="map-session__bar"
-              role="img"
-              :aria-label="`${t('map_session.in_maps')} ${duration(totals.timeInMaps)}, ${t('map_session.outside')} ${duration(totals.timeOutside)}`"
-            >
-              <span :style="{ width: `${inMapsPct}%` }"></span>
-            </div>
-            <div class="map-session__legend">
-              <span>
-                <i
-                  class="map-session__swatch"
-                  data-kind="maps"
-                  aria-hidden="true"
-                ></i>
-                {{ t("map_session.in_maps") }}
-                <b>{{ duration(totals.timeInMaps) }}</b>
-              </span>
-              <span>
-                <i class="map-session__swatch" aria-hidden="true"></i>
-                {{ t("map_session.outside") }}
-                <b>{{ duration(totals.timeOutside) }}</b>
-              </span>
-            </div>
-          </div>
-
-          <div class="map-session__stage">
-            <Transition name="map-card" mode="out-in">
+            <div class="map-session__split">
               <div
-                v-if="currentMap"
-                :key="currentMap.id"
-                class="map-session__card"
+                class="map-session__bar"
+                role="img"
+                :aria-label="`${t('map_session.in_maps')} ${duration(totals.timeInMaps)}, ${t('map_session.outside')} ${duration(totals.timeOutside)}`"
               >
-                <div class="map-session__card-head">
-                  <span class="map-session__label">{{
-                    t("map_session.current")
-                  }}</span>
-                  <strong class="map-session__clock-small">{{
-                    duration(visitTime(currentMap))
-                  }}</strong>
-                </div>
-                <div class="map-session__card-name">
-                  <strong>{{ mapLabel(currentMap.area) }}</strong>
-                  <small v-if="currentMap.level">{{
-                    t("map_session.level", [currentMap.level])
-                  }}</small>
-                </div>
-                <div
-                  v-if="currentMap.outcome === 'pending'"
-                  class="map-session__actions"
-                >
-                  <ExtButton
-                    @click="markMapOutcome(currentMap.id, 'completed')"
-                    icon="check"
-                    :label="t('map_session.complete_map')"
-                  />
-                  <ExtButton
-                    @click="markMapOutcome(currentMap.id, 'failed')"
-                    icon="close"
-                    :label="t('map_session.fail_map')"
-                  />
-                </div>
+                <span :style="{ width: `${inMapsPct}%` }"></span>
               </div>
-              <p
-                v-else-if="session.segment"
-                key="idle"
-                class="map-session__idle"
-              >
-                {{ t("map_session.waiting") }}
-              </p>
-            </Transition>
-            <template v-if="session.segment">
-              <ExtButton
-                v-if="!manualOpen"
-                small
-                icon-only
-                variant="ghost"
-                icon="plus"
-                class="map-session__manual"
-                :label="t('map_session.add_map')"
-                @click="manualOpen = true"
-              />
-              <form
-                v-else
-                class="map-session__inline"
-                @submit.prevent="startManual"
-              >
-                <ExtInput
-                  v-model.trim="manualMap"
-                  maxlength="100"
-                  :placeholder="t('map_session.map_name')"
-                  :aria-label="t('map_session.map_name')"
-                />
+              <div class="map-session__legend">
+                <span>
+                  <i
+                    class="map-session__swatch"
+                    data-kind="maps"
+                    aria-hidden="true"
+                  ></i>
+                  {{ t("map_session.in_maps") }}
+                  <b>{{ duration(totals.timeInMaps) }}</b>
+                </span>
+                <span>
+                  <i class="map-session__swatch" aria-hidden="true"></i>
+                  {{ t("map_session.outside") }}
+                  <b>{{ duration(totals.timeOutside) }}</b>
+                </span>
+              </div>
+            </div>
+
+            <div class="map-session__stage">
+              <Transition name="map-card" mode="out-in">
+                <div
+                  v-if="currentMap"
+                  :key="currentMap.id"
+                  class="map-session__card"
+                >
+                  <div class="map-session__card-head">
+                    <span class="map-session__label">{{
+                      t("map_session.current")
+                    }}</span>
+                    <strong class="map-session__clock-small">{{
+                      duration(visitTime(currentMap))
+                    }}</strong>
+                  </div>
+                  <div class="map-session__card-name">
+                    <strong>{{ mapLabel(currentMap.area) }}</strong>
+                    <small v-if="currentMap.level">{{
+                      t("map_session.level", [currentMap.level])
+                    }}</small>
+                  </div>
+                  <div
+                    v-if="currentMap.outcome === 'pending'"
+                    class="map-session__actions"
+                  >
+                    <ExtButton
+                      @click="markMapOutcome(currentMap.id, 'completed')"
+                      icon="check"
+                      :label="t('map_session.complete_map')"
+                    />
+                    <ExtButton
+                      @click="markMapOutcome(currentMap.id, 'failed')"
+                      icon="close"
+                      :label="t('map_session.fail_map')"
+                    />
+                  </div>
+                </div>
+                <p
+                  v-else-if="session.segment"
+                  key="idle"
+                  class="map-session__idle"
+                >
+                  {{ t("map_session.waiting") }}
+                </p>
+              </Transition>
+              <template v-if="session.segment">
                 <ExtButton
-                  :hint="t('map_session.add_map')"
-                  type="submit"
-                  icon="play"
-                  :label="t('map_session.go')"
-                />
-                <ExtButton
+                  v-if="!manualOpen"
                   small
                   icon-only
                   variant="ghost"
-                  icon="close"
-                  :label="t('map_session.cancel')"
-                  @click="manualOpen = false"
+                  icon="plus"
+                  class="map-session__manual"
+                  :label="t('map_session.add_map')"
+                  @click="manualOpen = true"
                 />
-              </form>
-            </template>
-          </div>
-
-          <dl class="map-session__ledger">
-            <div>
-              <dt>{{ t("map_session.loot") }}</dt>
-              <dd>
-                <ExtPriceTag
-                  :amount="session.loot"
-                  :currency="session.currency"
-                />
-              </dd>
-            </div>
-            <div>
-              <dt>{{ t("map_session.cost") }}</dt>
-              <dd>
-                <ExtPriceTag
-                  :amount="session.cost"
-                  :currency="session.currency"
-                />
-              </dd>
-            </div>
-            <div class="map-session__net" :data-sign="Math.sign(totals.net)">
-              <dt>{{ t("map_session.net") }}</dt>
-              <dd>
-                <ExtPriceTag
-                  :amount="totals.net"
-                  :currency="session.currency"
-                />
-              </dd>
-              <small v-if="netPerHour !== null">{{
-                t("map_session.net_per_hour", [number(netPerHour)])
-              }}</small>
-            </div>
-          </dl>
-          <form class="map-session__entry" @submit.prevent="addValue('loot')">
-            <ExtInput
-              v-model.number="amount"
-              type="number"
-              min="0"
-              step="any"
-              :placeholder="
-                t('map_session.amount', [t(`map_session.${session.currency}`)])
-              "
-              :aria-label="
-                t('map_session.amount', [t(`map_session.${session.currency}`)])
-              "
-            />
-            <ExtButton
-              :disabled="!validAmount"
-              type="submit"
-              icon="plus"
-              :label="t('map_session.loot')"
-            />
-            <ExtButton
-              :disabled="!validAmount"
-              @click="addValue('cost')"
-              icon="minus"
-              :label="t('map_session.cost_one')"
-            />
-          </form>
-
-          <div v-if="visits.length" class="map-session__maps">
-            <span class="map-session__label">{{
-              t("map_session.visits", [visits.length])
-            }}</span>
-            <ul>
-              <li v-for="map in visits" :key="map.id">
-                <ExtIcon
-                  :name="outcomeIcon(map)"
-                  :data-outcome="map.outcome"
-                  :title="t(`map_session.${map.outcome}`)"
-                  :aria-label="t(`map_session.${map.outcome}`)"
-                  role="img"
-                />
-                <strong>{{ mapLabel(map.area) }}</strong>
-                <span class="map-session__spacer"></span>
-                <template
-                  v-if="map.outcome === 'pending' && map.id !== currentMap?.id"
+                <form
+                  v-else
+                  class="map-session__inline"
+                  @submit.prevent="startManual"
                 >
+                  <ExtInput
+                    v-model.trim="manualMap"
+                    maxlength="100"
+                    :placeholder="t('map_session.map_name')"
+                    :aria-label="t('map_session.map_name')"
+                  />
                   <ExtButton
-                    small
-                    icon-only
-                    variant="ghost"
-                    icon="check"
-                    :label="t('map_session.complete_map')"
-                    @click="markMapOutcome(map.id, 'completed')"
+                    :hint="t('map_session.add_map')"
+                    type="submit"
+                    icon="play"
+                    :label="t('map_session.go')"
                   />
                   <ExtButton
                     small
                     icon-only
                     variant="ghost"
                     icon="close"
-                    :label="t('map_session.fail_map')"
-                    @click="markMapOutcome(map.id, 'failed')"
+                    :label="t('map_session.cancel')"
+                    @click="manualOpen = false"
                   />
-                </template>
-                <small>{{ duration(visitTime(map)) }}</small>
-              </li>
-            </ul>
-          </div>
-        </template>
+                </form>
+              </template>
+            </div>
+          </section>
+          <section class="map-session__part">
+            <dl class="map-session__ledger">
+              <div>
+                <dt>{{ t("map_session.loot") }}</dt>
+                <dd>
+                  <ExtPriceTag
+                    :amount="session.loot"
+                    :currency="session.currency"
+                  />
+                </dd>
+              </div>
+              <div>
+                <dt>{{ t("map_session.cost") }}</dt>
+                <dd>
+                  <ExtPriceTag
+                    :amount="session.cost"
+                    :currency="session.currency"
+                  />
+                </dd>
+              </div>
+              <div class="map-session__net" :data-sign="Math.sign(totals.net)">
+                <dt>{{ t("map_session.net") }}</dt>
+                <dd>
+                  <ExtPriceTag
+                    :amount="totals.net"
+                    :currency="session.currency"
+                  />
+                </dd>
+                <small v-if="netPerHour !== null">{{
+                  t("map_session.net_per_hour", [number(netPerHour)])
+                }}</small>
+              </div>
+            </dl>
+            <form class="map-session__entry" @submit.prevent="addValue('loot')">
+              <ExtInput
+                v-model.number="amount"
+                type="number"
+                min="0"
+                step="any"
+                :placeholder="
+                  t('map_session.amount', [
+                    t(`map_session.${session.currency}`),
+                  ])
+                "
+                :aria-label="
+                  t('map_session.amount', [
+                    t(`map_session.${session.currency}`),
+                  ])
+                "
+              />
+              <ExtButton
+                :disabled="!validAmount"
+                type="submit"
+                icon="plus"
+                :label="t('map_session.loot')"
+              />
+              <ExtButton
+                :disabled="!validAmount"
+                @click="addValue('cost')"
+                icon="minus"
+                :label="t('map_session.cost_one')"
+              />
+            </form>
+
+            <div v-if="visits.length" class="map-session__maps">
+              <span class="map-session__label">{{
+                t("map_session.visits", [visits.length])
+              }}</span>
+              <ul>
+                <li v-for="map in visits" :key="map.id">
+                  <ExtIcon
+                    :name="outcomeIcon(map)"
+                    :data-outcome="map.outcome"
+                    :title="t(`map_session.${map.outcome}`)"
+                    :aria-label="t(`map_session.${map.outcome}`)"
+                    role="img"
+                  />
+                  <strong>{{ mapLabel(map.area) }}</strong>
+                  <span class="map-session__spacer"></span>
+                  <template
+                    v-if="
+                      map.outcome === 'pending' && map.id !== currentMap?.id
+                    "
+                  >
+                    <ExtButton
+                      small
+                      icon-only
+                      variant="ghost"
+                      icon="check"
+                      :label="t('map_session.complete_map')"
+                      @click="markMapOutcome(map.id, 'completed')"
+                    />
+                    <ExtButton
+                      small
+                      icon-only
+                      variant="ghost"
+                      icon="close"
+                      :label="t('map_session.fail_map')"
+                      @click="markMapOutcome(map.id, 'failed')"
+                    />
+                  </template>
+                  <small>{{ duration(visitTime(map)) }}</small>
+                </li>
+              </ul>
+            </div>
+          </section>
+        </div>
 
         <!-- Durante a sessão, a janela solta fica sobre o jogo: o resumo espera um clique. -->
         <ExtFold
@@ -368,6 +377,7 @@ import {
 import { intlLocale, useExtI18n } from "../i18n";
 import ExtPriceTag from "../pricing/PriceTag.vue";
 import { isWidgetDocked } from "../dock/dock-store";
+import { widgetImage } from "../dock/widget-icons";
 import SessionIntro from "./SessionIntro.vue";
 import SessionOverview from "./SessionOverview.vue";
 import { useMapNames } from "./map-names";
@@ -384,11 +394,11 @@ import {
 import {
   ExtBanner,
   ExtButton,
-  ExtEmptyState,
   ExtFold,
   ExtFrame,
   ExtIcon,
   ExtInput,
+  ExtNow,
   ExtSelect,
   ExtWidgetLayout,
 } from "../components";
@@ -557,6 +567,21 @@ function addValue(field: "loot" | "cost") {
   overflow: hidden;
   clip: rect(0 0 0 0);
 }
+/* No painel, o tempo de um lado e o dinheiro do outro; solta sobre o jogo, um embaixo do outro. */
+.map-session__live {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: var(--ext-space-3);
+}
+.map-session__part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--ext-space-4);
+  padding: var(--ext-pad-part);
+  border-radius: var(--ext-radius);
+  background: var(--ext-surface);
+}
 .map-session__hero {
   display: flex;
   align-items: center;
@@ -634,9 +659,8 @@ function addValue(field: "loot" | "cost") {
   display: grid;
   gap: var(--ext-space-2);
   width: 100%;
-  padding: var(--ext-pad-row);
+  padding: var(--ext-space-3);
   background: var(--ext-panel-raised);
-  border: 1px solid var(--ext-bronze);
   border-radius: var(--ext-radius);
 }
 .map-session__card-head {
@@ -672,8 +696,8 @@ function addValue(field: "loot" | "cost") {
 }
 .map-session__ledger > div {
   display: grid;
-  gap: 0.1rem;
-  padding: var(--ext-space-2);
+  gap: var(--ext-space-1);
+  padding: var(--ext-space-2) var(--ext-space-3);
   background: var(--ext-panel-raised);
   border-radius: var(--ext-radius);
 }
@@ -702,7 +726,7 @@ function addValue(field: "loot" | "cost") {
   overflow-y: auto;
 }
 .map-session__maps li {
-  padding: 0.125rem var(--ext-space-1);
+  padding: var(--ext-space-1);
 }
 .map-session__maps li .ext-icon {
   margin-right: 0;
