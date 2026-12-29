@@ -18,7 +18,11 @@ export async function fetchGameFiles(): Promise<GameFilesResponse | null> {
       headers: { [EXT_CLIENT_HEADER]: "1" },
       signal: AbortSignal.timeout(1500),
     });
-    if (!response.ok) return null;
+
+    if (!response.ok) {
+      return null;
+    }
+
     return (await response.json()) as GameFilesResponse;
   } catch {
     return null;
@@ -34,23 +38,43 @@ export const fetchGameLanguage = async (): Promise<GameLanguage | null> =>
  */
 export async function followGameLanguage(): Promise<void> {
   const settings = getAddonSettings(AppConfig());
-  if (!settings.autoGameLanguage) return;
+
+  if (!settings.autoGameLanguage) {
+    return;
+  }
+
   const files = await fetchGameFiles();
-  if (!files?.language) return;
+
+  if (!files?.language) {
+    return;
+  }
+
   const { language, englishNames = settings.englishNames } = files;
   const sameNames =
     englishNames.items === settings.englishNames.items &&
     englishNames.skills === settings.englishNames.skills;
-  if (language === AppConfig().language && sameNames) return;
+
+  if (language === AppConfig().language && sameNames) {
+    return;
+  }
+
   AppConfig().language = language;
-  if (language !== "cmn-Hant") AppConfig().realm = "pc-ggg";
-  if (!sameNames)
+
+  if (language !== "cmn-Hant") {
+    AppConfig().realm = "pc-ggg";
+  }
+
+  if (!sameNames) {
     setAddonSettings(AppConfig(), {
       ...getAddonSettings(AppConfig()),
       englishNames,
     });
+  }
+
   // Instalação nova: quem grava a primeira configuração são as boas-vindas.
-  if (getSavedConfig()) saveConfig();
+  if (getSavedConfig()) {
+    saveConfig();
+  }
 }
 
 /** Entre uma conferida e outra, com o app aberto. */
@@ -60,7 +84,10 @@ const FOLLOW_EVERY_MS = 30_000;
 export function keepFollowingGame(): void {
   let last = Date.now();
   Host.onEvent("MAIN->OVERLAY::focus-change", ({ overlay }) => {
-    if (!overlay || Date.now() - last < FOLLOW_EVERY_MS) return;
+    if (!overlay || Date.now() - last < FOLLOW_EVERY_MS) {
+      return;
+    }
+
     last = Date.now();
     followGameLanguage().catch(() => undefined);
   });

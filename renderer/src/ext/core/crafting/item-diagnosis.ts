@@ -208,40 +208,74 @@ function laterAdvice(
     item.rarity !== "normal" &&
     item.rarity !== "magic" &&
     item.rarity !== "rare"
-  )
+  ) {
     return [];
-  if (!now.length || now.some((a) => STAGE[a.kind] < 0)) return [];
+  }
+
+  if (!now.length || now.some((a) => STAGE[a.kind] < 0)) {
+    return [];
+  }
+
   const current = Math.min(...now.map((a) => STAGE[a.kind]));
   const has = (kind: Advice["kind"]) => now.some((a) => a.kind === kind);
   const path: Advice[] = [];
-  if (item.rarity === "normal" && !has("essence")) path.push({ kind: "regal" });
-  if (!mods.some((mod) => mod.fractured))
+
+  if (item.rarity === "normal" && !has("essence")) {
+    path.push({ kind: "regal" });
+  }
+
+  if (!mods.some((mod) => mod.fractured)) {
     path.push({ kind: "fracture", mod: "" });
+  }
+
   path.push({ kind: "exalt", side: "any", omens: [] });
-  if (!mods.some((mod) => mod.desecrated))
+
+  if (!mods.some((mod) => mod.desecrated)) {
     path.push({ kind: "desecrate", side: "any", omens: [] });
+  }
+
   path.push({ kind: "annul", side: "any", mods: [], omens: [] });
-  if (!has("quality") && !has("socket")) path.push(...polishAdvice(item));
+
+  if (!has("quality") && !has("socket")) {
+    path.push(...polishAdvice(item));
+  }
+
   path.push({ kind: "done" }, { kind: "vaal", omens: [] });
   const rest = path.filter((a) => STAGE[a.kind] > current && !has(a.kind));
-  if (!has("annul")) return rest;
+
+  if (!has("annul")) {
+    return rest;
+  }
+
   // Anular abre um espaço: o caminho volta a encher ele, e a fratura passa a valer
   // quando sobrar mais mod útil do que inútil.
   const refill: Advice[] = [
     { kind: "exalt", side: "any", omens: [], refill: true },
   ];
-  if (!mods.some((mod) => mod.desecrated))
+
+  if (!mods.some((mod) => mod.desecrated)) {
     refill.push({ kind: "desecrate", side: "any", omens: [], refill: true });
+  }
+
   const odds = fractureOdds(mods, judged);
-  if (odds && !has("fracture"))
+
+  if (odds && !has("fracture")) {
     refill.push({ kind: "fracture", mod: "", odds });
+  }
+
   return [...refill, ...rest.filter((a) => a.kind !== "exalt")];
 }
 
 /** Quantos mods ajudam, quando a fratura (aleatória) ainda não vale a pena. */
 function fractureOdds(mods: JudgedMod[], judged: boolean) {
-  if (!judged || mods.some((mod) => mod.fractured)) return undefined;
-  if (mods.length < MIN_MODS_TO_FRACTURE) return undefined;
+  if (!judged || mods.some((mod) => mod.fractured)) {
+    return undefined;
+  }
+
+  if (mods.length < MIN_MODS_TO_FRACTURE) {
+    return undefined;
+  }
+
   const useful = mods.filter((mod) => mod.reasons.length).length;
   return useful * 2 < mods.length ? { useful, total: mods.length } : undefined;
 }
@@ -262,12 +296,25 @@ function adviseFor(
   helps: (text: string) => boolean,
   slots: Slots,
 ): Advice[] {
-  if (item.corrupted) return [{ kind: "locked", reason: "corrupted" }];
-  if (item.mirrored) return [{ kind: "locked", reason: "mirrored" }];
-  if (item.sanctified) return [{ kind: "locked", reason: "sanctified" }];
-  if (item.rarity === "unique")
+  if (item.corrupted) {
+    return [{ kind: "locked", reason: "corrupted" }];
+  }
+
+  if (item.mirrored) {
+    return [{ kind: "locked", reason: "mirrored" }];
+  }
+
+  if (item.sanctified) {
+    return [{ kind: "locked", reason: "sanctified" }];
+  }
+
+  if (item.rarity === "unique") {
     return [...polishAdvice(item), { kind: "unique" }];
-  if (item.rarity === "other") return [];
+  }
+
+  if (item.rarity === "other") {
+    return [];
+  }
 
   const essences = (perfect: boolean) =>
     item.slot
@@ -302,7 +349,10 @@ function adviseFor(
           (mod) => isTopTier(mod) && (!slots.judged || mod.reasons.length),
         )
       : undefined;
-  if (keeper) advice.push({ kind: "fracture", mod: keeper.label });
+
+  if (keeper) {
+    advice.push({ kind: "fracture", mod: keeper.label });
+  }
 
   if (open > 0 && known) {
     const pools = openPools(item, mods, slots, catalog.tiers, helps);
@@ -317,6 +367,7 @@ function adviseFor(
       pools: pools.length ? pools : undefined,
       steered: steer !== undefined,
     });
+
     if (!mods.some((mod) => mod.desecrated)) {
       advice.push({
         kind: "desecrate",
@@ -330,9 +381,11 @@ function adviseFor(
   const useless = slots.judged
     ? mods.filter((mod) => !mod.reasons.length && !mod.fractured)
     : [];
+
   if (useless.length && (open === 0 || !known)) {
     const picks = essences(true);
     const side = uselessSide(useless);
+
     if (picks.length) {
       advice.push(
         essenceAdvice(
@@ -344,6 +397,7 @@ function adviseFor(
         ),
       );
     }
+
     advice.push({
       kind: "annul",
       side,
@@ -361,6 +415,7 @@ function adviseFor(
       omens: omensFor(catalog.omens, "vaal", "any", "any"),
     });
   }
+
   return advice;
 }
 
@@ -381,8 +436,14 @@ function isTopTier(mod: DiagnosisMod): boolean {
 }
 
 function sideOf(slots: Slots): AffixSide | "any" {
-  if (slots.prefix && !slots.suffix) return "prefix";
-  if (slots.suffix && !slots.prefix) return "suffix";
+  if (slots.prefix && !slots.suffix) {
+    return "prefix";
+  }
+
+  if (slots.suffix && !slots.prefix) {
+    return "suffix";
+  }
+
   return "any";
 }
 
@@ -390,12 +451,15 @@ function sideOf(slots: Slots): AffixSide | "any" {
 function polishAdvice(item: DiagnosisItem): Advice[] {
   const advice: Advice[] = [];
   const quality = item.quality ?? 0;
+
   if (item.qualityClass && quality < MAX_QUALITY) {
     advice.push({ kind: "quality", currency: item.qualityClass, quality });
   }
+
   if (item.sockets && item.sockets.current < item.sockets.max) {
     advice.push({ kind: "socket", ...item.sockets });
   }
+
   return advice;
 }
 
@@ -419,9 +483,11 @@ function annulOmens(
       const desecrated = removable.filter((mod) => mod.desecrated);
       return desecrated.length > 0 && desecrated.every(isUseless);
     }
+
     if (/\btwo modifiers\b/i.test(omen.text)) {
       return inReach.length >= 2 && inReach.every(isUseless);
     }
+
     return protects(omen, mods, useless, side);
   });
 }
@@ -437,7 +503,10 @@ function protects(
   useless: JudgedMod[],
   side: AffixSide | "any",
 ): boolean {
-  if (!SIDE_ONLY.test(omen.text) || side === "any") return true;
+  if (!SIDE_ONLY.test(omen.text) || side === "any") {
+    return true;
+  }
+
   return mods.some(
     (mod) =>
       !mod.fractured &&
@@ -455,11 +524,21 @@ function openPools(
   tiers: ModTierData | undefined,
   helps: (text: string) => boolean,
 ): AddPool[] {
-  if (!tiers || !item.base || !item.itemLevel) return [];
+  if (!tiers || !item.base || !item.itemLevel) {
+    return [];
+  }
+
   const taken = new Set(mods.flatMap((mod) => (mod.group ? [mod.group] : [])));
   const sides: AffixSide[] = [];
-  if (slots.prefix) sides.push("prefix");
-  if (slots.suffix) sides.push("suffix");
+
+  if (slots.prefix) {
+    sides.push("prefix");
+  }
+
+  if (slots.suffix) {
+    sides.push("suffix");
+  }
+
   return sides.flatMap((side) => {
     const pool = addPool(
       tiers,
@@ -475,7 +554,10 @@ function openPools(
 
 /** Com os dois lados livres, o lado que tem o que a build quer (se só um tem). */
 function steerSide(slots: Slots, pools: AddPool[]): AffixSide | undefined {
-  if (!slots.prefix || !slots.suffix || pools.length !== 2) return undefined;
+  if (!slots.prefix || !slots.suffix || pools.length !== 2) {
+    return undefined;
+  }
+
   const helpful = pools.filter((pool) => pool.useful.length);
   return helpful.length === 1 ? helpful[0].side : undefined;
 }
@@ -493,17 +575,31 @@ function addOmens(
   open: number,
 ): Omen[] {
   return omens.filter((omen) => {
-    if (omenGroup(omen) !== group || !omenActs(omen.text, "add")) return false;
+    if (omenGroup(omen) !== group || !omenActs(omen.text, "add")) {
+      return false;
+    }
+
     const only = SIDE_ONLY.exec(omen.text)?.[1]?.toLowerCase();
-    if (only) return only === steer;
-    if (/\btwo random modifiers\b/i.test(omen.text)) return open >= 2 && !steer;
+
+    if (only) {
+      return only === steer;
+    }
+
+    if (/\btwo random modifiers\b/i.test(omen.text)) {
+      return open >= 2 && !steer;
+    }
+
     return /\breroll the options\b/i.test(omen.text);
   });
 }
 
 function uselessSide(useless: JudgedMod[]): AffixSide | "any" {
   const sides = new Set(useless.map((mod) => mod.gen));
-  if (sides.size !== 1) return "any";
+
+  if (sides.size !== 1) {
+    return "any";
+  }
+
   return useless[0].gen ?? "any";
 }
 
@@ -518,16 +614,29 @@ export function omensFor(
   action: "add" | "remove" | "any",
 ): Omen[] {
   return omens.filter((omen) => {
-    if (omenGroup(omen) !== group) return false;
-    if (action !== "any" && !omenActs(omen.text, action)) return false;
+    if (omenGroup(omen) !== group) {
+      return false;
+    }
+
+    if (action !== "any" && !omenActs(omen.text, action)) {
+      return false;
+    }
+
     const only = SIDE_ONLY.exec(omen.text)?.[1]?.toLowerCase();
-    if (!only) return side === "any" || group === "vaal";
+
+    if (!only) {
+      return side === "any" || group === "vaal";
+    }
+
     return only === side;
   });
 }
 
 function omenActs(text: string, action: "add" | "remove"): boolean {
-  if (action === "add") return !/\bremove\b/i.test(text);
+  if (action === "add") {
+    return !/\bremove\b/i.test(text);
+  }
+
   return /\bremove\b/i.test(text);
 }
 
@@ -538,15 +647,26 @@ export function essencePicks(
   missing: FitReason[],
   perfect: boolean,
 ): EssencePick[] {
-  if (!missing.length) return [];
+  if (!missing.length) {
+    return [];
+  }
+
   const picks: EssencePick[] = [];
+
   for (const essence of essences) {
-    if ((essence.grade === "perfect") !== perfect) continue;
+    if ((essence.grade === "perfect") !== perfect) {
+      continue;
+    }
+
     for (const effect of effectsFor(essence, slot)) {
       const covers = missing.filter((gap) => textCovers(effect.text, gap));
-      if (covers.length) picks.push({ essence, effect: effect.text, covers });
+
+      if (covers.length) {
+        picks.push({ essence, effect: effect.text, covers });
+      }
     }
   }
+
   // A mais forte de cada família primeiro; sem repetir a família.
   const order = ["perfect", "greater", "normal", "lesser"];
   const seen = new Set<string>();
@@ -555,7 +675,10 @@ export function essencePicks(
       (a, b) => order.indexOf(a.essence.grade) - order.indexOf(b.essence.grade),
     )
     .filter(({ essence }) => {
-      if (seen.has(essence.type)) return false;
+      if (seen.has(essence.type)) {
+        return false;
+      }
+
       seen.add(essence.type);
       return true;
     })
@@ -576,12 +699,19 @@ function textCovers(text: string, gap: FitReason): boolean {
 
 function gapsOf(reasons: FitReason[]) {
   const gaps: ReturnType<typeof buildGaps> = { res: [] };
+
   for (const reason of reasons) {
-    if (reason.kind === "res") gaps.res.push(reason);
-    else if (reason.kind === "chaos") gaps.chaos = reason;
-    else if (reason.kind === "pool") gaps.pool = reason;
-    else if (reason.kind === "spirit") gaps.spirit = reason;
+    if (reason.kind === "res") {
+      gaps.res.push(reason);
+    } else if (reason.kind === "chaos") {
+      gaps.chaos = reason;
+    } else if (reason.kind === "pool") {
+      gaps.pool = reason;
+    } else if (reason.kind === "spirit") {
+      gaps.spirit = reason;
+    }
   }
+
   return gaps;
 }
 
@@ -602,7 +732,11 @@ function dedupe(reasons: FitReason[]): FitReason[] {
   const seen = new Set<string>();
   return reasons.filter((reason) => {
     const key = JSON.stringify(reason);
-    if (seen.has(key)) return false;
+
+    if (seen.has(key)) {
+      return false;
+    }
+
     seen.add(key);
     return true;
   });

@@ -20,6 +20,7 @@ describe("arrastar a janela inteira", () => {
       expect((anchor.x / 100) * screen.width - back.x).toBeCloseTo(corner.x);
       expect((anchor.y / 100) * screen.height - back.y).toBeCloseTo(corner.y);
     }
+
     expect(anchorFor({ x: 0, y: 0 }, own, screen, all).pos).toBe("tl");
     expect(anchorFor({ x: 799, y: 699 }, own, screen, all).pos).toBe("br");
     expect(anchorFor({ x: 400, y: 10 }, own, screen, all).pos).toBe("tc");

@@ -21,11 +21,19 @@ export interface ResaleBase {
 }
 
 function groupOf({ type, tier = "" }: FilterBlock): ResaleGroupId | undefined {
-  if (type === "endgame->normalcraft->economy")
+  if (type === "endgame->normalcraft->economy") {
     return tier.endsWith("t1") ? "top" : "good";
-  if (type === "chancing") return "chance";
+  }
+
+  if (type === "chancing") {
+    return "chance";
+  }
+
   // As "common" caem toda hora: destacadas, mas não por preço.
-  if (type === "exoticbases" && !tier.startsWith("common")) return "exotic";
+  if (type === "exoticbases" && !tier.startsWith("common")) {
+    return "exotic";
+  }
+
   return undefined;
 }
 
@@ -33,25 +41,38 @@ function itemLevelOf(block: FilterBlock): number {
   for (const line of block.lines) {
     const match =
       !line.commented && /^ItemLevel\s+>=\s+(\d+)\s*$/.exec(line.text);
-    if (match) return Number(match[1]);
+
+    if (match) {
+      return Number(match[1]);
+    }
   }
+
   return 1;
 }
 
 /** Uma entrada por base, no melhor grupo dela, na ordem dos grupos e do filtro. */
 export function listResaleBases(doc: FilterDocument): ResaleBase[] {
   const found = new Map<string, ResaleBase>();
+
   for (const block of doc.items) {
-    if (block.kind !== "block" || block.commented || block.action !== "Show")
+    if (block.kind !== "block" || block.commented || block.action !== "Show") {
       continue;
+    }
+
     const group = groupOf(block);
     const bases = block.lines.find(
       (line) => !line.commented && /^BaseType\s+==\s/.test(line.text),
     );
-    if (!group || !bases) continue;
+
+    if (!group || !bases) {
+      continue;
+    }
+
     const minItemLevel = itemLevelOf(block);
+
     for (const baseType of quotedValues(bases.text)) {
       const known = found.get(baseType);
+
       if (!known) {
         found.set(baseType, {
           baseType,
@@ -62,13 +83,16 @@ export function listResaleBases(doc: FilterDocument): ResaleBase[] {
         });
         continue;
       }
+
       // No mesmo grupo o rótulo é igual: vale só o menor nível.
-      if (group === known.group)
+      if (group === known.group) {
         known.minItemLevel = Math.min(known.minItemLevel, minItemLevel);
-      else if (minItemLevel < (known.alsoFrom ?? known.minItemLevel))
+      } else if (minItemLevel < (known.alsoFrom ?? known.minItemLevel)) {
         known.alsoFrom = minItemLevel;
+      }
     }
   }
+
   return [...found.values()].sort(
     (a, b) => RESALE_GROUPS.indexOf(a.group) - RESALE_GROUPS.indexOf(b.group),
   );

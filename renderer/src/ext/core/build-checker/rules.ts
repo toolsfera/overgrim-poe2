@@ -91,7 +91,11 @@ function readCurve(
       minimum: requiredNumber(point, "minimum", p),
     };
   });
-  if (!curve.length) throw new FieldError(`${path}.${key}`, "non-empty array");
+
+  if (!curve.length) {
+    throw new FieldError(`${path}.${key}`, "non-empty array");
+  }
+
   assertAscending(
     curve.map((p) => p.level),
     `${path}.${key}`,
@@ -110,10 +114,14 @@ function assertAscending(values: number[], path: string): void {
  * ponto acima dele e `undefined` abaixo do primeiro (cedo demais para cobrar).
  */
 export function curveAt(curve: LevelCurve, level: number): number | undefined {
-  if (level < curve[0].level) return undefined;
+  if (level < curve[0].level) {
+    return undefined;
+  }
+
   for (let i = 1; i < curve.length; i++) {
     const a = curve[i - 1];
     const b = curve[i];
+
     if (level <= b.level) {
       return (
         a.minimum +
@@ -121,6 +129,7 @@ export function curveAt(curve: LevelCurve, level: number): number | undefined {
       );
     }
   }
+
   return curve[curve.length - 1].minimum;
 }
 
@@ -130,8 +139,12 @@ export function chaosTargetAt(
   level: number,
 ): number | undefined {
   let target: number | undefined;
+
   for (const t of rules.resistances.chaosTargets) {
-    if (t.fromLevel <= level) target = t.minimum;
+    if (t.fromLevel <= level) {
+      target = t.minimum;
+    }
   }
+
   return target;
 }

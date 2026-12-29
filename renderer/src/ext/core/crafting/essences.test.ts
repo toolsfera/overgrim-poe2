@@ -92,6 +92,7 @@ describe("essenceGuide", () => {
 
   it("a do Abismo vale para qualquer peça", () => {
     const abyss = row("Abyss", "normal");
+
     for (const cell of Object.values(abyss.cells)) {
       expect(cell.wholeGroup).toBe(true);
     }

@@ -22,16 +22,31 @@ export function supportCapacity(
   gems: ReadonlyMap<string, Gem>,
 ): SupportCapacity {
   const used: Record<GemAttribute, number> = { str: 0, dex: 0, int: 0 };
+
   for (const group of character.skills) {
-    if (!group.enabled) continue;
+    if (!group.enabled) {
+      continue;
+    }
+
     for (const gem of group.gems) {
-      if (!gem.enabled || !gem.isSupport) continue;
+      if (!gem.enabled || !gem.isSupport) {
+        continue;
+      }
+
       const info = gems.get(gem.name);
-      if (!info) continue;
+
+      if (!info) {
+        continue;
+      }
+
       const attr = gemAttribute(info);
-      if (attr) used[attr]++;
+
+      if (attr) {
+        used[attr]++;
+      }
     }
   }
+
   const { strength, dexterity, intelligence } = character.stats;
   return {
     str: {
@@ -59,17 +74,36 @@ export function attributeOverflow(
   capacity: SupportCapacity,
   gems: ReadonlyMap<string, Gem>,
 ): GemAttribute | null {
-  if (!put) return null;
+  if (!put) {
+    return null;
+  }
+
   const putGem = gems.get(put);
-  if (!putGem) return null;
+
+  if (!putGem) {
+    return null;
+  }
+
   const putAttr = gemAttribute(putGem);
-  if (!putAttr) return null;
+
+  if (!putAttr) {
+    return null;
+  }
+
   const max = capacity[putAttr].max;
-  if (max === undefined || capacity[putAttr].used < max) return null;
+
+  if (max === undefined || capacity[putAttr].used < max) {
+    return null;
+  }
+
   if (take) {
     const takeGem = gems.get(take);
-    if (takeGem && gemAttribute(takeGem) === putAttr) return null;
+
+    if (takeGem && gemAttribute(takeGem) === putAttr) {
+      return null;
+    }
   }
+
   return putAttr;
 }
 
@@ -97,22 +131,44 @@ export function stepRole(
   putGem?: Gem,
   takeGem?: Gem,
 ): StepRole {
-  if (step.useless) return "useless";
+  if (step.useless) {
+    return "useless";
+  }
+
   if (step.kind === "remove") {
     const attr = takeGem ? gemAttribute(takeGem) : null;
-    if (attr === "str") return "free_str";
-    if (attr === "dex") return "free_dex";
-    if (attr === "int") return "free_int";
+
+    if (attr === "str") {
+      return "free_str";
+    }
+
+    if (attr === "dex") {
+      return "free_dex";
+    }
+
+    if (attr === "int") {
+      return "free_int";
+    }
+
     return "free_slot";
   }
-  if (step.kind === "upgrade") return "upgrade";
+
+  if (step.kind === "upgrade") {
+    return "upgrade";
+  }
+
   if (putGem) {
     const text = `${putGem.name} ${putGem.tags.join(" ")}`;
+
     if (SURVIVAL_RE.test(text) && !/minion instability/i.test(putGem.name)) {
       return "survival";
     }
-    if (CLEAR_RE.test(text)) return "clear";
+
+    if (CLEAR_RE.test(text)) {
+      return "clear";
+    }
   }
+
   return "utility";
 }
 
@@ -131,7 +187,11 @@ export function parseUncutGem(item: {
   gemLevel?: number;
 }): UncutGemInfo | null {
   const match = UNCUT_RE.exec(item.info.refName.trim());
-  if (!match) return null;
+
+  if (!match) {
+    return null;
+  }
+
   const kind = match[1].toLowerCase() as UncutGemKind;
   const fromName = match[2] ? Number(match[2]) : undefined;
   const level =
@@ -147,7 +207,10 @@ const SPIRIT_TAGS = new Set(["Persistent", "Spirit", "Aura", "Meta"]);
 
 /** Indica se a habilidade sai de uma Gema de Espírito Bruta. */
 export function isSpiritSkill(gem: Gem): boolean {
-  if (gem.support) return false;
+  if (gem.support) {
+    return false;
+  }
+
   return gem.type === "Buff" || gem.tags.some((t) => SPIRIT_TAGS.has(t));
 }
 
@@ -192,13 +255,24 @@ export function uncutGemSuggestions(
 ): UncutSuggestion[] {
   if (uncut.kind === "support") {
     const out: UncutSuggestion[] = [];
+
     for (const card of input.cards) {
-      if (card.missing) continue;
+      if (card.missing) {
+        continue;
+      }
+
       for (const step of card.steps) {
-        if (step.kind === "remove" || !step.putRef) continue;
+        if (step.kind === "remove" || !step.putRef) {
+          continue;
+        }
+
         const gem = input.gems.get(step.putRef);
         const tier = gem?.tier ?? 0;
-        if (tier <= 0 || tier > uncut.level) continue;
+
+        if (tier <= 0 || tier > uncut.level) {
+          continue;
+        }
+
         out.push({
           kind: "support",
           gemRef: step.putRef,
@@ -211,6 +285,7 @@ export function uncutGemSuggestions(
         });
       }
     }
+
     return out.sort(
       (a, b) =>
         gainWorth(b.gain) - gainWorth(a.gain) || (b.tier ?? 0) - (a.tier ?? 0),
@@ -219,13 +294,28 @@ export function uncutGemSuggestions(
 
   const wantSpirit = uncut.kind === "spirit";
   const out: UncutSuggestion[] = [];
+
   for (const card of input.cards) {
-    if (!card.missing) continue;
+    if (!card.missing) {
+      continue;
+    }
+
     const gem = input.gems.get(card.skillRef);
-    if (!gem) continue;
-    if (isSpiritSkill(gem) !== wantSpirit) continue;
+
+    if (!gem) {
+      continue;
+    }
+
+    if (isSpiritSkill(gem) !== wantSpirit) {
+      continue;
+    }
+
     const tier = gem.tier > 0 ? gem.tier : 1;
-    if (tier > uncut.level) continue;
+
+    if (tier > uncut.level) {
+      continue;
+    }
+
     out.push({
       kind: "new-skill",
       gemRef: card.skillRef,
@@ -234,10 +324,18 @@ export function uncutGemSuggestions(
       tier,
     });
   }
+
   for (const low of input.lowGems) {
-    if (low.now >= uncut.level) continue;
+    if (low.now >= uncut.level) {
+      continue;
+    }
+
     const gem = input.gems.get(low.ref);
-    if (gem && isSpiritSkill(gem) !== wantSpirit) continue;
+
+    if (gem && isSpiritSkill(gem) !== wantSpirit) {
+      continue;
+    }
+
     out.push({
       kind: "level-up",
       gemRef: low.ref,
@@ -246,6 +344,7 @@ export function uncutGemSuggestions(
       nowLevel: low.now,
     });
   }
+
   return out;
 }
 
@@ -273,7 +372,9 @@ export function readyGemBuildHint(
     if (card.missing && card.skillRef === gemName) {
       return { status: "needed", skillName: card.skillName, action: "add" };
     }
+
     const step = card.steps.find((s) => s.putRef === gemName);
+
     if (step) {
       return {
         status: "needed",
@@ -284,12 +385,17 @@ export function readyGemBuildHint(
       };
     }
   }
+
   for (const group of input.character.skills) {
-    if (!group.enabled) continue;
+    if (!group.enabled) {
+      continue;
+    }
+
     const active = group.gems.filter((g) => g.enabled);
     const match = active.find(
       (g) => g.name === gemName || g.name.split(": ")[0] === gemName,
     );
+
     if (match) {
       const skill = active.find((g) => !g.isSupport);
       return {
@@ -298,6 +404,7 @@ export function readyGemBuildHint(
       };
     }
   }
+
   return { status: "outside" };
 }
 
@@ -311,17 +418,28 @@ export function guideIncompatibility(
   putRef: string | undefined,
   gems: ReadonlyMap<string, Gem>,
 ): GuideIncompatibility | undefined {
-  if (!skillRef || !putRef) return undefined;
+  if (!skillRef || !putRef) {
+    return undefined;
+  }
+
   const skill = gems.get(skillRef.split(": ")[0]);
   const support = gems.get(putRef);
-  if (!skill || !support || !support.support || skill.support) return undefined;
-  if (canSupport(support, skill)) return undefined;
+
+  if (!skill || !support || !support.support || skill.support) {
+    return undefined;
+  }
+
+  if (canSupport(support, skill)) {
+    return undefined;
+  }
+
   if (
     support.exclude.includes("MinionsAreUndamagable") &&
     skill.skillTypes.includes("MinionsAreUndamagable")
   ) {
     return "undamageable_minions";
   }
+
   return "incompatible";
 }
 
@@ -330,7 +448,10 @@ export function nextGemStageLevel(
   plan: BuildPlan | undefined,
   level: number,
 ): number | null {
-  if (!plan) return null;
+  if (!plan) {
+    return null;
+  }
+
   const range = stageRange(plan, level);
   return range.max < MAX_CHARACTER_LEVEL ? range.max + 1 : null;
 }

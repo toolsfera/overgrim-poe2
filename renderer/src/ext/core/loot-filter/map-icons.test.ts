@@ -39,10 +39,13 @@ describe("ícones do mapa por assunto", () => {
     expect(after.map(({ size, color }) => [size, color])).toEqual(
       before.map(({ size, color }) => [size, color]),
     );
+
     for (const { type, color, shape } of after) {
       const subject = mapSubjectOf(type);
-      if (subject && color !== "Pink")
+
+      if (subject && color !== "Pink") {
         expect(shape).toBe(SUBJECT_SHAPES[subject]);
+      }
     }
   });
 

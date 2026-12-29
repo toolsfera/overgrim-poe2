@@ -41,11 +41,19 @@ export function campaignOverview(
   const order = new Map(data.areas.map((area, i) => [area.id, i]));
   const progress = (value: (r: QuestReward) => number, act?: number) => {
     const result: Progress = { done: 0, total: 0 };
+
     for (const reward of data.rewards) {
-      if (act !== undefined && areas.get(reward.area)?.act !== act) continue;
+      if (act !== undefined && areas.get(reward.area)?.act !== act) {
+        continue;
+      }
+
       result.total += value(reward);
-      if (taken.has(rewardKey(reward))) result.done += value(reward);
+
+      if (taken.has(rewardKey(reward))) {
+        result.done += value(reward);
+      }
     }
+
     return result;
   };
   const passed = (area: CampaignArea) =>

@@ -11,11 +11,19 @@ export function statLine(
   ref: string,
 ): { text: string; negatives: string[] } | undefined {
   const entry = STAT_BY_REF_V2(ref);
-  if (!entry) return undefined;
+
+  if (!entry) {
+    return undefined;
+  }
+
   const stats: Stat[] = "stats" in entry ? entry.stats : [entry];
   const stat = stats.find((s) => s.ref === ref);
   const main = stat?.matchers.find((m) => !m.negate && m.value === undefined);
-  if (!stat || !main) return undefined;
+
+  if (!stat || !main) {
+    return undefined;
+  }
+
   return {
     text: main.string,
     negatives: stat.matchers
@@ -33,7 +41,11 @@ export function clientLabel(key: string): string | undefined {
 /** "Waystone (Tier #)" → "Pedra-guia (Nível #)", pelo nome da base de nível 1. */
 export function baseNameTemplate(refTemplate: string): string | undefined {
   const name = ITEM_BY_REF("ITEM", refTemplate.replace("#", "1"))?.[0]?.name;
-  if (!name) return undefined;
+
+  if (!name) {
+    return undefined;
+  }
+
   // O último "1" do nome é o nível.
   return name.replace(/1(?!.*\d)/, "#");
 }

@@ -30,7 +30,10 @@ export function progressAt(
   areas: CampaignArea[],
   areaId: string | undefined,
 ): LoreProgress {
-  if (!areaId) return NO_PROGRESS;
+  if (!areaId) {
+    return NO_PROGRESS;
+  }
+
   const index = indexOf(areas, areaId);
   return index < 0 ? NO_PROGRESS : { act: areas[index].act, index };
 }
@@ -42,7 +45,9 @@ export function progressThroughAct(
 ): LoreProgress {
   let index = -1;
   areas.forEach((a, i) => {
-    if (a.act <= act) index = i;
+    if (a.act <= act) {
+      index = i;
+    }
   });
   return { act, index };
 }
@@ -53,7 +58,10 @@ export function furtherArea(
   current: string | undefined,
   next: string,
 ): string {
-  if (!current) return next;
+  if (!current) {
+    return next;
+  }
+
   return indexOf(areas, next) > indexOf(areas, current) ? next : current;
 }
 
@@ -67,11 +75,18 @@ export function progressForLevel(
   areas: CampaignArea[],
   level: number,
 ): LoreProgress {
-  if (level <= 0 || !areas.length) return NO_PROGRESS;
-  let index = -1;
-  for (let i = 0; i < areas.length; i++) {
-    if (areas[i].level > 0 && areas[i].level <= level) index = i;
+  if (level <= 0 || !areas.length) {
+    return NO_PROGRESS;
   }
+
+  let index = -1;
+
+  for (let i = 0; i < areas.length; i++) {
+    if (areas[i].level > 0 && areas[i].level <= level) {
+      index = i;
+    }
+  }
+
   return index < 0 ? NO_PROGRESS : { act: areas[index].act, index };
 }
 
@@ -86,7 +101,11 @@ export function isCharacterOpen(
   progress: LoreProgress,
 ): boolean {
   const index = character.area ? indexOf(areas, character.area) : -1;
-  if (index < 0) return isActOpen(character.act, progress);
+
+  if (index < 0) {
+    return isActOpen(character.act, progress);
+  }
+
   return progress.index >= index;
 }
 
@@ -97,7 +116,11 @@ export function charactersAt(
   areaId: string,
 ): LoreCharacter[] {
   const index = indexOf(areas, areaId);
-  if (index < 0) return [];
+
+  if (index < 0) {
+    return [];
+  }
+
   return characters.filter(
     (c) => c.area !== undefined && indexOf(areas, c.area) === index,
   );

@@ -38,7 +38,11 @@ const JSON_DATA = JSON.stringify({
 
 function data() {
   const r = parseCampaign(JSON_DATA);
-  if (r.isErr()) throw new Error(JSON.stringify(r.error));
+
+  if (r.isErr()) {
+    throw new Error(JSON.stringify(r.error));
+  }
+
   return r.value;
 }
 

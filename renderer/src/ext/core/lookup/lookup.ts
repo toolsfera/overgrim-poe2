@@ -59,11 +59,26 @@ function score(
   query: string,
   terms: string[],
 ): number | null {
-  if (!matchesSearch(entry.haystack, terms)) return null;
-  if (entry.normalizedLabel === query) return 0;
-  if (entry.normalizedLabel.startsWith(query)) return 1;
-  if (entry.nameHaystack.includes(` ${query}`)) return 2;
-  if (matchesSearch(entry.nameHaystack, terms)) return 3;
+  if (!matchesSearch(entry.haystack, terms)) {
+    return null;
+  }
+
+  if (entry.normalizedLabel === query) {
+    return 0;
+  }
+
+  if (entry.normalizedLabel.startsWith(query)) {
+    return 1;
+  }
+
+  if (entry.nameHaystack.includes(` ${query}`)) {
+    return 2;
+  }
+
+  if (matchesSearch(entry.nameHaystack, terms)) {
+    return 3;
+  }
+
   return 4;
 }
 
@@ -74,7 +89,11 @@ export function searchLookup<T extends IndexedEntry>(
   limit = 40,
 ): T[] {
   const terms = searchTerms(query);
-  if (!terms.length) return [];
+
+  if (!terms.length) {
+    return [];
+  }
+
   const normalized = terms.join(" ");
   const order = new Map(LOOKUP_KINDS.map((k, i) => [k, i]));
   return entries

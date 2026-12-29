@@ -60,11 +60,19 @@ function tagSets(
   data: ModTierData,
 ): Array<{ type: string; tags: Set<string> }> {
   const seen = new Map<string, { type: string; tags: Set<string> }>();
+
   for (const { type, tags } of Object.values(data.bases)) {
-    if (SKIPPED_TYPES.has(type)) continue;
+    if (SKIPPED_TYPES.has(type)) {
+      continue;
+    }
+
     const key = `${type}|${[...tags].sort().join()}`;
-    if (!seen.has(key)) seen.set(key, { type, tags: new Set(tags) });
+
+    if (!seen.has(key)) {
+      seen.set(key, { type, tags: new Set(tags) });
+    }
   }
+
   return [...seen.values()];
 }
 
@@ -84,26 +92,41 @@ export function modProbes(data: ModTierData, level: number): ModProbe[] {
     string,
     { best: TierMod; bestTypes: string[]; types: Set<string> }
   >();
+
   for (const mod of data.mods) {
-    if (mod.level > level || mod.id.startsWith("Local")) continue;
+    if (mod.level > level || mod.id.startsWith("Local")) {
+      continue;
+    }
+
     const types = typesOf(mod);
-    if (!types.length) continue;
+
+    if (!types.length) {
+      continue;
+    }
+
     const key = mod.stats
       .map((s) => s.hash)
       .sort((a, b) => a - b)
       .join();
     const family = families.get(key);
+
     if (!family) {
       families.set(key, { best: mod, bestTypes: types, types: new Set(types) });
       continue;
     }
-    for (const type of types) family.types.add(type);
+
+    for (const type of types) {
+      family.types.add(type);
+    }
+
     const wider = types.length - family.bestTypes.length;
+
     if (wider > 0 || (wider === 0 && mod.level > family.best.level)) {
       family.best = mod;
       family.bestTypes = types;
     }
   }
+
   return [...families].map(([key, { best, types }]) => ({
     key,
     text: best.text,
@@ -170,10 +193,15 @@ export function usableTier(
   names: Iterable<string>,
 ): number {
   let tier = 1;
+
   for (const name of names) {
     const gem = gems.get(name);
-    if (gem?.support && gem.tier) tier = Math.max(tier, gem.tier);
+
+    if (gem?.support && gem.tier) {
+      tier = Math.max(tier, gem.tier);
+    }
   }
+
   return tier;
 }
 
@@ -212,29 +240,44 @@ export function supportReport(
     above: 0,
     uncuttable: 0,
   };
+
   for (const option of options) {
     const gem = gems.get(option.name);
+
     // Sem nome no jogo não dá para procurar nem comprar.
-    if (!gem) continue;
+    if (!gem) {
+      continue;
+    }
+
     const tier = gem.tier ?? undefined;
     const inGuide = filter.guide.has(option.name);
+
     if (inGuide) {
       report.better.push({ ...option, tier, inGuide });
       continue;
     }
+
     if (!tier && !filter.uncuttable) {
       report.uncuttable++;
       continue;
     }
+
     if (tier && tier > filter.maxTier) {
       report.above++;
       continue;
     }
+
     const row = { ...option, tier, inGuide };
-    if (!changes(option.gain)) report.same.push(row);
-    else if (option.gain > 0) report.better.push(row);
-    else report.worse++;
+
+    if (!changes(option.gain)) {
+      report.same.push(row);
+    } else if (option.gain > 0) {
+      report.better.push(row);
+    } else {
+      report.worse++;
+    }
   }
+
   report.better.sort((a, b) => b.gain - a.gain);
   report.same.sort((a, b) => a.name.localeCompare(b.name));
   return report;

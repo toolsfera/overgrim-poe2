@@ -14,9 +14,18 @@ export function escapeRegex(text: string): string {
 }
 
 function digitClass(lo: number, hi: number): string {
-  if (lo === 0 && hi === 9) return "\\d";
-  if (lo === hi) return String(lo);
-  if (hi - lo === 1) return `[${lo}${hi}]`;
+  if (lo === 0 && hi === 9) {
+    return "\\d";
+  }
+
+  if (lo === hi) {
+    return String(lo);
+  }
+
+  if (hi - lo === 1) {
+    return `[${lo}${hi}]`;
+  }
+
   return `[${lo}-${hi}]`;
 }
 
@@ -31,18 +40,28 @@ const group = (alts: string[]) =>
  */
 export function numberAtLeast(min: number): string {
   const n = Math.min(999, Math.floor(min));
-  if (!(n > 1)) return "\\d+";
+
+  if (!(n > 1)) {
+    return "\\d+";
+  }
+
   const digits = String(n);
   const len = digits.length;
   const alts: string[] = [];
+
   for (let i = 0; i < len; i++) {
     const d = Number(digits[i]);
     const lo = i === len - 1 ? d : d + 1;
-    if (lo > 9) continue;
+
+    if (lo > 9) {
+      continue;
+    }
+
     alts.push(
       digits.slice(0, i) + digitClass(lo, 9) + "\\d".repeat(len - 1 - i),
     );
   }
+
   alts.push("\\d".repeat(len + 1));
   return group(alts);
 }
@@ -50,6 +69,7 @@ export function numberAtLeast(min: number): string {
 /** Regex de um inteiro entre `min` e `max` (inclusive), para o nível da pedra-guia. */
 export function numberInRange(min: number, max: number): string {
   const byPrefix = new Map<string, number[]>();
+
   for (let v = Math.max(0, min); v <= max; v++) {
     const s = String(v);
     const prefix = s.slice(0, -1);
@@ -57,16 +77,23 @@ export function numberInRange(min: number, max: number): string {
     list.push(Number(s.at(-1)));
     byPrefix.set(prefix, list);
   }
+
   const alts: string[] = [];
+
   for (const [prefix, lasts] of byPrefix) {
     // Sequências contínuas viram uma classe: 0..6 → [0-6].
     let start = lasts[0];
+
     for (let i = 1; i <= lasts.length; i++) {
-      if (i < lasts.length && lasts[i] === lasts[i - 1] + 1) continue;
+      if (i < lasts.length && lasts[i] === lasts[i - 1] + 1) {
+        continue;
+      }
+
       alts.push(prefix + digitClass(start, lasts[i - 1]));
       start = lasts[i];
     }
   }
+
   return alts.length ? group(alts) : "";
 }
 
@@ -86,18 +113,33 @@ export function distinctiveChunk(text: string, others: string[]): string {
     .map((l) => l.trim().split(/\s+/).filter(Boolean));
   const lowered = others.map((o) => o.toLowerCase());
   const longest = Math.max(0, ...lines.map((w) => w.length));
+
   for (let size = 1; size <= longest; size++) {
     let best: string | undefined;
+
     for (const words of lines) {
       for (let i = 0; i + size <= words.length; i++) {
         const chunk = words.slice(i, i + size).join(" ");
-        if (letters(chunk) < 5 || chunk.includes("#")) continue;
-        if (lowered.some((o) => o.includes(chunk))) continue;
-        if (!best || chunk.length < best.length) best = chunk;
+
+        if (letters(chunk) < 5 || chunk.includes("#")) {
+          continue;
+        }
+
+        if (lowered.some((o) => o.includes(chunk))) {
+          continue;
+        }
+
+        if (!best || chunk.length < best.length) {
+          best = chunk;
+        }
       }
     }
-    if (best) return best;
+
+    if (best) {
+      return best;
+    }
   }
+
   const first = lines.find((w) => w.length) ?? [];
   return first.filter((w) => !w.includes("#")).join(" ");
 }
@@ -114,19 +156,27 @@ export function statFragment(
 ): string {
   const parts = template.split("#");
   const holes = parts.length - 1;
+
   if (min === undefined || holes !== 1) {
     // Com o "#" no lugar: sem ele, "em #%" viraria "em %", que não existe no item.
     return escapeRegex(distinctiveChunk(template, others));
   }
+
   const [before, after] = parts;
   // "%" e afins colados no número fecham o número na busca.
   const stuck = /^\S*/.exec(after)?.[0] ?? "";
   const number = numberAtLeast(min) + escapeRegex(stuck.toLowerCase());
+
   if (letters(before) >= 5) {
     return `${escapeRegex(distinctiveChunk(before, others))}.*${number}`;
   }
+
   const rest = after.slice(stuck.length);
-  if (letters(rest) < 5) return number;
+
+  if (letters(rest) < 5) {
+    return number;
+  }
+
   return `${number}.*${escapeRegex(distinctiveChunk(rest, others))}`;
 }
 
@@ -173,12 +223,26 @@ export function buildSearch(opts: {
 }): string {
   const terms: string[] = [];
   const include = opts.include.filter(Boolean);
+
   if (include.length) {
-    if (opts.mode === "any") terms.push(`"${include.join("|")}"`);
-    else terms.push(...include.map((f) => `"${f}"`));
+    if (opts.mode === "any") {
+      terms.push(`"${include.join("|")}"`);
+    } else {
+      terms.push(...include.map((f) => `"${f}"`));
+    }
   }
-  for (const e of opts.extra ?? []) if (e) terms.push(e);
+
+  for (const e of opts.extra ?? []) {
+    if (e) {
+      terms.push(e);
+    }
+  }
+
   const exclude = (opts.exclude ?? []).filter(Boolean);
-  if (exclude.length) terms.push(`"!${exclude.join("|")}"`);
+
+  if (exclude.length) {
+    terms.push(`"!${exclude.join("|")}"`);
+  }
+
   return terms.join(" ");
 }

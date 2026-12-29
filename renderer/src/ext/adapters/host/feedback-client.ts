@@ -66,7 +66,9 @@ export function installErrorLog(app: App): void {
   };
   window.addEventListener("error", (event) => {
     // Sem `error` é aviso do navegador (ResizeObserver), não defeito.
-    if (event.error) reportClientError(event.error);
+    if (event.error) {
+      reportClientError(event.error);
+    }
   });
   window.addEventListener("unhandledrejection", (event) => {
     reportClientError(event.reason);

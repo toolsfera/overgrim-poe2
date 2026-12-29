@@ -51,13 +51,22 @@ export function applySwaps(
   swaps: readonly DoneSwap[],
 ): CharacterSnapshot {
   let { skills } = character;
+
   for (const { skill, put, take } of swaps) {
     const group = groupOf(skills, skill);
-    if (!group) continue;
+
+    if (!group) {
+      continue;
+    }
+
     const gems = [...group.gems];
     const at = gems.findIndex((g) => g.isSupport && g.name === take);
-    if (at >= 0) gems.splice(at, 1);
-    if (put)
+
+    if (at >= 0) {
+      gems.splice(at, 1);
+    }
+
+    if (put) {
       gems.splice(at >= 0 ? at : gems.length, 0, {
         gemId: put.id,
         name: put.name,
@@ -66,7 +75,10 @@ export function applySwaps(
         isSupport: true,
         enabled: true,
       });
+    }
+
     skills = skills.map((s) => (s === group ? { ...group, gems } : s));
   }
+
   return { ...character, skills };
 }

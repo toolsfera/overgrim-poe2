@@ -100,18 +100,29 @@ const sampleCache = new Map<string, string | undefined>();
  * de blocos que não listam `BaseType` (ex.: "Fishing Rods" -> "Fishing Rod").
  */
 export function sampleBaseOfClass(filterClass: string): string | undefined {
-  if (sampleCache.has(filterClass)) return sampleCache.get(filterClass);
+  if (sampleCache.has(filterClass)) {
+    return sampleCache.get(filterClass);
+  }
+
   let found: string | undefined;
+
   for (const [category, cls] of Object.entries(FILTER_CLASS_BY_CATEGORY)) {
-    if (cls !== filterClass) continue;
+    if (cls !== filterClass) {
+      continue;
+    }
+
     for (const item of ITEMS_ITERATOR(`"category": "${category}"`)) {
       if (item.namespace === "ITEM") {
         found = item.refName;
         break;
       }
     }
-    if (found) break;
+
+    if (found) {
+      break;
+    }
   }
+
   sampleCache.set(filterClass, found);
   return found;
 }
@@ -147,16 +158,30 @@ const artCache = new Map<string, string | undefined>();
 
 /** A arte de uma base da `Class` do filtro, para escolher a classe pela imagem. */
 export function artOfClass(filterClass: string): string | undefined {
-  if (artCache.has(filterClass)) return artCache.get(filterClass);
+  if (artCache.has(filterClass)) {
+    return artCache.get(filterClass);
+  }
+
   let art = itemIcon(ART_BASE[filterClass] ?? "");
+
   for (const [category, cls] of Object.entries(FILTER_CLASS_BY_CATEGORY)) {
-    if (art || cls !== filterClass) continue;
+    if (art || cls !== filterClass) {
+      continue;
+    }
+
     for (const item of ITEMS_ITERATOR(`"category": "${category}"`)) {
-      if (item.namespace !== "ITEM") continue;
+      if (item.namespace !== "ITEM") {
+        continue;
+      }
+
       art = itemIcon(item.refName);
-      if (art) break;
+
+      if (art) {
+        break;
+      }
     }
   }
+
   artCache.set(filterClass, art);
   return art;
 }
@@ -178,10 +203,18 @@ export function weaponClassesOfBuild(
   items: { slot: string; baseType?: string }[],
 ): string[] {
   const classes = new Set<string>();
+
   for (const item of items) {
-    if (!WEAPON_SLOTS.has(item.slot) || !item.baseType) continue;
+    if (!WEAPON_SLOTS.has(item.slot) || !item.baseType) {
+      continue;
+    }
+
     const filterClass = filterClassOfBase(item.baseType);
-    if (filterClass) classes.add(filterClass);
+
+    if (filterClass) {
+      classes.add(filterClass);
+    }
   }
+
   return [...classes].sort();
 }

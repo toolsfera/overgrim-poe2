@@ -4,7 +4,11 @@ import { canSupport, supportsFor, typeExpressionMatches } from "./gem-support";
 
 function gems(list: object[]): Gem[] {
   const r = parseGems(JSON.stringify({ gems: list }));
-  if (r.isErr()) throw new Error(JSON.stringify(r.error));
+
+  if (r.isErr()) {
+    throw new Error(JSON.stringify(r.error));
+  }
+
   return r.value;
 }
 

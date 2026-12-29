@@ -121,10 +121,15 @@ export function layoutCost(
 ): { total: number; missing: number } {
   let total = 0;
   let missing = 0;
+
   for (const { tab: id } of layout.tabs) {
     const points = tabs.find((tab) => tab.id === id)?.points ?? 0;
     total += points;
-    if (id && !owned.includes(id)) missing += points;
+
+    if (id && !owned.includes(id)) {
+      missing += points;
+    }
   }
+
   return { total, missing };
 }

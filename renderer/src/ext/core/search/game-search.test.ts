@@ -19,6 +19,7 @@ describe("números na busca", () => {
     for (const min of [2, 5, 9, 10, 45, 70, 75, 99, 100, 150]) {
       // Na busca o trecho vem depois de ".*", que casa com o fim do número.
       const re = new RegExp(`.*${numberAtLeast(min)}%`);
+
       for (let v = 0; v <= 400; v++) {
         expect(re.test(`+${v}%`), `${min} vs ${v}`).toBe(v >= min);
       }
@@ -32,9 +33,11 @@ describe("números na busca", () => {
 
   it("faixa de níveis exata", () => {
     const re = new RegExp(`^${numberInRange(7, 16)}$`);
+
     for (let v = 1; v <= 20; v++) {
       expect(re.test(String(v)), String(v)).toBe(v >= 7 && v <= 16);
     }
+
     expect(numberInRange(7, 16)).toBe("([7-9]|1[0-6])");
   });
 });

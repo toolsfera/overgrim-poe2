@@ -18,7 +18,10 @@ export function localStorageTranslationCache(
   let entries: Map<string, string> | undefined;
 
   const load = (): Map<string, string> => {
-    if (entries) return entries;
+    if (entries) {
+      return entries;
+    }
+
     try {
       const raw = JSON.parse(storage.getItem(STORAGE_KEY) ?? "[]") as unknown;
       entries = new Map(
@@ -34,6 +37,7 @@ export function localStorageTranslationCache(
     } catch {
       entries = new Map();
     }
+
     return entries;
   };
 
@@ -41,11 +45,16 @@ export function localStorageTranslationCache(
     get: (key) => load().get(key),
     set(newEntries) {
       const map = load();
+
       for (const [k, v] of newEntries) {
         map.delete(k);
         map.set(k, v);
       }
-      while (map.size > MAX_ENTRIES) map.delete(map.keys().next().value!);
+
+      while (map.size > MAX_ENTRIES) {
+        map.delete(map.keys().next().value!);
+      }
+
       try {
         storage.setItem(STORAGE_KEY, JSON.stringify([...map]));
       } catch {

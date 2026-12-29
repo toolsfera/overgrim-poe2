@@ -25,12 +25,18 @@ describe("o que há em cada área", () => {
 
   it("não repete a chave de um lugar e só liga a recompensas que existem", () => {
     const known = new Set(campaign.rewards.map(rewardKey));
+
     for (const [id, { sights: list }] of sights) {
       const keys = sightRows(id, list, campaign.rewards, () => "open").map(
         (r) => r.key,
       );
       expect(new Set(keys).size, id).toBe(keys.length);
-      for (const s of list) if (s.reward) expect(known).toContain(s.reward);
+
+      for (const s of list) {
+        if (s.reward) {
+          expect(known).toContain(s.reward);
+        }
+      }
     }
   });
 

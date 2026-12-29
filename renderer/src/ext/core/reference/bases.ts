@@ -66,10 +66,14 @@ export interface BaseItem {
 }
 
 function strings(raw: unknown, path: string): string[] {
-  if (raw === undefined) return [];
+  if (raw === undefined) {
+    return [];
+  }
+
   if (!Array.isArray(raw) || raw.some((v) => typeof v !== "string")) {
     throw new FieldError(path, "string[]");
   }
+
   return raw as string[];
 }
 
@@ -83,9 +87,14 @@ function optionalObject(
 
 function readDamage(w: JsonObject, path: string): BaseDamage[] {
   const out: BaseDamage[] = [];
+
   for (const kind of DAMAGE_KINDS) {
     const raw = w[kind];
-    if (raw === undefined) continue;
+
+    if (raw === undefined) {
+      continue;
+    }
+
     if (
       !Array.isArray(raw) ||
       raw.length !== 2 ||
@@ -93,8 +102,10 @@ function readDamage(w: JsonObject, path: string): BaseDamage[] {
     ) {
       throw new FieldError(`${path}.${kind}`, "[number, number]");
     }
+
     out.push({ kind, min: raw[0] as number, max: raw[1] as number });
   }
+
   return out;
 }
 
@@ -131,9 +142,13 @@ function readBase(raw: unknown, path: string): BaseItem {
     duration: optionalNumber(f, "duration", `${path}.flask`),
     charges: optionalNumber(f, "chargesMax", `${path}.flask`),
   };
+
   for (const key of BASE_STATS) {
-    if (stats[key] === undefined) Reflect.deleteProperty(stats, key);
+    if (stats[key] === undefined) {
+      Reflect.deleteProperty(stats, key);
+    }
   }
+
   return {
     name: requiredString(obj, "name", path),
     type: requiredString(obj, "type", path),
@@ -154,7 +169,11 @@ function readBase(raw: unknown, path: string): BaseItem {
 export function parseBaseData(json: string): Result<BaseItem[], JsonReadError> {
   return readJson(json, (raw) => {
     const root = asObject(raw, "$");
-    if (!Array.isArray(root.bases)) throw new FieldError("$.bases", "array");
+
+    if (!Array.isArray(root.bases)) {
+      throw new FieldError("$.bases", "array");
+    }
+
     return root.bases.map((b, i) => readBase(b, `$.bases[${i}]`));
   });
 }
@@ -170,7 +189,11 @@ export function isRunicVariant(name: string): boolean {
 /** Classes que têm bases, com a contagem de cada uma. */
 export function baseClasses(list: BaseItem[]): Map<string, number> {
   const out = new Map<string, number>();
-  for (const b of list) out.set(b.type, (out.get(b.type) ?? 0) + 1);
+
+  for (const b of list) {
+    out.set(b.type, (out.get(b.type) ?? 0) + 1);
+  }
+
   return out;
 }
 
@@ -195,13 +218,25 @@ export function sortBases(
   const value = (b: BaseItem) =>
     key === "level" ? b.level : key === "name" ? 0 : b.stats[key];
   return [...list].sort((a, b) => {
-    if (key === "name") return sign * label(a).localeCompare(label(b));
+    if (key === "name") {
+      return sign * label(a).localeCompare(label(b));
+    }
+
     const va = value(a);
     const vb = value(b);
-    if (va === undefined && vb !== undefined) return 1;
-    if (vb === undefined && va !== undefined) return -1;
-    if (va !== undefined && vb !== undefined && va !== vb)
+
+    if (va === undefined && vb !== undefined) {
+      return 1;
+    }
+
+    if (vb === undefined && va !== undefined) {
+      return -1;
+    }
+
+    if (va !== undefined && vb !== undefined && va !== vb) {
       return sign * (va - vb);
+    }
+
     return a.level - b.level || label(a).localeCompare(label(b));
   });
 }

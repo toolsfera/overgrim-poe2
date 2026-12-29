@@ -20,7 +20,11 @@ const signed = (line: string) => line.replace(/^(?=\d[\d.]*%? to \D)/, "+");
 /** A peça como o PoB guarda no arquivo da build; `null` sem a base, que ele precisa conhecer. */
 export function pobItemText(item: Omit<SnapshotItem, "slot">): string | null {
   const { rarity = "normal", baseType, implicits = [], mods = [] } = item;
-  if (!baseType) return null;
+
+  if (!baseType) {
+    return null;
+  }
+
   // Raro e único têm o nome numa linha e a base na outra; nos demais a linha é a base.
   const named = rarity === "rare" || rarity === "unique";
   return [

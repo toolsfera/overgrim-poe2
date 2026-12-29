@@ -28,14 +28,23 @@ export function marketTargets(
 ): MarketTargets {
   const bases = new Set<string>();
   const items = new Set<string>();
+
   for (const { name, base, divine } of priced) {
     const kept = base
       ? current?.bases?.includes(base)
       : current?.items?.includes(name);
-    if (divine < (kept ? min * KEEP_FACTOR : min)) continue;
-    if (base) bases.add(base);
-    else items.add(name);
+
+    if (divine < (kept ? min * KEEP_FACTOR : min)) {
+      continue;
+    }
+
+    if (base) {
+      bases.add(base);
+    } else {
+      items.add(name);
+    }
   }
+
   return { bases: [...bases].sort(), items: [...items].sort() };
 }
 
@@ -51,14 +60,21 @@ export function sameTargets(
 function matchBlock(block: FilterBlock, targets: MarketTargets) {
   const lines = block.lines.filter((l) => block.commented || !l.commented);
   const bases = lines.filter((line) => line.keyword === "BaseType");
+
   if (
     bases.length !== 1 ||
     !/^BaseType\s+==\s/.test(bases[0].text) ||
     lines.some((line) => line.keyword === "Continue")
-  )
+  ) {
     return undefined;
+  }
+
   const wanted = block.type === "uniques" ? targets.bases : targets.items;
-  if (!wanted.length) return undefined;
+
+  if (!wanted.length) {
+    return undefined;
+  }
+
   const names = quotedValues(bases[0].text).filter((n) => wanted.includes(n));
   return names.length ? { base: bases[0], names } : undefined;
 }
@@ -73,8 +89,12 @@ export function hiddenByFilter(
 ): { bases: Set<string>; items: Set<string> } {
   const hidden = { bases: new Set<string>(), items: new Set<string>() };
   const seen = { bases: new Set<string>(), items: new Set<string>() };
+
   for (const block of doc?.items ?? []) {
-    if (block.kind !== "block" || block.commented) continue;
+    if (block.kind !== "block" || block.commented) {
+      continue;
+    }
+
     const match = matchBlock(block, targets);
     const plain = block.lines.every(
       (line) =>
@@ -82,14 +102,22 @@ export function hiddenByFilter(
         isVisualKeyword(line.keyword) ||
         ["BaseType", "Rarity", "Class"].includes(line.keyword),
     );
-    if (!match || !plain) continue;
+
+    if (!match || !plain) {
+      continue;
+    }
+
     const kind = block.type === "uniques" ? "bases" : "items";
+
     for (const name of match.names) {
-      if (!seen[kind].has(name) && block.action === "Hide")
+      if (!seen[kind].has(name) && block.action === "Hide") {
         hidden[kind].add(name);
+      }
+
       seen[kind].add(name);
     }
   }
+
   return hidden;
 }
 
@@ -108,7 +136,11 @@ export function protectMarketItems(
     bases: protection.bases ?? [],
     items: protection.items ?? [],
   };
-  if (!targets.bases.length && !targets.items.length) return doc;
+
+  if (!targets.bases.length && !targets.items.length) {
+    return doc;
+  }
+
   const originals = new Map(
     source.items.flatMap((block) =>
       block.kind === "block" ? [[block.key, block] as const] : [],
@@ -117,14 +149,30 @@ export function protectMarketItems(
   return {
     ...doc,
     items: doc.items.flatMap((block): FilterDocument["items"] => {
-      if (block.kind !== "block") return [block];
-      if (!block.commented && block.action === "Show") return [block];
-      if (keepHidden(block)) return [block];
-      const original = originals.get(block.key);
-      if (!original || original.commented || original.action !== "Show")
+      if (block.kind !== "block") {
         return [block];
+      }
+
+      if (!block.commented && block.action === "Show") {
+        return [block];
+      }
+
+      if (keepHidden(block)) {
+        return [block];
+      }
+
+      const original = originals.get(block.key);
+
+      if (!original || original.commented || original.action !== "Show") {
+        return [block];
+      }
+
       const match = matchBlock(block, targets);
-      if (!match) return [block];
+
+      if (!match) {
+        return [block];
+      }
+
       const names = match.names.map((name) => `"${name}"`).join(" ");
       const protectedBlock: FilterBlock = {
         ...original,

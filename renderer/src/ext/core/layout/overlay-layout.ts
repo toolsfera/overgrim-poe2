@@ -19,6 +19,7 @@ export function overlayLayoutFor(screen: {
   height: number;
 }): OverlayLayoutSpec {
   const { width, height } = screen;
+
   if (width >= 1760 && height > 864) {
     return {
       tier: "comfortable",
@@ -30,6 +31,7 @@ export function overlayLayoutFor(screen: {
       narrowWidth: false,
     };
   }
+
   if (width >= 1560 && height > 864) {
     return {
       tier: "compact-1680",
@@ -41,6 +43,7 @@ export function overlayLayoutFor(screen: {
       narrowWidth: false,
     };
   }
+
   return {
     tier: "notebook",
     sideWidth: width <= 1400 ? 340 : 360,

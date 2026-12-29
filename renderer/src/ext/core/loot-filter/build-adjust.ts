@@ -31,7 +31,10 @@ export function buildHiddenTiers(
   doc: FilterDocument,
   weaponClasses: string[],
 ): string[] {
-  if (weaponClasses.length === 0) return [];
+  if (weaponClasses.length === 0) {
+    return [];
+  }
+
   return levelingWeaponBlocks(doc)
     .filter((b) => b.action === "Show")
     .filter((b) => {

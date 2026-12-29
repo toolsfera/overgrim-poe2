@@ -42,7 +42,11 @@ export async function listBuildFiles(
   const body = await getJson<BuildFilesListResponse>(
     `${BUILD_FILES_ROUTE}?kind=${kind}`,
   );
-  if (body.isErr()) return err(body.error);
+
+  if (body.isErr()) {
+    return err(body.error);
+  }
+
   return body.value.ok
     ? ok({ folder: body.value.folder, files: body.value.files })
     : err(body.value.error);
@@ -56,7 +60,11 @@ export async function readBuildFile(
   const body = await getJson<BuildFileReadResponse>(
     `${BUILD_FILE_READ_ROUTE}?${query}`,
   );
-  if (body.isErr()) return err(body.error);
+
+  if (body.isErr()) {
+    return err(body.error);
+  }
+
   return body.value.ok ? ok(body.value.contents) : err(body.value.error);
 }
 
@@ -70,7 +78,11 @@ export async function trashBuildFile(
     `${BUILD_FILE_TRASH_ROUTE}?${query}`,
     "POST",
   );
-  if (body.isErr()) return err(body.error);
+
+  if (body.isErr()) {
+    return err(body.error);
+  }
+
   return body.value.ok ? ok(null) : err(body.value.error);
 }
 
@@ -81,9 +93,14 @@ export async function pobApp(
 ): Promise<
   Result<PobAppResponse, { kind: "host-unreachable"; detail: string }>
 > {
-  if (action === "status") return await getJson<PobAppResponse>(POB_APP_ROUTE);
-  if (action === "close")
+  if (action === "status") {
+    return await getJson<PobAppResponse>(POB_APP_ROUTE);
+  }
+
+  if (action === "close") {
     return await getJson<PobAppResponse>(POB_APP_CLOSE_ROUTE, "POST");
+  }
+
   const query = opts.force ? `?${POB_APP_FORCE_PARAM}=1` : "";
   // Abrir pode incluir a atualização do personagem, que espera o PoB baixar.
   return await getJson<PobAppResponse>(
@@ -122,8 +139,11 @@ async function getJson<T>(
       headers: { [EXT_CLIENT_HEADER]: "1" },
       signal: AbortSignal.timeout(timeoutMs),
     });
-    if (!res.ok)
+
+    if (!res.ok) {
       return err({ kind: "host-unreachable", detail: `HTTP ${res.status}` });
+    }
+
     return ok((await res.json()) as T);
   } catch (e) {
     return err({ kind: "host-unreachable", detail: (e as Error).message });

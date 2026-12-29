@@ -29,7 +29,10 @@ const TWO_SOCKET_CATEGORIES = new Set<ItemCategory>([
 ]);
 
 function supportsQuality(category?: ItemCategory): boolean {
-  if (!category) return false;
+  if (!category) {
+    return false;
+  }
+
   return (
     ARMOUR.has(category) ||
     WEAPON.has(category) ||
@@ -38,13 +41,17 @@ function supportsQuality(category?: ItemCategory): boolean {
 }
 
 function maxSocketsFor(category?: ItemCategory): number {
-  if (!category) return 0;
+  if (!category) {
+    return 0;
+  }
+
   if (
     TWO_SOCKET_CATEGORIES.has(category) ||
     WEAPON_TWO_HANDED_MELEE.has(category)
   ) {
     return 2;
   }
+
   return 1;
 }
 
@@ -68,6 +75,7 @@ export function endgameFinishPlan(item: ParsedItem): EndgameFinishPlan {
     const sockets = item.augmentSockets.augments;
     const hasEmpty = sockets.some((s) => s === null);
     const belowMax = sockets.length < maxSocketsFor(category);
+
     if (hasEmpty || belowMax) {
       steps.push({ kind: "sockets" });
     }
@@ -86,6 +94,7 @@ export function endgameFinishPlan(item: ParsedItem): EndgameFinishPlan {
   const hasDesecrated = item.newMods.some(
     (m) => m.info.type === ModifierType.Desecrated,
   );
+
   if (item.rarity === ItemRarity.Rare && !hasDesecrated) {
     steps.push({ kind: "desecrate" });
   }

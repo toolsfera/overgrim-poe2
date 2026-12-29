@@ -29,6 +29,7 @@ describe("caminho por tipo de build", () => {
       readPublicFile("ext-data/build-checker/templates.json"),
     )._unsafeUnwrap();
     expect(Object.keys(paths)).toEqual(templates.map((t) => t.id));
+
     for (const { stages } of Object.values(paths)) {
       const from = stages.map((stage) => stage.from);
       expect(from[0]).toBe(1);
@@ -39,27 +40,38 @@ describe("caminho por tipo de build", () => {
 
   it("só usa gemas que existem, já abertas no nível, com suportes que cabem", () => {
     const wrong: string[] = [];
-    for (const [id, { stages }] of Object.entries(paths))
+
+    for (const [id, { stages }] of Object.entries(paths)) {
       for (const { from, skills } of stages) {
         expect(skills[0].supports.length, `${id} ${from}`).toBeGreaterThan(0);
+
         for (const { name, supports } of skills) {
           const skill = gems.get(name);
-          if (!skill || GEM_LEVELS[skill.tier - 1] > from)
+
+          if (!skill || GEM_LEVELS[skill.tier - 1] > from) {
             wrong.push(`${id} ${from}: ${name}`);
+          }
+
           for (const support of supports) {
             const gem = gems.get(support.name);
-            if (!gem || !skill || !canSupport(gem, skill))
+
+            if (!gem || !skill || !canSupport(gem, skill)) {
               wrong.push(`${id} ${from}: ${name} + ${support.name}`);
-            else expect(gemToCut(support.name)).toBeTruthy();
+            } else {
+              expect(gemToCut(support.name)).toBeTruthy();
+            }
           }
         }
       }
+    }
+
     expect(wrong).toEqual([]);
   });
 
   it("os notáveis existem na árvore e há sugestão para toda classe do tipo", () => {
     for (const [id, { passives, ascendancies }] of Object.entries(paths)) {
       expect(ascendancies.length, id).toBeGreaterThan(0);
+
       for (const { notable, className } of ascendancies) {
         expect(tree.byId.get(notable.id)?.notable, notable.id).toBe(true);
         expect(
@@ -67,8 +79,10 @@ describe("caminho por tipo de build", () => {
           `${id} ${className}`,
         ).toBeGreaterThan(0);
       }
-      for (const { id: node } of Object.values(passives).flat())
+
+      for (const { id: node } of Object.values(passives).flat()) {
         expect(tree.byId.get(node)?.notable, node).toBe(true);
+      }
     }
   });
 

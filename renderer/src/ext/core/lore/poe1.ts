@@ -42,7 +42,11 @@ export function parsePoe1Lore(json: string): Result<Poe1Lore, JsonReadError> {
     const root = asObject(raw, "$");
     const items = (key: string) => {
       const list = root[key];
-      if (!Array.isArray(list)) throw new FieldError(`$.${key}`, "array");
+
+      if (!Array.isArray(list)) {
+        throw new FieldError(`$.${key}`, "array");
+      }
+
       return list as unknown[];
     };
     return {

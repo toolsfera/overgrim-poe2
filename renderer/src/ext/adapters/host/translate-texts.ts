@@ -41,11 +41,16 @@ export async function translateTexts(
         lang,
       ),
     );
-    if (answer.isErr()) return err({ kind: "ai", error: answer.error });
+
+    if (answer.isErr()) {
+      return err({ kind: "ai", error: answer.error });
+    }
 
     const parsed = parseTranslationOutput(answer.value, missing.length);
-    if (parsed.isErr())
+
+    if (parsed.isErr()) {
       return err({ kind: "bad-answer", detail: parsed.error });
+    }
 
     deps.cache.set(missing.map(([key], i) => [key, parsed.value[i]]));
   }

@@ -30,7 +30,11 @@ export function usableBases(
   const worn =
     row.current ?? bases.find((base) => base.name === row.item?.baseType);
   const profile = row.guideBase ?? worn;
-  if (!profile) return [];
+
+  if (!profile) {
+    return [];
+  }
+
   const skill = skillOf(profile);
   const comparable =
     row.current?.type === profile.type &&

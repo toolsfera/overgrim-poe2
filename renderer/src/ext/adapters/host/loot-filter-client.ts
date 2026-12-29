@@ -35,6 +35,7 @@ async function readJson<T>(
       folder: body.folder,
     });
   }
+
   return ok((await response.json()) as T);
 }
 

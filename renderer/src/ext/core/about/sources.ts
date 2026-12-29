@@ -30,22 +30,27 @@ export function parseDataSources(
   return readJson(json, (raw) => {
     const root = asObject(raw, "$");
     const reviewedAt = requiredString(root, "reviewedAt", "$");
+
     if (!/^\d{4}-\d{2}-\d{2}$/.test(reviewedAt)) {
       throw new FieldError("$.reviewedAt", "date AAAA-MM-DD");
     }
+
     if (!Array.isArray(root.sources)) {
       throw new FieldError("$.sources", "array");
     }
+
     return {
       reviewedAt,
       sources: root.sources.map((s, i) => {
         const path = `$.sources[${i}]`;
         const o = asObject(s, path);
         const url = requiredString(o, "url", path);
+
         // Só links https: a lista abre no navegador do app.
         if (!url.startsWith("https://")) {
           throw new FieldError(`${path}.url`, "https URL");
         }
+
         const feeds = asObject(o.feeds, `${path}.feeds`);
         const source: DataSource = {
           id: requiredString(o, "id", path),
@@ -57,7 +62,11 @@ export function parseDataSources(
           },
         };
         const license = optionalString(o, "license", path);
-        if (license) source.license = license;
+
+        if (license) {
+          source.license = license;
+        }
+
         return source;
       }),
     };

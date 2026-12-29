@@ -50,9 +50,13 @@ export function buildItemSearch(input: BuildSearchInput): string {
   const { slots, level, goodValues, resolve, maxLength } = input;
   const best = new Map<string, { rank: number; slots: number }>();
   let wantsResistance = false;
-  for (const slot of Object.values(slots))
+
+  for (const slot of Object.values(slots)) {
     for (const { template, rank } of slot?.priorities ?? []) {
-      if (rank > LAST_RANK) continue;
+      if (rank > LAST_RANK) {
+        continue;
+      }
+
       if (
         RESISTANCES.includes(template) ||
         /^#% (total|to all Elemental)\b.*Resistances?$/.test(template)
@@ -60,12 +64,14 @@ export function buildItemSearch(input: BuildSearchInput): string {
         wantsResistance = true;
         continue;
       }
+
       const seen = best.get(template);
       best.set(template, {
         rank: Math.min(rank, seen?.rank ?? rank),
         slots: (seen?.slots ?? 0) + 1,
       });
     }
+  }
 
   const share = Math.min(1, Math.max(LOWEST_SHARE, level / FULL_LEVEL));
   const minimum = (ref: string) => {
@@ -84,14 +90,17 @@ export function buildItemSearch(input: BuildSearchInput): string {
       const stat = resolve(ref);
       return stat && statFragment(stat.text, stat.others, minimum(ref));
     });
+
   if (wantsResistance) {
     // Uma linha só para todas: quatro trechos parecidos tomariam a caixa inteira.
     const word = sharedWord(
       ELEMENTAL.flatMap((ref) => resolve(ref)?.text ?? []),
     );
     const min = minimum(ELEMENTAL[0]);
-    if (word && min)
+
+    if (word && min) {
       fragments.push(`${numberAtLeast(min)}%.*${escapeRegex(word)}`);
+    }
   }
 
   // Um trecho comprido tira o lugar de dois mods: só entra se sobrar espaço.
@@ -100,13 +109,22 @@ export function buildItemSearch(input: BuildSearchInput): string {
 
   let text = "";
   const include: string[] = [];
+
   for (const fragment of fragments) {
-    if (!fragment || include.includes(fragment)) continue;
+    if (!fragment || include.includes(fragment)) {
+      continue;
+    }
+
     const next = buildSearch({ include: [...include, fragment], mode: "any" });
+
     // Um trecho longo não cabe, mas um mais curto adiante ainda pode caber.
-    if (next.length > maxLength) continue;
+    if (next.length > maxLength) {
+      continue;
+    }
+
     include.push(fragment);
     text = next;
   }
+
   return text;
 }

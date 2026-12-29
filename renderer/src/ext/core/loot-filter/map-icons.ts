@@ -79,7 +79,10 @@ export type MapShapes = Partial<Record<MapSubject, MinimapShape>>;
 
 /** `null`: o filtro ainda não conhece o item, e a marca dele fica como veio. */
 export function mapSubjectOf(type: string | undefined): MapSubject | null {
-  if (!type) return null;
+  if (!type) {
+    return null;
+  }
+
   return (
     SUBJECT_BY_TYPE.find(([prefix]) => type.startsWith(prefix))?.[1] ?? null
   );
@@ -91,12 +94,20 @@ const UNKNOWN_COLOR = "Pink";
 
 function convert(block: FilterBlock, shapes: MapShapes): FilterBlock {
   const subject = mapSubjectOf(block.type);
-  if (!subject) return block;
+
+  if (!subject) {
+    return block;
+  }
+
   const shape = shapes[subject] ?? SUBJECT_SHAPES[subject];
   let changed = false;
   const lines = block.lines.map((line) => {
     const [, icon, color] = ICON_LINE.exec(line.text.trim()) ?? [];
-    if (!icon || color === UNKNOWN_COLOR) return line;
+
+    if (!icon || color === UNKNOWN_COLOR) {
+      return line;
+    }
+
     changed = true;
     return { ...line, text: `${icon} ${shape}` };
   });
@@ -119,14 +130,20 @@ export function applyMapIcons(
 /** A cor mais comum de cada assunto que tem marca neste filtro. */
 export function subjectMarks(doc: FilterDocument): Map<MapSubject, string> {
   const count = new Map<MapSubject, Map<string, number>>();
+
   for (const block of blocksOf(doc)) {
     const subject = mapSubjectOf(block.type);
     const color = blockVisuals(block).minimapIcon?.color;
-    if (!subject || !color || color === UNKNOWN_COLOR) continue;
+
+    if (!subject || !color || color === UNKNOWN_COLOR) {
+      continue;
+    }
+
     const colors = count.get(subject) ?? new Map<string, number>();
     colors.set(color, (colors.get(color) ?? 0) + 1);
     count.set(subject, colors);
   }
+
   return new Map(
     [...count].map(([subject, colors]) => [
       subject,

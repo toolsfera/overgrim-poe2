@@ -22,13 +22,24 @@ export async function fetchPriceData(
   for (const source of sources) {
     try {
       const response = await proxy(source, init);
-      if (response.ok) return response;
+
+      if (response.ok) {
+        return response;
+      }
+
       lastResponse = response;
     } catch (e) {
-      if ((e as Error).name === "AbortError") throw e;
+      if ((e as Error).name === "AbortError") {
+        throw e;
+      }
+
       lastError = e;
     }
   }
-  if (lastResponse) return lastResponse;
+
+  if (lastResponse) {
+    return lastResponse;
+  }
+
   throw lastError;
 }

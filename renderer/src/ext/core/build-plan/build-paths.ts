@@ -49,8 +49,10 @@ export interface BuildPath {
 
 const strings = (obj: JsonObject, key: string, path: string): string[] =>
   optionalArray(obj, key, path).map((value, i) => {
-    if (typeof value !== "string")
+    if (typeof value !== "string") {
       throw new FieldError(`${path}.${key}[${i}]`, "string");
+    }
+
     return value;
   });
 const objects = (obj: JsonObject, key: string, path: string) =>

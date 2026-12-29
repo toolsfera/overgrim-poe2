@@ -14,11 +14,19 @@ export function loadFurthestAreas(
 ): FurthestAreas {
   try {
     const raw = JSON.parse(storage?.getItem(STORAGE_KEY) ?? "{}") as unknown;
-    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
-    const out: FurthestAreas = {};
-    for (const [char, area] of Object.entries(raw)) {
-      if (typeof area === "string") out[char] = area;
+
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+      return {};
     }
+
+    const out: FurthestAreas = {};
+
+    for (const [char, area] of Object.entries(raw)) {
+      if (typeof area === "string") {
+        out[char] = area;
+      }
+    }
+
     return out;
   } catch {
     return {};

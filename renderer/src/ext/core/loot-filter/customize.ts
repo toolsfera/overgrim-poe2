@@ -42,22 +42,33 @@ export function applyOverrides(
 ): CustomizeResult {
   const orphans = new Set<string>();
   let blocks = indexBlocks(doc);
+
   for (const move of o.moves) {
     blocks = applyMove(blocks, move, orphans);
   }
+
   for (const [key, tier] of Object.entries(o.tiers)) {
     const block = blocks.get(key);
-    if (!block) orphans.add(key);
-    else blocks.set(key, applyTier(block, tier));
+
+    if (!block) {
+      orphans.add(key);
+    } else {
+      blocks.set(key, applyTier(block, tier));
+    }
   }
+
   return { doc: rebuild(doc, blocks), orphans: [...orphans] };
 }
 
 function indexBlocks(doc: FilterDocument): Map<string, FilterBlock> {
   const map = new Map<string, FilterBlock>();
+
   for (const item of doc.items) {
-    if (item.kind === "block" && !map.has(item.key)) map.set(item.key, item);
+    if (item.kind === "block" && !map.has(item.key)) {
+      map.set(item.key, item);
+    }
   }
+
   return map;
 }
 
@@ -69,8 +80,14 @@ function rebuild(
   return {
     ...doc,
     items: doc.items.map((item) => {
-      if (item.kind === "text") return item;
-      if (seen.has(item.key)) return item;
+      if (item.kind === "text") {
+        return item;
+      }
+
+      if (seen.has(item.key)) {
+        return item;
+      }
+
       seen.add(item.key);
       return blocks.get(item.key) ?? item;
     }),
@@ -122,12 +139,23 @@ function applyMove(
 ): Map<string, FilterBlock> {
   const from = blocks.get(move.from);
   const to = blocks.get(move.to);
-  if (!from) orphans.add(move.from);
-  if (!to) orphans.add(move.to);
-  if (!from || !to) return blocks;
+
+  if (!from) {
+    orphans.add(move.from);
+  }
+
+  if (!to) {
+    orphans.add(move.to);
+  }
+
+  if (!from || !to) {
+    return blocks;
+  }
+
   const fromIndex = baseTypeIndex(from);
   const toIndex = baseTypeIndex(to);
   const fromBases = quotedValues(from.lines[fromIndex]?.text ?? "");
+
   // `BaseType "Omen "` (sem `==`) pega qualquer base com esse trecho no nome: virar lista
   // exata quebraria a regra que recebe os itens novos. E cada tipo tem os próprios tiers.
   if (
@@ -139,6 +167,7 @@ function applyMove(
     orphans.add(`${move.from}>${move.to}:${move.baseType}`);
     return blocks;
   }
+
   const remaining = fromBases.filter((b) => b !== move.baseType);
   const toBases = quotedValues(to.lines[toIndex].text);
   const merged = [...new Set([...toBases, move.baseType])].sort();
@@ -167,9 +196,11 @@ export function withBaseMove(
     .filter((m) => m.from !== m.to);
   const arrived = moves.some((m) => m.baseType === baseType && m.to === from);
   const left = moves.some((m) => m.baseType === baseType && m.from === from);
+
   if (from !== to && !left && (native || !arrived)) {
     next.push({ baseType, from, to });
   }
+
   return next;
 }
 
@@ -177,7 +208,11 @@ export function withBaseMove(
 
 function applyTier(block: FilterBlock, tier: TierOverride): FilterBlock {
   let out = applyVisibility(block, tier.visible);
-  if (tier.visuals) out = applyVisuals(out, tier.visuals);
+
+  if (tier.visuals) {
+    out = applyVisuals(out, tier.visuals);
+  }
+
   return out;
 }
 
@@ -185,8 +220,14 @@ function applyVisibility(
   block: FilterBlock,
   visible: boolean | undefined,
 ): FilterBlock {
-  if (visible === undefined) return block;
-  if (!visible) return hideBlock(block);
+  if (visible === undefined) {
+    return block;
+  }
+
+  if (!visible) {
+    return hideBlock(block);
+  }
+
   const shown = block.commented ? uncommentBlock(block) : block;
   return shown.action === "Hide" ? { ...shown, action: "Show" } : shown;
 }
@@ -196,9 +237,13 @@ export function mergeVisuals(
   o: VisualOverride,
 ): FilterVisuals {
   const merged: Record<string, unknown> = { ...base };
+
   for (const [field, value] of Object.entries(o)) {
-    if (value !== undefined) merged[field] = value;
+    if (value !== undefined) {
+      merged[field] = value;
+    }
   }
+
   const kept = Object.entries(merged).filter(([, v]) => v !== null);
   return Object.fromEntries(kept) as FilterVisuals;
 }
@@ -216,7 +261,10 @@ function toLines(texts: string[]): BodyLine[] {
 }
 
 function insertionPoint(lines: BodyLine[], firstVisual: number): number {
-  if (firstVisual >= 0) return firstVisual;
+  if (firstVisual >= 0) {
+    return firstVisual;
+  }
+
   const cont = lines.findIndex((l) => !l.commented && l.keyword === "Continue");
   return cont >= 0 ? cont : lines.length;
 }
@@ -226,7 +274,10 @@ export function applyVisuals(
   block: FilterBlock,
   o: VisualOverride,
 ): FilterBlock {
-  if (!Object.keys(o).length) return block;
+  if (!Object.keys(o).length) {
+    return block;
+  }
+
   const merged = mergeVisuals(readVisuals(block.lines), o);
   const firstVisual = block.lines.findIndex(isEditableVisual);
   const rest = block.lines.filter((l) => !isEditableVisual(l));

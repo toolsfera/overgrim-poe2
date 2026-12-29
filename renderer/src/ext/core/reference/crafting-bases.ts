@@ -16,9 +16,11 @@ export interface CommunityCraftingBases {
 
 function readNames(root: JsonObject, key: string): string[] {
   const list = root[key];
+
   if (!Array.isArray(list) || list.some((entry) => typeof entry !== "string")) {
     throw new FieldError(`$.${key}`, "string[]");
   }
+
   return list as string[];
 }
 
@@ -36,18 +38,25 @@ export function parseCommunityCraftingBases(json: string) {
     const root = asObject(raw, "$");
     const source = asObject(root.source, "$.source");
     const itemLevel = requiredNumber(root, "itemLevel", "$");
+
     if (!isCraftingItemLevel(itemLevel)) {
       throw new FieldError("$.itemLevel", "inteiro de 1 a 100");
     }
+
     const url = requiredString(source, "url", "$.source");
+
     if (!URL.canParse(url) || new URL(url).protocol !== "https:") {
       throw new FieldError("$.source.url", "URL HTTPS");
     }
+
     const ranks = new Map<string, CraftingBasePriority>(
       readNames(root, "alternatives").map((name) => [name, "alternative"]),
     );
-    for (const name of readNames(root, "preferred"))
+
+    for (const name of readNames(root, "preferred")) {
       ranks.set(name, "preferred");
+    }
+
     return {
       itemLevel,
       ranks,
@@ -65,11 +74,18 @@ export function craftingBaseFilter(
   names: readonly string[],
   itemLevel: unknown,
 ): string {
-  if (!isCraftingItemLevel(itemLevel)) return "";
+  if (!isCraftingItemLevel(itemLevel)) {
+    return "";
+  }
+
   const bases = [...new Set(names)]
     .filter((name) => name.trim() && !/["\\\r\n]/.test(name))
     .sort();
-  if (!bases.length) return "";
+
+  if (!bases.length) {
+    return "";
+  }
+
   return [
     "# Overgrim - crafting bases",
     "Show",

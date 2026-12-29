@@ -39,21 +39,32 @@ export type ReceivedLine =
 /** Recompensa permanente do cliente em português; em inglês o EE2 já lê. */
 export function receivedOf(text: string): ReceivedLine | undefined {
   const groups = RECEIVED.exec(text)?.groups;
-  if (!groups) return undefined;
+
+  if (!groups) {
+    return undefined;
+  }
+
   const { name } = groups;
   const what = plain(groups.what);
   const weapon = WEAPON_POINTS.exec(what);
   const points = weapon ?? PASSIVE_POINTS.exec(what);
-  if (points)
+
+  if (points) {
     return {
       kind: "points",
       name,
       points: Number(points[1]),
       weaponSet: !!weapon,
     };
+  }
+
   for (const [pattern, english] of BONUS) {
     const match = pattern.exec(what);
-    if (match) return { kind: "bonus", name, bonus: english(match[1]) };
+
+    if (match) {
+      return { kind: "bonus", name, bonus: english(match[1]) };
+    }
   }
+
   return undefined;
 }

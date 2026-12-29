@@ -35,9 +35,13 @@ export interface AtlasTree {
 }
 
 function lines(raw: unknown, at: string): string[] {
-  if (Array.isArray(raw) && raw.every((x) => typeof x === "string")) return raw;
+  if (Array.isArray(raw) && raw.every((x) => typeof x === "string")) {
+    return raw;
+  }
+
   throw new FieldError(at, "string[]");
 }
+
 function readOption(o: Record<string, unknown>, at: string): AtlasOption {
   const name = asObject(o.name, `${at}.name`);
   const text = asObject(o.text, `${at}.text`);
@@ -62,10 +66,12 @@ export function parseAtlasTree(json: string): Result<AtlasTree, JsonReadError> {
       links.set(from, (links.get(from) ?? new Set()).add(to));
     const nodes = list(root, "nodes", "$", (o, at): AtlasNode => {
       const id = requiredNumber(o, "id", at);
+
       for (const other of o.links as number[]) {
         link(id, other);
         link(other, id);
       }
+
       return {
         id,
         ...readOption(o, at),
@@ -107,7 +113,11 @@ export function atlasRoute(
   );
   return stops.flatMap(({ target: name, via }): AtlasStep[] => {
     const target = byName.get(name);
-    if (!target) return [];
+
+    if (!target) {
+      return [];
+    }
+
     const path = [...via, name].flatMap((stop) => {
       const node = byName.get(stop);
       const way = node ? shortest(tree, have, node.id) : [];
@@ -132,16 +142,28 @@ function shortest(
   const cameFrom = new Map<number, number>();
   const queue = [...from];
   const seen = new Set(from);
+
   for (const id of queue) {
-    if (id === to) break;
+    if (id === to) {
+      break;
+    }
+
     for (const next of tree.links.get(id) ?? []) {
-      if (seen.has(next)) continue;
+      if (seen.has(next)) {
+        continue;
+      }
+
       seen.add(next);
       cameFrom.set(next, id);
       queue.push(next);
     }
   }
+
   const path: number[] = [];
-  for (let id = to; cameFrom.has(id); id = cameFrom.get(id)!) path.unshift(id);
+
+  for (let id = to; cameFrom.has(id); id = cameFrom.get(id)!) {
+    path.unshift(id);
+  }
+
   return path;
 }

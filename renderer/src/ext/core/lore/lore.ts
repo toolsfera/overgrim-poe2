@@ -97,7 +97,10 @@ function status(obj: JsonObject, path: string): LoreStatus {
 }
 
 function list(root: JsonObject, key: string): unknown[] {
-  if (!Array.isArray(root[key])) throw new FieldError(`$.${key}`, "array");
+  if (!Array.isArray(root[key])) {
+    throw new FieldError(`$.${key}`, "array");
+  }
+
   return root[key] as unknown[];
 }
 
@@ -119,7 +122,11 @@ export function parseLore(json: string): Result<LoreData, JsonReadError> {
       const path = `$.characters[${i}]`;
       const obj = asObject(c, path);
       const wiki = requiredString(obj, "wiki", path);
-      if (!isWikiUrl(wiki)) throw new FieldError(`${path}.wiki`, "wiki url");
+
+      if (!isWikiUrl(wiki)) {
+        throw new FieldError(`${path}.wiki`, "wiki url");
+      }
+
       const image = optionalString(obj, "image", path) ?? "";
       const area = optionalString(obj, "area", path);
       const namePt = optionalString(obj, "namePt", path);

@@ -20,7 +20,11 @@ export function loadEndgameProgress(
 ): EndgameProgress {
   try {
     const raw = JSON.parse(storage?.getItem(STORAGE_KEY) ?? "{}") as unknown;
-    if (!isRecord(raw)) return {};
+
+    if (!isRecord(raw)) {
+      return {};
+    }
+
     return Object.fromEntries(
       Object.entries(raw)
         .filter((e): e is [string, Record<string, unknown>] => isRecord(e[1]))

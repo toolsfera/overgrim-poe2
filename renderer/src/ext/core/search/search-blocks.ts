@@ -41,7 +41,10 @@ export function parseSearchBlocks(
     const root = asObject(raw, "$");
     const way = asObject(root.waystone, "$.waystone");
     const list = (value: unknown, path: string): unknown[] => {
-      if (!Array.isArray(value)) throw new FieldError(path, "array");
+      if (!Array.isArray(value)) {
+        throw new FieldError(path, "array");
+      }
+
       return value;
     };
     return {
@@ -64,6 +67,7 @@ export function parseSearchBlocks(
             if (typeof l !== "string") {
               throw new FieldError(`$.waystone.otherLabels[${i}]`, "string");
             }
+
             return l;
           },
         ),

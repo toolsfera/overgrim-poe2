@@ -50,17 +50,29 @@ function readMods(
   const ordered = [...groups].sort(
     (a, b) => parts(b.tiers[0].text).length - parts(a.tiers[0].text).length,
   );
+
   for (const group of ordered) {
     const wanted = parts(group.tiers[0].text).map(template);
     const found = wanted.map((w) => left.find((line) => template(line) === w));
-    if (found.some((line) => line === undefined)) continue;
+
+    if (found.some((line) => line === undefined)) {
+      continue;
+    }
+
     const own = found as string[];
     // Metades com o mesmo texto de dois mods simples: só vale se um tier couber nas duas.
     const rank = group.tiers.findIndex((tier) =>
       parts(tier.text).every((text, i) => inRange(own[i], text)),
     );
-    if (rank < 0 && own.length > 1) continue;
-    for (const line of own) left.splice(left.indexOf(line), 1);
+
+    if (rank < 0 && own.length > 1) {
+      continue;
+    }
+
+    for (const line of own) {
+      left.splice(left.indexOf(line), 1);
+    }
+
     mods.push({
       label: own.map(label).join(" / "),
       gen: group.gen,
@@ -74,6 +86,7 @@ function readMods(
       group: group.tiers[0].group,
     });
   }
+
   return [
     ...mods,
     ...left.map((line) => ({

@@ -61,10 +61,15 @@ export function lineValue(text: string): number {
   const numbers = [...plain.matchAll(/-?\d+(?:\.\d+)?/g)].map((m) =>
     Number(m[0]),
   );
-  if (!numbers.length) return 0;
+
+  if (!numbers.length) {
+    return 0;
+  }
+
   if (/\d\s+to\s+-?\d/.test(plain) && numbers.length >= 2) {
     return (numbers[0] + numbers[1]) / 2;
   }
+
   return numbers[0];
 }
 
@@ -74,7 +79,10 @@ const TWO_STATS =
 
 /** Quanto uma linha soma num pseudo: "all Elemental Resistances" conta 3 vezes. */
 function pseudoWeight(text: string): number {
-  if (/\ball (?:Elemental Resistances|Attributes)\b/i.test(text)) return 3;
+  if (/\ball (?:Elemental Resistances|Attributes)\b/i.test(text)) {
+    return 3;
+  }
+
   return TWO_STATS.test(text) ? 2 : 1;
 }
 
@@ -84,11 +92,16 @@ export function statTotal(
   priority: StatPriority,
 ): number {
   let total = 0;
+
   for (const mod of mods) {
-    if (!priorityFor(mod.text, [priority])) continue;
+    if (!priorityFor(mod.text, [priority])) {
+      continue;
+    }
+
     const value = mod.value ?? lineValue(mod.text);
     total += pseudoKind(priority) ? value * pseudoWeight(mod.text) : value;
   }
+
   return Math.round(total * 10) / 10;
 }
 
@@ -113,15 +126,22 @@ export function compareItems(
   let losses = 0;
   rows.forEach((row) => {
     // Nenhuma das duas tem: não diz nada, e pode nem existir nesta base (bloqueio num foco).
-    if (!row.current && !row.candidate) return;
+    if (!row.current && !row.candidate) {
+      return;
+    }
+
     weights += row.weight;
     const top = Math.max(Math.abs(row.current), Math.abs(row.candidate));
     const relative = (row.candidate - row.current) / top;
     const contribution = row.weight * relative;
     row.contribution = Math.round(contribution * 100) / 100;
     score += contribution;
-    if (relative > 0) gains++;
-    else if (relative < 0) losses++;
+
+    if (relative > 0) {
+      gains++;
+    } else if (relative < 0) {
+      losses++;
+    }
   });
   const margin = weights * EVEN_MARGIN;
   const verdict: CompareVerdict =
@@ -150,8 +170,10 @@ export function bestReplacement<T>(
     worse: 0,
   };
   let best: { item: T; comparison: ItemComparison } | undefined;
+
   for (const slot of equipped) {
     const comparison = compareItems(candidate, slot.mods, priorities);
+
     if (
       !best ||
       order[comparison.verdict] > order[best.comparison.verdict] ||
@@ -162,6 +184,7 @@ export function bestReplacement<T>(
       best = { item: slot.item, comparison };
     }
   }
+
   return best;
 }
 
@@ -210,7 +233,10 @@ export function chooseReplacement<T>(
   picked = -1,
   where?: Whereabouts,
 ): Replacement | undefined {
-  if (!slots.length) return undefined;
+  if (!slots.length) {
+    return undefined;
+  }
+
   const match = slots.findIndex((s) => s.item && sameMods(candidate, s.mods));
   const outdated = where?.worn === false ? match : -1;
   const own = where?.worn
@@ -219,7 +245,11 @@ export function chooseReplacement<T>(
       ? match
       : -1;
   let index = slots[picked] && picked !== outdated ? picked : own;
-  if (index < 0) index = slots.findIndex((s) => !s.item);
+
+  if (index < 0) {
+    index = slots.findIndex((s) => !s.item);
+  }
+
   if (index < 0) {
     const best = bestReplacement(
       candidate,
@@ -230,6 +260,7 @@ export function chooseReplacement<T>(
     );
     index = best?.item ?? outdated;
   }
+
   return {
     index,
     worn: own >= 0 && own === index,

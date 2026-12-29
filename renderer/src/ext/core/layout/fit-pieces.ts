@@ -42,20 +42,32 @@ export function fitPieces<T extends { id: string; worn: boolean }>(
 ): Array<{ face: T[]; rest: T[] }> {
   const count = groups.map((g) => Math.max(1, g.filter((s) => s.worn).length));
   let left = room - count.reduce((sum, n) => sum + n, 0);
+
   for (; left > 0; left--) {
     // Quem mostra menos ganha primeiro; no empate, a ordem da tabela.
     const growing = groups.flatMap((g, i) => (count[i] < g.length ? [i] : []));
-    if (!growing.length) break;
+
+    if (!growing.length) {
+      break;
+    }
+
     count[growing.reduce((a, b) => (count[b] < count[a] ? b : a))]++;
   }
+
   return groups.map((slots, i) => {
     const face = slots.slice(0, count[i]);
     const on = (slot: T) => selected.includes(slot.id);
+
     for (const picked of slots.slice(count[i]).filter(on)) {
       const last = face[face.length - 1];
-      if (!last.worn && !on(last)) face.pop();
+
+      if (!last.worn && !on(last)) {
+        face.pop();
+      }
+
       face.push(picked);
     }
+
     return { face, rest: slots.filter((slot) => !face.includes(slot)) };
   });
 }

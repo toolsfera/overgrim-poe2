@@ -22,9 +22,16 @@ export function loadFightMarks(
   try {
     const raw = JSON.parse(storage?.getItem(STORAGE_KEY) ?? "{}") as unknown;
     const out: FightMarks = {};
-    if (!isRecord(raw)) return out;
+
+    if (!isRecord(raw)) {
+      return out;
+    }
+
     for (const [char, marks] of Object.entries(raw)) {
-      if (!isRecord(marks)) continue;
+      if (!isRecord(marks)) {
+        continue;
+      }
+
       out[char] = Object.fromEntries(
         Object.entries(marks).filter(
           (entry): entry is [string, FightMark] =>
@@ -32,6 +39,7 @@ export function loadFightMarks(
         ),
       );
     }
+
     return out;
   } catch {
     return {};

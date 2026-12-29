@@ -37,13 +37,16 @@ function columnsWidth(windows: readonly Box[], height: number): number {
     .sort((a, b) => b.width - a.width);
   let total = 0;
   let used = Infinity;
+
   for (const size of sizes) {
     if (used + size.height > height) {
       total += size.width + GAP_PX;
       used = 0;
     }
+
     used += size.height + GAP_PX;
   }
+
   return total;
 }
 
@@ -100,7 +103,11 @@ export function topRow(
   withBand: boolean,
 ): { left: number; top: number }[] | null {
   const limit = screen.height * TOP_ROW;
-  if (windows.some((one) => one.height > limit)) return null;
+
+  if (windows.some((one) => one.height > limit)) {
+    return null;
+  }
+
   const spots: { left: number; top: number }[] = windows.map(() => ({
     left: 0,
     top: 0,
@@ -111,13 +118,16 @@ export function topRow(
   let used = 0;
   let columnWidth = 0;
   let top = 0;
+
   for (const i of order) {
     const { width, height } = windows[i];
+
     if (columnWidth && top + height > limit) {
       used += columnWidth + GAP_PX;
       columnWidth = 0;
       top = 0;
     }
+
     columnWidth ||= width;
     spots[i] = {
       left:
@@ -128,6 +138,7 @@ export function topRow(
     };
     top += height + GAP_PX;
   }
+
   const total = used + columnWidth;
   const free = area.right - area.left - total;
   return free < (withBand ? MIN_BAND_WIDTH : 0) ? null : spots;

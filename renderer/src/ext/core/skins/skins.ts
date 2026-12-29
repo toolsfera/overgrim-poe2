@@ -330,9 +330,11 @@ export function getSkin(id: SkinId): SkinDefinition {
 /** Converte `#rrggbb` em `"r g b"` para uso em `rgb(var(--ext-gray-*) / <alpha-value>)`. */
 export function hexToRgbTriplet(hex: string): string {
   const clean = hex.trim().replace(/^#/, "");
+
   if (!/^[0-9a-fA-F]{6}$/.test(clean)) {
     throw new Error(`Invalid hex color: ${hex}`);
   }
+
   const r = parseInt(clean.slice(0, 2), 16);
   const g = parseInt(clean.slice(2, 4), 16);
   const b = parseInt(clean.slice(4, 6), 16);
@@ -391,13 +393,16 @@ export function skinCssVars(skin: SkinDefinition): Record<string, string> {
     "--ext-skin-frame-side": `url("${frames.side}")`,
     "--ext-skin-frame-foot": `url("${frames.foot}")`,
   };
+
   for (const [shade, hex] of Object.entries(palette.gray) as Array<
     [GrayShade, string]
   >) {
     vars[`--ext-gray-${shade}`] = hexToRgbTriplet(hex);
   }
+
   for (const slug of SKIN_BANNER_SLUGS) {
     vars[`--ext-banner-${slug}`] = `url("${skinBannerUrl(id, slug)}")`;
   }
+
   return vars;
 }

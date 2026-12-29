@@ -14,12 +14,20 @@ export interface BuyWhat {
 
 export function buyQuery({ kind, name, itemLevel }: BuyWhat) {
   const filters: Record<string, unknown> = {};
-  if (kind === "unique") filters.rarity = { option: "unique" };
+
+  if (kind === "unique") {
+    filters.rarity = { option: "unique" };
+  }
+
   // Base para craftar: branca, no nível que deixa sair os mods altos.
   if (kind === "base") {
     filters.rarity = { option: "normal" };
-    if (itemLevel) filters.ilvl = { min: itemLevel };
+
+    if (itemLevel) {
+      filters.ilvl = { min: itemLevel };
+    }
   }
+
   return {
     query: {
       status: { option: "securable" },

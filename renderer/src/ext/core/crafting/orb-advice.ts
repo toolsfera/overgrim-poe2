@@ -23,13 +23,26 @@ export function orbAdvice(
   worn = false,
 ): OrbAdvice {
   if (worn) {
-    if (!potential || potential.level === "low") return "worn-full";
+    if (!potential || potential.level === "low") {
+      return "worn-full";
+    }
+
     return potential.level === "high" && !offGuide ? "go" : "risky";
   }
+
   const wins = swap === "better" || swap === "empty";
-  if (wins)
+
+  if (wins) {
     return potential && potential.level !== "low" ? "equip-more" : "equip";
-  if (!potential) return "full";
-  if (potential.level === "low") return "short";
+  }
+
+  if (!potential) {
+    return "full";
+  }
+
+  if (potential.level === "low") {
+    return "short";
+  }
+
   return potential.level === "high" && !offGuide ? "go" : "risky";
 }

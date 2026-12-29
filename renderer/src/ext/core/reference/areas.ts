@@ -44,6 +44,7 @@ function strings(raw: unknown, path: string): string[] {
   if (!Array.isArray(raw) || raw.some((v) => typeof v !== "string")) {
     throw new FieldError(path, "string[]");
   }
+
   return raw as string[];
 }
 
@@ -52,7 +53,11 @@ export function parseCampaign(
 ): Result<CampaignData, JsonReadError> {
   return readJson(json, (raw) => {
     const root = asObject(raw, "$");
-    if (!Array.isArray(root.areas)) throw new FieldError("$.areas", "array");
+
+    if (!Array.isArray(root.areas)) {
+      throw new FieldError("$.areas", "array");
+    }
+
     const areas = root.areas.map((a, i): CampaignArea => {
       const path = `$.areas[${i}]`;
       const obj = asObject(a, path);
@@ -100,26 +105,36 @@ export function campaignByAct(
   onlyRewards = false,
 ): ActView[] {
   const rewardsOf = new Map<string, QuestReward[]>();
+
   for (const r of data.rewards) {
     rewardsOf.set(r.area, [...(rewardsOf.get(r.area) ?? []), r]);
   }
+
   const acts = new Map<number, ActView>();
+
   for (const area of data.areas) {
     const rewards = rewardsOf.get(area.id) ?? [];
     let view = acts.get(area.act);
+
     if (!view) {
       view = { act: area.act, areas: [], levels: [Infinity, -Infinity] };
       acts.set(area.act, view);
     }
+
     if (!area.town) {
       view.levels = [
         Math.min(view.levels[0], area.level),
         Math.max(view.levels[1], area.level),
       ];
     }
-    if (onlyRewards && !rewards.length) continue;
+
+    if (onlyRewards && !rewards.length) {
+      continue;
+    }
+
     view.areas.push({ area, rewards });
   }
+
   return [...acts.values()]
     .filter((a) => a.areas.length)
     .sort((a, b) => a.act - b.act);
@@ -151,6 +166,9 @@ export type Resting = "town" | "hideout";
 
 /** O id da área, como o log escreve, diz se é cidade ou refúgio. */
 export function restingPlace(zone: string): Resting | undefined {
-  if (/hideout/i.test(zone)) return "hideout";
+  if (/hideout/i.test(zone)) {
+    return "hideout";
+  }
+
   return /town/i.test(zone) ? "town" : undefined;
 }

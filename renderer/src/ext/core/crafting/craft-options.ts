@@ -64,11 +64,25 @@ function blockOf(
   id: CraftOptionId,
   item: DiagnosisItem,
 ): CraftBlock | undefined {
-  if (id === "temple") return item.corrupted ? undefined : "needs-corrupted";
-  if (item.mirrored) return "mirrored";
-  if (item.corrupted) return "corrupted";
-  if (item.sanctified) return "sanctified";
-  if (item.rarity === "other") return "not-equipment";
+  if (id === "temple") {
+    return item.corrupted ? undefined : "needs-corrupted";
+  }
+
+  if (item.mirrored) {
+    return "mirrored";
+  }
+
+  if (item.corrupted) {
+    return "corrupted";
+  }
+
+  if (item.sanctified) {
+    return "sanctified";
+  }
+
+  if (item.rarity === "other") {
+    return "not-equipment";
+  }
 
   const { rarity, mods } = item;
   const count = mods.length;
@@ -83,44 +97,98 @@ function blockOf(
     case "alchemy":
       return affixBlock() ?? (rarity === "normal" ? undefined : "needs-normal");
     case "augment":
-      if (affixBlock()) return "unique";
-      if (!magic) return "needs-magic";
+      if (affixBlock()) {
+        return "unique";
+      }
+
+      if (!magic) {
+        return "needs-magic";
+      }
+
       return count < MAX_MODS.magic ? undefined : "magic-full";
     case "regal":
       return affixBlock() ?? (magic ? undefined : "needs-magic");
     case "chaos":
-      if (affixBlock()) return "unique";
-      if (!rare) return "needs-rare";
+      if (affixBlock()) {
+        return "unique";
+      }
+
+      if (!rare) {
+        return "needs-rare";
+      }
+
       return count ? undefined : "no-mods";
     case "exalted":
-      if (affixBlock()) return "unique";
-      if (!rare) return "needs-rare";
+      if (affixBlock()) {
+        return "unique";
+      }
+
+      if (!rare) {
+        return "needs-rare";
+      }
+
       return count < MAX_MODS.rare ? undefined : "rare-full";
     case "annul":
-      if (affixBlock()) return "unique";
-      if (!rare && !magic) return "needs-magic-or-rare";
+      if (affixBlock()) {
+        return "unique";
+      }
+
+      if (!rare && !magic) {
+        return "needs-magic-or-rare";
+      }
+
       return mods.some((mod) => !mod.fractured) ? undefined : "no-mods";
     case "divine":
       return count ? undefined : "no-mods";
     case "fracture":
-      if (affixBlock()) return "unique";
-      if (!rare) return "needs-rare";
-      if (mods.some((mod) => mod.fractured)) return "has-fractured";
+      if (affixBlock()) {
+        return "unique";
+      }
+
+      if (!rare) {
+        return "needs-rare";
+      }
+
+      if (mods.some((mod) => mod.fractured)) {
+        return "has-fractured";
+      }
+
       return count >= MIN_MODS_TO_FRACTURE ? undefined : "few-mods";
     case "essence":
-      if (affixBlock()) return "unique";
-      if (!rare && !magic) return "needs-magic-or-rare";
+      if (affixBlock()) {
+        return "unique";
+      }
+
+      if (!rare && !magic) {
+        return "needs-magic-or-rare";
+      }
+
       return item.slot ? undefined : "no-essence";
     case "desecrate":
-      if (affixBlock()) return "unique";
-      if (!rare) return "needs-rare";
-      if (mods.some((mod) => mod.desecrated)) return "has-desecrated";
+      if (affixBlock()) {
+        return "unique";
+      }
+
+      if (!rare) {
+        return "needs-rare";
+      }
+
+      if (mods.some((mod) => mod.desecrated)) {
+        return "has-desecrated";
+      }
+
       return count < MAX_MODS.rare ? undefined : "rare-full";
     case "quality":
-      if (!item.qualityClass) return "no-quality";
+      if (!item.qualityClass) {
+        return "no-quality";
+      }
+
       return (item.quality ?? 0) < MAX_QUALITY ? undefined : "quality-max";
     case "socket":
-      if (!item.sockets) return "no-sockets";
+      if (!item.sockets) {
+        return "no-sockets";
+      }
+
       return item.sockets.current < item.sockets.max
         ? undefined
         : "sockets-full";

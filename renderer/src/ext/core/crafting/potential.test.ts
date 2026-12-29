@@ -129,12 +129,14 @@ describe("itemPotential", () => {
     const full = ["prefix", "suffix"].flatMap((gen) =>
       [1, 2, 3].map((n) => mod(gen as "prefix", `${gen} ${n}`)),
     );
+
     for (const item of [
       belt({ rarity: "rare", mods: full }),
       belt({ corrupted: true }),
       belt({ rarity: "unique" }),
       belt({ mods: [{ ...mod("prefix", "x"), gen: undefined }] }),
-    ])
+    ]) {
       expect(itemPotential({ ...input, item, current: [] })).toBeUndefined();
+    }
   });
 });

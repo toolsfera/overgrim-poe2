@@ -42,6 +42,7 @@ export function exchangeQuote(
   );
   const fromVolume = market?.volume_traded[from];
   const toVolume = market?.volume_traded[to];
+
   if (
     !fromVolume ||
     !toVolume ||
@@ -49,8 +50,10 @@ export function exchangeQuote(
     !Number.isFinite(toVolume) ||
     fromVolume < 0 ||
     toVolume < 0
-  )
+  ) {
     return null;
+  }
+
   return { hour: hour.hour, rate: toVolume / fromVolume, fromVolume, toVolume };
 }
 
@@ -71,11 +74,18 @@ export function pairTrend(
   from: string,
   to: string,
 ): PairTrend | null {
-  if (from === to) return null;
+  if (from === to) {
+    return null;
+  }
+
   const quotes = hours.flatMap(
     (hour) => exchangeQuote(hour, league, from, to) ?? [],
   );
-  if (!quotes.length) return null;
+
+  if (!quotes.length) {
+    return null;
+  }
+
   const oldest = quotes[quotes.length - 1].rate;
   return {
     quotes,
@@ -166,12 +176,15 @@ export function buildTrendChart(
 
   const segments: ChartPoint[][] = [];
   let gaps = 0;
+
   for (let i = 0; i < points.length; i++) {
     if (i === 0) {
       segments.push([points[i]]);
       continue;
     }
+
     const delta = points[i].hour - points[i - 1].hour;
+
     if (delta > HOUR_SECONDS * 1.1) {
       gaps += Math.max(1, Math.round(delta / HOUR_SECONDS) - 1);
       segments.push([points[i]]);

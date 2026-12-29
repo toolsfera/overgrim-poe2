@@ -13,10 +13,12 @@ describe("fontes do addon", () => {
     expect(r.isOk()).toBe(true);
     const data = r._unsafeUnwrap();
     expect(data.sources.length).toBeGreaterThanOrEqual(5);
+
     for (const s of data.sources) {
       expect(s.feeds.pt).toBeTruthy();
       expect(s.url.startsWith("https://")).toBe(true);
     }
+
     expect(new Set(data.sources.map((s) => s.id)).size).toBe(
       data.sources.length,
     );

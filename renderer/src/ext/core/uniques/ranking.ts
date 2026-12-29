@@ -163,8 +163,11 @@ export function liquidityFactor(listings: number, rules: RankingRules): number {
 
 export function tierFor(adjusted: number, rules: RankingRules): UniqueTier {
   for (const { tier, minDivine } of rules.tiers) {
-    if (adjusted >= minDivine) return tier;
+    if (adjusted >= minDivine) {
+      return tier;
+    }
   }
+
   return "D";
 }
 
@@ -175,13 +178,19 @@ export function rankUniques(
   livePrice?: LivePrice,
 ): UniqueRanking {
   const byName = new Map<string, MarketLine[]>();
+
   for (const line of snapshot.lines) {
     const group = byName.get(line.name);
-    if (group) group.push(line);
-    else byName.set(line.name, [line]);
+
+    if (group) {
+      group.push(line);
+    } else {
+      byName.set(line.name, [line]);
+    }
   }
 
   const entries: Array<Omit<RankedUnique, "rank">> = [];
+
   for (const [name, lines] of byName) {
     const reference = referenceLine(lines);
     const live = livePrice?.(name, reference.base);
@@ -224,8 +233,14 @@ export function uniqueValue(
   adjusted: number,
   rules: RankingRules = DEFAULT_RANKING_RULES,
 ): "high" | "medium" | "low" {
-  if (adjusted >= rules.tradeMinDivine) return "high";
-  if (adjusted >= rules.checkMinDivine) return "medium";
+  if (adjusted >= rules.tradeMinDivine) {
+    return "high";
+  }
+
+  if (adjusted >= rules.checkMinDivine) {
+    return "medium";
+  }
+
   return "low";
 }
 
@@ -244,16 +259,22 @@ export function findInRanking(
   rules: RankingRules = DEFAULT_RANKING_RULES,
 ): UniqueMatch | undefined {
   const entry = ranking.ranked.find((u) => u.name === item.name);
-  if (!entry) return undefined;
+
+  if (!entry) {
+    return undefined;
+  }
+
   const lines = [entry.reference, ...entry.others].filter(
     (line) => line.base === item.base,
   );
   const line =
     lines.find((l) => Boolean(l.corrupted) === item.corrupted) ??
     (item.corrupted ? undefined : lines[0]);
+
   if (!line || line === entry.reference) {
     return { entry, line, adjusted: entry.adjusted };
   }
+
   return {
     entry,
     line,
@@ -267,7 +288,11 @@ export function displayPrice(
   rates: Record<string, number>,
 ): { amount: number; currency: "divine" | "exalted" } {
   const exalted = rates.exalted;
-  if (divine >= 1 || !exalted) return { amount: divine, currency: "divine" };
+
+  if (divine >= 1 || !exalted) {
+    return { amount: divine, currency: "divine" };
+  }
+
   return { amount: divine * exalted, currency: "exalted" };
 }
 
@@ -277,10 +302,15 @@ export function parseMarketSnapshot(
   return readJson(json, (raw) => {
     const root = asObject(raw, "$");
     const rates = asObject(root.rates ?? {}, "$.rates");
-    for (const key of Object.keys(rates)) requiredNumber(rates, key, "$.rates");
+
+    for (const key of Object.keys(rates)) {
+      requiredNumber(rates, key, "$.rates");
+    }
+
     if (!Array.isArray(root.lines)) {
       throw new FieldError("$.lines", "array");
     }
+
     return {
       league: requiredString(root, "league", "$"),
       fetchedAt: requiredString(root, "fetchedAt", "$"),
@@ -300,11 +330,26 @@ function readLine(raw: unknown, path: string): MarketLine {
     listings: requiredNumber(obj, "listings", path),
   };
   const variant = optionalString(obj, "variant", path);
-  if (variant) line.variant = variant;
-  if (obj.corrupted === true) line.corrupted = true;
+
+  if (variant) {
+    line.variant = variant;
+  }
+
+  if (obj.corrupted === true) {
+    line.corrupted = true;
+  }
+
   const level = optionalNumber(obj, "level", path);
-  if (level) line.level = level;
+
+  if (level) {
+    line.level = level;
+  }
+
   const change7d = optionalNumber(obj, "change7d", path);
-  if (change7d !== undefined) line.change7d = change7d;
+
+  if (change7d !== undefined) {
+    line.change7d = change7d;
+  }
+
   return line;
 }

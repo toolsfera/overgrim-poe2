@@ -55,7 +55,11 @@ function labelFor(
   roll: ReturnType<typeof statSourcesTotal>,
 ): string {
   const translation = translateStatWithRoll(calc, roll);
-  if (roll === undefined) return translation.string;
+
+  if (roll === undefined) {
+    return translation.string;
+  }
+
   const shown = translation.negate ? -roll.value : roll.value;
   return statLabel(translation.string, shown);
 }

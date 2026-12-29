@@ -54,11 +54,19 @@ export function itemPotential({
   current,
 }: PotentialInput): ItemPotential | undefined {
   const { base, itemLevel, rarity, mods } = item;
-  if (rarity !== "normal" && rarity !== "magic" && rarity !== "rare")
+
+  if (rarity !== "normal" && rarity !== "magic" && rarity !== "rare") {
     return undefined;
-  if (item.corrupted || item.mirrored || item.sanctified) return undefined;
+  }
+
+  if (item.corrupted || item.mirrored || item.sanctified) {
+    return undefined;
+  }
+
   // Mod sem lado conhecido: não dá para saber quantos espaços sobram.
-  if (!base || !itemLevel || mods.some((mod) => !mod.gen)) return undefined;
+  if (!base || !itemLevel || mods.some((mod) => !mod.gen)) {
+    return undefined;
+  }
 
   const gaps = buildGaps(build);
   const helps = (text: string) => reasonsFor(text, gaps, build).length > 0;
@@ -72,11 +80,20 @@ export function itemPotential({
   let total = 0;
   let useful = 0;
   const added: PoolMod[] = [];
+
   for (const side of ["prefix", "suffix"] satisfies AffixSide[]) {
     const free = RARE_AFFIXES - mods.filter((mod) => mod.gen === side).length;
-    if (free <= 0) continue;
+
+    if (free <= 0) {
+      continue;
+    }
+
     const pool = addPool(tiers, base, itemLevel, side, taken, helps);
-    if (!pool) return undefined;
+
+    if (!pool) {
+      return undefined;
+    }
+
     const fresh = pool.useful.filter(
       (mod) => !present.has(statTemplate(mod.text)),
     );
@@ -85,7 +102,10 @@ export function itemPotential({
     useful += fresh.length;
     added.push(...fresh.sort((a, b) => rank(a) - rank(b)).slice(0, free));
   }
-  if (!open) return undefined;
+
+  if (!open) {
+    return undefined;
+  }
 
   const beats =
     current &&

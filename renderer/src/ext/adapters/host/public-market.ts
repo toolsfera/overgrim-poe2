@@ -11,17 +11,29 @@ const exchangeCache = new Map<number, Promise<ExchangeHour>>();
 
 async function getJson(path: string, signal?: AbortSignal): Promise<unknown> {
   const response = await Host.proxy(`${HOST}/${path}`, { signal });
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+
   return response.json();
 }
 
 export function loadExchangeHour(hour: number): Promise<ExchangeHour> {
   const cached = exchangeCache.get(hour);
-  if (cached) return cached;
+
+  if (cached) {
+    return cached;
+  }
+
   const request = getJson(`currency-exchange/poe2/${hour}`)
     .then((body) => {
       const markets = (body as { markets?: unknown })?.markets;
-      if (!Array.isArray(markets)) throw new Error("Invalid market response");
+
+      if (!Array.isArray(markets)) {
+        throw new Error("Invalid market response");
+      }
+
       const entries = (markets as ExchangeMarket[]).filter(
         (entry) =>
           entry &&
@@ -32,7 +44,11 @@ export function loadExchangeHour(hour: number): Promise<ExchangeHour> {
           entry.volume_traded &&
           typeof entry.volume_traded === "object",
       );
-      if (!entries.length) exchangeCache.delete(hour);
+
+      if (!entries.length) {
+        exchangeCache.delete(hour);
+      }
+
       return { hour, markets: entries };
     })
     .catch((error: unknown) => {
@@ -40,8 +56,11 @@ export function loadExchangeHour(hour: number): Promise<ExchangeHour> {
       throw error;
     });
   exchangeCache.set(hour, request);
-  if (exchangeCache.size > 24)
+
+  if (exchangeCache.size > 24) {
     exchangeCache.delete(exchangeCache.keys().next().value!);
+  }
+
   return request;
 }
 
@@ -56,7 +75,11 @@ export async function loadCastles(
     data?: unknown;
     meta?: { last_update?: string } | Array<{ last_update?: string }>;
   } | null;
-  if (!Array.isArray(body?.data)) throw new Error("Invalid castle response");
+
+  if (!Array.isArray(body?.data)) {
+    throw new Error("Invalid castle response");
+  }
+
   return {
     data: (body.data as Castle[]).filter(
       (entry) =>

@@ -23,8 +23,10 @@ export function list<T>(
 }
 export const strings = (obj: JsonObject, key: string, path: string) =>
   optionalArray(obj, key, path).map((value, i) => {
-    if (typeof value !== "string")
+    if (typeof value !== "string") {
       throw new FieldError(`${path}.${key}[${i}]`, "string");
+    }
+
     return value;
   });
 /** Aqui os dois idiomas são obrigatórios: a tela mostra um e, nos nomes, os dois. */
@@ -34,7 +36,11 @@ export function both(
   path: string,
 ): LocalizedText {
   const text = localizedField(obj, key, path);
-  if (!text.pt) throw new FieldError(`${path}.${key}.pt`, "string");
+
+  if (!text.pt) {
+    throw new FieldError(`${path}.${key}.pt`, "string");
+  }
+
   return text;
 }
 export const texts = (obj: JsonObject, key: string, path: string) =>

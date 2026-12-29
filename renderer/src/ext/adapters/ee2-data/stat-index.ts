@@ -23,26 +23,39 @@ let texts: string[] = [];
 function build(): IndexedStat[] {
   const seen = new Set<string>();
   const out: IndexedStat[] = [];
+
   for (const line of STATS_ITERATOR('"matchers"') as Generator<StatOrGroup>) {
     const stats: Stat[] = "stats" in line ? line.stats : [line];
+
     for (const stat of stats) {
       // Alguns stats dos dados não têm bloco de trade, apesar do tipo dizer que têm.
       const ids = (stat.trade as Stat["trade"] | undefined)?.ids ?? {};
       const kinds = Object.keys(ids);
-      if (kinds.length && kinds.every((k) => k === "pseudo")) continue;
+
+      if (kinds.length && kinds.every((k) => k === "pseudo")) {
+        continue;
+      }
+
       for (const m of stat.matchers) {
         const text = m.string.trim();
-        if (!text || seen.has(text)) continue;
+
+        if (!text || seen.has(text)) {
+          continue;
+        }
+
         seen.add(text);
+
         // Só a forma positiva leva a referência; as negadas entram como "outras".
         if (m.negate || m.value !== undefined) {
           texts.push(text);
           continue;
         }
+
         out.push({ ref: stat.ref, text, haystack: searchHaystack([text]) });
       }
     }
   }
+
   texts = [...texts, ...out.map((s) => s.text)];
   return out;
 }
@@ -58,7 +71,11 @@ export function findStats(
   limit = 12,
 ): Array<{ ref: string; text: string }> {
   const terms = searchTerms(query);
-  if (!terms.length) return [];
+
+  if (!terms.length) {
+    return [];
+  }
+
   // As linhas mais curtas primeiro: costumam ser o mod que a pessoa procura.
   return all()
     .filter((s) => matchesSearch(s.haystack, terms))
@@ -70,6 +87,10 @@ export function findStats(
 /** O texto do stat e todas as outras linhas do jogo, para o trecho não pegar outro mod. */
 export function resolveStatText(ref: string): StatText | undefined {
   const stat = all().find((s) => s.ref === ref);
-  if (!stat) return undefined;
+
+  if (!stat) {
+    return undefined;
+  }
+
   return { text: stat.text, others: texts.filter((t) => t !== stat.text) };
 }

@@ -26,12 +26,29 @@ export interface CuratableDrop {
 }
 
 function groupOf(type?: string): CurationGroup | undefined {
-  if (type === "currency->essence") return "essence";
-  if (type === "currency->omen") return "omen";
-  if (type === "gems->lineage") return "gem";
-  if (type === "currency") return "currency";
-  if (type?.startsWith("sockets->")) return "socketables";
-  if (type?.startsWith("fragments->")) return "fragment";
+  if (type === "currency->essence") {
+    return "essence";
+  }
+
+  if (type === "currency->omen") {
+    return "omen";
+  }
+
+  if (type === "gems->lineage") {
+    return "gem";
+  }
+
+  if (type === "currency") {
+    return "currency";
+  }
+
+  if (type?.startsWith("sockets->")) {
+    return "socketables";
+  }
+
+  if (type?.startsWith("fragments->")) {
+    return "fragment";
+  }
 }
 
 function exactBaseLine(block: FilterBlock) {
@@ -45,18 +62,25 @@ function exactBaseLine(block: FilterBlock) {
 
 export function listCuratableDrops(doc: FilterDocument): CuratableDrop[] {
   const priority = new Set<string>();
+
   for (const block of doc.items) {
-    if (block.kind !== "block" || block.commented) continue;
+    if (block.kind !== "block" || block.commented) {
+      continue;
+    }
+
     const top =
       block.tier === "s" ||
       block.tier === "a" ||
       /(?:^|\s)!apex_stier(?:\s|$)/.test(block.headerRest) ||
       blockVisuals(block).sound?.id === 6;
+
     if (top) {
-      for (const base of quotedValues(exactBaseLine(block)?.text ?? ""))
+      for (const base of quotedValues(exactBaseLine(block)?.text ?? "")) {
         priority.add(base);
+      }
     }
   }
+
   const seen = new Set<string>();
   return doc.items.flatMap((block): CuratableDrop[] => {
     if (
@@ -65,20 +89,32 @@ export function listCuratableDrops(doc: FilterDocument): CuratableDrop[] {
       !block.tier ||
       !/^[b-e]$/.test(block.tier) ||
       block.lines.some((line) => !line.commented && line.keyword === "Continue")
-    )
+    ) {
       return [];
+    }
+
     const group = groupOf(block.type);
     const tier = block.tier;
     const baseLine = exactBaseLine(block);
-    if (!group || !baseLine) return [];
+
+    if (!group || !baseLine) {
+      return [];
+    }
+
     const visuals = blockVisuals(block);
+
     if (
       visuals.sound?.id === 6 ||
       /(?:^|\s)!apex_stier(?:\s|$)/.test(block.headerRest)
-    )
+    ) {
       return [];
+    }
+
     return quotedValues(baseLine.text).flatMap((baseType) => {
-      if (priority.has(baseType) || seen.has(baseType)) return [];
+      if (priority.has(baseType) || seen.has(baseType)) {
+        return [];
+      }
+
       seen.add(baseType);
       return [
         {
@@ -131,7 +167,10 @@ export function applyCuratedDrops(
   selected?: readonly CuratedDrop[],
   styles?: HighlightStyles,
 ): FilterDocument {
-  if (!selected?.length) return doc;
+  if (!selected?.length) {
+    return doc;
+  }
+
   const available = new Map(
     listCuratableDrops(doc).map((drop) => [drop.baseType, drop]),
   );
@@ -141,16 +180,24 @@ export function applyCuratedDrops(
       block.kind === "block" ? [[block.key, block] as const] : [],
     ),
   );
+
   for (const entry of selected) {
     const drop = available.get(entry.baseType);
+
     if (
       !drop ||
       drop.blockKey !== entry.blockKey ||
       !["label", "marker"].includes(entry.style)
-    )
+    ) {
       continue;
+    }
+
     const original = blocks.get(entry.blockKey);
-    if (!original) continue;
+
+    if (!original) {
+      continue;
+    }
+
     const visuals = curatedDropVisuals(drop, entry.style);
     const replaces = new Set([
       "SetFontSize",
@@ -194,7 +241,11 @@ export function applyCuratedDrops(
     );
     inserts.set(original.key, group);
   }
-  if (!inserts.size) return doc;
+
+  if (!inserts.size) {
+    return doc;
+  }
+
   return {
     ...doc,
     items: doc.items.flatMap((item): FilterDocument["items"] =>
@@ -238,10 +289,15 @@ export function readDropCuration(
     string,
     { drop: CuratableDrop; choice: CuratedDrop; reason: string }
   >();
+
   for (const card of parseStructuredAnswer(output, CURATION_BATCH_SIZE * 2)
     .cards) {
     const drop = card.item ? byBase.get(card.item) : undefined;
-    if (!drop || !card.detail || suggestions.has(drop.baseType)) continue;
+
+    if (!drop || !card.detail || suggestions.has(drop.baseType)) {
+      continue;
+    }
+
     suggestions.set(drop.baseType, {
       drop,
       choice: {
@@ -254,7 +310,11 @@ export function readDropCuration(
       },
       reason: card.detail,
     });
-    if (suggestions.size === CURATION_BATCH_SIZE) break;
+
+    if (suggestions.size === CURATION_BATCH_SIZE) {
+      break;
+    }
   }
+
   return [...suggestions.values()];
 }

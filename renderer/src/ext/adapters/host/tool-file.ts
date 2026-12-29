@@ -8,8 +8,15 @@ export async function readToolFile(
   key: ToolStorageKey,
 ): Promise<{ value: unknown } | null> {
   const response = await fetch(`${TOOL_STORAGE_ROUTE}${key}`, { headers });
-  if (response.status === 204) return null;
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+  if (response.status === 204) {
+    return null;
+  }
+
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+
   return (await response.json()) as { value: unknown };
 }
 
@@ -19,8 +26,12 @@ export function toolFileWriter(key: ToolStorageKey): (json: string) => void {
   let writing = false;
 
   async function flush() {
-    if (writing) return;
+    if (writing) {
+      return;
+    }
+
     writing = true;
+
     try {
       while (latest !== undefined) {
         const body = latest;
@@ -31,7 +42,10 @@ export function toolFileWriter(key: ToolStorageKey): (json: string) => void {
           body,
           keepalive: body.length <= 15_000,
         });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
       }
     } catch (error) {
       console.warn("Tool state not saved to its file", key, error);

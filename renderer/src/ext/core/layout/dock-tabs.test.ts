@@ -33,11 +33,12 @@ describe("abas do painel numa linha", () => {
   });
 
   it("a ativa está sempre à vista", () => {
-    for (const { wmId } of full.flat())
+    for (const { wmId } of full.flat()) {
       expect(
         shown(40, wmId).groups.some((g) =>
           g.face.some((tab) => tab.wmId === wmId),
         ),
       ).toBe(true);
+    }
   });
 });

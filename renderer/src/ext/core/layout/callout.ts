@@ -20,7 +20,11 @@ export function placeCallout(
     left: (screen.width - card.width) / 2,
     top: (screen.height - card.height) / 2,
   };
-  if (!target) return middle;
+
+  if (!target) {
+    return middle;
+  }
+
   const alongX = clamp(
     (target.left + target.right - card.width) / 2,
     screen.width - card.width,

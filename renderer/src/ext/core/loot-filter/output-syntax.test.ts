@@ -21,6 +21,7 @@ const KNOWN = new Set(
     .map((l) => /^\s+([A-Za-z]+)/.exec(l.replace(/^\s*#\s*/, " "))?.[1])
     .filter((k): k is string => !!k),
 );
+
 for (const k of [
   "SetFontSize",
   "SetTextColor",
@@ -40,37 +41,63 @@ function syntaxErrors(text: string): string[] {
   text.split("\n").forEach((raw, i) => {
     const line = raw.replace(/\s+#.*$/, "").trimEnd();
     const at = `linha ${i + 1}: ${raw}`;
-    if (line.trim() === "" || line.trimStart().startsWith("#")) return;
-    if (/undefined|NaN|null|\[object/.test(line)) errors.push(at);
-    if (/^(Show|Hide|Minimal)\b/.test(line)) return;
+
+    if (line.trim() === "" || line.trimStart().startsWith("#")) {
+      return;
+    }
+
+    if (/undefined|NaN|null|\[object/.test(line)) {
+      errors.push(at);
+    }
+
+    if (/^(Show|Hide|Minimal)\b/.test(line)) {
+      return;
+    }
+
     const [keyword, ...args] = line.trim().split(/\s+/);
+
     if (!/^\s/.test(line) || !KNOWN.has(keyword)) {
       errors.push(at);
       return;
     }
+
     if (/^Set\w+Color$/.test(keyword)) {
       const n = args.map(Number);
       const ok =
         (n.length === 3 || n.length === 4) &&
         n.every((v) => Number.isInteger(v) && v >= 0 && v <= 255);
-      if (!ok) errors.push(at);
+
+      if (!ok) {
+        errors.push(at);
+      }
     }
+
     if (keyword === "SetFontSize") {
       const v = Number(args[0]);
-      if (!Number.isInteger(v) || v < 1 || v > 45) errors.push(at);
+
+      if (!Number.isInteger(v) || v < 1 || v > 45) {
+        errors.push(at);
+      }
     }
+
     if (keyword === "PlayAlertSound") {
       const [id, vol = "100"] = args.map(String);
-      if (!/^\d+$/.test(id) || !/^\d+$/.test(vol) || Number(vol) > 300)
+
+      if (!/^\d+$/.test(id) || !/^\d+$/.test(vol) || Number(vol) > 300) {
         errors.push(at);
+      }
     }
+
     if (keyword === "CustomAlertSound") {
       const m = /^CustomAlertSound "Overgrim\/([^"]+)" (\d+)$/.exec(
         line.trim(),
       );
-      if (!m || !CUSTOM_SOUND_FILES.includes(m[1]) || Number(m[2]) > 300)
+
+      if (!m || !CUSTOM_SOUND_FILES.includes(m[1]) || Number(m[2]) > 300) {
         errors.push(at);
+      }
     }
+
     if (keyword === "MinimapIcon" && !/^[0-2]$/.test(args[0] ?? "-1")) {
       errors.push(at);
     }
@@ -83,9 +110,11 @@ function stressOverrides(): Pick<FilterOverrides, "tiers" | "moves"> {
   const blocks = blocksOf(doc).filter((b) => !b.commented);
   const tiers: FilterOverrides["tiers"] = {};
   blocks.forEach((b, i) => {
-    if (i % 7 === 0) tiers[b.key] = { visible: false };
-    else if (i % 7 === 1) tiers[b.key] = { visible: true };
-    else if (i % 7 === 2)
+    if (i % 7 === 0) {
+      tiers[b.key] = { visible: false };
+    } else if (i % 7 === 1) {
+      tiers[b.key] = { visible: true };
+    } else if (i % 7 === 2) {
       tiers[b.key] = {
         visuals: {
           fontSize: 45,
@@ -97,10 +126,11 @@ function stressOverrides(): Pick<FilterOverrides, "tiers" | "moves"> {
           minimapIcon: { size: 0, color: "Yellow", shape: "Star" },
         },
       };
-    else if (i % 7 === 3)
+    } else if (i % 7 === 3) {
       tiers[b.key] = {
         visuals: { sound: null, effect: null, minimapIcon: null },
       };
+    }
   });
   const withBases = blocks.filter((b) =>
     b.lines.some((l) => l.keyword === "BaseType" && l.text.includes("==")),

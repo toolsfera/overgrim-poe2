@@ -26,11 +26,15 @@ const plannedAt = (plan: BuildPlan, level: number) =>
 /** Os níveis em que algum nó sai do guia e não volta logo em seguida. */
 export function respecLevels(plan: BuildPlan): number[] {
   const levels = new Set<number>();
+
   for (const { nodeId, levels: range } of plan.passives) {
     const next = range.max + 1;
-    if (range.max < MAX_CHARACTER_LEVEL && !plannedAt(plan, next).has(nodeId))
+
+    if (range.max < MAX_CHARACTER_LEVEL && !plannedAt(plan, next).has(nodeId)) {
       levels.add(next);
+    }
   }
+
   return [...levels].sort((a, b) => a - b);
 }
 
@@ -46,7 +50,10 @@ export function guideRespec(
 ): GuideRespec | null {
   const reached = respecLevels(plan).filter((at) => at <= level);
   const atLevel = reached[reached.length - 1];
-  if (atLevel === undefined) return null;
+
+  if (atLevel === undefined) {
+    return null;
+  }
 
   const upToDate = !!owned && owned.level >= atLevel;
   const swaps = upToDate ? reached : [atLevel];
@@ -71,7 +78,10 @@ export function guideRespec(
       .filter((p) => swaps.includes(p.levels.max + 1) && !now.has(p.nodeId))
       .map((p) => p.nodeId),
   ).filter((node) => !upToDate || have.has(node.hash));
-  if (!leave.length) return null;
+
+  if (!leave.length) {
+    return null;
+  }
 
   const take = nodesOf(
     plan.passives
@@ -87,7 +97,10 @@ export function guideRespec(
     // O guia também começa aqui o resto da árvore: isso é o caminho normal, não a troca.
     .slice(0, leave.length);
 
-  for (const node of leave) have.delete(node.hash);
+  for (const node of leave) {
+    have.delete(node.hash);
+  }
+
   const planned = new Map(nodesOf([...now]).map((node) => [node.hash, node]));
   return {
     atLevel,
@@ -105,20 +118,35 @@ function missingPath(
   targets: ReadonlySet<number>,
 ): PassiveNode[] {
   const cameFrom = new Map<number, number | undefined>();
-  for (const hash of have) cameFrom.set(hash, undefined);
+
+  for (const hash of have) {
+    cameFrom.set(hash, undefined);
+  }
+
   const queue = [...have];
-  for (const at of queue)
+
+  for (const at of queue) {
     for (const next of tree.links.get(at) ?? []) {
-      if (cameFrom.has(next) || !planned.has(next)) continue;
+      if (cameFrom.has(next) || !planned.has(next)) {
+        continue;
+      }
+
       cameFrom.set(next, at);
+
       if (targets.has(next)) {
         const path: PassiveNode[] = [];
-        for (let step = at; !have.has(step); step = cameFrom.get(step)!)
+
+        for (let step = at; !have.has(step); step = cameFrom.get(step)!) {
           path.unshift(planned.get(step)!);
+        }
+
         return path;
       }
+
       queue.push(next);
     }
+  }
+
   return [];
 }
 
@@ -127,11 +155,17 @@ export function groupNodes(
   nodes: readonly PassiveNode[],
 ): { node: PassiveNode; count: number }[] {
   const groups = new Map<string, { node: PassiveNode; count: number }>();
+
   for (const node of nodes) {
     const group = groups.get(node.name);
-    if (group) group.count++;
-    else groups.set(node.name, { node, count: 1 });
+
+    if (group) {
+      group.count++;
+    } else {
+      groups.set(node.name, { node, count: 1 });
+    }
   }
+
   return [...groups.values()].sort(
     (a, b) => Number(b.node.notable) - Number(a.node.notable),
   );

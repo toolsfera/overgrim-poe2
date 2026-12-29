@@ -86,18 +86,30 @@ function matchText(value: string, { op, values }: Condition): boolean {
 
 function matchNumber(value: number, { op, values }: Condition): boolean {
   const nums = values.map(Number).filter(Number.isFinite);
-  if (nums.length === 0) return true;
-  if (op === "!" || op === "!=") return nums.every((n) => value !== n);
+
+  if (nums.length === 0) {
+    return true;
+  }
+
+  if (op === "!" || op === "!=") {
+    return nums.every((n) => value !== n);
+  }
+
   if (op === "" || op === "=" || op === "==") {
     return nums.some((n) => value === n);
   }
+
   return compare(op, value, nums[0]);
 }
 
 function matchRarity(value: string, cond: Condition): boolean {
   const idx = RARITIES.indexOf(value);
   const nums = cond.values.map((v) => RARITIES.indexOf(v));
-  if (nums.some((n) => n < 0)) return true;
+
+  if (nums.some((n) => n < 0)) {
+    return true;
+  }
+
   return matchNumber(idx, { op: cond.op, values: nums.map(String) });
 }
 
@@ -146,24 +158,44 @@ const ABSENT_FLAGS = new Set([
 function evalLine(line: BodyLine, item: FilterItem): boolean | null {
   const cond = parseCondition(line.text);
   const kw = line.keyword;
-  if (kw === "Class") return matchText(item.itemClass, cond);
-  if (kw === "BaseType") return matchText(item.baseType, cond);
-  if (kw === "Rarity") return matchRarity(item.rarity, cond);
+
+  if (kw === "Class") {
+    return matchText(item.itemClass, cond);
+  }
+
+  if (kw === "BaseType") {
+    return matchText(item.baseType, cond);
+  }
+
+  if (kw === "Rarity") {
+    return matchRarity(item.rarity, cond);
+  }
+
   if (kw in NUMERIC) {
     const v =
       (item[NUMERIC[kw]] as number | undefined) ??
       (ZERO_WHEN_ABSENT.has(kw) ? 0 : undefined);
     return v === undefined ? false : matchNumber(v, cond);
   }
-  if (kw in DEFENCE && item.baseDefences)
+
+  if (kw in DEFENCE && item.baseDefences) {
     return matchNumber(item.baseDefences[DEFENCE[kw]] ?? 0, cond);
+  }
+
   if (kw in BOOLEAN) {
     const v = item[BOOLEAN[kw]] as boolean | undefined;
     return v === undefined ? false : matchBool(v, cond);
   }
-  if (ABSENT_FLAGS.has(kw)) return !matchBool(true, cond);
+
+  if (ABSENT_FLAGS.has(kw)) {
+    return !matchBool(true, cond);
+  }
+
   // Só item não identificado tem tier; num identificado a condição nunca vale.
-  if (kw === "UnidentifiedItemTier" && item.identified === true) return false;
+  if (kw === "UnidentifiedItemTier" && item.identified === true) {
+    return false;
+  }
+
   return null;
 }
 
@@ -174,11 +206,19 @@ function blockMatches(
   unknown: string[],
 ): boolean {
   for (const line of block.lines) {
-    if (line.commented || isAction(line.keyword)) continue;
+    if (line.commented || isAction(line.keyword)) {
+      continue;
+    }
+
     const r = evalLine(line, item);
-    if (r === null) unknown.push(line.keyword);
-    else if (!r) return false;
+
+    if (r === null) {
+      unknown.push(line.keyword);
+    } else if (!r) {
+      return false;
+    }
   }
+
   return true;
 }
 
@@ -188,7 +228,9 @@ function hasContinue(block: FilterBlock): boolean {
 
 function mergeVisuals(into: FilterVisuals, from: FilterVisuals): void {
   for (const [k, v] of Object.entries(from)) {
-    if (v !== undefined) (into as Record<string, unknown>)[k] = v;
+    if (v !== undefined) {
+      (into as Record<string, unknown>)[k] = v;
+    }
   }
 }
 
@@ -203,19 +245,29 @@ export function simulateItem(
   let action: BlockAction = "Show";
 
   for (const entry of doc.items) {
-    if (entry.kind !== "block" || entry.commented) continue;
+    if (entry.kind !== "block" || entry.commented) {
+      continue;
+    }
+
     const unknown: string[] = [];
-    if (!blockMatches(entry, item, unknown)) continue;
+
+    if (!blockMatches(entry, item, unknown)) {
+      continue;
+    }
+
     unknown.forEach((k) => unevaluated.add(k));
     mergeVisuals(visuals, readVisuals(entry.lines));
+
     if (hasContinue(entry)) {
       continued.push(entry);
       continue;
     }
+
     decidedBy = entry;
     action = entry.action;
     break;
   }
+
   return {
     decidedBy,
     continued,

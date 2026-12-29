@@ -25,7 +25,11 @@ describe("parseUniqueMods", () => {
         ],
       }),
     );
-    if (r.isErr()) throw new Error(JSON.stringify(r.error));
+
+    if (r.isErr()) {
+      throw new Error(JSON.stringify(r.error));
+    }
+
     const belt = r.value.get("Darkness Enthroned");
     expect(belt?.implicits).toEqual([
       { text: "Has (1-3) Charm Slot", variant: null },

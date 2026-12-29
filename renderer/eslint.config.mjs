@@ -9,6 +9,9 @@ import prettier from "eslint-config-prettier";
 // https://github.com/vuejs/eslint-config-standard/pull/71
 standard[standard.length - 1].files = ["**/*.ts", "**/*.vue"];
 
+// [ext]
+const BLOCKS = ["function", "class", "if", "for", "while", "switch", "try"];
+
 export default defineConfigWithVueTs(
   { ignores: ["src/*.d.ts"] },
 
@@ -59,6 +62,26 @@ export default defineConfigWithVueTs(
       // TODO: refactor IPC and enable
       "@typescript-eslint/consistent-type-assertions": "off",
     },
+  },
+
+  // [ext] Leitura do código do addon: chaves sempre, respiro entre blocos e saída cedo no lugar de `else`.
+  {
+    files: ["src/ext/{core,adapters}/**/*.ts"],
+    rules: {
+      "curly": ["error", "all"],
+      "no-else-return": ["error", { allowElseIf: false }],
+      "no-lonely-if": "error",
+      "max-depth": ["error", 4],
+      "@stylistic/padding-line-between-statements": [
+        "error",
+        { blankLine: "always", prev: "*", next: BLOCKS },
+        { blankLine: "always", prev: BLOCKS, next: "*" },
+      ],
+    },
+  },
+  {
+    files: ["src/ext/**/*.test.ts"],
+    rules: { "max-depth": "off" },
   },
 
   // [ext] As camadas do addon: ui → adapters → core (docs/dev/ARCHITECTURE.md, Regras de dependência).

@@ -225,7 +225,10 @@ export function applyBuildGear(
   build: BuildFilter | undefined,
   tiers: Overrides = {},
 ): FilterDocument {
-  if (!build) return doc;
+  if (!build) {
+    return doc;
+  }
+
   const defences = build.defences ?? [];
   const hides = build.hideUnused !== false;
   const unusedWeapons =
@@ -238,20 +241,30 @@ export function applyBuildGear(
     hides && defences.length
       ? BUILD_DEFENCES.filter((d) => !defences.includes(d))
       : [];
-  if (!build.showRares && !unusedWeapons.length && !unusedDefences.length)
+
+  if (!build.showRares && !unusedWeapons.length && !unusedDefences.length) {
     return doc;
+  }
+
   return {
     ...doc,
     items: doc.items.flatMap((block): FilterDocument["items"] => {
-      if (!isBlock(block) || block.commented) return [block];
-      if (isRareHideLayer(block) && build.showRares)
+      if (!isBlock(block) || block.commented) {
+        return [block];
+      }
+
+      if (isRareHideLayer(block) && build.showRares) {
         return [...rareBlocks(source, build), block];
+      }
+
       if (
         block.action !== "Show" ||
         !isOrdinaryMapGear(block) ||
         tiers[block.key]?.visible
-      )
+      ) {
         return [block];
+      }
+
       return [...unusedBlocks(block, unusedWeapons, unusedDefences), block];
     }),
   };

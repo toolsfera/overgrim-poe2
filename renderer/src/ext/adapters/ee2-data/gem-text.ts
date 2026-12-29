@@ -24,10 +24,20 @@ const MOULDS = new Set(["Spectre", "Companion"]);
 
 /** Nome da gema como o jogo escreve no idioma dos dados; sem tradução, o inglês. */
 export function localGemName(name: string): string {
-  if (showsEnglish("GEM")) return name;
-  if (Object.hasOwn(fromGame, name)) return fromGame[name];
+  if (showsEnglish("GEM")) {
+    return name;
+  }
+
+  if (Object.hasOwn(fromGame, name)) {
+    return fromGame[name];
+  }
+
   const local = ITEM_BY_REF("GEM", name)?.[0]?.name;
-  if (local) return local;
+
+  if (local) {
+    return local;
+  }
+
   const [mould, monster] = name.split(": ", 2);
   return monster && MOULDS.has(mould)
     ? `${localGemName(mould)}: ${monster}`

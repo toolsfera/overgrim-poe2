@@ -8,7 +8,11 @@ import { getAddonSettings } from "../ee2-config/addon-settings";
  */
 export function gameSearchShortcuts(config: Config): ShortcutAction[] {
   const { gameSearch } = getAddonSettings(config);
-  if (!gameSearch.hotkeysEnabled) return [];
+
+  if (!gameSearch.hotkeysEnabled) {
+    return [];
+  }
+
   return gameSearch.saved.flatMap((s) =>
     s.hotkey
       ? [{ shortcut: s.hotkey, action: { type: "stash-search", text: s.text } }]

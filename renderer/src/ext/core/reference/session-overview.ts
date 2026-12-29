@@ -48,6 +48,7 @@ export function sessionOverview(
   const visits = sessions.flatMap((s) => s.maps);
 
   const byMap = new Map<string, { time: number; summary: MapSummary }>();
+
   for (const { area, duration: time, deaths } of visits) {
     const entry = byMap.get(area) ?? {
       time: 0,
@@ -64,7 +65,11 @@ export function sessionOverview(
     const counted = sessions.filter(
       (s) => s.currency === currency && (s.loot > 0 || s.cost > 0),
     );
-    if (!counted.length) return [];
+
+    if (!counted.length) {
+      return [];
+    }
+
     const net = sum(counted.map((s) => s.loot - s.cost));
     const time = sum(counted.map((s) => s.duration));
     return [{ currency, net, perHour: time > 0 ? (net * HOUR) / time : 0 }];

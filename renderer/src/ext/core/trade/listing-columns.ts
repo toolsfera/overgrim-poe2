@@ -44,7 +44,11 @@ const groupKey = (text: string) =>
 
 function cellOf(text: string): ModCell | undefined {
   const found = [...text.matchAll(NUMBER)];
-  if (!found.length) return undefined;
+
+  if (!found.length) {
+    return undefined;
+  }
+
   const values = found.map((m) => Number(m[0].replace(",", ".")));
   const last = found[found.length - 1];
   const percent = text[last.index + last[0].length] === "%" ? "%" : "";
@@ -64,38 +68,51 @@ export function listingTable(
   const byRow = listings.map((mods) => {
     const map = new Map<string, ListingMod>();
     const extra: string[] = [];
+
     for (const mod of mods) {
       const key = groupKey(mod.text);
-      if (map.has(key)) extra.push(mod.text);
-      else map.set(key, mod);
+
+      if (map.has(key)) {
+        extra.push(mod.text);
+      } else {
+        map.set(key, mod);
+      }
     }
+
     return { map, extra };
   });
   const seen = new Map<string, { texts: string[]; better?: 1 | -1 }>();
-  for (const { map } of byRow)
+
+  for (const { map } of byRow) {
     for (const [key, mod] of map) {
       const entry = seen.get(key) ?? { texts: [], better: mod.better };
       entry.texts.push(mod.text);
       seen.set(key, entry);
     }
+  }
 
   const same: string[] = [];
   const columns: ModColumn[] = [];
   const placed = new Set<string>();
+
   // Com um anúncio só não há o que comparar: os mods ficam nele.
-  if (listings.length > 1)
+  if (listings.length > 1) {
     for (const [key, { texts, better }] of seen) {
-      if (texts.length === listings.length && new Set(texts).size === 1)
+      if (texts.length === listings.length && new Set(texts).size === 1) {
         same.push(texts[0]);
-      else if (
+      } else if (
         key.includes("#") &&
         texts.length >= listings.length * MIN_SHARE &&
         columns.length < MAX_COLUMNS
-      )
+      ) {
         columns.push({ key, label: modTemplate(texts[0]), better });
-      else continue;
+      } else {
+        continue;
+      }
+
       placed.add(key);
     }
+  }
 
   return {
     columns,
@@ -119,7 +136,11 @@ export function listingTable(
 export function bestValues(table: ListingTable): Array<number | undefined> {
   return table.columns.map(({ better }, i) => {
     const values = table.rows.flatMap((row) => row.cells[i]?.value ?? []);
-    if (!better || new Set(values).size < 2) return undefined;
+
+    if (!better || new Set(values).size < 2) {
+      return undefined;
+    }
+
     return better > 0 ? Math.max(...values) : Math.min(...values);
   });
 }

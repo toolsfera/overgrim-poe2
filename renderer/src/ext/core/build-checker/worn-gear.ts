@@ -77,6 +77,7 @@ export function placeWorn(
   );
 
   let slot: EquipmentSlot;
+
   if (same) {
     slot = slots[(slots.indexOf(same.item.slot) + 1) % slots.length];
   } else {
@@ -95,6 +96,7 @@ export function placeWorn(
     replaced: old && !same ? { ...old, replaced: undefined } : undefined,
   };
   const rest = active.filter((w) => w !== moved && w.item.slot !== slot);
+
   if (moved && old) {
     // As duas peças trocadas: elas invertem de lugar.
     const back = moved.item.slot;
@@ -104,7 +106,10 @@ export function placeWorn(
       pob: pobSignature(pobItems, back),
       replaced: undefined,
     });
-  } else if (moved?.replaced) rest.push(moved.replaced);
+  } else if (moved?.replaced) {
+    rest.push(moved.replaced);
+  }
+
   return { worn: [...rest, placed], placed };
 }
 
@@ -114,6 +119,7 @@ export function applyWorn(
   worn: readonly WornItem[],
 ): CharacterSnapshot {
   let { items, stats } = character;
+
   for (const { item, clearsOffhand } of worn) {
     const out = [
       inSlot(items, item.slot),
@@ -122,6 +128,7 @@ export function applyWorn(
     stats = estimateStats(stats, out, item);
     items = [...items.filter((i) => !out.includes(i)), item];
   }
+
   return { ...character, items, stats };
 }
 
@@ -143,32 +150,59 @@ function totalsOf(item: SnapshotItem): Totals {
   };
   const add = (key: string, value: number) =>
     (totals[key] = (totals[key] ?? 0) + value);
+
   for (const line of [...(item.implicits ?? []), ...(item.mods ?? [])]) {
-    if (OTHER_TARGET.test(line)) continue;
+    if (OTHER_TARGET.test(line)) {
+      continue;
+    }
+
     const value = lineValue(line);
     const resist = RESIST.exec(line);
+
     if (resist) {
       const names = resist[1]
         ? ["Fire", "Cold", "Lightning"]
         : [resist[2], resist[3]];
-      for (const name of names)
-        if (name) add(`${name.toLowerCase()}Resist`, value);
+
+      for (const name of names) {
+        if (name) {
+          add(`${name.toLowerCase()}Resist`, value);
+        }
+      }
+
       continue;
     }
+
     const attribute = ATTRIBUTE.exec(line);
+
     if (attribute) {
       const names = attribute[1]
         ? ["Strength", "Dexterity", "Intelligence"]
         : [attribute[2], attribute[3]];
-      for (const name of names) if (name) add(name.toLowerCase(), value);
+
+      for (const name of names) {
+        if (name) {
+          add(name.toLowerCase(), value);
+        }
+      }
+
       continue;
     }
-    if (/to maximum Life$/.test(line)) add("life", value);
+
+    if (/to maximum Life$/.test(line)) {
+      add("life", value);
+    }
+
     // Na armadura e no cetro o valor da peça já inclui estes mods.
-    if (/to maximum Energy Shield$/.test(line) && !item.energyShield)
+    if (/to maximum Energy Shield$/.test(line) && !item.energyShield) {
       add("energyShield", value);
-    if (/to Spirit$/.test(line) && !item.spirit) add("spirit", value);
+    }
+
+    if (/to Spirit$/.test(line) && !item.spirit) {
+      add("spirit", value);
+    }
   }
+
   return totals;
 }
 
@@ -199,23 +233,40 @@ export function estimateStats(
 
   for (const key of PLAIN) {
     const value = out[key];
-    if (value !== undefined) out[key] = Math.max(0, value + delta(key));
+
+    if (value !== undefined) {
+      out[key] = Math.max(0, value + delta(key));
+    }
   }
-  if (out.spiritUnreserved !== undefined)
+
+  if (out.spiritUnreserved !== undefined) {
     out.spiritUnreserved += delta("spirit");
+  }
 
   for (const element of RESISTS) {
     const key = `${element}Resist` as const;
     const overKey = `${element}ResistOverCap` as const;
     const value = out[key];
-    if (value === undefined) continue;
+
+    if (value === undefined) {
+      continue;
+    }
+
     const cap = Math.max(CAP, value);
     const change = delta(key);
+
     // No limite e sem saber a sobra: perder um pouco pode não mudar nada.
-    if (out[overKey] === undefined && value >= cap && change < 0) continue;
+    if (out[overKey] === undefined && value >= cap && change < 0) {
+      continue;
+    }
+
     const total = value + (out[overKey] ?? 0) + change;
     out[key] = Math.min(cap, total);
-    if (out[overKey] !== undefined) out[overKey] = Math.max(0, total - cap);
+
+    if (out[overKey] !== undefined) {
+      out[overKey] = Math.max(0, total - cap);
+    }
   }
+
   return out;
 }

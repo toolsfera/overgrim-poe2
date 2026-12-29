@@ -77,6 +77,7 @@ function tracker() {
     t.feed(event, text).map((r) => [r.sight.name.en.split(",")[0], r.sure]);
   return names;
 }
+
 const MEKTUL = "Mektul, o Mestre da Forja: <<set:F>><<set:S>><<set:FS>>";
 
 describe("chefes pelo log", () => {

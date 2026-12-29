@@ -26,12 +26,17 @@ export interface BaseMods {
 /** Classes de item (tipo do PoB) com as bases de cada uma, em ordem alfabética. */
 export function itemClasses(data: ModTierData): Map<string, string[]> {
   const out = new Map<string, string[]>();
+
   for (const [name, base] of Object.entries(data.bases)) {
     const list = out.get(base.type) ?? [];
     list.push(name);
     out.set(base.type, list);
   }
-  for (const list of out.values()) list.sort((a, b) => a.localeCompare(b));
+
+  for (const list of out.values()) {
+    list.sort((a, b) => a.localeCompare(b));
+  }
+
   return new Map([...out.entries()].sort(([a], [b]) => a.localeCompare(b)));
 }
 
@@ -47,13 +52,22 @@ export function modsForBase(
   itemLevel: number,
 ): BaseMods {
   const base = data.bases[baseName];
-  if (!base) return { prefixes: [], suffixes: [] };
+
+  if (!base) {
+    return { prefixes: [], suffixes: [] };
+  }
+
   const tags = new Set(base.tags);
   const groups = new Map<string, ModGroup>();
+
   for (const mod of data.mods) {
-    if (spawnWeight(mod, tags) <= 0) continue;
+    if (spawnWeight(mod, tags) <= 0) {
+      continue;
+    }
+
     const key = groupKey(mod);
     let group = groups.get(key);
+
     if (!group) {
       group = {
         key,
@@ -64,9 +78,12 @@ export function modsForBase(
       };
       groups.set(key, group);
     }
+
     group.tiers.push(mod);
   }
+
   const all = [...groups.values()];
+
   for (const g of all) {
     g.tiers.sort(
       (a, b) =>
@@ -74,6 +91,7 @@ export function modsForBase(
     );
     g.available = g.tiers.filter((t) => t.level <= itemLevel).length;
   }
+
   const order = (a: ModGroup, b: ModGroup) =>
     Number(b.available > 0) - Number(a.available > 0) ||
     a.tiers[a.tiers.length - 1].text.localeCompare(

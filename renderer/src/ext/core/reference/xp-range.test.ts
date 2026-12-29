@@ -9,8 +9,14 @@ describe("goodXpAreas", () => {
       expect(low).toBeLessThanOrEqual(level);
       expect(expMultiplier(level, low)).toBeGreaterThanOrEqual(GOOD_XP);
       expect(expMultiplier(level, high)).toBe(100);
-      if (low > 1) expect(expMultiplier(level, low - 1)).toBeLessThan(GOOD_XP);
-      if (high < 90) expect(expMultiplier(level, high + 1)).toBeLessThan(100);
+
+      if (low > 1) {
+        expect(expMultiplier(level, low - 1)).toBeLessThan(GOOD_XP);
+      }
+
+      if (high < 90) {
+        expect(expMultiplier(level, high + 1)).toBeLessThan(100);
+      }
     }
   });
 

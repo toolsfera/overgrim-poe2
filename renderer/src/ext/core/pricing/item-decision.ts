@@ -47,40 +47,62 @@ export function isDisposal(kind: DestinationKind | undefined): boolean {
 
 export function itemDecision(input: DecisionInput): ItemDecision | undefined {
   const { answer, swap, orb, destination } = input;
-  if (!answer && !destination) return undefined;
+
+  if (!answer && !destination) {
+    return undefined;
+  }
+
   const cheap = isDisposal(destination);
+
   // O que está no corpo não vai para a venda nem para o lixo.
-  if (input.worn)
+  if (input.worn) {
     return orb === "go"
       ? { action: "craft", reason: "worn", cheap: false, tone: "go" }
       : { action: "stay", reason: "worn", cheap: false, tone: "maybe" };
-  if (swap === "empty" || swap === "better")
+  }
+
+  if (swap === "empty" || swap === "better") {
     return { action: "equip", reason: swap, cheap: false, tone: "go" };
+  }
 
   const reason: DecisionReason =
     swap === "even" || swap === "worse" ? swap : "none";
-  if (destination === "trade")
+
+  if (destination === "trade") {
     return { action: "trade", reason, cheap, tone: "go" };
-  if (orb === "go")
+  }
+
+  if (orb === "go") {
     return { action: "craft", reason: "potential", cheap: false, tone: "go" };
-  if (destination === "check-price")
+  }
+
+  if (destination === "check-price") {
     return { action: "check-price", reason, cheap, tone: "maybe" };
-  if (orb === "risky")
+  }
+
+  if (orb === "risky") {
     return {
       action: "gamble",
       reason: "potential",
       cheap: false,
       tone: "maybe",
     };
+  }
+
   // Sem peça para comparar, o que serve à build não vai para o lixo.
-  if (answer === "good_fit" || answer === "craft" || answer === "keep")
+  if (answer === "good_fit" || answer === "craft" || answer === "keep") {
     return {
       action: "keep",
       reason: input.hasBuild ? "build" : "maybe-sells",
       cheap: false,
       tone: "maybe",
     };
-  if (destination) return { action: destination, reason, cheap, tone: "no" };
+  }
+
+  if (destination) {
+    return { action: destination, reason, cheap, tone: "no" };
+  }
+
   return answer === "discard"
     ? { action: "discard", reason, cheap: true, tone: "no" }
     : { action: "stay", reason, cheap: false, tone: "maybe" };

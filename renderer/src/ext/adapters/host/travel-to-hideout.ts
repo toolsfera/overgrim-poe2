@@ -18,6 +18,7 @@ export async function travelToHideout(
   token: string,
 ): Promise<Result<null, TravelError>> {
   let response: Response;
+
   try {
     response = await Host.proxy(`${poeWebApi()}/api/trade2/whisper`, {
       method: "POST",
@@ -31,15 +32,28 @@ export async function travelToHideout(
   } catch (e) {
     return err({ kind: "failed", detail: String(e) });
   }
+
   const body = (await response.json().catch(() => null)) as {
     success?: boolean;
     error?: { message?: string };
   } | null;
-  if (response.ok && body?.success) return ok(null);
-  if (response.status === 401 || response.status === 403)
+
+  if (response.ok && body?.success) {
+    return ok(null);
+  }
+
+  if (response.status === 401 || response.status === 403) {
     return err({ kind: "login" });
-  if (response.status === 429) return err({ kind: "rate-limit" });
-  if (response.status === 404) return err({ kind: "expired" });
+  }
+
+  if (response.status === 429) {
+    return err({ kind: "rate-limit" });
+  }
+
+  if (response.status === 404) {
+    return err({ kind: "expired" });
+  }
+
   return err({
     kind: "failed",
     detail: body?.error?.message ?? `HTTP ${response.status}`,
@@ -53,7 +67,11 @@ export async function openTradeLogin(): Promise<Result<null, TravelError>> {
       `${TRADE_LOGIN_ROUTE}?host=${encodeURIComponent(poeWebApi() ?? "")}`,
       { method: "POST", headers: { [EXT_CLIENT_HEADER]: "1" } },
     );
-    if (response.ok) return ok(null);
+
+    if (response.ok) {
+      return ok(null);
+    }
+
     return err({ kind: "failed", detail: `HTTP ${response.status}` });
   } catch (e) {
     return err({ kind: "failed", detail: String(e) });

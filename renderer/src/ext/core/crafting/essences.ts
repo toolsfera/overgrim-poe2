@@ -136,8 +136,10 @@ export interface EssenceFamily {
 /** Junta as essências por família, na ordem da tabela; as especiais vão no fim. */
 export function essenceFamilies(essences: Essence[]): EssenceFamily[] {
   const byType = new Map<string, EssenceFamily>();
+
   for (const essence of essences) {
     let family = byType.get(essence.type);
+
     if (!family) {
       family = {
         type: essence.type,
@@ -147,9 +149,14 @@ export function essenceFamilies(essences: Essence[]): EssenceFamily[] {
       };
       byType.set(essence.type, family);
     }
+
     family.byGrade[essence.grade] = essence;
-    if (essence.grade === "normal") family.main = essence;
+
+    if (essence.grade === "normal") {
+      family.main = essence;
+    }
   }
+
   const rank = (type: string) => {
     const i = FAMILY_ORDER.indexOf(type);
     return i < 0 ? FAMILY_ORDER.length : i;
@@ -220,19 +227,27 @@ function guideCell(essence: Essence, group: EssenceGuideGroup): GuideCell {
   const slots: readonly EssenceSlot[] = ESSENCE_GUIDE_GROUPS[group];
   const lines: GuideLine[] = [];
   const missing: EssenceSlot[] = [];
+
   for (const slot of slots) {
     const effects = effectsFor(essence, slot);
+
     if (!effects.length) {
       missing.push(slot);
       continue;
     }
+
     const key = effects.map((e) => e.mod).join("|");
     const line = lines.find(
       (l) => l.effects.map((e) => e.mod).join("|") === key,
     );
-    if (line) line.slots.push(slot);
-    else lines.push({ slots: [slot], effects });
+
+    if (line) {
+      line.slots.push(slot);
+    } else {
+      lines.push({ slots: [slot], effects });
+    }
   }
+
   return {
     lines,
     wholeGroup: lines.length === 1 && !missing.length,
@@ -250,9 +265,11 @@ export function essenceGuide(families: EssenceFamily[]): GuideRow[] {
     return grades.map((grade, i) => {
       const essence = family.byGrade[grade]!;
       const cells = {} as Record<EssenceGuideGroup, GuideCell>;
+
       for (const group of ESSENCE_GUIDE_GROUP_IDS) {
         cells[group] = guideCell(essence, group);
       }
+
       return {
         family,
         grade,
@@ -268,18 +285,22 @@ export function essenceGuide(families: EssenceFamily[]): GuideRow[] {
 export function parseEssences(json: string): Result<Essence[], JsonReadError> {
   return readJson(json, (raw) => {
     const root = asObject(raw, "$");
+
     if (!Array.isArray(root.essences)) {
       throw new FieldError("$.essences", "array");
     }
+
     return root.essences.map((e, i) => readEssence(e, `$.essences[${i}]`));
   });
 }
 
 function readEssence(raw: unknown, path: string): Essence {
   const obj = asObject(raw, path);
+
   if (!Array.isArray(obj.effects)) {
     throw new FieldError(`${path}.effects`, "array");
   }
+
   return {
     id: requiredString(obj, "id", path),
     name: requiredString(obj, "name", path),
@@ -293,25 +314,33 @@ function readEssence(raw: unknown, path: string): Essence {
 function readEffect(raw: unknown, path: string): EssenceEffect {
   const obj = asObject(raw, path);
   const classes = obj.classes;
+
   if (!Array.isArray(classes) || classes.some((c) => typeof c !== "string")) {
     throw new FieldError(`${path}.classes`, "string[]");
   }
-  if (!Array.isArray(obj.stats)) throw new FieldError(`${path}.stats`, "array");
+
+  if (!Array.isArray(obj.stats)) {
+    throw new FieldError(`${path}.stats`, "array");
+  }
+
   const effect: EssenceEffect = {
     mod: requiredString(obj, "mod", path),
     classes: classes as string[],
     stats: obj.stats.map((s, i) => readStat(s, `${path}.stats[${i}]`)),
     text: requiredString(obj, "text", path),
   };
+
   if (obj.gen !== undefined) {
     effect.gen = requiredOneOf(obj, "gen", path, ["prefix", "suffix"] as const);
   }
+
   return effect;
 }
 
 function readStat(raw: unknown, path: string): EssenceStat {
   const obj = asObject(raw, path);
   const values = obj.values ?? [];
+
   if (
     !Array.isArray(values) ||
     values.some(
@@ -323,6 +352,7 @@ function readStat(raw: unknown, path: string): EssenceStat {
   ) {
     throw new FieldError(`${path}.values`, "[number, number][]");
   }
+
   return {
     hash: requiredNumber(obj, "hash", path),
     values: values as Array<[number, number]>,
@@ -344,7 +374,11 @@ export function fillStatTemplate(
   stat: EssenceStat,
 ): string | undefined {
   const holes = template.split("#").length - 1;
-  if (holes !== stat.values.length) return undefined;
+
+  if (holes !== stat.values.length) {
+    return undefined;
+  }
+
   let i = 0;
   const text = template.replace(/#/g, () => formatRange(stat.values[i++]));
   return stat.plus && stat.values.length && stat.values[0][0] >= 0

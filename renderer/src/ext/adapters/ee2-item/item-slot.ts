@@ -28,9 +28,18 @@ export function itemSlot(item: ParsedItem): string | undefined {
 
 /** O mesmo, só pela categoria (o que a Oficina guarda do item fixado). */
 export function categorySlot(category?: string): string | undefined {
-  if (!category) return undefined;
-  if (MARTIAL_WEAPON.has(category as ItemCategory)) return "weapon-martial";
-  if (WEAPON.has(category as ItemCategory)) return "weapon-caster";
+  if (!category) {
+    return undefined;
+  }
+
+  if (MARTIAL_WEAPON.has(category as ItemCategory)) {
+    return "weapon-martial";
+  }
+
+  if (WEAPON.has(category as ItemCategory)) {
+    return "weapon-caster";
+  }
+
   switch (category as ItemCategory) {
     case ItemCategory.Helmet:
       return "helmet";
@@ -83,7 +92,10 @@ export function guidePrioritiesFor(
   category: string | undefined,
   slots: SlotRecommendations | undefined,
 ): StatPriority[] {
-  if (!slots) return [];
+  if (!slots) {
+    return [];
+  }
+
   const where = EQUIPPED_IN[categorySlot(category) ?? ""] ?? [];
   return mergePriorities(where.map((slot) => slots[slot]));
 }
@@ -153,13 +165,18 @@ const TWO_HANDED = new Set<string>([
  */
 export function categoryOfBase(name: string): string | undefined {
   const words = name.split(" ");
+
   for (let size = words.length; size > 0; size--) {
     for (let at = 0; at + size <= words.length; at++) {
       const base = words.slice(at, at + size).join(" ");
       const category = ITEM_BY_REF("ITEM", base)?.[0]?.craftable?.category;
-      if (category) return category;
+
+      if (category) {
+        return category;
+      }
     }
   }
+
   return undefined;
 }
 
@@ -173,15 +190,31 @@ export function fitsWithWeapon(
   character: Pick<CharacterSnapshot, "items">,
 ): boolean {
   const slot = categorySlot(category);
-  if (!slot || !EQUIPPED_IN[slot]?.includes("weapon2")) return true;
+
+  if (!slot || !EQUIPPED_IN[slot]?.includes("weapon2")) {
+    return true;
+  }
+
   const inSlot = (where: EquipmentSlot) =>
     character.items.find((item) => item.slot === where)?.baseType;
   const offhand = inSlot("weapon2");
-  if (offhand && categorySlot(categoryOfBase(offhand)) === slot) return true;
+
+  if (offhand && categorySlot(categoryOfBase(offhand)) === slot) {
+    return true;
+  }
+
   const weapon = inSlot("weapon1");
-  if (!weapon) return slot !== "quiver";
+
+  if (!weapon) {
+    return slot !== "quiver";
+  }
+
   const weaponCategory = categoryOfBase(weapon);
-  if (slot === "quiver") return weaponCategory === ItemCategory.Bow;
+
+  if (slot === "quiver") {
+    return weaponCategory === ItemCategory.Bow;
+  }
+
   return weaponCategory !== undefined && !TWO_HANDED.has(weaponCategory);
 }
 
@@ -195,7 +228,11 @@ export function equipSlots(
 ): EquipmentSlot[] {
   const slot = categorySlot(category) ?? "";
   const slots = EQUIPPED_IN[slot] ?? [];
-  if (!slot.startsWith("weapon") || TWO_HANDED.has(category!)) return slots;
+
+  if (!slot.startsWith("weapon") || TWO_HANDED.has(category!)) {
+    return slots;
+  }
+
   const offhand = character.items.find((i) => i.slot === "weapon2")?.baseType;
   const dual =
     offhand && categorySlot(categoryOfBase(offhand))?.startsWith("weapon");
@@ -210,13 +247,20 @@ export function needsBothHands(
   category: string | undefined,
   character: Pick<CharacterSnapshot, "items">,
 ): boolean {
-  if (!category || !TWO_HANDED.has(category)) return false;
+  if (!category || !TWO_HANDED.has(category)) {
+    return false;
+  }
+
   const base = (where: EquipmentSlot) => {
     const name = character.items.find((i) => i.slot === where)?.baseType;
     return name ? categoryOfBase(name) : undefined;
   };
   const offhand = base("weapon2");
-  if (category === ItemCategory.Bow) return offhand !== ItemCategory.Quiver;
+
+  if (category === ItemCategory.Bow) {
+    return offhand !== ItemCategory.Quiver;
+  }
+
   return (
     !TWO_HANDED.has(base("weapon1") ?? "") || offhand === ItemCategory.Quiver
   );
@@ -227,10 +271,22 @@ export function needsBothHands(
  * armas marciais Pedra de Amolar e armas de conjurador Gravador de Arcanista.
  */
 export function salvageClass(category?: string): SalvageClass | undefined {
-  if (!category) return undefined;
-  if (ARMOUR.has(category as ItemCategory)) return "armour";
-  if (MARTIAL_WEAPON.has(category as ItemCategory)) return "martial";
-  if (WEAPON.has(category as ItemCategory)) return "caster";
+  if (!category) {
+    return undefined;
+  }
+
+  if (ARMOUR.has(category as ItemCategory)) {
+    return "armour";
+  }
+
+  if (MARTIAL_WEAPON.has(category as ItemCategory)) {
+    return "martial";
+  }
+
+  if (WEAPON.has(category as ItemCategory)) {
+    return "caster";
+  }
+
   return undefined;
 }
 

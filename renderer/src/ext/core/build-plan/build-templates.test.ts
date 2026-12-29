@@ -68,6 +68,7 @@ describe("modelos de build", () => {
   it("têm id único, nome nos dois idiomas e peças conhecidas", () => {
     expect(templates.length).toBeGreaterThan(0);
     expect(new Set(templates.map((x) => x.id)).size).toBe(templates.length);
+
     for (const template of templates) {
       expect(template.name.pt && template.name.en).toBeTruthy();
       expect(Object.keys(TYPES)).toEqual(
@@ -79,8 +80,9 @@ describe("modelos de build", () => {
   it("só pedem mods que o jogo põe naquela peça e que o app reconhece", () => {
     const wrong: string[] = [];
     const bySlot = new Map(Object.keys(TYPES).map((s) => [s, modsOf(s)]));
-    for (const { id, slots } of templates)
-      for (const [slot, priorities] of Object.entries(slots))
+
+    for (const { id, slots } of templates) {
+      for (const [slot, priorities] of Object.entries(slots)) {
         for (const priority of priorities) {
           const rolls = bySlot
             .get(slot)!
@@ -88,9 +90,14 @@ describe("modelos de build", () => {
           const known =
             pseudoKind(priority) !== undefined ||
             refs.has(priority.template.toLowerCase());
-          if (!rolls || !known)
+
+          if (!rolls || !known) {
             wrong.push(`${id} ${slot}: ${priority.text} ${rolls} ${known}`);
+          }
         }
+      }
+    }
+
     expect(wrong).toEqual([]);
   });
 

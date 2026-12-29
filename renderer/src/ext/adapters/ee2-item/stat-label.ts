@@ -4,7 +4,10 @@
  * volta quando o valor é positivo e o texto segue o padrão `# to` / `#% to`.
  */
 export function statLabel(template: string, value: number | undefined): string {
-  if (value === undefined) return template;
+  if (value === undefined) {
+    return template;
+  }
+
   const sign = value > 0 && /^#%? to /.test(template) ? "+" : "";
   return template.replace("#", `${sign}${value}`);
 }
@@ -22,14 +25,24 @@ export function statLabelFromLines(
   lines: readonly string[],
 ): string | undefined {
   const parts = template.split("#");
-  if (parts.length < 3) return undefined;
+
+  if (parts.length < 3) {
+    return undefined;
+  }
+
   const escaped = parts.map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   const re = new RegExp(`^${escaped.join(NUMBER)}`);
+
   for (const line of lines) {
     const match = line.trim().match(re);
-    if (!match) continue;
+
+    if (!match) {
+      continue;
+    }
+
     let i = 1;
     return template.replace(/#/g, () => match[i++]);
   }
+
   return undefined;
 }

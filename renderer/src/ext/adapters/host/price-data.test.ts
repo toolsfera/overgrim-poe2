@@ -17,7 +17,10 @@ describe("fetchPriceData", () => {
 
   it("backend fora do ar cai no EE2", async () => {
     const proxy = vi.fn(async (url: string) => {
-      if (url.startsWith("meu.backend")) throw new TypeError("Failed to fetch");
+      if (url.startsWith("meu.backend")) {
+        throw new TypeError("Failed to fetch");
+      }
+
       return okResponse("ee2");
     });
     const res = await fetchPriceData(

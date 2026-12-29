@@ -60,6 +60,7 @@ describe("applyCustomSounds", () => {
         (m) => m[1],
       );
       expect(files.length).toBeGreaterThan(0);
+
       for (const f of files) {
         expect(f.startsWith(`${SOUND_FOLDER}/`)).toBe(true);
         expect(CUSTOM_SOUND_FILES).toContain(f.slice(SOUND_FOLDER.length + 1));
@@ -73,8 +74,12 @@ describe("applyCustomSounds", () => {
     expect(after).toHaveLength(before.length);
     before.forEach((line, i) => {
       const m = /PlayAlertSound (\d+) (\d+)/.exec(line);
-      if (m) expect(after[i]).toMatch(new RegExp(`" ${m[2]}$`));
-      else expect(after[i]).toBe(line);
+
+      if (m) {
+        expect(after[i]).toMatch(new RegExp(`" ${m[2]}$`));
+      } else {
+        expect(after[i]).toBe(line);
+      }
     });
   });
 

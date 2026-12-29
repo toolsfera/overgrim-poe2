@@ -50,13 +50,29 @@ describe("dados do fim de jogo", () => {
   it("chefe, mecânica e arte apontam para o que existe", () => {
     const bosses = new Set(endgame.bosses.map((b) => b.id));
     const kinds = new Set(mechanics.map((m) => m.id));
+
     for (const { boss, mechanic } of endgame.objectives) {
-      if (boss) expect(bosses).toContain(boss);
-      if (mechanic) expect(kinds).toContain(mechanic);
+      if (boss) {
+        expect(bosses).toContain(boss);
+      }
+
+      if (mechanic) {
+        expect(kinds).toContain(mechanic);
+      }
     }
-    for (const { mechanic } of endgame.bosses)
-      if (mechanic) expect(kinds).toContain(mechanic);
-    for (const { boss } of mechanics) if (boss) expect(bosses).toContain(boss);
+
+    for (const { mechanic } of endgame.bosses) {
+      if (mechanic) {
+        expect(kinds).toContain(mechanic);
+      }
+    }
+
+    for (const { boss } of mechanics) {
+      if (boss) {
+        expect(bosses).toContain(boss);
+      }
+    }
+
     const art = [
       ...endgame.objectives.map((o) => o.art),
       ...bosses,

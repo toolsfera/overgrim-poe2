@@ -76,7 +76,9 @@ export function isChargedItem(item: ParsedItem) {
 }
 
 export function chargedItemOf(item: ParsedItem) {
-  if (!isChargedItem(item) || item.isUnidentified) return undefined;
+  if (!isChargedItem(item) || item.isUnidentified) {
+    return undefined;
+  }
 
   const charm = item.category === ItemCategory.Charm;
   const base = item.info.unique?.base ?? item.info.refName;
@@ -186,12 +188,15 @@ export function compareChargedItems(
         : undefined;
     const before = current.metrics[key] ?? defaultValue;
     const after = candidate.metrics[key] ?? defaultValue;
+
     if (
       before === undefined ||
       after === undefined ||
       (defaultValue === 0 && before === 0 && after === 0)
-    )
+    ) {
       return [];
+    }
+
     const lowerIsBetter =
       key === "cost" || (key === "duration" && !candidate.charm);
     return [

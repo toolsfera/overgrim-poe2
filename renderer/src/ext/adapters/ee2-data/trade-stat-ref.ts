@@ -10,25 +10,36 @@ let index: Map<string, Stat> | undefined;
 
 function build(): Map<string, Stat> {
   const out = new Map<string, Stat>();
+
   for (const line of STATS_ITERATOR('"ids"') as Generator<StatOrGroup>) {
     const stats: Stat[] = "stats" in line ? line.stats : [line];
+
     for (const stat of stats) {
       const ids = (stat.trade as Stat["trade"] | undefined)?.ids ?? {};
-      for (const list of Object.values(ids)) {
-        for (const id of list ?? []) {
-          if (!out.has(id)) out.set(id, stat);
-          // Alguns anúncios mandam só "stat_123", sem o tipo na frente.
-          const bare = id.slice(id.indexOf(".") + 1);
-          if (!out.has(bare)) out.set(bare, stat);
+
+      for (const id of Object.values(ids).flatMap((list) => list ?? [])) {
+        if (!out.has(id)) {
+          out.set(id, stat);
+        }
+
+        // Alguns anúncios mandam só "stat_123", sem o tipo na frente.
+        const bare = id.slice(id.indexOf(".") + 1);
+
+        if (!out.has(bare)) {
+          out.set(bare, stat);
         }
       }
     }
   }
+
   return out;
 }
 
 function statById(id: string | undefined): Stat | undefined {
-  if (!id) return undefined;
+  if (!id) {
+    return undefined;
+  }
+
   index ??= build();
   return index.get(id) ?? index.get(id.slice(id.indexOf(".") + 1));
 }
@@ -43,8 +54,15 @@ function statByText(text: string): Stat | undefined {
   const found =
     STAT_BY_MATCH_STR_V2(matchStr) ??
     STAT_BY_MATCH_STR_V2(matchStr.replace(/\+#/g, "#"));
-  if (!found) return undefined;
-  if (!("stats" in found)) return found;
+
+  if (!found) {
+    return undefined;
+  }
+
+  if (!("stats" in found)) {
+    return found;
+  }
+
   const exact = found.stats.find((stat) =>
     stat.matchers.some((m) => m.string === matchStr || m.advanced === matchStr),
   );
@@ -70,7 +88,11 @@ export function tradeLineBetter(
   text: string,
 ): 1 | -1 | undefined {
   const stat = statById(hash) ?? statByText(text);
-  if (!stat?.better) return undefined;
+
+  if (!stat?.better) {
+    return undefined;
+  }
+
   const line = text.replace(/[+-]?\d+(?:[.,]\d+)?/g, "#").trim();
   const negated = stat.matchers.some(
     (m) => m.negate && (m.string === line || m.advanced === line),

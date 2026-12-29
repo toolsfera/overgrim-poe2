@@ -90,6 +90,7 @@ export function nextCampaignStop(
   const destination = next
     ? data.areas.find((area) => area.id === next)
     : undefined;
+
   if (destination) {
     return {
       area: destination,
@@ -114,7 +115,11 @@ export function nextCampaignStop(
     status.pending.find(({ area }) => area.id === here.id) ??
     status.pending.find((pending) => !pending.behind) ??
     status.pending[0];
-  if (!reward) return undefined;
+
+  if (!reward) {
+    return undefined;
+  }
+
   return {
     area: reward.area,
     reason: "reward",

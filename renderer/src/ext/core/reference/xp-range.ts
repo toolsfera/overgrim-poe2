@@ -14,9 +14,17 @@ export interface XpRange {
 /** Níveis de área que rendem bem para o nível do personagem. */
 export function goodXpAreas(charLevel: number): XpRange {
   let low = charLevel;
-  while (low > 1 && expMultiplier(charLevel, low - 1) >= GOOD_XP) low--;
+
+  while (low > 1 && expMultiplier(charLevel, low - 1) >= GOOD_XP) {
+    low--;
+  }
+
   let high = charLevel;
-  while (high < MAX_AREA && expMultiplier(charLevel, high + 1) >= 100) high++;
+
+  while (high < MAX_AREA && expMultiplier(charLevel, high + 1) >= 100) {
+    high++;
+  }
+
   return { low, high };
 }
 
@@ -24,7 +32,10 @@ export type XpAdvice = "good" | "too-low" | "too-high";
 
 /** O que fazer com a área atual: ficar, ir para uma mais forte ou esperar uns níveis. */
 export function xpAdvice(charLevel: number, areaLevel: number): XpAdvice {
-  if (expMultiplier(charLevel, areaLevel) >= GOOD_XP) return "good";
+  if (expMultiplier(charLevel, areaLevel) >= GOOD_XP) {
+    return "good";
+  }
+
   return areaLevel < charLevel ? "too-low" : "too-high";
 }
 

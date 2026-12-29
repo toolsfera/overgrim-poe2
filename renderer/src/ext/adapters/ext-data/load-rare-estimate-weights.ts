@@ -16,8 +16,11 @@ export function loadRareEstimateWeights(): Promise<
   cached ??= (async () => {
     try {
       const response = await fetch(URL);
-      if (!response.ok)
+
+      if (!response.ok) {
         return err(`rare-estimate.json: HTTP ${response.status}`);
+      }
+
       const parsed = parseRareEstimateWeights(await response.text());
       return parsed.isErr()
         ? err(describe("rare-estimate.json", parsed.error))

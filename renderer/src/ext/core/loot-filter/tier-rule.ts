@@ -57,7 +57,11 @@ function has<T extends object>(map: T, key: string): key is keyof T & string {
 
 function narrow(range: NumberRange, text: string): NumberRange {
   const match = /^\w+\s*(>=|<=|==|=|>|<)?\s*(\d+)/.exec(text);
-  if (!match) return range;
+
+  if (!match) {
+    return range;
+  }
+
   const op = match[1] ?? "==";
   const n = Number(match[2]);
   const min = op === ">" ? n + 1 : op === "<" || op === "<=" ? undefined : n;
@@ -77,14 +81,22 @@ export function tierRule(block: FilterBlock): TierRule {
     flags: [],
   };
   const flag = (key: FlagKey) => {
-    if (!rule.flags.includes(key)) rule.flags.push(key);
+    if (!rule.flags.includes(key)) {
+      rule.flags.push(key);
+    }
   };
+
   for (const { commented, keyword, text } of block.lines) {
     // Num bloco desligado pelo rigor todas as linhas estão comentadas, e ainda dizem o que ele é.
-    if (commented && !block.commented) continue;
-    if (keyword === "BaseType") rule.bases = quotedValues(text);
-    else if (keyword === "Class") rule.classes = quotedValues(text);
-    else if (keyword === "Rarity") {
+    if (commented && !block.commented) {
+      continue;
+    }
+
+    if (keyword === "BaseType") {
+      rule.bases = quotedValues(text);
+    } else if (keyword === "Class") {
+      rule.classes = quotedValues(text);
+    } else if (keyword === "Rarity") {
       const all: string[] = text.match(/Normal|Magic|Rare|Unique/g) ?? [];
       const any = NON_UNIQUE.every((r) => all.includes(r));
       rule.rarities = any ? [] : all;
@@ -92,8 +104,13 @@ export function tierRule(block: FilterBlock): TierRule {
       const key = RANGES[keyword];
       rule.ranges[key] = narrow(rule.ranges[key] ?? {}, text);
     } else if (has(FLAGS, keyword)) {
-      if (/True/.test(text)) flag(FLAGS[keyword]);
-    } else if (has(PRESENT, keyword)) flag(PRESENT[keyword]);
+      if (/True/.test(text)) {
+        flag(FLAGS[keyword]);
+      }
+    } else if (has(PRESENT, keyword)) {
+      flag(PRESENT[keyword]);
+    }
   }
+
   return rule;
 }

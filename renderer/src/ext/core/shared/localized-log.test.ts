@@ -19,11 +19,14 @@ it("lê as recompensas em português como as linhas em inglês dos dados", () =>
   expect(bonus("+10% de Resistência a Gelo")).toMatchObject({
     bonus: "+10% to Cold Resistance",
   });
+
   for (const text of [
     "2 pontos de habilidades passivas de conjunto de armas",
     "2 Pontos Passivos de Conjunto de Armas",
-  ])
+  ]) {
     expect(bonus(text)).toMatchObject({ points: 2, weaponSet: true });
+  }
+
   expect(bonus("2 pontos de habilidades passivas")).toMatchObject({
     points: 2,
     weaponSet: false,

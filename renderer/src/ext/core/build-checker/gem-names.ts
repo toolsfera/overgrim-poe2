@@ -12,7 +12,10 @@ export function setGemNames(names: Readonly<Record<string, string>>): void {
  * tabela carregada, monta o nome a partir do id, que acerta a maioria das habilidades.
  */
 export function gemDisplayName(gemId: string): string {
-  if (Object.hasOwn(known, gemId)) return known[gemId];
+  if (Object.hasOwn(known, gemId)) {
+    return known[gemId];
+  }
+
   const words = gemId
     .replace(/^(SkillGem|SupportGem)/, "")
     .replace(/WeaponSkill$/, "")

@@ -57,31 +57,50 @@ export function campaignStatus(
   taken: ReadonlySet<string>,
 ): CampaignStatus | undefined {
   const area = findArea(data, position.areaId);
-  if (!area) return undefined;
+
+  if (!area) {
+    return undefined;
+  }
+
   const areaOf = new Map(data.areas.map((a) => [a.id, a]));
   const order = new Map(data.areas.map((a, i) => [a.id, i]));
   const inAct: PendingReward[] = [];
   let missedBefore = 0;
   let takenInAct = 0;
+
   for (const reward of data.rewards) {
     const rewardArea = areaOf.get(reward.area);
-    if (!rewardArea) continue;
-    const isTaken = taken.has(rewardKey(reward));
-    if (rewardArea.act < area.act) {
-      if (!isTaken) missedBefore++;
+
+    if (!rewardArea) {
       continue;
     }
-    if (rewardArea.act !== area.act) continue;
+
+    const isTaken = taken.has(rewardKey(reward));
+
+    if (rewardArea.act < area.act) {
+      if (!isTaken) {
+        missedBefore++;
+      }
+
+      continue;
+    }
+
+    if (rewardArea.act !== area.act) {
+      continue;
+    }
+
     if (isTaken) {
       takenInAct++;
       continue;
     }
+
     inAct.push({
       reward,
       area: rewardArea,
       behind: !area.town && rewardArea.level < area.level,
     });
   }
+
   inAct.sort(
     (a, b) => (order.get(a.area.id) ?? 0) - (order.get(b.area.id) ?? 0),
   );
@@ -127,15 +146,30 @@ export function matchReward(
 ): QuestReward | undefined {
   const lines = new Set(bonusLines(bonusText));
   const candidates = data.rewards.filter((r) => {
-    if (taken.has(rewardKey(r))) return false;
+    if (taken.has(rewardKey(r))) {
+      return false;
+    }
+
     const rewardLines = [...r.stats, ...r.options.flat()].map(normalize);
     return rewardLines.some((l) => lines.has(l));
   });
-  if (candidates.length <= 1) return candidates[0];
+
+  if (candidates.length <= 1) {
+    return candidates[0];
+  }
+
   const here = hint.areaId ? findArea(data, hint.areaId) : undefined;
-  if (!here) return undefined;
+
+  if (!here) {
+    return undefined;
+  }
+
   const sameArea = candidates.find((r) => r.area === here.id);
-  if (sameArea) return sameArea;
+
+  if (sameArea) {
+    return sameArea;
+  }
+
   const areaOf = new Map(data.areas.map((a) => [a.id, a]));
   return candidates.find((r) => areaOf.get(r.area)?.act === here.act);
 }

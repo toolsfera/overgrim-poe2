@@ -65,6 +65,7 @@ describe("arrangeWindows", () => {
 
   it("sem lugar para todas, nenhuma fica atrás do menu nem fora da tela", () => {
     const many = Array.from({ length: 9 }, () => win(300, 0, 700, 420));
+
     for (const b of boxesOf(many)) {
       expect(overlaps(b, menu) || overlaps(b, strip)).toBe(false);
       expect(b.left).toBeGreaterThanOrEqual(0);
@@ -174,6 +175,7 @@ describe("topBand", () => {
     const { spots } = stackByWidth(rest, [...obstacles, bandBox], screen);
     const boxes = rest.map((one, i) => occupied(one, spots[i]));
     expect(clean(boxes)).toBe(true);
+
     for (const b of boxes) {
       expect(overlaps(b, bandBox)).toBe(false);
       expect(b.top).toBeGreaterThan(bandBox.bottom);

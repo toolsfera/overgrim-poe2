@@ -109,9 +109,16 @@ function readLevelRange(obj: JsonObject, parentPath: string): LevelRange {
     Array.isArray(value) &&
     value.length === 2 &&
     value.every((n) => Number.isInteger(n));
-  if (!isPair) throw new FieldError(path, "[min, max] integers");
+
+  if (!isPair) {
+    throw new FieldError(path, "[min, max] integers");
+  }
 
   const [min, max] = value as [number, number];
-  if (min > max) throw new FieldError(path, "min <= max");
+
+  if (min > max) {
+    throw new FieldError(path, "min <= max");
+  }
+
   return { min, max };
 }

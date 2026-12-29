@@ -174,6 +174,7 @@ describe("runas e afins", () => {
     expect(parsed.isOk()).toBe(true);
     const list = parsed._unsafeUnwrap();
     expect(list.length).toBeGreaterThan(200);
+
     // Toda linha de efeito cai em algum grupo de colunas.
     for (const a of list) {
       const cells = augmentCells(a);

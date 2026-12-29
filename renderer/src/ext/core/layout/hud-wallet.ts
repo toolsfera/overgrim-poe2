@@ -41,18 +41,26 @@ export function computeHudWallet(
   screenHeight = 1080,
 ): Map<number, WalletPlacement> {
   const result = new Map<number, WalletPlacement>();
-  if (rects.length < 2) return result;
+
+  if (rects.length < 2) {
+    return result;
+  }
 
   const visited = new Set<number>();
   const rankOf = new Map<number, number>();
   activeOrder.forEach((id, idx) => {
-    if (!rankOf.has(id)) rankOf.set(id, idx);
+    if (!rankOf.has(id)) {
+      rankOf.set(id, idx);
+    }
   });
   const entryIndex = new Map<number, number>();
   rects.forEach((r, idx) => entryIndex.set(r.id, idx));
 
   for (const seed of rects) {
-    if (visited.has(seed.id)) continue;
+    if (visited.has(seed.id)) {
+      continue;
+    }
+
     const cluster: HudRect[] = [];
     const stack: HudRect[] = [seed];
     visited.add(seed.id);
@@ -60,6 +68,7 @@ export function computeHudWallet(
     while (stack.length) {
       const current = stack.pop()!;
       cluster.push(current);
+
       for (const candidate of rects) {
         if (!visited.has(candidate.id) && overlaps(current, candidate)) {
           visited.add(candidate.id);
@@ -68,12 +77,18 @@ export function computeHudWallet(
       }
     }
 
-    if (cluster.length < 2) continue;
+    if (cluster.length < 2) {
+      continue;
+    }
 
     cluster.sort((a, b) => {
       const ra = rankOf.get(a.id) ?? Number.MAX_SAFE_INTEGER;
       const rb = rankOf.get(b.id) ?? Number.MAX_SAFE_INTEGER;
-      if (ra !== rb) return ra - rb;
+
+      if (ra !== rb) {
+        return ra - rb;
+      }
+
       return (entryIndex.get(a.id) ?? 0) - (entryIndex.get(b.id) ?? 0);
     });
 

@@ -34,7 +34,11 @@ function loader<T>(
     cached ??= (async () => {
       try {
         const response = await fetch(BASE + file);
-        if (!response.ok) return err(`${file}: HTTP ${response.status}`);
+
+        if (!response.ok) {
+          return err(`${file}: HTTP ${response.status}`);
+        }
+
         const parsed = parse(await response.text());
         return parsed.isErr()
           ? err(describe(file, parsed.error))

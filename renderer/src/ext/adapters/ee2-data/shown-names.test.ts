@@ -46,6 +46,7 @@ describe("jogo em português com nomes em inglês", () => {
 
   it("acha o item pelos dois nomes e guarda o do site do trade", () => {
     setEnglishNames({ items: true, skills: true });
+
     for (const name of ["Orb of Annulment", "Orbe da Anulação"]) {
       const [item] = ITEM_BY_TRANSLATED("ITEM", name) ?? [];
       expect(item?.name).toBe("Orb of Annulment");

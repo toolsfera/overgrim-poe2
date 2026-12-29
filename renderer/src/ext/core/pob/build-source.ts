@@ -32,25 +32,37 @@ function fullLink(text: string): string {
 /** Descobre o que foi colado no campo de build, para o jogador não ter de escolher. */
 export function detectBuildSource(input: string): BuildSource {
   const text = fullLink(input.trim());
+
   if (/^https?:\/\//i.test(text)) {
     for (const site of BUILD_SITES) {
       const id = site.link.exec(text)?.[1];
-      if (id)
+
+      if (id) {
         return {
           kind: "link",
           site: site.label,
           url: `${site.host}${site.path(id)}`,
         };
+      }
     }
+
     const guide = GUIDE_SITES.find((s) => s.link.test(text));
     return guide
       ? { kind: "guide-page", site: guide.label }
       : { kind: "unknown" };
   }
-  if (/^(?:<\?xml[^>]*>\s*)?<PathOfBuilding2?\b/.test(text))
+
+  if (/^(?:<\?xml[^>]*>\s*)?<PathOfBuilding2?\b/.test(text)) {
     return { kind: "xml", xml: text };
-  if (text.startsWith("{")) return { kind: "plan", json: text };
-  if (/^[\w+/-]{40,}=*$/.test(text.replace(/\s+/g, "")))
+  }
+
+  if (text.startsWith("{")) {
+    return { kind: "plan", json: text };
+  }
+
+  if (/^[\w+/-]{40,}=*$/.test(text.replace(/\s+/g, ""))) {
     return { kind: "code", code: text };
+  }
+
   return { kind: "unknown" };
 }

@@ -16,12 +16,16 @@ beforeEach(() => {
   });
   vi.stubGlobal("fetch", (url: string, init: RequestInit = {}) => {
     const key = url.slice(TOOL_STORAGE_ROUTE.length);
-    if (failing.includes(key))
+
+    if (failing.includes(key)) {
       return Promise.resolve(new Response("", { status: 500 }));
+    }
+
     if (init.method === "PUT") {
       files[key] = init.body as string;
       return Promise.resolve(new Response(null, { status: 204 }));
     }
+
     return Promise.resolve(
       files[key] === undefined
         ? new Response(null, { status: 204 })

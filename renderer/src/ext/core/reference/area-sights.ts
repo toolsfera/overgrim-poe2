@@ -71,9 +71,15 @@ function strings(
   key: string,
   path: string,
 ): string[] | undefined {
-  if (obj[key] === undefined) return undefined;
+  if (obj[key] === undefined) {
+    return undefined;
+  }
+
   return optionalArray(obj, key, path).map((line, i) => {
-    if (typeof line === "string") return line;
+    if (typeof line === "string") {
+      return line;
+    }
+
     throw new FieldError(`${path}.${key}[${i}]`, "string");
   });
 }
@@ -81,7 +87,11 @@ function strings(
 function readSight(raw: unknown, path: string): AreaSight {
   const obj = asObject(raw, path);
   const kind = SIGHT_KINDS.find((k) => k === obj.kind);
-  if (!kind) throw new FieldError(`${path}.kind`, SIGHT_KINDS.join(" | "));
+
+  if (!kind) {
+    throw new FieldError(`${path}.kind`, SIGHT_KINDS.join(" | "));
+  }
+
   return {
     kind,
     name: localized(obj.name, `${path}.name`),
@@ -129,12 +139,23 @@ export function sightAreaId(
   zone: string,
 ): string | undefined {
   const area = findArea(data, zone);
-  if (area) return area.town ? undefined : area.id;
-  const id = zone.toLowerCase();
-  if (!id.startsWith("conquerors_")) return undefined;
-  for (const [key, { alias }] of sights) {
-    if ([key, ...(alias ?? [])].some((x) => x.toLowerCase() === id)) return key;
+
+  if (area) {
+    return area.town ? undefined : area.id;
   }
+
+  const id = zone.toLowerCase();
+
+  if (!id.startsWith("conquerors_")) {
+    return undefined;
+  }
+
+  for (const [key, { alias }] of sights) {
+    if ([key, ...(alias ?? [])].some((x) => x.toLowerCase() === id)) {
+      return key;
+    }
+  }
+
   return undefined;
 }
 
@@ -174,11 +195,17 @@ export function sightRows(
       state: stateOf(key),
     };
   });
+
   for (const reward of here) {
     const key = rewardKey(reward);
-    if (rows.some((r) => r.key === key)) continue;
+
+    if (rows.some((r) => r.key === key)) {
+      continue;
+    }
+
     rows.push({ key, kind: "gift", reward, state: stateOf(key) });
   }
+
   // Na campanha, o que dá algo permanente vale mais que o chefe comum.
   const rank = (r: SightRow) => (r.reward ? -1 : SIGHT_KINDS.indexOf(r.kind));
   return rows.sort((a, b) => rank(a) - rank(b));

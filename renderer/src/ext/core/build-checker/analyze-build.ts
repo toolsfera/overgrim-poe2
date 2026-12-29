@@ -66,9 +66,11 @@ export function analyzeBuild(
   done: { swaps: readonly DoneSwap[]; savedAt?: number } = { swaps: [] },
 ): Result<BuildAnalysis, AnalysisError> {
   const parsed = parsePobXml(pobXml);
+
   if (parsed.isErr()) {
     return err({ kind: "parse", source: "pob", detail: parsed.error });
   }
+
   const pobItems = parsed.value.items;
   const order = (w: WornItem) => EQUIPMENT_SLOTS.indexOf(w.item.slot);
   const worn = activeWorn(wornGear, pobItems).sort(
@@ -83,14 +85,17 @@ export function analyzeBuild(
   let planName: string | undefined;
   let slots: SlotRecommendations | undefined;
   let guideGems: PlannedGem[] | undefined;
+
   if (planJson !== undefined) {
     const plan = parseBuildPlan(planJson);
+
     if (plan.isErr()) {
       const e = plan.error;
       const detail =
         e.kind === "invalid-json" ? e.message : `${e.path}: ${e.expected}`;
       return err({ kind: "parse", source: "plan", detail });
     }
+
     planFindings = diffAgainstPlan(character, plan.value);
     guide = plan.value;
     planName = plan.value.name;

@@ -45,6 +45,7 @@ it("restores only the approved drop at the position of its original rule", () =>
     shape: "Diamond",
   });
   expect(curated.visuals.sound).toBeUndefined();
+
   for (const baseType of ["Divine Orb", "Orb of Augmentation"]) {
     const other = { ...sample, baseType };
     expect(simulateItem(doc, other)).toEqual(simulateItem(strict, other));
@@ -133,8 +134,12 @@ it("aplica o estilo da lista a todos e o do item por cima", () => {
   const curated = doc.items.filter(
     (item) => item.kind === "block" && item.key.startsWith("ec-curation|"),
   );
+
   for (const block of curated) {
-    if (block.kind !== "block") continue;
+    if (block.kind !== "block") {
+      continue;
+    }
+
     const keywords = block.lines
       .filter((l) => !l.commented && l.keyword.startsWith("Set"))
       .map((l) => l.keyword);

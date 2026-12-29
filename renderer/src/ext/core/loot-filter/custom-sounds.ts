@@ -12,9 +12,19 @@ export type TopSound = "currency" | "unique" | "gem" | "key";
 /** Categoria do tier S pelo `$type` do bloco (uniques, gems, mapas/chaves; o resto é moeda). */
 export function topSoundOf(type: string | null | undefined): TopSound {
   const t = type ?? "";
-  if (t.startsWith("uniques")) return "unique";
-  if (t.startsWith("gems")) return "gem";
-  if (t.startsWith("maplike") || t.startsWith("miscmapitems")) return "key";
+
+  if (t.startsWith("uniques")) {
+    return "unique";
+  }
+
+  if (t.startsWith("gems")) {
+    return "gem";
+  }
+
+  if (t.startsWith("maplike") || t.startsWith("miscmapitems")) {
+    return "key";
+  }
+
   return "currency";
 }
 
@@ -45,9 +55,16 @@ export function categorySoundOf(
 
 /** Nome do arquivo do som `id` (1–16) num bloco do tipo `type`. */
 export function customSoundFile(id: number, type?: string | null): string {
-  if (id === TOP_SOUND_ID) return `top-${topSoundOf(type)}.mp3`;
+  if (id === TOP_SOUND_ID) {
+    return `top-${topSoundOf(type)}.mp3`;
+  }
+
   const category = id === CATEGORY_SOUND_ID ? categorySoundOf(type) : null;
-  if (category) return `cat-${category}.mp3`;
+
+  if (category) {
+    return `cat-${category}.mp3`;
+  }
+
   return `ec-${String(id).padStart(2, "0")}.mp3`;
 }
 
@@ -68,7 +85,11 @@ function convertBlock(block: FilterBlock): FilterBlock {
   let changed = false;
   const lines = block.lines.map((line) => {
     const m = SOUND_LINE.exec(line.text.trim());
-    if (!m) return line;
+
+    if (!m) {
+      return line;
+    }
+
     changed = true;
     const file = `${SOUND_FOLDER}/${customSoundFile(Number(m[1]), block.type)}`;
     const volume = m[2] ?? "100";

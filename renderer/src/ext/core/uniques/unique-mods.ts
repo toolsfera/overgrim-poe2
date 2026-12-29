@@ -42,9 +42,11 @@ export function parseUniqueMods(
 ): Result<Map<string, UniqueMods>, JsonReadError> {
   return readJson(json, (raw) => {
     const root = asObject(raw, "$");
+
     if (!Array.isArray(root.uniques)) {
       throw new FieldError("$.uniques", "array");
     }
+
     const out = new Map<string, UniqueMods>();
     root.uniques.forEach((u, i) => {
       const path = `$.uniques[${i}]`;

@@ -78,16 +78,23 @@ describe("história", () => {
       ).areas.map((a) => [a.id, a.act]),
     );
     const ids = new Set<string>();
+
     for (const c of data.characters) {
       expect(ids.has(c.id)).toBe(false);
       ids.add(c.id);
       expect(c.summary.pt).toBeTruthy();
       expect(c.role.pt).toBeTruthy();
+
       // A área precisa existir e ser do mesmo ato do cartão.
-      if (c.area) expect(areas.get(c.area), c.id).toBe(c.act);
+      if (c.area) {
+        expect(areas.get(c.area), c.id).toBe(c.act);
+      }
+
       expect(c.details?.pt, c.id).toBeTruthy();
     }
+
     const places = new Set<string>();
+
     for (const place of data.places) {
       expect(areas.get(place.area), place.area).toBe(place.act);
       expect(place.summary?.pt, place.area).toBeTruthy();
@@ -95,6 +102,7 @@ describe("história", () => {
       expect(places.has(place.area), place.area).toBe(false);
       places.add(place.area);
     }
+
     for (const act of data.acts) {
       expect(act.details?.pt).toBeTruthy();
       expect(data.places.some((p) => p.act === act.act)).toBe(true);
@@ -113,7 +121,11 @@ describe("história", () => {
       ...data.chapters.flatMap((c) => [c.title, c.summary, c.details]),
       ...data.people.flatMap((p) => [p.role, p.summary, p.details]),
     ];
-    for (const text of texts) expect(text.pt, text.en).toBeTruthy();
+
+    for (const text of texts) {
+      expect(text.pt, text.en).toBeTruthy();
+    }
+
     // Quem é o Encapuzado só se descobre no fim do ato 2 do segundo jogo.
     expect(JSON.stringify(data)).not.toMatch(/Hooded|Encapuzado/);
   });

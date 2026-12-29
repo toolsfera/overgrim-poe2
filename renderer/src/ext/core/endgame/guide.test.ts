@@ -76,7 +76,10 @@ describe("rota do Atlas", () => {
         .find((n) => n.name.en === node)
         ?.options.map((o) => o.name.en);
       expect(options).toContain(first);
-      if (later) expect(options).toContain(later);
+
+      if (later) {
+        expect(options).toContain(later);
+      }
     }
   });
 

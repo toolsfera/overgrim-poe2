@@ -9,11 +9,13 @@ const soft = parseFilter(readPublicFile("ext-data/loot-filter/default.filter"));
 function firstDiff(a: string, b: string): string | null {
   const la = a.split("\n");
   const lb = b.split("\n");
+
   for (let i = 0; i < Math.max(la.length, lb.length); i++) {
     if (la[i] !== lb[i]) {
       return `linha ${i + 1}:\n  gerado:    ${la[i]}\n  publicado: ${lb[i]}`;
     }
   }
+
   return null;
 }
 

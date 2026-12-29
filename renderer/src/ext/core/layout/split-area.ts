@@ -1,4 +1,11 @@
-import { GAP_PX, overlaps, type Box, type Size, type Spot } from "./free-spot";
+import {
+  GAP_PX,
+  overlaps,
+  pairs,
+  type Box,
+  type Size,
+  type Spot,
+} from "./free-spot";
 
 /** Coluna mais estreita que isto da janela não dá para ler: melhor dividir a coluna com outra. */
 const MIN_WIDTH_SHARE = 0.4;
@@ -12,19 +19,29 @@ export function largestHole(others: readonly Box[], screen: Size): Box | null {
   const bottoms = [screen.height, ...others.map((o) => o.top - GAP_PX)];
   let best: Box | null = null;
   let bestArea = 0;
-  for (const left of lefts)
-    for (const right of rights)
-      for (const top of tops)
-        for (const bottom of bottoms) {
-          if (left < 0 || top < 0 || right <= left || bottom <= top) continue;
-          if (right > screen.width || bottom > screen.height) continue;
-          const area = (right - left) * (bottom - top);
-          const hole = { left, right, top, bottom };
-          if (area <= bestArea || others.some((o) => overlaps(hole, o)))
-            continue;
-          best = hole;
-          bestArea = area;
-        }
+
+  for (const [left, right] of pairs(lefts, rights)) {
+    for (const [top, bottom] of pairs(tops, bottoms)) {
+      if (left < 0 || top < 0 || right <= left || bottom <= top) {
+        continue;
+      }
+
+      if (right > screen.width || bottom > screen.height) {
+        continue;
+      }
+
+      const area = (right - left) * (bottom - top);
+      const hole = { left, right, top, bottom };
+
+      if (area <= bestArea || others.some((o) => overlaps(hole, o))) {
+        continue;
+      }
+
+      best = hole;
+      bestArea = area;
+    }
+  }
+
   return best;
 }
 
@@ -44,16 +61,22 @@ export function splitArea(
   screen: Size,
 ): (Spot | null)[] {
   const area = largestHole(others, screen);
-  if (!area || !windows.length) return windows.map(() => null);
+
+  if (!area || !windows.length) {
+    return windows.map(() => null);
+  }
+
   const widthOf = (w: WideWindow) => w.wanted.right - w.wanted.left;
   const total = area.right - area.left;
 
   let count = windows.length;
   let shares: number[] = [];
+
   for (; count > 0; count--) {
     const wanted = windows.slice(0, count).map(widthOf);
     const room = total - GAP_PX * (count - 1);
     const scale = room / wanted.reduce((sum, w) => sum + w, 0);
+
     if (
       scale >= MIN_WIDTH_SHARE &&
       wanted.every((w) => Math.min(w, w * scale) >= Math.min(w, MIN_WIDTH_PX))
@@ -62,13 +85,17 @@ export function splitArea(
       break;
     }
   }
-  if (!count) return windows.map(() => null);
+
+  if (!count) {
+    return windows.map(() => null);
+  }
 
   const order = shares
     .map((_, i) => i)
     .sort((a, b) => windows[a].wanted.left - windows[b].wanted.left || a - b);
   const cells: Spot[] = [];
   let left = area.left;
+
   for (const i of order) {
     cells[i] = {
       left,
@@ -78,5 +105,6 @@ export function splitArea(
     };
     left += shares[i] + GAP_PX;
   }
+
   return windows.map((_, i) => cells[Math.min(i, count - 1)]);
 }

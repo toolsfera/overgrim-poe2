@@ -39,15 +39,25 @@ const rank = (file: string) => {
 /** Só o que o jogo vai tocar de verdade: regra escondida ou comentada não conta. */
 export function soundBoard(doc: FilterDocument): BoardSound[] {
   const board = new Map<string, BoardSound>();
+
   for (const block of blocksOf(doc)) {
     const tier = catalogTier(block);
     const { sound } = tier.visuals;
-    if (!sound || !tier.visible) continue;
+
+    if (!sound || !tier.visible) {
+      continue;
+    }
+
     const file = customSoundFile(sound.id, block.type);
     const entry = board.get(file);
-    if (entry) entry.tiers.push(tier);
-    else board.set(file, { file, ...sound, type: block.type, tiers: [tier] });
+
+    if (entry) {
+      entry.tiers.push(tier);
+    } else {
+      board.set(file, { file, ...sound, type: block.type, tiers: [tier] });
+    }
   }
+
   return [...board.values()].sort(
     (a, b) => rank(a.file) - rank(b.file) || a.file.localeCompare(b.file),
   );

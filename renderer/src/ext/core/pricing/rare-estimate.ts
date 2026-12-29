@@ -167,14 +167,17 @@ export function bestTag(
   const bySlot = (slot && weights.slotTagWeights[slot]) || {};
   let winner: string | undefined;
   let weight = weights.defaultTagWeight;
+
   for (const tag of mod.tags) {
     const key = tag.toLowerCase();
     const candidate = bySlot[key] ?? weights.tagWeights[key];
+
     if (candidate !== undefined && candidate > weight) {
       weight = candidate;
       winner = key;
     }
   }
+
   return { tag: winner, weight };
 }
 
@@ -196,9 +199,16 @@ export function modPoints(
   weights: RareEstimateWeights,
   slot?: string,
 ): number {
-  if (mod.tier === undefined) return 0;
+  if (mod.tier === undefined) {
+    return 0;
+  }
+
   const tierPoints = weights.tierPoints[String(mod.tier)] ?? 0;
-  if (tierPoints === 0) return 0;
+
+  if (tierPoints === 0) {
+    return 0;
+  }
+
   return tierPoints * tagWeight(mod, weights, slot);
 }
 
@@ -251,25 +261,33 @@ export function parseRareEstimateWeights(
         promisingAt: requiredNumber(verdict, "promisingAt", "$.verdict"),
       },
     };
+
     if (weights.verdict.checkAt > weights.verdict.promisingAt) {
       throw new FieldError("$.verdict.checkAt", "≤ promisingAt");
     }
+
     if (Object.keys(weights.tagWeights).some((k) => k !== k.toLowerCase())) {
       throw new FieldError("$.tagWeights", "lowercase keys");
     }
+
     return weights;
   });
 }
 
 function readSlotWeights(raw: unknown): Record<string, Record<string, number>> {
-  if (raw === undefined) return {};
+  if (raw === undefined) {
+    return {};
+  }
+
   const obj = asObject(raw, "$.slotTagWeights");
   return Object.fromEntries(
     Object.keys(obj).map((slot) => {
       const tags = optionalNumberRecord(obj, slot, "$.slotTagWeights");
+
       if (Object.keys(tags).some((k) => k !== k.toLowerCase())) {
         throw new FieldError(`$.slotTagWeights.${slot}`, "lowercase keys");
       }
+
       return [slot, tags];
     }),
   );
@@ -281,8 +299,10 @@ function readCombo(raw: unknown, index: number): RareCombo {
   return {
     id: requiredString(obj, "id", path),
     slots: optionalArray(obj, "slots", path).map((v, i) => {
-      if (typeof v !== "string")
+      if (typeof v !== "string") {
         throw new FieldError(`${path}.slots[${i}]`, "string");
+      }
+
       return v;
     }),
     tags: optionalNumberRecord(obj, "tags", path),

@@ -73,6 +73,7 @@ export function buildDangerRules(
   for (const preset of presets) {
     for (const mod of preset.mods) {
       const current = rules.get(mod.statRef);
+
       if (!current) {
         rules.set(mod.statRef, {
           decision: mod.decision,
@@ -82,6 +83,7 @@ export function buildDangerRules(
         });
         continue;
       }
+
       current.decision =
         current.decision === "deadly" || mod.decision === "deadly"
           ? "deadly"
@@ -96,6 +98,7 @@ export function buildDangerRules(
       rules.delete(override.statRef);
       continue;
     }
+
     rules.set(override.statRef, {
       decision: override.decision,
       severity: override.severity ?? rules.get(override.statRef)?.severity ?? 1,
@@ -112,9 +115,18 @@ function decideVerdict(
   dangerScore: number,
   weights: WaystoneWeights,
 ): Verdict {
-  if (hits.some((h) => h.decision === "deadly")) return "skip";
-  if (dangerScore >= weights.verdict.skipAtDanger) return "skip";
-  if (dangerScore >= weights.verdict.cautionAtDanger) return "caution";
+  if (hits.some((h) => h.decision === "deadly")) {
+    return "skip";
+  }
+
+  if (dangerScore >= weights.verdict.skipAtDanger) {
+    return "skip";
+  }
+
+  if (dangerScore >= weights.verdict.cautionAtDanger) {
+    return "caution";
+  }
+
   return "run";
 }
 
@@ -122,7 +134,10 @@ function tierContribution(
   input: WaystoneInput,
   pointsPerTier: number,
 ): ScoreContribution[] {
-  if (input.tier === undefined || pointsPerTier === 0) return [];
+  if (input.tier === undefined || pointsPerTier === 0) {
+    return [];
+  }
+
   return [{ source: { kind: "tier" }, points: input.tier * pointsPerTier }];
 }
 

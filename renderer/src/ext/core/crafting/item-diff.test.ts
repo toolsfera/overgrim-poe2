@@ -118,16 +118,22 @@ describe("recordSnapshot", () => {
   it("peça vista uma vez sai antes de uma com histórico", () => {
     let list: CraftHistory[] = recordSnapshot([], item());
     list = recordSnapshot(list, item({ stats: [] }));
-    for (let i = 0; i < MAX_ITEMS + 5; i++)
+
+    for (let i = 0; i < MAX_ITEMS + 5; i++) {
       list = recordSnapshot(list, item({ name: `Item ${i}` }));
+    }
+
     expect(list).toHaveLength(MAX_ITEMS);
     expect(list.some((h) => h.steps.length === 2)).toBe(true);
   });
 
   it("passando do limite de passos, guarda o começo e os mais novos", () => {
     let list: CraftHistory[] = [];
-    for (let i = 0; i < MAX_STEPS + 10; i++)
+
+    for (let i = 0; i < MAX_STEPS + 10; i++) {
       list = recordSnapshot(list, item({ at: i, stats: [stat("life", i)] }));
+    }
+
     const { steps } = list[0];
     expect(steps).toHaveLength(MAX_STEPS);
     expect(steps[0].at).toBe(0);

@@ -17,9 +17,13 @@ const templates = new Map<number, string | undefined>();
 
 /** Texto do stat no idioma dos dados do EE2 ("# de vida máxima"), pelo id de trade. */
 export function statTemplate(hash: number): string | undefined {
-  if (templates.has(hash)) return templates.get(hash);
+  if (templates.has(hash)) {
+    return templates.get(hash);
+  }
+
   const id = `.stat_${hash}"`;
   let found: string | undefined;
+
   for (const line of STATS_ITERATOR(id) as Generator<StatOrGroup>) {
     const stats: Stat[] = "stats" in line ? line.stats : [line];
     const stat = stats.find((s) =>
@@ -30,25 +34,36 @@ export function statTemplate(hash: number): string | undefined {
     const matcher = stat?.matchers.find(
       (m) => !m.negate && m.value === undefined,
     );
+
     if (matcher) {
       found = cleanEffect(matcher.string);
       break;
     }
   }
+
   templates.set(hash, found);
   return found;
 }
 
 /** O efeito da essência no idioma dos dados; o texto em inglês do PoB se faltar algo. */
 export function essenceEffectText(effect: EssenceEffect): string {
-  if (!effect.stats.length) return effect.text;
+  if (!effect.stats.length) {
+    return effect.text;
+  }
+
   const lines: string[] = [];
+
   for (const stat of effect.stats) {
     const template = statTemplate(stat.hash);
     const line = template ? fillStatTemplate(template, stat) : undefined;
-    if (!line) return effect.text;
+
+    if (!line) {
+      return effect.text;
+    }
+
     lines.push(line);
   }
+
   return lines.join(" / ");
 }
 
@@ -77,17 +92,32 @@ const lineCache = new Map<string, string | undefined>();
  * não estiver lá ou os números não baterem; quem chama mostra o inglês.
  */
 export function translateStatLine(line: string): string | undefined {
-  if (lineCache.has(line)) return lineCache.get(line);
+  if (lineCache.has(line)) {
+    return lineCache.get(line);
+  }
+
   const { ref, values, plus } = englishStatRef(line);
   let found: string | undefined;
+
   for (const variant of statRefVariants(ref)) {
     const entry = STAT_BY_REF_V2(variant.ref);
-    if (!entry) continue;
+
+    if (!entry) {
+      continue;
+    }
+
     const stats: Stat[] = "stats" in entry ? entry.stats : [entry];
     const stat = stats.find((s) => s.ref === variant.ref);
-    if (!stat) continue;
+
+    if (!stat) {
+      continue;
+    }
+
     for (const m of stat.matchers) {
-      if (Boolean(m.negate) !== variant.negate) continue;
+      if (Boolean(m.negate) !== variant.negate) {
+        continue;
+      }
+
       if (m.value !== undefined) {
         // Texto fixo para um valor ("custos convertidos" quando é 100%).
         if (values.length === 1 && Number(values[0]) === m.value) {
@@ -96,10 +126,17 @@ export function translateStatLine(line: string): string | undefined {
       } else {
         found = fillValues(m.string, values, plus);
       }
-      if (found) break;
+
+      if (found) {
+        break;
+      }
     }
-    if (found) break;
+
+    if (found) {
+      break;
+    }
   }
+
   lineCache.set(line, found);
   return found;
 }
@@ -112,18 +149,22 @@ export function translateStatLines(
   lines: string[],
 ): Array<{ text: string; translated: boolean }> {
   const out: Array<{ text: string; translated: boolean }> = [];
+
   for (let i = 0; i < lines.length; i++) {
     const single = translateStatLine(lines[i]);
+
     if (single) {
       out.push({ text: single, translated: true });
       continue;
     }
+
     const next = lines[i + 1];
     const joined =
       next !== undefined
         ? (translateStatLine(`${lines[i]}\n${next}`) ??
           translateStatLine(`${lines[i]} ${next}`))
         : undefined;
+
     if (joined) {
       out.push({ text: joined, translated: true });
       i++;
@@ -131,6 +172,7 @@ export function translateStatLines(
       out.push({ text: lines[i], translated: false });
     }
   }
+
   return out;
 }
 
@@ -153,9 +195,17 @@ export function tierModText(text: string): {
   translated: boolean;
 } {
   const cached = tierCache.get(text);
-  if (cached) return cached;
+
+  if (cached) {
+    return cached;
+  }
+
   const points = questPointsText(text);
-  if (points) return { text: points, translated: true };
+
+  if (points) {
+    return { text: points, translated: true };
+  }
+
   const lines = translateStatLines(text.split(/\n| \/ /));
   const result = {
     text: lines.map((l) => l.text.trim()).join(" / "),

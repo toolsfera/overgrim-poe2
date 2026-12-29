@@ -85,7 +85,11 @@ function checkResistances(
 
   for (const [element, key] of ELEMENTS) {
     const value = c.stats[key];
-    if (value === undefined || value >= cap) continue;
+
+    if (value === undefined || value >= cap) {
+      continue;
+    }
+
     const missing = cap - value;
     out.push({
       kind: "elemental-res-below-cap",
@@ -97,6 +101,7 @@ function checkResistances(
 
   const chaos = c.stats.chaosResist;
   const chaosTarget = chaosTargetAt(rules, c.level);
+
   if (chaos !== undefined && chaosTarget !== undefined && chaos < chaosTarget) {
     out.push({
       kind: "chaos-res-low",
@@ -109,17 +114,29 @@ function checkResistances(
       },
     });
   }
+
   return out;
 }
 
 function checkPool(c: CharacterSnapshot, rules: FundamentalsRules): Finding[] {
   const { life, energyShield } = c.stats;
-  if (life === undefined && energyShield === undefined) return [];
+
+  if (life === undefined && energyShield === undefined) {
+    return [];
+  }
+
   const expected = curveAt(rules.pool, c.level);
-  if (expected === undefined) return [];
+
+  if (expected === undefined) {
+    return [];
+  }
 
   const pool = (life ?? 0) + (energyShield ?? 0);
-  if (pool >= expected) return [];
+
+  if (pool >= expected) {
+    return [];
+  }
+
   return [
     {
       kind: "pool-low",
@@ -142,12 +159,19 @@ function checkGems(c: CharacterSnapshot, rules: FundamentalsRules): Finding[] {
 
   for (const group of groups) {
     const actives = group.gems.filter((g) => g.enabled && !g.isSupport);
-    if (!actives.length) continue;
+
+    if (!actives.length) {
+      continue;
+    }
 
     if (expected !== undefined) {
       const minLevel = Math.floor(expected);
+
       for (const gem of actives) {
-        if (gem.level >= minLevel) continue;
+        if (gem.level >= minLevel) {
+          continue;
+        }
+
         out.push({
           kind: "skill-gem-low",
           area: "gems",
@@ -168,6 +192,7 @@ function checkGems(c: CharacterSnapshot, rules: FundamentalsRules): Finding[] {
   }
 
   const unused = c.stats.spiritUnreserved;
+
   if (unused !== undefined && unused >= rules.gems.unusedSpiritWarnAt) {
     out.push({
       kind: "spirit-unused",
@@ -176,6 +201,7 @@ function checkGems(c: CharacterSnapshot, rules: FundamentalsRules): Finding[] {
       params: { unused },
     });
   }
+
   return out;
 }
 
@@ -197,11 +223,21 @@ function checkSlots(c: CharacterSnapshot, rules: FundamentalsRules): Finding[] {
 
   for (const item of c.items) {
     // Únicos de nível baixo costumam ser escolha da build, não esquecimento.
-    if (item.rarity === "unique" || item.requiredLevel === undefined) continue;
+    if (item.rarity === "unique" || item.requiredLevel === undefined) {
+      continue;
+    }
+
     // O cetro não fica mais forte com o nível da base: ela só escolhe a habilidade.
-    if (/\bSceptre\b/.test(item.baseType ?? "")) continue;
+    if (/\bSceptre\b/.test(item.baseType ?? "")) {
+      continue;
+    }
+
     const gap = c.level - item.requiredLevel;
-    if (gap < rules.slots.levelingItemGap) continue;
+
+    if (gap < rules.slots.levelingItemGap) {
+      continue;
+    }
+
     out.push({
       kind: "leveling-item",
       area: "slots",
@@ -210,5 +246,6 @@ function checkSlots(c: CharacterSnapshot, rules: FundamentalsRules): Finding[] {
       slot: item.slot,
     });
   }
+
   return out;
 }

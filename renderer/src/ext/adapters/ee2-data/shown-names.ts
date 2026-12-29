@@ -17,7 +17,10 @@ export function showsEnglish(namespace: BaseType["namespace"]): boolean {
 
 /** Põe em `name` o nome que a pessoa vê no jogo; o do idioma dos dados fica em `localName`. */
 export function withShownName(item: BaseType): BaseType {
-  if (item.name === item.refName || !showsEnglish(item.namespace)) return item;
+  if (item.name === item.refName || !showsEnglish(item.namespace)) {
+    return item;
+  }
+
   return { ...item, name: item.refName, localName: item.name };
 }
 

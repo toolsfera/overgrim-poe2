@@ -29,10 +29,21 @@ export function workshopVerdict(
   ) {
     return "locked";
   }
-  if (item.rarity === "normal" || item.rarity === "magic") return "start";
-  if (!hasBuild) return "unknown";
+
+  if (item.rarity === "normal" || item.rarity === "magic") {
+    return "start";
+  }
+
+  if (!hasBuild) {
+    return "unknown";
+  }
+
   const useful = mods.filter((mod) => mod.reasons.length > 0).length;
   const free = prefixes.max - prefixes.used + (suffixes.max - suffixes.used);
-  if (free <= 0 && useful >= mods.length - 1 && useful > 0) return "done";
+
+  if (free <= 0 && useful >= mods.length - 1 && useful > 0) {
+    return "done";
+  }
+
   return useful >= WORTH_KEEPING ? "improve" : "replace";
 }

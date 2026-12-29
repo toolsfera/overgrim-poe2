@@ -52,18 +52,27 @@ export function parseWindowAdvice(
     answer?: unknown;
     windows?: unknown;
   } | null;
-  if (!parsed || typeof parsed !== "object")
+
+  if (!parsed || typeof parsed !== "object") {
     return { answer: aiAnswerText(output, 400), picks: [] };
+  }
+
   const known = new Set(entries.map((e) => e.id));
   const picks: WindowPick[] = [];
+
   for (const raw of Array.isArray(parsed.windows) ? parsed.windows : []) {
     const { id, why } = (raw ?? {}) as { id?: unknown; why?: unknown };
-    if (typeof id !== "string" || !known.delete(id)) continue;
+
+    if (typeof id !== "string" || !known.delete(id)) {
+      continue;
+    }
+
     picks.push({
       id,
       why: typeof why === "string" ? aiAnswerText(why, 240) : "",
     });
   }
+
   return {
     answer:
       typeof parsed.answer === "string" ? aiAnswerText(parsed.answer, 400) : "",
@@ -92,7 +101,10 @@ function words(text: string): string[] {
 
 /** Mesma palavra, ou mesma raiz: "gemas" acha "gema", "resistências" acha "resistência". */
 function sameWord(a: string, b: string): boolean {
-  if (a === b) return true;
+  if (a === b) {
+    return true;
+  }
+
   const root = Math.min(a.length, b.length);
   return root >= 4 && a.slice(0, root) === b.slice(0, root);
 }
@@ -103,7 +115,11 @@ export function matchWindows(
   entries: readonly WindowEntry[],
 ): WindowPick[] {
   const asked = [...new Set(words(question))];
-  if (!asked.length) return [];
+
+  if (!asked.length) {
+    return [];
+  }
+
   const scored = entries
     .map((entry) => {
       const fields: Array<[string[], number]> = [

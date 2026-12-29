@@ -37,6 +37,7 @@ describe("presságios com os dados do RePoE", () => {
       "modificador de menor nível",
     ]);
     expect(keys("Omen of Answered Prayers", "pt")).toEqual([]);
+
     for (const omen of omens) {
       const { text } = omenEffect(omen, translations, "pt");
       const parts = omenEffectParts(text);

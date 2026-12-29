@@ -30,22 +30,34 @@ export function parseFilter(text: string): FilterDocument {
   for (let i = 0; i < rawLines.length; i++) {
     const line = rawLines[i];
     const header = HEADER.exec(line);
+
     if (!header) {
       const sec = SECTION.exec(line);
-      if (sec) section = sec[1];
+
+      if (sec) {
+        section = sec[1];
+      }
+
       if (!text_) {
         text_ = { kind: "text", lines: [] };
         items.push(text_);
       }
+
       text_.lines.push(line);
       continue;
     }
+
     text_ = null;
 
     const lines: BodyLine[] = [];
+
     while (i + 1 < rawLines.length) {
       const m = BODY.exec(rawLines[i + 1]);
-      if (!m) break;
+
+      if (!m) {
+        break;
+      }
+
       lines.push({
         commented: m[1] === "#",
         keyword: m[2].split(/\s/, 1)[0],
@@ -57,6 +69,7 @@ export function parseFilter(text: string): FilterDocument {
     const headerRest = header[3];
     const meta = parseHeaderMeta(headerRest);
     let key: string;
+
     if (meta.type) {
       const base = `${meta.type}|${meta.tier ?? ""}`;
       const n = keyCount.get(base) ?? 0;
@@ -89,15 +102,31 @@ function parseHeaderMeta(rest: string): {
 } {
   const out: { marker?: StrictnessMarker; type?: string; tier?: string } = {};
   const marker = /(?:^|\s)%([DHR])([SH]?)(\d*)(?=\s|$)/.exec(rest);
+
   if (marker) {
     out.marker = { kind: marker[1] as StrictnessMarker["kind"] };
-    if (marker[2] === "S") out.marker.soft = true;
-    if (marker[3]) out.marker.level = Number(marker[3]);
+
+    if (marker[2] === "S") {
+      out.marker.soft = true;
+    }
+
+    if (marker[3]) {
+      out.marker.level = Number(marker[3]);
+    }
   }
+
   const type = /\$type->(\S+)/.exec(rest);
-  if (type) out.type = type[1];
+
+  if (type) {
+    out.type = type[1];
+  }
+
   const tier = /\$tier->(\S+)/.exec(rest);
-  if (tier) out.tier = tier[1];
+
+  if (tier) {
+    out.tier = tier[1];
+  }
+
   return out;
 }
 

@@ -15,16 +15,25 @@ export interface BasePool {
 export function basePools(data: ModTierData, itemClass: string): BasePool[] {
   const relevant = new Set(data.mods.flatMap((mod) => mod.weightKey));
   const pools = new Map<string, BasePool>();
+
   for (const [name, base] of Object.entries(data.bases)) {
-    if (base.type !== itemClass) continue;
+    if (base.type !== itemClass) {
+      continue;
+    }
+
     const tags = base.tags.filter((tag) => relevant.has(tag)).sort();
     const key = tags.join(",");
     const pool = pools.get(key) ?? { key, tags, bases: [] };
     pool.bases.push(name);
     pools.set(key, pool);
   }
+
   const out = [...pools.values()];
-  for (const pool of out) pool.bases.sort((a, b) => a.localeCompare(b));
+
+  for (const pool of out) {
+    pool.bases.sort((a, b) => a.localeCompare(b));
+  }
+
   // O tipo com mais bases primeiro; os especiais ficam no fim.
   return out.sort(
     (a, b) => b.bases.length - a.bases.length || a.key.localeCompare(b.key),

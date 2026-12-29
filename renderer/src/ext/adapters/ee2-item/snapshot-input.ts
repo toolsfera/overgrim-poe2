@@ -53,8 +53,15 @@ function statsOf(
 
 export function snapshotOf(item: ParsedItem, at: number): ItemSnapshot | null {
   const { category } = item;
-  if (!category || item.isUnidentified) return null;
-  if (!itemSlot(item) && !CRAFTED.has(category)) return null;
+
+  if (!category || item.isUnidentified) {
+    return null;
+  }
+
+  if (!itemSlot(item) && !CRAFTED.has(category)) {
+    return null;
+  }
+
   const lines = itemLines(item);
   const damage =
     (item.weaponPHYSICAL ?? 0) +

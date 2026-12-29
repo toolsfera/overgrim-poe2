@@ -23,6 +23,7 @@ export async function askPobEngine<Q extends EngineQuery>(
   query: Q,
 ): Promise<Result<EngineResults[Q["op"]], PobEngineFailure>> {
   const signal = AbortSignal.timeout(RESPONSE_TIMEOUT_MS);
+
   try {
     const res = await fetch(POB_ENGINE_ROUTE, {
       method: "POST",
@@ -33,8 +34,11 @@ export async function askPobEngine<Q extends EngineQuery>(
       },
       body: JSON.stringify({ ...build, query }),
     });
-    if (!res.ok)
+
+    if (!res.ok) {
       return err({ kind: "host-unreachable", detail: `HTTP ${res.status}` });
+    }
+
     const answer = (await res.json()) as PobEngineResponse<Q["op"]>;
     return answer.ok
       ? ok(answer.result)

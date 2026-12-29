@@ -31,21 +31,41 @@ export function addPool(
   helps: (text: string) => boolean,
 ): AddPool | undefined {
   const info = data.bases[base];
-  if (!info) return undefined;
+
+  if (!info) {
+    return undefined;
+  }
+
   const tags = new Set(info.tags);
   const groups = new Map<string, TierMod[]>();
+
   for (const mod of data.mods) {
-    if (mod.gen !== side || mod.level > itemLevel) continue;
-    if (taken.has(mod.group) || spawnWeight(mod, tags) <= 0) continue;
+    if (mod.gen !== side || mod.level > itemLevel) {
+      continue;
+    }
+
+    if (taken.has(mod.group) || spawnWeight(mod, tags) <= 0) {
+      continue;
+    }
+
     const group = groups.get(mod.group);
-    if (group) group.push(mod);
-    else groups.set(mod.group, [mod]);
+
+    if (group) {
+      group.push(mod);
+    } else {
+      groups.set(mod.group, [mod]);
+    }
   }
+
   const useful = [...groups].flatMap(([group, mods]) => {
     // Do melhor ao pior; empate de nível fica na ordem dos dados.
     const sorted = [...mods].sort((a, b) => b.level - a.level);
     const { text } = sorted[0];
-    if (!helps(text)) return [];
+
+    if (!helps(text)) {
+      return [];
+    }
+
     return [{ group, text, typical: sorted[sorted.length >> 1].text }];
   });
   return { side, total: groups.size, useful };

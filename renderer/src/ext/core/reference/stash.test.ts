@@ -17,8 +17,12 @@ describe("guia do baú", () => {
       ...data.layouts.flatMap((l) => l.tabs.flatMap((tab) => tab.tab ?? [])),
     ];
     expect(cited.filter((id) => !ids.includes(id))).toEqual([]);
-    for (const { tabs } of data.layouts)
-      for (const tab of tabs) expect(!!tab.tab).toBe(!tab.name);
+
+    for (const { tabs } of data.layouts) {
+      for (const tab of tabs) {
+        expect(!!tab.tab).toBe(!tab.name);
+      }
+    }
   });
 
   it("diz a próxima aba pulando o que a pessoa já tem", () => {

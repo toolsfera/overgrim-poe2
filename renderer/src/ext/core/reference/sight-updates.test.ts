@@ -53,7 +53,11 @@ describe("novidades da IA", () => {
       areas,
       AT,
     );
-    if (typeof update === "string") throw new Error(update);
+
+    if (typeof update === "string") {
+      throw new Error(update);
+    }
+
     expect(update.sources).toEqual(["https://poe2db.tw/us/The_Molten_Vault"]);
     const list = applySightUpdates(base, [update]).get("G3_9")?.sights;
     expect(list?.map((s) => s.name.pt)).toEqual(["Molten Flow", "Rei", "Novo"]);

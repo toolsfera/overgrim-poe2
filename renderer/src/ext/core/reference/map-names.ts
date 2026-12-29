@@ -33,7 +33,10 @@ export function parseMapNames(json: string): Result<MapNames, JsonReadError> {
 
 /** Mapa sem nome conhecido (liga nova): o id do log, legível. Nome digitado à mão fica como está. */
 export function mapIdLabel(area: string): string {
-  if (!isAtlasZone(area)) return area;
+  if (!isAtlasZone(area)) {
+    return area;
+  }
+
   const label = area.slice(3).replace(/_/g, " ").trim();
   return label ? label[0].toUpperCase() + label.slice(1) : area;
 }

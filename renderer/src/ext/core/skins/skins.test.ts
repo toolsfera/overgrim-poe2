@@ -47,6 +47,7 @@ describe("skins", () => {
     expect(vars["--ext-skin-frame-corner"]).toContain(
       "/templo-vaal/frame-corner.webp",
     );
+
     for (const slug of SKIN_BANNER_SLUGS) {
       expect(vars[`--ext-banner-${slug}`]).toBe(
         `url("/images/ext/skins/templo-vaal/banners/${slug}.webp")`,
@@ -56,6 +57,7 @@ describe("skins", () => {
 
   it("todos os arquivos das skins existem em renderer/public", () => {
     const missing: string[] = [];
+
     for (const id of SKIN_IDS) {
       const urls = [
         skinEmblemUrl(id),
@@ -65,11 +67,16 @@ describe("skins", () => {
         ...SKIN_ICON_SLUGS.map((slug) => skinIconUrl(id, slug)),
         ...SKIN_MEME_SLUGS.map((slug) => skinMemeUrl(id, slug)),
       ];
+
       for (const url of urls) {
         const filePath = resolve(PUBLIC_ROOT, url.replace(/^\//, ""));
-        if (!existsSync(filePath)) missing.push(url);
+
+        if (!existsSync(filePath)) {
+          missing.push(url);
+        }
       }
     }
+
     expect(missing).toEqual([]);
   });
 
@@ -82,11 +89,13 @@ describe("skins", () => {
       });
       return 0.2126 * r + 0.7152 * g + 0.0722 * b;
     }
+
     function ratio(a: string, b: string): number {
       const la = relLum(a);
       const lb = relLum(b);
       return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
     }
+
     for (const { id, palette: p } of SKINS) {
       expect(ratio(p.ink, p.panel), `${id} ink/panel`).toBeGreaterThanOrEqual(
         12,
@@ -133,6 +142,7 @@ describe("skins", () => {
       const force = b > t ? b ** 0.56 - t ** 0.57 : t ** 0.62 - b ** 0.65;
       return (force * 1.14 - 0.027) * 100;
     };
+
     for (const { id, palette: p } of SKINS) {
       const minimums = [
         ["ink", p.ink, 85],
@@ -142,10 +152,12 @@ describe("skins", () => {
         ["gray-500", p.gray["500"], 50],
         ["gray-600", p.gray["600"], 40],
       ] as const;
-      for (const [name, color, min] of minimums)
+
+      for (const [name, color, min] of minimums) {
         expect(apca(color, p.raised), `${id} ${name}`).toBeGreaterThanOrEqual(
           min,
         );
+      }
     }
   });
 });

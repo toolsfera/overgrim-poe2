@@ -146,7 +146,11 @@ describe("diagnoseItem", () => {
     );
     const first = result.advice[0];
     expect(first.kind).toBe("essence");
-    if (first.kind !== "essence") return;
+
+    if (first.kind !== "essence") {
+      return;
+    }
+
     expect(first.perfect).toBe(false);
     expect(first.essences[0].essence.grade).toBe("greater");
   });
@@ -162,10 +166,13 @@ describe("diagnoseItem", () => {
     expect(result.suffixes).toEqual({ used: 1, max: 3 });
     const exalt = result.advice.find((a) => a.kind === "exalt");
     expect(exalt).toMatchObject({ side: "suffix", steered: false });
+
     // Prefixos cheios: o Exaltado já só cai em sufixo, então nada de Dextral; com
     // dois sufixos livres, o Maior (dois mods de uma vez) ainda vale.
-    if (exalt?.kind === "exalt")
+    if (exalt?.kind === "exalt") {
       expect(exalt.omens.map((o) => o.name)).toEqual(["Greater Exaltation"]);
+    }
+
     expect(result.advice.find((a) => a.kind === "desecrate")).toMatchObject({
       instead: false,
     });
@@ -211,7 +218,11 @@ describe("diagnoseItem", () => {
     const exalt = diagnoseItem(item, build, { ...catalog, tiers }).advice.find(
       (a) => a.kind === "exalt",
     );
-    if (exalt?.kind !== "exalt") throw new Error("sem exaltado");
+
+    if (exalt?.kind !== "exalt") {
+      throw new Error("sem exaltado");
+    }
+
     expect(exalt.steered).toBe(true);
     expect(exalt.side).toBe("suffix");
     expect(exalt.omens.map((o) => o.name)).toEqual(["Dextral Exaltation"]);
@@ -237,7 +248,11 @@ describe("diagnoseItem", () => {
     const exalt = diagnoseItem(item, build, catalog).advice.find(
       (a) => a.kind === "exalt",
     );
-    if (exalt?.kind !== "exalt") throw new Error("sem exaltado");
+
+    if (exalt?.kind !== "exalt") {
+      throw new Error("sem exaltado");
+    }
+
     expect(exalt.omens.map((o) => o.name)).toEqual(["Greater Exaltation"]);
   });
 

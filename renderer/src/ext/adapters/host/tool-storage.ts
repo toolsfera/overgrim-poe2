@@ -26,10 +26,14 @@ export function useToolStorage<T>(
   defaultValue: T,
 ): Ref<T> {
   const existing = state.get(key);
-  if (existing) return existing as Ref<T>;
+
+  if (existing) {
+    return existing as Ref<T>;
+  }
 
   const value = scope.run(() => {
     const local = useStorage<T>(`overgrim:${key}`, defaultValue);
+
     if (!canUseHostStorage()) {
       ready.set(key, Promise.resolve());
       return local;
@@ -47,9 +51,15 @@ export function useToolStorage<T>(
     watch(
       local,
       () => {
-        if (applying) return;
+        if (applying) {
+          return;
+        }
+
         dirty = true;
-        if (hydrated) save();
+
+        if (hydrated) {
+          save();
+        }
       },
       { deep: true, flush: "sync" },
     );
@@ -62,8 +72,10 @@ export function useToolStorage<T>(
           dirty ||= hasLocalState;
           return;
         }
+
         if (!dirty) {
           applying = true;
+
           try {
             local.value = file.value as T;
           } finally {
@@ -76,7 +88,10 @@ export function useToolStorage<T>(
       })
       .finally(() => {
         hydrated = true;
-        if (dirty) save();
+
+        if (dirty) {
+          save();
+        }
       });
     ready.set(key, load);
     return local;

@@ -63,12 +63,20 @@ export function readSightUpdate(
   at: string,
 ): SightUpdate | SightUpdateError {
   const root = firstJsonObject(output) as Record<string, unknown> | undefined;
-  if (!root || !Array.isArray(root.changes)) return "unreadable";
+
+  if (!root || !Array.isArray(root.changes)) {
+    return "unreadable";
+  }
+
   const sources = (Array.isArray(root.sources) ? root.sources : [])
     .filter((s): s is string => typeof s === "string" && isWebUrl(s))
     .slice(0, MAX_SOURCES);
+
   // Sem fonte, a resposta veio de memória.
-  if (root.searched !== true || !sources.length) return "no-web";
+  if (root.searched !== true || !sources.length) {
+    return "no-web";
+  }
+
   const byId = new Map(areas.map((a) => [a.id, a]));
   const changes = root.changes
     .slice(0, MAX_CHANGES)
@@ -80,20 +88,33 @@ function readChange(
   raw: unknown,
   byId: ReadonlyMap<string, UpdateArea>,
 ): SightChange[] {
-  if (!raw || typeof raw !== "object") return [];
+  if (!raw || typeof raw !== "object") {
+    return [];
+  }
+
   const c = raw as Record<string, unknown>;
   const area = byId.get(line(c.area, MAX_NAME));
   const en = line(c.en, MAX_NAME);
-  if (!area || !en) return [];
+
+  if (!area || !en) {
+    return [];
+  }
+
   const known = area.sights.find((s) => sameName(s.name.en, en));
+
   if (c.op === "remove") {
     // Recompensa permanente vem dos arquivos do jogo: um palpite não a tira da lista.
     return known && !known.reward
       ? [{ op: "remove", area: area.id, name: known.name }]
       : [];
   }
+
   const kind = SIGHT_KINDS.find((k): k is SightKind => k === c.kind);
-  if (c.op !== "add" || known || !kind) return [];
+
+  if (c.op !== "add" || known || !kind) {
+    return [];
+  }
+
   const hintEn = line(c.hintEn, MAX_HINT);
   const hintPt = line(c.hintPt, MAX_HINT) || hintEn;
   return [
@@ -132,9 +153,14 @@ export function applySightUpdates(
   updates: readonly SightUpdate[],
 ): SightsByArea {
   const out = new Map(base);
+
   for (const change of updates.flatMap((u) => u.changes)) {
     const area = out.get(change.area);
-    if (!area) continue;
+
+    if (!area) {
+      continue;
+    }
+
     const name = change.op === "add" ? change.sight.name : change.name;
     const others = area.sights.filter((s) => !sameName(s.name.en, name.en));
     out.set(change.area, {
@@ -148,5 +174,6 @@ export function applySightUpdates(
             : [...area.sights, change.sight],
     });
   }
+
   return out;
 }

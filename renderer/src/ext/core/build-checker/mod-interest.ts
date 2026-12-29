@@ -37,14 +37,30 @@ const SKILL_TAGS = [
 
 /** Tags que a habilidade precisa ter para o mod valer; vazio = não é mod de dano. */
 function wantedTags(ref: string): string[] {
-  if (/increased Cast Speed$/.test(ref)) return ["Spell"];
-  if (/increased Attack Speed$/.test(ref)) return ["Attack"];
-  if (/Attack and Cast Speed$/.test(ref)) return ["Attack|Spell"];
-  if (!/\bDamage\b/.test(ref) || /\b(?:taken|Reflect)/i.test(ref)) return [];
+  if (/increased Cast Speed$/.test(ref)) {
+    return ["Spell"];
+  }
+
+  if (/increased Attack Speed$/.test(ref)) {
+    return ["Attack"];
+  }
+
+  if (/Attack and Cast Speed$/.test(ref)) {
+    return ["Attack|Spell"];
+  }
+
+  if (!/\bDamage\b/.test(ref) || /\b(?:taken|Reflect)/i.test(ref)) {
+    return [];
+  }
+
   const tags: string[] = SKILL_TAGS.filter((tag) =>
     new RegExp(`\\b${tag}\\b`).test(ref),
   );
-  if (/\bAttacks?\b/.test(ref)) tags.push("Attack");
+
+  if (/\bAttacks?\b/.test(ref)) {
+    tags.push("Attack");
+  }
+
   return tags;
 }
 
@@ -53,15 +69,24 @@ export function modInterest(
   ref: string,
   build: BuildForFit,
 ): ModInterest | undefined {
-  if (LOSS.test(label)) return undefined;
+  if (LOSS.test(label)) {
+    return undefined;
+  }
+
   const gems = [...build.gemTags];
-  if (MINION_TARGET.test(ref))
+
+  if (MINION_TARGET.test(ref)) {
     return gems.some(([, tags]) => tags.includes("Minion"))
       ? { kind: "minions" }
       : undefined;
-  if (OTHER_TARGET.test(ref)) return undefined;
+  }
+
+  if (OTHER_TARGET.test(ref)) {
+    return undefined;
+  }
 
   const wanted = wantedTags(ref);
+
   if (wanted.length) {
     // O dano do lacaio é dele: o mod do personagem não passa para ele.
     const helped = gems.filter(
@@ -73,11 +98,30 @@ export function modInterest(
       ? { kind: "skills", gems: helped.map(([name]) => name) }
       : undefined;
   }
-  if (MOVEMENT.test(ref)) return { kind: "movement" };
-  if (LOOT.test(ref)) return { kind: "loot" };
-  if (RESIST.test(ref)) return { kind: "resist" };
-  if (ATTRIBUTE.test(ref)) return { kind: "attribute" };
-  if (MANA.test(ref)) return { kind: "mana" };
-  if (DEFENCE.test(ref)) return { kind: "defence" };
+
+  if (MOVEMENT.test(ref)) {
+    return { kind: "movement" };
+  }
+
+  if (LOOT.test(ref)) {
+    return { kind: "loot" };
+  }
+
+  if (RESIST.test(ref)) {
+    return { kind: "resist" };
+  }
+
+  if (ATTRIBUTE.test(ref)) {
+    return { kind: "attribute" };
+  }
+
+  if (MANA.test(ref)) {
+    return { kind: "mana" };
+  }
+
+  if (DEFENCE.test(ref)) {
+    return { kind: "defence" };
+  }
+
   return undefined;
 }

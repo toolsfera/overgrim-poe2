@@ -22,21 +22,36 @@ export function saveGameSearch(
 ): SavedGameSearch[] {
   const name = entry.name.trim().slice(0, GAME_SEARCH_LIMITS.name);
   const text = entry.text.trim().slice(0, GAME_SEARCH_LIMITS.text);
-  if (!name || !text) return list;
+
+  if (!name || !text) {
+    return list;
+  }
+
   const at = list.findIndex((s) => s.name === name);
   const saved: SavedGameSearch = {
     name,
     text,
     hotkey: at >= 0 ? list[at].hotkey : null,
   };
+
   if (entry.terms?.length) {
     saved.terms = entry.terms
       .slice(0, GAME_SEARCH_LIMITS.terms)
       .map((t) => ({ ...t }));
   }
-  if (entry.place) saved.place = entry.place;
-  if (at >= 0) return list.map((s, i) => (i === at ? saved : s));
-  if (list.length >= GAME_SEARCH_LIMITS.saved) return list;
+
+  if (entry.place) {
+    saved.place = entry.place;
+  }
+
+  if (at >= 0) {
+    return list.map((s, i) => (i === at ? saved : s));
+  }
+
+  if (list.length >= GAME_SEARCH_LIMITS.saved) {
+    return list;
+  }
+
   return [...list, saved];
 }
 
@@ -60,10 +75,18 @@ export function setGameSearchHotkey(
 export function repeatedHotkeys(list: SavedGameSearch[]): Set<string> {
   const seen = new Set<string>();
   const repeated = new Set<string>();
+
   for (const { hotkey } of list) {
-    if (!hotkey) continue;
-    if (seen.has(hotkey)) repeated.add(hotkey);
+    if (!hotkey) {
+      continue;
+    }
+
+    if (seen.has(hotkey)) {
+      repeated.add(hotkey);
+    }
+
     seen.add(hotkey);
   }
+
   return repeated;
 }

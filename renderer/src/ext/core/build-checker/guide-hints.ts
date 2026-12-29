@@ -21,7 +21,10 @@ const DEFENCES = ["armour", "evasion", "energyShield"] as const;
  * não têm comparação: undefined.
  */
 export function baseScore(base: BaseItem): number | undefined {
-  if (base.stats.dps !== undefined) return base.stats.dps;
+  if (base.stats.dps !== undefined) {
+    return base.stats.dps;
+  }
+
   const defence = DEFENCES.reduce((sum, k) => sum + (base.stats[k] ?? 0), 0);
   return defence > 0 ? defence : undefined;
 }
@@ -88,17 +91,30 @@ export function baseReport(
       otherProfile: false,
       better: [] as BetterBase[],
     };
+
     // Mão secundária vazia é normal com arma de duas mãos.
-    if (!item)
+    if (!item) {
       return slot === "weapon2" && !guideBase
         ? []
         : [{ ...row, state: "empty" }];
-    if (item.rarity === "unique") return [{ ...row, state: "unique" }];
+    }
+
+    if (item.rarity === "unique") {
+      return [{ ...row, state: "unique" }];
+    }
+
     const current = baseOf(item, byName);
-    if (!current) return [{ ...row, state: "unknown" }];
+
+    if (!current) {
+      return [{ ...row, state: "unknown" }];
+    }
+
     const currentScore = baseScore(current);
-    if (currentScore === undefined)
+
+    if (currentScore === undefined) {
       return [{ ...row, current, state: "implicit" }];
+    }
+
     const profile = guideBase?.type === current.type ? guideBase : current;
     const otherProfile = profile.subType !== current.subType;
     const candidates = bases
@@ -172,11 +188,21 @@ export function basesForBuild(
       .map((item) => baseOf(item, byName))
       .find((b) => b?.type === itemClass) ?? null;
   const allowed = new Set<string>();
+
   for (const b of bases) {
-    if (b.type !== itemClass || isRunicVariant(b.name)) continue;
-    if (current && b.subType !== current.subType) continue;
-    if (canWear(b, character) || b.name === current?.name) allowed.add(b.name);
+    if (b.type !== itemClass || isRunicVariant(b.name)) {
+      continue;
+    }
+
+    if (current && b.subType !== current.subType) {
+      continue;
+    }
+
+    if (canWear(b, character) || b.name === current?.name) {
+      allowed.add(b.name);
+    }
   }
+
   const currentScore = current ? (baseScore(current) ?? 0) : 0;
   const better = new Set(
     current
@@ -194,13 +220,21 @@ export function baseOf(
   item: SnapshotItem,
   byName: Map<string, BaseItem>,
 ): BaseItem | undefined {
-  if (item.rarity === "unique" || !item.baseType) return undefined;
+  if (item.rarity === "unique" || !item.baseType) {
+    return undefined;
+  }
+
   const exact = byName.get(item.baseType);
-  if (exact || item.rarity !== "magic") return exact;
+
+  if (exact || item.rarity !== "magic") {
+    return exact;
+  }
+
   // Mágicos trazem prefixo e sufixo no nome ("Plated Greaves of the Fox"): fica a base mais longa
   // que aparece inteira no nome.
   const padded = ` ${item.baseType} `;
   let best: BaseItem | undefined;
+
   for (const [name, base] of byName) {
     if (
       padded.includes(` ${name} `) &&
@@ -209,6 +243,7 @@ export function baseOf(
       best = base;
     }
   }
+
   return best;
 }
 
@@ -254,8 +289,12 @@ function plannedName(
 ) {
   for (const group of character.skills) {
     const gem = group.gems.find((g) => g.gemId === gemId);
-    if (gem) return gem.name;
+
+    if (gem) {
+      return gem.name;
+    }
   }
+
   return gemDisplayName(gemId);
 }
 
@@ -301,8 +340,12 @@ export function skillSupportHints(
 ): SkillSupportHint[] {
   const byName = new Map(gems.map((g) => [g.name, g]));
   const out: SkillSupportHint[] = [];
+
   for (const group of character.skills) {
-    if (!group.enabled) continue;
+    if (!group.enabled) {
+      continue;
+    }
+
     const active = group.gems.filter((g) => g.enabled);
     const found = active
       .filter((g) => !g.isSupport)
@@ -312,7 +355,11 @@ export function skillSupportHints(
         gemId,
       }))
       .find(({ skill }) => skill !== undefined && !skill.support);
-    if (!found?.skill) continue;
+
+    if (!found?.skill) {
+      continue;
+    }
+
     const { skill, gemId } = found;
     const guide = guideGems
       ? guideDiff(active, guideGems, character)
@@ -322,12 +369,18 @@ export function skillSupportHints(
       guide?.inGuide === true && !guide.extra.includes(name);
     const used: string[] = [];
     const misfits: string[] = [];
+
     for (const gem of active.filter((g) => g.isSupport)) {
       const support = byName.get(gem.name);
-      if (!support) continue;
+
+      if (!support) {
+        continue;
+      }
+
       const stays = canSupport(support, skill) || asked(gem.name);
       (stays ? used : misfits).push(support.name);
     }
+
     out.push({
       skill,
       gemId,
@@ -339,6 +392,7 @@ export function skillSupportHints(
       guide,
     });
   }
+
   return out;
 }
 
@@ -351,7 +405,11 @@ function guideDiff(
   const planned = guideGems.find((p) =>
     active.some((gem) => !gem.isSupport && gem.gemId === p.gemId),
   );
-  if (!planned) return { inGuide: false, missing: [], extra: [], planned: 0 };
+
+  if (!planned) {
+    return { inGuide: false, missing: [], extra: [], planned: 0 };
+  }
+
   const has = new Set(active.map((gem) => gem.gemId));
   const wanted = new Set(planned.supports.map((s) => s.gemId));
   return {

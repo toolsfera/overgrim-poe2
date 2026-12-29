@@ -89,9 +89,11 @@ export function parseWaystoneWeights(
         "value <= skipAtDanger",
       );
     }
+
     if (weights.value.bands.mediumAt > weights.value.bands.highAt) {
       throw new FieldError("$.value.bands.mediumAt", "value <= highAt");
     }
+
     return weights;
   });
 }
@@ -100,9 +102,11 @@ function readPresetMod(raw: unknown, index: number): PresetMod {
   const path = `$.mods[${index}]`;
   const obj = asObject(raw, path);
   const severity = requiredNumber(obj, "severity", path);
+
   if (![1, 2, 3].includes(severity)) {
     throw new FieldError(`${path}.severity`, "1 | 2 | 3");
   }
+
   return {
     statRef: requiredString(obj, "statRef", path),
     decision: requiredOneOf(obj, "decision", path, DECISIONS),
@@ -127,10 +131,12 @@ function readPropertyWeights(
   path: string,
 ): Partial<Record<WaystoneProperty, number>> {
   const record = optionalNumberRecord(obj, "properties", path);
+
   for (const key of Object.keys(record)) {
     if (!PROPERTIES.includes(key as WaystoneProperty)) {
       throw new FieldError(`${path}.properties.${key}`, PROPERTIES.join(" | "));
     }
   }
+
   return record as Partial<Record<WaystoneProperty, number>>;
 }

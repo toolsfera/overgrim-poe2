@@ -65,25 +65,32 @@ export function gemSteps(
   const leaving = [...misfits, ...extra.filter((name) => !useless.has(name))];
   const steps: GemStep[] = [];
   const rest: string[] = [];
+
   for (const put of missing) {
     const family = familyOf(put);
     const at = family
       ? leaving.findIndex((name) => familyOf(name) === family)
       : -1;
+
     if (at < 0) {
       rest.push(put);
       continue;
     }
+
     const [take] = leaving.splice(at, 1);
     steps.push({ kind: "upgrade", put, take, useless: useless.has(take) });
   }
+
   let used = linked;
+
   for (const put of rest) {
     const take = leaving.shift();
+
     if (take) {
       steps.push({ kind: "swap", put, take, useless: useless.has(take) });
       continue;
     }
+
     used++;
     steps.push({
       kind: "add",
@@ -92,8 +99,11 @@ export function gemSteps(
       ...(used > BASE_SOCKETS && { socket: used }),
     });
   }
-  for (const take of leaving)
+
+  for (const take of leaving) {
     steps.push({ kind: "remove", take, useless: useless.has(take) });
+  }
+
   return steps
     .map((step, index) => ({ step, index }))
     .sort((a, b) => weightOf(b.step) - weightOf(a.step) || a.index - b.index)

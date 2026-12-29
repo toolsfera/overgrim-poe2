@@ -46,7 +46,11 @@ export function newMapSession(
 /** Acumula o segmento quando muda de área, pausa ou encerra a sessão. */
 export function settleSession(session: MapSession, at: number): MapSession {
   const segment = session.segment;
-  if (!segment) return session;
+
+  if (!segment) {
+    return session;
+  }
+
   const delta = Math.max(0, at - segment.since);
   return {
     ...session,
@@ -78,7 +82,10 @@ function enterMap(
   instance: string | null,
   level?: number,
 ): MapSession {
-  if (!session.segment) return session;
+  if (!session.segment) {
+    return session;
+  }
+
   const current = session.maps.find((map) => map.id === session.segment?.mapId);
   // Sem seed, só repetimos a área enquanto o jogador ainda está nela.
   const known = instance
@@ -86,7 +93,10 @@ function enterMap(
     : current?.instance === null && current.area === area
       ? current
       : undefined;
-  if (known && known.id === current?.id) return session;
+
+  if (known && known.id === current?.id) {
+    return session;
+  }
 
   const settled = settleSession(session, at);
   const entry: MapVisit = known ?? {
@@ -111,6 +121,7 @@ function enterZone(
   at: number,
 ): MapSession {
   const zone = event.zone.toLowerCase();
+
   if (isAtlasZone(zone)) {
     const instance =
       Number.isInteger(event.seed) && event.seed > 1
@@ -118,7 +129,11 @@ function enterZone(
         : null;
     return enterMap(session, at, zone, instance, event.areaLevel);
   }
-  if (session.segment?.mapId == null) return session;
+
+  if (session.segment?.mapId == null) {
+    return session;
+  }
+
   return resumeSession(settleSession(session, at), at);
 }
 
@@ -142,21 +157,30 @@ export function trackMapEvent(
     !session.segment ||
     !Number.isFinite(event.ts) ||
     event.ts + 999 < session.segment.since
-  )
+  ) {
     return session;
+  }
+
   const at = Math.max(session.segment.since, event.ts);
-  if (event.type === "load-zone") return enterZone(session, event, at);
+
+  if (event.type === "load-zone") {
+    return enterZone(session, event, at);
+  }
+
   if (event.type === "game-start" || event.type === "login") {
     return resumeSession(settleSession(session, at), at);
   }
+
   if (event.type === "level-up") {
     return session.character === event.charName
       ? session
       : { ...session, character: event.charName };
   }
+
   if (event.type === "player-death" && session.character === event.charName) {
     return logDeath(session);
   }
+
   return session;
 }
 

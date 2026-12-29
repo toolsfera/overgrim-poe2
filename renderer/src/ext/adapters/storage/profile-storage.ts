@@ -29,7 +29,10 @@ export const storageName = (key: ToolStorageKey) => `overgrim:${key}`;
 
 /** Versões antigas gravavam alguns valores como texto puro (`full`), que o arquivo recusa. */
 function asJson(stored: string | null | undefined): string | null {
-  if (!stored) return null;
+  if (!stored) {
+    return null;
+  }
+
   try {
     JSON.parse(stored);
     return stored;
@@ -54,14 +57,20 @@ export async function openProfileStorage(
     PROFILE_KEYS.map(async (key) => {
       const name = storageName(key);
       const write = writable.includes(key) ? toolFileWriter(key) : () => {};
+
       try {
         const file = await readToolFile(key);
         const local = file ? null : asJson(browserStorage()?.getItem(name));
-        if (file) values.set(name, JSON.stringify(file.value));
+
+        if (file) {
+          values.set(name, JSON.stringify(file.value));
+        }
+
         if (local) {
           values.set(name, local);
           write(local);
         }
+
         writers.set(name, write);
       } catch (error) {
         // Sem ler o arquivo não dá para saber o que há nele: gravar por cima poderia apagar.
@@ -76,11 +85,16 @@ export async function openProfileStorage(
         : (browserStorage()?.getItem(name) ?? null),
     setItem(name, json) {
       const write = writers.get(name);
+
       if (!write) {
         browserStorage()?.setItem(name, json);
         return;
       }
-      if (values.get(name) === json) return;
+
+      if (values.get(name) === json) {
+        return;
+      }
+
       values.set(name, json);
       write(json);
     },

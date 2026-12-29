@@ -46,13 +46,19 @@ export interface ModTierData {
 /** Peso do mod numa peça com estas tags (0 = não rola). */
 export function spawnWeight(mod: TierMod, tags: ReadonlySet<string>): number {
   for (let i = 0; i < mod.weightKey.length; i++) {
-    if (tags.has(mod.weightKey[i])) return mod.weightVal[i] ?? 0;
+    if (tags.has(mod.weightKey[i])) {
+      return mod.weightVal[i] ?? 0;
+    }
   }
+
   return 0;
 }
 
 function sameHashes(a: readonly number[], b: readonly number[]): boolean {
-  if (a.length !== b.length) return false;
+  if (a.length !== b.length) {
+    return false;
+  }
+
   const set = new Set(a);
   return b.every((h) => set.has(h));
 }
@@ -136,8 +142,12 @@ function findRank(ladder: TierMod[], rolled: RolledMod): number | undefined {
         approx(Math.abs(s.max), Math.abs(rolled.max!))
       );
     });
-    if (i >= 0) return i + 1;
+
+    if (i >= 0) {
+      return i + 1;
+    }
   }
+
   if (
     rolled.gameTier !== undefined &&
     rolled.gameTier >= 1 &&
@@ -145,17 +155,26 @@ function findRank(ladder: TierMod[], rolled: RolledMod): number | undefined {
   ) {
     return rolled.gameTier;
   }
+
   if (rolled.value !== undefined) {
     const v = Math.abs(rolled.value);
     const i = ladder.findIndex((t) => {
       const s = statOf(t, rolled);
-      if (s?.min === undefined || s.max === undefined) return false;
+
+      if (s?.min === undefined || s.max === undefined) {
+        return false;
+      }
+
       const lo = Math.min(Math.abs(s.min), Math.abs(s.max));
       const hi = Math.max(Math.abs(s.min), Math.abs(s.max));
       return v >= lo && v <= hi;
     });
-    if (i >= 0) return i + 1;
+
+    if (i >= 0) {
+      return i + 1;
+    }
   }
+
   return undefined;
 }
 
@@ -164,18 +183,26 @@ export function tierReport(
   rolled: RolledMod,
   itemLevel: number | undefined,
 ): TierReport | undefined {
-  if (!ladder.length) return undefined;
+  if (!ladder.length) {
+    return undefined;
+  }
+
   const rank = findRank(ladder, rolled);
   const current = rank ? ladder[rank - 1] : undefined;
 
   let bestRankAtLevel: number | undefined;
+
   if (itemLevel !== undefined) {
     const i = ladder.findIndex((t) => t.level <= itemLevel);
-    if (i >= 0) bestRankAtLevel = i + 1;
+
+    if (i >= 0) {
+      bestRankAtLevel = i + 1;
+    }
   }
 
   let rollQuality: number | undefined;
   const s = current ? statOf(current, rolled) : undefined;
+
   if (
     rolled.value !== undefined &&
     s?.min !== undefined &&
@@ -208,6 +235,7 @@ export function parseModTierData(
     const root = asObject(raw, "$");
     const basesRaw = asObject(root.bases, "$.bases");
     const bases: ModTierData["bases"] = {};
+
     for (const [name, value] of Object.entries(basesRaw)) {
       const path = `$.bases["${name}"]`;
       const base = asObject(value, path);
@@ -216,7 +244,11 @@ export function parseModTierData(
         tags: stringArray(base.tags, `${path}.tags`),
       };
     }
-    if (!Array.isArray(root.mods)) throw new FieldError("$.mods", "array");
+
+    if (!Array.isArray(root.mods)) {
+      throw new FieldError("$.mods", "array");
+    }
+
     const mods = root.mods.map((m, i) => readMod(m, `$.mods[${i}]`));
     return { bases, mods };
   });
@@ -226,6 +258,7 @@ function stringArray(value: unknown, path: string): string[] {
   if (!Array.isArray(value) || value.some((v) => typeof v !== "string")) {
     throw new FieldError(path, "string[]");
   }
+
   return value as string[];
 }
 
@@ -233,19 +266,30 @@ function numberArray(value: unknown, path: string): number[] {
   if (!Array.isArray(value) || value.some((v) => typeof v !== "number")) {
     throw new FieldError(path, "number[]");
   }
+
   return value as number[];
 }
 
 export function readTierStats(value: unknown, path: string): TierStat[] {
-  if (!Array.isArray(value)) throw new FieldError(path, "array");
+  if (!Array.isArray(value)) {
+    throw new FieldError(path, "array");
+  }
+
   return value.map((raw, i) => {
     const p = `${path}[${i}]`;
     const obj = asObject(raw, p);
     const stat: TierStat = { hash: requiredNumber(obj, "hash", p) };
     const min = optionalNumber(obj, "min", p);
     const max = optionalNumber(obj, "max", p);
-    if (min !== undefined) stat.min = min;
-    if (max !== undefined) stat.max = max;
+
+    if (min !== undefined) {
+      stat.min = min;
+    }
+
+    if (max !== undefined) {
+      stat.max = max;
+    }
+
     return stat;
   });
 }

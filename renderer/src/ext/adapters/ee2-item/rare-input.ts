@@ -94,34 +94,63 @@ function clientTagMap(): Record<string, string> {
     [CLIENT_STRINGS.ATTRIBUTE_TAG, "attribute"],
     [CLIENT_STRINGS.MINION_TAG, "minion"],
   ];
+
   for (const [localized, canonical] of entries) {
-    if (!localized) continue;
+    if (!localized) {
+      continue;
+    }
+
     const lower = localized.toLowerCase().trim();
+
     if (lower !== canonical) {
       map[lower] = canonical;
       map[stripAccents(lower)] = canonical;
     }
   }
+
   return map;
 }
 
 /** As tags que dá para ler no texto do mod em inglês. */
 function inferredTags(text: string): string[] {
   const found: string[] = [];
-  if (/\b(?:attack|cast|movement) speed\b/i.test(text)) found.push("speed");
-  if (/\bcritical\b/i.test(text)) found.push("critical");
+
+  if (/\b(?:attack|cast|movement) speed\b/i.test(text)) {
+    found.push("speed");
+  }
+
+  if (/\bcritical\b/i.test(text)) {
+    found.push("critical");
+  }
+
   if (/\b(?:increased .*damage|adds .* damage)\b/i.test(text)) {
     found.push("damage");
-    if (/\bphysical\b/i.test(text)) found.push("physical");
+
+    if (/\bphysical\b/i.test(text)) {
+      found.push("physical");
+    }
   }
-  if (/\bmaximum life\b/i.test(text)) found.push("life");
-  if (/\benergy shield\b/i.test(text)) found.push("energy shield");
+
+  if (/\bmaximum life\b/i.test(text)) {
+    found.push("life");
+  }
+
+  if (/\benergy shield\b/i.test(text)) {
+    found.push("energy shield");
+  }
+
   if (/\bresistance\b/i.test(text) && !/\bpenetrates?\b/i.test(text)) {
     found.push("resistance");
-    if (/\bchaos\b/i.test(text)) found.push("chaos");
-    if (/\b(?:fire|cold|lightning|elemental)\b/i.test(text))
+
+    if (/\bchaos\b/i.test(text)) {
+      found.push("chaos");
+    }
+
+    if (/\b(?:fire|cold|lightning|elemental)\b/i.test(text)) {
       found.push("elemental");
+    }
   }
+
   return found;
 }
 
@@ -140,18 +169,27 @@ export function normalizeRareTags(
 
   const pushTag = (tag: string) => {
     const key = tag.toLowerCase().trim();
-    if (!key || seen.has(key)) return;
+
+    if (!key || seen.has(key)) {
+      return;
+    }
+
     seen.add(key);
     out.push(tag);
   };
 
   for (const raw of rawTags) {
     const lower = raw.toLowerCase().trim();
-    if (!lower) continue;
+
+    if (!lower) {
+      continue;
+    }
+
     if (CANONICAL_TAG_KEYS.has(lower)) {
       pushTag(raw);
       continue;
     }
+
     const stripped = stripAccents(lower);
     const mapped =
       dynamicMap[lower] ??
@@ -167,13 +205,21 @@ export function normalizeRareTags(
   const recognized = out.some((tag) =>
     CANONICAL_TAG_KEYS.has(tag.toLowerCase()),
   );
+
   // Estas duas faltam até no cliente em inglês.
-  if (/\blevel of all .*skills?\b/i.test(combined)) pushTag("gem");
-  if (/\b(?:minion|allies in your presence)\b/i.test(combined))
+  if (/\blevel of all .*skills?\b/i.test(combined)) {
+    pushTag("gem");
+  }
+
+  if (/\b(?:minion|allies in your presence)\b/i.test(combined)) {
     pushTag("minion");
+  }
+
   // O jogo já disse do que o mod trata: o texto só completa quando nenhuma tag foi entendida.
   // Senão "penetra resistência" contaria como resistência.
-  if (!recognized) inferredTags(combined).forEach(pushTag);
+  if (!recognized) {
+    inferredTags(combined).forEach(pushTag);
+  }
 
   return out;
 }

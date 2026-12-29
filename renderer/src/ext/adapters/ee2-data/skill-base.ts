@@ -43,7 +43,11 @@ export function skillBaseFor(
 ): SkillBase | undefined {
   const fromGuide = guideBase ? ITEM_BY_REF("ITEM", guideBase)?.[0] : undefined;
   const info = guideBase ? fromGuide : current;
-  if (!info || !grantsSkill(info)) return undefined;
+
+  if (!info || !grantsSkill(info)) {
+    return undefined;
+  }
+
   return { name: info.name, trade: tradeName(info) };
 }
 
@@ -53,7 +57,11 @@ export function itemForTrade(
   namespace: BaseType["namespace"] = "ITEM",
 ): SkillBase & { icon?: string } {
   const info = ITEM_BY_REF(namespace, ref)?.[0];
-  if (!info) return { name: ref, trade: ref };
+
+  if (!info) {
+    return { name: ref, trade: ref };
+  }
+
   return {
     name: info.name,
     trade: tradeName(info),

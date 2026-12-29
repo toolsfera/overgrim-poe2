@@ -24,10 +24,23 @@ export function itemPlace(
 ): ItemPlace | undefined {
   const x = (cursor.x - screen.width) / screen.height + PANEL_WIDTH;
   const y = cursor.y / screen.height;
-  if (x < 0) return cursor.x < screen.width / 2 ? { kind: "loose" } : undefined;
-  if (y >= BAG_TOP) return { kind: "loose" };
-  if (y < WORN_TOP || y > WORN_BOTTOM) return undefined;
-  if (x < OTHER_SET || x > PANEL_WIDTH - OTHER_SET) return undefined;
+
+  if (x < 0) {
+    return cursor.x < screen.width / 2 ? { kind: "loose" } : undefined;
+  }
+
+  if (y >= BAG_TOP) {
+    return { kind: "loose" };
+  }
+
+  if (y < WORN_TOP || y > WORN_BOTTOM) {
+    return undefined;
+  }
+
+  if (x < OTHER_SET || x > PANEL_WIDTH - OTHER_SET) {
+    return undefined;
+  }
+
   const offset = x - PANEL_WIDTH / 2;
   return {
     kind: "worn",

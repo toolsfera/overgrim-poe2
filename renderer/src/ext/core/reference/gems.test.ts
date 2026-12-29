@@ -43,7 +43,11 @@ const JSON_DATA = JSON.stringify({
 
 function data() {
   const r = parseGems(JSON_DATA);
-  if (r.isErr()) throw new Error(JSON.stringify(r.error));
+
+  if (r.isErr()) {
+    throw new Error(JSON.stringify(r.error));
+  }
+
   return r.value;
 }
 
@@ -108,8 +112,10 @@ describe("gemas do jogo", () => {
     expect(gemToCut("Spectre: Vaal Guard")).toBe("Bind Spectre");
     expect(gemToCut("Companion")).toBe("Tame Beast");
     expect(gemToCut("Chaos Attunement")).toBe("Chaos Attunement");
-    for (const name of ["Bind Spectre", "Tame Beast"])
+
+    for (const name of ["Bind Spectre", "Tame Beast"]) {
       expect(byName.get(name)?.groups.length).toBeGreaterThan(0);
+    }
   });
 
   it("as descrições em português não trazem marcação do jogo", () => {

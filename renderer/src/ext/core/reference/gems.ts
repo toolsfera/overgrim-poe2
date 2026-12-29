@@ -48,17 +48,25 @@ export interface Gem {
 }
 
 function strings(raw: unknown, path: string): string[] {
-  if (raw === undefined) return [];
+  if (raw === undefined) {
+    return [];
+  }
+
   if (!Array.isArray(raw) || raw.some((v) => typeof v !== "string")) {
     throw new FieldError(path, "string[]");
   }
+
   return raw as string[];
 }
 
 export function parseGems(json: string): Result<Gem[], JsonReadError> {
   return readJson(json, (raw) => {
     const root = asObject(raw, "$");
-    if (!Array.isArray(root.gems)) throw new FieldError("$.gems", "array");
+
+    if (!Array.isArray(root.gems)) {
+      throw new FieldError("$.gems", "array");
+    }
+
     return root.gems.map((g, i) => {
       const path = `$.gems[${i}]`;
       const obj = asObject(g, path);

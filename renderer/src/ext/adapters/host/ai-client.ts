@@ -18,18 +18,22 @@ export async function runAi(
   { research = false } = {},
 ): Promise<Result<string, AiClientError>> {
   let body: AiRunResponse;
+
   try {
     const res = await fetch(AI_RUN_ROUTE, {
       method: "POST",
       headers: { "content-type": "application/json", [EXT_CLIENT_HEADER]: "1" },
       body: JSON.stringify(research ? { prompt, research } : { prompt }),
     });
+
     if (!res.ok) {
       return err({ kind: "host-unreachable", detail: `HTTP ${res.status}` });
     }
+
     body = (await res.json()) as AiRunResponse;
   } catch (e) {
     return err({ kind: "host-unreachable", detail: (e as Error).message });
   }
+
   return body.ok ? ok(body.output) : err(body.error);
 }

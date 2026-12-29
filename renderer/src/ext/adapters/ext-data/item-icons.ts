@@ -13,10 +13,16 @@ let file: IconFile | undefined;
 
 /** Sem o arquivo o app segue como antes, com os mesmos ícones faltando. */
 export async function loadItemIcons(baseUrl: string): Promise<void> {
-  if (file) return;
+  if (file) {
+    return;
+  }
+
   try {
     const res = await fetch(`${baseUrl}ext-data/reference/item-icons.json`);
-    if (res.ok) file = (await res.json()) as IconFile;
+
+    if (res.ok) {
+      file = (await res.json()) as IconFile;
+    }
   } catch (e) {
     console.warn("item icons", e);
   }
@@ -25,7 +31,11 @@ export async function loadItemIcons(baseUrl: string): Promise<void> {
 /** Ícone do arquivo, também para os nomes que o EE2 não conhece. */
 export function extraIcon(namespace: string, name: string): string | undefined {
   const icon = file?.icons[namespace]?.[name];
-  if (!icon) return undefined;
+
+  if (!icon) {
+    return undefined;
+  }
+
   return icon.startsWith("https://") ? icon : `${file!.host}${icon}.webp`;
 }
 
@@ -33,8 +43,15 @@ export function extraIcon(namespace: string, name: string): string | undefined {
 export function withItemIcon<
   T extends { namespace: string; refName: string; icon: string },
 >(item: T): T {
-  if (item.icon?.startsWith("https://")) return item;
+  if (item.icon?.startsWith("https://")) {
+    return item;
+  }
+
   const icon = extraIcon(item.namespace, item.refName);
-  if (icon) item.icon = icon;
+
+  if (icon) {
+    item.icon = icon;
+  }
+
   return item;
 }

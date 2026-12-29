@@ -14,8 +14,14 @@ export function parsePricedItems(json: string): PricedItem[] {
   return itemOverviews
     .flatMap(({ type, lines }) =>
       lines.flatMap(({ name, variant, primaryValue }): PricedItem[] => {
-        if (!(primaryValue > 0)) return [];
-        if (!type.startsWith("Unique")) return [{ name, divine: primaryValue }];
+        if (!(primaryValue > 0)) {
+          return [];
+        }
+
+        if (!type.startsWith("Unique")) {
+          return [{ name, divine: primaryValue }];
+        }
+
         // Sem a base não há como reconhecer o único no chão.
         return variant ? [{ name, base: variant, divine: primaryValue }] : [];
       }),
@@ -34,7 +40,11 @@ export interface LeaguePrices {
 /** Os preços carregados agora, de que liga e de quando são; `null` enquanto não chegaram. */
 export function pricedItems(): LeaguePrices | null {
   const overview = usePoeninja().overview.value;
-  if (!overview) return null;
+
+  if (!overview) {
+    return null;
+  }
+
   if (cached?.json !== overview.json) {
     try {
       cached = {
@@ -46,5 +56,6 @@ export function pricedItems(): LeaguePrices | null {
       return null;
     }
   }
+
   return { league: overview.league, items: cached.items, at: overview.at };
 }

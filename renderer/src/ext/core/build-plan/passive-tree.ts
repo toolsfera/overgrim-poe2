@@ -32,7 +32,11 @@ export function parsePassiveTree(
 ): Result<PassiveTree, JsonReadError> {
   return readJson(json, (raw) => {
     const root = asObject(raw, "$");
-    if (!Array.isArray(root.names)) throw new FieldError("$.names", "list");
+
+    if (!Array.isArray(root.names)) {
+      throw new FieldError("$.names", "list");
+    }
+
     const names = root.names as [string, string][];
     const byId = new Map<string, PassiveNode>();
     const links = new Map<number, Set<number>>();
@@ -40,10 +44,14 @@ export function parsePassiveTree(
       const set = links.get(from) ?? new Set();
       links.set(from, set.add(to));
     };
+
     for (const [id, value] of Object.entries(asObject(root.nodes, "$.nodes"))) {
       const row = value as number[];
-      if (!Array.isArray(row) || !names[row[1]])
+
+      if (!Array.isArray(row) || !names[row[1]]) {
         throw new FieldError(`$.nodes.${id}`, "[hash, name, notable, ...]");
+      }
+
       const [hash, name, flags, ...neighbours] = row;
       byId.set(id, {
         id,
@@ -53,11 +61,13 @@ export function parsePassiveTree(
         notable: (flags & 1) !== 0,
         free: (flags & 2) !== 0,
       });
+
       for (const other of neighbours) {
         link(hash, other);
         link(other, hash);
       }
     }
+
     return { byId, links };
   });
 }
