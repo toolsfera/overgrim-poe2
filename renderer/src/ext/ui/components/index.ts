@@ -17,6 +17,7 @@ export { default as ExtHotkeyLink } from "./ExtHotkeyLink.vue";
 export { default as ExtIcon } from "./ExtIcon.vue";
 export { default as ExtInput } from "./ExtInput.vue";
 export { default as ExtLoader } from "./ExtLoader.vue";
+export { default as ExtModal } from "./ExtModal.vue";
 export { default as ExtNote } from "./ExtNote.vue";
 export { default as ExtNow } from "./ExtNow.vue";
 export { default as ExtOffer } from "./ExtOffer.vue";

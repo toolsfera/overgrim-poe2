@@ -5,6 +5,7 @@ All notable changes to Overgrim. The base app changes are in the [Exiled Exchang
 ## Unreleased
 
 - Windows: one structure for every panel window (header, filters, body, side column and a footer that stays in view), four button weights with a single highlighted action per screen, and neutral secondary buttons.
+- Contact form: larger choices for bug, suggestion or praise, one question per band, errors next to the field, the send button always in view and a code you can copy at the end. Support uses the same box.
 - Welcome, tour and First steps: a clearer three-step start with flags and larger choices, and a one-minute tour of the essentials first. The full tour of every window is now a choice.
 - First contact: with no build or with the game log off, each window says what is missing, what you gain and has the button that solves it. The Build Checker start is a step-by-step with one band per way to load a build.
 - Endgame, League mechanics, Campaign, Lore, Stash and Map Session: the next step sits at the top, each subject gets its own band with room to breathe, and everything rearranges in small floating windows.

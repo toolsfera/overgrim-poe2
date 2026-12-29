@@ -1,7 +1,14 @@
 export const feedbackEn = {
   open: "Report a bug, suggest or praise",
   title: "Talk to us",
+  intro: "A bug, an idea or a kind word. It takes a minute.",
+  kind: "What is it about?",
   kinds: { bug: "Bug", idea: "Suggestion", praise: "Praise" },
+  kinds_hint: {
+    bug: "Something broke or showed up wrong",
+    idea: "Something the app could do",
+    praise: "Something you liked",
+  },
   message: {
     bug: "What went wrong?",
     idea: "What would you like the app to do?",
@@ -14,10 +21,13 @@ export const feedbackEn = {
   },
   too_short: "Write a little more, so we can understand.",
   bad_contact: "Check the e-mail, or leave it empty.",
-  item: "Paste an item text",
-  item_hint:
-    "If it is about an item: hover it in the game, press Ctrl+Alt+C and paste here.",
-  contact: "E-mail, if you want a reply (optional)",
+  item: "Is it about an item?",
+  item_hint: "Hover it in the game, press Ctrl+Alt+C and paste here.",
+  item_paste: "Paste the item text",
+  contact: "Want a reply?",
+  contact_hint: "Leave your e-mail. It is optional and used only for that.",
+  contact_example: "you{'@'}example.com",
+  along: "What goes with it",
   can_publish: "You may publish it on the site, without my e-mail",
   outdated:
     "Version {0} is out and may already fix this. You can still send it.",
@@ -26,9 +36,14 @@ export const feedbackEn = {
   no_log: "Today's log is empty.",
   promise: "Nothing leaves your computer until you click Send.",
   github: "Prefer it public? Use GitHub",
-  send: "Send",
+  send: {
+    bug: "Send bug",
+    idea: "Send suggestion",
+    praise: "Send praise",
+  },
   sent: "Got it, thank you!",
-  sent_code: "Your report is {0}. Keep the code if you want to ask about it.",
+  sent_code: "Keep this code if you want to ask about your report.",
+  copy_failed: "Could not copy. Select the code and press Ctrl+C.",
   another: "Send another",
   errors: {
     "not-ready": "Sending is not on yet: the site does not receive reports.",
@@ -46,7 +61,14 @@ export const feedbackEn = {
 export const feedbackPt: typeof feedbackEn = {
   open: "Reportar bug, sugerir ou elogiar",
   title: "Fale com a gente",
+  intro: "Um bug, uma ideia ou um elogio. Leva um minuto.",
+  kind: "Sobre o que é?",
   kinds: { bug: "Bug", idea: "Sugestão", praise: "Elogio" },
+  kinds_hint: {
+    bug: "Algo quebrou ou apareceu errado",
+    idea: "Algo que o app podia fazer",
+    praise: "Algo de que você gostou",
+  },
   message: {
     bug: "O que deu errado?",
     idea: "O que você queria que o app fizesse?",
@@ -59,10 +81,13 @@ export const feedbackPt: typeof feedbackEn = {
   },
   too_short: "Escreva um pouco mais, para dar para entender.",
   bad_contact: "Confira o e-mail, ou deixe em branco.",
-  item: "Colar o texto de um item",
-  item_hint:
-    "Se for sobre um item: passe o mouse nele no jogo, aperte Ctrl+Alt+C e cole aqui.",
-  contact: "E-mail, se quiser resposta (opcional)",
+  item: "É sobre um item?",
+  item_hint: "Passe o mouse nele no jogo, aperte Ctrl+Alt+C e cole aqui.",
+  item_paste: "Cole o texto do item",
+  contact: "Quer resposta?",
+  contact_hint: "Deixe o seu e-mail. É opcional e só serve para isso.",
+  contact_example: "voce{'@'}exemplo.com",
+  along: "O que vai junto",
   can_publish: "Podem publicar no site, sem o meu e-mail",
   outdated:
     "A versão {0} já saiu e pode ter corrigido isto. Dá para enviar mesmo assim.",
@@ -71,10 +96,14 @@ export const feedbackPt: typeof feedbackEn = {
   no_log: "O log de hoje está vazio.",
   promise: "Nada sai do seu computador antes de você clicar em Enviar.",
   github: "Prefere que seja público? Use o GitHub",
-  send: "Enviar",
+  send: {
+    bug: "Enviar bug",
+    idea: "Enviar sugestão",
+    praise: "Enviar elogio",
+  },
   sent: "Recebemos, obrigado!",
-  sent_code:
-    "O seu relato é o {0}. Guarde o código se quiser perguntar sobre ele.",
+  sent_code: "Guarde este código se quiser perguntar sobre o seu relato.",
+  copy_failed: "Não deu para copiar. Selecione o código e aperte Ctrl+C.",
   another: "Enviar outro",
   errors: {
     "not-ready": "O envio ainda não está ligado: o site não recebe relatos.",

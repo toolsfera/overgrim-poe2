@@ -1,135 +1,169 @@
 <template>
-  <Teleport to="body">
-    <div class="ext-theme ext-feedback" @mousedown.self="emit('close')">
-      <section
-        class="ext-feedback__box"
-        role="dialog"
-        aria-modal="true"
-        :aria-label="t('feedback.title')"
-      >
-        <header>
-          <h2>{{ t("feedback.title") }}</h2>
-          <ExtButton
-            icon-only
-            variant="ghost"
-            icon="close"
-            :label="t('toast.close')"
-            @click="emit('close')"
-          />
-        </header>
-
-        <div v-if="code" class="ext-feedback__done" role="status">
-          <ExtIcon name="check" />
-          <h3>{{ t("feedback.sent") }}</h3>
-          <p>{{ t("feedback.sent_code", [code]) }}</p>
-          <div>
-            <ExtButton :label="t('feedback.another')" @click="code = ''" />
-            <ExtButton
-              variant="cta"
-              :label="t('toast.close')"
-              @click="emit('close')"
-            />
-          </div>
-        </div>
-
-        <form v-else @submit.prevent="send">
-          <ExtTabs
-            v-model="draft.kind"
-            :tabs="kinds"
-            :label="t('feedback.title')"
-          />
-          <ExtNote
-            v-if="newVersion && draft.kind === 'bug'"
-            tone="warn"
-            :text="t('feedback.outdated', [newVersion])"
-          />
-          <ExtField
-            :label="t(`feedback.message.${draft.kind}`)"
-            :hint="t(`feedback.message_hint.${draft.kind}`)"
-          >
-            <textarea
-              ref="messageField"
-              v-model="draft.message"
-              class="ext-input"
-              rows="5"
-              :maxlength="FEEDBACK_LIMITS.message"
-            />
-          </ExtField>
-          <ExtFold v-if="draft.kind === 'bug'" :label="t('feedback.item')">
-            <textarea
-              v-model="draft.itemText"
-              class="ext-input ext-feedback__code"
-              rows="4"
-              :maxlength="FEEDBACK_LIMITS.itemText"
-              :aria-label="t('feedback.item')"
-            />
-            <ExtNote :text="t('feedback.item_hint')" />
-          </ExtFold>
-          <ExtField :label="t('feedback.contact')">
-            <ExtInput
-              v-model.trim="draft.contact"
-              :maxlength="FEEDBACK_LIMITS.contact"
-              inputmode="email"
-            />
-          </ExtField>
-          <ExtCheckbox
-            v-if="draft.kind === 'praise'"
-            v-model="draft.canPublish"
-            :label="t('feedback.can_publish')"
-          />
-
-          <div class="ext-feedback__extra">
-            <ExtCheckbox
-              v-model="withLog"
-              :disabled="!preview?.log"
-              :label="
-                t(
-                  preview && !preview.log
-                    ? 'feedback.no_log'
-                    : 'feedback.with_log',
-                )
-              "
-            />
-            <ExtFold :label="t('feedback.see_all')">
-              <pre class="ext-feedback__code">{{ everything }}</pre>
-            </ExtFold>
-          </div>
-
-          <ExtNote v-if="problem" tone="bad" :text="problem" />
-          <footer>
-            <p>
-              {{ t("feedback.promise") }}
-              <a
-                class="ext-link"
-                :href="APP_ISSUES_URL"
-                target="_blank"
-                rel="noopener"
-                >{{ t("feedback.github") }}</a
-              >
-            </p>
-            <ExtButton
-              type="submit"
-              variant="cta"
-              icon="send"
-              :loading="sending"
-              :label="t('feedback.send')"
-            />
-          </footer>
-        </form>
-      </section>
+  <ExtModal
+    width="50rem"
+    art="game-search"
+    :title="t(code ? 'feedback.sent' : 'feedback.title')"
+    :intro="code ? undefined : t('feedback.intro')"
+    @close="emit('close')"
+  >
+    <div v-if="code" class="ext-feedback__done" role="status">
+      <ExtIcon name="check" />
+      <p>{{ t("feedback.sent_code") }}</p>
+      <strong>{{ code }}</strong>
+      <ExtButton
+        :icon="copied ? 'check' : 'copy'"
+        :label="t(copied ? 'support.copied' : 'support.copy')"
+        @click="copyCode"
+      />
     </div>
-  </Teleport>
+
+    <form
+      v-else
+      id="ext-feedback-form"
+      class="ext-feedback"
+      novalidate
+      @submit.prevent="send"
+    >
+      <div
+        class="ext-feedback__kinds"
+        role="group"
+        :aria-label="t('feedback.kind')"
+      >
+        <button
+          v-for="kind in KINDS"
+          :key="kind"
+          type="button"
+          class="ext-piece"
+          :aria-pressed="draft.kind === kind"
+          @click="draft.kind = kind"
+        >
+          <ExtIcon :name="ICONS[kind]" />
+          <b>{{ t(`feedback.kinds.${kind}`) }}</b>
+          <span>{{ t(`feedback.kinds_hint.${kind}`) }}</span>
+        </button>
+      </div>
+      <ExtNote
+        v-if="newVersion && draft.kind === 'bug'"
+        callout
+        tone="warn"
+        :text="t('feedback.outdated', [newVersion])"
+      />
+
+      <ExtBand
+        :title="t(`feedback.message.${draft.kind}`)"
+        :note="t(`feedback.message_hint.${draft.kind}`)"
+      >
+        <textarea
+          ref="messageField"
+          v-model="draft.message"
+          class="ext-input"
+          rows="6"
+          :maxlength="FEEDBACK_LIMITS.message"
+          :aria-label="t(`feedback.message.${draft.kind}`)"
+          :aria-invalid="tooShort || undefined"
+          @input="tooShort = false"
+        />
+        <div class="ext-feedback__under">
+          <ExtNote v-if="tooShort" tone="bad" :text="t('feedback.too_short')" />
+          <small
+            >{{ draft.message.length }} / {{ FEEDBACK_LIMITS.message }}</small
+          >
+        </div>
+      </ExtBand>
+
+      <ExtBand
+        v-if="draft.kind === 'bug'"
+        :title="t('feedback.item')"
+        :note="t('feedback.item_hint')"
+      >
+        <textarea
+          v-model="draft.itemText"
+          class="ext-input ext-feedback__code"
+          rows="3"
+          :maxlength="FEEDBACK_LIMITS.itemText"
+          :placeholder="t('feedback.item_paste')"
+          :aria-label="t('feedback.item')"
+        />
+      </ExtBand>
+
+      <ExtBand
+        :title="t('feedback.contact')"
+        :note="t('feedback.contact_hint')"
+      >
+        <ExtInput
+          v-model.trim="draft.contact"
+          :maxlength="FEEDBACK_LIMITS.contact"
+          inputmode="email"
+          :placeholder="t('feedback.contact_example')"
+          :aria-label="t('feedback.contact')"
+          :aria-invalid="badContact || undefined"
+          @input="badContact = false"
+        />
+        <ExtNote
+          v-if="badContact"
+          tone="bad"
+          :text="t('feedback.bad_contact')"
+        />
+        <ExtCheckbox
+          v-if="draft.kind === 'praise'"
+          v-model="draft.canPublish"
+          :label="t('feedback.can_publish')"
+        />
+      </ExtBand>
+
+      <ExtBand :title="t('feedback.along')" :note="t('feedback.promise')">
+        <ExtCheckbox
+          v-model="withLog"
+          :disabled="!preview?.log"
+          :label="
+            t(preview && !preview.log ? 'feedback.no_log' : 'feedback.with_log')
+          "
+        />
+        <ExtFold :label="t('feedback.see_all')">
+          <pre class="ext-feedback__code">{{ everything }}</pre>
+        </ExtFold>
+      </ExtBand>
+    </form>
+
+    <template #footer>
+      <template v-if="code">
+        <ExtButton :label="t('feedback.another')" @click="code = ''" />
+        <ExtButton
+          variant="cta"
+          :label="t('toast.close')"
+          @click="emit('close')"
+        />
+      </template>
+      <template v-else>
+        <ExtNote
+          v-if="problem"
+          class="ext-feedback__problem"
+          tone="bad"
+          :text="problem"
+        />
+        <a
+          v-else
+          class="ext-link ext-feedback__github"
+          :href="APP_ISSUES_URL"
+          target="_blank"
+          rel="noopener"
+          >{{ t("feedback.github") }}</a
+        >
+        <ExtButton
+          type="submit"
+          form="ext-feedback-form"
+          variant="cta"
+          icon="send"
+          :loading="sending"
+          :label="t(`feedback.send.${draft.kind}`)"
+        />
+      </template>
+    </template>
+  </ExtModal>
 </template>
 
 <script setup lang="ts">
-import {
-  computed,
-  onBeforeUnmount,
-  onMounted,
-  reactive,
-  ref,
-  watch,
-} from "vue";
+import { computed, onMounted, reactive, ref, watch } from "vue";
 import { Host } from "@/web/background/IPC";
 import { AppConfig } from "@/web/Config";
 import { APP_ISSUES_URL } from "@ipc/ext/brand";
@@ -149,20 +183,20 @@ import {
   saveDraft,
 } from "../../adapters/storage/feedback-draft";
 import {
+  ExtBand,
   ExtButton,
   ExtCheckbox,
-  ExtField,
   ExtFold,
   ExtIcon,
   ExtInput,
+  ExtModal,
   ExtNote,
-  ExtTabs,
 } from "../components";
-import { useDialog } from "../composables/use-dialog";
 import { activeDockId } from "../dock/dock-store";
 import { useExtI18n } from "../i18n";
 import type { IconName } from "../icons/icons";
 import { campaignLive } from "../reference/campaign-live";
+import { showToast } from "../toast/toast-store";
 
 /** Bug, sugestão ou elogio. Mostra tudo o que vai, e só envia no clique. */
 const emit = defineEmits<{ (e: "close"): void }>();
@@ -171,28 +205,20 @@ const screen = () => ({
   character: campaignLive.charName,
   lang: locale.value,
 });
-useDialog(
-  () => true,
-  () => emit("close"),
-);
 
 const ICONS: Record<FeedbackKind, IconName> = {
   bug: "warning",
   idea: "tip",
   praise: "star",
 };
-const kinds = computed(() =>
-  (Object.keys(ICONS) as FeedbackKind[]).map((value) => ({
-    value,
-    label: t(`feedback.kinds.${value}`),
-    icon: ICONS[value],
-  })),
-);
+const KINDS = Object.keys(ICONS) as FeedbackKind[];
 
 const draft = reactive(loadDraft());
 watch(draft, () => saveDraft(draft));
 
 const problem = ref("");
+const tooShort = ref(false);
+const badContact = ref(false);
 /** Vai marcado no bug, onde quase sempre é a resposta; nos outros, só se a pessoa quiser. */
 const withLog = ref(draft.kind === "bug");
 watch(
@@ -200,6 +226,7 @@ watch(
   (kind) => {
     withLog.value = kind === "bug";
     problem.value = "";
+    tooShort.value = false;
   },
 );
 
@@ -229,12 +256,12 @@ async function send() {
   if (sending.value) return;
   problem.value = "";
   if (draft.message.trim().length < FEEDBACK_LIMITS.messageMin) {
-    problem.value = t("feedback.too_short");
+    tooShort.value = true;
     messageField.value?.focus();
     return;
   }
   if (!isContactOk(draft.contact)) {
-    problem.value = t("feedback.bad_contact");
+    badContact.value = true;
     return;
   }
   sending.value = true;
@@ -250,75 +277,74 @@ async function send() {
     return;
   }
   code.value = result.code;
+  copied.value = false;
   Object.assign(draft, newDraft(draft.contact), { kind: draft.kind });
 }
 
-const messageField = ref<HTMLTextAreaElement | null>(null);
-function onKey(event: KeyboardEvent) {
-  if (event.key === "Escape") emit("close");
+const copied = ref(false);
+async function copyCode() {
+  try {
+    await navigator.clipboard.writeText(code.value);
+    copied.value = true;
+  } catch {
+    showToast({ severity: "error", summary: t("feedback.copy_failed") });
+  }
 }
+
+const messageField = ref<HTMLTextAreaElement | null>(null);
 onMounted(async () => {
-  window.addEventListener("keydown", onKey);
   messageField.value?.focus();
   preview.value = await fetchFeedbackPreview(screen());
 });
-onBeforeUnmount(() => window.removeEventListener("keydown", onKey));
 </script>
 
 <style scoped>
 .ext-feedback {
-  position: fixed;
-  inset: 0;
-  z-index: 1500;
   display: grid;
-  place-items: center;
-  background: rgb(0 0 0 / 70%);
-}
-.ext-feedback__box {
-  box-sizing: border-box;
-  width: 36rem;
-  max-width: calc(100vw - 2rem);
-  max-height: calc(100vh - 2rem);
-  padding: var(--ext-space-4);
-  overflow-y: auto;
-  border: 1px solid var(--ext-bronze);
-  border-radius: var(--ext-radius);
-  background: var(--ext-panel-surface);
-  color: var(--ext-ink);
-  font-family: var(--ext-font-body);
-}
-.ext-feedback header,
-.ext-feedback footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ext-space-4);
-}
-.ext-feedback header {
-  margin-bottom: var(--ext-space-3);
-}
-.ext-feedback h2,
-.ext-feedback h3 {
-  margin: 0;
-  color: var(--ext-gold);
-  font: 1.25rem var(--ext-font-display);
-}
-.ext-feedback form {
-  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--ext-space-3);
 }
-.ext-feedback footer p,
-.ext-feedback__done p {
-  margin: 0;
-  color: var(--ext-muted);
-  font-size: var(--ext-text-sm);
+.ext-feedback__kinds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--ext-space-3);
 }
-.ext-feedback .ext-field {
-  max-width: none;
+.ext-feedback__kinds > .ext-piece {
+  grid-template-columns: auto minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--ext-space-1) var(--ext-space-3);
+  padding: var(--ext-pad-part);
+  font-size: var(--ext-text-sm);
+  text-align: start;
+}
+.ext-feedback__kinds .ext-icon {
+  grid-row: span 2;
+  align-self: center;
+  font-size: 1.5rem;
+}
+.ext-feedback__kinds b {
+  color: var(--ext-ink);
+  font: normal var(--ext-text-box) / 1.3 var(--ext-font-display);
+}
+.ext-feedback__kinds [aria-pressed="true"] b {
+  color: var(--ext-gold);
+}
+.ext-feedback__kinds span {
+  color: var(--ext-muted);
+  line-height: 1.4;
 }
 .ext-feedback textarea {
   width: 100%;
   resize: vertical;
+}
+.ext-feedback__under {
+  display: flex;
+  gap: var(--ext-space-3);
+}
+.ext-feedback__under > small {
+  margin-left: auto;
+  color: var(--ext-muted);
+  font-size: var(--ext-text-xs);
 }
 .ext-feedback__code {
   font-family: ui-monospace, Consolas, monospace;
@@ -332,27 +358,30 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKey));
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.ext-feedback__extra {
-  display: grid;
-  gap: var(--ext-space-2);
-  padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
+.ext-feedback__github,
+.ext-feedback__problem {
+  flex: 1;
+  margin: 0;
+  font-size: var(--ext-text-sm);
 }
 .ext-feedback__done {
   display: grid;
   justify-items: center;
-  gap: var(--ext-space-3);
-  padding: var(--ext-space-4);
+  gap: var(--ext-space-4);
+  padding: var(--ext-space-5);
   text-align: center;
 }
 .ext-feedback__done > .ext-icon {
   color: var(--ext-verdict-run);
   font-size: 2.5rem;
 }
-.ext-feedback__done > div {
-  display: flex;
-  gap: var(--ext-space-2);
+.ext-feedback__done p {
+  margin: 0;
+  color: var(--ext-muted);
+}
+.ext-feedback__done strong {
+  color: var(--ext-gold);
+  font: normal 2rem / 1.2 var(--ext-font-display);
+  user-select: all;
 }
 </style>
