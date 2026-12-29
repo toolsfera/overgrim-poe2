@@ -27,7 +27,7 @@ vi.mock("electron", () => ({
   },
   Menu: { buildFromTemplate: vi.fn() },
 }));
-vi.mock("../../main/node_modules/electron-overlay-window/dist/index.js", () => {
+vi.mock("electron-overlay-window", () => {
   const events = new EventEmitter();
   mocks.controller = events;
   return {
