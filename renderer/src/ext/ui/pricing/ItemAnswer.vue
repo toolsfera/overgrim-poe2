@@ -3,6 +3,17 @@
     <h3 class="ext-answer__head">
       <ExtIcon :name="ICON[tone]" />
       <span>{{ headline }}</span>
+      <span
+        v-if="explainBody"
+        class="ext-answer__info"
+        tabindex="0"
+        role="img"
+        :data-tooltip-title="explainTitle"
+        :title="explainBody"
+        :aria-label="explainTitle"
+      >
+        <ExtIcon name="info" />
+      </span>
     </h3>
     <ul v-if="pills.length" class="ext-answer__pills">
       <li
@@ -44,6 +55,9 @@ defineProps<{
   uniqueNote?: string;
   /** A faixa do topo já diz o que fazer: aqui fica só o motivo. */
   quiet?: boolean;
+  /** Título e corpo da dica de cálculo no ícone de informação. */
+  explainTitle?: string;
+  explainBody?: string;
 }>();
 
 const ICON: Record<AnswerTone, IconName> = {
@@ -83,9 +97,9 @@ const ICON: Record<AnswerTone, IconName> = {
 [data-quiet="true"] .ext-answer__head {
   align-items: center;
   padding: 0.45rem 0.65rem;
-  border-inline-start: 3px solid var(--tone);
+  border: 1px solid color-mix(in srgb, var(--tone) 50%, transparent);
   border-radius: var(--ext-radius);
-  background: color-mix(in srgb, var(--tone) 12%, transparent);
+  background: color-mix(in srgb, var(--tone) 8%, var(--ext-well));
   color: var(--ext-gold);
   font: 600 0.9375rem/1.3 var(--ext-font-body);
 }
@@ -95,6 +109,20 @@ const ICON: Record<AnswerTone, IconName> = {
 }
 [data-quiet="true"] .ext-answer__head > i {
   margin-top: 0;
+}
+.ext-answer__info {
+  margin-inline-start: auto;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem;
+  color: var(--ext-muted);
+  font-size: 0.875rem;
+  cursor: help;
+}
+.ext-answer__info:hover,
+.ext-answer__info:focus-visible {
+  color: var(--ext-gold);
 }
 .ext-answer__pills {
   display: grid;

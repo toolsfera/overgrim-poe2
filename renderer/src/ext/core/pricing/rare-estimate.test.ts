@@ -122,6 +122,19 @@ describe("estimateRare por tipo de peça", () => {
     expect(r.combos).toContain("sceptre-minion-gem");
     expect(r.combos).toContain("sceptre-minion-pair");
     expect(r.verdict).toBe("promising");
+    // 2×1.6 (gem T2) + 2×1.4 (minion T2) + 0.5×1.4 (minion T4) + combos (2 + 1.5) = 10.2
+    expect(r.score).toBe(10.2);
+    expect(r.modScore).toBe(6.7);
+    expect(r.comboScore).toBe(3.5);
+    expect(r.craftScore).toBe(0);
+    expect(r.zeroPointMods).toBe(0);
+    expect(r.reasons[0]).toMatchObject({
+      tier: 2,
+      tierPoints: 2,
+      tag: "gem",
+      tagWeight: 1.6,
+      points: 3.2,
+    });
   });
 
   it("vida com duas resistências soma o bônus de combinação", () => {

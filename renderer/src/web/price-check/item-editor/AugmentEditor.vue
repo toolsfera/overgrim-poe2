@@ -38,8 +38,7 @@
         />
       </div>
     </div>
-    <hr class="my-2 border-gray-700" />
-    <div>
+    <div class="mt-3">
       <!-- augment adding section -->
       <ui-tabs
         v-if="displayGroups"
@@ -116,8 +115,7 @@
         </template>
       </ui-tabs>
     </div>
-    <hr class="my-2 border-gray-700" />
-    <div class="flex flex-row justify-between">
+    <div class="mt-3 flex flex-row justify-between">
       <div class="flex flex-row gap-1">
         <div>{{ t(":save_type") }}</div>
         <select v-model="saveType" class="w-28 rounded bg-gray-700 p-1">

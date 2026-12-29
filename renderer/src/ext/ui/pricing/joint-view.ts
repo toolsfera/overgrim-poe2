@@ -29,6 +29,8 @@ export interface JointView {
         worn?: boolean;
         /** Qual peça sai, quando ela cabe em mais de um lugar. */
         replaces?: string;
+        /** Explicação detalhada do cálculo para o ícone de informação. */
+        explain?: { title: string; body: string };
       }
     | undefined
   >;

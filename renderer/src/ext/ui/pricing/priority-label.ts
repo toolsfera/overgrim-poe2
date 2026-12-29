@@ -36,6 +36,7 @@ export function plainPriority(label: string): string {
     return `Flat ${flatEn[1].trim()}`;
   }
   const text = trimmed
+    .replace(/\s+(?:de\s+)?#\s+(?:a|to)\s+#(?:\s+(?:de|to))?\s+/gi, " ")
     .replace(
       /^\+?(?:#|\(?[\d.,]+(?:-[\d.,]+)?\)?)%?\s+(?:(?:de|do|da|à|ao|a|to)\s+)?/i,
       "",

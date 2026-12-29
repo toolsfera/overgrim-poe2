@@ -149,8 +149,11 @@ function openBaseMods() {
   font-size: 0.8125rem;
 }
 .ext-tiers__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ext-space-3);
   list-style: none;
-  margin: var(--ext-space-1) 0 0;
+  margin: var(--ext-space-2) 0 0;
   padding: 0;
 }
 /* Por mod: tier | texto, e embaixo do texto o teto do nível e o roll. */
@@ -159,11 +162,7 @@ function openBaseMods() {
   grid-template-columns: 6.5rem 1fr;
   column-gap: var(--ext-space-2);
   row-gap: 2px;
-  padding: var(--ext-space-2) 0;
-  border-bottom: 1px solid var(--ext-line);
-}
-.ext-tiers__row:last-child {
-  border-bottom: none;
+  padding: 0;
 }
 .ext-tiers__grade {
   grid-row: span 2;

@@ -342,6 +342,9 @@ function forget() {
   gap: var(--ext-space-2);
 }
 .ext-sockets__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ext-space-1);
   max-height: 20rem;
   margin: 0;
   padding: 0;
@@ -353,8 +356,8 @@ function forget() {
   align-items: flex-start;
   gap: var(--ext-space-2);
   width: 100%;
-  padding: var(--ext-space-2) var(--ext-space-1);
-  border-bottom: var(--ext-hairline);
+  padding: var(--ext-space-2) var(--ext-space-2);
+  border-radius: var(--ext-radius);
   text-align: left;
 }
 .ext-sockets__option:hover {
@@ -391,8 +394,7 @@ function forget() {
   white-space: nowrap;
 }
 .ext-sockets__foot {
-  padding-top: var(--ext-space-2);
-  border-top: var(--ext-hairline);
+  margin-top: var(--ext-space-3);
   color: var(--ext-muted);
   font-size: var(--ext-text-sm);
 }

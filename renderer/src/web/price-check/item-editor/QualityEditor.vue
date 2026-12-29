@@ -28,8 +28,7 @@
         />
       </div>
     </div>
-    <hr class="my-2 border-gray-700" />
-    <div>
+    <div class="mt-3">
       <div class="max-h-96 overflow-y-auto">
         <item-editor-item
           v-for="item in result"

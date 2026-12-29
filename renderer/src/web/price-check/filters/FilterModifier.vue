@@ -1,5 +1,5 @@
 <template>
-  <div :class="$style['filter']">
+  <div :class="$style['filter']" :data-active="!isDisabled || undefined">
     <div v-if="showSourceInfo" :class="$style['mods']">
       <div class="py-1 pl-5" v-for="(source, idx) of filter.sources" :key="idx">
         <source-info :source="source" :filter="filter" />
@@ -23,6 +23,7 @@
             />
             <div
               class="search-text relative mr-1 flex min-w-0 flex-1"
+              :class="$style['rowText']"
               style="line-height: 1rem"
             >
               <span class="truncate"
@@ -448,38 +449,92 @@ export default defineComponent({
 
 <style lang="postcss" module>
 .filter {
-  @apply py-2;
-  @apply border-b border-gray-700;
+  padding: 0.25rem var(--ext-space-2);
+  border: 1px solid transparent;
+  border-radius: var(--ext-radius);
   display: flex;
   position: relative;
+  transition:
+    background-color 120ms,
+    border-color 120ms;
+
+  &:hover {
+    background: color-mix(in srgb, var(--ext-ink) 4%, transparent);
+  }
+}
+
+.filter[data-active="true"] {
+  border-color: color-mix(in srgb, var(--ext-gold) 36%, transparent);
+  background: color-mix(in srgb, var(--ext-gold) 8%, var(--ext-well));
+}
+
+.filter[data-active="true"]:hover {
+  border-color: color-mix(in srgb, var(--ext-gold) 52%, transparent);
+  background: color-mix(in srgb, var(--ext-gold) 11%, var(--ext-well));
+}
+
+.rowText {
+  transition: opacity 120ms;
+}
+
+.filter:not([data-active="true"]) .rowText {
+  opacity: 0.58;
+}
+
+.filter:not([data-active="true"]):hover .rowText {
+  opacity: 0.96;
 }
 
 .rollInput {
-  @apply bg-gray-900;
-  @apply text-gray-300;
-  @apply text-center;
-  @apply w-12;
-  @apply px-1;
-  @apply border border-transparent;
+  background: var(--ext-field);
+  color: var(--ext-ink);
+  text-align: center;
+  width: 3rem;
+  padding-inline: 0.25rem;
+  border: 1px solid var(--ext-field-line);
+  font-variant-numeric: tabular-nums;
+  transition:
+    opacity 120ms,
+    border-color 120ms,
+    background-color 120ms,
+    color 120ms;
 
   &:first-child {
-    @apply rounded-l;
+    border-start-start-radius: var(--ext-radius);
+    border-end-start-radius: var(--ext-radius);
   }
   &:last-child {
-    @apply rounded-r;
+    border-start-end-radius: var(--ext-radius);
+    border-end-end-radius: var(--ext-radius);
   }
 
   &::placeholder {
-    @apply text-gray-600;
+    color: var(--ext-muted);
     font-size: 0.8125rem;
   }
 
-  /* &:not(:placeholder-shown) { @apply border-gray-600; } */
-
   &:focus {
-    @apply border-gray-500;
+    opacity: 1;
+    background: var(--ext-panel-raised);
+    border-color: var(--ext-gold);
+    color: var(--ext-ink);
+    outline: none;
     cursor: none;
   }
+}
+
+.filter:not([data-active="true"]) .rollInput {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--ext-line) 60%, transparent);
+  color: var(--ext-muted);
+  opacity: 0.55;
+}
+
+.filter:not([data-active="true"]):hover .rollInput {
+  opacity: 1;
+  background: var(--ext-panel-raised);
+  border-color: var(--ext-field-line);
+  color: var(--ext-ink);
 }
 
 .qualityLabel {

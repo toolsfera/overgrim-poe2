@@ -32,11 +32,12 @@
           :item="item.value"
           @close="closePriceCheck"
         />
-        <div class="ext-pc-body">
+        <div class="ext-pc-body" :class="{ 'ext-pc-body--framed': framedSell }">
           <!-- [ext] mais larga que no EE2 (28.75rem): a coluna do vendedor cabe nos anúncios -->
           <div
             id="price-window"
             class="layout-column min-w-0 shrink-0 text-gray-200"
+            :class="{ 'ext-pc-sell--framed': framedSell }"
             :style="{
               width: `min(${halfRem ?? windowRem}rem, calc(100vw - var(--game-panel, 0px) - 20px))`,
               // [ext] o compacto só ocupa a altura que precisa
@@ -45,126 +46,177 @@
                 : {}),
             }"
           >
-            <!-- [ext] a mesma faixa das partes ao lado, na mesma altura -->
-            <column-title
-              v-if="halfRem && !compact && item?.isOk()"
-              id="sell"
-            />
-            <!-- [ext] no compacto, a faixa do item faz as vezes do título -->
-            <AppTitleBar
-              v-if="!compact"
-              :hide-close="showDecision"
-              @close="closePriceCheck"
-              @click="openLeagueSelection"
-              :title="title"
+            <div
+              class="ext-pc-sell-inner"
+              :class="{ 'ext-pc-sell-card': framedSell }"
             >
-              <div class="flex items-center">
-                <!-- [ext] sem a faixa do item, o botão do compacto fica aqui -->
-                <compact-toggle
-                  v-if="canCompact && !showDecision"
-                  style="height: 1.5rem"
-                />
-                <ui-popover
-                  v-if="stableOrbCost && xchgRateCurrency?.id"
-                  trigger="click"
-                  boundary="#price-window"
-                >
-                  <template #target>
-                    <button>
-                      <i class="fas fa-exchange-alt" /> {{ stableOrbCost }}
-                    </button>
-                  </template>
-                  <template #content>
-                    <item-quick-price
-                      class="text-base"
-                      :price="{
-                        min: stableOrbCost,
-                        max: stableOrbCost,
-                        currency: xchgRateCurrency.id,
-                      }"
-                      item-img="/images/divine.png"
-                    />
-                    <div v-for="i in 9" :key="i">
-                      <div class="pl-1">
-                        {{ i / 10 }} div ⇒
-                        {{ Math.round((stableOrbCost * i) / 10) }}
-                        {{ xchgRateCurrency.abbrev }}
+              <!-- [ext] a mesma faixa das partes ao lado, na mesma altura -->
+              <column-title v-if="framedSell" id="sell">
+                <div class="ext-pc-sell__utility">
+                  <ui-popover
+                    v-if="stableOrbCost && xchgRateCurrency?.id"
+                    trigger="click"
+                    boundary="#price-window"
+                  >
+                    <template #target>
+                      <button type="button" class="ext-pc-sell__meta">
+                        <i class="fas fa-exchange-alt" /> {{ stableOrbCost }}
+                      </button>
+                    </template>
+                    <template #content>
+                      <item-quick-price
+                        class="text-base"
+                        :price="{
+                          min: stableOrbCost,
+                          max: stableOrbCost,
+                          currency: xchgRateCurrency.id,
+                        }"
+                        item-img="/images/divine.png"
+                      />
+                      <div v-for="i in 9" :key="i">
+                        <div class="pl-1">
+                          {{ i / 10 }} div ⇒
+                          {{ Math.round((stableOrbCost * i) / 10) }}
+                          {{ xchgRateCurrency.abbrev }}
+                        </div>
                       </div>
-                    </div>
-                  </template>
-                </ui-popover>
-                <i
-                  v-else-if="xchgRateLoading()"
-                  class="fas fa-dna fa-spin px-2"
+                    </template>
+                  </ui-popover>
+                  <i
+                    v-else-if="xchgRateLoading()"
+                    class="fas fa-dna fa-spin px-1 text-gray-500"
+                  />
+                  <button
+                    type="button"
+                    class="ext-pc-sell__meta truncate"
+                    @click="openLeagueSelection"
+                  >
+                    {{ title }}
+                  </button>
+                </div>
+              </column-title>
+              <!-- [ext] no compacto, a faixa do item faz as vezes do título -->
+              <AppTitleBar
+                v-if="!compact && !framedSell"
+                :hide-close="showDecision"
+                @close="closePriceCheck"
+                @click="openLeagueSelection"
+                :title="title"
+              >
+                <div class="flex items-center">
+                  <!-- [ext] sem a faixa do item, o botão do compacto fica aqui -->
+                  <compact-toggle
+                    v-if="canCompact && !showDecision"
+                    style="height: 1.5rem"
+                  />
+                  <ui-popover
+                    v-if="stableOrbCost && xchgRateCurrency?.id"
+                    trigger="click"
+                    boundary="#price-window"
+                  >
+                    <template #target>
+                      <button>
+                        <i class="fas fa-exchange-alt" /> {{ stableOrbCost }}
+                      </button>
+                    </template>
+                    <template #content>
+                      <item-quick-price
+                        class="text-base"
+                        :price="{
+                          min: stableOrbCost,
+                          max: stableOrbCost,
+                          currency: xchgRateCurrency.id,
+                        }"
+                        item-img="/images/divine.png"
+                      />
+                      <div v-for="i in 9" :key="i">
+                        <div class="pl-1">
+                          {{ i / 10 }} div ⇒
+                          {{ Math.round((stableOrbCost * i) / 10) }}
+                          {{ xchgRateCurrency.abbrev }}
+                        </div>
+                      </div>
+                    </template>
+                  </ui-popover>
+                  <i
+                    v-else-if="xchgRateLoading()"
+                    class="fas fa-dna fa-spin px-2"
+                  />
+                  <div v-else class="w-8" />
+                </div>
+              </AppTitleBar>
+              <div
+                class="layout-column min-h-0 grow"
+                :class="{ 'bg-gray-800': !framedSell }"
+              >
+                <background-info />
+                <check-position-circle
+                  v-if="showCheckPos"
+                  :position="checkPosition"
+                  style="z-index: -1"
                 />
-                <div v-else class="w-8" />
-              </div>
-            </AppTitleBar>
-            <div class="layout-column min-h-0 grow bg-gray-800">
-              <background-info />
-              <check-position-circle
-                v-if="showCheckPos"
-                :position="checkPosition"
-                style="z-index: -1"
-              />
-              <template v-if="item?.isErr()">
-                <!-- [ext] item em outro idioma: um clique resolve -->
-                <wrong-language
-                  v-if="item.error.gameLanguage"
-                  :language="item.error.gameLanguage"
-                />
-                <ui-error-box v-else class="m-4">
-                  <template #name>{{ t(item.error.name) }}</template>
-                  <template #actions
-                    ><reload-trade-data
-                      :item-text="item.error.rawText"
-                      :pos="checkPosition"
-                  /></template>
-                  <p>
-                    {{
-                      item.error.format
-                        ? t(item.error.message, item.error.format)
-                        : t(item.error.message)
-                    }}
-                  </p>
-                </ui-error-box>
-                <pre class="m-4 overflow-x-hidden rounded bg-gray-900 p-2">{{
-                  item.error.rawText
-                }}</pre>
-              </template>
-              <template v-else-if="item?.isOk()">
-                <unidentified-resolver
-                  :item="item.value"
-                  @identify="handleIdentification($event)"
-                />
-                <!-- [ext] só a decisão, os mods que importam e o preço -->
-                <item-compact
-                  v-if="compact"
-                  :item="item.value"
-                  @close="closePriceCheck"
-                />
-                <!-- [ext] sem espaço ao lado, o resto do item vira uma aba -->
-                <item-view-tabs v-if="tabbed" v-model="itemTab" />
-                <checked-item
-                  v-if="isLeagueSelected"
-                  v-show="!tabbed || itemTab === 'price'"
-                  :item="item.value"
-                  :advanced-check="advancedCheck"
-                  :compact="compact"
-                />
-                <item-side
-                  v-if="tabbed"
-                  v-show="itemTab === 'side'"
-                  class="min-h-0 flex-1"
-                  :item="item.value"
-                />
-              </template>
-              <div v-if="isBrowserShown" class="truncate bg-gray-900 px-6 py-2">
-                <i18n-t keypath="app.toggle_browser_hint" tag="div">
-                  <span class="rounded bg-gray-400 px-1 text-gray-900">{{
-                    overlayKey
-                  }}</span>
-                </i18n-t>
+                <template v-if="item?.isErr()">
+                  <!-- [ext] item em outro idioma: um clique resolve -->
+                  <wrong-language
+                    v-if="item.error.gameLanguage"
+                    :language="item.error.gameLanguage"
+                  />
+                  <ui-error-box v-else class="m-4">
+                    <template #name>{{ t(item.error.name) }}</template>
+                    <template #actions
+                      ><reload-trade-data
+                        :item-text="item.error.rawText"
+                        :pos="checkPosition"
+                    /></template>
+                    <p>
+                      {{
+                        item.error.format
+                          ? t(item.error.message, item.error.format)
+                          : t(item.error.message)
+                      }}
+                    </p>
+                  </ui-error-box>
+                  <pre class="m-4 overflow-x-hidden rounded bg-gray-900 p-2">{{
+                    item.error.rawText
+                  }}</pre>
+                </template>
+                <template v-else-if="item?.isOk()">
+                  <unidentified-resolver
+                    :item="item.value"
+                    @identify="handleIdentification($event)"
+                  />
+                  <!-- [ext] só a decisão, os mods que importam e o preço -->
+                  <item-compact
+                    v-if="compact"
+                    :item="item.value"
+                    @close="closePriceCheck"
+                  />
+                  <!-- [ext] sem espaço ao lado, o resto do item vira uma aba -->
+                  <item-view-tabs v-if="tabbed" v-model="itemTab" />
+                  <checked-item
+                    v-if="isLeagueSelected"
+                    v-show="!tabbed || itemTab === 'price'"
+                    :item="item.value"
+                    :advanced-check="advancedCheck"
+                    :compact="compact"
+                  />
+                  <item-side
+                    v-if="tabbed"
+                    v-show="itemTab === 'side'"
+                    class="min-h-0 flex-1"
+                    :item="item.value"
+                  />
+                </template>
+                <div
+                  v-if="isBrowserShown"
+                  class="truncate bg-gray-900 px-6 py-2"
+                >
+                  <i18n-t keypath="app.toggle_browser_hint" tag="div">
+                    <span class="rounded bg-gray-400 px-1 text-gray-900">{{
+                      overlayKey
+                    }}</span>
+                  </i18n-t>
+                </div>
               </div>
             </div>
           </div>
@@ -496,6 +548,14 @@ export default defineComponent({
     const isBrowserShown = computed(() =>
       props.config.wmFlags.includes("has-browser"),
     );
+    const framedSell = computed(() =>
+      Boolean(
+        itemViews.halfRem.value &&
+        !compact.value &&
+        item.value?.isOk() &&
+        !isBrowserShown.value,
+      ),
+    );
     const overlayKey = computed(() => AppConfig().overlayKey);
     const showCheckPos = computed(
       () => wm.active.value && props.config.showCursor,
@@ -584,6 +644,7 @@ export default defineComponent({
       compact, // [ext]
       canCompact, // [ext]
       halfRem: itemViews.halfRem, // [ext]
+      framedSell, // [ext]
       showDecision, // [ext]
       DECISION_HEIGHT, // [ext]
       tabbed: itemViews.tabbed, // [ext]
@@ -634,5 +695,49 @@ export default defineComponent({
   flex: 1;
   min-height: 0;
   min-width: 0;
+}
+.ext-pc-body--framed {
+  background: var(--ext-bg);
+}
+.ext-pc-sell--framed {
+  padding: var(--ext-space-2) calc(var(--ext-space-3) - var(--ext-space-2))
+    var(--ext-space-2) var(--ext-space-2);
+  background: var(--ext-bg);
+}
+.ext-pc-sell-inner {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.ext-pc-sell-card {
+  border: 1px solid var(--ext-line);
+  border-radius: var(--ext-radius);
+  background: var(--ext-panel-surface);
+  box-shadow: var(--ext-shadow);
+  overflow: hidden;
+}
+.ext-pc-sell__utility {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ext-space-2);
+  min-width: 0;
+}
+.ext-pc-sell__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: var(--ext-control-sm);
+  padding: 0 var(--ext-control-sm-pad);
+  border: 1px solid transparent;
+  border-radius: var(--ext-radius);
+  background: transparent;
+  color: var(--ext-muted);
+  font-size: var(--ext-text-xs);
+  cursor: pointer;
+}
+.ext-pc-sell__meta:hover {
+  background: var(--ext-hover);
+  color: var(--ext-gold);
 }
 </style>

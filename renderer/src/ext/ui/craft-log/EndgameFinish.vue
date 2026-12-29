@@ -89,8 +89,9 @@ const stepIcon = (kind: EndgameFinishKind) => ICONS[kind];
 }
 .ext-finish__item[data-risky] {
   padding: 6px 8px;
+  border: 1px solid color-mix(in srgb, var(--ext-verdict-skip) 50%, transparent);
   border-radius: var(--ext-radius);
-  background: color-mix(in srgb, var(--ext-verdict-skip) 11%, transparent);
+  background: color-mix(in srgb, var(--ext-verdict-skip) 9%, var(--ext-well));
 }
 .ext-finish__item[data-risky] .ext-finish__ico,
 .ext-finish__item[data-risky] strong {

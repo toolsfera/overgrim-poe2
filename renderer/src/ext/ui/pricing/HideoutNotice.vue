@@ -2,8 +2,13 @@
   <div
     v-if="travelEnabled && (needsLogin || travelError)"
     class="ext-theme ext-hideout-notice"
-    role="status"
+    :data-tone="isError ? 'bad' : 'info'"
+    :role="isError ? 'alert' : 'status'"
   >
+    <ExtIcon
+      :name="isError ? 'warning' : 'info'"
+      class="ext-hideout-notice__icon"
+    />
     <span>{{ message }}</span>
     <ExtButton
       v-if="needsLogin || travelError?.kind === 'login'"
@@ -22,7 +27,7 @@ export default { name: "ExtHideoutNotice" };
 import { computed } from "vue";
 import { useExtI18n } from "../i18n";
 import { login, loginOpen, travelEnabled, travelError } from "./hideout-travel";
-import { ExtButton } from "../components";
+import { ExtButton, ExtIcon } from "../components";
 
 /** Acima dos anúncios: pede o login que a viagem exige ou diz por que ela falhou. */
 const props = defineProps<{
@@ -30,6 +35,13 @@ const props = defineProps<{
   needsLogin: boolean;
 }>();
 const { t } = useExtI18n();
+const isError = computed(() =>
+  Boolean(
+    travelError.value &&
+    !props.needsLogin &&
+    travelError.value.kind !== "login",
+  ),
+);
 const message = computed(() => {
   const error = travelError.value;
   if (!error || props.needsLogin) return t("next_upgrade.travel_login");
@@ -41,18 +53,27 @@ const message = computed(() => {
 
 <style scoped>
 .ext-hideout-notice {
+  --tone: var(--ext-verdict-info);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--ext-space-3);
+  gap: var(--ext-space-2) var(--ext-space-3);
   flex-wrap: wrap;
   margin-bottom: var(--ext-space-2);
   padding: var(--ext-pad-row);
-  border: 1px solid var(--ext-bronze);
+  border: 1px solid color-mix(in srgb, var(--tone) 50%, transparent);
   border-radius: var(--ext-radius);
-  background: var(--ext-panel-raised);
+  background: color-mix(in srgb, var(--tone) 8%, var(--ext-well));
   font-size: 0.875rem;
   line-height: 1.4;
+}
+.ext-hideout-notice[data-tone="bad"] {
+  --tone: var(--ext-verdict-skip);
+}
+.ext-hideout-notice__icon {
+  flex: none;
+  color: var(--tone);
+  font-size: 1rem;
 }
 .ext-hideout-notice span {
   flex: 1 1 17rem;

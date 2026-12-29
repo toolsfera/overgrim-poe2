@@ -2315,6 +2315,10 @@ export const en = {
         title: "Stop spending",
         why: "Orbs cannot improve it further, and it does not beat your item.",
       },
+      "worn-full": {
+        title: "Equipped piece (full affixes)",
+        why: "This is already your equipped piece. Changing mods now takes Annul or Chaos (risky) — or finish it with the endgame steps below.",
+      },
       "other_piece": "The guide uses {type} here. Spend little on this piece.",
       "odds": ". Of {total} possible mod types, {useful} help the build.",
     },

@@ -483,6 +483,7 @@ function rowOf(result: PricingResult): ResultRow {
 .ext-next-upgrade__list {
   display: flex;
   flex-direction: column;
+  gap: var(--ext-space-2);
   max-height: min(24rem, 40vh);
   margin: 0;
   padding: 0 var(--ext-space-2) 0 0;
@@ -502,11 +503,9 @@ function rowOf(result: PricingResult): ResultRow {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: var(--ext-space-2) 0;
-  border-bottom: 1px solid var(--ext-line);
-}
-.ext-next-upgrade__list > li:last-child {
-  border-bottom: 0;
+  padding: var(--ext-pad-row);
+  border-radius: var(--ext-radius);
+  background: var(--ext-well);
 }
 .ext-next-upgrade__head {
   display: flex;

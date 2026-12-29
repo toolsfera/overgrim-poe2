@@ -7,9 +7,71 @@ export const PRICING_MESSAGES = {
     catalysts_button: "Catalisadores",
     runes_hint: "Simular runas, Soul Cores ou catalisadores nesta peça",
     workshop_runes_title: "Runas e encaixes",
+    modifiers: {
+      title: "Modificadores",
+      subtitle: "Implícitos, prefixos e sufixos",
+    },
+    search: {
+      title: "Filtros da busca",
+      scope_only: "Só escopo do item",
+      mods_one: "1 mod",
+      mods_many: "{n} mods",
+      extras_one: "1 filtro",
+      extras_many: "{n} filtros",
+      toggle_scope_hint:
+        "Ativo na busca · clique para alternar entre categoria e base exata",
+      toggle_corrupt_hint:
+        "Ativo na busca · clique para alternar corrompido / não corrompido",
+      active_hint: "Ativo na busca · clique para desativar",
+      inactive_hint: "Fora da busca · clique para ativar",
+    },
+    compare: {
+      worn_prefix: "Sua peça equipada · {slot}: {name}",
+      worn_slot_only: "Sua peça equipada · {slot}",
+      guide_base_match: "Base do guia: {base} (mesma base)",
+      guide_base_other: "Base recomendada pelo guia: {base}",
+    },
     rare_estimate_explain:
       "Nota rápida dos tiers e tags da peça, sem consultar o mercado. Clique em Buscar para ver anúncios reais.",
+    rare_calc: {
+      title: "Como a estimativa foi calculada",
+      intro:
+        "Nota offline (sem consultar o mercado). Cada mod T1–T4 multiplica pontos do tier ({tiers}) pelo peso da melhor tag para esta peça.",
+      mod_line: "• {label}: T{tier} ({tp}) × {tag} ({tw}) = {pts} pts",
+      default_tag: "padrão",
+      zero_one: "• +1 mod em T5+ ou sem tier (0 pts)",
+      zero_many: "• +{n} mods em T5+ ou sem tier (0 pts)",
+      combos: "Combos (até T{maxTier}): {list}",
+      open_affixes: "Afixos livres: +{pts} pts ({open} livres)",
+      open_full: "Afixos livres: 0 ({max}/{max} ocupados)",
+      open_locked: "Afixos livres: 0 (item travado)",
+      total:
+        "Total: {score} pts → {verdict} (Pouco valor < {check} · Vale consultar {check}–{promisingMax} · Promissor ≥ {promising}).",
+    },
+    tag_names: {
+      "life": "vida",
+      "energy shield": "escudo de energia",
+      "defences": "defesas",
+      "resistance": "resistência",
+      "elemental": "elemental",
+      "chaos": "caos",
+      "speed": "velocidade",
+      "critical": "crítico",
+      "damage": "dano",
+      "physical": "físico",
+      "caster": "conjurador",
+      "minion": "lacaio",
+      "gem": "gemas",
+      "attribute": "atributo",
+      "mana": "mana",
+    } as Record<string, string>,
     combo: {
+      "life-res": "vida + duas resistências",
+      "es-res": "escudo de energia + duas resistências",
+      "boots-speed-life-res": "botas com velocidade, vida e resistência",
+      "martial-phys-speed": "arma física + velocidade",
+      "caster-gem-damage": "nível de gemas + conjurador",
+      "double-crit": "duplo crítico",
       "sceptre-minion-gem": "nível de gemas + lacaios",
       "sceptre-minion-pair": "dois mods de lacaios",
     } as Record<string, string>,
@@ -44,9 +106,71 @@ export const PRICING_MESSAGES = {
     catalysts_button: "Catalysts",
     runes_hint: "Simulate runes, Soul Cores, or catalysts on this item",
     workshop_runes_title: "Runes & sockets",
+    modifiers: {
+      title: "Modifiers",
+      subtitle: "Implicits, prefixes, and suffixes",
+    },
+    search: {
+      title: "Search filters",
+      scope_only: "Item scope only",
+      mods_one: "1 mod",
+      mods_many: "{n} mods",
+      extras_one: "1 filter",
+      extras_many: "{n} filters",
+      toggle_scope_hint:
+        "Active in search · click to switch between category and exact base",
+      toggle_corrupt_hint:
+        "Active in search · click to toggle corrupted / uncorrupted",
+      active_hint: "Active in search · click to turn off",
+      inactive_hint: "Not in search · click to enable",
+    },
+    compare: {
+      worn_prefix: "Your equipped piece · {slot}: {name}",
+      worn_slot_only: "Your equipped piece · {slot}",
+      guide_base_match: "Guide base: {base} (matching base)",
+      guide_base_other: "Guide recommended base: {base}",
+    },
     rare_estimate_explain:
       "Quick offline score from mod tiers and tags — not a market lookup. Click Search to see real listings.",
+    rare_calc: {
+      title: "How this estimate was calculated",
+      intro:
+        "Offline score (no market lookup). Each T1–T4 mod multiplies tier points ({tiers}) by the best tag weight for this slot.",
+      mod_line: "• {label}: T{tier} ({tp}) × {tag} ({tw}) = {pts} pts",
+      default_tag: "default",
+      zero_one: "• +1 mod at T5+ or untiered (0 pts)",
+      zero_many: "• +{n} mods at T5+ or untiered (0 pts)",
+      combos: "Combos (up to T{maxTier}): {list}",
+      open_affixes: "Open affixes: +{pts} pts ({open} open)",
+      open_full: "Open affixes: 0 ({max}/{max} filled)",
+      open_locked: "Open affixes: 0 (item locked)",
+      total:
+        "Total: {score} pts → {verdict} (Low < {check} · Worth checking {check}–{promisingMax} · Promising ≥ {promising}).",
+    },
+    tag_names: {
+      "life": "life",
+      "energy shield": "energy shield",
+      "defences": "defences",
+      "resistance": "resistance",
+      "elemental": "elemental",
+      "chaos": "chaos",
+      "speed": "speed",
+      "critical": "critical",
+      "damage": "damage",
+      "physical": "physical",
+      "caster": "caster",
+      "minion": "minion",
+      "gem": "gem",
+      "attribute": "attribute",
+      "mana": "mana",
+    } as Record<string, string>,
     combo: {
+      "life-res": "life + two resistances",
+      "es-res": "energy shield + two resistances",
+      "boots-speed-life-res": "boots with speed, life & resistance",
+      "martial-phys-speed": "physical weapon + speed",
+      "caster-gem-damage": "gem levels + caster",
+      "double-crit": "double critical",
       "sceptre-minion-gem": "gem levels + minion",
       "sceptre-minion-pair": "two minion mods",
     } as Record<string, string>,
@@ -152,4 +276,106 @@ export function formatTierTooltipBody(
   }
 
   return paragraphs.join("\n\n");
+}
+
+function fmtNum(value: number, locale: string): string {
+  return value.toLocaleString(locale === "pt" ? "pt-BR" : "en-US", {
+    maximumFractionDigits: 1,
+  });
+}
+
+export function formatRareEstimateTooltip(
+  estimate: {
+    score: number;
+    reasons: Array<{
+      label: string;
+      points: number;
+      tier?: number;
+      tierPoints: number;
+      tag?: string;
+      tagWeight: number;
+    }>;
+    comboDetails: Array<{ id: string; bonus: number }>;
+    craftScore: number;
+    zeroPointMods: number;
+    openPrefixes: number;
+    openSuffixes: number;
+  },
+  weights: {
+    tierPoints: Record<string, number>;
+    maxAffixesPerType: number;
+    comboMaxTier: number;
+    verdict: { checkAt: number; promisingAt: number };
+  },
+  input: { canCraft: boolean },
+  locale: string,
+  comboLabel: (id: string) => string,
+  verdictLabel: string,
+): { title: string; body: string } {
+  const lang = locale === "pt" ? PRICING_MESSAGES.pt : PRICING_MESSAGES.en;
+  const rc = lang.rare_calc;
+  const n = (v: number) => fmtNum(v, locale);
+
+  const tiersList = Object.entries(weights.tierPoints)
+    .sort(([a], [b]) => Number(a) - Number(b))
+    .map(([tier, pts]) => `T${tier}=${n(pts)}`)
+    .join(", ");
+
+  const paragraphs: string[] = [rc.intro.replace("{tiers}", tiersList)];
+
+  const modLines = estimate.reasons.map((r) => {
+    const tagText = r.tag ? (lang.tag_names[r.tag] ?? r.tag) : rc.default_tag;
+    return rc.mod_line
+      .replace("{label}", r.label)
+      .replace("{tier}", String(r.tier ?? "?"))
+      .replace("{tp}", n(r.tierPoints))
+      .replace("{tag}", tagText)
+      .replace("{tw}", n(r.tagWeight))
+      .replace("{pts}", n(r.points));
+  });
+  if (estimate.zeroPointMods === 1) {
+    modLines.push(rc.zero_one);
+  } else if (estimate.zeroPointMods > 1) {
+    modLines.push(rc.zero_many.replace("{n}", String(estimate.zeroPointMods)));
+  }
+  if (modLines.length) paragraphs.push(modLines.join("\n"));
+
+  const bonusLines: string[] = [];
+  if (estimate.comboDetails.length) {
+    const list = estimate.comboDetails
+      .map((c) => `${comboLabel(c.id)} (+${n(c.bonus)})`)
+      .join(", ");
+    bonusLines.push(
+      rc.combos
+        .replace("{maxTier}", String(weights.comboMaxTier))
+        .replace("{list}", list),
+    );
+  }
+  const openCount = estimate.openPrefixes + estimate.openSuffixes;
+  const maxTotal = weights.maxAffixesPerType * 2;
+  if (!input.canCraft) {
+    bonusLines.push(rc.open_locked);
+  } else if (openCount > 0) {
+    bonusLines.push(
+      rc.open_affixes
+        .replace("{pts}", n(estimate.craftScore))
+        .replace("{open}", String(openCount)),
+    );
+  } else {
+    bonusLines.push(rc.open_full.replaceAll("{max}", String(maxTotal)));
+  }
+  if (bonusLines.length) paragraphs.push(bonusLines.join("\n"));
+
+  const promisingMax =
+    Math.round((weights.verdict.promisingAt - 0.1) * 10) / 10;
+  paragraphs.push(
+    rc.total
+      .replace("{score}", n(estimate.score))
+      .replace("{verdict}", verdictLabel)
+      .replaceAll("{check}", n(weights.verdict.checkAt))
+      .replace("{promisingMax}", n(promisingMax))
+      .replace("{promising}", n(weights.verdict.promisingAt)),
+  );
+
+  return { title: rc.title, body: paragraphs.join("\n\n") };
 }

@@ -1,10 +1,19 @@
 <template>
-  <div :class="[$style.btn, { [$style.active]: !filter.disabled }]">
-    <button @click="filter.disabled = !filter.disabled" class="pl-2">
-      {{ name }}
+  <div
+    class="ext-fchip"
+    :data-active="isActive || undefined"
+    :title="isActive ? msg.search.active_hint : msg.search.inactive_hint"
+  >
+    <button
+      type="button"
+      class="ext-fchip__label"
+      @click="filter.disabled = !filter.disabled"
+    >
+      <span class="ext-fchip__dot" aria-hidden="true" />
+      <span>{{ name }}</span>
     </button>
     <input
-      :class="$style.input"
+      class="ext-fchip__input select-all"
       step="any"
       type="number"
       v-model.number="inputMin"
@@ -17,7 +26,7 @@
     <template v-if="'max' in filter">
       <span>–</span>
       <input
-        :class="$style.input"
+        class="ext-fchip__input select-all"
         step="any"
         type="number"
         v-model.number="inputMax"
@@ -34,6 +43,7 @@
 <script lang="ts">
 import { defineComponent, PropType, computed, ref, watch } from "vue";
 import { FilterNumeric } from "./interfaces";
+import { usePricingMessages } from "@/ext/ui/pricing/pricing-messages"; // [ext]
 
 export default defineComponent({
   emits: [], // mutates filter
@@ -48,6 +58,8 @@ export default defineComponent({
     },
   },
   setup(props) {
+    const msg = usePricingMessages(); // [ext]
+    const isActive = computed(() => !props.filter.disabled); // [ext]
     const _inputMin = ref<number | "">("");
     watch(
       () => props.filter,
@@ -95,6 +107,8 @@ export default defineComponent({
     });
 
     return {
+      msg, // [ext]
+      isActive, // [ext]
       inputMin,
       inputMax,
       inputFocus(e: FocusEvent) {
@@ -124,36 +138,75 @@ export default defineComponent({
 });
 </script>
 
-<style lang="postcss" module>
-.btn {
-  @apply rounded bg-gray-900;
-  @apply border border-transparent;
-  @apply pr-1;
-  line-height: 1.25rem;
-
-  &.active {
-    @apply border-gray-500;
-  }
+<style scoped>
+.ext-fchip {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ext-control-sm);
+  border-radius: var(--ext-radius);
+  border: 1px solid color-mix(in srgb, var(--ext-line) 75%, transparent);
+  background: transparent;
+  color: var(--ext-muted);
+  font-size: var(--ext-control-sm-text);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.62;
+  transition:
+    opacity 120ms,
+    border-color 120ms,
+    background-color 120ms,
+    color 120ms;
 }
-
-.input {
-  @apply text-center;
-  @apply bg-transparent;
-  @apply text-gray-300;
-  @apply select-all;
-
-  &:hover,
-  &:focus {
-    @apply bg-gray-700;
-    @apply -my-px border-b border-t border-gray-500;
-  }
-
-  &::placeholder {
-    @apply text-gray-400;
-  }
-
-  &:focus {
-    cursor: none;
-  }
+.ext-fchip:hover {
+  opacity: 1;
+  border-color: var(--ext-bronze);
+  color: var(--ext-ink);
+}
+.ext-fchip[data-active="true"] {
+  opacity: 1;
+  border-color: color-mix(in srgb, var(--ext-gold) 75%, transparent);
+  background: var(--ext-selected);
+  color: var(--ext-ink);
+}
+.ext-fchip__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0 0.25rem 0 0.5rem;
+  cursor: pointer;
+}
+.ext-fchip__dot {
+  flex: none;
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  border: 1px solid var(--ext-muted);
+  background: transparent;
+}
+.ext-fchip[data-active="true"] .ext-fchip__dot {
+  border-color: var(--ext-gold);
+  background: var(--ext-gold);
+}
+.ext-fchip__input {
+  text-align: center;
+  background: transparent;
+  color: inherit;
+  padding-right: 0.25rem;
+  font-variant-numeric: tabular-nums;
+}
+.ext-fchip[data-active="true"] .ext-fchip__input {
+  color: var(--ext-gold);
+  font-weight: 600;
+}
+.ext-fchip__input:hover,
+.ext-fchip__input:focus {
+  background: var(--ext-hover);
+  border-radius: 2px;
+}
+.ext-fchip__input::placeholder {
+  color: var(--ext-muted);
+}
+.ext-fchip__input:focus {
+  cursor: none;
 }
 </style>

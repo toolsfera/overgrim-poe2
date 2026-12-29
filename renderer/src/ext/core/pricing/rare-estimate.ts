@@ -66,13 +66,27 @@ export interface RareEstimateInput {
 
 export type RareVerdict = "vendor" | "check" | "promising";
 
+export interface RareEstimateReason {
+  label: string;
+  points: number;
+  tier?: number;
+  tierPoints: number;
+  tag?: string;
+  tagWeight: number;
+}
+
 export interface RareEstimate {
   score: number;
   verdict: RareVerdict;
   /** Mods que somaram pontos, do mais valioso ao menos. */
-  reasons: Array<{ label: string; points: number }>;
+  reasons: RareEstimateReason[];
   /** Combinações encontradas (ids de `combos`). */
   combos: string[];
+  comboDetails: Array<{ id: string; bonus: number }>;
+  modScore: number;
+  craftScore: number;
+  comboScore: number;
+  zeroPointMods: number;
   openPrefixes: number;
   openSuffixes: number;
   /** Nível do item baixo demais para os melhores tiers nos afixos livres. */
@@ -83,13 +97,24 @@ export function estimateRare(
   input: RareEstimateInput,
   weights: RareEstimateWeights,
 ): RareEstimate {
-  const reasons = input.mods
-    .map((mod) => ({
+  const scoredMods = input.mods.map((mod) => {
+    const tierPoints =
+      mod.tier !== undefined ? (weights.tierPoints[String(mod.tier)] ?? 0) : 0;
+    const tag = bestTag(mod, weights, input.slot);
+    const points = tierPoints === 0 ? 0 : tierPoints * tag.weight;
+    return {
       label: mod.label,
-      points: modPoints(mod, weights, input.slot),
-    }))
+      points,
+      tier: mod.tier,
+      tierPoints,
+      tag: tag.tag,
+      tagWeight: tag.weight,
+    };
+  });
+  const reasons = scoredMods
     .filter((r) => r.points > 0)
     .sort((a, b) => b.points - a.points);
+  const zeroPointMods = scoredMods.length - reasons.length;
 
   const count = (g: RareModInput["generation"]) =>
     input.mods.filter((m) => m.generation === g).length;
@@ -122,10 +147,35 @@ export function estimateRare(
           : "vendor",
     reasons: reasons.map((r) => ({ ...r, points: round(r.points) })),
     combos: combos.map((c) => c.id),
+    comboDetails: combos.map((c) => ({ id: c.id, bonus: c.bonus })),
+    modScore: round(modScore),
+    craftScore: round(craftScore),
+    comboScore: round(comboScore),
+    zeroPointMods,
     openPrefixes,
     openSuffixes,
     lowItemLevel,
   };
+}
+
+/** Tag vencedora (se alguma casou com os pesos) e seu peso para a peça. */
+export function bestTag(
+  mod: RareModInput,
+  weights: RareEstimateWeights,
+  slot?: string,
+): { tag?: string; weight: number } {
+  const bySlot = (slot && weights.slotTagWeights[slot]) || {};
+  let winner: string | undefined;
+  let weight = weights.defaultTagWeight;
+  for (const tag of mod.tags) {
+    const key = tag.toLowerCase();
+    const candidate = bySlot[key] ?? weights.tagWeights[key];
+    if (candidate !== undefined && candidate > weight) {
+      weight = candidate;
+      winner = key;
+    }
+  }
+  return { tag: winner, weight };
 }
 
 /** Peso da tag mais valiosa do mod, com os pesos da peça por cima dos gerais. */
@@ -134,14 +184,7 @@ export function tagWeight(
   weights: RareEstimateWeights,
   slot?: string,
 ): number {
-  const bySlot = (slot && weights.slotTagWeights[slot]) || {};
-  return Math.max(
-    weights.defaultTagWeight,
-    ...mod.tags.map((tag) => {
-      const key = tag.toLowerCase();
-      return bySlot[key] ?? weights.tagWeights[key] ?? 0;
-    }),
-  );
+  return bestTag(mod, weights, slot).weight;
 }
 
 /** Pontos de um mod sozinho a partir dos quais ele já chama comprador. */

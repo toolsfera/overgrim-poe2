@@ -19,6 +19,8 @@ export interface CompareRow {
   priority: StatPriority;
   current: number;
   candidate: number;
+  weight: number;
+  contribution: number;
 }
 
 export type CompareVerdict = "better" | "even" | "worse";
@@ -30,6 +32,13 @@ export interface ItemComparison {
   /** Stats que sobem e que descem com a troca. */
   gains: number;
   losses: number;
+  /** Soma ponderada das contribuições relativas. */
+  score: number;
+  /** Soma dos pesos dos stats em que ao menos uma peça tem valor. */
+  maxWeight: number;
+  /** Margem de empate (`maxWeight * evenMargin`). */
+  margin: number;
+  evenMargin: number;
 }
 
 /** Sem "Stat Priority" do guia, o que toda build quer de uma peça. */
@@ -89,10 +98,12 @@ export function compareItems(
   priorities: readonly StatPriority[],
 ): ItemComparison {
   const list = priorities.length ? priorities : DEFAULT_PRIORITIES;
-  const rows = list.map((priority) => ({
+  const rows: CompareRow[] = list.map((priority, index) => ({
     priority,
     current: statTotal(current, priority),
     candidate: statTotal(candidate, priority),
+    weight: list.length - index,
+    contribution: 0,
   }));
 
   // Peso pela posição na lista: o nº 1 do guia pesa mais.
@@ -100,22 +111,31 @@ export function compareItems(
   let weights = 0;
   let gains = 0;
   let losses = 0;
-  list.forEach((priority, index) => {
-    const weight = list.length - index;
-    const row = rows.find((r) => r.priority === priority);
+  rows.forEach((row) => {
     // Nenhuma das duas tem: não diz nada, e pode nem existir nesta base (bloqueio num foco).
-    if (!row || (!row.current && !row.candidate)) return;
-    weights += weight;
+    if (!row.current && !row.candidate) return;
+    weights += row.weight;
     const top = Math.max(Math.abs(row.current), Math.abs(row.candidate));
     const relative = (row.candidate - row.current) / top;
-    score += weight * relative;
+    const contribution = row.weight * relative;
+    row.contribution = Math.round(contribution * 100) / 100;
+    score += contribution;
     if (relative > 0) gains++;
     else if (relative < 0) losses++;
   });
   const margin = weights * EVEN_MARGIN;
   const verdict: CompareVerdict =
     score > margin ? "better" : score < -margin ? "worse" : "even";
-  return { rows, verdict, gains, losses };
+  return {
+    rows,
+    verdict,
+    gains,
+    losses,
+    score: Math.round(score * 100) / 100,
+    maxWeight: weights,
+    margin: Math.round(margin * 100) / 100,
+    evenMargin: EVEN_MARGIN,
+  };
 }
 
 /** Com dois lugares (anéis), a troca é pela peça em que esta mais ganha. */

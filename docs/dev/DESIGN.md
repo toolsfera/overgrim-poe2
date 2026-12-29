@@ -62,6 +62,14 @@ O botão principal tem a altura do nível 2, com 1rem dos lados e letra de 1rem.
 - **Lista fora de tabela:** `.ext-list` (segue a opção "Linhas das tabelas").
 - **Caixa:** borda `--ext-line`, fundo `--ext-well` e um respiro pronto: `--ext-pad-box` (conteúdo),
   `--ext-pad-row` (linha ou número) ou `--ext-pad-chip`. Destaque é a borda inteira, nunca só um lado.
+- **Callouts e alertas (`ExtNote callout`):** todo callout/alerta usa o mesmo formato com **borda de 50% de
+  transparência** (`color-mix(in srgb, var(--ext-callout-tone) 50%, transparent)`) e cor/ícone próprios por
+  papel semântico — nunca `--ext-bronze` da skin (na skin Overgrim ele é vermelho e faz uma dica parecer erro):
+  `tip` / `muted` (dica/nota) = cinza neutro (`--ext-verdict-tip`) + ícone `tip`;
+  `info` (informação/ação neutra) = azul-ardósia (`--ext-verdict-info`) + ícone `info`;
+  `good` (sucesso/pronto) = verde (`--ext-verdict-run`) + ícone `check`;
+  `warn` (atenção/aviso) = âmbar (`--ext-verdict-caution`) + ícone `warning`;
+  `bad` (erro/risco alto) = coral-vermelho (`--ext-verdict-skip`) + ícone `warning` / `corrupted`.
 - **Título:** `--ext-text-box` em seção e caixa, `--ext-text-hero` no nome em destaque.
 - **Ícone com texto que pode quebrar:** `.ext-line`. O alinhamento já vem do `ExtIcon`.
 - **Número do personagem:** `ExtStat`. Só fica colorido o que está abaixo do alvo.
@@ -105,8 +113,12 @@ Toda tela nova ou rearranjo de overlay deve ser revisado ao menos em `1920×1080
   recusou versões simplificadas das telas.
 - Janelas de preço, widgets por cima do jogo, menu, gemas, skins e Filtro de loot são referência de
   gosto. Podem mudar, desde que a essência e os detalhes fiquem.
-- Caixa ou faixa em vez de linha separando. Sem barra colorida na lateral de caixa.
-- Toda tela nova ou lista vazia/sem resultados usa `<ExtEmptyState>` com relíquia contextual (`public/images/ext/empty/`), frase de clima, título, orientação curta e CTA; não deixe um `<p>` solto.
+- **Sem linhas para separar contextos (regra fixa do projeto):** NÃO usamos `border-top`, `border-bottom` nem
+  `<hr>` para separar contextos, seções ou itens de lista. A quebra visual vem de espaço em `px` / `gap` /
+  `margin` ou diferença sutil de superfície (`--ext-panel-raised` / `--ext-well`). Até em tabelas, evitar linhas
+  horizontais (preferir `border-spacing` ou faixas sutis).
+- **Callouts semânticos:** nunca use `--ext-bronze` / `--ext-gold` fixos em callouts ou avisos; cada tipo usa
+  seu token de significado com borda 50% transparente e o ícone correspondente.
 - Cor só quando muda uma decisão. O que está em dia fica neutro.
 
 `ui/design.test.ts` falha quando uma tela foge disso.

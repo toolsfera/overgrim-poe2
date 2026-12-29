@@ -23,6 +23,8 @@
         :headline="shownAnswer.headline"
         :pills="embedded ? [] : pills"
         :unique-note="uniqueNote || otherPieceNote"
+        :explain-title="answerExplain?.title"
+        :explain-body="answerExplain?.body"
       />
       <!-- Junto do preço, os números já estão na faixa do topo. -->
       <ItemImpact v-if="!embedded" :item="item" class="ext-quality__gain" />
@@ -50,6 +52,10 @@
         :equipped="equippedName"
       />
       <p v-if="guideNote" class="ext-quality__muted">{{ guideNote }}</p>
+      <div v-if="shownGroups.length && !compact" class="ext-quality__mods-head">
+        <h4>{{ msg.modifiers.title }}</h4>
+        <span>{{ msg.modifiers.subtitle }}</span>
+      </div>
       <!-- Os mods primeiro, uma linha cada: serve ou não, lugar no guia e nota do tier. -->
       <section
         v-for="group in shownGroups"
@@ -206,8 +212,8 @@
           class="ext-quality__details-body"
         >
           <div class="ext-quality__compare-meta">
-            <p v-if="equippedText" class="ext-quality__muted">
-              {{ equippedText }}
+            <p v-if="compareHeaderText" class="ext-quality__muted">
+              {{ compareHeaderText }}
             </p>
             <ExtIcon
               name="info"
@@ -217,12 +223,16 @@
               :title="t('quality.compare.note')"
               :aria-label="t('quality.compare.note')"
             />
-            <span v-if="guideCoverage" class="ext-quality__coverage">{{
-              guideCoverage
-            }}</span>
+            <ExtBadge
+              v-if="guideCoverage"
+              :tone="guideCoverageTone"
+              :label="guideCoverage"
+              class="ext-quality__coverage"
+            />
           </div>
-          <p v-if="guideBase && !guideUnique" class="ext-quality__muted">
-            {{ t("quality.guide_base", { base: guideBase }) }}
+          <p v-if="guideBaseText" class="ext-quality__guide-base">
+            <ExtIcon v-if="isGuideBase" name="check" class="ext-quality__ok" />
+            <span>{{ guideBaseText }}</span>
           </p>
           <ItemCompare :rows="comparisonRows" :from-guide="fromGuide" />
         </div>
@@ -234,7 +244,7 @@
 </template>
 
 <script setup lang="ts">
-import { ExtButton, ExtIcon } from "../components";
+import { ExtBadge, ExtButton, ExtIcon } from "../components";
 import { computed, onMounted, shallowRef, watch } from "vue";
 import { ItemRarity, type ParsedItem } from "@/parser";
 import { AppConfig } from "@/web/Config";
@@ -269,6 +279,7 @@ import { relevantMods } from "../../core/pricing/relevant-mods";
 import type { Gem } from "../../core/reference/gems";
 import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
 import { uniqueForTrade } from "../../adapters/ee2-data/skill-base";
+import { localizedBaseName } from "../../adapters/ee2-data/weapon-class";
 import { diagnosisItemOf } from "../../adapters/ee2-item/diagnosis-input";
 import {
   guideBaseFor,
@@ -303,6 +314,8 @@ import { useModTierRows, type ModTierRow } from "./mod-tier-rows";
 import ModTiers from "./ModTiers.vue";
 import { useBaseValue } from "./use-base-value";
 import { publishTo } from "./joint-view";
+import { formatAnswerExplain } from "./answer-explain";
+import { usePricingMessages } from "./pricing-messages";
 import { useItemComparison } from "./use-item-comparison";
 import { usePriceText } from "./use-price-text";
 
@@ -317,31 +330,56 @@ const props = defineProps<{
 }>();
 
 const { t, locale } = useExtI18n();
+const msg = usePricingMessages();
 const num = (value: number) => formatNumber(value, locale.value);
 const { stepOf } = useWorkshopSteps();
 const {
   active,
   candidateMods,
+  comparison,
   currentMods,
+  equippedBaseLabel,
   equippedName,
   equippedText,
   fromGuide,
   pick,
   places,
   priorities,
+  replacedSlotLabel,
   replacesText,
   rows: comparisonRows,
   swap,
   sync,
   updateBuild,
   worn,
+  wornBy,
 } = useItemComparison(() => props.item);
+const guideCoverageHits = computed(
+  () => comparisonRows.value.filter((row) => row.hasCandidate).length,
+);
 const guideCoverage = computed(() => {
   if (!fromGuide.value || !comparisonRows.value.length) return "";
   return t("quality.answer.guide_coverage", {
-    hits: num(comparisonRows.value.filter((row) => row.hasCandidate).length),
+    hits: num(guideCoverageHits.value),
     total: num(comparisonRows.value.length),
   });
+});
+const guideCoverageTone = computed(() => {
+  const hits = guideCoverageHits.value;
+  const total = comparisonRows.value.length;
+  if (!total || hits === 0) return "muted" as const;
+  if (hits >= 3 || hits === total) return "good" as const;
+  return "gold" as const;
+});
+const compareHeaderText = computed(() => {
+  if (!worn.value) return equippedText.value;
+  const slot = replacedSlotLabel.value;
+  const name = equippedBaseLabel.value;
+  return name
+    ? msg.value.compare.worn_prefix
+        .replace("{slot}", slot)
+        .replace("{name}", name)
+    : msg.value.compare.worn_slot_only.replace("{slot}", slot);
 });
 
 const build = selectedBuild;
@@ -521,6 +559,16 @@ const isGuideBase = computed(
   () =>
     guideBase.value?.toLowerCase() === props.item.info.refName.toLowerCase(),
 );
+const localizedGuideBase = computed(() =>
+  guideBase.value ? localizedBaseName(guideBase.value) : "",
+);
+const guideBaseText = computed(() => {
+  if (!localizedGuideBase.value || guideUnique.value) return "";
+  const tpl = isGuideBase.value
+    ? msg.value.compare.guide_base_match
+    : msg.value.compare.guide_base_other;
+  return tpl.replace("{base}", localizedGuideBase.value);
+});
 
 /** Só mods: a habilidade da base não conta como "mod sem uso". */
 const modRows = computed(() => rows.value.filter((row) => !row.fromBase));
@@ -719,6 +767,25 @@ const answer = computed(() =>
     ? itemAnswer(answerInput.value)
     : undefined,
 );
+const answerExplain = computed(() =>
+  formatAnswerExplain(
+    {
+      worn: worn.value,
+      wornBy: wornBy.value,
+      slotLabel: replacedSlotLabel.value,
+      equippedLabel: equippedText.value,
+      swap: swap.value,
+      comparison: comparison.value,
+      rows: comparisonRows.value,
+      fromGuide: fromGuide.value,
+      potentialBeats: potential.value?.beats === true,
+      fitUseful: modRows.value.filter((row) => row.reasons.length).length,
+      fitTotal: modRows.value.length,
+      guideName: modGuide.value?.name,
+    },
+    locale.value,
+  ),
+);
 publishTo(
   "answer",
   () =>
@@ -727,6 +794,7 @@ publishTo(
       swap: swap.value,
       worn: worn.value,
       replaces: replacesText.value,
+      explain: answerExplain.value,
     },
 );
 const headline = computed(() => {
@@ -994,10 +1062,37 @@ function reasonNote(reason: Exclude<FitReason, { kind: "priority" }>): Note {
   font-size: 0.8125rem;
   font-weight: normal;
 }
+.ext-quality__mods-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--ext-space-1) var(--ext-space-2);
+}
+.ext-quality__mods-head h4 {
+  margin: 0;
+  color: var(--ext-gold);
+  font: normal var(--ext-text-md) var(--ext-font-display);
+  letter-spacing: 0.04em;
+}
+.ext-quality__mods-head span {
+  color: var(--ext-muted);
+  font-size: var(--ext-text-xs);
+}
+.ext-quality__guide-base {
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-1);
+  margin: 0;
+  color: var(--ext-muted);
+  font-size: 0.8125rem;
+}
+.ext-quality__guide-base .ext-quality__ok {
+  color: var(--ext-verdict-run);
+}
 .ext-quality__group {
   display: flex;
   flex-direction: column;
-  gap: var(--ext-space-1);
+  gap: var(--ext-space-2);
 }
 .ext-quality__details-body {
   display: flex;
@@ -1022,6 +1117,9 @@ function reasonNote(reason: Exclude<FitReason, { kind: "priority" }>): Note {
   color: var(--ext-ink);
 }
 .ext-quality__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ext-space-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1030,8 +1128,7 @@ function reasonNote(reason: Exclude<FitReason, { kind: "priority" }>): Note {
   display: flex;
   align-items: baseline;
   gap: var(--ext-space-2);
-  padding: 0.375rem 0;
-  border-top: 1px solid var(--ext-line);
+  padding: 0.125rem 0;
   font-size: 0.875rem;
   line-height: 1.35;
 }
@@ -1131,9 +1228,8 @@ function reasonNote(reason: Exclude<FitReason, { kind: "priority" }>): Note {
 
 .ext-quality__detail-controls {
   display: flex;
-  gap: 0 var(--ext-space-2);
+  gap: var(--ext-space-2);
   overflow-x: auto;
-  border-bottom: 1px solid var(--ext-line);
 }
 .ext-quality__detail {
   padding: var(--ext-space-2);
@@ -1145,7 +1241,7 @@ function reasonNote(reason: Exclude<FitReason, { kind: "priority" }>): Note {
   align-items: center;
   gap: var(--ext-space-2);
   padding: var(--ext-space-1) var(--ext-space-2);
-  border-bottom: 2px solid transparent;
+  border-radius: var(--ext-radius);
   color: var(--ext-muted);
   font-size: 0.875rem;
   white-space: nowrap;
@@ -1154,8 +1250,8 @@ function reasonNote(reason: Exclude<FitReason, { kind: "priority" }>): Note {
   color: var(--ext-ink);
 }
 .ext-quality__detail-control[aria-expanded="true"] {
-  border-bottom-color: var(--ext-gold);
-  color: var(--ext-ink);
+  background: var(--ext-panel-raised);
+  color: var(--ext-gold);
 }
 .ext-quality__detail-control:focus-visible {
   outline: 2px solid var(--ext-gold);
@@ -1174,8 +1270,5 @@ function reasonNote(reason: Exclude<FitReason, { kind: "priority" }>): Note {
 }
 .ext-quality__coverage {
   margin-inline-start: auto;
-  color: var(--ext-muted);
-  font-family: var(--ext-font-body);
-  font-size: 0.8125rem;
 }
 </style>

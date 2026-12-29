@@ -11,14 +11,24 @@
     </p>
     <template v-else-if="estimate">
       <div class="ext-rare__head">
-        <span class="ext-rare__title" :title="t('rare_estimate.not_price')">{{
-          t("rare_estimate.title")
-        }}</span>
+        <span class="ext-rare__title">{{ t("rare_estimate.title") }}</span>
         <span
           :class="`ext-rare__verdict ext-rare__verdict--${estimate.verdict}`"
-          :title="scoreHint"
+          :data-tooltip-title="calcTooltip?.title"
+          :title="calcTooltip?.body"
         >
-          {{ t(`rare_estimate.verdict.${estimate.verdict}`) }}
+          {{ verdictLabel }}
+        </span>
+        <span
+          v-if="calcTooltip"
+          class="ext-rare__info"
+          tabindex="0"
+          role="img"
+          :data-tooltip-title="calcTooltip.title"
+          :title="calcTooltip.body"
+          :aria-label="calcTooltip.title"
+        >
+          <ExtIcon name="info" />
         </span>
       </div>
       <p v-if="!compact" class="ext-rare__explain">
@@ -80,10 +90,14 @@ import { loadRareEstimateWeights } from "../../adapters/ext-data/load-rare-estim
 import { useSlowFlag } from "../composables/use-slow-flag";
 import { formatNumber, useExtI18n } from "../i18n";
 import { pickReaction } from "../../core/fun/reactions";
+import { ExtIcon } from "../components";
 import FunReaction from "../fun/FunReaction.vue";
 import ItemDestination from "./ItemDestination.vue";
 import { useJointView } from "./joint-view";
-import { usePricingMessages } from "./pricing-messages";
+import {
+  formatRareEstimateTooltip,
+  usePricingMessages,
+} from "./pricing-messages";
 import { itemDestination } from "../../core/pricing/item-destination";
 import { destinationInput } from "../../adapters/ee2-item/item-slot";
 
@@ -131,15 +145,20 @@ const highlights = computed(
   () => estimate.value?.reasons.slice(0, MAX_HIGHLIGHTS) ?? [],
 );
 
-/** Número só na dica: o veredito em palavras é o que importa na hora. */
-const scoreHint = computed(() => {
-  if (!estimate.value || !weights.value) return "";
-  const { checkAt, promisingAt } = weights.value.verdict;
-  return t("rare_estimate.score_hint", {
-    score: num(estimate.value.score),
-    check: num(checkAt),
-    promising: num(promisingAt),
-  });
+const verdictLabel = computed(() =>
+  estimate.value ? t(`rare_estimate.verdict.${estimate.value.verdict}`) : "",
+);
+
+const calcTooltip = computed(() => {
+  if (!estimate.value || !weights.value) return null;
+  return formatRareEstimateTooltip(
+    estimate.value,
+    weights.value,
+    input.value,
+    locale.value,
+    (id) => msg.value.combo[id] ?? t(`rare_estimate.combo.${id}`),
+    verdictLabel.value,
+  );
 });
 
 /** "Afixos livres: 1 prefixo e 2 sufixos"; some quando não há nada livre ou o item não aceita craft. */
@@ -200,8 +219,8 @@ const reaction = computed(() =>
 }
 .ext-rare__head {
   display: flex;
-  align-items: baseline;
-  gap: var(--ext-space-3);
+  align-items: center;
+  gap: var(--ext-space-2);
 }
 .ext-rare__explain {
   margin: 0.2rem 0 0;
@@ -212,14 +231,25 @@ const reaction = computed(() =>
 .ext-rare__title {
   font-family: var(--ext-font-display);
   color: var(--ext-muted);
-  text-decoration: underline dotted;
-  text-underline-offset: 3px;
-  cursor: help;
 }
 .ext-rare__verdict {
   font-family: var(--ext-font-display);
   font-size: 1.125rem;
   cursor: help;
+}
+.ext-rare__info {
+  margin-inline-start: auto;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem;
+  color: var(--ext-muted);
+  font-size: 0.875rem;
+  cursor: help;
+}
+.ext-rare__info:hover,
+.ext-rare__info:focus-visible {
+  color: var(--ext-gold);
 }
 .ext-rare__verdict--vendor {
   color: var(--ext-muted);

@@ -47,12 +47,14 @@ const showFinish = computed(
   () =>
     advice.value === "equip" ||
     advice.value === "full" ||
+    advice.value === "worn-full" ||
     Boolean(joint?.answer.value?.worn),
 );
 
 const TONE = {
   "equip": "good",
   "equip-more": "good",
+  "worn-full": "good",
   "go": "good",
   "risky": "warn",
   "short": "bad",
@@ -72,9 +74,9 @@ const tone = computed(() => (advice.value ? TONE[advice.value] : "warn"));
   display: grid;
   gap: var(--ext-space-1);
   padding: var(--ext-space-2) var(--ext-space-3);
-  border: 1px solid color-mix(in srgb, var(--tone) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tone) 50%, transparent);
   border-radius: var(--ext-radius);
-  background: var(--ext-panel-raised);
+  background: color-mix(in srgb, var(--tone) 7%, var(--ext-panel-raised));
   font-size: var(--ext-text-sm);
 }
 .ext-orb[data-tone="warn"] {

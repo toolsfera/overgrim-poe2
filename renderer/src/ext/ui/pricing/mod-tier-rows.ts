@@ -1,4 +1,4 @@
-import { computed, ref, toRaw, type Ref } from "vue";
+import { computed, ref, toRaw, watch, type Ref } from "vue";
 import type { ParsedItem } from "@/parser";
 import type { ParsedModifier } from "@/parser/advanced-mod-desc";
 import { AppConfig } from "@/web/Config";
@@ -195,16 +195,23 @@ export function useModTierRows(
 
   const data = ref<ModTierData | null>(null);
   const loadError = ref<string | null>(null);
-  if (visible.value) {
-    loadModTiers()
-      .then((result) =>
-        result.match(
-          (value) => (data.value = value),
-          (error) => (loadError.value = error),
-        ),
-      )
-      .catch((e: unknown) => (loadError.value = String(e)));
-  }
+  let loaded = false;
+  watch(
+    visible,
+    (isVisible) => {
+      if (!isVisible || loaded) return;
+      loaded = true;
+      loadModTiers()
+        .then((result) =>
+          result.match(
+            (value) => (data.value = value),
+            (error) => (loadError.value = error),
+          ),
+        )
+        .catch((e: unknown) => (loadError.value = String(e)));
+    },
+    { immediate: true },
+  );
 
   const rows = computed(() =>
     data.value && visible.value

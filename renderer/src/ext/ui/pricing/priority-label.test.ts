@@ -28,6 +28,10 @@ describe("plainPriority", () => {
       "Dano de fogo a ataques (fixo)",
     ],
     ["Adds # to # Physical Damage", "Flat Physical Damage"],
+    [
+      "Aliados em sua presença causam de # a # de dano de ataque elétrico adicionado",
+      "Aliados em sua presença causam dano de ataque elétrico adicionado",
+    ],
     ["Recupera # de vida por segundo", "Recupera vida por segundo"],
     ["Regenerate # Life per second", "Regenerate Life per second"],
     ["Resistências (soma)", "Resistências (soma)"],

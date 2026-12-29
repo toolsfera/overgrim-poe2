@@ -1,7 +1,7 @@
 <template>
   <div
     v-if="noUniqueSelection"
-    class="layout-column ext-theme ext-price min-h-0 p-4"
+    class="layout-column ext-theme ext-price min-h-0"
     :data-compact="compact"
   >
     <!-- [ext] Cabeçalho da avaliação com a mesma arte da qualidade do item. -->
@@ -44,6 +44,13 @@
       @click="searchAnyway = true"
     />
     <div v-show="!searchHidden && !compact" class="ext-price__filters">
+      <div class="ext-price__filters-head">
+        <h4 class="ext-price__filters-title">{{ msg.search.title }}</h4>
+        <ExtBadge
+          :tone="hasActiveSearchFilters ? 'gold' : 'muted'"
+          :label="activeSearchSummary"
+        />
+      </div>
       <filter-name :filters="itemFilters" :item="item" />
       <filters-block
         ref="filtersComponent"
@@ -72,12 +79,15 @@
     />
     <div
       v-if="!doSearch && !searchHidden && !(compact && tradeAPI === 'trade')"
-      class="flex items-center justify-between"
+      class="ext-price__actions flex items-center justify-between"
     >
       <div class="flex w-40" @mouseenter="handleSearchMouseenter">
-        <button class="btn" @click="doSearch = true" style="min-width: 5rem">
-          {{ t("Search") }}
-        </button>
+        <ExtButton
+          variant="primary"
+          icon="search"
+          :label="t('Search')"
+          @click="doSearch = true"
+        />
       </div>
       <div class="flex flex-row gap-1">
         <trade-links v-if="tradeAPI === 'trade'" :get-link="makeTradeLink" />
@@ -106,7 +116,11 @@
         >
       </i18n-t>
     </div>
-    <tip v-else-if="showTip && !compact" :selected="showTip" />
+    <tip
+      v-else-if="showTip && !compact"
+      :selected="showTip"
+      class="ext-price__tip"
+    />
 
     <item-check-links
       v-if="showItemCheck && !compact"
@@ -141,7 +155,7 @@ import StackValue from "./stack-value/StackValue.vue";
 import FilterName from "./filters/FilterName.vue";
 import Tip from "../help/Tip.vue";
 // [ext] estimativa local de raros do addon
-import { ExtButton } from "@/ext/ui/components";
+import { ExtBadge, ExtButton } from "@/ext/ui/components";
 import RareEstimate from "@/ext/ui/pricing/RareEstimate.vue";
 import ItemBuildAi from "@/ext/ui/pricing/ItemBuildAi.vue";
 import ItemTitle from "@/ext/ui/pricing/ItemTitle.vue";
@@ -149,6 +163,7 @@ import UniqueRank from "@/ext/ui/pricing/UniqueRank.vue";
 import GemGuide from "@/ext/ui/pricing/GemGuide.vue";
 import CompactPrice from "@/ext/ui/pricing/CompactPrice.vue";
 import ChargedItemReview from "@/ext/ui/pricing/ChargedItemReview.vue";
+import { usePricingMessages } from "@/ext/ui/pricing/pricing-messages";
 import { useJointView } from "@/ext/ui/pricing/joint-view";
 import { isDisposal } from "@/ext/core/pricing/item-decision";
 import { isChargedItem } from "@/ext/adapters/ee2-item/charged-item";
@@ -181,6 +196,7 @@ export default defineComponent({
     StackValue,
     Tip,
     ItemCheckLinks,
+    ExtBadge, // [ext]
     ExtButton, // [ext]
     RareEstimate, // [ext]
     ItemBuildAi, // [ext]
@@ -419,9 +435,74 @@ export default defineComponent({
     );
 
     const { t } = useI18n();
+    const msg = usePricingMessages(); // [ext]
+    const activeModsCount = computed(
+      () => itemStats.value.filter((stat) => !stat.disabled).length,
+    );
+    const activeExtrasCount = computed(() => {
+      const f = itemFilters.value;
+      const optional = [
+        f.socketNumber,
+        f.linkedSockets,
+        f.mapTier,
+        f.awardedAscendancyPoints,
+        f.areaLevel,
+        f.heistWingsRevealed,
+        f.sentinelCharge,
+        f.itemLevel,
+        f.requires?.level,
+        f.stackSize,
+        f.whiteSockets,
+        f.augmentSockets,
+        f.gemLevel,
+        f.quality,
+        f.unidentifiedTier,
+        f.unidentified,
+        f.veiled,
+        f.foil,
+        f.ultimatumHint,
+      ];
+      let count = optional.filter((opt) => opt && !opt.disabled).length;
+      if (f.influences) {
+        count += f.influences.filter((inf) => !inf.disabled).length;
+      }
+      if (
+        (f.rarity?.value === "magic" || f.rarity?.value === "normal") &&
+        !f.rarity.disabled
+      ) {
+        count += 1;
+      }
+      return count;
+    });
+    const hasActiveSearchFilters = computed(
+      () => activeModsCount.value > 0 || activeExtrasCount.value > 0,
+    );
+    const activeSearchSummary = computed(() => {
+      const mods = activeModsCount.value;
+      const extras = activeExtrasCount.value;
+      const s = msg.value.search;
+      if (!mods && !extras) return s.scope_only;
+      const parts: string[] = [];
+      if (mods) {
+        parts.push(
+          mods === 1 ? s.mods_one : s.mods_many.replace("{n}", String(mods)),
+        );
+      }
+      if (extras) {
+        parts.push(
+          extras === 1
+            ? s.extras_one
+            : s.extras_many.replace("{n}", String(extras)),
+        );
+      }
+      return parts.join(" · ");
+    });
 
     return {
       // [ext]
+      msg,
+      hasActiveSearchFilters,
+      activeSearchSummary,
       joint,
       searchAnyway,
       searchHidden,
@@ -462,13 +543,17 @@ export default defineComponent({
 .ext-price {
   background: var(--ext-panel-surface);
   gap: var(--ext-space-3);
+  padding: var(--ext-space-3);
   overflow-y: auto;
   overflow-x: hidden;
 }
+.ext-price:not([data-compact="true"]) {
+  padding-bottom: 2.5rem;
+}
 .ext-price .ext-price__head {
   --ext-banner: var(--ext-banner-item-quality);
-  margin: calc(-1 * var(--ext-space-4)) calc(-1 * var(--ext-space-4)) 0;
-  padding-inline: var(--ext-space-4);
+  margin: calc(-1 * var(--ext-space-3)) calc(-1 * var(--ext-space-3)) 0;
+  padding-inline: var(--ext-space-3);
 }
 .ext-price__title.ext-item-title {
   margin: 0;
@@ -486,6 +571,40 @@ export default defineComponent({
   gap: var(--ext-space-2);
   min-width: 0;
 }
+.ext-price__filters-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ext-space-2);
+}
+.ext-price__filters-title {
+  margin: 0;
+  color: var(--ext-muted);
+  font: var(--ext-text-sm) / 1.2 var(--ext-font-display);
+  letter-spacing: 0.04em;
+}
+.ext-price__actions {
+  margin-top: var(--ext-space-1);
+}
+.ext-price__tip {
+  margin-top: auto;
+  padding: var(--ext-space-2) var(--ext-space-3);
+  border: 1px solid color-mix(in srgb, var(--ext-verdict-tip) 45%, transparent);
+  border-radius: var(--ext-radius);
+  background: color-mix(in srgb, var(--ext-verdict-tip) 6%, var(--ext-well));
+  color: var(--ext-muted);
+  font-size: var(--ext-text-xs);
+  line-height: 1.4;
+}
+.ext-price__tip :deep(b) {
+  color: var(--ext-verdict-tip);
+  font-family: var(--ext-font-display);
+  font-weight: normal;
+  letter-spacing: 0.04em;
+}
+.ext-price__tip :deep(p) {
+  margin: 0.2rem 0 0;
+}
 .ext-price__overview:empty {
   display: none;
 }
@@ -493,8 +612,7 @@ export default defineComponent({
   margin-block: 0;
 }
 .ext-price__overview:not(:empty) + .ext-price__filters {
-  border-top: 1px solid var(--ext-line);
-  padding-top: var(--ext-space-3);
+  margin-top: var(--ext-space-3);
 }
 .ext-price .ext-price__results {
   min-height: min(9rem, 25vh);

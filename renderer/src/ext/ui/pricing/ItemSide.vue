@@ -5,7 +5,12 @@
       <section class="ext-side__cell ext-side__cell--build">
         <ColumnTitle id="build" inset>
           <div v-if="selectedBuild" class="ext-side__utility">
-            <PobActions small :busy="buildBusy" @refresh="buildRefreshTick++" />
+            <PobActions
+              small
+              secondary
+              :busy="buildBusy"
+              @refresh="buildRefreshTick++"
+            />
           </div>
           <ExtBadge
             v-else-if="guide"
@@ -85,25 +90,30 @@ const hasSteps = computed(
 .ext-side {
   display: flex;
   flex-direction: column;
+  gap: var(--ext-space-3);
   height: 100%;
-  border-inline: 1px solid var(--ext-line);
-  background: var(--ext-panel-surface);
+  padding: var(--ext-space-2);
+  background: var(--ext-bg);
   color: var(--ext-ink);
   font-family: var(--ext-font-body);
 }
 .ext-side__cell {
   overflow-y: auto;
   padding: var(--ext-space-3);
+  border: 1px solid var(--ext-line);
+  border-radius: var(--ext-radius);
+  background: var(--ext-panel-surface);
+  box-shadow: var(--ext-shadow);
 }
 /* Ocupa o que o quadro de baixo deixar; assim a coluna vai até o fim da tela. */
 .ext-side__cell--build {
   flex: 1 1 0;
   min-height: 0;
+  padding-bottom: 2.5rem;
 }
 .ext-side__cell--craft {
   flex: none;
   max-height: 50%;
-  border-top: 1px solid var(--ext-bronze);
 }
 .ext-side__cell--half {
   flex-basis: 50%;
@@ -111,6 +121,7 @@ const hasSteps = computed(
 .ext-side__utility :deep(button) {
   border-color: transparent;
   background: transparent;
+  box-shadow: none;
   color: var(--ext-muted);
 }
 .ext-side__utility :deep(button:hover) {

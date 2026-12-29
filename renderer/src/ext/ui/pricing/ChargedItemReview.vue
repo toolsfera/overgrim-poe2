@@ -222,7 +222,7 @@ function clearReference() {
 <style scoped>
 .charged-review {
   display: grid;
-  gap: var(--ext-space-2);
+  gap: var(--ext-space-3);
   padding: var(--ext-pad-row);
   border: 1px solid var(--ext-line);
   border-radius: var(--ext-radius);
@@ -240,12 +240,6 @@ function clearReference() {
   justify-content: space-between;
   gap: 0.25rem 0.9rem;
   color: var(--ext-gold);
-}
-.charged-review__mods,
-.charged-review__reference,
-.charged-review__comparison {
-  border-top: 1px solid var(--ext-line);
-  padding-top: var(--ext-space-2);
 }
 .charged-review__reference,
 .charged-review__actions {

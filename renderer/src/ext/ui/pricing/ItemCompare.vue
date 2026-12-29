@@ -71,7 +71,8 @@ const { t } = useExtI18n();
 <style scoped>
 .ext-compare {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0 4px;
   font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
 }
@@ -84,10 +85,12 @@ const { t } = useExtI18n();
 }
 .ext-compare tbody :is(td, th) {
   padding: var(--ext-space-1) var(--ext-space-2);
-  border-top: 1px solid var(--ext-line);
   text-align: right;
   vertical-align: baseline;
   white-space: nowrap;
+}
+.ext-compare tbody tr:nth-child(even) > * {
+  background: color-mix(in srgb, var(--ext-ink) 3%, transparent);
 }
 .ext-compare tr > :first-child {
   text-align: left;

@@ -90,4 +90,44 @@ Item Level: 80
       .join("\n");
     expect(hasModTiers(parseClipboard(plain)._unsafeUnwrap())).toBe(false);
   });
+
+  it("normaliza tags em português para as chaves canônicas da estimativa", async () => {
+    const { normalizeRareTags } = await import("./rare-input");
+    expect(
+      normalizeRareTags(["Gema", "Lacaio"], [
+        {
+          stat: { ref: "+# to Level of all Minion Skills" },
+          translation: { string: "+# to Level of all Minion Skills" },
+        },
+      ] as never),
+    ).toEqual(["gem", "minion"]);
+    expect(
+      normalizeRareTags(["Velocidade", "Lacaio"], [
+        {
+          stat: {
+            ref: "Allies in your Presence have #% increased Attack Speed",
+          },
+          translation: {
+            string: "Allies in your Presence have #% increased Attack Speed",
+          },
+        },
+      ] as never),
+    ).toEqual(["speed", "minion"]);
+    expect(
+      normalizeRareTags(["Dano", "Lacaio"], [
+        {
+          stat: { ref: "Allies in your Presence deal #% increased Damage" },
+          translation: {
+            string: "Allies in your Presence deal #% increased Damage",
+          },
+        },
+      ] as never),
+    ).toEqual(["damage", "minion"]);
+    expect(
+      normalizeRareTags(
+        ["Vida", "Escudo de Energia", "Resistência"],
+        [] as never,
+      ),
+    ).toEqual(["life", "energy shield", "resistance"]);
+  });
 });

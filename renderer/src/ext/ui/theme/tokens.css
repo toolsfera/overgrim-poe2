@@ -36,6 +36,8 @@
   --ext-verdict-run: #89bd67;
   --ext-verdict-caution: #e9af4c;
   --ext-verdict-skip: #ff856c;
+  --ext-verdict-info: #78a9d1;
+  --ext-verdict-tip: #9e9b97;
   --ext-alert-line: color-mix(in srgb, var(--ext-glow) 65%, var(--ext-gold));
   --ext-severity-1: #ceb282;
   --ext-severity-2: #e9af4c;

@@ -1115,8 +1115,7 @@ async function openPob() {
   gap: var(--ext-space-2);
 }
 .ext-step__pop-section--sep {
-  padding-top: var(--ext-space-3);
-  border-top: 1px solid var(--ext-line);
+  margin-top: var(--ext-space-2);
 }
 .ext-step__pop-section h4 {
   margin: 0;
@@ -1127,11 +1126,13 @@ async function openPob() {
 .ext-step__pop-foot {
   display: flex;
   justify-content: flex-end;
-  padding-top: var(--ext-space-2);
-  border-top: 1px solid var(--ext-line);
+  margin-top: var(--ext-space-2);
 }
 .ext-step__gem-groups,
 .ext-step__skill-supports {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ext-space-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1140,16 +1141,7 @@ async function openPob() {
   display: flex;
   flex-direction: column;
   gap: var(--ext-space-2);
-  padding-block: var(--ext-space-2);
-}
-.ext-step__gem-groups > li:first-child {
-  padding-top: 0;
-}
-.ext-step__gem-groups > li:last-child {
-  padding-bottom: 0;
-}
-.ext-step__gem-groups > li + li {
-  border-top: var(--ext-hairline);
+  padding-block: var(--ext-space-1);
 }
 .ext-step__skill-head {
   display: flex;
@@ -1224,8 +1216,7 @@ async function openPob() {
   align-items: center;
   justify-content: space-between;
   gap: var(--ext-space-2);
-  padding-bottom: var(--ext-space-2);
-  border-bottom: 1px solid var(--ext-line);
+  margin-bottom: var(--ext-space-1);
 }
 .ext-step__pop-head h3 {
   margin: 0;

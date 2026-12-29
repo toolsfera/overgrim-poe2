@@ -599,6 +599,12 @@ button.ext-slot:hover:not(:disabled),
   color: var(--ext-muted);
   font-size: var(--ext-text-sm);
 }
+.ext-note--tip {
+  color: var(--ext-verdict-tip);
+}
+.ext-note--info {
+  color: var(--ext-verdict-info);
+}
 .ext-note--good {
   color: var(--ext-verdict-run);
 }
@@ -609,22 +615,35 @@ button.ext-slot:hover:not(:disabled),
   color: var(--ext-verdict-skip);
 }
 .ext-note--callout {
+  --ext-callout-tone: var(--ext-verdict-tip);
   display: flex;
   align-items: flex-start;
   gap: var(--ext-space-2);
   box-sizing: border-box;
   max-width: 44rem;
   padding: var(--ext-pad-row);
-  border: 1px solid color-mix(in srgb, var(--ext-bronze) 45%, var(--ext-line));
+  border: 1px solid color-mix(in srgb, var(--ext-callout-tone) 50%, transparent);
   border-radius: var(--ext-radius);
-  background: color-mix(in srgb, var(--ext-gold) 5%, var(--ext-well));
+  background: color-mix(in srgb, var(--ext-callout-tone) 7%, var(--ext-well));
   color: var(--ext-ink);
   font-size: var(--ext-text-sm);
   line-height: 1.45;
 }
+.ext-note--callout[data-tone="info"] {
+  --ext-callout-tone: var(--ext-verdict-info);
+}
+.ext-note--callout[data-tone="good"] {
+  --ext-callout-tone: var(--ext-verdict-run);
+}
+.ext-note--callout[data-tone="warn"] {
+  --ext-callout-tone: var(--ext-verdict-caution);
+}
+.ext-note--callout[data-tone="bad"] {
+  --ext-callout-tone: var(--ext-verdict-skip);
+}
 .ext-note--callout .ext-note__icon {
   margin-top: 0.125rem;
-  color: var(--ext-gold);
+  color: var(--ext-callout-tone);
   font-size: 1rem;
 }
 .ext-note--callout .ext-note__content {
@@ -634,7 +653,7 @@ button.ext-slot:hover:not(:disabled),
   min-width: 0;
 }
 .ext-note--callout .ext-note__title {
-  color: var(--ext-gold);
+  color: var(--ext-callout-tone);
   font-family: var(--ext-font-display);
   font-size: var(--ext-text-xs);
   font-weight: normal;
@@ -651,7 +670,7 @@ button.ext-slot:hover:not(:disabled),
   border: 1px solid var(--ext-field-line);
   border-radius: var(--ext-radius);
   background: var(--ext-panel-raised);
-  color: var(--ext-gold);
+  color: var(--ext-ink);
   font: 600 0.72rem / 1.45 var(--ext-font-body);
 }
 

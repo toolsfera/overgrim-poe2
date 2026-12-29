@@ -149,8 +149,14 @@ export function useItemComparison(item: () => ParsedItem) {
     choice.value ? slots.value[choice.value.index] : undefined,
   );
   const replacedSlot = computed(() => replaced.value?.slot);
+  const replacedSlotLabel = computed(() =>
+    replacedSlot.value ? t(`build_checker.slot.${replacedSlot.value}`) : "",
+  );
   /** É uma das peças que o personagem já usa. */
   const worn = computed(() => choice.value?.worn === true);
+  const wornBy = computed<"slot" | "mods" | undefined>(() =>
+    !worn.value ? undefined : where.value?.worn ? "slot" : "mods",
+  );
 
   const swap = computed<SwapLevel | undefined>(() =>
     choice.value?.comparison && !replaced.value?.item
@@ -243,12 +249,15 @@ export function useItemComparison(item: () => ParsedItem) {
       ? uniqueForTrade(snapshot.name).name
       : undefined;
   });
+  const equippedBaseLabel = computed(() => {
+    const base = replaced.value?.item?.baseType;
+    return equippedName.value ?? (base ? localizedBaseName(base) : "");
+  });
   const equippedText = computed(() => {
     const slot = replaced.value?.item?.slot;
     if (!slot) return "";
     const label = t(`build_checker.slot.${slot}`);
-    const base = replaced.value?.item?.baseType;
-    const name = equippedName.value ?? (base && localizedBaseName(base));
+    const name = equippedBaseLabel.value;
     return name ? t("quality.compare.vs", { slot: label, name }) : label;
   });
 
@@ -299,16 +308,20 @@ export function useItemComparison(item: () => ParsedItem) {
     active,
     candidateMods,
     currentMods,
+    comparison,
     fromGuide,
     priorities,
     swap,
     replacedSlot,
+    replacedSlotLabel,
     worn,
+    wornBy,
     sync,
     updateBuild,
     places,
     pick,
     replacesText,
+    equippedBaseLabel,
     equippedName,
     equippedText,
     rows,

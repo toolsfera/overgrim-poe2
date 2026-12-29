@@ -98,7 +98,27 @@ export function installTooltips() {
           contextElement: anchor,
         },
       ),
-      popperOptions: { strategy: "fixed" },
+      popperOptions: {
+        strategy: "fixed",
+        modifiers: [
+          {
+            name: "flip",
+            options: {
+              fallbackPlacements: ["bottom", "right", "left"],
+              padding: 8,
+            },
+          },
+          {
+            name: "preventOverflow",
+            options: {
+              boundary: "viewport",
+              padding: 8,
+              altAxis: true,
+              tether: false,
+            },
+          },
+        ],
+      },
       theme: "ext-tooltip",
       trigger: "manual",
       ignoreAttributes: true,

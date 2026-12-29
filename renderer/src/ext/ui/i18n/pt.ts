@@ -2321,6 +2321,10 @@ export const pt: ExtMessages = {
         title: "Pare de gastar",
         why: "Não dá mais para melhorar com orbes, e ela não passa a sua peça.",
       },
+      "worn-full": {
+        title: "Peça em uso (afixos cheios)",
+        why: "Esta já é a sua peça equipada. Mexer nos mods agora exige Anulação ou Caos (arriscado) — ou siga o acabamento abaixo.",
+      },
       "other_piece": "O guia usa {type} aqui. Gaste pouco nesta peça.",
       "odds": ". Dos {total} tipos de mod possíveis, {useful} ajudam a build.",
     },

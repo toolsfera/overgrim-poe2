@@ -89,6 +89,7 @@
         <ExtNote
           v-else
           callout
+          tone="tip"
           icon="tip"
           :title="t('upgrade.workshop.pin_tip_title')"
           class="ext-upgrade__tip"

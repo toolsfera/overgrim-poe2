@@ -10,6 +10,17 @@
       <strong class="ext-decision__action">
         <ExtIcon :name="decisionIcon" class="ext-decision__ico" />
         {{ action }}
+        <span
+          v-if="explain"
+          class="ext-decision__info"
+          tabindex="0"
+          role="img"
+          :data-tooltip-title="explain.title"
+          :title="explain.body"
+          :aria-label="explain.title"
+        >
+          <ExtIcon name="info" />
+        </span>
       </strong>
       <span v-if="why">{{ why }}</span>
     </p>
@@ -100,6 +111,7 @@ const why = computed(() => {
     : text;
 });
 const full = computed(() => [action.value, why.value].join(": "));
+const explain = computed(() => joint?.answer.value?.explain);
 </script>
 
 <style scoped>
@@ -110,7 +122,6 @@ const full = computed(() => [action.value, why.value].join(": "));
   gap: var(--ext-space-4);
   height: 100%;
   padding: 0 var(--ext-space-3);
-  border-bottom: 1px solid var(--ext-bronze);
   background: linear-gradient(
     90deg,
     color-mix(in srgb, var(--tone) 16%, var(--ext-bg)) 0%,
@@ -143,8 +154,6 @@ const full = computed(() => [action.value, why.value].join(": "));
   flex: 1;
   flex-direction: column;
   min-width: 0;
-  padding-inline-start: var(--ext-space-3);
-  border-inline-start: 3px solid var(--tone);
   line-height: 1.3;
 }
 .ext-decision__action {
@@ -158,6 +167,20 @@ const full = computed(() => [action.value, why.value].join(": "));
 .ext-decision__ico {
   flex: none;
   font-size: 0.9em;
+}
+.ext-decision__info {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: 0.125rem;
+  color: var(--ext-muted);
+  font-family: var(--ext-font-body);
+  font-size: 0.875rem;
+  cursor: help;
+}
+.ext-decision__info:hover,
+.ext-decision__info:focus-visible {
+  color: var(--ext-gold);
 }
 .ext-decision__text span {
   display: -webkit-box;

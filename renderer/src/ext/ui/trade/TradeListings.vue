@@ -269,7 +269,6 @@ function sellerQuery(account: string) {
 }
 .ext-listings__table td {
   padding: var(--ext-space-2);
-  border-top: 1px solid var(--ext-line);
 }
 .ext-listings__table .ext-listings__num {
   text-align: end;

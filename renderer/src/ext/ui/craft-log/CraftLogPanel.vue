@@ -432,19 +432,22 @@ const timeline = computed(() =>
 .ext-craftlog__table {
   width: 100%;
   table-layout: fixed;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0 4px;
 }
 .ext-craftlog__table th {
-  padding: 0 var(--ext-space-2) var(--ext-space-1);
-  border-bottom: 1px solid var(--ext-bronze);
+  padding: var(--ext-space-1) var(--ext-space-2);
+  background: var(--ext-panel-raised);
   color: var(--ext-muted);
   font-weight: normal;
   text-align: left;
 }
 .ext-craftlog__table td {
   padding: var(--ext-space-1) var(--ext-space-2);
-  border-bottom: var(--ext-hairline);
   vertical-align: top;
+}
+.ext-craftlog__table tbody tr:nth-child(even) > td {
+  background: color-mix(in srgb, var(--ext-ink) 3%, transparent);
 }
 .ext-craftlog__table td + td {
   border-left: var(--ext-hairline);
@@ -479,9 +482,8 @@ const timeline = computed(() =>
   display: flex;
   flex-wrap: wrap;
   gap: var(--ext-space-1);
-  margin: 0;
-  padding: var(--ext-space-2) 0 0;
-  border-top: var(--ext-hairline);
+  margin: var(--ext-space-2) 0 0;
+  padding: 0;
   list-style: none;
 }
 </style>

@@ -256,8 +256,7 @@ async function ask(question: string) {
 .ext-context-ai__history {
   display: grid;
   gap: var(--ext-space-1);
-  padding-top: var(--ext-space-2);
-  border-top: 1px solid var(--ext-line);
+  margin-top: var(--ext-space-2);
 }
 .ext-context-ai__history-head {
   display: flex;

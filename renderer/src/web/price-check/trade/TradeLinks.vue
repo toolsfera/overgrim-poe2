@@ -1,28 +1,31 @@
 <template>
-  <div class="flex gap-px">
+  <div class="flex items-center gap-1">
     <template v-if="builtin">
-      <button
+      <ExtButton
+        small
+        variant="ghost"
+        icon="external"
+        :label="t(text)"
         @click="open(false)"
-        class="rounded-l bg-gray-700 px-2 text-gray-400"
-      >
-        {{ t(text) }}
-      </button>
-      <button
+      />
+      <ExtButton
+        small
+        variant="ghost"
+        icon-only
+        icon="external"
+        :hint="t('ext.tooltips.open_external')"
+        :label="t('ext.tooltips.open_external')"
         @click="open(true)"
-        class="rounded-r bg-gray-700 px-2 text-gray-400"
-        :title="t('ext.tooltips.open_external')"
-        :aria-label="t('ext.tooltips.open_external')"
-      >
-        <i class="fas fa-external-link-alt text-xs" />
-      </button>
+      />
     </template>
-    <button
+    <ExtButton
       v-else
+      small
+      variant="ghost"
+      icon="external"
+      :label="t(text)"
       @click="open(true)"
-      class="rounded bg-gray-700 px-2 text-gray-400"
-    >
-      {{ t(text) }} <i class="fas fa-external-link-alt text-xs" />
-    </button>
+    />
   </div>
 </template>
 
@@ -32,8 +35,10 @@ import { useI18n } from "vue-i18n";
 import { Host } from "@/web/background/IPC";
 import { AppConfig } from "@/web/Config";
 import { PriceCheckWidget } from "@/web/overlay/widgets";
+import { ExtButton } from "@/ext/ui/components";
 
 export default defineComponent({
+  components: { ExtButton },
   props: {
     getLink: {
       type: Function as PropType<() => string>,

@@ -56,9 +56,9 @@ function openSetting() {
   align-items: baseline;
   gap: var(--ext-space-2);
   padding: var(--ext-pad-row);
-  border: 1px solid color-mix(in srgb, currentColor 45%, var(--ext-line));
+  border: 1px solid color-mix(in srgb, currentColor 50%, transparent);
   border-radius: var(--ext-radius);
-  background: var(--ext-well);
+  background: color-mix(in srgb, currentColor 8%, var(--ext-well));
   line-height: 1.4;
 }
 .ext-ai-notice__body {

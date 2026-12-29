@@ -199,4 +199,8 @@ describe("padrão visual", () => {
       ),
     ).toEqual([]);
   });
+
+  it("não usa <hr> para separar contextos", () => {
+    expect(offenders((code) => /<hr\b/i.test(code))).toEqual([]);
+  });
 });

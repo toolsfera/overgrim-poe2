@@ -3,9 +3,10 @@
     v-if="callout"
     class="ext-note ext-note--callout"
     :class="tone !== 'muted' && `ext-note--${tone}`"
-    :role="tone === 'bad' ? 'alert' : 'note'"
+    :data-tone="tone"
+    :role="tone === 'bad' ? 'alert' : tone === 'warn' ? 'status' : 'note'"
   >
-    <ExtIcon :name="icon ?? 'tip'" class="ext-note__icon" />
+    <ExtIcon :name="icon ?? DEFAULT_ICON[tone]" class="ext-note__icon" />
     <div class="ext-note__content">
       <strong v-if="title" class="ext-note__title">{{ title }}</strong>
       <span class="ext-note__body"
@@ -27,11 +28,22 @@
 import type { IconName } from "../icons/icons";
 import ExtIcon from "./ExtIcon.vue";
 
+type NoteTone = "muted" | "tip" | "info" | "good" | "warn" | "bad";
+
+const DEFAULT_ICON: Record<NoteTone, IconName> = {
+  muted: "tip",
+  tip: "tip",
+  info: "info",
+  good: "check",
+  warn: "warning",
+  bad: "warning",
+};
+
 /** Recado curto: explicação apagada, aviso, erro ou nota destacada (`callout`). */
 withDefaults(
   defineProps<{
     text?: string;
-    tone?: "muted" | "good" | "warn" | "bad";
+    tone?: NoteTone;
     callout?: boolean;
     icon?: IconName;
     title?: string;
