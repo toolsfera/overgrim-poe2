@@ -50,11 +50,12 @@ const describe = (error: unknown) =>
   error instanceof Error ? (error.stack ?? error.message) : String(error);
 
 /** Erro da tela só aparecia no console, que ninguém vê: agora vai também para o log do app. */
-export function reportClientError(error: unknown): void {
+export function reportClientError(error: unknown, where?: string): void {
+  const detail = describe(error);
   fetch(CLIENT_ERROR_ROUTE, {
     method: "POST",
     headers,
-    body: JSON.stringify(describe(error)),
+    body: JSON.stringify(where ? `[${where}] ${detail}` : detail),
   }).catch(() => undefined);
 }
 

@@ -3,7 +3,9 @@
   <div v-if="docked">
     <Teleport :to="dockPanel ?? 'body'" :disabled="!dockPanel">
       <div v-show="activeDockId === config.wmId" class="ext-docked">
-        <slot :isEditing="false" :isMoving="false" />
+        <AppErrorBoundary :where="config.wmType">
+          <slot :isEditing="false" :isMoving="false" />
+        </AppErrorBoundary>
       </div>
     </Teleport>
   </div>
@@ -11,7 +13,9 @@
   <div v-else-if="sided">
     <Teleport :to="sidePanel ?? 'body'" :disabled="!sidePanel">
       <div v-show="activeSideId === config.wmId" class="ext-sided">
-        <slot :isEditing="sideEditingId === config.wmId" :isMoving="false" />
+        <AppErrorBoundary :where="config.wmType">
+          <slot :isEditing="sideEditingId === config.wmId" :isMoving="false" />
+        </AppErrorBoundary>
       </div>
     </Teleport>
   </div>
@@ -65,7 +69,10 @@
           />
           <span>{{ widgetName }}</span>
         </button>
-        <slot :isEditing="isEditing" :isMoving="dragging || movingHud" />
+        <!-- [ext] um erro fica nesta janela, sem levar as outras junto -->
+        <AppErrorBoundary :where="config.wmType" framed>
+          <slot :isEditing="isEditing" :isMoving="dragging || movingHud" />
+        </AppErrorBoundary>
       </div>
       <!-- [ext] Segurar a borda move a janela, sem ligar nada antes. -->
       <template v-if="movable && !movingHud">
@@ -265,6 +272,7 @@ import { watch } from "vue"; // [ext]
 
 import { Host } from "@/web/background/IPC"; // [ext]
 import { registry } from "./widget-registry"; // [ext]
+import AppErrorBoundary from "@/ext/ui/components/feedback/AppErrorBoundary.vue"; // [ext]
 import ExtIcon from "@/ext/ui/components/ExtIcon.vue"; // [ext]
 import { useGameButtons } from "@/ext/ui/hud/game-button"; // [ext]
 import {
@@ -323,7 +331,7 @@ function useRemovable(remove: () => void) {
 }
 
 export default defineComponent({
-  components: { ExtIcon },
+  components: { AppErrorBoundary, ExtIcon },
   props: {
     config: {
       type: Object as PropType<Widget & { anchor: Anchor }>,

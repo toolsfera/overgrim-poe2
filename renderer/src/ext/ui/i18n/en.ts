@@ -2736,6 +2736,12 @@ export const en = {
     trend_down: "Price trending down",
     trend_up: "Price trending up",
   },
+  error_boundary: {
+    title: "This window crashed",
+    text: "The others keep working.",
+    retry: "Try again",
+    report: "Tell us about it",
+  },
   empty_state: {
     default_headline: "Nothing on the table.",
     search_headline: "No trail found.",

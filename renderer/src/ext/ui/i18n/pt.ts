@@ -2736,6 +2736,12 @@ export const pt: ExtMessages = {
     trend_down: "Preço em queda",
     trend_up: "Preço em alta",
   },
+  error_boundary: {
+    title: "Esta janela travou",
+    text: "As outras continuam funcionando.",
+    retry: "Tentar de novo",
+    report: "Contar para a gente",
+  },
   empty_state: {
     default_headline: "Nada por aqui.",
     search_headline: "Nenhum rastro encontrado.",
