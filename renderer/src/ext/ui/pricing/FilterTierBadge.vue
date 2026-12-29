@@ -7,7 +7,7 @@
     :title="tooltipBody"
   >
     <span
-      v-if="showsRoll(best)"
+      v-if="!noRoll && showsRoll(best)"
       class="ext-ftier__roll"
       :data-level="best.rollLevel"
       >{{ t("crafting.tiers.roll_short") }} {{ best.rollPct }}%</span
@@ -45,6 +45,8 @@ const props = defineProps<{
   rows: readonly ModTierRow[];
   /** O roll embaixo da nota, e não ao lado. */
   stacked?: boolean;
+  /** Só a nota: o roll fica na dica. */
+  noRoll?: boolean;
 }>();
 
 const { t, locale } = useExtI18n();

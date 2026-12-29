@@ -130,6 +130,7 @@ O `cta` tem a altura do nível 2, com 1rem dos lados e letra de 1rem. A letra da
 - **Ordinal:** a fonte do jogo não tem `º` nem `ª`, e o sinal some. Escreva "4 encaixes" ou "quarto".
 - **Nome do jogo, um só:** o nome aparece como a pessoa o vê no jogo, sem o inglês ao lado nem na dica. Quem decide é `adapters/ee2-data/shown-names.ts`, pelas opções do jogo; a busca continua achando pelos dois.
 - **Abas ou lado a lado:** aba quando se vê uma parte por vez (Ctrl+D, Endgame); lado a lado quando se compara. Botão que abre conteúdo no fim de uma coluna que rola esconde o que abriu: use aba no alto.
+- **Motivo ao lado de um item:** uma ou duas palavras em coluna própria ("faltam 32%"), a frase inteira na dica, e nada quando só repete o item.
 - **Loader:** `ExtLoader`, sempre no centro do espaço onde aparece, na largura e na altura. O que já está na tela fica enquanto atualiza.
 - **Anúncios iguais:** o que varia vira coluna (`core/trade/listing-columns.ts`), com o melhor valor em destaque; o que é igual em todos aparece uma vez.
 - **Cuidado numa linha:** `ExtAlertIcon`, um ícone amarelo com o motivo na dica. Nada de frase colorida no meio da lista.

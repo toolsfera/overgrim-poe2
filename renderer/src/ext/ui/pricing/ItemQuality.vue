@@ -67,7 +67,11 @@
         @update:model-value="savedTab = $event"
       />
       <!-- Os mods, uma linha cada: serve ou não, lugar no guia e nota do tier. -->
-      <div v-if="tab === 'mods'" class="ext-quality__groups">
+      <div
+        v-if="tab === 'mods'"
+        class="ext-quality__groups"
+        :data-cols="!compact || undefined"
+      >
         <section
           v-for="group in shownGroups"
           :key="group.id"
@@ -79,19 +83,12 @@
             <span class="ext-quality__count">{{ group.rows.length }}</span>
           </h4>
           <p v-if="group.line" class="ext-quality__unused">{{ group.line }}</p>
-          <ul
-            v-for="part in group.line ? [] : group.parts"
-            :key="part.rows[0].key"
-            class="ext-quality__list"
-          >
-            <li v-if="part.shared" class="ext-quality__shared">
-              {{ part.shared }}
-            </li>
+          <ul v-else class="ext-quality__list">
             <li
-              v-for="row in part.rows"
+              v-for="row in group.rows"
               :key="row.key"
               class="ext-quality__row"
-              :title="compact ? rowHint(row) : undefined"
+              :title="rowHint(row)"
             >
               <ExtIcon
                 :class="{ 'ext-quality__ok': row.fits }"
@@ -106,28 +103,24 @@
                 <span v-if="row.kind" class="ext-quality__kind">{{
                   row.kind
                 }}</span>
-                <span
-                  v-for="note in compact || part.shared ? [] : row.notes"
-                  :key="note.text"
-                  class="ext-quality__note"
-                  :title="note.title"
-                  >{{ note.text }}</span
-                >
               </span>
-              <span
-                v-if="row.rank && !compact"
-                class="ext-quality__rank"
-                :title="rankHint(row.rank)"
-                >{{
-                  t(
-                    modGuide?.kind === "template"
-                      ? "quality.template.rank"
-                      : "quality.guide_rank",
-                    { rank: row.rank },
-                  )
-                }}</span
-              >
-              <ExtFilterTierBadge v-if="row.tiers.length" :rows="row.tiers" />
+              <span v-if="!compact" class="ext-quality__why">{{
+                whyText(row.notes)
+              }}</span>
+              <span v-if="!compact" class="ext-quality__rank">{{
+                row.rank &&
+                t(
+                  modGuide?.kind === "template"
+                    ? "quality.template.rank"
+                    : "quality.guide_rank",
+                  { rank: row.rank },
+                )
+              }}</span>
+              <ExtFilterTierBadge
+                v-if="row.tiers.length"
+                :rows="row.tiers"
+                :no-roll="!compact"
+              />
             </li>
           </ul>
         </section>
@@ -493,8 +486,10 @@ interface Row {
 }
 
 interface Note {
+  /** Uma ou duas palavras, para a coluna. */
+  short: string;
+  /** A frase inteira, na dica da linha. */
   text: string;
-  title?: string;
 }
 
 function guideReasons(label: string, refs: string[]): FitReason[] {
@@ -563,6 +558,11 @@ const modRows = computed(() => rows.value.filter((row) => !row.fromBase));
 
 const marketWeights = shallowRef<RareEstimateWeights>();
 
+const why = computed(() => msg.value.why);
+/** Mana, defesa, velocidade...: o próprio mod já diz, e a coluna fica vazia. */
+const whyShort = (kind: string) =>
+  (why.value as Record<string, string | undefined>)[kind] ?? "";
+
 /** Por que um mod fora do guia ainda interessa: ajuda a build ou ajuda a vender. */
 function maybeNotes(row: Row): Note[] {
   const notes: Note[] = [];
@@ -571,10 +571,8 @@ function maybeNotes(row: Row): Note[] {
     if (!interest) continue;
     const gems = interest.kind === "skills" ? interest.gems : [];
     notes.push({
-      text: t(`quality.maybe.${interest.kind}`, {
-        gems: gems.slice(0, GEMS_SHOWN).join(", "),
-      }),
-      title: gems.length > GEMS_SHOWN ? gems.join(", ") : undefined,
+      short: whyShort(interest.kind),
+      text: t(`quality.maybe.${interest.kind}`, { gems: gems.join(", ") }),
     });
     break;
   }
@@ -584,7 +582,7 @@ function maybeNotes(row: Row): Note[] {
     modPoints(row.rolled, marketWeights.value, itemSlot(props.item)) >=
       SOUGHT_AFTER_POINTS
   )
-    notes.push({ text: t("quality.maybe.sells") });
+    notes.push({ short: why.value.sells, text: t("quality.maybe.sells") });
   return notes;
 }
 
@@ -640,7 +638,7 @@ const groups = computed(() => {
       ...plain(row),
       fits: isGuideBase.value,
       notes: (isGuideBase.value
-        ? [{ text: t("quality.from_guide_base") }]
+        ? [{ short: why.value.base, text: t("quality.from_guide_base") }]
         : []) as Note[],
     }));
   const others = modRows.value
@@ -669,30 +667,20 @@ const showHeader = computed(
 const relevant = computed(() =>
   relevantMods(groups.value, (row) => row.tiers[0]?.grade),
 );
+const whyText = (notes: Note[]) =>
+  notes
+    .map((note) => note.short)
+    .filter(Boolean)
+    .join(", ");
 const showAll = shallowRef(false);
 watch(
   () => props.item,
   () => (showAll.value = false),
 );
-type GroupRow = (typeof groups.value)[number]["rows"][number];
-/** O mesmo motivo em vários mods aparece uma vez, em cima deles. */
-function partsOf(id: string, rows: GroupRow[]) {
-  if (id !== "maybe" || props.compact) return [{ shared: "", rows }];
-  const byNote = new Map<string, GroupRow[]>();
-  for (const row of rows) {
-    const note = row.notes.map(({ text }) => text).join(". ");
-    byNote.set(note, [...(byNote.get(note) ?? []), row]);
-  }
-  return [...byNote].map(([note, same]) => ({
-    shared: same.length > 1 ? note : "",
-    rows: same,
-  }));
-}
 const shownGroups = computed(() =>
   (props.compact && !showAll.value ? relevant.value.groups : groups.value).map(
     (group) => ({
       ...group,
-      parts: partsOf(group.id, group.rows),
       // O que não serve só precisa do nome: a nota do tier está em "Tiers e valores".
       line:
         group.id === "useless" && !props.compact
@@ -1015,32 +1003,42 @@ const openSlots = computed(() => {
   return t("quality.slots_open", { prefix, suffix });
 });
 
-/** Muitas habilidades viram "6 habilidades"; os nomes ficam na dica do mouse. */
+/** Muitas habilidades viram "6 habilidades". */
 const GEMS_SHOWN = 2;
 function reasonNote(reason: Exclude<FitReason, { kind: "priority" }>): Note {
+  const fill = (text: string, n: number) => text.replace("{n}", num(n));
   switch (reason.kind) {
     case "res":
-      return { text: t("quality.reason.res", { missing: reason.missing }) };
+      return {
+        short: fill(why.value.res, reason.missing),
+        text: t("quality.reason.res", { missing: reason.missing }),
+      };
     case "chaos":
       return {
+        short: fill(why.value.res, reason.target - reason.value),
         text: t("quality.reason.chaos", {
           value: reason.value,
           target: reason.target,
         }),
       };
     case "pool":
-      return { text: t("quality.reason.pool") };
+      return { short: why.value.pool, text: t("quality.reason.pool") };
     case "spirit":
-      return { text: t("quality.reason.spirit", { missing: reason.missing }) };
-    case "gem-level": {
-      const gems = reason.gems.join(", ");
-      return reason.gems.length > GEMS_SHOWN
-        ? {
-            text: t("quality.reason.gem_level_many", { n: reason.gems.length }),
-            title: gems,
-          }
-        : { text: t("quality.reason.gem_level", { gems }) };
-    }
+      return {
+        short: fill(why.value.spirit, reason.missing),
+        text: t("quality.reason.spirit", { missing: reason.missing }),
+      };
+    case "gem-level":
+      return {
+        short: fill(
+          reason.gems.length === 1 ? why.value.skill : why.value.skills_n,
+          reason.gems.length,
+        ),
+        text:
+          reason.gems.length > GEMS_SHOWN
+            ? t("quality.reason.gem_level_many", { n: reason.gems.length })
+            : t("quality.reason.gem_level", { gems: reason.gems.join(", ") }),
+      };
   }
 }
 </script>
@@ -1155,11 +1153,7 @@ function reasonNote(reason: Exclude<FitReason, { kind: "priority" }>): Note {
 [data-group="useless"] .ext-quality__row {
   color: var(--ext-muted);
 }
-.ext-quality__list + .ext-quality__list {
-  margin-top: var(--ext-space-2);
-}
-.ext-quality__unused,
-.ext-quality__shared {
+.ext-quality__unused {
   margin: 0;
   color: var(--ext-muted);
   font-size: 0.8125rem;
@@ -1184,24 +1178,41 @@ function reasonNote(reason: Exclude<FitReason, { kind: "priority" }>): Note {
   color: var(--ext-muted);
   font-size: 0.75rem;
 }
-.ext-quality__note {
-  margin-left: var(--ext-space-2);
-  color: var(--ext-muted);
-  font-size: 0.75rem;
+/* O mod fica com a largura que sobra; motivo, lugar no guia e nota, em coluna, só com a que usam. */
+.ext-quality__groups[data-cols] {
+  grid-template-columns: 1rem minmax(0, 1fr) repeat(3, auto);
+  column-gap: var(--ext-space-3);
 }
-.ext-quality__note[title] {
-  cursor: help;
+.ext-quality__groups[data-cols]
+  :is(.ext-quality__group, .ext-quality__list, .ext-quality__row) {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+.ext-quality__groups[data-cols]
+  :is(.ext-quality__group-title, .ext-quality__unused) {
+  grid-column: 1 / -1;
+}
+.ext-quality__groups[data-cols] .ext-quality__mod {
+  grid-column: 2;
+}
+.ext-quality__groups[data-cols] .ext-ftier {
+  grid-column: 5;
+}
+.ext-quality__groups[data-cols] :deep(.ext-ftier__grade) {
+  width: 4.5rem;
+}
+.ext-quality__why {
+  grid-column: 3;
+  color: var(--ext-muted);
+  font-size: 0.8125rem;
+  white-space: nowrap;
 }
 .ext-quality__rank {
-  flex: none;
+  grid-column: 4;
   color: var(--ext-gold);
   font-size: 0.8125rem;
   white-space: nowrap;
-  cursor: help;
-}
-/* Sem tier conhecido, guarda o lugar da nota: os números do guia ficam em coluna. */
-.ext-quality__rank:last-child {
-  margin-right: calc(5.5rem + var(--ext-space-3));
 }
 .ext-quality__more {
   align-self: start;
