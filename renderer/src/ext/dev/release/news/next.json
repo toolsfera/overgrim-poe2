@@ -21,8 +21,8 @@
     },
     {
       "type": "changed",
-      "pt": "Verificador de build: sua peça frente a frente com a do guia, e Gemas e O que ajuda com a habilidade escolhida sempre à vista.",
-      "en": "Build Checker: your piece facing the guide's, and Gems and What helps keep the chosen skill in view."
+      "pt": "Verificador de build: sua peça ao lado da do guia. Gemas e O que ajuda mantêm a habilidade à vista. A releitura mostra o progresso.",
+      "en": "Build Checker: compare your item to the guide’s, keep the chosen skill visible in Gems and What helps, and see build refresh progress."
     },
     {
       "type": "added",
@@ -31,8 +31,8 @@
     },
     {
       "type": "added",
-      "pt": "Novo layout V3 do overlay: menu horizontal no topo, coluna lateral dedicada e barra O Decisor no rodapé com atalhos de HUD.",
-      "en": "New V3 overlay layout: horizontal top menu, dedicated side column, and The Decider footer bar with HUD shortcuts."
+      "pt": "Overlay V3 com menu no topo, coluna lateral e O Decisor com atalhos de HUD. Ao voltar ao jogo, o overlay reabre se estava aberto.",
+      "en": "V3 overlay with a top menu, side column and The Decider HUD shortcuts. The overlay reopens if it was open when you left the game."
     },
     {
       "type": "changed",

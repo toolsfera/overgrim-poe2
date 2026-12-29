@@ -4,6 +4,7 @@ All notable changes to Overgrim. The base app changes are in the [Exiled Exchang
 
 ## Unreleased
 
+- The overlay returns in the state you left it when you switch back to the game. Build updates show progress until the build is read again.
 - Windows: one structure for every panel window (header, filters, body, side column and a footer that stays in view), four button weights with a single highlighted action per screen, and neutral secondary buttons.
 - Story: chapters with their names at the top, larger portraits on real cards, and a faceless figure in place of the crest until a portrait loads. A portrait that loaded or failed is not requested again.
 - Campaign: each act shows how much is done, areas follow a path with your position marked, and what you left behind became cards to tick off.
@@ -29,7 +30,10 @@ All notable changes to Overgrim. The base app changes are in the [Exiled Exchang
 - Buying: listings of a unique became a table with one column per mod that varies. Sort by any of them, the best value stands out, and mods that are the same in all show once. Going to the hideout now says it needs your trade account, next to the sign in button.
 - Gems over the game: a button opens Path of Building in front of the game (or brings it back), and the build you saved is read as soon as you return.
 - Ctrl+D: the window takes the full height of the screen, with the craft status pinned at the bottom. In the build column, what helps and the guide comparison share the first tab, next orb and tiers have their own, and the list of mods is half as tall: the mod on one side, a one or two word reason, the guide rank and the tier in aligned columns, with the full sentence on hover. Fractured, desecrated, corrupted, rune and implicit mods show the icon of what gave them.
-- Build Checker: the defences have more room around them and a faint outline in the colour of their status.
+- Build Checker: the defences have more room around them and a faint outline in the colour of their status. Defences and Upgrades now have a title each.
+- Quick price: clicking a name opens the market box over the panel, and closing the Ctrl+D window you opened from the panel no longer closes everything.
+- Buying: currency and materials that nobody lists one by one show the rate for the amount you want and the link to the bulk trade, instead of saying nobody sells them.
+- Menus that open over the content (pieces, all windows, the build step and the bars) darken what is behind, and the piece menu closes as soon as the mouse leaves the pieces.
 - Outlines: thin red lines are gone from windows, boxes, buttons and tabs. They are now a faint light line, brighter under the mouse and on the chosen one. Red around something means only an error.
 - Names follow the game: with the game in Portuguese, the English name no longer shows up beside every item, gem, area and character.
 - New: if you turned on "Show item names in English" or "Show skill names in English" in the game options, the addon follows each one on its own, reads items copied that way and looks for them by the right name. There is a switch for each in Settings, General.
