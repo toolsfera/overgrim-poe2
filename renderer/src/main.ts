@@ -45,6 +45,9 @@ import { installErrorLog } from "./ext/adapters/host/feedback-client"; // [ext]
   if (import.meta.env.DEV) {
     app.config.performance = true;
     console.error("DEV MODE");
+    // [ext] inspetor de classes e medidas, no canto de baixo
+    const { installInspector } = await import("./ext/dev/inspector/inspector");
+    installInspector();
   }
 })().catch((err: unknown) => {
   console.error("[boot] failed to mount app", err);
