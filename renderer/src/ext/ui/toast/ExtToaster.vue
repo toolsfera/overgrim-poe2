@@ -2,6 +2,16 @@
   <div class="ext-theme ext-toaster" role="status" aria-live="polite">
     <TransitionGroup name="ext-toast">
       <div
+        v-if="pobUpdating"
+        key="pob-update"
+        class="ext-toast ext-toast--info ext-toast--progress"
+      >
+        <ExtIcon name="spinner" spin class="ext-toast__icon" />
+        <p class="ext-toast__summary">
+          {{ t("build_checker.pob_app.updating") }}
+        </p>
+      </div>
+      <div
         v-for="toast in toasts"
         :key="toast.id"
         class="ext-toast"
@@ -40,6 +50,7 @@
         />
       </div>
     </TransitionGroup>
+    <PobForceDialog />
   </div>
 </template>
 
@@ -48,6 +59,8 @@ import type { IconName } from "../icons/icons";
 import { useI18n } from "vue-i18n";
 import { ExtButton, ExtIcon } from "../components";
 import { useExtI18n } from "../i18n";
+import PobForceDialog from "../build-checker/PobForceDialog.vue";
+import { pobUpdating } from "../build-checker/pob-update";
 import {
   dismissToast,
   pauseToast,
@@ -125,6 +138,9 @@ const ICONS: Record<ToastSeverity, IconName> = {
 }
 .ext-toast--info {
   --tone: var(--ext-gold);
+}
+.ext-toast--progress {
+  pointer-events: none;
 }
 .ext-toast--warn {
   --tone: var(--ext-verdict-caution);

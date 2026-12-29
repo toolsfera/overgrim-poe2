@@ -1,4 +1,5 @@
 export const checkerEn = {
+  improvements: "Improvements",
   defence: {
     title: "Defences",
     pool: "Life + ES",
@@ -302,6 +303,7 @@ export const checkerEn = {
 };
 
 export const checkerPt: typeof checkerEn = {
+  improvements: "Melhorias",
   defence: {
     title: "Defesas",
     pool: "Vida + escudo",

@@ -4,11 +4,11 @@
     <ExtButton
       :small="small"
       :variant="secondary ? 'ghost' : 'default'"
-      :loading="busy"
+      :loading="busy || pobUpdating"
       icon="refresh"
       :hint="t('build_checker.refresh_hint')"
       :label="t('build_checker.refresh')"
-      @click="emit('refresh')"
+      @click="refresh"
     />
   </span>
 </template>
@@ -17,6 +17,8 @@
 import { ExtButton } from "../components";
 import { useExtI18n } from "../i18n";
 import PobOpenButton from "./PobOpenButton.vue";
+import { pobStatus } from "./pob-app-store";
+import { pobUpdating, usePobUpdate } from "./pob-update";
 
 /** Abrir o PoB para importar o personagem e ler de novo a build que ele salvou. */
 defineProps<{
@@ -28,6 +30,17 @@ defineProps<{
 }>();
 const emit = defineEmits<{ (e: "refresh"): void }>();
 const { t } = useExtI18n();
+const { update } = usePobUpdate();
+
+/**
+ * Com o PoB instalado, traz o personagem dele antes de reler (a releitura vem junto, no sucesso).
+ * Sem ele, ou sem atualização automática, só relê a build salva.
+ */
+async function refresh() {
+  if (!pobStatus.value?.exe) return emit("refresh");
+  const outcome = await update();
+  if (outcome === "plain") emit("refresh");
+}
 </script>
 
 <style scoped>

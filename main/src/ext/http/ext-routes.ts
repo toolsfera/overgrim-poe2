@@ -32,9 +32,12 @@ import { readCurrentCharacter } from "../build-files/current-character";
 import { CURRENT_CHARACTER_ROUTE } from "../../../../ipc/ext/current-character";
 import {
   POB_APP_CLOSE_ROUTE,
+  POB_APP_FORCE_PARAM,
   POB_APP_OPEN_ROUTE,
   POB_APP_ROUTE,
+  type PobAppResponse,
 } from "../../../../ipc/ext/pob-app";
+import type { LocalFunction } from "../dev/local-function";
 import {
   closePobApp,
   openPobApp,
@@ -121,6 +124,7 @@ export interface ExtRoutesDeps {
   /** Pasta Documentos do usuário (no app, `app.getPath("documents")`). */
   documentsDir: () => string;
   devServerUrl?: string;
+  localFunction?: LocalFunction;
   spawn?: SpawnFn;
   toolStorage?: ToolStorage;
   /** Dados do jogo que o app troca sem reinstalar, e a versão instalada pelo log. */
@@ -310,7 +314,16 @@ async function handle(
     return;
   }
   if (url.pathname === POB_APP_OPEN_ROUTE && req.method === "POST") {
-    sendJson(res, 200, await openPobApp(await pobAppOptions(deps)));
+    const opts = await pobAppOptions(deps);
+    const force = url.searchParams.get(POB_APP_FORCE_PARAM) === "1";
+    const local = deps.localFunction
+      ? await deps.localFunction<PobAppResponse>(
+          "pob-open",
+          { ...opts, force },
+          { timeoutMs: 60_000 },
+        )
+      : null;
+    sendJson(res, 200, local ?? (await openPobApp(opts)));
     return;
   }
   if (url.pathname === POB_APP_CLOSE_ROUTE && req.method === "POST") {

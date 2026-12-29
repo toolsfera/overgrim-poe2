@@ -175,6 +175,9 @@
         <p v-for="(e, i) in errors" :key="i" class="ext-bc__error">{{ e }}</p>
         <!-- Quem é o personagem, antes do que melhorar nele: vale para as três abas. -->
         <div v-if="analysis" class="ext-bc__self">
+          <h3 v-if="analysis.defences.length" class="ext-bc__title">
+            {{ t("build_checker.defence.title") }}
+          </h3>
           <DefenceTiles
             v-if="analysis.defences.length"
             :rows="analysis.defences"
@@ -226,6 +229,9 @@
             </div>
           </ExtWell>
         </div>
+        <h3 v-if="analysis" class="ext-bc__title">
+          {{ t("build_checker.improvements") }}
+        </h3>
         <BuildCheckerReport v-if="analysis" ref="report" :analysis="analysis" />
         <BuildReportTips
           v-if="analysis"
@@ -313,7 +319,7 @@ import {
   awaitingBuildFile,
   buildBusy,
   buildPending,
-  buildRefreshTick,
+  registerBuildRefresh,
   selectedBuild,
   selectedBuildKey,
   selectedBuildForEngine,
@@ -877,15 +883,20 @@ export default defineComponent({
         ),
     );
     // Pedido de outra tela para ler a build de novo; a de um link é baixada outra vez.
-    watch(buildRefreshTick, () =>
-      inBackground(
-        (async () => {
+    onBeforeUnmount(
+      registerBuildRefresh(async () => {
+        try {
           const link = props.config.pobLink;
           if (link && pastedXml.value) await loadLink(link);
           await refreshLists();
           await refreshPobStatus();
-        })(),
-      ),
+        } catch (e) {
+          busy.value = false;
+          doneReading();
+          errors.value = [String(e)];
+          throw e;
+        }
+      }),
     );
     // De volta ao jogo vindo de outro programa: confere os arquivos na hora, e só refaz a conta
     // se a build ou o guia mudou.
@@ -1076,6 +1087,11 @@ export default defineComponent({
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--ext-space-3);
+}
+.ext-bc__title {
+  margin: 0;
+  color: var(--ext-gold);
+  font: normal var(--ext-text-box) / 1.3 var(--ext-font-display);
 }
 .ext-bc__live {
   display: flex;

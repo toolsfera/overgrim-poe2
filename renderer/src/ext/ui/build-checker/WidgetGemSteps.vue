@@ -210,8 +210,8 @@ import {
   selectedBuild,
   selectedBuildForEngine,
 } from "./selected-build";
-import { openPobApp, pobStatus, refreshPobStatus } from "./pob-app-store";
-import { showToast } from "../toast/toast-store";
+import { pobStatus, refreshPobStatus } from "./pob-app-store";
+import { usePobUpdate } from "./pob-update";
 import { buildLag } from "./stage-step-store";
 import { GEM_STEPS_TYPE } from "./use-pinned-gems";
 
@@ -463,16 +463,12 @@ export default defineComponent({
     }
 
     const openingPob = ref(false);
+    const { update: updatePob } = usePobUpdate();
     async function openPob() {
       if (openingPob.value) return;
       openingPob.value = true;
-      const detail = await openPobApp();
+      await updatePob();
       openingPob.value = false;
-      if (detail)
-        showToast({
-          severity: "error",
-          summary: t("build_checker.pob_app.failed", { detail }),
-        });
     }
     refreshPobStatus().catch(() => undefined);
 

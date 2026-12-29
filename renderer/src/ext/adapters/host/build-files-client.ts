@@ -17,6 +17,7 @@ import {
 } from "@ipc/ext/build-files";
 import {
   POB_APP_CLOSE_ROUTE,
+  POB_APP_FORCE_PARAM,
   POB_APP_OPEN_ROUTE,
   POB_APP_ROUTE,
   type PobAppResponse,
@@ -76,13 +77,19 @@ export async function trashBuildFile(
 /** Path of Building instalado: situação, abrir e fechar (como o X da janela). */
 export async function pobApp(
   action: "status" | "open" | "close",
+  opts: { force?: boolean } = {},
 ): Promise<
   Result<PobAppResponse, { kind: "host-unreachable"; detail: string }>
 > {
   if (action === "status") return await getJson<PobAppResponse>(POB_APP_ROUTE);
+  if (action === "close")
+    return await getJson<PobAppResponse>(POB_APP_CLOSE_ROUTE, "POST");
+  const query = opts.force ? `?${POB_APP_FORCE_PARAM}=1` : "";
+  // Abrir pode incluir a atualização do personagem, que espera o PoB baixar.
   return await getJson<PobAppResponse>(
-    action === "open" ? POB_APP_OPEN_ROUTE : POB_APP_CLOSE_ROUTE,
+    POB_APP_OPEN_ROUTE + query,
     "POST",
+    OPEN_TIMEOUT_MS,
   );
 }
 
@@ -102,16 +109,18 @@ export async function fetchCurrentCharacter(): Promise<
 
 /** O app responde em milésimos: sem resposta nisto, a tela diz o que houve em vez de girar. */
 const TIMEOUT_MS = 15_000;
+const OPEN_TIMEOUT_MS = 70_000;
 
 async function getJson<T>(
   url: string,
   method: "GET" | "POST" = "GET",
+  timeoutMs = TIMEOUT_MS,
 ): Promise<Result<T, { kind: "host-unreachable"; detail: string }>> {
   try {
     const res = await fetch(url, {
       method,
       headers: { [EXT_CLIENT_HEADER]: "1" },
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
     });
     if (!res.ok)
       return err({ kind: "host-unreachable", detail: `HTTP ${res.status}` });

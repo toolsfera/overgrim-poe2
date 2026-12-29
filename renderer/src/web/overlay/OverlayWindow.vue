@@ -122,6 +122,7 @@ import TradeDialog from "@/ext/ui/trade/TradeDialog.vue"; // [ext]
 import { xpEditing } from "@/ext/ui/leveling/xp-edit-store"; // [ext]
 import ExtToaster from "@/ext/ui/toast/ExtToaster.vue";
 import { toasts } from "@/ext/ui/toast/toast-store"; // [ext]
+import { pobUpdating } from "@/ext/ui/build-checker/pob-update"; // [ext]
 import { isHiddenInGame } from "@/ext/ui/hud/game-widgets"; // [ext]
 import { edgePadding } from "@/ext/adapters/ee2-config/addon-settings"; // [ext]
 import HudSwitch from "@/ext/ui/hud/HudSwitch.vue"; // [ext]
@@ -399,7 +400,7 @@ export default defineComponent({
       if (active.value) return true;
       if (showEditingNotification.value) return true;
       if (AppConfig().logKeys) return true;
-      if (toasts.value.length) return true; // [ext] resposta de um atalho
+      if (toasts.value.length || pobUpdating.value) return true; // [ext] resposta de um atalho
       // [ext] avisos da build e da área
       if (stepPushed.value) return true;
 

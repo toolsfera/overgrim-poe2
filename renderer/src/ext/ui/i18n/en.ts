@@ -1083,6 +1083,18 @@ export const en = {
       close_hint:
         "Close Path of Building. It still asks first if there are unsaved changes.",
       failed: "Could not open or close Path of Building: {detail}",
+      updating: "Updating your build…",
+      synced: "Character updated",
+      sync_failed: "PoB did not bring the character.",
+      rate_limited: "Updated a moment ago",
+      rate_detail: "Wait {seconds} s to update again, or force it.",
+      force_title: "Update anyway?",
+      force_text:
+        "The last update was a moment ago. You can try again in {seconds} s.",
+      force_risk:
+        "Forcing asks GGG for the character again. Ask too often and it blocks you for a while.",
+      force_confirm: "Force now",
+      force_cancel: "Wait",
     },
     trash: {
       title: "Delete the Path of Building build",

@@ -28,6 +28,7 @@ import { Feedback } from "./ext/feedback/routes"; // [ext]
 import type { LogFiles } from "./ext/feedback/log-files"; // [ext]
 import { FEEDBACK_URL } from "../../ipc/ext/feedback"; // [ext]
 import { APP_NOTICES_URL, GAME_DATA_URL } from "../../ipc/ext/brand"; // [ext]
+import { localFunction } from "./ext/dev/local-function"; // [ext]
 
 export const server = createServer();
 const websocketServer = new WebSocketServer({ noServer: true });
@@ -186,6 +187,7 @@ export async function startServer(
     loadConfig: async () => await configStore.load(),
     documentsDir: () => app.getPath("documents"),
     devServerUrl: process.env.VITE_DEV_SERVER_URL,
+    localFunction: inDev ? localFunction : undefined,
     lootFilter: {
       documentsDir: devProfileDir && path.join(devProfileDir, "Documents"),
       cacheDir: path.join(app.getPath("userData"), "apt-data", "loot-filter"),

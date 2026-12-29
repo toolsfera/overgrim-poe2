@@ -1086,6 +1086,18 @@ export const pt: ExtMessages = {
       close_hint:
         "Fechar o Path of Building. Se houver alteração não salva, ele pergunta antes.",
       failed: "Não consegui abrir ou fechar o Path of Building: {detail}",
+      updating: "Atualizando a build…",
+      synced: "Personagem atualizado",
+      sync_failed: "O PoB não trouxe o personagem.",
+      rate_limited: "Atualizou há pouco",
+      rate_detail: "Espere {seconds} s para atualizar de novo, ou force.",
+      force_title: "Atualizar mesmo assim?",
+      force_text:
+        "A última atualização foi há pouco. Dá para tentar de novo em {seconds} s.",
+      force_risk:
+        "Forçar pede o personagem de novo à GGG. Se pedir demais, ela barra por um tempo.",
+      force_confirm: "Forçar agora",
+      force_cancel: "Esperar",
     },
     trash: {
       title: "Apagar a build do Path of Building",

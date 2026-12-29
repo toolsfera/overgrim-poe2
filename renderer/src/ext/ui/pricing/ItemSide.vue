@@ -9,7 +9,7 @@
               small
               secondary
               :busy="buildBusy"
-              @refresh="buildRefreshTick++"
+              @refresh="refreshBuildFromItem"
             />
           </div>
           <ExtBadge
@@ -49,7 +49,7 @@ import { useModGuide } from "../build-checker/mod-guide";
 import PobActions from "../build-checker/PobActions.vue";
 import {
   buildBusy,
-  buildRefreshTick,
+  refreshSelectedBuild,
   selectedBuild,
 } from "../build-checker/selected-build";
 import CraftLogPanel from "../craft-log/CraftLogPanel.vue";
@@ -65,6 +65,9 @@ import { isWaystone } from "./use-item-views";
  */
 defineProps<{ item: ParsedItem }>();
 const { t } = useExtI18n();
+function refreshBuildFromItem() {
+  refreshSelectedBuild().catch(() => undefined);
+}
 /** Sem build, o guia ou modelo que marca os mods. */
 const { guide } = useModGuide(() => undefined);
 const wm = inject<WidgetManager>("wm")!;
