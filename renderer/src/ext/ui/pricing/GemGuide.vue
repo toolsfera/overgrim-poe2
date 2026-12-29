@@ -1,80 +1,56 @@
 <template>
-  <div v-if="uncutView" class="ext-theme ext-gemguide">
-    <p class="ext-gemguide__head">
-      <span class="ext-gemguide__kind">{{ uncutView.title }}</span>
+  <section v-if="view" class="ext-theme ext-gemguide">
+    <header>
+      <ExtSlot size="2.5rem" :image="view.icon" icon="gem" />
+      <div>
+        <h3>{{ view.name }}</h3>
+        <p>{{ view.about }}</p>
+      </div>
+    </header>
+
+    <p
+      v-if="answer"
+      class="ext-gemguide__answer"
+      :data-tone="answer.tone"
+      role="status"
+    >
+      <ExtIcon :name="answer.icon" />
+      <span>
+        <strong>{{ answer.title }}</strong>
+        {{ answer.detail }}
+      </span>
+      <span v-if="answer.gain" :title="answer.gain.hint">{{
+        answer.gain.text
+      }}</span>
     </p>
 
-    <p v-if="!hasBuildGuide" class="ext-gemguide__note">
-      {{ t("build_checker.gems.guide.no_build") }}
-    </p>
-    <p v-else-if="!uncutView.items.length" class="ext-gemguide__note">
-      {{ t("build_checker.gems.guide.no_pending", [uncutView.level]) }}
-    </p>
-    <ul v-else class="ext-gemguide__list">
-      <li v-for="entry in uncutView.items" :key="entry.key">
-        <div class="ext-gemguide__item-main">
-          <span class="ext-gemguide__action">{{ entry.actionLabel }}</span>
-          <strong :title="entry.english">{{ entry.name }}</strong>
-          <span v-if="entry.detail" class="ext-gemguide__detail">{{
-            entry.detail
-          }}</span>
-        </div>
-        <div class="ext-gemguide__item-meta">
-          <span v-if="entry.gain" class="ext-gemguide__gain">{{
-            entry.gain
-          }}</span>
-          <span v-else-if="entry.role" class="ext-gemguide__role">{{
-            entry.role
-          }}</span>
-          <span v-if="entry.cutText" class="ext-gemguide__cut">{{
-            entry.cutText
-          }}</span>
-          <button
-            type="button"
-            class="ext-gemguide__copy"
-            :data-copied="copied === entry.cutName || undefined"
-            @click="copyGemName(entry.cutName)"
-          >
-            <ExtIcon :name="copied === entry.cutName ? 'check' : 'copy'" />
-            <span>{{
-              t(
-                copied === entry.cutName
-                  ? "build_checker.gems.copied"
-                  : "build_checker.gems.copy",
-              )
-            }}</span>
-          </button>
-        </div>
+    <ul v-if="suggestions.length">
+      <li v-for="entry in suggestions" :key="entry.key">
+        <GemSwapLine v-bind="entry.line">
+          <template v-if="entry.cutText" #meta>
+            <span>{{ entry.cutText }}</span>
+          </template>
+        </GemSwapLine>
+        <GemCopyButton :name="entry.cutName" :hint="entry.line.english" />
       </li>
     </ul>
-  </div>
 
-  <div v-else-if="view" class="ext-theme ext-gemguide">
-    <p class="ext-gemguide__head">
-      <span class="ext-gemguide__kind">{{ view.kind }}</span>
-      <span v-if="view.tags" class="ext-gemguide__tags">{{ view.tags }}</span>
-    </p>
-    <p
-      v-if="readyStatus"
-      class="ext-gemguide__build"
-      :data-status="readyStatus.status"
-    >
-      {{ readyStatus.text }}
-    </p>
-    <div v-if="openWidget" class="ext-gemguide__actions">
-      <button type="button" class="ext-link" @click="openGem">
-        {{ t("reference.gems.in_price.open") }}
-      </button>
-      <button
-        v-if="view.supports !== null"
-        type="button"
-        class="ext-link"
+    <footer v-if="gem && openWidget">
+      <ExtButton
+        small
+        icon="book"
+        :label="t('reference.gems.in_price.open')"
+        @click="openGem"
+      />
+      <ExtButton
+        v-if="supports !== null"
+        small
+        icon="list"
+        :label="t('reference.gems.in_price.supports', [supports])"
         @click="openSupports"
-      >
-        {{ t("reference.gems.in_price.supports", [view.supports]) }}
-      </button>
-    </div>
-  </div>
+      />
+    </footer>
+  </section>
 </template>
 
 <script lang="ts">
@@ -90,18 +66,26 @@ import {
   uncutGemSuggestions,
   type OverlayCardSummary,
 } from "../../core/build-checker/gem-overlay";
-import { changes } from "../../core/build-checker/impact";
 import { gemToCut, type Gem } from "../../core/reference/gems";
 import { supportsFor } from "../../core/reference/gem-support";
 import { loadGems } from "../../adapters/ext-data/load-crafting-data";
 import {
   englishGemName,
+  gemIcon,
+  genericGemIcon,
   isKnownGem,
   localGemName,
 } from "../../adapters/ee2-data/gem-text";
-import { ExtIcon } from "../components";
-import { copiedGem, copyGemName } from "../build-checker/copy-gem";
+import { ExtButton, ExtIcon, ExtSlot } from "../components";
+import type { IconName } from "../icons/icons";
+import GemCopyButton from "../build-checker/GemCopyButton.vue";
+import GemSwapLine from "../build-checker/GemSwapLine.vue";
 import { selectedBuild } from "../build-checker/selected-build";
+import {
+  useGemLine,
+  type GemGainText,
+  type GemLine,
+} from "../build-checker/use-gem-line";
 import { useGemPlan } from "../build-checker/use-gem-plan";
 import { useExtI18n } from "../i18n";
 import { useOpenWidget } from "../composables/use-open-widget";
@@ -111,14 +95,14 @@ import { gemsState } from "../reference/gems-store";
 
 const MAX_SUGGESTIONS = 4;
 
-/** Gema ou pedra bruta no price check: dicas da build, corte e cópia rápida. */
+/** Gema ou pedra bruta no price check: serve na build, onde entra e o que cortar com ela. */
 const props = defineProps<{ item: ParsedItem }>();
 
 const { t } = useExtI18n();
 const tagName = useGemTagName();
 const { cutText } = useGemCut();
 const openWidget = useOpenWidget();
-const copied = copiedGem;
+const { gainOf, roleOf } = useGemLine();
 
 const uncut = computed(() => parseUncutGem(props.item));
 const isGem = computed(
@@ -173,62 +157,55 @@ const cardSummaries = computed<OverlayCardSummary[]>(() =>
   })),
 );
 
-const formatGain = (gain?: { damage: number; life: number }) => {
-  if (!gain) return "";
-  if (changes(gain.damage)) {
-    const sign = gain.damage > 0 ? "+" : "";
-    return `${sign}${gain.damage.toFixed(1).replace(/\.0$/, "")}% ${t("build_checker.gems.gain.damage")}`;
-  }
-  if (changes(gain.life)) {
-    const sign = gain.life > 0 ? "+" : "";
-    return `${sign}${gain.life.toFixed(1).replace(/\.0$/, "")}% ${t("build_checker.gems.gain.life")}`;
-  }
-  return "";
-};
+interface Suggestion {
+  key: string;
+  line: GemLine;
+  cutName: string;
+  cutText: string;
+}
 
-const uncutView = computed(() => {
-  const info = uncut.value;
-  if (!info) return undefined;
-  const title = t(`build_checker.gems.guide.uncut_${info.kind}`, [info.level]);
-  if (!hasBuildGuide.value) return { title, level: info.level, items: [] };
-  const suggestions = uncutGemSuggestions(info, {
+/** O que cortar com esta pedra bruta, do que mais rende ao que menos rende. */
+const suggestions = computed<Suggestion[]>(() => {
+  if (!uncut.value || !hasBuildGuide.value) return [];
+  return uncutGemSuggestions(uncut.value, {
     cards: cardSummaries.value,
     lowGems: plan.lowGems.value,
     gems: gemsByName.value,
-  }).slice(0, MAX_SUGGESTIONS);
-  return {
-    title,
-    level: info.level,
-    items: suggestions.map((s, idx) => {
-      const gem = gemsByName.value.get(s.gemRef);
-      const cutRef = gemToCut(s.gemRef);
-      const actionLabel =
+  })
+    .slice(0, MAX_SUGGESTIONS)
+    .map((s, index) => {
+      const cut = gemsByName.value.get(s.gemRef);
+      const action =
         s.action === "level-up"
           ? t("build_checker.gems.guide.level_up", [s.nowLevel ?? 1])
           : t(`build_checker.gems.action.${s.action}`);
-      const detailParts = [
-        s.kind !== "level-up"
-          ? t("build_checker.gems.guide.for_skill", { skill: s.skillName })
-          : "",
-        s.replacesRef
-          ? t("build_checker.gems.guide.replaces", [
-              localGemName(s.replacesRef),
-            ])
-          : "",
-      ].filter(Boolean);
       return {
-        key: `${idx}-${s.gemRef}-${s.skillName}`,
-        name: localGemName(s.gemRef),
-        cutName: localGemName(cutRef),
-        english: englishGemName(s.gemRef),
-        actionLabel,
-        detail: detailParts.join(" · "),
-        gain: formatGain(s.gain),
-        role: s.role ? t(`build_checker.gems.role.${s.role}`) : "",
-        cutText: gem?.tier ? cutText(gem) : "",
+        key: `${index}-${s.gemRef}-${s.skillName}`,
+        cutName: localGemName(gemToCut(s.gemRef)),
+        cutText: cut?.tier ? cutText(cut) : "",
+        line: {
+          name: localGemName(s.gemRef),
+          english: englishGemName(s.gemRef),
+          icon: gemIcon(s.gemRef) ?? genericGemIcon(s.kind === "support"),
+          why: [
+            action,
+            s.kind === "support"
+              ? t("build_checker.gems.guide.for_skill", { skill: s.skillName })
+              : "",
+            s.replacesRef
+              ? t("build_checker.gems.guide.replaces", [
+                  localGemName(s.replacesRef),
+                ])
+              : "",
+          ]
+            .filter(Boolean)
+            .join(" "),
+          gain: gainOf(s.gain),
+          ...roleOf(s.role, s.gain),
+          flags: [],
+        },
       };
-    }),
-  };
+    });
 });
 
 const gem = computed(() =>
@@ -237,56 +214,98 @@ const gem = computed(() =>
     : undefined,
 );
 
+const supports = computed(() =>
+  gem.value && !gem.value.support
+    ? supportsFor(gem.value, gems.value).length
+    : null,
+);
+
 const view = computed(() => {
+  if (uncut.value) {
+    const { kind, level } = uncut.value;
+    return {
+      name: t(`build_checker.gems.guide.uncut_${kind}`, [level]),
+      about: t("build_checker.gems.guide.uncut_about"),
+      icon: genericGemIcon(kind === "support"),
+    };
+  }
   const g = gem.value;
   if (!g) return undefined;
   const kind = g.tier
     ? t(`reference.gems.in_price.${g.support ? "support" : "skill"}`, [g.tier])
     : t("reference.gems.in_price.no_tier");
   return {
-    kind,
-    tags: g.tags.map(tagName).join(", "),
-    supports: g.support ? null : supportsFor(g, gems.value).length,
+    name: localGemName(g.name),
+    about: [kind, g.tags.map(tagName).join(", ")].filter(Boolean).join(" · "),
+    icon: gemIcon(g.name) ?? genericGemIcon(g.support),
   };
 });
 
-const readyStatus = computed(() => {
-  const g = gem.value;
-  if (!g || !hasBuildGuide.value) return undefined;
-  const hint = readyGemBuildHint(g.name, {
+interface Answer {
+  tone: "good" | "calm" | "none";
+  icon: IconName;
+  title: string;
+  detail?: string;
+  gain?: GemGainText;
+}
+
+/** A resposta, antes dos detalhes: esta gema serve para a build? */
+const answer = computed<Answer | undefined>(() => {
+  if (!hasBuildGuide.value)
+    return uncut.value
+      ? {
+          tone: "none",
+          icon: "info",
+          title: t("build_checker.gems.guide.no_build"),
+        }
+      : undefined;
+  if (uncut.value)
+    return suggestions.value.length
+      ? {
+          tone: "good",
+          icon: "check",
+          title: t("build_checker.gems.guide.uncut_use"),
+        }
+      : {
+          tone: "calm",
+          icon: "check",
+          title: t("build_checker.gems.guide.no_pending", [uncut.value.level]),
+        };
+  if (!gem.value) return undefined;
+  const hint = readyGemBuildHint(gem.value.name, {
     cards: cardSummaries.value,
     character: selectedBuild.value!.character,
     guideGems: selectedBuild.value!.guideGems,
   });
-  if (hint.status === "needed") {
-    const base = t("build_checker.gems.guide.ready_needed", {
-      skill: localGemName(hint.skillName),
-      action: t(`build_checker.gems.action.${hint.action}`),
-    });
-    const extra = [
+  if (hint.status === "outside")
+    return {
+      tone: "none",
+      icon: "minus",
+      title: t("build_checker.gems.guide.ready_outside"),
+    };
+  const skill = localGemName(hint.skillName);
+  if (hint.status === "equipped")
+    return {
+      tone: "calm",
+      icon: "check",
+      title: t("build_checker.gems.guide.ready_equipped", { skill }),
+    };
+  return {
+    tone: "good",
+    icon: "check",
+    title: t("build_checker.gems.guide.ready_needed"),
+    detail: [
+      t(`build_checker.gems.action.${hint.action}`),
+      t("build_checker.gems.guide.for_skill", { skill }),
       hint.replacesRef
-        ? t("build_checker.gems.guide.ready_replaces", [
+        ? t("build_checker.gems.guide.replaces", [
             localGemName(hint.replacesRef),
           ])
         : "",
-      formatGain(hint.gain),
-    ].filter(Boolean);
-    return {
-      status: hint.status,
-      text: extra.length ? `${base} · ${extra.join(" · ")}` : base,
-    };
-  }
-  if (hint.status === "equipped") {
-    return {
-      status: hint.status,
-      text: t("build_checker.gems.guide.ready_equipped", {
-        skill: localGemName(hint.skillName),
-      }),
-    };
-  }
-  return {
-    status: hint.status,
-    text: t("build_checker.gems.guide.ready_outside"),
+    ]
+      .filter(Boolean)
+      .join(" "),
+    gain: gainOf(hint.gain),
   };
 });
 
@@ -310,111 +329,62 @@ function openSupports() {
 
 <style scoped>
 .ext-gemguide {
-  margin-bottom: var(--ext-space-3);
-  padding: var(--ext-space-2) var(--ext-space-3);
-  background: var(--ext-panel-surface);
-  font-size: 0.875rem;
-}
-.ext-gemguide__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--ext-space-2);
-  margin: 0;
-}
-.ext-gemguide__kind {
-  color: var(--ext-gold);
-}
-.ext-gemguide__tags {
-  color: var(--ext-muted);
-}
-.ext-gemguide__note {
-  margin: var(--ext-space-1) 0 0;
-  color: var(--ext-muted);
-  font-size: var(--ext-text-xs);
-}
-.ext-gemguide__build {
-  margin: var(--ext-space-1) 0 0;
-  font-size: var(--ext-text-xs);
-  color: var(--ext-muted);
-}
-.ext-gemguide__build[data-status="needed"] {
-  color: var(--ext-verdict-run);
-  font-weight: 600;
-}
-.ext-gemguide__list {
   display: grid;
-  gap: 6px;
-  margin: var(--ext-space-2) 0 0;
+  gap: var(--ext-space-3);
+  padding: var(--ext-pad-box);
+  border-radius: var(--ext-radius);
+  background: var(--ext-panel-raised);
+}
+.ext-gemguide :is(h3, p, ul) {
+  margin: 0;
   padding: 0;
   list-style: none;
 }
-.ext-gemguide__list li {
-  display: grid;
-  gap: 3px;
-  padding: 5px 7px;
-  border: var(--ext-hairline);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
-  font-size: var(--ext-text-xs);
-}
-.ext-gemguide__item-main {
+.ext-gemguide header {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 5px;
-}
-.ext-gemguide__action {
-  color: var(--ext-gold);
-  font-weight: 600;
-}
-.ext-gemguide__detail {
-  color: var(--ext-muted);
-}
-.ext-gemguide__item-meta {
-  display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  color: var(--ext-muted);
-}
-.ext-gemguide__gain {
-  color: var(--ext-verdict-run);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-.ext-gemguide__role {
-  color: var(--ext-muted);
-}
-.ext-gemguide__cut {
-  flex: 1;
-  min-width: 0;
-}
-.ext-gemguide__copy {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  height: var(--ext-control-sm);
-  padding: 0 6px;
-  border: 1px solid var(--ext-field-line);
-  border-radius: var(--ext-radius);
-  background: var(--ext-field);
-  color: var(--ext-ink);
-  font: inherit;
-  font-size: var(--ext-text-xs);
-  cursor: pointer;
-}
-.ext-gemguide__copy[data-copied] {
-  border-color: var(--ext-verdict-run);
-  color: var(--ext-verdict-run);
-}
-.ext-gemguide__copy:hover {
-  border-color: var(--ext-gold);
-}
-.ext-gemguide__actions {
-  display: flex;
-  flex-wrap: wrap;
   gap: var(--ext-space-3);
-  margin-top: var(--ext-space-1);
+}
+.ext-gemguide h3 {
+  color: var(--ext-rarity-gem);
+  font: normal var(--ext-text-box) var(--ext-font-display);
+}
+.ext-gemguide header p {
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
+}
+.ext-gemguide__answer {
+  --tone: var(--ext-muted);
+  display: flex;
+  align-items: baseline;
+  gap: var(--ext-space-2);
+  color: var(--ext-muted);
+}
+.ext-gemguide__answer[data-tone="good"] {
+  --tone: var(--ext-verdict-run);
+}
+.ext-gemguide__answer strong {
+  color: var(--ext-ink);
+  font-weight: 600;
+}
+.ext-gemguide__answer > :is(i, span + span) {
+  color: var(--tone);
+}
+.ext-gemguide__answer > span + span {
+  margin-inline-start: auto;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: help;
+}
+.ext-gemguide li {
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-2);
+  min-height: 2.5rem;
+}
+.ext-gemguide footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ext-space-2);
 }
 </style>

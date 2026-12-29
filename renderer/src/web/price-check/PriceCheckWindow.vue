@@ -39,7 +39,10 @@
             class="layout-column min-w-0 shrink-0 text-gray-200"
             :class="{ 'ext-pc-sell--framed': framedSell }"
             :style="{
-              width: `min(${halfRem ?? windowRem}rem, calc(100vw - var(--game-panel, 0px) - 20px))`,
+              // [ext] as duas metades descontam a moldura, senão a da direita sai cortada
+              width: halfRem
+                ? halfWidth
+                : `min(${windowRem}rem, calc(100vw - var(--game-panel, 0px) - 20px))`,
               // [ext] o compacto só ocupa a altura que precisa
               ...(compact
                 ? { height: 'auto', alignSelf: 'flex-start', maxHeight: '100%' }
@@ -224,9 +227,7 @@
           <item-side
             v-if="halfRem && item?.isOk() && !isBrowserShown"
             class="h-full min-w-0 shrink-0"
-            :style="{
-              width: `min(${halfRem}rem, calc((100vw - var(--game-panel, 0px) - 20px) / 2))`,
-            }"
+            :style="{ width: halfWidth }"
             :item="item.value"
           />
         </div>
@@ -548,6 +549,11 @@ export default defineComponent({
     const isBrowserShown = computed(() =>
       props.config.wmFlags.includes("has-browser"),
     );
+    // [ext]
+    const halfWidth = computed(
+      () =>
+        `min(${itemViews.halfRem.value ?? 0}rem, calc((100vw - var(--game-panel, 0px) - 20px) / 2))`,
+    );
     const framedSell = computed(() =>
       Boolean(
         itemViews.halfRem.value &&
@@ -644,6 +650,7 @@ export default defineComponent({
       compact, // [ext]
       canCompact, // [ext]
       halfRem: itemViews.halfRem, // [ext]
+      halfWidth, // [ext]
       framedSell, // [ext]
       showDecision, // [ext]
       DECISION_HEIGHT, // [ext]

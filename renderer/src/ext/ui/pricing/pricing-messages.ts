@@ -7,10 +7,6 @@ export const PRICING_MESSAGES = {
     catalysts_button: "Catalisadores",
     runes_hint: "Simular runas, Soul Cores ou catalisadores nesta peça",
     workshop_runes_title: "Runas e encaixes",
-    modifiers: {
-      title: "Modificadores",
-      subtitle: "Implícitos, prefixos e sufixos",
-    },
     search: {
       title: "Filtros da busca",
       scope_only: "Só escopo do item",
@@ -31,8 +27,6 @@ export const PRICING_MESSAGES = {
       guide_base_match: "Base do guia: {base} (mesma base)",
       guide_base_other: "Base recomendada pelo guia: {base}",
     },
-    rare_estimate_explain:
-      "Nota rápida dos tiers e tags da peça, sem consultar o mercado. Clique em Buscar para ver anúncios reais.",
     rare_calc: {
       title: "Como a estimativa foi calculada",
       intro:
@@ -106,10 +100,6 @@ export const PRICING_MESSAGES = {
     catalysts_button: "Catalysts",
     runes_hint: "Simulate runes, Soul Cores, or catalysts on this item",
     workshop_runes_title: "Runes & sockets",
-    modifiers: {
-      title: "Modifiers",
-      subtitle: "Implicits, prefixes, and suffixes",
-    },
     search: {
       title: "Search filters",
       scope_only: "Item scope only",
@@ -130,8 +120,6 @@ export const PRICING_MESSAGES = {
       guide_base_match: "Guide base: {base} (matching base)",
       guide_base_other: "Guide recommended base: {base}",
     },
-    rare_estimate_explain:
-      "Quick offline score from mod tiers and tags — not a market lookup. Click Search to see real listings.",
     rare_calc: {
       title: "How this estimate was calculated",
       intro:

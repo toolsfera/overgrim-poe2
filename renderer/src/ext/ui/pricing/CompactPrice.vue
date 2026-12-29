@@ -11,7 +11,7 @@
   </p>
   <ExtButton
     v-else-if="!searching"
-    variant="primary"
+    variant="cta"
     :label="t('compact.search')"
     @click="emit('search')"
   />

@@ -51,18 +51,14 @@ const stepIcon = (kind: EndgameFinishKind) => ICONS[kind];
 <style scoped>
 .ext-finish {
   display: grid;
-  gap: 6px;
+  gap: var(--ext-space-1);
   margin-top: var(--ext-space-2);
-  padding: var(--ext-pad-row);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
-  font-size: var(--ext-text-xs);
+  font-size: var(--ext-text-sm);
 }
 .ext-finish__title {
   margin: 0;
-  color: var(--ext-gold);
-  font: normal var(--ext-text-xs) var(--ext-font-display);
-  letter-spacing: 0.05em;
+  color: var(--ext-muted);
+  font: normal var(--ext-text-md) var(--ext-font-display);
 }
 .ext-finish__locked {
   margin: 0;
@@ -70,7 +66,7 @@ const stepIcon = (kind: EndgameFinishKind) => ICONS[kind];
 }
 .ext-finish__list {
   display: grid;
-  gap: 5px;
+  gap: var(--ext-space-1);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -78,28 +74,21 @@ const stepIcon = (kind: EndgameFinishKind) => ICONS[kind];
 .ext-finish__item {
   display: flex;
   align-items: flex-start;
-  gap: 7px;
+  gap: var(--ext-space-2);
   color: var(--ext-ink);
-  line-height: 1.35;
+  line-height: 1.4;
 }
 .ext-finish__ico {
   flex: none;
-  margin-top: 2px;
   color: var(--ext-muted);
 }
-.ext-finish__item[data-risky] {
-  padding: 6px 8px;
-  border: 1px solid color-mix(in srgb, var(--ext-verdict-skip) 50%, transparent);
-  border-radius: var(--ext-radius);
-  background: color-mix(in srgb, var(--ext-verdict-skip) 9%, var(--ext-well));
-}
-.ext-finish__item[data-risky] .ext-finish__ico,
-.ext-finish__item[data-risky] strong {
+/* O risco se diz com o ícone e o nome; uma caixa vermelha competia com a resposta. */
+.ext-finish__item[data-risky] :is(.ext-finish__ico, strong) {
   color: var(--ext-verdict-skip);
 }
-.ext-finish__body {
-  display: grid;
-  gap: 2px;
+.ext-finish__body strong {
+  margin-inline-end: var(--ext-space-2);
+  font-weight: normal;
 }
 .ext-finish__body span {
   color: var(--ext-muted);

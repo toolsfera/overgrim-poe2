@@ -25,6 +25,15 @@
       <UniqueRank :item="item" />
       <template v-if="!compact">
         <GemGuide :item="item" />
+        <!-- [ext] aberta junto da build, a busca de peça barata começa recolhida -->
+        <ExtButton
+          v-if="searchHidden"
+          variant="cta"
+          icon="search"
+          class="ext-price__anyway"
+          :label="t('ext.item_decision.search_anyway')"
+          @click="searchAnyway = true"
+        />
         <ItemBuildAi :item="item" />
       </template>
       <CompactPrice
@@ -34,15 +43,6 @@
         @search="doSearch = true"
       />
     </div>
-    <!-- [ext] aberta junto da build, a busca de peça barata começa recolhida -->
-    <ExtButton
-      v-if="searchHidden && !compact"
-      variant="primary"
-      icon="search"
-      class="self-start"
-      :label="t('ext.item_decision.search_anyway')"
-      @click="searchAnyway = true"
-    />
     <div v-show="!searchHidden && !compact" class="ext-price__filters">
       <div class="ext-price__filters-head">
         <h4 class="ext-price__filters-title">{{ msg.search.title }}</h4>
@@ -83,7 +83,7 @@
     >
       <div class="flex w-40" @mouseenter="handleSearchMouseenter">
         <ExtButton
-          variant="primary"
+          variant="cta"
           icon="search"
           :label="t('Search')"
           @click="doSearch = true"
@@ -568,8 +568,11 @@ export default defineComponent({
 .ext-price__filters {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--ext-space-2);
+  gap: var(--ext-space-3);
   min-width: 0;
+}
+.ext-price__filters {
+  gap: var(--ext-space-2);
 }
 .ext-price__filters-head {
   display: flex;
@@ -604,6 +607,17 @@ export default defineComponent({
 }
 .ext-price__tip :deep(p) {
   margin: 0.2rem 0 0;
+}
+/* As setas do campo numérico roubam a largura e cortam o número. */
+.ext-price :deep(input[type="number"]) {
+  appearance: textfield;
+}
+.ext-price :deep(input[type="number"]::-webkit-inner-spin-button) {
+  appearance: none;
+  margin: 0;
+}
+.ext-price__anyway {
+  justify-self: start;
 }
 .ext-price__overview:empty {
   display: none;

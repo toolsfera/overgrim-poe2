@@ -31,9 +31,6 @@
           <ExtIcon name="info" />
         </span>
       </div>
-      <p v-if="!compact" class="ext-rare__explain">
-        {{ msg.rare_estimate_explain }}
-      </p>
       <ul v-if="highlights.length && !compact" class="ext-rare__reasons">
         <li
           v-for="reason in highlights"
@@ -212,37 +209,31 @@ const reaction = computed(() =>
 
 <style scoped>
 .ext-rare {
-  margin-bottom: var(--ext-space-3);
-  padding: var(--ext-space-2) var(--ext-space-3);
+  padding: var(--ext-pad-box);
+  border-radius: var(--ext-radius);
   background: var(--ext-panel-raised);
   font-size: 0.875rem;
 }
 .ext-rare__head {
-  display: flex;
-  align-items: center;
-  gap: var(--ext-space-2);
-}
-.ext-rare__explain {
-  margin: 0.2rem 0 0;
-  color: var(--ext-muted);
-  font-size: var(--ext-text-xs);
-  line-height: 1.35;
+  display: grid;
+  grid-template:
+    "title info" auto
+    "verdict verdict" auto / 1fr auto;
 }
 .ext-rare__title {
-  font-family: var(--ext-font-display);
   color: var(--ext-muted);
+  font: normal var(--ext-text-md) var(--ext-font-display);
 }
 .ext-rare__verdict {
-  font-family: var(--ext-font-display);
-  font-size: 1.125rem;
+  grid-area: verdict;
+  justify-self: start;
+  font: normal var(--ext-text-hero) / 1.25 var(--ext-font-display);
   cursor: help;
 }
 .ext-rare__info {
-  margin-inline-start: auto;
-  flex: none;
+  grid-area: info;
   display: inline-flex;
   align-items: center;
-  padding: 0.125rem;
   color: var(--ext-muted);
   font-size: 0.875rem;
   cursor: help;
@@ -252,7 +243,7 @@ const reaction = computed(() =>
   color: var(--ext-gold);
 }
 .ext-rare__verdict--vendor {
-  color: var(--ext-muted);
+  color: var(--ext-ink);
 }
 .ext-rare__verdict--check {
   color: var(--ext-verdict-caution);

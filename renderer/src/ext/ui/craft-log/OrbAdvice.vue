@@ -73,11 +73,7 @@ const tone = computed(() => (advice.value ? TONE[advice.value] : "warn"));
   --tone: var(--ext-verdict-run);
   display: grid;
   gap: var(--ext-space-1);
-  padding: var(--ext-space-2) var(--ext-space-3);
-  border: 1px solid color-mix(in srgb, var(--tone) 50%, transparent);
-  border-radius: var(--ext-radius);
-  background: color-mix(in srgb, var(--tone) 7%, var(--ext-panel-raised));
-  font-size: var(--ext-text-sm);
+  font-size: var(--ext-text-md);
 }
 .ext-orb[data-tone="warn"] {
   --tone: var(--ext-verdict-caution);
@@ -93,9 +89,9 @@ const tone = computed(() => (advice.value ? TONE[advice.value] : "warn"));
   margin-inline-end: var(--ext-space-2);
   font-size: 0.85em;
 }
+/* Com a resposta na faixa do topo, a cor fica só no ícone. */
 .ext-orb[data-quiet="true"] h4 {
   color: var(--ext-ink);
-  font: 0.875rem/1.35 var(--ext-font-body);
 }
 .ext-orb[data-quiet="true"] h4 i {
   color: var(--tone);

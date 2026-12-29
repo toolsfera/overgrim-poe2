@@ -161,7 +161,7 @@ const explain = computed(() => joint?.answer.value?.explain);
   align-items: center;
   gap: 0.4rem;
   color: var(--tone);
-  font: 1.3rem/1.15 var(--ext-font-display);
+  font: 1.5rem/1.15 var(--ext-font-display);
   letter-spacing: 0.03em;
 }
 .ext-decision__ico {

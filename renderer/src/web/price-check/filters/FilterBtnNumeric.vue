@@ -138,36 +138,8 @@ export default defineComponent({
 });
 </script>
 
+<style scoped src="./filter-chip.css"></style>
 <style scoped>
-.ext-fchip {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--ext-control-sm);
-  border-radius: var(--ext-radius);
-  border: 1px solid color-mix(in srgb, var(--ext-line) 75%, transparent);
-  background: transparent;
-  color: var(--ext-muted);
-  font-size: var(--ext-control-sm-text);
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
-  opacity: 0.62;
-  transition:
-    opacity 120ms,
-    border-color 120ms,
-    background-color 120ms,
-    color 120ms;
-}
-.ext-fchip:hover {
-  opacity: 1;
-  border-color: var(--ext-bronze);
-  color: var(--ext-ink);
-}
-.ext-fchip[data-active="true"] {
-  opacity: 1;
-  border-color: color-mix(in srgb, var(--ext-gold) 75%, transparent);
-  background: var(--ext-selected);
-  color: var(--ext-ink);
-}
 .ext-fchip__label {
   display: inline-flex;
   align-items: center;
@@ -175,24 +147,12 @@ export default defineComponent({
   padding: 0 0.25rem 0 0.5rem;
   cursor: pointer;
 }
-.ext-fchip__dot {
-  flex: none;
-  width: 0.375rem;
-  height: 0.375rem;
-  border-radius: 50%;
-  border: 1px solid var(--ext-muted);
-  background: transparent;
-}
-.ext-fchip[data-active="true"] .ext-fchip__dot {
-  border-color: var(--ext-gold);
-  background: var(--ext-gold);
-}
 .ext-fchip__input {
-  text-align: center;
+  padding-right: 0.25rem;
   background: transparent;
   color: inherit;
-  padding-right: 0.25rem;
   font-variant-numeric: tabular-nums;
+  text-align: center;
 }
 .ext-fchip[data-active="true"] .ext-fchip__input {
   color: var(--ext-gold);
@@ -200,8 +160,8 @@ export default defineComponent({
 }
 .ext-fchip__input:hover,
 .ext-fchip__input:focus {
-  background: var(--ext-hover);
   border-radius: 2px;
+  background: var(--ext-hover);
 }
 .ext-fchip__input::placeholder {
   color: var(--ext-muted);

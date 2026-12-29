@@ -8,7 +8,7 @@
       <BuildTemplatePicker v-if="!selectedPlan" />
     </template>
     <header
-      v-if="!inDecision || item.isUnidentified"
+      v-if="showHeader"
       class="ext-quality__header"
       :class="{ 'ext-banner ext-banner--compact': !embedded }"
     >
@@ -16,13 +16,17 @@
       <p v-if="item.isUnidentified" class="ext-quality__muted">
         {{ t("quality.unidentified") }}
       </p>
+      <!-- A faixa do topo já deu a resposta: aqui fica só o que ela não diz. -->
+      <p v-else-if="answeredAbove && pieceNote" class="ext-quality__muted">
+        {{ pieceNote }}
+      </p>
       <ItemAnswer
-        v-else-if="shownAnswer"
+        v-else-if="shownAnswer && !answeredAbove"
         :quiet="embedded"
         :tone="shownAnswer.tone"
         :headline="shownAnswer.headline"
         :pills="embedded ? [] : pills"
-        :unique-note="uniqueNote || otherPieceNote"
+        :unique-note="pieceNote"
         :explain-title="answerExplain?.title"
         :explain-body="answerExplain?.body"
       />
@@ -52,10 +56,6 @@
         :equipped="equippedName"
       />
       <p v-if="guideNote" class="ext-quality__muted">{{ guideNote }}</p>
-      <div v-if="shownGroups.length && !compact" class="ext-quality__mods-head">
-        <h4>{{ msg.modifiers.title }}</h4>
-        <span>{{ msg.modifiers.subtitle }}</span>
-      </div>
       <!-- Os mods primeiro, uma linha cada: serve ou não, lugar no guia e nota do tier. -->
       <section
         v-for="group in shownGroups"
@@ -313,7 +313,7 @@ import ExtFilterTierBadge from "./FilterTierBadge.vue";
 import { useModTierRows, type ModTierRow } from "./mod-tier-rows";
 import ModTiers from "./ModTiers.vue";
 import { useBaseValue } from "./use-base-value";
-import { publishTo } from "./joint-view";
+import { publishTo, useJointView } from "./joint-view";
 import { formatAnswerExplain } from "./answer-explain";
 import { usePricingMessages } from "./pricing-messages";
 import { useItemComparison } from "./use-item-comparison";
@@ -670,6 +670,14 @@ const groups = computed(() => {
 
 /** Com o preço, a faixa do topo já traz a resposta. */
 const inDecision = computed(() => props.compact && props.embedded);
+const joint = useJointView();
+const answeredAbove = computed(() => !!props.embedded && !!joint?.active.value);
+const pieceNote = computed(() => uniqueNote.value || otherPieceNote.value);
+const showHeader = computed(
+  () =>
+    props.item.isUnidentified ||
+    (!inDecision.value && (!answeredAbove.value || !!pieceNote.value)),
+);
 const relevant = computed(() =>
   relevantMods(groups.value, (row) => row.tiers[0]?.grade),
 );
@@ -1062,22 +1070,6 @@ function reasonNote(reason: Exclude<FitReason, { kind: "priority" }>): Note {
   font-size: 0.8125rem;
   font-weight: normal;
 }
-.ext-quality__mods-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--ext-space-1) var(--ext-space-2);
-}
-.ext-quality__mods-head h4 {
-  margin: 0;
-  color: var(--ext-gold);
-  font: normal var(--ext-text-md) var(--ext-font-display);
-  letter-spacing: 0.04em;
-}
-.ext-quality__mods-head span {
-  color: var(--ext-muted);
-  font-size: var(--ext-text-xs);
-}
 .ext-quality__guide-base {
   display: flex;
   align-items: center;
@@ -1240,16 +1232,20 @@ function reasonNote(reason: Exclude<FitReason, { kind: "priority" }>): Note {
   flex: none;
   align-items: center;
   gap: var(--ext-space-2);
-  padding: var(--ext-space-1) var(--ext-space-2);
+  min-height: var(--ext-control);
+  padding: 0 var(--ext-control-pad);
+  border: 1px solid var(--ext-button-line);
   border-radius: var(--ext-radius);
   color: var(--ext-muted);
-  font-size: 0.875rem;
+  font-size: var(--ext-control-text);
   white-space: nowrap;
 }
 .ext-quality__detail-control:hover {
+  border-color: var(--ext-bronze);
   color: var(--ext-ink);
 }
 .ext-quality__detail-control[aria-expanded="true"] {
+  border-color: var(--ext-bronze);
   background: var(--ext-panel-raised);
   color: var(--ext-gold);
 }

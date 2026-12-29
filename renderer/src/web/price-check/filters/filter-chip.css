@@ -1,0 +1,38 @@
+/* [ext] Filtro que liga e desliga na busca: apagado fora dela, aceso dentro. */
+.ext-fchip {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ext-control-sm);
+  border: 1px solid var(--ext-line);
+  border-radius: var(--ext-radius);
+  background: transparent;
+  color: var(--ext-muted);
+  font-size: var(--ext-control-sm-text);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  transition:
+    border-color 120ms,
+    background-color 120ms,
+    color 120ms;
+}
+.ext-fchip:hover {
+  border-color: var(--ext-bronze);
+  color: var(--ext-ink);
+}
+.ext-fchip[data-active="true"] {
+  border-color: color-mix(in srgb, var(--ext-gold) 75%, transparent);
+  background: var(--ext-selected);
+  color: var(--ext-ink);
+}
+.ext-fchip__dot {
+  flex: none;
+  width: 0.375rem;
+  height: 0.375rem;
+  border: 1px solid var(--ext-muted);
+  border-radius: 50%;
+  background: transparent;
+}
+.ext-fchip[data-active="true"] .ext-fchip__dot {
+  border-color: var(--ext-gold);
+  background: var(--ext-gold);
+}
