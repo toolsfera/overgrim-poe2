@@ -17,6 +17,7 @@ import { checkerPt } from "../build-checker/checker-messages";
 import { floatingPt } from "../floating/floating-messages";
 import { tradePt } from "../trade/trade-messages";
 import { upgradePt } from "../upgrade/upgrade-messages";
+import { missingPt } from "../missing/missing-messages";
 
 /** Textos do addon em português (locale `pt` do EE2). */
 export const pt: ExtMessages = {
@@ -34,6 +35,7 @@ export const pt: ExtMessages = {
   league_mechanics: leagueMechanicsPt,
   stash_guide: stashGuidePt,
   upgrade: upgradePt,
+  missing: missingPt,
   waystone: {
     verdict: { run: "Rodar", caution: "Cuidado", skip: "Pular" },
     damage: "Dano",
@@ -117,8 +119,6 @@ export const pt: ExtMessages = {
       "Quanto vale cada único e quais servem para você. Clique num para ver o que ele faz.",
     buy: "Comprar",
     all_tiers: "Todos os tiers",
-    need_build:
-      "Escolha uma build no Verificador de build para ver os que servem para ela.",
     view: {
       all: "Mais valiosos",
       build: "Para a minha build",
@@ -704,9 +704,6 @@ export const pt: ExtMessages = {
         source_live: "Ao vivo",
         source_historical: "Última área conhecida",
         source_log_off: "Log desligado",
-        log_off:
-          "Esta janela lê o log do jogo (Client.txt) para saber a área e o nível do personagem. A leitura do log vem desligada no EE2.",
-        turn_on: "Ler o log do jogo",
         waiting_headline: "Bússola parada.",
         waiting: "Esperando o jogo: entre numa área para começar.",
         outside_headline: "Além da rota.",
@@ -1101,8 +1098,6 @@ export const pt: ExtMessages = {
       now_at: "no jogo: nível {level}",
       waiting:
         "O log ainda não mostrou nenhum personagem subindo de nível. Ele aparece aqui na próxima subida.",
-      log_off:
-        "Ligue a leitura do log para o verificador saber qual personagem você está jogando.",
       other_class:
         "A build em análise é de um {buildClass} nível {buildLevel}, mas você está jogando {name} ({className}, nível {level}). Escolha o arquivo certo, importe o personagem no PoB (Import/Export Build) e salve, ou tire o arquivo.",
       level_gap:
@@ -1130,14 +1125,17 @@ export const pt: ExtMessages = {
       badge: { plan: "Guia: {name}", template: "Modelo: {name}" },
     },
     start: {
-      pending: {
-        pob: "Falta escolher o seu personagem.",
-        plan: "Falta escolher um guia.",
-      },
+      first: "Primeiro passo",
+      title: "Traga a sua build",
+      gain: "Com ela, o app diz o que trocar primeiro, compara bases e gemas com as suas e marca no Ctrl+D os mods que servem para você.",
+      chosen: "Escolhido",
+      pending: { pob: "Falta escolher", plan: "Opcional" },
+      no_guide: "Falta escolher um guia.",
       tabs: { build: "Sua build", extras: "Atalhos e extras" },
       how: "Como usar",
       link: {
-        title: "Não tem o arquivo? Cole um link ou código",
+        title: "Tem um link ou código?",
+        note: "Vale no lugar do arquivo do personagem.",
         steps: {
           1: "No Path of Building, abra Import/Export e gere o código ou o link da build.",
           2: "No Maxroll ou no poe.ninja, use o botão que exporta a build.",
@@ -1169,8 +1167,8 @@ export const pt: ExtMessages = {
         none: "Nenhum guia ainda. Importe um no Build Planner do jogo e ele aparece aqui.",
       },
       template: {
-        title: "Ainda não tem build? Escolha um tipo",
-        text: "Veja o que procurar em cada peça para esse jeito de jogar. É só uma referência: a sua build, quando carregada, vale mais.",
+        title: "Ainda não tem build?",
+        text: "Escolha um jeito de jogar e veja o que procurar em cada peça. É só uma referência: a sua build, quando carregada, vale mais.",
         where:
           "A mesma escolha vale no Ctrl+D, que marca esses mods nos itens.",
         slot: {
@@ -1565,8 +1563,7 @@ export const pt: ExtMessages = {
     limit_act: "Ato {0}",
     spoilers: "Mostrar tudo (spoilers)",
     hint_spoilers: "A campanha inteira está aberta, com spoilers.",
-    hint_log_off:
-      "Só o ato 1 abre sozinho. Ligue o log do jogo na janela Campanha agora para a história acompanhar você.",
+    hint_log_off: "Só o ato 1 abre sozinho.",
     hint_waiting:
       "Entre numa área da campanha para a história acompanhar você.",
     hint_reached: "Sem spoilers: aberta até {0}.",
@@ -2676,7 +2673,6 @@ export const pt: ExtMessages = {
       "Procure um item acima e clique nele para acompanhar o preço durante o jogo.",
     highlights_headline: "Nenhum destaque ativo.",
     uniques_headline: "Sem registros únicos.",
-    uniques_open_build: "Abrir Verificador de build",
     map_session_headline: "Nenhuma sessão iniciada.",
     lore_locked_headline: "Crônica selada.",
     lore_locked_title: "Ato ainda não alcançado",

@@ -22,7 +22,7 @@
       />
     </template>
   </ExtNow>
-  <ExtNote v-else-if="!picked" :text="t('loot_filter_build.none')" />
+  <NeedsBuild v-else-if="!selectedBuild" gain="filter" />
 
   <ExtBand
     :title="t('loot_filter_build.weapons')"
@@ -144,6 +144,7 @@ import {
 import type { BuildDefence } from "../../core/loot-filter/types";
 import { selectedBuild } from "../build-checker/selected-build";
 import { useExtI18n } from "../i18n";
+import NeedsBuild from "../missing/NeedsBuild.vue";
 import type { IconName } from "../icons/icons";
 import {
   baseline,
@@ -154,7 +155,6 @@ import {
 import {
   ExtBand,
   ExtButton,
-  ExtNote,
   ExtNow,
   ExtSelect,
   ExtSlot,

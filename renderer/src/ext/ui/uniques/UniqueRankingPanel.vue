@@ -149,23 +149,16 @@
           <UniqueDetail :key="current.name" :row="current" />
         </template>
       </ExtCatalog>
+      <NeedsBuild v-else-if="noBuild" gain="uniques" />
       <ExtEmptyState
         v-else
         scene="uniques"
         :headline="t('empty_state.uniques_headline')"
-        :title="t(noBuild ? 'uniques.need_build' : 'uniques.empty')"
-        :description="noBuild ? undefined : t('empty_state.search_description')"
+        :title="t('uniques.empty')"
+        :description="t('empty_state.search_description')"
       >
         <ExtButton
-          v-if="noBuild && openWidget"
-          small
-          variant="primary"
-          icon="person"
-          :label="t('empty_state.uniques_open_build')"
-          @click="openWidget('ext-build-checker')"
-        />
-        <ExtButton
-          v-else-if="query.trim()"
+          v-if="query.trim()"
           small
           variant="ghost"
           icon="close"
@@ -218,7 +211,7 @@ import type {
 } from "../../core/uniques/unique-mods";
 import { loadUniqueMods } from "../../adapters/ext-data/load-crafting-data";
 import { tierModText } from "../../adapters/ee2-data/crafting-text";
-import { useOpenWidget } from "../composables/use-open-widget";
+import NeedsBuild from "../missing/NeedsBuild.vue";
 import {
   ExtBadge,
   ExtBanner,
@@ -284,6 +277,7 @@ function fold(text: string): string {
 export default defineComponent({
   name: "ExtUniqueRankingPanel",
   components: {
+    NeedsBuild,
     ExtWidgetLayout,
     ExtFold,
     ExtIcon,
@@ -314,7 +308,6 @@ export default defineComponent({
     const busy = ref(false);
     const slow = useSlowFlag(busy);
     const query = toRef(guideQueries, "ranking");
-    const openWidget = useOpenWidget();
     const limit = ref(PAGE);
 
     // Mods de cada único (PoB); sem o arquivo, o ranking segue sem eles.
@@ -566,7 +559,6 @@ export default defineComponent({
       otherLeague,
       slow,
       query,
-      openWidget,
       limit,
       sourceText,
       view,

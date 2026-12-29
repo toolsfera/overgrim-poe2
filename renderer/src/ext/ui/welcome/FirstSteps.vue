@@ -46,7 +46,6 @@ export default { name: "ExtFirstSteps" };
 
 <script setup lang="ts">
 import { computed, inject, onBeforeUnmount, ref, watch } from "vue";
-import { AppConfig, pushHostConfig, saveConfig } from "@/web/Config";
 import type { WidgetManager } from "@/web/overlay/interfaces";
 import {
   boxesOverlap,
@@ -58,6 +57,7 @@ import { useOpenWidget } from "../composables/use-open-widget";
 import { overlayOpenedByHotkey, stripBox } from "../dock/dock-store";
 import { useMenuStrip } from "../dock/use-menu-strip";
 import { widgetImage } from "../dock/widget-icons";
+import { turnLogOn } from "../missing/game-log";
 import { movingHud, onlyFixed } from "../hud/hud-mode";
 import { useExtI18n } from "../i18n";
 import { priceKey } from "../tour/price-key";
@@ -102,12 +102,6 @@ watch(overlayOpenedByHotkey, (open) => {
   if (!open && firstStepsOn.value && done.value === firstSteps.value.length)
     hideFirstSteps();
 });
-
-function turnLogOn() {
-  AppConfig().readClientLog = true;
-  saveConfig();
-  pushHostConfig();
-}
 
 const strip = useMenuStrip(visible);
 const overlapsWidget = ref(false);

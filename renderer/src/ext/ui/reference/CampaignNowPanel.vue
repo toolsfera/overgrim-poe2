@@ -27,13 +27,13 @@
       scene="campaign"
       compact
       :headline="t('reference.campaign.now.waiting_headline')"
-      :title="t('reference.campaign.now.source_log_off')"
-      :description="t('reference.campaign.now.log_off')"
+      :title="t('missing.log')"
+      :description="t('missing.log_gain.campaign')"
     >
       <ExtButton
         small
         variant="primary"
-        :label="t('reference.campaign.now.turn_on')"
+        :label="t('missing.log_on')"
         @click="turnLogOn"
       />
       <ExtButton
@@ -278,7 +278,6 @@
 
 <script lang="ts">
 import { computed, defineComponent, ref } from "vue";
-import { AppConfig, pushHostConfig, saveConfig } from "@/web/Config";
 import { useClientLog } from "@/web/client-log/client-log";
 import { rewardKey, type CampaignData } from "../../core/reference/areas";
 import { loadSights } from "../area/sights-store";
@@ -293,6 +292,7 @@ import { charactersAt } from "../../core/lore/unlock";
 import { loreState } from "../lore/lore-store";
 import { gameLocale } from "../game-names";
 import { useExtI18n, intlLocale, localize } from "../i18n";
+import { logOn, turnLogOn } from "../missing/game-log";
 import { useOpenWidget } from "../composables/use-open-widget";
 import ContextualAi from "../ai/ContextualAi.vue";
 import { buildSummary } from "../../core/ai/build-summary";
@@ -363,13 +363,6 @@ export default defineComponent({
       openGuide("ext-lore");
     }
 
-    const logOn = computed(() => AppConfig().readClientLog);
-    function turnLogOn() {
-      AppConfig().readClientLog = true;
-      saveConfig();
-      pushHostConfig();
-    }
-
     loadSights().catch(() => undefined);
     const { areaText, questText, bonusText } = useCampaignNames();
 
@@ -378,7 +371,7 @@ export default defineComponent({
         return {
           tone: "muted" as const,
           label: t("reference.campaign.now.source_log_off"),
-          hint: t("reference.campaign.now.log_off"),
+          hint: t("missing.log_gain.campaign"),
         };
       }
       if (live.source === "live") {

@@ -1,7 +1,10 @@
 <template>
-  <section v-if="options.length" class="ext-tguide">
-    <h3>{{ t("build_checker.start.template.title") }}</h3>
-    <p>{{ t("build_checker.start.template.text") }}</p>
+  <ExtBand
+    v-if="options.length"
+    class="ext-tguide"
+    :title="t('build_checker.start.template.title')"
+    :note="t('build_checker.start.template.text')"
+  >
     <ExtTabs
       :model-value="templateId"
       :tabs="[{ value: '', label: t('quality.template.none') }, ...options]"
@@ -33,7 +36,7 @@
         {{ t("build_checker.start.template.where") }}
       </p>
     </template>
-  </section>
+  </ExtBand>
 </template>
 
 <script lang="ts">
@@ -43,7 +46,7 @@ export default { name: "ExtBuildTemplateGuide" };
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { saveConfig } from "@/web/Config";
-import { ExtTabs } from "../components";
+import { ExtBand, ExtTabs } from "../components";
 import { useExtI18n } from "../i18n";
 import { plainPriority, usePriorityLabel } from "../pricing/priority-label";
 import BuildPathGems from "./BuildPathGems.vue";
@@ -100,18 +103,6 @@ const slots = computed(() =>
 </script>
 
 <style scoped>
-.ext-tguide {
-  display: grid;
-  gap: var(--ext-space-3);
-  padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
-}
-.ext-tguide h3 {
-  margin: 0;
-  font: normal var(--ext-text-title) var(--ext-font-display);
-}
 .ext-tguide p {
   margin: 0;
   color: var(--ext-muted);

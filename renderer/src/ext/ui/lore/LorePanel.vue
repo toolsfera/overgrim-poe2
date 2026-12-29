@@ -34,6 +34,7 @@
       :text="t('reference.loading')"
     />
     <template v-else>
+      <LogOff v-if="!poe1 && !state.spoilers" gain="lore" />
       <Poe1Overview v-if="poe1" :full="full" />
       <ExtEmptyState
         v-else-if="!act.open"
@@ -199,7 +200,6 @@ import {
   watch,
   type ComponentPublicInstance,
 } from "vue";
-import { AppConfig } from "@/web/Config";
 import type { CampaignData } from "../../core/reference/areas";
 import type { SightsByArea } from "../../core/reference/area-sights";
 import type { LoreData } from "../../core/lore/lore";
@@ -223,6 +223,8 @@ import {
 import { selectedBuild } from "../build-checker/selected-build";
 import { gameLocale } from "../game-names";
 import { localize, useExtI18n } from "../i18n";
+import { logOn } from "../missing/game-log";
+import LogOff from "../missing/LogOff.vue";
 import {
   campaignLive as live,
   loadCampaignHistory,
@@ -253,6 +255,7 @@ const POE1 = 0;
 export default defineComponent({
   name: "ExtLorePanel",
   components: {
+    LogOff,
     ExtWidgetLayout,
     ExtIcon,
     ContextualAi,
@@ -352,9 +355,7 @@ export default defineComponent({
           act: levelProgress.value.act,
         });
       }
-      return AppConfig().readClientLog
-        ? t("lore.hint_waiting")
-        : t("lore.hint_log_off");
+      return logOn.value ? t("lore.hint_waiting") : t("lore.hint_log_off");
     });
 
     const hereIndex = computed(() =>

@@ -10,22 +10,16 @@
           />
         </template>
 
-        <ExtEmptyState
-          v-if="!worn.length"
-          scene="craft"
-          compact
-          :headline="t('empty_state.default_headline')"
-          :title="t('upgrade.workshop.no_worn')"
-        >
-          <ExtButton
-            v-if="openWidget"
-            small
-            variant="cta"
-            icon="person"
-            :label="t('upgrade.checker')"
-            @click="openWidget('ext-build-checker')"
-          />
-        </ExtEmptyState>
+        <template v-if="!hasBuild">
+          <NeedsBuild gain="workshop" />
+          <ExtBand :title="t('missing.workshop_now')">
+            <p>{{ t("missing.workshop_key", [priceKey()]) }}</p>
+          </ExtBand>
+        </template>
+        <ExtNote
+          v-else-if="!worn.length"
+          :text="t('upgrade.workshop.no_worn')"
+        />
 
         <ExtPickSheet v-if="selected" ref="layout">
           <template #list>
@@ -129,8 +123,9 @@ import type { WidgetManager, WidgetSpec } from "@/web/overlay/interfaces";
 import { itemIcon, uniqueIcon } from "../../adapters/ee2-data/crafting-text";
 import { selectedBuild } from "../build-checker/selected-build";
 import type { EssencesWidget } from "../crafting/widget";
-import { useOpenWidget } from "../composables/use-open-widget";
 import { extKey, useExtI18n } from "../i18n";
+import NeedsBuild from "../missing/NeedsBuild.vue";
+import { priceKey } from "../tour/price-key";
 import ItemWorkshopPanel from "./ItemWorkshopPanel.vue";
 import {
   removeUpgradeCandidate,
@@ -143,7 +138,8 @@ import { useWornCandidates, type WornCandidate } from "./worn-candidates";
 import {
   ExtBanner,
   ExtButton,
-  ExtEmptyState,
+  ExtBand,
+  ExtNote,
   ExtFrame,
   ExtPickRow,
   ExtPickSheet,
@@ -167,10 +163,12 @@ export default defineComponent({
     trNameKey: extKey("upgrade.name"),
   } satisfies WidgetSpec,
   components: {
+    NeedsBuild,
     ExtWidgetLayout,
     ExtBanner,
     ExtButton,
-    ExtEmptyState,
+    ExtBand,
+    ExtNote,
     ExtFrame,
     ExtPickRow,
     ExtPickSheet,
@@ -182,7 +180,7 @@ export default defineComponent({
   },
   setup(props) {
     const wm = inject<WidgetManager>("wm")!;
-    const openWidget = useOpenWidget();
+    const hasBuild = computed(() => selectedBuild.value !== null);
     const { t } = useExtI18n();
     if (props.config.wmFlags.includes("uninitialized")) {
       props.config.anchor = { pos: "tc", x: 50, y: 8 };
@@ -256,7 +254,8 @@ export default defineComponent({
     return {
       t,
       TONE,
-      openWidget,
+      hasBuild,
+      priceKey,
       build,
       worn,
       choose,

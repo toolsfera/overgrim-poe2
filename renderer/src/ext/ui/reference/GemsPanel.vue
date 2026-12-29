@@ -167,6 +167,7 @@
             <h4>{{ t("reference.gems.in_build") }}</h4>
             <p v-for="line in use" :key="line">{{ line }}</p>
           </section>
+          <BuildHint what="gems" />
           <div class="ext-part ext-gems__acts">
             <BuyButton
               :item="current.gem.name"
@@ -212,6 +213,7 @@ import {
   localGemDescription,
   localGemName,
 } from "../../adapters/ee2-data/gem-text";
+import BuildHint from "../missing/BuildHint.vue";
 import GameDataStale from "../game-data/GameDataStale.vue";
 import { selectedBuild, selectedPlan } from "../build-checker/selected-build";
 import { useExtI18n } from "../i18n";
@@ -251,6 +253,7 @@ const ATTRIBUTE_COLOR: Record<GemAttribute, string> = {
 export default defineComponent({
   name: "ExtGemsPanel",
   components: {
+    BuildHint,
     ExtWidgetLayout,
     GameDataStale,
     ExtTabs,

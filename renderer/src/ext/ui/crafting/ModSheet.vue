@@ -43,6 +43,7 @@
         <small>{{ t("crafting.mods.off_hint") }}</small>
       </p>
     </section>
+    <BuildHint what="mods" />
   </div>
 </template>
 
@@ -53,6 +54,7 @@ export default { name: "ExtModSheet" };
 <script setup lang="ts">
 import { ExtIcon, ExtSheetHead } from "../components";
 import { useExtI18n } from "../i18n";
+import BuildHint from "../missing/BuildHint.vue";
 import type { ModGroupView } from "./ModGroupRow.vue";
 import ModValueText from "./ModValueText";
 

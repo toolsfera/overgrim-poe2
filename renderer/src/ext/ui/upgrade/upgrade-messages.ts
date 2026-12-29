@@ -4,7 +4,7 @@ export const upgradeEn = {
     intro:
       "Pick a piece. The workshop says whether it is worth crafting, what is missing and what to do now.",
     look: "What it has",
-    no_worn: "Load your build to see the pieces you wear here.",
+    no_worn: "This build has no pieces equipped in Path of Building.",
     pin_hint:
       "To bring any other item here: hover it in the game, press Ctrl+D and click the pin.",
     pin_hint_before: "To bring any item from the game: hover it, press",
@@ -140,7 +140,6 @@ export const upgradeEn = {
     remove_pick: "Remove {0} from the workshop",
   },
 
-  checker: "Open Build Checker",
   no_league: "Select a trade league to open a search.",
   references: {
     "fire": "Fire resistance",
@@ -161,7 +160,7 @@ export const upgradePt: typeof upgradeEn = {
     intro:
       "Escolha uma peça. A Oficina diz se vale craftar, o que falta nela e o que fazer agora.",
     look: "O que ela tem",
-    no_worn: "Carregue a sua build para ver aqui as peças que você usa.",
+    no_worn: "Esta build não tem peças equipadas no Path of Building.",
     pin_hint:
       "Para trazer outro item: passe o mouse nele no jogo, aperte Ctrl+D e clique no alfinete.",
     pin_hint_before:
@@ -300,7 +299,6 @@ export const upgradePt: typeof upgradeEn = {
     remove_pick: "Tirar {0} da Oficina",
   },
 
-  checker: "Abrir Verificador de Build",
   no_league: "Selecione uma liga no trade para abrir a busca.",
   references: {
     "fire": "Resistência a fogo",

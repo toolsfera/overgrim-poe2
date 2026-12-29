@@ -65,9 +65,6 @@ export const endgameEn = {
     now_either: "Do this now, with either one",
     or: "or",
     note: "The game fills up to each step's total, not two points per run. Sekhemas rewards honour resistance on relics; Chaos rewards skipping modifiers that shut down your build.",
-    no_build:
-      "Choose your build in the build checker to see how many points are missing.",
-    open_checker: "Open the build checker",
   },
 };
 
@@ -137,9 +134,6 @@ export const endgamePt: typeof endgameEn = {
     now_either: "Faça agora, com qualquer uma das duas",
     or: "ou",
     note: "O jogo completa até o total de cada etapa, não dá dois pontos por tentativa. Nas Sekhemas ajuda levar relíquias com resistência a Honra; no Caos, pule modificadores que travem sua build.",
-    no_build:
-      "Escolha a sua build no Verificador para ver quantos pontos faltam.",
-    open_checker: "Abrir o Verificador",
   },
 };
 

@@ -141,8 +141,6 @@ export const lootFilterEn = {
     build: "Bases for my build",
     build_source:
       "Guide targets and equipable alternatives from the same equipment profile.",
-    build_required:
-      "Analyze your character in Build Checker to get personalized targets.",
     ai_run: "Prioritize with AI",
     ai_busy: "Ranking with AI…",
     ai_no_matches: "AI returned no valid choices for this shortlist.",
@@ -409,8 +407,6 @@ export const lootFilterPt: typeof lootFilterEn = {
     build: "Bases para minha build",
     build_source:
       "Alvos do guia e alternativas equipáveis do mesmo perfil de equipamento.",
-    build_required:
-      "Analise seu personagem no Verificador de Build para receber sugestões.",
     ai_run: "Priorizar com IA",
     ai_busy: "Priorizando com IA…",
     ai_no_matches: "A IA não retornou escolhas válidas para esta lista.",

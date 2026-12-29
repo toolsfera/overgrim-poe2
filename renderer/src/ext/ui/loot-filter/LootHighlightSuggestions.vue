@@ -10,14 +10,9 @@
       }}
     </h3>
     <template v-if="isBuild">
-      <p class="hl-note">
-        {{
-          t(
-            build
-              ? "loot_filter.suggestions.build_source"
-              : "loot_filter.suggestions.build_required",
-          )
-        }}
+      <NeedsBuild v-if="!build" gain="highlights" />
+      <p v-else class="hl-note">
+        {{ t("loot_filter.suggestions.build_source") }}
       </p>
       <div v-if="build" class="loot-suggestions__actions">
         <ExtButton
@@ -162,6 +157,7 @@ import type { CommunityCraftingBases } from "../../core/reference/crafting-bases
 import AiSettingsNotice from "../ai/AiSettingsNotice.vue";
 import { selectedBuild } from "../build-checker/selected-build";
 import { useExtI18n } from "../i18n";
+import NeedsBuild from "../missing/NeedsBuild.vue";
 import type { BaseChoice } from "./base-catalog";
 import ItemLabel from "./ItemLabel.vue";
 import { overrides } from "./loot-filter-store";

@@ -326,6 +326,7 @@
               }}</small>
             </p>
           </section>
+          <BuildHint what="bases" />
           <section
             v-if="mine"
             class="ext-part"
@@ -401,6 +402,7 @@ import {
   localItemName,
   tierModText,
 } from "../../adapters/ee2-data/crafting-text";
+import BuildHint from "../missing/BuildHint.vue";
 import GameDataStale from "../game-data/GameDataStale.vue";
 import { intlLocale, useExtI18n } from "../i18n";
 import GuideSearch from "../crafting/GuideSearch.vue";
@@ -452,6 +454,7 @@ const MAIN_COLUMNS = 1;
 export default defineComponent({
   name: "ExtBasesPanel",
   components: {
+    BuildHint,
     ExtWidgetLayout,
     GameDataStale,
     ExtIcon,

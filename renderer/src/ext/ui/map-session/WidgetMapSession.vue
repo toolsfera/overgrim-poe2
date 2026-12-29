@@ -17,11 +17,6 @@
           </ExtBanner>
         </template>
 
-        <div v-if="!logOn" class="map-session__notice">
-          <p>{{ t("map_session.log_off") }}</p>
-          <ExtButton @click="enableLog" :label="t('map_session.enable_log')" />
-        </div>
-
         <ExtNow
           v-if="!session"
           :image="widgetImage('timer')"
@@ -279,6 +274,7 @@
         </div>
 
         <!-- Durante a sessão, a janela solta fica sobre o jogo: o resumo espera um clique. -->
+        <LogOff gain="session" />
         <ExtFold
           v-if="session && mapSessions.history.length"
           class="map-session__details"
@@ -362,7 +358,6 @@ export default {
 
 <script setup lang="ts">
 import { computed, inject, onBeforeUnmount, onMounted, ref } from "vue";
-import { AppConfig, pushHostConfig, saveConfig } from "@/web/Config";
 import type {
   Anchor,
   Widget as WidgetConfig,
@@ -378,6 +373,7 @@ import { intlLocale, useExtI18n } from "../i18n";
 import ExtPriceTag from "../pricing/PriceTag.vue";
 import { isWidgetDocked } from "../dock/dock-store";
 import { widgetImage } from "../dock/widget-icons";
+import LogOff from "../missing/LogOff.vue";
 import SessionIntro from "./SessionIntro.vue";
 import SessionOverview from "./SessionOverview.vue";
 import { useMapNames } from "./map-names";
@@ -424,7 +420,6 @@ const validAmount = computed(
     Number.isFinite(amount.value) &&
     amount.value > 0,
 );
-const logOn = computed(() => AppConfig()?.readClientLog);
 const session = computed(() => mapSessions.value.active);
 const currentMap = computed(() =>
   session.value?.maps.find((map) => map.id === session.value?.segment?.mapId),
@@ -490,12 +485,6 @@ function start() {
   startMapSession(currency.value);
 }
 
-function enableLog() {
-  AppConfig().readClientLog = true;
-  saveConfig();
-  pushHostConfig();
-}
-
 function startManual() {
   recordManualMap(manualMap.value || t("map_session.untitled"));
   manualMap.value = "";
@@ -546,7 +535,6 @@ function addValue(field: "loot" | "cost") {
 .map-session__dot[data-recording="true"] {
   background: var(--ext-verdict-run);
 }
-.map-session__notice,
 .map-session small,
 .map-session dt,
 .map-session__label,

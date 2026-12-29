@@ -16,6 +16,7 @@ import { checkerEn } from "../build-checker/checker-messages";
 import { floatingEn } from "../floating/floating-messages";
 import { tradeEn } from "../trade/trade-messages";
 import { upgradeEn } from "../upgrade/upgrade-messages";
+import { missingEn } from "../missing/missing-messages";
 
 /** Textos do addon em inglês. É a referência: `pt.ts` precisa ter as mesmas chaves. */
 export const en = {
@@ -33,6 +34,7 @@ export const en = {
   league_mechanics: leagueMechanicsEn,
   stash_guide: stashGuideEn,
   upgrade: upgradeEn,
+  missing: missingEn,
   waystone: {
     verdict: { run: "Run", caution: "Careful", skip: "Skip" },
     damage: "Damage",
@@ -115,8 +117,6 @@ export const en = {
       "What each unique is worth and which ones suit you. Click one to see what it does.",
     buy: "Buy",
     all_tiers: "All tiers",
-    need_build:
-      "Pick a build in the Build Checker to see the ones that suit it.",
     view: {
       all: "Most valuable",
       build: "For my build",
@@ -703,9 +703,6 @@ export const en = {
         source_live: "Live",
         source_historical: "Last known area",
         source_log_off: "Log off",
-        log_off:
-          "This window reads the game log (Client.txt) to know the area and the character level. Log reading is off by default in EE2.",
-        turn_on: "Read the game log",
         waiting_headline: "Compass at rest.",
         waiting: "Waiting for the game: enter an area to start.",
         outside_headline: "Off the route.",
@@ -1097,8 +1094,6 @@ export const en = {
       now_at: "in game: level {level}",
       waiting:
         "The log hasn't shown a character levelling up yet. It shows up here on the next level.",
-      log_off:
-        "Turn on reading the game log so the checker knows which character you are playing.",
       other_class:
         "The build being analysed is a level {buildLevel} {buildClass}, but you are playing {name} ({className}, level {level}). Pick the right file, import the character in PoB (Import/Export Build) and save, or remove the file.",
       level_gap:
@@ -1128,14 +1123,17 @@ export const en = {
       badge: { plan: "Guide: {name}", template: "Template: {name}" },
     },
     start: {
-      pending: {
-        pob: "Your character is missing.",
-        plan: "A guide is missing.",
-      },
+      first: "First step",
+      title: "Bring your build",
+      gain: "With it, the app says what to replace first, compares bases and gems with yours and marks in Ctrl+D the mods that fit you.",
+      chosen: "Picked",
+      pending: { pob: "Not picked yet", plan: "Optional" },
+      no_guide: "No guide picked yet.",
       tabs: { build: "Your build", extras: "Hotkeys and extras" },
       how: "How to use it",
       link: {
-        title: "No file? Paste a link or code",
+        title: "Have a link or code?",
+        note: "It works instead of the character file.",
         steps: {
           1: "In Path of Building, open Import/Export and generate the code or link of the build.",
           2: "On Maxroll or poe.ninja, use the button that exports the build.",
@@ -1167,8 +1165,8 @@ export const en = {
         none: "No guide yet. Import one in the game's Build Planner and it shows up here.",
       },
       template: {
-        title: "No build yet? Pick a type",
-        text: "See what to look for on each piece for that playstyle. It's just a reference: your own build, once loaded, counts more.",
+        title: "No build yet?",
+        text: "Pick a way to play and see what to look for in each piece. It is only a reference: your own build, once loaded, counts more.",
         where:
           "The same choice applies to Ctrl+D, which marks these mods on items.",
         slot: {
@@ -1560,8 +1558,7 @@ export const en = {
     limit_act: "Act {0}",
     spoilers: "Show everything (spoilers)",
     hint_spoilers: "The whole campaign is open, spoilers included.",
-    hint_log_off:
-      "Only act 1 opens by itself. Turn the game log on in the Campaign now window so the story can follow you.",
+    hint_log_off: "Only act 1 opens by itself.",
     hint_waiting: "Enter a campaign area so the story can follow you.",
     hint_reached: "No spoilers: open up to {0}.",
     hint_by_level: "Unlocked through Act {act} from character level {level}.",
@@ -2673,7 +2670,6 @@ export const en = {
       "Search an item above and click it to watch its price in-game.",
     highlights_headline: "No active highlights.",
     uniques_headline: "No unique records.",
-    uniques_open_build: "Open Build checker",
     map_session_headline: "No session started.",
     lore_locked_headline: "Sealed chronicle.",
     lore_locked_title: "Act not reached yet",

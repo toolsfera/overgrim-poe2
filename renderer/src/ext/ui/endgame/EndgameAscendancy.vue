@@ -1,14 +1,5 @@
 <template>
-  <div v-if="!character" class="ext-asc__empty">
-    <p>{{ t("endgame.asc.no_build") }}</p>
-    <ExtButton
-      v-if="openWidget"
-      variant="primary"
-      icon="check"
-      :label="t('endgame.asc.open_checker')"
-      @click="openWidget('ext-build-checker')"
-    />
-  </div>
+  <NeedsBuild v-if="!character" gain="ascendancy" />
   <template v-else-if="report">
     <ExtNow
       :eyebrow="
@@ -100,9 +91,9 @@ import {
 } from "../../core/endgame/ascendancy";
 import type { AscendancyTrial } from "../../core/endgame/endgame";
 import { selectedBuild, selectedPlan } from "../build-checker/selected-build";
-import { ExtBand, ExtButton, ExtNow } from "../components";
-import { useOpenWidget } from "../composables/use-open-widget";
+import { ExtBand, ExtNow } from "../components";
 import { useExtI18n } from "../i18n";
+import NeedsBuild from "../missing/NeedsBuild.vue";
 import TrialWays from "./TrialWays.vue";
 import { useLoaded, useNames } from "./use-endgame-data";
 
@@ -110,7 +101,6 @@ import { useLoaded, useNames } from "./use-endgame-data";
 const props = defineProps<{ trials: readonly AscendancyTrial[] }>();
 const { t } = useExtI18n();
 const { name, english } = useNames();
-const openWidget = useOpenWidget();
 const { data: tree } = useLoaded(loadPassiveTree);
 
 const character = computed(() => selectedBuild.value?.character);
@@ -139,12 +129,6 @@ const nodeEnglish = (node: PassiveNode) => english(nodeText(node));
 </script>
 
 <style scoped>
-.ext-asc__empty {
-  display: grid;
-  justify-items: start;
-  gap: var(--ext-space-3);
-}
-.ext-asc__empty p,
 .ext-asc__nodes > p,
 .ext-asc__where,
 .ext-asc__note {

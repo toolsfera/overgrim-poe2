@@ -5,6 +5,7 @@ All notable changes to Overgrim. The base app changes are in the [Exiled Exchang
 ## Unreleased
 
 - Windows: one structure for every panel window (header, filters, body, side column and a footer that stays in view), four button weights with a single highlighted action per screen, and neutral secondary buttons.
+- First contact: with no build or with the game log off, each window says what is missing, what you gain and has the button that solves it. The Build Checker start is a step-by-step with one band per way to load a build.
 - Endgame, League mechanics, Campaign, Lore, Stash and Map Session: the next step sits at the top, each subject gets its own band with room to breathe, and everything rearranges in small floating windows.
 - Gems, Bases, Mods by base, Runes, Essences, Omens, Unique ranking and Search everything: search first, a leaner table and a sheet beside it with everything about the chosen row. In narrow windows the sheet slides up from the bottom.
 - Gems: filter by the gems your build or guide uses, and see where each one goes. Omens: filter by prefix, suffix or removal, with when and how to use each one.

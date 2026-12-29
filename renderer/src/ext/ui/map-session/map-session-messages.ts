@@ -1,8 +1,5 @@
 export const mapSessionEn = {
   name: "Map Session",
-  enable_log: "Enable game log",
-  log_off:
-    "Automatic tracking needs the game log. Manual entries are available.",
   currency: "Accounting currency",
   exalted: "Exalted Orb",
   divine: "Divine Orb",
@@ -81,9 +78,6 @@ export const mapSessionEn = {
 
 export const mapSessionPt: typeof mapSessionEn = {
   name: "Sessão de Mapas",
-  enable_log: "Ativar log do jogo",
-  log_off:
-    "O registro automático precisa do log do jogo. O registro manual continua disponível.",
   currency: "Moeda dos lançamentos",
   exalted: "Orbe Exaltado",
   divine: "Orbe Divino",

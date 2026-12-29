@@ -26,7 +26,7 @@
                 :label="t('build_checker.change_build')"
                 :data-pending="!hasGuide || undefined"
                 :hint="
-                  hasGuide ? undefined : t('build_checker.start.pending.plan')
+                  hasGuide ? undefined : t('build_checker.start.no_guide')
                 "
                 @click="editing = !editing"
               />
@@ -34,15 +34,7 @@
           </ExtBanner>
         </template>
 
-        <p v-if="!logOn" class="ext-bc__live">
-          <span>{{ t("build_checker.live.log_off") }}</span>
-          <ExtButton
-            small
-            :label="t('reference.campaign.now.turn_on')"
-            @click="turnLogOn"
-          />
-        </p>
-        <p v-else-if="!liveChar && !analysis" class="ext-bc__live">
+        <p v-if="logOn && !liveChar && !analysis" class="ext-bc__live">
           {{
             liveError
               ? t(`build_checker.live.errors.${liveError}`)
@@ -175,6 +167,8 @@
           </template>
         </BuildStart>
 
+        <LogOff gain="checker" @on="refreshLive" />
+
         <p v-if="slow" class="ext-bc__muted">
           {{ t("build_checker.loading") }}
         </p>
@@ -301,7 +295,7 @@ import type {
   CurrentCharacter,
   CurrentCharacterResponse,
 } from "@ipc/ext/current-character";
-import { AppConfig, pushHostConfig, saveConfig } from "@/web/Config";
+import { AppConfig, saveConfig } from "@/web/Config";
 import type { EquipmentSlot } from "../../core/build-checker/types";
 import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
 import { compareWithLive } from "../../core/build-checker/live-match";
@@ -312,6 +306,8 @@ import { useOpenWidget } from "../composables/use-open-widget";
 import PobActions from "./PobActions.vue";
 import { pobStatus, refreshPobStatus } from "./pob-app-store";
 import { extKey, useExtI18n } from "../i18n";
+import { logOn } from "../missing/game-log";
+import LogOff from "../missing/LogOff.vue";
 import BuildCheckerReport from "./BuildCheckerReport.vue";
 import BuildReportTips from "./BuildReportTips.vue";
 import BuildStart from "./BuildStart.vue";
@@ -360,6 +356,7 @@ export default defineComponent({
     trNameKey: extKey("build_checker.name"),
   } satisfies WidgetSpec,
   components: {
+    LogOff,
     BuildCheckerReport,
     BuildReportTips,
     BuildStart,
@@ -405,13 +402,6 @@ export default defineComponent({
     const pobFolder = ref<string | null>(null);
 
     // Personagem em jogo: a subida de nível desta sessão, ou a última do log ao abrir.
-    const logOn = computed(() => AppConfig().readClientLog);
-    function turnLogOn() {
-      AppConfig().readClientLog = true;
-      saveConfig();
-      pushHostConfig();
-      inBackground(refreshLive());
-    }
     const liveFetched = ref<CurrentCharacterResponse | null>(null);
     async function refreshLive() {
       const res = await fetchCurrentCharacter();
@@ -912,7 +902,7 @@ export default defineComponent({
       saveBuildLink,
       removeBuildLink,
       logOn,
-      turnLogOn,
+      refreshLive,
       liveChar,
       liveError,
       mismatchText,

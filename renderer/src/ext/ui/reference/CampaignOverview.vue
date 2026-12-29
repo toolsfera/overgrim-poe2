@@ -35,6 +35,7 @@
       />
     </template>
   </ExtNow>
+  <LogOff gain="campaign" />
 
   <ExtBand
     v-if="view.behind.length"
@@ -91,7 +92,6 @@ export default { name: "ExtCampaignOverview" };
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { AppConfig } from "@/web/Config";
 import { rewardKey, type CampaignData } from "../../core/reference/areas";
 import { campaignOverview } from "../../core/reference/campaign-overview";
 import { useExtI18n } from "../i18n";
@@ -104,6 +104,8 @@ import {
   ExtStepRow,
   ExtTick,
 } from "../components";
+import { logOn } from "../missing/game-log";
+import LogOff from "../missing/LogOff.vue";
 import { campaignLive, setRewardTaken, takenSet } from "./campaign-live";
 import type { AreaRow } from "./campaign-areas";
 import { useCampaignNames } from "./campaign-names";
@@ -129,12 +131,7 @@ const LIMIT = 3;
 const all = ref(false);
 
 const sourceBadge = computed(() => {
-  if (!AppConfig().readClientLog) {
-    return {
-      tone: "muted" as const,
-      label: t("reference.campaign.now.source_log_off"),
-    };
-  }
+  if (!logOn.value) return null;
   if (campaignLive.source === "live") {
     return {
       tone: "good" as const,
