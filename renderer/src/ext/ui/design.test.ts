@@ -231,6 +231,30 @@ describe("padrão visual", () => {
     expect(windows.filter((path) => !usesLayout(path))).toEqual([]);
   });
 
+  it("caixa por cima de tudo é o ExtModal", () => {
+    const own = (code: string) => /aria-modal="true"/.test(code);
+    expect(
+      offenders(own, [
+        "./components/ExtModal.vue",
+        // Aviso de três respostas, compra com lista própria e o cartão do tour, que segue o alvo.
+        "./settings/unsaved/UnsavedDialog.vue",
+        "./trade/TradeDialog.vue",
+        "./tour/TourOverlay.vue",
+      ]),
+    ).toEqual([]);
+  });
+
+  it("quem precisa do log liga pela mesma peça", () => {
+    const own = (code: string) => /readClientLog = /.test(code);
+    // As boas-vindas gravam tudo junto, no fim.
+    expect(offenders(own, ["./welcome/WelcomeScreen.vue"])).toEqual([]);
+  });
+
+  it("o próximo passo é um só por tela", () => {
+    const many = (code: string) => [...code.matchAll(/<ExtNow\b/g)].length > 1;
+    expect(offenders(many)).toEqual([]);
+  });
+
   it("um botão de destaque por tela", () => {
     // Alternativas que nunca aparecem juntas contam uma vez cada; por isso a lista curta.
     const TWO_STEPS = ["./feedback/FeedbackDialog.vue"];

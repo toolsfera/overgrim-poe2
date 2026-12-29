@@ -75,7 +75,7 @@ const shown = computed(() =>
 
 <style scoped>
 .ext-defences {
-  gap: var(--ext-space-1);
+  gap: var(--ext-space-2);
 }
 /* Nome, número e a barra de quanto falta, uma defesa por linha. */
 .ext-defences .ext-stat {

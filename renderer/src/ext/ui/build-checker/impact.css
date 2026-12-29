@@ -62,7 +62,7 @@
 .ext-impact__chips {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--ext-space-1);
+  gap: var(--ext-space-2);
 }
 .ext-impact__chips li {
   display: flex;
@@ -106,7 +106,7 @@
 .ext-impact__list > div {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
-  gap: var(--ext-space-1);
+  gap: var(--ext-space-2);
 }
 .ext-impact__list > .ext-impact__life {
   padding: var(--ext-space-3) var(--ext-space-1) 0;

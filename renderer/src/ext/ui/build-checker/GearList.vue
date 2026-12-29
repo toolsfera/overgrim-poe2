@@ -61,7 +61,7 @@ const showsMods = ({ row, unique }: GearPiece) =>
 .ext-gear__list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
-  gap: var(--ext-space-1);
+  gap: var(--ext-space-2);
   align-content: start;
   margin: 0;
   padding: var(--ext-space-3);

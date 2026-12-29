@@ -330,7 +330,7 @@ function openGem(name: string) {
 .ext-gemv__group > div {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
-  gap: var(--ext-space-1);
+  gap: var(--ext-space-2);
 }
 .ext-gemv__sheet {
   container-type: inline-size;

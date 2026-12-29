@@ -15,9 +15,9 @@
       "en": "Gems over the game: the pinned list shows the current swap and the next ones, and Cut mode groups by uncut gem."
     },
     {
-      "type": "fixed",
-      "pt": "Ctrl+D diz a resposta uma vez só, não corta mais a coluna da build e mostra os números dos filtros inteiros.",
-      "en": "Ctrl+D gives the verdict once, no longer clips the build column and shows full filter numbers."
+      "type": "changed",
+      "pt": "Ctrl+D: a resposta com a arte do item no alto, o craft embaixo do preço e uma janela que cobre bem menos do jogo.",
+      "en": "Ctrl+D: the answer with the item art on top, crafting under the price and a window that covers much less of the game."
     },
     {
       "type": "changed",
@@ -35,14 +35,14 @@
       "en": "New V3 overlay layout: horizontal top menu, dedicated side column, and The Decider footer bar with HUD shortcuts."
     },
     {
-      "type": "fixed",
-      "pt": "Troque o formato da faixa de XP na aba Experiência ou no canto do widget.",
-      "en": "Switch the XP bar format in Experience settings or in the widget header."
+      "type": "changed",
+      "pt": "Primeiro contato: boas-vindas novas, tour de um minuto e, em cada janela, o que falta e o botão que resolve.",
+      "en": "First contact: new welcome, a one-minute tour and, in each window, what is missing and the button that solves it."
     },
     {
-      "type": "fixed",
-      "pt": "O lápis aparece só nos widgets que têm edição.",
-      "en": "Edit only appears on widgets with an editor."
+      "type": "changed",
+      "pt": "Configurações por assunto, com busca que acha a opção dentro da página, e formulário de contato mais claro.",
+      "en": "Settings split by subject, with a search that finds the option inside the page, and a clearer contact form."
     },
     {
       "type": "changed",

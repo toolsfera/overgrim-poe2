@@ -603,7 +603,7 @@ function openWorkshop() {
 }
 .ext-piece-view__options ul {
   display: grid;
-  gap: var(--ext-space-1);
+  gap: var(--ext-space-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -628,7 +628,7 @@ function openWorkshop() {
 .ext-piece-view__links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--ext-space-1);
+  gap: var(--ext-space-2);
 }
 .ext-piece-view__market {
   padding: var(--ext-pad-box);

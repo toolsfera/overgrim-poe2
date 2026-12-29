@@ -175,7 +175,7 @@
 @scope ([data-ext-gear="grade"]) to (:scope .ext-sample) {
   :scope .ext-gear .ext-gear__list {
     grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-    gap: var(--ext-space-1);
+    gap: var(--ext-space-2);
   }
 }
 @scope ([data-ext-gear="grade"]) to (:scope .ext-sample) {

@@ -17,6 +17,47 @@ Toda janela do painel usa `ExtWidgetLayout` na raiz, com a classe dela. Cada coi
 A lateral abre a partir de 64rem de largura da janela. Ferramentas usam `ToolPanel`, que já traz tudo isso.
 Caixa dentro de caixa: no máximo um fundo por nível, sem contorno. O contorno marca a escolhida ou um aviso.
 
+## Os quatro desenhos
+
+Uma janela nova começa por um destes. Misturar dois numa tela só, apenas em abas diferentes.
+
+| Desenho            | Estrutura                                                                         | Peças                                                         |
+| ------------------ | --------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Escolher e decidir | Lista de um lado; do outro, arte e nome, resposta, comparação e próximos passos   | `ExtPickSheet`, `ExtPickRow`, `ExtSheetHead`, `ExtDuel`       |
+| Catálogo           | Busca, filtros, tabela enxuta e a ficha ao lado; estreito, a ficha sobe do rodapé | `ExtCatalog` com `use-catalog.ts`, `ExtSheetHead`, `ExtFacts` |
+| Roteiro            | O que fazer agora no alto; depois, uma faixa por etapa                            | `ExtNow`, `ExtBand` com `progress`, `ExtStepRow`, `ExtTick`   |
+| Ajuste             | Uma faixa por assunto, a prévia ao lado e o salvar no rodapé                      | `ExtBand`, `ExtSection` (em Configurações)                    |
+
+- **Superfície:** cada parte é um `.ext-part` (ou uma das peças acima) com `--ext-surface`, `--ext-pad-part` e `--ext-space-3` entre
+  uma e outra. `data-tone="mine|goal|care|soft"` diz de quem é a parte. Sem contorno e sem linha.
+- **`ExtNow` é um só por tela.** Leva o próximo passo, onde se está ou o que falta.
+- **Poucos números que contam a história:** `ExtFigures`. Rótulo e valor em lista: `ExtFacts`.
+- **Tabela em janela estreita:** `ext-table--stack`, com `data-label` em cada célula.
+
+## O que falta para a tela funcionar
+
+Quem acabou de instalar não tem build, guia nem log. A tela nunca fica vazia nem manda para outro lugar sem botão. As peças ficam em
+`ui/missing/`:
+
+| Falta              | Peça         | Quando                                                                           |
+| ------------------ | ------------ | -------------------------------------------------------------------------------- |
+| Build              | `NeedsBuild` | A janela não tem o que mostrar sem ela: diz o que se ganha e abre a janela certa |
+| Build, só um extra | `BuildHint`  | A ficha funciona, mas diria mais com ela                                         |
+| Log do jogo        | `LogOff`     | Diz o que o log traz e liga ali mesmo (`game-log.ts` é o único que liga)         |
+
+Pendência de quem está começando é neutra. Vermelho é só para erro.
+
+## Caixa por cima de tudo
+
+`ExtModal`: título com a arte da skin, conteúdo que rola, rodapé fixo com o botão principal. Esc, o X e um clique fora fecham. O erro de um
+campo aparece embaixo dele, nunca só no rodapé.
+
+## Configurações
+
+Uma página por assunto, em `settings/settings-pages.ts`: ícone, a frase embaixo do título e as opções que a busca acha. Opção nova entra
+na lista `finds` da página dela. Cada seção grava só o que é dela, por `use-addon-section.ts`. O porquê de um liga e desliga vai num
+`<small>` dentro dele.
+
 ## Peso dos botões
 
 | Peso          | Uso                                                                              | Quantos             |
@@ -114,8 +155,7 @@ O `cta` tem a altura do nível 2, com 1rem dos lados e letra de 1rem. A letra da
 - **Marcar como feito na linha:** `ExtTick`, vazio até marcar.
 - **Tirar ou apagar algo:** faça na hora e chame `offerUndo(<o que>, <como voltar>)` (`toast/toast-store.ts`): o aviso
   traz "Desfazer" por 5 segundos. Numa lista que se mexe, a linha espera no lugar (`gem-swaps-store.ts`).
-- **Ficha de um assunto** (chefe, mecânica): `endgame/sheet.css`, com `StepList` de um lado e `ItemPrices` do outro.
-  O próximo passo de uma lista leva o fundo âmbar; só um por tela.
+- **Ficha de um assunto** (chefe, mecânica): `ExtPickSheet`, com `StepList` de um lado e `ItemPrices` do outro.
 - **Estado vazio ou sem resultados:** `<ExtEmptyState scene="..." :headline="..." :title="..." :description="...">`
   com CTAs no slot padrão (`components/ExtEmptyState.vue`). Usa pintura de relíquia sombria em
   `public/images/ext/empty/vazio-*.webp` com máscara radial (sem caixa tracejada); novos domínios devem gerar uma
@@ -129,7 +169,8 @@ O `cta` tem a altura do nível 2, com 1rem dos lados e letra de 1rem. A letra da
   `GemStepsList.vue` / `GemView.vue`.
 - **Urgência (Verificador):** cor só nas três peças que vêm primeiro (`urgentSlots`) e nas defesas abaixo do
   alvo. As outras dizem "Trocar" em texto neutro, e o que está bom recua com `--ext-dim`.
-- **Resposta (Ctrl+D):** o veredito aparece uma vez, na faixa do topo. As colunas só trazem o motivo.
+- **Resposta (Ctrl+D):** o veredito aparece uma vez, na faixa do topo. As colunas só trazem o motivo. A janela vai até onde o conteúdo vai; com a
+  busca recolhida, o craft fica embaixo do preço.
 
 ## Tamanhos de tela
 
