@@ -44,141 +44,20 @@
       <template #goal><PieceMods side="lack" :mods="lacking" /></template>
     </AppCompareCard>
 
-    <section
-      class="ext-piece-view__meanwhile"
-      :aria-label="t('build_checker.gear.alternatives')"
-    >
-      <div :id="alternativesId" class="ext-piece-view__options">
-        <div>
-          <h5>{{ t("build_checker.gear.usable_bases") }}</h5>
-          <ul v-if="baseOptions.length">
-            <li v-for="option in visibleBases" :key="option.ref">
-              <AppTradeOfferRow
-                :image="option.icon"
-                :name="option.name"
-                :note="[option.summary, option.lines.join(', ')]"
-              >
-                <template #buy
-                  ><BuyButton :item="option.ref" kind="base"
-                /></template>
-              </AppTradeOfferRow>
-              <AppCollapsible
-                v-if="alternativesOpen && option.skills.length"
-                :label="option.skillLabel"
-              >
-                <ul class="ext-piece-view__base-skills">
-                  <li v-for="skill in option.skills" :key="skill.variant">
-                    <span>{{ localGemName(skill.name) }}</span>
-                    <small v-if="!option.sharedRange">{{
-                      skillLevels(skill.range)
-                    }}</small>
-                  </li>
-                </ul>
-              </AppCollapsible>
-            </li>
-          </ul>
-          <p v-else>
-            {{
-              t(
-                row.current
-                  ? "build_checker.gear.base_best"
-                  : "build_checker.gear.base_none",
-              )
-            }}
-          </p>
-          <AppButton
-            v-if="openWidget && itemClass"
-            small
-            variant="ghost"
-            icon="table"
-            :label="t('build_checker.gear.bases')"
-            :hint="t('build_checker.gear.bases_hint', { slot: piece.slotName })"
-            @click="openBases"
-          />
-        </div>
-
-        <div>
-          <h5>{{ t("build_checker.gear.uniques") }}</h5>
-          <ul v-if="uniqueOptions.length">
-            <li v-for="option in visibleUniques" :key="option.ref">
-              <AppTradeOfferRow
-                :image="option.icon"
-                :name="option.name"
-                unique
-                :note="[
-                  t(
-                    'build_checker.gear.unique_note',
-                    { n: option.matches, level: option.level },
-                    option.matches,
-                  ),
-                ]"
-              >
-                <template #buy
-                  ><PriceTag :divines="option.divines" /><BuyButton
-                    :item="option.ref"
-                    kind="unique"
-                /></template>
-              </AppTradeOfferRow>
-            </li>
-          </ul>
-          <p v-else>{{ t("build_checker.gear.uniques_none") }}</p>
-        </div>
-
-        <div>
-          <h5>{{ t("build_checker.gear.craft") }}</h5>
-          <p>{{ craft.verdict }}</p>
-          <ul v-if="craft.step">
-            <li>
-              <AppTradeOfferRow
-                :image="craft.step.icon"
-                icon="craft"
-                :name="craft.step.text"
-                :note="[
-                  t('build_checker.gear.craft_step'),
-                  craft.step.list.join(', '),
-                ]"
-              />
-            </li>
-          </ul>
-          <span v-if="openWidget" class="ext-piece-view__links">
-            <AppButton
-              v-if="worn"
-              small
-              variant="ghost"
-              icon="craft"
-              :label="t('build_checker.gear.workshop')"
-              @click="openWorkshop"
-            />
-            <AppButton
-              v-if="modsBase"
-              small
-              variant="ghost"
-              icon="list"
-              :label="t('build_checker.gear.mods')"
-              :hint="
-                t('build_checker.gear.mods_hint', { slot: piece.slotName })
-              "
-              @click="openMods"
-            />
-          </span>
-        </div>
-      </div>
-      <AppButton
-        v-if="hasMoreAlternatives"
-        class="ext-piece-view__options-toggle"
-        variant="ghost"
-        :aria-controls="alternativesId"
-        :aria-expanded="alternativesOpen"
-        :label="
-          t(
-            alternativesOpen
-              ? 'build_checker.gear.alternatives_less'
-              : 'build_checker.gear.alternatives_more',
-          )
-        "
-        @click="alternativesOpen = !alternativesOpen"
-      />
-    </section>
+    <GearAlternatives
+      :slot-name="piece.slotName"
+      :has-current="!!row.current"
+      :base-options="baseOptions"
+      :unique-options="uniqueOptions"
+      :craft="craft"
+      :can-open="!!openWidget"
+      :can-list-bases="!!(openWidget && itemClass)"
+      :can-workshop="!!worn"
+      :can-list-mods="!!modsBase"
+      @open-bases="openBases"
+      @open-workshop="openWorkshop"
+      @open-mods="openMods"
+    />
   </article>
 </template>
 
@@ -196,54 +75,44 @@ export default { name: "ExtGearDetail" };
 </script>
 
 <script setup lang="ts">
-import { computed, ref, useId } from "vue";
+import { computed } from "vue";
 import { ItemCategory } from "@/parser";
 import type { EquipmentSlot } from "../../core/build-checker/types";
-import { usableBases } from "../../core/build-checker/usable-bases";
-import { workshopVerdict } from "../../core/crafting/workshop-verdict";
-import type { BaseItem } from "../../core/reference/bases";
 import {
   itemIcon,
   tierModText,
   uniqueIcon,
 } from "../../adapters/ee2-data/crafting-text";
-import { localGemName } from "../../adapters/ee2-data/gem-text";
 import {
   localBaseName,
   localUniqueName,
 } from "../../adapters/ee2-data/known-uniques";
 import { categoryOfBase } from "../../adapters/ee2-item/item-slot";
-import {
-  AppBadge,
-  AppButton,
-  AppCompareCard,
-  AppCollapsible,
-  AppTradeOfferRow,
-} from "../components";
+import { AppBadge, AppButton, AppCompareCard } from "../components";
 import type { DuelPiece } from "../components/patterns/AppCompareCard.vue";
 import { useOpenWidget } from "../composables/use-open-widget";
 import { showBaseInModsByBase } from "../crafting/mods-by-base-store";
-import { formatNumber, useExtI18n } from "../i18n";
-import PriceTag from "../pricing/PriceTag.vue";
+import { useExtI18n } from "../i18n";
 import { plainPriority, usePriorityLabel } from "../pricing/priority-label";
 import { showBases } from "../reference/bases-store";
 import { useBases } from "../reference/use-worn-bases";
 import BuyButton from "../trade/BuyButton.vue";
 import { openTradeDialog } from "../trade/trade-store";
 import { selectedCandidateId } from "../upgrade/upgrade-candidates";
-import { useDiagnosis } from "../upgrade/use-diagnosis";
-import { useWorkshopSteps } from "../upgrade/workshop-steps";
-import { useWornCandidates } from "../upgrade/worn-candidates";
+import GearAlternatives from "./GearAlternatives.vue";
 import PieceMods from "./PieceMods.vue";
 import { selectedBuild } from "./selected-build";
-import { useSlotUniques } from "./use-slot-uniques";
+import { joinNote, useGearBaseText } from "./use-gear-base-text";
+import { useGearCraft } from "./use-gear-craft";
+import { useGearOptions } from "./use-gear-options";
 
 /**
  * Uma peça do equipamento, na ordem em que se decide: o que visto, o que o guia veste, que mods
  * olhar, o que serve enquanto isso e a busca no mercado.
  */
 const props = defineProps<{ piece: GearPiece; hasGuide?: boolean }>();
-const { t, locale } = useExtI18n();
+const { t } = useExtI18n();
+const { statsText, levelText } = useGearBaseText();
 const openWidget = useOpenWidget();
 const priorityLabel = usePriorityLabel();
 const { bases } = useBases();
@@ -299,28 +168,13 @@ const why = computed(() => {
   return text(`${row.value.better.length ? "base" : "good"}${level}`);
 });
 
-const STATS = ["dps", "armour", "evasion", "energyShield"] as const;
-const baseStats = (base: BaseItem) =>
-  STATS.filter((k) => base.stats[k]).map(
-    (k) =>
-      `${t(`reference.bases.stat.${k}`)} ${formatNumber(base.stats[k]!, locale.value)}`,
-  );
-/** "Escudo de energia 68", ou o implícito quando a base não tem número próprio. */
-function statsText(base: BaseItem): string {
-  const parts = baseStats(base);
-  return parts.length
-    ? parts.join(", ")
-    : base.implicits.map((line) => tierModText(line).text).join(", ");
-}
-const levelText = (base: BaseItem) =>
-  t("build_checker.hints.required", [base.level]);
-const skillLevels = (range: string) =>
-  t("build_checker.gear.skill_levels", { range: range.replace("-", "–") });
-const join = (...parts: string[]) => parts.filter(Boolean).join(" · ");
 const mineNote = computed(() => {
   const base = row.value.current;
-  return base ? join(statsText(base), levelText(base)) : "";
+  return base ? joinNote(statsText(base), levelText(base)) : "";
 });
+
+const { baseOptions, uniqueOptions } = useGearOptions(row, itemClass, bases);
+const { worn, craft } = useGearCraft(row);
 
 /** Base de guia de nível baixo: muito abaixo do personagem, já existe coisa melhor. */
 const OUTGROWN_LEVELS = 10;
@@ -336,7 +190,9 @@ const goal = computed(() => {
       unique: true,
       same: item?.name === guideUnique,
       outgrown: false,
-      note: guideBase ? join(statsText(guideBase), levelText(guideBase)) : "",
+      note: guideBase
+        ? joinNote(statsText(guideBase), levelText(guideBase))
+        : "",
       warn: "",
     };
   }
@@ -351,7 +207,7 @@ const goal = computed(() => {
     icon: itemIcon(guideBase.name),
     unique: false,
     same: row.value.current?.name === guideBase.name,
-    note: join(statsText(guideBase), levelText(guideBase)),
+    note: joinNote(statsText(guideBase), levelText(guideBase)),
     warn:
       guideBase.level > level
         ? t("build_checker.gear.too_high", [guideBase.level])
@@ -391,125 +247,8 @@ const mods = computed(() =>
 const lacking = computed(() => mods.value.filter((mod) => !mod.ok));
 const having = computed(() => mods.value.filter((mod) => mod.ok));
 
-/** Base sem ícone nos dados do jogo ainda não existe na liga. */
-const knownBases = computed(() =>
-  bases.value.filter(
-    (base) => base.type !== itemClass.value || itemIcon(base.name),
-  ),
-);
-const baseOptions = computed(() => {
-  const character = selectedBuild.value?.character;
-  if (!character) return [];
-  return usableBases(row.value, knownBases.value, character).map(
-    ({ base, gain }) => {
-      const summary = join(
-        gain
-          ? t("build_checker.gear.gain", [formatNumber(gain, locale.value)])
-          : "",
-        levelText(base),
-      );
-      const stats = baseStats(base);
-      const implicits = [];
-      const skills = [];
-      for (const implicit of base.implicits) {
-        const match =
-          /^\{variant:(\d+)\}Grants Skill: Level \(([\d-]+)\) (.+)$/i.exec(
-            implicit,
-          );
-        if (match) {
-          const [, variant, range, name] = match;
-          skills.push({ variant, range, name });
-        } else {
-          implicits.push(
-            tierModText(implicit.replace(/^\{variant:\d+\}/, "")).text,
-          );
-        }
-      }
-      const range = skills[0]?.range;
-      const sharedRange =
-        range && skills.every((skill) => skill.range === range) ? range : "";
-      return {
-        ref: base.name,
-        name: localBaseName(base.name),
-        icon: itemIcon(base.name),
-        lines: stats.length ? stats : implicits,
-        skills,
-        sharedRange,
-        skillLabel: join(
-          t(
-            "build_checker.gear.variant_skills",
-            { n: skills.length },
-            skills.length,
-          ),
-          sharedRange ? skillLevels(sharedRange) : "",
-        ),
-        summary,
-      };
-    },
-  );
-});
-const uniquesFor = useSlotUniques();
-const uniqueOptions = computed(() =>
-  itemClass.value
-    ? uniquesFor(itemClass.value, [row.value.guideUnique, row.value.item?.name])
-    : [],
-);
-
-const candidates = useWornCandidates();
-const diagnose = useDiagnosis();
-const { stepOf } = useWorkshopSteps();
-const worn = computed(
-  () => candidates.value.find(({ slot }) => slot === row.value.slot)?.candidate,
-);
-/** Vale craftar a que já visto? A mesma resposta da Oficina, com o primeiro passo. */
-const craft = computed(
-  (): {
-    verdict: string;
-    step?: { icon?: string; text: string; list: string[] };
-  } => {
-    const diagnosis = diagnose(worn.value);
-    if (!diagnosis || !worn.value?.diagnosis)
-      return { verdict: t("build_checker.gear.craft_none") };
-    const own = workshopVerdict(worn.value.diagnosis, diagnosis, true);
-    const behind = row.value.gear === "replace";
-    const verdict =
-      behind && (own === "improve" || own === "done") ? "behind" : own;
-    const worth = verdict === "improve" || verdict === "start";
-    return {
-      verdict: t(`upgrade.workshop.verdict.${verdict}`, {
-        useful: diagnosis.mods.filter((mod) => mod.reasons.length).length,
-        total: diagnosis.mods.length,
-      }),
-      step:
-        worth && diagnosis.advice.length
-          ? stepOf(diagnosis.advice[0], 0)
-          : undefined,
-    };
-  },
-);
-
 const modsBase = computed(
   () => baseOptions.value[0]?.ref ?? mainBase.value?.name,
-);
-const alternativesId = useId();
-const alternativesOpen = ref(false);
-/** Quantas de cada tipo aparecem antes de "Ver mais". */
-const FIRST = 3;
-const visibleBases = computed(() =>
-  alternativesOpen.value
-    ? baseOptions.value
-    : baseOptions.value.slice(0, FIRST),
-);
-const visibleUniques = computed(() =>
-  alternativesOpen.value
-    ? uniqueOptions.value
-    : uniqueOptions.value.slice(0, FIRST),
-);
-const hasMoreAlternatives = computed(
-  () =>
-    baseOptions.value.some(({ skills }) => skills.length) ||
-    baseOptions.value.length > FIRST ||
-    uniqueOptions.value.length > FIRST,
 );
 
 /** Quantas vezes a pessoa clicou em buscar; zero não mostra nada. */
@@ -577,58 +316,5 @@ function openWorkshop() {
 .ext-piece-view :is(.ext-piece-view__warn, .ext-piece-view__ok) {
   font-size: var(--ext-text-md);
   line-height: 1.5;
-}
-/* O que serve enquanto isso: é a parte que ocupa a altura que sobrar. */
-.ext-piece-view__meanwhile {
-  background: color-mix(in srgb, var(--ext-ink) 4%, transparent);
-}
-.ext-piece-view__options {
-  display: grid;
-  gap: var(--ext-space-4);
-  padding: var(--ext-pad-part);
-}
-.ext-piece-view__options > div {
-  display: grid;
-  align-content: start;
-  gap: var(--ext-space-2);
-  min-width: 0;
-}
-.ext-piece-view__options h5 {
-  color: var(--ext-ink);
-  font: normal var(--ext-text-lg) var(--ext-font-display);
-}
-.ext-piece-view__options ul {
-  display: grid;
-  gap: var(--ext-space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.ext-piece-view__options p {
-  color: var(--ext-muted);
-}
-.ext-piece-view__options > div > .ext-button {
-  justify-self: start;
-}
-.ext-piece-view .ext-piece-view__options-toggle {
-  width: 100%;
-}
-.ext-piece-view__base-skills li {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--ext-space-2);
-  color: var(--ext-muted);
-  font-size: var(--ext-text-sm);
-}
-.ext-piece-view__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--ext-space-2);
-}
-@container (min-width: 44rem) {
-  .ext-piece-view__options {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 </style>
