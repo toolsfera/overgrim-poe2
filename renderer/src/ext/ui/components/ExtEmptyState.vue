@@ -124,7 +124,7 @@ const artUrl = computed(() =>
 }
 .ext-empty__art--meme {
   width: 7.5rem;
-  filter: drop-shadow(0 8px 18px rgb(0 0 0 / 0.55));
+  filter: drop-shadow(0 8px 18px rgb(0 0 0 / calc(0.55 * var(--ext-shade))));
 }
 .ext-empty--compact .ext-empty__art--meme {
   width: 5.5rem;

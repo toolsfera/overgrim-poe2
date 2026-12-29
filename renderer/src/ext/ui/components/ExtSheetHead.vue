@@ -41,7 +41,8 @@ withDefaults(
   width: 4rem;
   height: 4rem;
   object-fit: contain;
-  filter: brightness(1.25) drop-shadow(0 3px 8px rgb(0 0 0 / 0.8));
+  filter: brightness(1.25)
+    drop-shadow(0 3px 8px rgb(0 0 0 / calc(0.8 * var(--ext-shade))));
 }
 .ext-sheet-head__text {
   flex: 1 1 11rem;

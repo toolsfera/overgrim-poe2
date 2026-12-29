@@ -94,7 +94,7 @@ const emoteUrl = computed(() =>
   width: 3.45rem;
   height: 3.45rem;
   object-fit: contain;
-  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.75));
+  filter: drop-shadow(0 2px 6px rgb(0 0 0 / calc(0.75 * var(--ext-shade))));
   animation: ext-loader-wobble 1.6s ease-in-out infinite;
 }
 .ext-loader--compact .ext-loader__emote {

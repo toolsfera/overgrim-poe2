@@ -33,7 +33,7 @@
 }
 .ext-theme .ext-banner > * {
   max-width: max(55%, calc(100% - 24rem));
-  text-shadow: 0 1px 2px rgb(0 0 0 / 0.8);
+  text-shadow: 0 1px 2px rgb(0 0 0 / calc(0.8 * var(--ext-shade)));
 }
 
 .ext-theme .ext-banner--compact {

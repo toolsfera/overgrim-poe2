@@ -99,7 +99,11 @@ const ICON: Record<AnswerTone, IconName> = {
   padding: 0.45rem 0.65rem;
   border: 1px solid var(--ext-edge);
   border-radius: var(--ext-radius);
-  background: color-mix(in srgb, var(--tone) 12%, var(--ext-well));
+  background: color-mix(
+    in srgb,
+    oklch(from var(--tone) var(--ext-tint)) 12%,
+    var(--ext-well)
+  );
   color: var(--ext-gold);
   font: 600 0.9375rem/1.3 var(--ext-font-body);
 }

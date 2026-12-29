@@ -100,6 +100,16 @@ Para criar uma peça ou uma opção:
 
 As cores saem dos tokens da skin (`--ext-gold`, `--ext-glow`...). Nenhuma opção fixa um tom.
 
+### Skin clara
+
+`mode: "light"` em `core/skins/skins.ts` põe `data-ext-mode="light"` no `<html>` e na amostra; `theme/light.css` troca o que na escura sai de preto.
+
+- **Branco puro**, com variações de branco entre as camadas. Sem bege e sem cinza lavado. O vermelho é cheio (botão, texto, ícone), nunca uma faixa rosada.
+- **Sombra:** `rgb(0 0 0 / calc(0.8 * var(--ext-shade)))`. A clara usa um quarto da força.
+- **Fundo tingido por estado:** `color-mix(in srgb, oklch(from var(--tone) var(--ext-tint)) 14%, …)`. Direto da cor do estado, o âmbar vira bege sobre branco.
+- **Sobre o jogo e nas dicas:** `--ext-over`. **Contorno de sinal pequeno:** `--ext-halo`.
+- **O logo é o Encapuzado em toda skin** (`emblem.webp`): só a moldura em volta dele muda.
+
 ## Tamanho dos controles
 
 Cada nível é menor que o de cima. Os números ficam só em `theme/tokens.css`; tela nenhuma fixa os seus.

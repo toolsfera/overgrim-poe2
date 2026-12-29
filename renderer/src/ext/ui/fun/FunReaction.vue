@@ -44,7 +44,11 @@ function caption(part: "top" | "bottom"): string {
   gap: var(--ext-space-2);
   margin-top: var(--ext-space-2);
   padding: var(--ext-space-1) var(--ext-space-2);
-  background: color-mix(in srgb, var(--ext-glow) 14%, transparent);
+  background: color-mix(
+    in srgb,
+    oklch(from var(--ext-glow) var(--ext-tint)) 14%,
+    transparent
+  );
   border-radius: var(--ext-radius);
 }
 .ext-fun--perfect {
@@ -55,7 +59,7 @@ function caption(part: "top" | "bottom"): string {
   width: 4.25rem;
   height: 4.25rem;
   object-fit: contain;
-  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 75%));
+  filter: drop-shadow(0 2px 6px rgb(0 0 0 / calc(0.75 * var(--ext-shade))));
   animation: ext-fun-pop 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.15);
 }
 .ext-fun__text {

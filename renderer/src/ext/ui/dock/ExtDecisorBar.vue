@@ -436,7 +436,7 @@ watch(
   border: 1px solid var(--ext-edge);
   border-radius: var(--ext-radius);
   background: var(--ext-panel-surface);
-  box-shadow: 0 10px 24px rgb(0 0 0 / 0.7);
+  box-shadow: 0 10px 24px rgb(0 0 0 / calc(0.7 * var(--ext-shade)));
 }
 .ext-decisor[data-top] .ext-decisor__pop {
   top: calc(100% + 6px);

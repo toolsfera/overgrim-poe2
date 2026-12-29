@@ -44,7 +44,6 @@ describe("skins", () => {
     expect(vars["--ext-gray-900"]).toBe(
       hexToRgbTriplet(getSkin("templo-vaal").palette.gray["900"]),
     );
-    expect(vars["--ext-skin-emblem"]).toContain("/templo-vaal/emblem.webp");
     expect(vars["--ext-skin-frame-corner"]).toContain(
       "/templo-vaal/frame-corner.webp",
     );
@@ -128,8 +127,12 @@ describe("skins", () => {
       const y = 0.2126729 * r + 0.7151522 * g + 0.072175 * b;
       return y + Math.max(0, 0.022 - y) ** 1.414;
     };
-    const apca = (text: string, bg: string) =>
-      ((luminance(text) ** 0.62 - luminance(bg) ** 0.65) * 1.14 - 0.027) * 100;
+    // Texto escuro sobre claro tem outros expoentes; o resultado é sempre a força do contraste.
+    const apca = (text: string, bg: string) => {
+      const [t, b] = [luminance(text), luminance(bg)];
+      const force = b > t ? b ** 0.56 - t ** 0.57 : t ** 0.62 - b ** 0.65;
+      return (force * 1.14 - 0.027) * 100;
+    };
     for (const { id, palette: p } of SKINS) {
       const minimums = [
         ["ink", p.ink, 85],

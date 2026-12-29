@@ -31,6 +31,8 @@ All notable changes to Overgrim. The base app changes are in the [Exiled Exchang
 - Gems over the game: a button opens Path of Building in front of the game (or brings it back), and the build you saved is read as soon as you return.
 - Ctrl+D: the window takes the full height of the screen, with the craft status pinned at the bottom. In the build column, what helps and the guide comparison share the first tab, next orb and tiers have their own, and the list of mods is half as tall: the mod on one side, a one or two word reason, the guide rank and the tier in aligned columns, with the full sentence on hover. Fractured, desecrated, corrupted, rune and implicit mods show the icon of what gave them.
 - Build Checker: the defences have more room around them and a faint outline in the colour of their status. Defences and Upgrades now have a title each.
+- New skin, The Unmarked: the first light one. Pure white porcelain, black steel and a single red, with its own frames, icons, banners and reactions.
+- The logo is now the hooded one in every skin, inside a frame made for it, and each card in Settings, Skins shows its skin in its own colours.
 - Quick price: clicking a name opens the market box over the panel, and closing the Ctrl+D window you opened from the panel no longer closes everything.
 - Buying: currency and materials that nobody lists one by one show the rate for the amount you want and the link to the bulk trade, instead of saying nobody sells them.
 - Menus that open over the content (pieces, all windows, the build step and the bars) darken what is behind, and the piece menu closes as soon as the mouse leaves the pieces.

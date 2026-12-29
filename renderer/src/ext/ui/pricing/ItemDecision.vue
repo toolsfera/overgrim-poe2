@@ -136,7 +136,12 @@ const explain = computed(() => joint?.answer.value?.explain);
   padding: 0 var(--ext-space-4);
   background: linear-gradient(
     90deg,
-    color-mix(in srgb, var(--tone) 20%, var(--ext-bg)) 0%,
+    color-mix(
+        in srgb,
+        oklch(from var(--tone) var(--ext-tint)) 20%,
+        var(--ext-bg)
+      )
+      0%,
     var(--ext-bg) 70%
   );
   color: var(--ext-ink);

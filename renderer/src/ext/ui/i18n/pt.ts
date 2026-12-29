@@ -1431,6 +1431,11 @@ export const pt: ExtMessages = {
           tagline:
             "Basalto vulcânico rachado, ferro chamuscado negro, veios de magma e brasas de Kitava.",
         },
+        "sem-marca": {
+          name: "Sem-Marca",
+          tagline:
+            "Skin clara. Porcelana branca, aço preto e um só vermelho. Eles juram que não têm nenhuma rachadura.",
+        },
       },
     },
     waystone: {

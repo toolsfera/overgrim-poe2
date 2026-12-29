@@ -244,9 +244,9 @@ const PAGE = 120;
 const KINDS: (GemKind | null)[] = [null, "skill", "support"];
 const ATTRIBUTES: (GemAttribute | null)[] = [null, "str", "dex", "int"];
 const ATTRIBUTE_COLOR: Record<GemAttribute, string> = {
-  str: "#d9645a",
-  dex: "#7cc46a",
-  int: "#7f9fe8",
+  str: "var(--ext-attr-str)",
+  dex: "var(--ext-attr-dex)",
+  int: "var(--ext-attr-int)",
 };
 
 /** Guia de gemas: habilidades e suportes, com tags, tier, atributo e descrição. */
@@ -492,12 +492,12 @@ export default defineComponent({
   gap: var(--ext-space-2);
 }
 .ext-gems__label[data-attr="str"] {
-  color: #d9645a;
+  color: var(--ext-attr-str);
 }
 .ext-gems__label[data-attr="dex"] {
-  color: #7cc46a;
+  color: var(--ext-attr-dex);
 }
 .ext-gems__label[data-attr="int"] {
-  color: #7f9fe8;
+  color: var(--ext-attr-int);
 }
 </style>

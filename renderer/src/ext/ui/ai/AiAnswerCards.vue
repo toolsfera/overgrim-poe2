@@ -93,7 +93,11 @@ const AiCardBody = defineComponent({
   background: var(--ext-well);
 }
 .ext-ai-cards__card[data-kind="risk"] {
-  background: color-mix(in srgb, var(--ext-verdict-skip) 12%, var(--ext-well));
+  background: color-mix(
+    in srgb,
+    oklch(from var(--ext-verdict-skip) var(--ext-tint)) 12%,
+    var(--ext-well)
+  );
 }
 .ext-ai-cards__number {
   display: grid;

@@ -137,7 +137,8 @@ const sides = computed(() => [
 }
 .ext-duel__piece > img {
   object-fit: contain;
-  filter: brightness(1.35) drop-shadow(0 4px 10px rgb(0 0 0 / 0.8));
+  filter: brightness(1.35)
+    drop-shadow(0 4px 10px rgb(0 0 0 / calc(0.8 * var(--ext-shade))));
 }
 .ext-duel__hole {
   display: grid;

@@ -403,7 +403,7 @@
   :scope
     :is(.ext-side-panel__inner, .ext-decisor__bar, .ext-step__compact-bar) {
     border: 1px solid var(--ext-line);
-    box-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
+    box-shadow: 0 8px 24px rgb(0 0 0 / calc(0.45 * var(--ext-shade)));
   }
   :scope .ext-theme .ext-well,
   :scope .ext-theme .ext-card {
@@ -439,6 +439,10 @@
     border-inline-start-width: 2px;
   }
   :scope .ext-gear__pick[data-urgent] {
-    background: color-mix(in srgb, var(--ext-verdict-skip) 8%, var(--ext-well));
+    background: color-mix(
+      in srgb,
+      oklch(from var(--ext-verdict-skip) var(--ext-tint)) 8%,
+      var(--ext-well)
+    );
   }
 }

@@ -130,8 +130,12 @@ const ICONS: Record<ToastSeverity, IconName> = {
   border: 1px solid var(--ext-line);
   border-left: 4px solid var(--tone);
   border-radius: var(--ext-radius);
-  background: color-mix(in srgb, var(--tone) 8%, var(--ext-panel));
-  box-shadow: 0 6px 20px rgb(0 0 0 / 55%);
+  background: color-mix(
+    in srgb,
+    oklch(from var(--tone) var(--ext-tint)) 8%,
+    var(--ext-panel)
+  );
+  box-shadow: 0 6px 20px rgb(0 0 0 / calc(0.55 * var(--ext-shade)));
   color: var(--ext-ink);
   font-family: var(--ext-font-body);
   pointer-events: auto;

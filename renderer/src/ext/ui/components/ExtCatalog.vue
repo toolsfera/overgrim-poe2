@@ -62,7 +62,7 @@ const { t } = useExtI18n();
 }
 .ext-catalog__sheet[data-open] {
   display: block;
-  box-shadow: 0 -0.75rem 1.5rem rgb(0 0 0 / 0.7);
+  box-shadow: 0 -0.75rem 1.5rem rgb(0 0 0 / calc(0.7 * var(--ext-shade)));
 }
 .ext-catalog__close {
   position: sticky;

@@ -65,8 +65,8 @@ button.ext-sight:hover .ext-sight__name {
   color: var(--ext-verdict-run);
   font-size: calc(var(--ext-sight-icon, 1.75rem) * 0.46);
   text-shadow:
-    0 0 2px #000,
-    0 0 3px #000;
+    0 0 2px var(--ext-halo),
+    0 0 3px var(--ext-halo);
 }
 .ext-sight[data-state="likely"] i {
   color: var(--ext-verdict-caution);

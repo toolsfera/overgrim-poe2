@@ -105,8 +105,8 @@ const room = computed(
   align-items: center;
   gap: var(--ext-space-4);
   padding: 0 var(--ext-space-1) 0 var(--ext-space-3);
-  border: 1px solid color-mix(in srgb, var(--ext-gold) 28%, #000);
-  background: rgb(4 4 3 / 88%);
+  border: var(--ext-frame);
+  background: var(--ext-over);
   color: var(--ext-ink);
   font-size: 0.875rem;
   line-height: 1.2;

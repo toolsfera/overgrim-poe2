@@ -20,9 +20,7 @@
             'ext-skins__card--active': addon.appearance.skin === skin.id,
           }"
           :aria-checked="addon.appearance.skin === skin.id"
-          :style="{
-            '--card-banner': `url('${skinBannerUrl(skin.id, 'build-checker')}')`,
-          }"
+          :style="skinCssVars(skin)"
           @click="selectSkin(skin.id)"
         >
           <span class="ext-skins__card-top">
@@ -254,6 +252,7 @@ import {
   getSkin,
   SKINS,
   skinBannerUrl,
+  skinCssVars,
   skinIconUrl,
   skinMemeUrl,
   type SkinDefinition,
@@ -409,7 +408,7 @@ function appearanceChanged(key: keyof AppearanceSettings): boolean {
   height: 3.5rem;
   flex: none;
   object-fit: contain;
-  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 80%));
+  filter: drop-shadow(0 2px 6px rgb(0 0 0 / calc(0.8 * var(--ext-shade))));
 }
 .ext-skins__preview-meta {
   min-width: 0;
@@ -431,7 +430,7 @@ function appearanceChanged(key: keyof AppearanceSettings): boolean {
   margin: 0.1rem 0 var(--ext-space-1);
   font-size: 0.8125rem;
   color: var(--ext-ink);
-  text-shadow: 0 1px 2px rgb(0 0 0 / 85%);
+  text-shadow: 0 1px 2px var(--ext-halo);
 }
 .ext-skins__icons {
   position: relative;
@@ -504,7 +503,7 @@ function appearanceChanged(key: keyof AppearanceSettings): boolean {
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--card-banner) right center / cover no-repeat;
+  background: var(--ext-banner-build-checker) right center / cover no-repeat;
   opacity: 0.24;
   mask-image: linear-gradient(to right, transparent 0%, #000 80%);
   pointer-events: none;
@@ -513,8 +512,8 @@ function appearanceChanged(key: keyof AppearanceSettings): boolean {
   border-color: var(--ext-edge-on);
 }
 .ext-skins__card--active {
-  border-color: var(--ext-gold);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ext-gold) 55%, transparent);
+  border-color: var(--ext-edge-on);
+  box-shadow: 0 0 0 2px var(--ext-edge-on);
 }
 .ext-skins__card-top,
 .ext-skins__card-tag,
@@ -539,7 +538,7 @@ function appearanceChanged(key: keyof AppearanceSettings): boolean {
   flex: none;
   margin-left: auto;
   object-fit: contain;
-  filter: drop-shadow(0 1px 3px rgb(0 0 0 / 80%));
+  filter: drop-shadow(0 1px 3px rgb(0 0 0 / calc(0.8 * var(--ext-shade))));
 }
 .ext-skins__card-name {
   font-family: var(--ext-font-display);
@@ -573,7 +572,7 @@ function appearanceChanged(key: keyof AppearanceSettings): boolean {
   width: 1rem;
   height: 0.5rem;
   border-radius: 1px;
-  border: 1px solid rgb(255 255 255 / 18%);
+  border: 1px solid color-mix(in srgb, currentcolor 22%, transparent);
 }
 .ext-skins__option {
   margin-top: var(--ext-space-3);

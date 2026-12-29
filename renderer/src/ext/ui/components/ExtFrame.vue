@@ -280,7 +280,7 @@ export default defineComponent({
   z-index: -1;
   background: color-mix(in srgb, var(--ext-bg) 92%, transparent);
   border: var(--ext-frame);
-  box-shadow: 0 8px 32px rgb(0 0 0 / 60%);
+  box-shadow: 0 8px 32px rgb(0 0 0 / calc(0.6 * var(--ext-shade)));
 }
 .ext-frame__rail {
   position: absolute;
@@ -288,8 +288,8 @@ export default defineComponent({
   pointer-events: none;
   box-sizing: border-box;
   box-shadow:
-    inset 0 0 0 1px rgb(0 0 0 / 85%),
-    0 1px 4px rgb(0 0 0 / 70%);
+    inset 0 0 0 1px rgb(0 0 0 / calc(0.85 * var(--ext-shade))),
+    0 1px 4px rgb(0 0 0 / calc(0.7 * var(--ext-shade)));
 }
 .ext-frame__rail--top,
 .ext-frame__rail--bottom {
@@ -363,7 +363,7 @@ export default defineComponent({
   z-index: 4;
   object-fit: contain;
   object-position: top left;
-  filter: drop-shadow(0 2px 5px rgb(0 0 0 / 85%));
+  filter: drop-shadow(0 2px 5px rgb(0 0 0 / calc(0.85 * var(--ext-shade))));
 }
 .ext-frame__img-corner--tl {
   top: 0;
@@ -393,7 +393,7 @@ export default defineComponent({
   z-index: 5;
   object-fit: contain;
   transform: translateX(-50%);
-  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 90%));
+  filter: drop-shadow(0 2px 6px rgb(0 0 0 / calc(0.9 * var(--ext-shade))));
 }
 .ext-frame__img-foot {
   bottom: -8px;
@@ -404,7 +404,7 @@ export default defineComponent({
   z-index: 5;
   object-fit: contain;
   transform: translateX(-50%);
-  filter: drop-shadow(0 2px 5px rgb(0 0 0 / 90%));
+  filter: drop-shadow(0 2px 5px rgb(0 0 0 / calc(0.9 * var(--ext-shade))));
 }
 .ext-frame__img-side {
   top: 50%;
@@ -413,7 +413,7 @@ export default defineComponent({
   max-height: 150px;
   object-fit: contain;
   z-index: 5;
-  filter: drop-shadow(0 2px 5px rgb(0 0 0 / 90%));
+  filter: drop-shadow(0 2px 5px rgb(0 0 0 / calc(0.9 * var(--ext-shade))));
 }
 .ext-frame__img-side--left {
   left: -6px;

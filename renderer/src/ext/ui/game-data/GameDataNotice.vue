@@ -101,7 +101,11 @@ function restartApp() {
   margin: var(--ext-space-2) var(--ext-space-3) 0;
   padding: var(--ext-pad-row);
   border-radius: var(--ext-radius);
-  background: color-mix(in srgb, var(--tone) 14%, var(--ext-panel));
+  background: color-mix(
+    in srgb,
+    oklch(from var(--tone) var(--ext-tint)) 14%,
+    var(--ext-panel)
+  );
   color: var(--ext-ink);
 }
 .ext-gdata[data-kind="behind"],

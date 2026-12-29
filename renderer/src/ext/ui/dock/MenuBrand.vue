@@ -1,5 +1,5 @@
 <template>
-  <!-- Quem é o app: emblema da skin ativa, nome, versão/dados discretos e a build seguida. -->
+  <!-- Quem é o app: o logo do app na moldura da skin ativa, nome, versão/dados discretos e a build seguida. -->
   <div
     class="ext-brand"
     :class="{ 'ext-brand--tall': vertical, 'ext-brand--compact': compact }"
@@ -199,7 +199,7 @@ const followed = computed(() => {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 3px 8px rgb(0 0 0 / 0.85));
+  filter: drop-shadow(0 3px 8px rgb(0 0 0 / calc(0.85 * var(--ext-shade))));
 }
 .ext-brand--tall .ext-brand__emblem {
   width: 4rem;

@@ -117,7 +117,7 @@ onBeforeUnmount(() => {
   border: 1px solid var(--ext-edge);
   border-radius: var(--ext-radius);
   background: var(--ext-panel-raised);
-  box-shadow: 0 2px 8px rgb(0 0 0 / 60%);
+  box-shadow: 0 2px 8px rgb(0 0 0 / calc(0.6 * var(--ext-shade)));
   color: var(--ext-gold);
 }
 .ext-scrolltop:hover {

@@ -1104,16 +1104,16 @@ export default defineComponent({
   margin-left: var(--ext-space-2);
 }
 .ext-bases__dmg--fire {
-  color: #e8734f;
+  color: var(--ext-damage-fire);
 }
 .ext-bases__dmg--cold {
-  color: #7fb2e5;
+  color: var(--ext-damage-cold);
 }
 .ext-bases__dmg--lightning {
-  color: #e9d36a;
+  color: var(--ext-damage-lightning);
 }
 .ext-bases__dmg--chaos {
-  color: #c07ad6;
+  color: var(--ext-damage-chaos);
 }
 .ext-bases__implicit span {
   display: block;

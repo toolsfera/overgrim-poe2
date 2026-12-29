@@ -38,7 +38,11 @@ const { t } = useExtI18n();
   padding: var(--ext-pad-row);
   border: 1px solid color-mix(in srgb, var(--tone) 50%, transparent);
   border-radius: var(--ext-radius);
-  background: color-mix(in srgb, var(--tone) 8%, var(--ext-well));
+  background: color-mix(
+    in srgb,
+    oklch(from var(--tone) var(--ext-tint)) 8%,
+    var(--ext-well)
+  );
   color: var(--ext-ink);
   font-size: var(--ext-text-sm);
 }

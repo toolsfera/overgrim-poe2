@@ -1432,6 +1432,11 @@ export const en = {
           tagline:
             "Cracked volcanic basalt, scorched iron, molten magma veins, and fierce Kitava embers.",
         },
+        "sem-marca": {
+          name: "The Unmarked",
+          tagline:
+            "Light skin. White porcelain, black steel and a single red. They swear there is not one crack.",
+        },
       },
     },
     waystone: {

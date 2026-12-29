@@ -83,7 +83,11 @@ const showsMods = ({ row, unique }: GearPiece) =>
 /* Cor só nas três que vêm primeiro: com todas acesas, nenhuma chama. */
 .ext-gear__pick[data-urgent] {
   --state: var(--ext-verdict-skip);
-  --surface: color-mix(in srgb, var(--state) 9%, var(--ext-well));
+  --surface: color-mix(
+    in srgb,
+    oklch(from var(--state) var(--ext-tint)) 9%,
+    var(--ext-well)
+  );
 }
 .ext-gear__pick[data-gear="good"]:not(
     :hover,

@@ -7,8 +7,8 @@
 .ext-hover-card {
   border: 1px solid var(--ext-edge, #4e4d4c);
   border-radius: 0;
-  background: rgb(4 4 3 / 94%);
-  box-shadow: 0 6px 18px rgb(0 0 0 / 60%);
+  background: var(--ext-over, rgb(4 4 3 / 94%));
+  box-shadow: 0 6px 18px rgb(0 0 0 / calc(0.6 * var(--ext-shade, 1)));
   pointer-events: none;
 }
 

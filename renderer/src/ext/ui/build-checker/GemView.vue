@@ -299,7 +299,11 @@ function openGem(name: string) {
   justify-content: space-between;
   gap: var(--ext-space-1) var(--ext-space-4);
   padding: var(--ext-space-3) var(--ext-space-5);
-  background: color-mix(in srgb, var(--ext-verdict-caution) 7%, transparent);
+  background: color-mix(
+    in srgb,
+    oklch(from var(--ext-verdict-caution) var(--ext-tint)) 7%,
+    transparent
+  );
   color: var(--ext-verdict-caution);
 }
 .ext-gemv__levels ul {

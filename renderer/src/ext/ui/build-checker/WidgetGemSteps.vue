@@ -692,7 +692,11 @@ export default defineComponent({
   margin: 0 0 var(--ext-space-2);
   padding: var(--ext-pad-chip);
   border-radius: var(--ext-radius);
-  background: color-mix(in srgb, var(--ext-verdict-caution) 12%, transparent);
+  background: color-mix(
+    in srgb,
+    oklch(from var(--ext-verdict-caution) var(--ext-tint)) 12%,
+    transparent
+  );
   color: var(--ext-verdict-caution);
   font-size: var(--ext-text-xs);
 }

@@ -26,6 +26,8 @@ export interface SkinPalette {
 
 export interface SkinDefinition {
   id: SkinId;
+  /** A clara troca também sombras, vereditos e raridades (theme/light.css). */
+  mode?: "light";
   palette: SkinPalette;
 }
 
@@ -290,6 +292,33 @@ export const SKINS: readonly SkinDefinition[] = [
       },
     },
   },
+  {
+    id: "sem-marca",
+    mode: "light",
+    palette: {
+      bg: "#f7f8fa",
+      panel: "#ffffff",
+      raised: "#ffffff",
+      line: "#dde0e6",
+      fieldLine: "#858a94",
+      accent: "#a9b7d1",
+      gold: "#0c0d10",
+      ink: "#14151a",
+      muted: "#474b55",
+      glow: "#d5101d",
+      gray: {
+        100: "#0c0d10",
+        200: "#1b1d23",
+        300: "#2b2e36",
+        400: "#3e424c",
+        500: "#4d515c",
+        600: "#636874",
+        700: "#dde1e8",
+        800: "#eef0f4",
+        900: "#ffffff",
+      },
+    },
+  },
 ];
 
 const SKIN_BY_ID = new Map<SkinId, SkinDefinition>(SKINS.map((s) => [s.id, s]));
@@ -322,6 +351,7 @@ export function skinIconUrl(id: SkinId, slug: SkinIconSlug): string {
   return `/images/ext/skins/${id}/icons/${slug}.webp`;
 }
 
+/** O logo é o Encapuzado em toda skin: só a moldura em volta dele muda. */
 export function skinEmblemUrl(id: SkinId): string {
   return `/images/ext/skins/${id}/emblem.webp`;
 }
@@ -355,7 +385,6 @@ export function skinCssVars(skin: SkinDefinition): Record<string, string> {
     "--ext-ink": palette.ink,
     "--ext-muted": palette.muted,
     "--ext-glow": palette.glow,
-    "--ext-skin-emblem": `url("${skinEmblemUrl(id)}")`,
     "--ext-skin-texture": `url("${skinTextureUrl(id)}")`,
     "--ext-skin-frame-corner": `url("${frames.corner}")`,
     "--ext-skin-frame-crest": `url("${frames.crest}")`,

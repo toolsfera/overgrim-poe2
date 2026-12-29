@@ -46,12 +46,14 @@ export function applySkinToDocument(
 ): void {
   if (typeof document === "undefined") return;
   const root = document.documentElement;
-  const vars = skinCssVars(getSkin(skinId));
+  const skin = getSkin(skinId);
+  const vars = skinCssVars(skin);
   for (const [name, value] of Object.entries(vars)) {
     root.style.setProperty(name, value);
   }
   root.style.setProperty("--ext-texture-opacity", `${textureOpacity}%`);
   root.dataset.extSkin = skinId;
+  root.dataset.extMode = skin.mode ?? "dark";
 }
 
 export function installSkinWatcher(

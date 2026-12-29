@@ -153,7 +153,7 @@ const chosenPresets = computed(() => {
   width: 42px;
   height: 42px;
   object-fit: contain;
-  filter: drop-shadow(0 2px 5px rgb(0 0 0 / 80%));
+  filter: drop-shadow(0 2px 5px rgb(0 0 0 / calc(0.8 * var(--ext-shade))));
 }
 .ext-waystone__verdict {
   font-family: var(--ext-font-display);

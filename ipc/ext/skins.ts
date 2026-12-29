@@ -12,6 +12,7 @@ export const SKIN_IDS = [
   "necromante-sangue",
   "cristal-glacial",
   "forja-lava",
+  "sem-marca",
 ] as const;
 
 export type SkinId = (typeof SKIN_IDS)[number];

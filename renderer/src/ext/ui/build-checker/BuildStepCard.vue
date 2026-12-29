@@ -1035,20 +1035,36 @@ async function openPob() {
   border-color: var(--ext-edge);
   background: linear-gradient(
     90deg,
-    color-mix(in srgb, var(--ext-verdict-skip) 24%, var(--ext-well)),
-    color-mix(in srgb, var(--ext-verdict-skip) 6%, var(--ext-well))
+    color-mix(
+      in srgb,
+      oklch(from var(--ext-verdict-skip) var(--ext-tint)) 24%,
+      var(--ext-well)
+    ),
+    color-mix(
+      in srgb,
+      oklch(from var(--ext-verdict-skip) var(--ext-tint)) 6%,
+      var(--ext-well)
+    )
   );
 }
 .ext-step__prio[data-tone="bad"] .ext-step__prio-ico,
 .ext-step__prio[data-tone="bad"] .ext-step__prio-val {
-  color: color-mix(in srgb, var(--ext-verdict-skip) 30%, #fff);
+  color: color-mix(in srgb, var(--ext-verdict-skip) 30%, var(--ext-ink));
 }
 .ext-step__prio[data-tone="low"] {
   border-color: var(--ext-edge);
   background: linear-gradient(
     90deg,
-    color-mix(in srgb, var(--ext-verdict-caution) 20%, var(--ext-well)),
-    color-mix(in srgb, var(--ext-verdict-caution) 5%, var(--ext-well))
+    color-mix(
+      in srgb,
+      oklch(from var(--ext-verdict-caution) var(--ext-tint)) 20%,
+      var(--ext-well)
+    ),
+    color-mix(
+      in srgb,
+      oklch(from var(--ext-verdict-caution) var(--ext-tint)) 5%,
+      var(--ext-well)
+    )
   );
 }
 .ext-step__prio[data-tone="low"] .ext-step__prio-ico,
@@ -1079,7 +1095,7 @@ async function openPob() {
   border: 1px solid var(--ext-edge);
   border-radius: var(--ext-radius);
   background: var(--ext-panel-surface);
-  box-shadow: 0 10px 24px rgb(0 0 0 / 0.7);
+  box-shadow: 0 10px 24px rgb(0 0 0 / calc(0.7 * var(--ext-shade)));
 }
 .ext-step__pop-inner {
   display: flex;

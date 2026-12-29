@@ -40,7 +40,7 @@ const tray = computed(() =>
   pointer-events: none;
   box-sizing: border-box;
   /* A mesma moldura da faixa de experiência (leveling/XpThin.vue). */
-  border: 1px solid color-mix(in srgb, var(--ext-gold) 28%, #000);
-  background: rgb(4 4 3 / 0.88);
+  border: var(--ext-frame);
+  background: var(--ext-over);
 }
 </style>

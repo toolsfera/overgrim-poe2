@@ -302,7 +302,7 @@ const wraps = computed(
   border-bottom: 2px solid var(--ext-edge);
   border-radius: 0 0 var(--ext-radius) var(--ext-radius);
   background: var(--ext-panel);
-  box-shadow: 0 10px 14px rgb(0 0 0 / 0.6);
+  box-shadow: 0 10px 14px rgb(0 0 0 / calc(0.6 * var(--ext-shade)));
 }
 .ext-slots__pop > section[data-on] {
   border-color: var(--ext-gold);

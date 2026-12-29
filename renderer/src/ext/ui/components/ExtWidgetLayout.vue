@@ -100,7 +100,8 @@ withDefaults(
     calc(-1 * var(--ext-window-pad));
   padding: var(--ext-space-3) var(--ext-window-pad);
   background: color-mix(in srgb, var(--ext-bg) 60%, var(--ext-panel));
-  box-shadow: 0 -0.5rem 0.75rem -0.5rem rgb(0 0 0 / 0.6);
+  box-shadow: 0 -0.5rem 0.75rem -0.5rem
+    rgb(0 0 0 / calc(0.6 * var(--ext-shade)));
 }
 /* Sem nada dentro, como a IA desligada, não sobra uma faixa vazia. */
 .ext-widget-layout__footer:empty {

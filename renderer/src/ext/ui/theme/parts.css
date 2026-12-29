@@ -50,7 +50,11 @@
 }
 .ext-part[data-tone="care"] {
   gap: var(--ext-space-2);
-  background: color-mix(in srgb, var(--ext-verdict-caution) 8%, transparent);
+  background: color-mix(
+    in srgb,
+    oklch(from var(--ext-verdict-caution) var(--ext-tint)) 8%,
+    transparent
+  );
 }
 .ext-part[data-tone="care"] :is(li, p):has(> .ext-icon) {
   display: grid;
