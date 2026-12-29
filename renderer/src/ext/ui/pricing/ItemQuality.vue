@@ -100,9 +100,11 @@
               />
               <span class="ext-quality__mod">
                 <ModValueText :text="row.label" />
-                <span v-if="row.kind" class="ext-quality__kind">{{
-                  row.kind
-                }}</span>
+              </span>
+              <!-- De onde o mod veio: o orbe, o osso do Abismo, a runa ou a base. -->
+              <span v-if="row.kind" class="ext-quality__kind" :title="row.kind">
+                <img v-if="row.source" :src="row.source" :alt="row.kind" />
+                <template v-else>{{ row.kind }}</template>
               </span>
               <span v-if="!compact" class="ext-quality__why">{{
                 whyText(row.notes)
@@ -260,6 +262,7 @@ import { relevantMods } from "../../core/pricing/relevant-mods";
 import type { Gem } from "../../core/reference/gems";
 import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
 import { uniqueForTrade } from "../../adapters/ee2-data/skill-base";
+import { itemIcon } from "../../adapters/ee2-data/crafting-text";
 import { localizedBaseName } from "../../adapters/ee2-data/weapon-class";
 import { diagnosisItemOf } from "../../adapters/ee2-item/diagnosis-input";
 import {
@@ -466,6 +469,27 @@ const KIND: Partial<Record<ModifierType, string>> = {
   [ModifierType.Desecrated]: "desecrated",
 };
 
+/** O que costuma dar cada tipo de mod; o texto do item não diz qual presságio foi usado. */
+function sourceOf(kind: string): string | undefined {
+  switch (kind) {
+    case "fractured":
+      return "Fracturing Orb";
+    case "enchant":
+      return props.item.isCorrupted ? "Vaal Orb" : undefined;
+    case "rune":
+      return "Iron Rune";
+    case "implicit":
+      return props.item.info.refName;
+    case "desecrated": {
+      const slot = itemSlot(props.item) ?? "";
+      if (/^(?:weapon|quiver)/.test(slot)) return "Preserved Jawbone";
+      return /^(?:ring|amulet|belt)/.test(slot)
+        ? "Preserved Collarbone"
+        : "Preserved Rib";
+    }
+  }
+}
+
 const ROLLED = new Set<ModifierType>([
   ModifierType.Explicit,
   ModifierType.Fractured,
@@ -479,6 +503,8 @@ interface Row {
   /** Só mods que rolaram (não runa nem implícito), para o valor de venda. */
   rolled?: RareModInput;
   kind?: string;
+  /** O ícone do que deu este mod. */
+  source?: string;
   reasons: FitReason[];
   /** Habilidade que a própria base concede: não é um mod que rolou. */
   fromBase: boolean;
@@ -511,6 +537,7 @@ const rows = computed<Row[]>(() => {
       const label = modLabel(mod, lines);
       const refs = mod.stats.map((stat) => stat.stat.ref);
       const kind = KIND[mod.info.type];
+      const vaal = kind === "enchant" && props.item.isCorrupted;
       const reasons = fitBuild.value
         ? (buildFit([{ label, refs }], fitBuild.value)[0]?.reasons ?? [])
         : guideReasons(label, refs);
@@ -521,7 +548,10 @@ const rows = computed<Row[]>(() => {
         rolled: ROLLED.has(mod.info.type)
           ? { label, tier: mod.info.tier, tags: mod.info.tags }
           : undefined,
-        kind: kind ? t(`quality.kind.${kind}`) : undefined,
+        kind: vaal
+          ? t("craft_log.corrupted")
+          : kind && t(`quality.kind.${kind}`),
+        source: kind && itemIcon(sourceOf(kind) ?? ""),
         reasons,
         fromBase: mod.info.type === ModifierType.Skill,
         tiers: tiersOf([mod]).filter((row) => row.rank),
@@ -1174,13 +1204,21 @@ function reasonNote(reason: Exclude<FitReason, { kind: "priority" }>): Note {
   font-variant-numeric: tabular-nums;
 }
 .ext-quality__kind {
-  margin-left: var(--ext-space-2);
+  display: grid;
+  flex: none;
+  grid-column: 3;
+  place-items: center;
   color: var(--ext-muted);
   font-size: 0.75rem;
 }
+.ext-quality__kind img {
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: contain;
+}
 /* O mod fica com a largura que sobra; motivo, lugar no guia e nota, em coluna, só com a que usam. */
 .ext-quality__groups[data-cols] {
-  grid-template-columns: 1rem minmax(0, 1fr) repeat(3, auto);
+  grid-template-columns: 1rem minmax(0, 1fr) repeat(4, auto);
   column-gap: var(--ext-space-3);
 }
 .ext-quality__groups[data-cols]
@@ -1196,20 +1234,27 @@ function reasonNote(reason: Exclude<FitReason, { kind: "priority" }>): Note {
 .ext-quality__groups[data-cols] .ext-quality__mod {
   grid-column: 2;
 }
+.ext-quality__groups[data-cols] .ext-quality__row {
+  align-items: center;
+}
 .ext-quality__groups[data-cols] .ext-ftier {
-  grid-column: 5;
+  grid-column: 6;
+  justify-self: end;
 }
 .ext-quality__groups[data-cols] :deep(.ext-ftier__grade) {
-  width: 4.5rem;
+  justify-content: flex-end;
+  width: auto;
 }
 .ext-quality__why {
-  grid-column: 3;
+  grid-column: 4;
+  text-align: center;
   color: var(--ext-muted);
   font-size: 0.8125rem;
   white-space: nowrap;
 }
 .ext-quality__rank {
-  grid-column: 4;
+  grid-column: 5;
+  text-align: center;
   color: var(--ext-gold);
   font-size: 0.8125rem;
   white-space: nowrap;
