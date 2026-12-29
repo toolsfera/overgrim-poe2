@@ -4,7 +4,6 @@
     :image="endgameArt(next.art)"
     :eyebrow="t('endgame.now')"
     :title="name(next.name)"
-    :note="english(next.name)"
   >
     <p><RichText :text="next.do" /></p>
     <template v-if="next.gives || next.items?.length" #side>
@@ -52,7 +51,6 @@
         :key="row.id"
         :image="endgameArt(row.art)"
         :title="name(row.name)"
-        :note="english(row.name)"
         :done="row.state === 'done'"
       >
         <p>
@@ -127,7 +125,7 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ (e: "boss" | "mechanic", id: string): void }>();
 const { t } = useExtI18n();
-const { name, english } = useNames();
+const { name } = useNames();
 
 const rows = computed(() =>
   props.objectives.map((o) => ({

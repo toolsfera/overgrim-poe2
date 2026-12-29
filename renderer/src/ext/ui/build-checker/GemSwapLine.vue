@@ -40,7 +40,7 @@
         >
           {{ name }}
         </button>
-        <span v-else :title="english">{{
+        <span v-else>{{
           size === "duel" && leaving
             ? t("build_checker.gems.leave_empty")
             : name
@@ -107,7 +107,6 @@ const props = withDefaults(
     }
   >(),
   {
-    english: undefined,
     icon: undefined,
     pair: undefined,
     gain: undefined,

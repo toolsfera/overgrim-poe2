@@ -209,7 +209,10 @@ const GAINS = [
 ] as const;
 
 const step = ref(1);
-const files = ref<GameFilesResponse>({ language: null, logFound: false });
+const files = ref<Pick<GameFilesResponse, "language" | "logFound">>({
+  language: null,
+  logFound: false,
+});
 const app = computed(() => appLanguage(AppConfig()));
 const game = ref(AppConfig().language as GameLanguage);
 const readLog = ref(true);

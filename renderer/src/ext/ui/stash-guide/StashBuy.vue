@@ -100,10 +100,10 @@ import { stashGuide as state, toggleOwnedTab } from "./stash-guide-store";
 /** Qual aba comprar agora, pelo jeito de jogar e pelo que a pessoa já tem. */
 const props = defineProps<{ data: StashData }>();
 const { t } = useExtI18n();
-const { say, name, english } = useNames();
-/** O jogo pode estar em inglês com o app em português: mostra os dois. */
+const { say, name } = useNames();
+/** Com o jogo em outro idioma que não o do app, o que o nome quer dizer. */
 const otherName = (text: LocalizedText) =>
-  say(text) === name(text) ? english(text) : say(text);
+  say(text) === name(text) ? "" : say(text);
 
 const styles = computed(() =>
   props.data.styles.map((style) => ({

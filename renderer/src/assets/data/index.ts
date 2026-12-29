@@ -2,6 +2,10 @@ import {
   loadItemIcons,
   withItemIcon,
 } from "@/ext/adapters/ext-data/item-icons"; // [ext]
+import {
+  showsEnglish,
+  withShownName,
+} from "@/ext/adapters/ee2-data/shown-names"; // [ext]
 import { loadGemNames } from "@/ext/adapters/ext-data/gem-names"; // [ext]
 import fnv1a from "@sindresorhus/fnv1a";
 import type {
@@ -213,7 +217,7 @@ async function loadItems(language: string) {
           JSON.parse(ndjson.slice(start, end)) as BaseType,
         ); // [ext]
         if (record.namespace === ns && record[prop] === name) {
-          out.push(record);
+          out.push(withShownName(record)); // [ext]
           if (!record.disc && !record.unique) break;
         } else {
           break;
@@ -224,9 +228,15 @@ async function loadItems(language: string) {
     };
   }
 
-  ITEM_BY_TRANSLATED = commonFind(indexNames, "name");
   ITEM_BY_REF = commonFind(indexRefNames, "refName");
-  ITEMS_ITERATOR = ndjsonFindLines<BaseType>(ndjson, withItemIcon); // [ext]
+  // [ext] com os nomes do jogo em inglês, o nome na tela é o de referência
+  const byTranslated = commonFind(indexNames, "name");
+  ITEM_BY_TRANSLATED = (ns, name) =>
+    byTranslated(ns, name) ??
+    (showsEnglish(ns) ? ITEM_BY_REF(ns, name) : undefined);
+  ITEMS_ITERATOR = ndjsonFindLines<BaseType>(ndjson, (item) =>
+    withShownName(withItemIcon(item)),
+  ); // [ext]
   GEM_NS_NAMES = itemNamesFromLines(ITEMS_ITERATOR('": "GEM"'));
   UNIQUE_NS_NAMES = itemNamesFromLines(ITEMS_ITERATOR('": "UNIQUE"'));
   ITEM_NS_NAMES = itemNamesFromLines(ITEMS_ITERATOR('": "ITEM"'));

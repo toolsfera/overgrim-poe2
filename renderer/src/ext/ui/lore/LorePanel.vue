@@ -121,7 +121,6 @@
                 </h4>
                 <p class="ext-lore__role">
                   {{ text(c.role) }}
-                  <small v-if="c.english">{{ c.english }}</small>
                 </p>
                 <LoreText :text="text(c.summary)" />
                 <LoreText v-if="full && c.details" :text="text(c.details)" />
@@ -164,7 +163,6 @@
                   :label="t('lore.you_are_here')"
                 />
               </h4>
-              <small v-if="place.english">{{ place.english }}</small>
               <LoreText
                 :text="
                   full ? text(place.text) : text(place.summary ?? place.text)
@@ -322,15 +320,10 @@ export default defineComponent({
     const text = (v: LocalizedText) => localize(v, locale.value);
     const areas = computed(() => campaign.value?.areas ?? []);
 
-    /** Nome da área no idioma da tela; o inglês vem junto quando muda. */
-    function areaName(id: string, fallback: string) {
+    /** Nome da área no idioma da tela. */
+    function areaName(id: string, fallback: string): string {
       const names = areaNames.value.get(id)?.name;
-      const name = names ? text(names) : fallback;
-      return { name, english: name === fallback ? "" : fallback };
-    }
-    function areaLabel(id: string, fallback: string): string {
-      const { name, english } = areaName(id, fallback);
-      return english ? `${name} (${english})` : name;
+      return names ? text(names) : fallback;
     }
 
     /** A área mais adiantada que o log viu para este personagem (ou a atual, se for mais longe). */
@@ -382,7 +375,7 @@ export default defineComponent({
       if (logProgress.value.index >= 0 || openedThrough.value) {
         const reached = areas.value[progress.value.index];
         if (reached)
-          return t("lore.hint_reached", [areaLabel(reached.id, reached.name)]);
+          return t("lore.hint_reached", [areaName(reached.id, reached.name)]);
       }
       if (levelProgress.value.index >= 0) {
         return t("lore.hint_by_level", {
@@ -412,10 +405,9 @@ export default defineComponent({
             return {
               ...c,
               shown: (portuguese && c.namePt) || c.name,
-              english: portuguese && c.namePt ? c.name : "",
               open: isCharacterOpen(areas.value, c, p),
               index,
-              areaName: area ? areaLabel(area.id, area.name) : "",
+              areaName: area ? areaName(area.id, area.name) : "",
               here: index >= 0 && index === hereIndex.value,
             };
           });
@@ -434,7 +426,7 @@ export default defineComponent({
             if (!area) return [];
             return {
               ...place,
-              ...areaName(area.id, area.name),
+              name: areaName(area.id, area.name),
               here: index === hereIndex.value,
             };
           });

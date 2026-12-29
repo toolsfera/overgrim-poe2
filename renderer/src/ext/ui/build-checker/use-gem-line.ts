@@ -22,7 +22,6 @@ interface GemFace {
 /** Uma troca de gema numa linha: quem entra, no lugar de quem, e o que muda. */
 export interface GemLine {
   name: string;
-  english?: string;
   icon?: string;
   /** "No lugar de Excesso I", "Ponha no encaixe livre", "Precisa de 4 encaixes". */
   why: string;
@@ -120,7 +119,6 @@ export function useGemLine() {
     const gem = step.put ?? step.take!;
     return {
       name: gem.name,
-      english: gem.english,
       icon: gem.icon,
       why: whyOf(step),
       pair: { take: step.take ?? step.socket, put: step.put },

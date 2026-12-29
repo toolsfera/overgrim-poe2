@@ -18,11 +18,7 @@
       }}</span
     >
     <span class="ext-gemrow__copy">
-      <GemCopyButton
-        v-if="!line.leaving"
-        :name="gem.cutName"
-        :hint="gem.english"
-      />
+      <GemCopyButton v-if="!line.leaving" :name="gem.cutName" />
     </span>
     <SwapTick v-if="mark" :mark="mark" />
   </li>
@@ -43,7 +39,7 @@ import type { GemInfo } from "./use-gem-queue";
 /** Uma troca com o que se faz com ela durante o jogo: copiar o nome e marcar que já trocou. */
 defineProps<{
   line: GemLine;
-  gem: Pick<GemInfo, "cutName" | "english">;
+  gem: Pick<GemInfo, "cutName">;
   mark?: SwapMark;
   /** O nível da gema bruta; sem ele, quem usa já diz em outro lugar. */
   level?: string;

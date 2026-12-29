@@ -1,3 +1,4 @@
+import { siteName } from "./shown-names";
 import { ITEM_BY_REF, type BaseType } from "@/assets/data";
 import { AppConfig } from "@/web/Config";
 
@@ -21,7 +22,7 @@ function tradeName(info: BaseType): string {
   const useEn =
     (AppConfig().language === "cmn-Hant" && AppConfig().realm === "pc-ggg") ||
     AppConfig().preferredTradeSite === "www";
-  return useEn ? info.refName : info.name;
+  return useEn ? info.refName : siteName(info);
 }
 
 /** Uma única pelo nome em inglês do guia: nome no idioma do jogo e o do trade. */

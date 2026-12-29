@@ -9,7 +9,6 @@
         v-for="row in group.rows"
         :key="row.ref"
         :name="row.count ? `${row.count} × ${row.name}` : row.name"
-        :note="[row.name === row.ref ? '' : row.ref]"
         :image="row.icon"
         icon="gem"
         :unique="kind === 'unique'"

@@ -16,8 +16,6 @@ export interface TestDrop {
   id: string;
   kind: "gear" | "unique" | "other";
   name: string;
-  /** Nome em inglês, quando a tela está em outro idioma. */
-  english: string;
   baseType: string;
   itemClass: string;
   icon?: string;
@@ -25,12 +23,11 @@ export interface TestDrop {
 }
 
 const drop = (
-  base: Omit<TestDrop, "id" | "haystack" | "english">,
+  base: Omit<TestDrop, "id" | "haystack">,
   ref: string,
 ): TestDrop => ({
   ...base,
   id: `${base.kind}:${ref}`,
-  english: ref === base.name ? "" : ref,
   haystack: normalizeSearchText(`${base.name} ${ref}`),
 });
 

@@ -7,7 +7,6 @@
         : t('endgame.atlas.route_done')
     "
     :title="now ? name(now.target.name) : t('endgame.atlas.rest')"
-    :note="now ? english(now.target.name) : undefined"
     :image="now ? passiveIcon(now.target.icon) : undefined"
   >
     <p>{{ say(now ? now.why : guide.rest) }}</p>
@@ -74,10 +73,7 @@
           :key="step.target.id"
           :data-on="step === now"
         >
-          <th scope="row">
-            {{ i + 1 }}. {{ name(step.target.name) }}
-            <small>{{ english(step.target.name) }}</small>
-          </th>
+          <th scope="row">{{ i + 1 }}. {{ name(step.target.name) }}</th>
           <td :data-label="t('endgame.atlas.why')">{{ say(step.why) }}</td>
           <td :data-label="t('endgame.atlas.path')">
             {{ step.path.map((node) => name(node.name)).join(" → ") }}
@@ -134,7 +130,6 @@
         <tr v-for="row in choices" :key="row.node.id">
           <th scope="row">
             {{ name(row.node.name) }}
-            <small>{{ english(row.node.name) }}</small>
           </th>
           <td :data-label="t('endgame.atlas.climbing')">
             <strong>{{ optionName(row.first) }}</strong>
@@ -198,7 +193,7 @@ const props = defineProps<{
   char: string;
 }>();
 const { t, locale } = useExtI18n();
-const { say, name, english } = useNames();
+const { say, name } = useNames();
 
 const steps = computed(() => {
   const why = new Map(props.guide.route.map((r) => [r.target, r.why]));
@@ -233,7 +228,6 @@ const linesOf = ({ text }: AtlasOption) =>
 const cellOf = (node: AtlasNode): ExtCell => ({
   key: node.id,
   title: name(node.name),
-  note: english(node.name),
   image: passiveIcon(node.icon),
   lines: linesOf(node),
 });

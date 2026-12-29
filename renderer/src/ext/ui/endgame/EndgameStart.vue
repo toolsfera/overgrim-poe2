@@ -130,7 +130,7 @@
     :title="t('endgame.start.rewards')"
     :note="t('endgame.start.rewards_hint')"
   >
-    <TipRows own :tips="guide.rewards" />
+    <TipRows :tips="guide.rewards" />
   </ExtBand>
 </template>
 

@@ -21,7 +21,6 @@
                 :key="row.id"
                 :image="endgameArt(row.id)"
                 :name="name(row.name)"
-                :note="english(row.name)"
                 :selected="row.id === mechanic.id"
                 @click="pick(row.id)"
               />
@@ -32,7 +31,6 @@
           <ExtSheetHead
             :image="endgameArt(mechanic.id)"
             :title="name(mechanic.name)"
-            :note="english(mechanic.name)"
           >
             <template v-if="mechanic.boss && openWidget" #actions>
               <ExtButton
@@ -96,7 +94,6 @@
                     :key="passive.name.en"
                   >
                     <strong>{{ name(passive.name) }}</strong>
-                    <small>{{ english(passive.name) }}</small>
                     <span>{{ name(passive.effect) }}</span>
                   </li>
                 </ul>
@@ -134,7 +131,7 @@ import StepList from "./StepList.vue";
 import { endgameArt, useLoaded, useNames } from "./use-endgame-data";
 
 const { t } = useExtI18n();
-const { say, name, english } = useNames();
+const { say, name } = useNames();
 const openWidget = useOpenWidget();
 const { data, error } = useLoaded(loadMechanics);
 const mechanic = computed(

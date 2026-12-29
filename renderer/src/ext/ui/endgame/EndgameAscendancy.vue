@@ -98,7 +98,7 @@ import { useLoaded, useNames } from "./use-endgame-data";
 /** Os pontos de ascendência da build do PoB, o que o guia ainda pede e onde pegar os próximos. */
 const props = defineProps<{ trials: readonly AscendancyTrial[] }>();
 const { t, locale } = useExtI18n();
-const { name, english } = useNames();
+const { name } = useNames();
 const { data: tree } = useLoaded(loadPassiveTree);
 const { data: notes } = useLoaded(loadPassiveNotes);
 
@@ -128,7 +128,6 @@ function cellOf(node: PassiveNode): ExtCell {
   return {
     key: node.hash,
     title: name(text),
-    note: english(text),
     image: passiveIcon(note?.icon ?? ""),
     lines: locale.value === "pt" ? note?.pt : note?.en,
   };

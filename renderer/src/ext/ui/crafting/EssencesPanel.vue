@@ -116,11 +116,7 @@
         </tbody>
       </table>
       <template v-if="current" #sheet>
-        <ExtSheetHead
-          :image="current.icon"
-          :title="current.name"
-          :note="current.english"
-        />
+        <ExtSheetHead :image="current.icon" :title="current.name" />
         <section class="ext-part" data-tone="goal">
           <h4>{{ slotList([slot]) }}</h4>
           <p v-if="current.special">{{ here(current.rows[0]) }}</p>
@@ -478,11 +474,9 @@ export default defineComponent({
       }
       return [...byId].map(([id, list]) => {
         const [first] = list;
-        const english = first.family.main.name;
         return {
           id,
           name: first.familyName,
-          english: first.familyName === english ? undefined : english,
           icon: first.icon,
           special: first.special,
           rows: list,

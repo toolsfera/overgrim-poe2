@@ -8,7 +8,11 @@ import UnsavedDot from "./ext/ui/settings/unsaved/UnsavedDot.vue"; // [ext]
 import { getAddonSettings } from "./ext/adapters/ee2-config/addon-settings"; // [ext]
 import { installSkinWatcher } from "./ext/ui/theme/use-skin"; // [ext]
 import { appLanguage } from "./ext/adapters/ee2-config/app-language"; // [ext]
-import { followGameLanguage } from "./ext/adapters/host/game-language"; // [ext]
+import {
+  followGameLanguage,
+  keepFollowingGame,
+} from "./ext/adapters/host/game-language"; // [ext]
+import { setEnglishNames } from "./ext/adapters/ee2-data/shown-names"; // [ext]
 import { installEe2Icons } from "./ext/ui/icons/ee2-icons"; // [ext]
 import { installErrorLog } from "./ext/adapters/host/feedback-client"; // [ext]
 (async function () {
@@ -18,8 +22,11 @@ import { installErrorLog } from "./ext/adapters/host/feedback-client"; // [ext]
   installEe2Icons(); // [ext] os ícones de fonte do EE2 viram glifos nossos
   // [ext] o idioma dos textos é o do addon; o dos itens, o do jogo
   const i18nPlugin = await I18n.init(appLanguage(AppConfig()));
+  const englishNames = () => getAddonSettings(AppConfig()).englishNames; // [ext]
+  setEnglishNames(englishNames()); // [ext]
   await Data.init(AppConfig().language);
   await Host.init();
+  if (!Host.isSettingsWindow) keepFollowingGame(); // [ext]
 
   watch(
     () => appLanguage(AppConfig()), // [ext]
@@ -27,8 +34,9 @@ import { installErrorLog } from "./ext/adapters/host/feedback-client"; // [ext]
   );
   // [ext] Os itens ficam em módulos, fora do estado das telas: outro idioma do jogo pede tela nova.
   watch(
-    () => AppConfig().language,
-    (language) => {
+    () => [AppConfig().language, JSON.stringify(englishNames())] as const,
+    ([language]) => {
+      setEnglishNames(englishNames());
       // Na janela própria a pessoa está nas configurações: nada ali mostra item.
       if (Host.isSettingsWindow) return Data.loadForLang(language);
       // Dá tempo de a configuração chegar ao processo principal.

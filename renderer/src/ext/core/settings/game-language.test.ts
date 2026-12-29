@@ -1,8 +1,25 @@
 import { describe, expect, it } from "vitest";
-import { gameLanguageFromConfig } from "@ipc/ext/game-language";
+import {
+  englishNamesFromConfig,
+  gameLanguageFromConfig,
+} from "@ipc/ext/game-language";
 
 const ini = (language: string) =>
   `\uFEFF[DISPLAY]\r\nlanguage=xx\r\n\r\n[LANGUAGE]\r\nlanguage=${language}\r\nchat_language=en\r\n\r\n[SOUND]\r\nvolume=1\r\n`;
+
+describe("nomes em inglês do jogo", () => {
+  it("lê as duas opções, cada uma por si", () => {
+    expect(
+      englishNamesFromConfig(
+        "[UI]\r\nshow_english_item_names=true\r\nshow_english_skill_names=false\r\n",
+      ),
+    ).toEqual({ items: true, skills: false });
+    expect(englishNamesFromConfig("[UI]\n")).toEqual({
+      items: false,
+      skills: false,
+    });
+  });
+});
 
 describe("idioma do cliente do jogo", () => {
   it.each([

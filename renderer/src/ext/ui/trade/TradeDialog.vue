@@ -18,7 +18,6 @@
           <img v-if="info?.icon" :src="info.icon" alt="" />
           <div class="ext-trade__title">
             <h2>{{ title }}</h2>
-            <span v-if="english">{{ english }}</span>
           </div>
           <ExtButton
             icon-only
@@ -104,13 +103,6 @@ const info = computed(() =>
 );
 const title = computed(() =>
   target.value?.kind === "slot" ? target.value.title : (info.value?.name ?? ""),
-);
-const english = computed(() =>
-  target.value &&
-  target.value.kind !== "slot" &&
-  target.value.ref !== title.value
-    ? target.value.ref
-    : "",
 );
 const listKey = computed(() =>
   target.value && target.value.kind !== "slot"

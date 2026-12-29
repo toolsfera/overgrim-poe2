@@ -190,9 +190,6 @@
                   />
                   <span class="ext-step__skill-title">
                     {{ localGemName(gemToCut(group.skill)) }}
-                    <small v-if="englishGemName(gemToCut(group.skill))">{{
-                      englishGemName(gemToCut(group.skill))
-                    }}</small>
                   </span>
                   <span
                     v-if="group.skillChange"
@@ -226,9 +223,6 @@
                     />
                     <span class="ext-step__name">
                       {{ localGemName(gemToCut(change.gem)) }}
-                      <small v-if="englishGemName(gemToCut(change.gem))">{{
-                        englishGemName(gemToCut(change.gem))
-                      }}</small>
                     </span>
                     <SkipButton @click="skipChange(change.id)" />
                   </li>
@@ -361,9 +355,6 @@
               />
               <span class="ext-step__skill-title">
                 {{ localGemName(gemToCut(group.skill)) }}
-                <small v-if="englishGemName(gemToCut(group.skill))">{{
-                  englishGemName(gemToCut(group.skill))
-                }}</small>
               </span>
               <span
                 v-if="group.skillChange"
@@ -397,9 +388,6 @@
                 />
                 <span class="ext-step__name">
                   {{ localGemName(gemToCut(change.gem)) }}
-                  <small v-if="englishGemName(gemToCut(change.gem))">{{
-                    englishGemName(gemToCut(change.gem))
-                  }}</small>
                 </span>
                 <SkipButton v-if="open" @click="skipChange(change.id)" />
               </li>
@@ -433,7 +421,6 @@ import {
 import { overlayLayoutFor } from "../../core/layout/overlay-layout";
 import { itemIcon, uniqueIcon } from "../../adapters/ee2-data/crafting-text";
 import {
-  englishGemName,
   gemIcon,
   genericGemIcon,
   localGemName,
@@ -884,12 +871,7 @@ const respecSource = computed(() => {
   return character.level < respecLevel.value ? "stale" : "build";
 });
 const supportNote = (change: StepChange) =>
-  [
-    englishGemName(gemToCut(change.gem)),
-    t("build_step.in_skill", { skill: localGemName(change.skill ?? "") }),
-  ]
-    .filter(Boolean)
-    .join(", ");
+  t("build_step.in_skill", { skill: localGemName(change.skill ?? "") });
 const icon = (name: string, support: boolean) =>
   gemIcon(name) ?? genericGemIcon(support);
 

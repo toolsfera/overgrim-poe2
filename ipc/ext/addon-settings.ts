@@ -8,6 +8,7 @@
  * Tudo aqui é escolha do usuário (SPEC D10). Valores de produto que não são escolha
  * dele (limiares, pesos) ficam nos JSONs de public/ext-data/.
  */
+import type { EnglishNames } from "./game-language";
 import { readPieces, type Pieces } from "./pieces";
 import { DEFAULT_SKIN_ID, isSkinId, type SkinId } from "./skins";
 
@@ -75,6 +76,8 @@ export interface AddonSettings {
   appLanguage: AppLanguage | null;
   /** O idioma dos itens acompanha o do jogo sozinho. */
   autoGameLanguage: boolean;
+  /** O jogo mostra em inglês os nomes de itens ou de habilidades; acompanha `autoGameLanguage`. */
+  englishNames: EnglishNames;
 }
 
 /** Painel com abas onde as janelas grandes do addon abrem, em vez de soltas. */
@@ -419,6 +422,7 @@ export function defaultAddonSettings(): AddonSettings {
     firstSteps: false,
     appLanguage: null,
     autoGameLanguage: true,
+    englishNames: { items: false, skills: false },
     autoGameData: true,
     autoUpdate: false,
     startWithWindows: false,
@@ -541,6 +545,10 @@ export function readAddonSettings(raw: unknown): AddonSettings {
         ? root.appLanguage
         : null,
     autoGameLanguage: bool(root.autoGameLanguage, d.autoGameLanguage),
+    englishNames: {
+      items: bool(asRecord(root.englishNames).items, d.englishNames.items),
+      skills: bool(asRecord(root.englishNames).skills, d.englishNames.skills),
+    },
     autoGameData: bool(root.autoGameData, d.autoGameData),
     autoUpdate: bool(root.autoUpdate, d.autoUpdate),
     startWithWindows: bool(root.startWithWindows, d.startWithWindows),

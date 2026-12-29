@@ -40,18 +40,10 @@
     <!-- Aberta: tudo, por habilidade, como a tela do jogo mostra. -->
     <ol v-else class="ext-geml__list">
       <li v-for="(card, index) in todo" :key="card.key">
-        <GemSkillHead
-          :name="card.name"
-          :icon="card.icon"
-          :order="index + 1"
-          :title="card.english"
-        >
+        <GemSkillHead :name="card.name" :icon="card.icon" :order="index + 1">
           <template v-if="card.missing">
             <small :title="card.cut?.hint">{{ shortLevel(card.tier) }}</small>
-            <GemCopyButton
-              :name="card.cutName"
-              :hint="card.cut?.hint || card.english"
-            />
+            <GemCopyButton :name="card.cutName" :hint="card.cut?.hint" />
           </template>
         </GemSkillHead>
         <p v-if="card.missing" class="ext-geml__miss">
@@ -77,7 +69,6 @@
       <div v-for="card in outsideCards" :key="card.key" class="ext-geml__other">
         <GemSwapLine
           :name="card.name"
-          :english="card.english"
           :icon="card.icon"
           :why="
             t(

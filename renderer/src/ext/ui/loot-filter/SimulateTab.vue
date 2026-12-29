@@ -19,7 +19,6 @@
             :key="option.id"
             :image="option.icon"
             :name="option.name"
-            :note="query.trim() ? option.english : undefined"
             :selected="option.id === chosen?.id"
             @click="choose(option)"
           />

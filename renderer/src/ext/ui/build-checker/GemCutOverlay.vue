@@ -41,7 +41,7 @@
         draggable="false"
       />
       <div>
-        <strong :title="focused.gem.english">{{ focused.gem.name }}</strong>
+        <strong>{{ focused.gem.name }}</strong>
         <p v-if="focused.gem.description">{{ focused.gem.description }}</p>
         <small v-if="focused.gem.groups && focused.gem.tier">{{
           t("build_checker.gems.cut.cut_in", {
@@ -57,7 +57,6 @@
         v-if="!focused.line.leaving"
         :name="focused.gem.cutName"
         :label="t('build_checker.gems.copy_name')"
-        :hint="focused.gem.english"
       />
     </section>
 
@@ -69,13 +68,12 @@
           :key="item.name"
           :line="{
             name: item.label,
-            english: item.english,
             icon: item.icon,
             why: shortLevel(item.tier),
             gain: gainOf({ damage: item.gain, life: 0 }),
             flags: [],
           }"
-          :gem="{ cutName: item.label, english: item.english }"
+          :gem="{ cutName: item.label }"
         />
       </ul>
     </section>
@@ -191,7 +189,6 @@ import { bySkill, useGemQueue, type GemQueueRow } from "./use-gem-queue";
 export interface PobSupportItem {
   name: string;
   label: string;
-  english?: string;
   icon?: string;
   gain: number;
   tier?: number;

@@ -7,7 +7,6 @@
           <img v-if="itemIcon(way.key)" :src="itemIcon(way.key)" alt="" />
           <p>
             <strong>{{ name(way.trial) }}</strong>
-            <small>{{ english(way.trial) }}</small>
             <RichText :text="way.how" />
           </p>
         </div>
@@ -30,7 +29,7 @@ import { useNames } from "./use-endgame-data";
 /** As provações que dão um par de pontos: basta uma delas. */
 defineProps<{ ways: AscendancyTrial["ways"] }>();
 const { t } = useExtI18n();
-const { name, english } = useNames();
+const { name } = useNames();
 </script>
 
 <style scoped>

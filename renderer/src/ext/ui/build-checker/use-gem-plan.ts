@@ -20,7 +20,6 @@ import type { CharacterSnapshot } from "../../core/build-checker/types";
 import type { PlannedGem } from "../../core/build-plan/types";
 import { gemAttribute, gemToCut, type Gem } from "../../core/reference/gems";
 import {
-  englishGemName,
   gemIcon,
   genericGemIcon,
   localGemDescription,
@@ -94,7 +93,6 @@ export function useGemPlan(source: Readonly<GemPlanSource>) {
       ref,
       name: localGemName(ref),
       cutName: localGemName(cutRef),
-      english: englishGemName(ref),
       icon: gemIcon(ref) ?? genericGemIcon(support),
       attribute: gem ? gemAttribute(gem) : null,
       description: localGemDescription(ref) ?? gem?.description ?? undefined,

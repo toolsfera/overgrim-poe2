@@ -12,7 +12,6 @@
         oneTry.map((map) => ({
           key: map.en,
           title: name(map),
-          note: english(map),
         }))
       "
     />
@@ -46,7 +45,7 @@ const props = defineProps<{
   oneTry: readonly LocalizedText[];
 }>();
 const { t } = useExtI18n();
-const { name, english } = useNames();
+const { name } = useNames();
 
 const BEFORE = ["waystones", "waystone-craft", "tablets"];
 const BOSSES = ["powerful", "cities"];

@@ -5,7 +5,6 @@
       :key="tip.id"
       :image="tip.item ? itemIcon(tip.item) : endgameArt(tip.art!)"
       :title="say(tip.name)"
-      :note="own ? undefined : english(tip.name)"
     >
       <ul class="ext-tips__points">
         <li v-for="(point, i) in tip.points" :key="i">
@@ -28,12 +27,8 @@ import RichText from "./RichText.vue";
 import { endgameArt, useNames } from "./use-endgame-data";
 
 /** Dicas com figura; cada frase é um item de lista, para não virar colunas de texto solto. */
-defineProps<{
-  tips: readonly EndgameTip[];
-  /** Títulos nossos, que o jogo não usa: sem o inglês ao lado. */
-  own?: boolean;
-}>();
-const { say, english } = useNames();
+defineProps<{ tips: readonly EndgameTip[] }>();
+const { say } = useNames();
 </script>
 
 <style scoped>

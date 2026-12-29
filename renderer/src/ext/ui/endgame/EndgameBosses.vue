@@ -14,7 +14,6 @@
             :key="row.id"
             :image="endgameArt(row.id)"
             :name="name(row.name)"
-            :note="english(row.name)"
             :selected="row.id === boss.id"
             :quiet="won.has(row.id)"
             @click="pick(row.id)"
@@ -131,7 +130,7 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ (e: "mechanic", id: string): void }>();
 const { t } = useExtI18n();
-const { say, name, english } = useNames();
+const { say, name } = useNames();
 
 const won = computed(
   () =>
@@ -155,7 +154,6 @@ const entry = computed(() => {
 const where = computed(() =>
   boss.value
     ? [
-        english(boss.value.name),
         name(boss.value.arena),
         boss.value.level && t("endgame.area_level", [boss.value.level]),
       ]

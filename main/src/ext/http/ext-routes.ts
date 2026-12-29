@@ -284,7 +284,7 @@ async function handle(
       (await deps.loadConfig()) ?? "{}",
     ) as { gameConfig?: unknown; clientLog?: unknown };
     sendJson(res, 200, {
-      language: await readGameLanguage(gameConfig, deps.documentsDir()),
+      ...(await readGameLanguage(gameConfig, deps.documentsDir())),
       logFound: await hasClientLog(clientLog),
     } satisfies GameFilesResponse);
     return;

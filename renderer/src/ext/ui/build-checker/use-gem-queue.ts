@@ -10,7 +10,7 @@ import {
 
 export type GemInfo = Pick<
   GemCard,
-  "name" | "english" | "icon" | "description" | "groups" | "tier" | "cutName"
+  "name" | "icon" | "description" | "groups" | "tier" | "cutName"
 >;
 
 /** Uma coisa a fazer: a troca, de que habilidade ela é e quanto ela pesa na fila. */

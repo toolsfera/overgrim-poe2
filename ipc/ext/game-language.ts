@@ -29,8 +29,24 @@ export function gameLanguageFromConfig(ini: string): GameLanguage | null {
   return isGameLanguage(short) ? short : null;
 }
 
+/** As opções "Mostrar nomes dos itens / das habilidades em inglês" do jogo. */
+export interface EnglishNames {
+  items: boolean;
+  skills: boolean;
+}
+
+export function englishNamesFromConfig(ini: string): EnglishNames {
+  const on = (key: string) =>
+    new RegExp(`^${key}\\s*=\\s*true\\s*$`, "im").test(ini);
+  return {
+    items: on("show_english_item_names"),
+    skills: on("show_english_skill_names"),
+  };
+}
+
 /** `language` é `null` quando o arquivo do jogo não foi achado. */
 export interface GameFilesResponse {
   language: GameLanguage | null;
+  englishNames: EnglishNames;
   logFound: boolean;
 }

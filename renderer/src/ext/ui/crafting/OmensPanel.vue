@@ -102,11 +102,7 @@
         </tbody>
       </table>
       <template v-if="current" #sheet>
-        <ExtSheetHead
-          :image="current.icon"
-          :title="current.name"
-          :note="current.name === current.ref ? undefined : current.ref"
-        >
+        <ExtSheetHead :image="current.icon" :title="current.name">
           <template #actions>
             <PriceCell :item="current.ref" />
           </template>

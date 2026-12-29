@@ -31,7 +31,7 @@
             <span>{{ entry.cutText }}</span>
           </template>
         </GemSwapLine>
-        <GemCopyButton :name="entry.cutName" :hint="entry.line.english" />
+        <GemCopyButton :name="entry.cutName" />
       </li>
     </ul>
 
@@ -70,7 +70,6 @@ import { gemToCut, type Gem } from "../../core/reference/gems";
 import { supportsFor } from "../../core/reference/gem-support";
 import { loadGems } from "../../adapters/ext-data/load-crafting-data";
 import {
-  englishGemName,
   gemIcon,
   genericGemIcon,
   isKnownGem,
@@ -187,7 +186,6 @@ const suggestions = computed<Suggestion[]>(() => {
           : "",
         line: {
           name: localGemName(s.gemRef),
-          english: englishGemName(s.gemRef),
           icon: gemIcon(s.gemRef) ?? genericGemIcon(s.kind === "support"),
           why:
             s.kind === "support"

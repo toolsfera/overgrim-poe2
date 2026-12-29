@@ -1,3 +1,4 @@
+import { siteName } from "@/ext/adapters/ee2-data/shown-names"; // [ext]
 import type { ItemFilters } from "./interfaces";
 import { ParsedItem, ItemCategory, ItemRarity } from "@/parser";
 import { tradeTag } from "../trade/common";
@@ -692,7 +693,7 @@ export function ascendancyPointsByAreaLevel(
 }
 
 function t(opts: CreateOptions, info: BaseType) {
-  return opts.useEn ? info.refName : info.name;
+  return opts.useEn ? info.refName : siteName(info); // [ext]
 }
 
 export function floorToBracket(value: number, brackets: readonly number[]) {

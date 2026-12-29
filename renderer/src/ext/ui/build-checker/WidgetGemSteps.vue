@@ -174,7 +174,6 @@ import type {
   WidgetSpec,
 } from "@/web/overlay/interfaces";
 import {
-  englishGemName,
   gemIcon,
   genericGemIcon,
   isKnownGem,
@@ -434,7 +433,6 @@ export default defineComponent({
         items: report.better.slice(0, 5).map((opt) => ({
           name: opt.name,
           label: localGemName(opt.name),
-          english: englishGemName(opt.name),
           icon: gemIcon(opt.name) ?? genericGemIcon(true),
           gain: opt.gain,
           tier: opt.tier,
