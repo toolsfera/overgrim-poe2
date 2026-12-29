@@ -27,6 +27,7 @@ import {
 } from "../../adapters/ee2-data/gem-text";
 import { useExtI18n } from "../i18n";
 import { useGemCut } from "../reference/gem-cut";
+import { isOutsideAccepted } from "./accepted-outside-store";
 import type { SwapMark } from "./gem-swaps-store";
 import { useSwapGains, type SwapGain } from "./use-swap-gains";
 
@@ -267,8 +268,12 @@ export function useGemPlan(source: Readonly<GemPlanSource>) {
     ].filter((group) => group.cards.length),
   );
 
+  /** Fora do guia e ainda sem o "Aceitar e manter". */
   const outsideCards = computed(() =>
-    owned.value.filter((card) => card.outside),
+    owned.value.filter(
+      (card) =>
+        card.outside && card.skillId && !isOutsideAccepted(card.skillId),
+    ),
   );
 
   return { uncut, lowGems, lowExpected, capacity, todo, outsideCards, rest };
