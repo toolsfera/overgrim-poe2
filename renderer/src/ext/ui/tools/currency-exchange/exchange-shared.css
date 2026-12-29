@@ -1,0 +1,10 @@
+.ex-muted {
+  color: var(--ext-muted);
+  font-size: 0.8rem;
+}
+.ex-change {
+  color: var(--ext-muted);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
