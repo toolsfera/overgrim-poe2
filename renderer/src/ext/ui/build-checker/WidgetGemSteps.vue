@@ -10,63 +10,15 @@
     <div class="ext-theme ext-gemw-wrap" :data-off="offInGame || undefined">
       <AppWindowFrame corners-only>
         <div ref="root" class="ext-gemw" :data-mode="mode">
-          <header class="ext-gemw__head">
-            <h3>
-              {{
-                t(
-                  mode === "cut"
-                    ? "build_checker.gems.cut_name"
-                    : "build_checker.gems.pinned_name",
-                )
-              }}
-            </h3>
-            <div class="ext-gemw__head-acts">
-              <AppButton
-                small
-                variant="ghost"
-                icon="swap"
-                :label="
-                  t(
-                    mode === 'cut'
-                      ? 'build_checker.gems.mode_skills'
-                      : 'build_checker.gems.mode_cut',
-                  )
-                "
-                data-hud-act="mode"
-                @click="toggleMode"
-              />
-              <!-- Só abre: ao voltar para o jogo, a build que você salvou entra sozinha. -->
-              <AppButton
-                v-if="pobStatus?.exe"
-                small
-                icon-only
-                variant="ghost"
-                icon="refresh"
-                :loading="openingPob || busy"
-                :label="t('build_checker.gems.open_pob')"
-                :data-alert="t('build_checker.gems.open_pob')"
-                data-hud-act="open-pob"
-                @click="openPob"
-              />
-              <button
-                type="button"
-                class="ext-gemw__eye"
-                :title="t('hud.hide_in_game')"
-                :aria-label="t('hud.hide_in_game')"
-                data-hud-act="corner"
-                @click="toggleOff"
-              >
-                <img
-                  v-if="gemArt"
-                  :src="gemArt"
-                  class="ext-gemw__eye-art"
-                  alt=""
-                  draggable="false"
-                />
-                <AppIcon name="eye" />
-              </button>
-            </div>
-          </header>
+          <GemStepsHead
+            :mode="mode"
+            :art="gemArt"
+            :has-pob="Boolean(pobStatus?.exe)"
+            :updating="openingPob || busy"
+            @mode="toggleMode"
+            @open-pob="openPob"
+            @hide="toggleOff"
+          />
 
           <p v-if="lag" class="ext-gemw__lag">
             {{ t("build_checker.gems.pinned_lag", lag) }}
@@ -173,20 +125,13 @@ import type {
   WidgetManager,
   WidgetSpec,
 } from "../../adapters/ee2/overlay";
-import {
-  gemIcon,
-  genericGemIcon,
-  isKnownGem,
-  localGemName,
-} from "../../adapters/ee2-data/gem-text";
-import { askPobEngine } from "../../adapters/host/pob-engine-client";
+import { isKnownGem } from "../../adapters/ee2-data/gem-text";
 import { useToolStorage } from "../../adapters/host/tool-storage";
 import { loadGems } from "../../adapters/ext-data/load-crafting-data";
-import { supportReport } from "../../core/build-checker/impact";
 import type { Gem } from "../../core/reference/gems";
 import { extKey, useExtI18n } from "../i18n";
-import { AppButton, AppWindowFrame, AppIcon, AppLoader } from "../components";
-import { useGameButtons, type GameButton } from "../hud/game-button";
+import { AppWindowFrame, AppIcon, AppLoader } from "../components";
+import { useGameButtons } from "../hud/game-button";
 import { gameWidgetsHidden } from "../hud/game-widgets";
 import { BEHIND, isOffGame, OFF_GAME_FLAG } from "../hud/hud-mode";
 import {
@@ -201,25 +146,19 @@ import {
   restoreAllOutside,
 } from "./accepted-outside-store";
 import { copyGemName } from "./copy-gem";
-import GemCutOverlay, { type PobSupportsState } from "./GemCutOverlay.vue";
+import GemCutOverlay from "./GemCutOverlay.vue";
+import GemStepsHead from "./GemStepsHead.vue";
 import GemStepsList from "./GemStepsList.vue";
-import { isSwapPending, toggleSwap, type SwapMark } from "./gem-swaps-store";
-import {
-  buildBusy,
-  buildPending,
-  selectedBuild,
-  selectedBuildForEngine,
-} from "./selected-build";
+import { toggleSwap, type SwapMark } from "./gem-swaps-store";
+import { buildBusy, buildPending, selectedBuild } from "./selected-build";
 import { pobStatus, refreshPobStatus } from "./pob-app-store";
 import { usePobUpdate } from "./pob-update";
 import { buildLag } from "./stage-step-store";
+import { useGemButtonLook } from "./use-gem-button-look";
+import { useGemOverlayMode } from "./use-gem-overlay-mode";
 import { GEM_STEPS_TYPE } from "./use-pinned-gems";
+import { usePobSupports } from "./use-pob-supports";
 
-type OverlayMode = "skills" | "cut";
-
-const DEFAULT_SKILLS_ANCHOR: Anchor = { pos: "tc", x: 50, y: 12 };
-/** Encaixe direito livre ao lado da janela de Lapidação de Gemas (Decisão 1A). */
-const CUT_ANCHOR: Anchor = { pos: "tr", x: 99.3, y: 2.2 };
 const CORNER_W_WITH_ART = 50;
 const CORNER_PX = 28;
 
@@ -234,11 +173,11 @@ export default defineComponent({
     trNameKey: extKey("build_checker.gems.pinned_name"),
   } satisfies WidgetSpec,
   components: {
-    AppButton,
     AppWindowFrame,
     AppIcon,
     AppLoader,
     GemCutOverlay,
+    GemStepsHead,
     GemStepsList,
     Widget,
   },
@@ -252,22 +191,13 @@ export default defineComponent({
     const wm = inject<WidgetManager>("wm")!;
     const { t } = useExtI18n();
 
-    const mode = useToolStorage<OverlayMode>("gem-overlay-mode", "skills");
-    const savedSkillsAnchor = useToolStorage<Anchor>(
-      "gem-overlay-skills-anchor",
-      DEFAULT_SKILLS_ANCHOR,
-    );
-
-    if (props.config.wmFlags[0] === "uninitialized") {
-      props.config.anchor =
-        mode.value === "cut" ? { ...CUT_ANCHOR } : { ...DEFAULT_SKILLS_ANCHOR };
-      // Sem `invisible-on-blur`: mantém o widget visível com o overlay fechado.
-      props.config.wmFlags = [];
-      wm.show(props.config.wmId);
-    }
-
     // Sempre por trás das janelas; `bringToTop` não a levanta.
     props.config.wmZorder = BEHIND;
+
+    /** Os botões do jogo acompanham o tamanho novo da janela. */
+    function replaceButtons() {
+      nextTick(placeButtons).catch(() => undefined);
+    }
 
     const root = shallowRef<HTMLElement | null>(null);
     const off = computed(() => isOffGame(props.config));
@@ -286,31 +216,7 @@ export default defineComponent({
     /** Recolhida, só a troca de agora e as próximas; aberta, todas. */
     const expanded = useToolStorage<boolean>("gem-overlay-expanded", false);
     const focusedStepKey = ref("");
-    const pobOpen = ref(false);
     const notesOpen = ref(false);
-    const pobState = ref<PobSupportsState>({
-      loading: false,
-      error: false,
-      items: [],
-    });
-    const lastPobQuery = ref<{ skillId: string; skillRef: string } | null>(
-      null,
-    );
-    const activeTarget = ref<{ skillId: string; skillRef: string } | null>(
-      null,
-    );
-
-    function onActiveTarget(
-      target: { skillId: string; skillRef: string } | null,
-    ) {
-      // Outra habilidade em foco: o que o PoB respondeu da anterior não vale mais.
-      if (target?.skillId !== activeTarget.value?.skillId) {
-        pobOpen.value = false;
-      }
-
-      activeTarget.value = target;
-    }
-
     const gems = ref<Gem[]>([]);
     const gemsByName = computed(
       () => new Map(gems.value.map((gem) => [gem.name, gem])),
@@ -323,173 +229,39 @@ export default defineComponent({
       })
       .catch(() => undefined);
 
-    function applyMode(next: OverlayMode) {
-      if (next === mode.value) {
-        return;
-      }
-
-      if (next === "cut") {
-        savedSkillsAnchor.value = { ...props.config.anchor };
-        mode.value = "cut";
-        props.config.anchor = { ...CUT_ANCHOR };
-      } else {
-        mode.value = "skills";
-        props.config.anchor = { ...savedSkillsAnchor.value };
-      }
-
-      pobOpen.value = false;
-      notesOpen.value = false;
-      nextTick(placeButtons).catch(() => undefined);
-    }
-
-    function toggleMode() {
-      applyMode(mode.value === "skills" ? "cut" : "skills");
-    }
-
-    // Troca automática quando a Lapidação de Gemas abre/fecha no jogo.
-    const watchScreenActive = computed(
-      () => Host.isElectron && inGame.value && !off.value,
-    );
-    watch(
-      watchScreenActive,
-      (active) => {
-        if (!Host.isElectron) {
-          return;
-        }
-
-        Host.sendEvent({
-          name: "OVERLAY->MAIN::gem-screen-watch",
-          payload: { active },
-        });
+    const { mode, toggleMode } = useGemOverlayMode(props.config, {
+      live: computed(() => inGame.value && !off.value),
+      onChange() {
+        pobOpen.value = false;
+        notesOpen.value = false;
+        replaceButtons();
       },
-      { immediate: true },
-    );
-    const screenSub = Host.onEvent(
-      "MAIN->OVERLAY::gem-screen",
-      ({ screen }) => {
-        if (off.value || !inGame.value) {
-          return;
-        }
-
-        applyMode(screen);
-      },
-    );
-    onBeforeUnmount(() => {
-      screenSub.abort();
-
-      if (Host.isElectron) {
-        Host.sendEvent({
-          name: "OVERLAY->MAIN::gem-screen-watch",
-          payload: { active: false },
-        });
-      }
     });
+
+    // Depois do modo: janela nova ainda precisa da marca para ganhar o lugar dela.
+    if (props.config.wmFlags[0] === "uninitialized") {
+      // Sem `invisible-on-blur`: mantém o widget visível com o overlay fechado.
+      props.config.wmFlags = [];
+      wm.show(props.config.wmId);
+    }
 
     function toggleExpanded() {
       expanded.value = !expanded.value;
-      nextTick(placeButtons).catch(() => undefined);
+      replaceButtons();
     }
 
     function onFocusStep(key: string) {
       focusedStepKey.value = key;
-      nextTick(placeButtons).catch(() => undefined);
+      replaceButtons();
     }
 
     function onToggleNotes() {
       notesOpen.value = !notesOpen.value;
-      nextTick(placeButtons).catch(() => undefined);
+      replaceButtons();
     }
 
-    /** Trocar de habilidade no meio da conta descarta a resposta da anterior. */
-    let pobRequest = 0;
-
-    async function loadPobSupports(skillId: string, skillRef: string) {
-      const request = ++pobRequest;
-      const engineBuild = selectedBuildForEngine.value;
-
-      if (!engineBuild) {
-        pobState.value = { loading: false, error: true, items: [] };
-        return;
-      }
-
-      pobState.value = { loading: true, error: false, items: [] };
-      const skillsAnswer = await askPobEngine(engineBuild, { op: "skills" });
-
-      if (request !== pobRequest) {
-        return;
-      }
-
-      if (skillsAnswer.isErr()) {
-        pobState.value = { loading: false, error: true, items: [] };
-        return;
-      }
-
-      const skill = skillsAnswer.value.skills.find(
-        (skill) =>
-          (skillId && skill.id === skillId) ||
-          skill.name === skillRef ||
-          skill.name.split(": ")[0] === skillRef,
-      );
-
-      if (!skill) {
-        pobState.value = { loading: false, error: false, items: [] };
-        return;
-      }
-
-      const optionsAnswer = await askPobEngine(engineBuild, {
-        op: "supports",
-        index: skill.index,
-      });
-
-      if (request !== pobRequest) {
-        return;
-      }
-
-      if (optionsAnswer.isErr()) {
-        pobState.value = { loading: false, error: true, items: [] };
-        return;
-      }
-
-      const report = supportReport(
-        optionsAnswer.value.options,
-        gemsByName.value,
-        {
-          maxTier: 5,
-          uncuttable: false,
-          guide: new Set(),
-        },
-      );
-      pobState.value = {
-        loading: false,
-        error: false,
-        items: report.better.slice(0, 5).map((opt) => ({
-          name: opt.name,
-          label: localGemName(opt.name),
-          icon: gemIcon(opt.name) ?? genericGemIcon(true),
-          gain: opt.gain,
-          tier: opt.tier,
-        })),
-      };
-      nextTick(placeButtons).catch(() => undefined);
-    }
-
-    function onTogglePob(skillId: string, skillRef: string) {
-      if (
-        pobOpen.value &&
-        lastPobQuery.value?.skillId === skillId &&
-        lastPobQuery.value?.skillRef === skillRef
-      ) {
-        pobOpen.value = false;
-        nextTick(placeButtons).catch(() => undefined);
-        return;
-      }
-
-      lastPobQuery.value = { skillId, skillRef };
-      pobOpen.value = true;
-      loadPobSupports(skillId, skillRef).catch(() => {
-        pobState.value = { loading: false, error: true, items: [] };
-      });
-    }
+    const { pobOpen, pobState, onActiveTarget, onTogglePob, togglePobInFocus } =
+      usePobSupports(gemsByName, replaceButtons);
 
     function toggleOff() {
       wm.setFlag(props.config.wmId, OFF_GAME_FLAG, !off.value);
@@ -534,11 +306,7 @@ export default defineComponent({
       } else if (act === "toggle-notes") {
         onToggleNotes();
       } else if (act === "pob-supports") {
-        if (activeTarget.value) {
-          onTogglePob(activeTarget.value.skillId, activeTarget.value.skillRef);
-        } else if (lastPobQuery.value) {
-          onTogglePob(lastPobQuery.value.skillId, lastPobQuery.value.skillRef);
-        }
+        togglePobInFocus();
       } else {
         toggleSwap(JSON.parse(act) as SwapMark);
       }
@@ -587,55 +355,13 @@ export default defineComponent({
       },
     );
 
-    watch([mode, expanded, pobOpen, notesOpen], () =>
-      nextTick(placeButtons).catch(() => undefined),
-    );
+    watch([mode, expanded, pobOpen, notesOpen], replaceButtons);
 
-    const isSwapAct = (act: string) => act.startsWith("{");
-    const waits = (act: string) =>
-      isSwapAct(act) && isSwapPending(JSON.parse(act) as SwapMark);
-
-    function buttonTitle(button: GameButton) {
-      if (button.act.startsWith("alert:")) {
-        return button.act.slice(6);
-      }
-
-      // O botão por cima da linha esconde a dica dela: o motivo do alerta vai nele.
-      if (button.over) {
-        return (
-          root.value?.querySelector<HTMLElement>(
-            `[data-hud-act="${CSS.escape(button.act)}"]`,
-          )?.dataset.alert ?? ""
-        );
-      }
-
-      if (button.act === "corner") {
-        return t(off.value ? "hud.show_in_game" : "hud.hide_in_game");
-      }
-
-      return t(
-        waits(button.act) ? "undo.button" : "build_checker.gems.swapped",
-      );
-    }
-
-    function buttonStyle(act: string) {
-      const currentColors = colors.value;
-
-      if (!currentColors) {
-        return undefined;
-      }
-
-      // O olho não tem caixa; marcar e desfazer têm, com o fundo da skin.
-      if (act === "corner") {
-        return { color: currentColors.gold };
-      }
-
-      return {
-        color: waits(act) ? currentColors.gold : currentColors.done,
-        borderColor: currentColors.line,
-        background: currentColors.background,
-      };
-    }
+    const { waits, buttonTitle, buttonStyle } = useGemButtonLook({
+      root,
+      colors,
+      off,
+    });
 
     return {
       t,
@@ -694,51 +420,6 @@ export default defineComponent({
   width: clamp(25rem, 29vw, 31rem);
   max-width: 90vw;
   min-width: 0;
-}
-.ext-gemw__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ext-space-2);
-  margin-bottom: var(--ext-space-3);
-}
-.ext-gemw__head-acts {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--ext-space-1);
-}
-.ext-gemw__eye {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  width: 50px;
-  height: var(--ext-control-sm);
-  color: var(--ext-gold);
-  opacity: 0.85;
-  cursor: pointer;
-  transition:
-    opacity 120ms,
-    filter 120ms;
-}
-.ext-gemw__eye:hover {
-  opacity: 1;
-  filter: brightness(1.25);
-}
-.ext-gemw__eye-art {
-  display: block;
-  flex: none;
-  width: 1rem;
-  height: 1rem;
-  object-fit: contain;
-  -webkit-user-drag: none;
-}
-.ext-gemw h3 {
-  margin: 0;
-  color: var(--ext-gold);
-  font: normal var(--ext-text-lg) var(--ext-font-display);
-  letter-spacing: 0.04em;
-  white-space: nowrap;
 }
 .ext-gemw__lag {
   margin: 0 0 var(--ext-space-2);
