@@ -1,0 +1,10 @@
+/* Melhor, pior e apagado: usados na tabela e na ficha. */
+.ext-bases__up {
+  color: var(--ext-verdict-run) !important;
+}
+.ext-bases__down {
+  color: var(--ext-verdict-skip) !important;
+}
+.ext-bases__muted-cell {
+  color: var(--ext-muted);
+}

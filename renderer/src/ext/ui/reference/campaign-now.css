@@ -1,0 +1,15 @@
+/* Usado na janela da campanha ao vivo e nas faixas dela. */
+.ext-campnow p {
+  margin: 0;
+}
+.ext-campnow small,
+.ext-campnow__muted {
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
+}
+.ext-campnow__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ext-space-2);
+}
