@@ -59,7 +59,7 @@
 .ext-select {
   box-sizing: border-box;
   min-height: var(--ext-control);
-  padding: 0.125rem var(--ext-control-pad);
+  padding: 0 var(--ext-control-pad);
   border: 1px solid var(--ext-field-line);
   border-radius: var(--ext-radius);
   background-color: var(--ext-field);
@@ -99,12 +99,13 @@ textarea.ext-input {
 }
 .ext-input[type="color"] {
   width: 2.25rem;
-  padding: 2px;
+  padding: 0 var(--ext-space-1);
 }
 /* A seta do sistema é cinza-clara e ignora a skin: desenha uma com a cor dela. */
 .ext-select {
   appearance: none;
-  padding-right: 1.625rem;
+  --select-arrow: 1.625rem;
+  padding-right: var(--select-arrow);
   background-image:
     linear-gradient(45deg, transparent 50%, var(--ext-gold) 50%),
     linear-gradient(-45deg, transparent 50%, var(--ext-gold) 50%);
@@ -144,10 +145,12 @@ textarea.ext-input {
   pointer-events: none;
 }
 .ext-inputbox--icon > .ext-input {
-  padding-left: 1.75rem;
+  --field-icon: 1.75rem;
+  padding-left: var(--field-icon);
 }
 .ext-inputbox--clear > .ext-input {
-  padding-right: 1.75rem;
+  --field-icon: 1.75rem;
+  padding-right: var(--field-icon);
 }
 .ext-inputbox__clear {
   position: absolute;
@@ -179,7 +182,7 @@ textarea.ext-input {
   gap: var(--ext-space-2);
   box-sizing: border-box;
   min-height: var(--ext-control);
-  padding: 0.125rem var(--ext-control-pad);
+  padding: 0 var(--ext-control-pad);
   border: 1px solid var(--ext-button-line);
   border-radius: var(--ext-radius);
   background: var(--ext-panel-raised);
@@ -358,11 +361,10 @@ textarea.ext-input {
 .ext-switch__track::before {
   content: "";
   position: absolute;
-  top: 50%;
+  top: calc(50% - 0.375rem);
   left: 0.1875rem;
   width: 0.75rem;
   height: 0.75rem;
-  margin-top: -0.375rem;
   border-radius: 50%;
   background: var(--ext-muted);
   transition:
@@ -399,7 +401,7 @@ textarea.ext-input {
   appearance: none;
   width: 0.75rem;
   height: 0.75rem;
-  margin-top: -0.25rem;
+  margin-top: calc(-1 * var(--ext-space-1));
   border: 1px solid var(--ext-bg);
   border-radius: 50%;
   background: var(--ext-gold);
@@ -409,14 +411,14 @@ textarea.ext-input {
 .ext-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px;
+  gap: var(--ext-space-1);
 }
 .ext-tabs__tab {
   display: inline-flex;
   align-items: center;
   gap: var(--ext-space-1);
   min-height: var(--ext-control-sm);
-  padding: 0.125rem var(--ext-control-sm-pad);
+  padding: 0 var(--ext-control-sm-pad);
   border: 1px solid var(--ext-line);
   border-radius: var(--ext-radius);
   background: var(--ext-well);
@@ -477,7 +479,7 @@ textarea.ext-input {
   display: inline-flex;
   align-items: center;
   gap: var(--ext-space-1);
-  padding: 0 0.375rem;
+  padding: 0 var(--ext-space-2);
   border: 1px solid transparent;
   border-radius: var(--ext-radius);
   background: color-mix(
@@ -680,14 +682,15 @@ button.ext-slot:hover:not(:disabled),
   width: 1.25rem;
   height: calc(var(--ext-text-sm) * 1.45);
   /* As letras da fonte ficam um pouco acima do meio da linha. */
-  margin-top: -0.15rem;
+  --type-lift: -0.15rem;
+  margin-top: var(--type-lift);
   color: var(--ext-callout-tone);
   font-size: 1rem;
 }
 .ext-note--callout .ext-note__content {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--ext-space-1);
   min-width: 0;
 }
 .ext-note--callout .ext-note__title {
@@ -703,8 +706,8 @@ button.ext-slot:hover:not(:disabled),
 }
 .ext-note--callout kbd {
   display: inline-block;
-  margin-inline: 0.15rem;
-  padding: 0 0.35rem;
+  margin-inline: var(--ext-space-1);
+  padding: 0 var(--ext-space-1);
   border: 1px solid var(--ext-field-line);
   border-radius: var(--ext-radius);
   background: var(--ext-panel-raised);
@@ -914,7 +917,7 @@ button.ext-slot:hover:not(:disabled),
 .ext-theme .ext-piece__state {
   --state: var(--ext-muted);
   justify-self: stretch;
-  padding: 0.125rem var(--ext-space-1);
+  padding: var(--ext-space-1) var(--ext-space-1);
   background: color-mix(
     in srgb,
     oklch(from var(--state) var(--ext-tint)) 14%,

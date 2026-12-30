@@ -168,7 +168,7 @@ const ariaSort = (key: string) =>
 <style scoped>
 .ext-bases__tag {
   margin-left: var(--ext-space-2);
-  padding: 0 0.375rem;
+  padding: 0 var(--ext-space-2);
   border: 1px solid var(--ext-line);
   border-radius: 3px;
   font-size: 0.75rem;
@@ -241,7 +241,7 @@ const ariaSort = (key: string) =>
 .ext-bases__bar {
   display: inline-block;
   min-width: 5.5rem;
-  padding-bottom: 5px;
+  padding-bottom: var(--ext-space-1);
   background: linear-gradient(
       color-mix(in srgb, var(--ext-gold) 40%, transparent) 0 0
     )

@@ -125,7 +125,7 @@ const { t } = useExtI18n();
   display: flex;
   align-items: center;
   gap: var(--ext-space-2);
-  padding: var(--ext-space-1) 0 var(--ext-space-1) 1.5rem;
+  padding: var(--ext-space-1) 0 var(--ext-space-1) var(--ext-space-5);
 }
 .ext-step__do {
   min-width: 3.75rem;

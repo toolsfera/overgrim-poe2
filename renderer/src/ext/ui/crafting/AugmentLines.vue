@@ -80,7 +80,7 @@ const translatable = computed(() => AppConfig().language !== "en");
   margin-top: var(--ext-space-1);
 }
 .ext-aug__where {
-  margin-right: 0.25em;
+  margin-right: var(--ext-space-1);
   color: var(--ext-gold);
 }
 .ext-aug__none {

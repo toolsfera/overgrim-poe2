@@ -69,7 +69,7 @@ const { t } = useExtI18n();
 }
 .ext-quality__bullets {
   margin: 0;
-  padding-left: 1.25rem;
+  padding-left: var(--ext-space-5);
   color: var(--ext-ink);
   list-style: disc;
   font-size: 0.8125rem;
@@ -88,7 +88,7 @@ const { t } = useExtI18n();
   display: inline-flex;
   align-items: center;
   gap: var(--ext-space-1);
-  padding: 0 0.375rem;
+  padding: 0 var(--ext-space-2);
   border: 1px solid var(--ext-line);
   border-radius: 3px;
   font-size: 0.8125rem;

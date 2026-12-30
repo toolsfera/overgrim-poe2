@@ -265,7 +265,8 @@ function reset() {
   .ext-lf-tier__head > .ext-lf-tier__rule {
     flex: 1 0 100%;
     order: 1;
-    padding-inline-start: calc(1.25rem + var(--ext-space-3));
+    --check: 1.25rem;
+    padding-inline-start: calc(var(--check) + var(--ext-space-3));
     color: var(--ext-muted);
   }
 }
@@ -296,7 +297,7 @@ function reset() {
   border-radius: var(--ext-radius);
   color: var(--ext-muted);
   cursor: pointer;
-  padding: 0.125rem var(--ext-space-2);
+  padding: var(--ext-space-1) var(--ext-space-2);
 }
 .ext-lf-tier__btn:hover,
 .ext-lf-tier__btn--on {
@@ -315,7 +316,7 @@ function reset() {
   display: inline-flex;
   align-items: center;
   gap: var(--ext-space-2);
-  padding: 2px var(--ext-space-2);
+  padding: 0 var(--ext-space-2);
   background: var(--ext-panel-raised);
   border: 1px solid var(--ext-line);
   border-radius: var(--ext-radius);

@@ -96,7 +96,7 @@ const ICON: Record<AnswerTone, IconName> = {
 }
 [data-quiet="true"] .ext-answer__head {
   align-items: center;
-  padding: 0.45rem 0.65rem;
+  padding: var(--ext-space-2) var(--ext-space-3);
   border: 1px solid var(--ext-edge);
   border-radius: var(--ext-radius);
   background: color-mix(
@@ -108,7 +108,7 @@ const ICON: Record<AnswerTone, IconName> = {
   font: 600 0.9375rem/1.3 var(--ext-font-body);
 }
 .ext-answer__head > i {
-  margin-top: 0.2rem;
+  margin-top: var(--ext-space-1);
   color: var(--tone);
 }
 [data-quiet="true"] .ext-answer__head > i {
@@ -119,7 +119,7 @@ const ICON: Record<AnswerTone, IconName> = {
   flex: none;
   display: inline-flex;
   align-items: center;
-  padding: 0.125rem;
+  padding: var(--ext-space-1);
   color: var(--ext-muted);
   font-size: 0.875rem;
   cursor: help;
@@ -139,7 +139,7 @@ const ICON: Record<AnswerTone, IconName> = {
 .ext-answer__pill {
   --level: var(--ext-ink);
   display: grid;
-  gap: 0.125rem;
+  gap: var(--ext-space-1);
   padding: var(--ext-pad-chip);
   border: 1px solid var(--ext-line);
   border-radius: var(--ext-radius);

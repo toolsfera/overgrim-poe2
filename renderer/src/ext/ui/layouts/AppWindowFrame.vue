@@ -120,7 +120,8 @@ export default defineComponent({
   position: relative;
   isolation: isolate;
   width: fit-content;
-  padding: 10px;
+  --frame-inset: 10px;
+  padding: var(--frame-inset);
 }
 /* Segundo filete, por fora da borda do painel, com fundo escuro entre os dois. */
 .ext-frame::before {

@@ -161,7 +161,7 @@ const cells = computed(() => xpRuler(props.level, props.area));
   /* Ícone e olho, do tamanho da pílula da bandeja dos escondidos. */
   width: 50px;
   height: 1.5rem;
-  margin-block: -0.25rem;
+  margin-block: calc(-1 * var(--ext-space-1));
   margin-inline-start: auto;
   align-self: center;
   anchor-name: --ext-hud-corner;
@@ -169,7 +169,8 @@ const cells = computed(() => xpRuler(props.level, props.area));
 .ext-xp__ruler {
   display: flex;
   align-items: center;
-  gap: 2px;
+  --pip-gap: 2px;
+  gap: var(--pip-gap);
   height: 0.875rem;
 }
 .ext-xp__cell {
@@ -205,7 +206,7 @@ const cells = computed(() => xpRuler(props.level, props.area));
 .ext-xp__key {
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
+  gap: var(--ext-space-1);
 }
 .ext-xp__key::before {
   content: "";

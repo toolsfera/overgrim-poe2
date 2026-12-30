@@ -393,7 +393,7 @@ const { text, tip } = useTourText(step);
 }
 .ext-tour__tip > .ext-icon {
   flex: none;
-  margin-top: 0.1875rem;
+  margin-top: var(--ext-space-1);
   color: var(--ext-gold);
 }
 .ext-tour__card kbd {

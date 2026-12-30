@@ -144,10 +144,10 @@ const { slotList, effectText } = useEssenceText();
   color: var(--ext-ink);
 }
 .ext-ess__line + .ext-ess__line {
-  margin-top: 2px;
+  margin-top: var(--ext-space-1);
 }
 .ext-ess__where {
-  margin-right: 0.25em;
+  margin-right: var(--ext-space-1);
   color: var(--ext-gold);
 }
 .ext-ess__gen {

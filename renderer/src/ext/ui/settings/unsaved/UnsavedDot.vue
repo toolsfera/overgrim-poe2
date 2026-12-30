@@ -51,7 +51,7 @@ const show = computed(() => {
   flex-shrink: 0;
   width: 0.5rem;
   height: 0.5rem;
-  margin-left: 0.375rem;
+  margin-left: var(--ext-space-2);
   border-radius: 9999px;
   background: var(--ext-verdict-caution);
   vertical-align: middle;

@@ -63,7 +63,7 @@
   gap: var(--ext-space-2);
 }
 .ext-part[data-tone="care"] :is(li, p) > .ext-icon {
-  margin-top: 0.25em;
+  margin-top: var(--ext-space-1);
   color: var(--ext-verdict-caution);
 }
 /* Lado a lado só quando cada uma tem largura para se ler. */
@@ -144,7 +144,8 @@
 }
 /* Sem arte, o nome continua alinhado com os outros. */
 .ext-cell-name:not(:has(> img)) {
-  padding-inline-start: calc(2rem + var(--ext-space-3));
+  --cell-art: 2rem;
+  padding-inline-start: calc(var(--cell-art) + var(--ext-space-3));
 }
 .ext-cell-name small {
   display: block;

@@ -255,7 +255,8 @@ onBeforeUnmount(() => {
   height: var(--ext-nav);
   min-width: 0;
   max-width: 14rem;
-  margin-bottom: -1px;
+  --tab-overlap: -1px;
+  margin-bottom: var(--tab-overlap);
   border: 1px solid var(--ext-line);
   border-bottom: none;
   border-radius: var(--ext-radius) var(--ext-radius) 0 0;
@@ -317,7 +318,8 @@ onBeforeUnmount(() => {
   flex: none;
   align-items: center;
   gap: var(--ext-space-1);
-  margin-bottom: -1px;
+  --tab-overlap: -1px;
+  margin-bottom: var(--tab-overlap);
   margin-left: var(--ext-space-1);
   height: var(--ext-nav);
   padding: 0 var(--ext-space-3);

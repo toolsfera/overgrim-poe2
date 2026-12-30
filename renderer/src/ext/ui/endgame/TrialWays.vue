@@ -71,7 +71,8 @@ const { name } = useNames();
 }
 /* Uma embaixo da outra, o "ou" fica entre elas, alinhado com o texto. */
 .ext-ways__or {
-  padding-inline-start: calc(2.75rem + var(--ext-space-3));
+  --way-art: 2.75rem;
+  padding-inline-start: calc(var(--way-art) + var(--ext-space-3));
   color: var(--ext-muted);
 }
 @container (min-width: 40rem) {

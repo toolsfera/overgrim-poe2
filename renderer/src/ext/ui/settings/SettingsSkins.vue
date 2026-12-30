@@ -295,7 +295,7 @@ function appearanceChanged(key: keyof AppearanceSettings): boolean {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: var(--ext-space-1);
   padding: var(--ext-pad-row);
   text-align: left;
   border: 1px solid var(--ext-line);
@@ -327,7 +327,7 @@ function appearanceChanged(key: keyof AppearanceSettings): boolean {
 .ext-skins__card-top {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: var(--ext-space-1);
   min-width: 0;
 }
 .ext-skins__card-emblem {
@@ -373,7 +373,7 @@ function appearanceChanged(key: keyof AppearanceSettings): boolean {
 .ext-skins__slider {
   margin-top: var(--ext-space-3);
   display: grid;
-  gap: 0.25rem;
+  gap: var(--ext-space-1);
   max-width: 24rem;
 }
 .ext-skins__slider label {

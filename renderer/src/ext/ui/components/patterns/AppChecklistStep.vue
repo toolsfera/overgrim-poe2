@@ -78,7 +78,8 @@ withDefaults(
     order: 1;
   }
   .ext-step > img ~ .ext-step__side {
-    padding-inline-start: calc(2.75rem + var(--ext-space-4));
+    --step-art: 2.75rem;
+    padding-inline-start: calc(var(--step-art) + var(--ext-space-4));
   }
 }
 </style>

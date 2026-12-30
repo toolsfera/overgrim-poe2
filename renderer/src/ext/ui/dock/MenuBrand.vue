@@ -172,7 +172,7 @@ const followed = computed(() => {
   flex: none;
   align-items: center;
   justify-content: flex-start;
-  gap: 0.65rem;
+  gap: var(--ext-space-3);
   width: auto;
   min-width: 9rem;
   max-width: 17.5rem;
@@ -237,14 +237,14 @@ const followed = computed(() => {
 .ext-brand__body {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--ext-space-1);
   min-width: 0;
 }
 .ext-brand__top {
   display: flex;
   flex-wrap: nowrap;
   align-items: baseline;
-  gap: 0.4rem;
+  gap: var(--ext-space-2);
   min-width: 0;
 }
 .ext-brand__app-ver {
@@ -259,7 +259,7 @@ const followed = computed(() => {
 .ext-brand__sub {
   display: flex;
   align-items: baseline;
-  gap: 0.35rem;
+  gap: var(--ext-space-1);
   min-width: 0;
 }
 .ext-brand__dot {
@@ -305,7 +305,7 @@ const followed = computed(() => {
 .ext-brand--compact {
   min-width: 0;
   max-width: none;
-  gap: 0.45rem;
+  gap: var(--ext-space-2);
 }
 .ext-brand--compact .ext-brand__emblem {
   width: 1.9rem;

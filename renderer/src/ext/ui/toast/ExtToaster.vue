@@ -153,7 +153,7 @@ const ICONS: Record<ToastSeverity, IconName> = {
   --tone: var(--ext-verdict-skip);
 }
 .ext-toast__icon {
-  margin-top: 0.125rem;
+  margin-top: var(--ext-space-1);
   color: var(--tone);
   font-size: 1rem;
 }
@@ -167,7 +167,7 @@ const ICONS: Record<ToastSeverity, IconName> = {
   line-height: 1.25rem;
 }
 .ext-toast__detail {
-  margin-top: 0.125rem;
+  margin-top: var(--ext-space-1);
   color: var(--ext-muted);
   font-size: 0.8125rem;
   line-height: 1.125rem;

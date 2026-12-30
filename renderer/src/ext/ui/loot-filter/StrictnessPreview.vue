@@ -217,7 +217,7 @@ function exampleName(item: { baseType: string; uniqueName?: string }) {
   align-items: center;
   min-height: 12rem;
   margin: 0;
-  padding: var(--ext-space-3) clamp(0.5rem, 12%, 8rem);
+  padding: var(--ext-space-3) max(var(--ext-space-2), 12%);
   gap: var(--ext-space-1) var(--ext-space-3);
   border: 1px solid var(--ext-line);
   background: #251913 url("/images/ext/loot-filter/preview-scene.webp") center

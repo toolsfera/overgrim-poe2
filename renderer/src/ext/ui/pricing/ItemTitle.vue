@@ -27,7 +27,7 @@ const title = computed(() => (rarity.value ? itemTitle(props.item) : null));
 .ext-item-title {
   display: flex;
   flex-direction: column;
-  gap: 0.125rem;
+  gap: var(--ext-space-1);
   margin-bottom: var(--ext-space-2);
   text-align: center;
   line-height: 1.25;

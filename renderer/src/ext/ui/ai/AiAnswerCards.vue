@@ -111,7 +111,7 @@ const AiCardBody = defineComponent({
   font-size: 0.8125rem;
 }
 .ext-ai-cards__icon {
-  padding-top: 0.2rem;
+  padding-top: var(--ext-space-1);
   color: var(--ext-muted);
   text-align: center;
 }

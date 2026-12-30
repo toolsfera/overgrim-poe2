@@ -92,7 +92,7 @@ const { t } = useExtI18n();
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: var(--ext-space-2);
   width: 50px;
   height: var(--ext-control-sm);
   color: var(--ext-gold);

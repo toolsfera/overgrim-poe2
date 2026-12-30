@@ -51,7 +51,7 @@ function set(value: string | number | undefined) {
 .ext-level {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
+  gap: var(--ext-space-1);
 }
 .ext-level :deep(.ext-input) {
   min-height: var(--ext-control-sm);

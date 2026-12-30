@@ -367,7 +367,7 @@ const locked = computed(() =>
 }
 .ext-craftlog__how {
   margin: 0;
-  padding-left: 1.25rem;
+  padding-left: var(--ext-space-5);
   color: var(--ext-muted);
   font-size: var(--ext-text-sm);
   line-height: 1.45;

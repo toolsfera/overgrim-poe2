@@ -239,7 +239,8 @@ onBeforeUnmount(() => {
   place-items: center;
   width: var(--ext-nav);
   height: var(--ext-nav);
-  margin-bottom: -1px;
+  --tab-overlap: -1px;
+  margin-bottom: var(--tab-overlap);
   border: 1px solid var(--ext-line);
   border-bottom-color: transparent;
   border-radius: var(--ext-radius) var(--ext-radius) 0 0;
@@ -292,7 +293,7 @@ onBeforeUnmount(() => {
 }
 .ext-advisor__examples {
   display: grid;
-  gap: 2px;
+  gap: var(--ext-space-1);
 }
 .ext-advisor__examples button {
   padding: var(--ext-space-1) var(--ext-space-2);

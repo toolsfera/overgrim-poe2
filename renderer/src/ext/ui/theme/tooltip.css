@@ -31,7 +31,7 @@
 }
 
 .ext-tooltip__heading {
-  padding: 0.5rem 1rem 0;
+  padding: var(--ext-space-2) var(--ext-space-4) 0;
   color: var(--ext-ink, #efe5d6);
   font-family: var(--ext-font-display, FontinSmallCaps, Georgia, serif);
   font-size: 1rem;
@@ -41,12 +41,12 @@
 
 .ext-tooltip__description {
   display: grid;
-  gap: 0.45rem;
-  padding: 0.5rem 1rem 0.625rem;
+  gap: var(--ext-space-2);
+  padding: var(--ext-space-2) var(--ext-space-4) var(--ext-space-2);
   white-space: pre-line;
 }
 .ext-tooltip__heading + .ext-tooltip__description {
-  padding-top: 0.25rem;
+  padding-top: var(--ext-space-1);
 }
 /* Lista ou conta com muitas linhas se lê melhor alinhada à esquerda. */
 .ext-tooltip__description[data-long] {

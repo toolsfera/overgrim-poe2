@@ -187,7 +187,7 @@ const explain = computed(() => joint?.answer.value?.explain);
 .ext-decision__action {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: var(--ext-space-2);
   color: var(--tone);
   font: 1.75rem/1.15 var(--ext-font-display);
   letter-spacing: 0.03em;
@@ -200,7 +200,7 @@ const explain = computed(() => joint?.answer.value?.explain);
   flex: none;
   display: inline-flex;
   align-items: center;
-  margin-inline-start: 0.125rem;
+  margin-inline-start: var(--ext-space-1);
   color: var(--ext-muted);
   font-family: var(--ext-font-body);
   font-size: 0.875rem;

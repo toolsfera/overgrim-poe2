@@ -12,6 +12,23 @@ const files = import.meta.glob("./**/*.vue", {
   eager: true,
 }) as Record<string, string>;
 
+/** O estilo de cada tela e as folhas da pasta; só `tokens.css` define medidas. */
+const styles = {
+  ...Object.fromEntries(
+    Object.entries(files).map(([path, code]) => [
+      path,
+      [...code.matchAll(/<style[^>]*>([^]*?)<\/style>/g)]
+        .map(([, css]) => css)
+        .join("\n"),
+    ]),
+  ),
+  ...(import.meta.glob(["./**/*.css", "!./theme/tokens.css"], {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }) as Record<string, string>),
+};
+
 /** Tabelas próprias das janelas de preço e craft: o usuário prefere como são. */
 const OWN_TABLES = [
   "./craft-log/CraftLogPanel.vue",
@@ -296,5 +313,38 @@ describe("padrão visual", () => {
     const many = (code: string) =>
       [...code.matchAll(/variant="cta"/g)].length > 1;
     expect(offenders(many, TWO_STEPS)).toEqual([]);
+  });
+
+  it("respiro vem da escala de 1 a 5, nunca de medida solta", () => {
+    // Medida de desenho (arte, seta, emenda) ganha nome numa variável local e entra por ela.
+    const loose = Object.entries(styles).flatMap(([path, css]) =>
+      [
+        ...css
+          .replace(/\/\*[^]*?\*\//g, "")
+          .matchAll(
+            /(?<![\w-])(?:padding|margin|(?:row-|column-)?gap)(?:-[a-z-]+)?\s*:\s*([^;{}]+)/g,
+          ),
+      ]
+        .filter(([, value]) =>
+          /(?<!\w)\d*\.?\d+(?:px|r?em)\b/.test(
+            value.replace(/var\((--[\w-]+)/g, "$1"),
+          ),
+        )
+        .map(([rule]) => `${path}: ${rule}`),
+    );
+    expect(loose).toEqual([]);
+  });
+
+  it("classe de respiro do Tailwind fica entre 0 e 5", () => {
+    const loose = Object.entries(files).flatMap(([path, code]) =>
+      [
+        ...code.matchAll(
+          /(?<=[\s"'`:])-?(?:[pm][xytrbl]?|gap(?:-[xy])?|space-[xy])-(\d[\d.]*|\[[^\]]*\])(?=[\s"'`])/g,
+        ),
+      ]
+        .filter(([, size]) => !/^[0-5]$/.test(size))
+        .map(([name]) => `${path}: ${name}`),
+    );
+    expect(loose).toEqual([]);
   });
 });

@@ -78,7 +78,7 @@ const chapters = computed(() => {
 }
 .ext-tpages section > div {
   display: flex;
-  gap: 2px;
+  gap: var(--ext-space-1);
 }
 .ext-tpages button {
   display: grid;

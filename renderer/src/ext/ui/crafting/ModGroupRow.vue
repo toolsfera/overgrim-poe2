@@ -134,7 +134,8 @@ const best = computed(() => props.group.tiers.find((tier) => tier.fits)?.rank);
 }
 .ext-mods-row__steps {
   display: inline-flex;
-  gap: 2px;
+  --pip-gap: 2px;
+  gap: var(--pip-gap);
 }
 .ext-mods-row__steps i {
   width: 4px;

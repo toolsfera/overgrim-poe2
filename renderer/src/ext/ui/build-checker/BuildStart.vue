@@ -230,7 +230,7 @@ const ways = computed(
   display: grid;
   gap: var(--ext-space-2);
   margin: 0;
-  padding-inline-start: 1.25rem;
+  padding-inline-start: var(--ext-space-5);
   list-style: decimal;
 }
 .ext-bstart .ext-bstart__none {

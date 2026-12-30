@@ -111,7 +111,7 @@ const artUrl = computed(() =>
 }
 .ext-empty__art--relic {
   width: min(100%, 24rem);
-  margin-block-end: -0.75rem;
+  margin-block-end: calc(-1 * var(--ext-space-3));
   mask-image: radial-gradient(
     ellipse 60% 62% at 50% 50%,
     black 35%,
@@ -120,7 +120,7 @@ const artUrl = computed(() =>
 }
 .ext-empty--compact .ext-empty__art--relic {
   width: min(100%, 18rem);
-  margin-block-end: -0.5rem;
+  margin-block-end: calc(-1 * var(--ext-space-2));
 }
 .ext-empty__art--meme {
   width: 7.5rem;

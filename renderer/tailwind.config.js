@@ -1,8 +1,16 @@
+// [ext] p-*, m-* e gap-* de 1 a 5 seguem a escala dos tokens; `spacing` fica como está, por causa do w-* e do h-* do EE2.
+const extSpace = Object.fromEntries(
+  [1, 2, 3, 4, 5].map((step) => [step, `var(--ext-space-${step})`]),
+);
+
 module.exports = {
   content: ["./src/**/*.{ts,vue}"],
   theme: {
     extend: {
       fontFamily: {},
+      padding: extSpace,
+      margin: extSpace,
+      gap: extSpace,
     },
     colors: {
       transparent: "transparent",

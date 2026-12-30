@@ -33,7 +33,7 @@ const { t } = useExtI18n();
   display: grid;
   gap: var(--ext-space-1);
   margin: 0;
-  padding-inline-start: 1.25rem;
+  padding-inline-start: var(--ext-space-5);
   list-style: decimal;
 }
 </style>

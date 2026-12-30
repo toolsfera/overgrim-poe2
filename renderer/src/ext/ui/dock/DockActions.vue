@@ -61,7 +61,7 @@ const { t } = useExtI18n();
   place-items: center;
   width: 1.75rem;
   height: 1.75rem;
-  margin-bottom: 0.25rem;
+  margin-bottom: var(--ext-space-1);
   border-radius: var(--ext-radius);
   color: var(--ext-muted);
   font-size: 0.8rem;

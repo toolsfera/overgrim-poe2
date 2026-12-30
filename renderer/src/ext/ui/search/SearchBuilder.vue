@@ -285,7 +285,7 @@ export default defineComponent({
 .ext-sb__found button {
   display: block;
   width: 100%;
-  padding: 0.125rem var(--ext-space-2);
+  padding: var(--ext-space-1) var(--ext-space-2);
   text-align: left;
   color: var(--ext-ink);
 }

@@ -77,7 +77,7 @@
 .hl-body {
   display: grid;
   justify-items: start;
-  gap: 0.125rem;
+  gap: var(--ext-space-1);
   min-width: 0;
 }
 /* Nome que não cabe termina em "…"; o rótulo mostra o nome inteiro ao passar o mouse. */

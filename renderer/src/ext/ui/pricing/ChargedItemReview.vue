@@ -284,7 +284,7 @@ function clearReference() {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 0.25rem 0.9rem;
+  gap: var(--ext-space-1) var(--ext-space-3);
   color: var(--ext-gold);
 }
 .charged-review__reference,
@@ -320,7 +320,7 @@ function clearReference() {
 }
 .charged-review th:not(:first-child),
 .charged-review td {
-  padding-inline-start: 0.45rem;
+  padding-inline-start: var(--ext-space-2);
   text-align: right;
   font-variant-numeric: tabular-nums;
 }

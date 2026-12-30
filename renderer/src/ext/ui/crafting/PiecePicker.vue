@@ -273,7 +273,7 @@ const wraps = computed(
 }
 .ext-slots__row .ext-piece {
   gap: 0;
-  padding: 0 2px 2px;
+  padding: 0 var(--ext-space-1) var(--ext-space-1);
 }
 .ext-slots__row .ext-piece:not(:hover, [aria-pressed="true"]) {
   border-color: transparent;

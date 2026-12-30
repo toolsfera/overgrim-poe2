@@ -91,7 +91,7 @@
 }
 .ext-impact__nothing li {
   break-inside: avoid;
-  padding: 2px 0;
+  padding: var(--ext-space-1) 0;
 }
 
 /* --- Lista das habilidades --- */

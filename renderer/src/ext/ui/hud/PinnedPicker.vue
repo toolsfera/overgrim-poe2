@@ -118,7 +118,7 @@ async function set({ type, widget }: Row, enabled: boolean) {
 }
 .ext-pins__text {
   display: grid;
-  gap: 1px;
+  gap: 0;
   line-height: 1.3;
 }
 .ext-pins__text strong {

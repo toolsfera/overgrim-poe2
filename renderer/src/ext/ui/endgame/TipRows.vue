@@ -45,7 +45,7 @@ const { say } = useNames();
 .ext-tips__points {
   gap: var(--ext-space-1);
   margin-top: var(--ext-space-1);
-  padding-inline-start: 1.125rem;
+  padding-inline-start: var(--ext-space-5);
   list-style: disc;
 }
 .ext-tips__points ::marker {

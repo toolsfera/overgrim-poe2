@@ -180,7 +180,7 @@ const soundTitle = computed(() => {
 }
 .ext-lf-label__box {
   display: inline-block;
-  padding: 1px 6px;
+  padding: 0 var(--ext-space-2);
   background: rgba(0, 0, 0, 0.75);
   color: #c8c8c8;
   white-space: nowrap;
@@ -191,7 +191,7 @@ const soundTitle = computed(() => {
   box-sizing: border-box;
 }
 .ext-lf-label--ground .ext-lf-label__box {
-  padding-inline: 4px;
+  padding-inline: var(--ext-space-1);
   font-size: min(var(--label-size), var(--ground-label-max, 16px));
   max-width: 100%;
   box-shadow: 0 1px 4px #000;
@@ -206,7 +206,7 @@ const soundTitle = computed(() => {
   gap: var(--ext-space-2);
   flex: none;
   min-height: 24px;
-  padding: 2px var(--ext-space-2);
+  padding: var(--ext-space-1) var(--ext-space-2);
   border: 1px solid var(--ext-line);
   border-radius: 2px;
   background: rgb(0 0 0 / 45%);

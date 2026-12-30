@@ -228,7 +228,7 @@ const supportNote = (change: StepChange) =>
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: var(--ext-space-1);
   height: var(--ext-control);
   min-height: var(--ext-control);
   padding: 0 var(--ext-space-2);
@@ -271,7 +271,7 @@ const supportNote = (change: StepChange) =>
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: var(--ext-space-1);
   height: var(--ext-control);
   min-height: var(--ext-control);
   padding: 0 var(--ext-space-2);

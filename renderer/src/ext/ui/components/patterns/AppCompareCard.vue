@@ -106,10 +106,12 @@ const sides = computed(() => [
 }
 /* Empilhado, a emenda cai no eixo das artes: cada lado abre espaço para ela não cobrir texto. */
 .ext-duel__side[data-side="mine"] {
-  padding-block-end: 1.75rem;
+  --seam-room: 1.75rem;
+  padding-block-end: var(--seam-room);
 }
 .ext-duel__side[data-side="goal"] {
-  padding-block-start: 1.75rem;
+  --seam-room: 1.75rem;
+  padding-block-start: var(--seam-room);
   background: linear-gradient(
     180deg,
     color-mix(in srgb, var(--ext-bronze) 20%, transparent),
@@ -154,10 +156,13 @@ const sides = computed(() => [
   z-index: 1;
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  margin: -1.25rem 0 -1.25rem
-    calc(var(--ext-space-4) + var(--ext-duel-art, 5rem) / 2 - 1.25rem);
+  --seam: 2.5rem;
+  --seam-half: calc(var(--seam) / 2);
+  --art-half: calc(var(--ext-duel-art, 5rem) / 2);
+  width: var(--seam);
+  height: var(--seam);
+  margin: calc(-1 * var(--seam-half)) 0 calc(-1 * var(--seam-half))
+    calc(var(--ext-space-4) + var(--art-half) - var(--seam-half));
   border: 1px solid var(--ext-edge);
   border-radius: 50%;
   background: var(--ext-bg);
@@ -185,7 +190,9 @@ const sides = computed(() => [
     grid-row: 1;
   }
   .ext-duel__side[data-side="mine"] {
-    padding: var(--ext-space-4) 2.75rem var(--ext-space-4) var(--ext-space-4);
+    --seam-room: 2.75rem;
+    padding: var(--ext-space-4) var(--seam-room) var(--ext-space-4)
+      var(--ext-space-4);
     background: linear-gradient(
       90deg,
       transparent 40%,
@@ -198,7 +205,9 @@ const sides = computed(() => [
     flex-direction: row-reverse;
   }
   .ext-duel__side[data-side="goal"] {
-    padding: var(--ext-space-4) var(--ext-space-4) var(--ext-space-4) 2.75rem;
+    --seam-room: 2.75rem;
+    padding: var(--ext-space-4) var(--ext-space-4) var(--ext-space-4)
+      var(--seam-room);
     background: linear-gradient(
       90deg,
       color-mix(in srgb, var(--ext-bronze) 22%, transparent),

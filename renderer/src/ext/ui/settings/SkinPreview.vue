@@ -138,7 +138,7 @@ function memeKey(slug: SkinMemeSlug): string {
   color: var(--ext-gold);
 }
 .ext-skins__preview-tag {
-  margin: 0.1rem 0 var(--ext-space-1);
+  margin: 0 0 var(--ext-space-1);
   font-size: 0.8125rem;
   color: var(--ext-ink);
   text-shadow: 0 1px 2px var(--ext-halo);
@@ -174,7 +174,7 @@ function memeKey(slug: SkinMemeSlug): string {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.2rem;
+  gap: var(--ext-space-1);
   padding: var(--ext-space-1);
   border-radius: var(--ext-radius);
   background: color-mix(in srgb, var(--ext-bg) 70%, transparent);

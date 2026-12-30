@@ -324,7 +324,7 @@ function onMinimap(field: "size" | "color" | "shape", event: Event) {
 }
 .lf-visual__preset {
   min-width: 2.25rem;
-  padding: 2px var(--ext-space-2);
+  padding: 0 var(--ext-space-2);
   font: inherit;
   font-weight: 600;
   line-height: 1.4;

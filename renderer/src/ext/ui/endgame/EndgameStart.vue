@@ -207,7 +207,7 @@ const span = (range: string) =>
 }
 .ext-start__points {
   width: 100%;
-  padding-inline-start: 1.25rem;
+  padding-inline-start: var(--ext-space-5);
   list-style: decimal;
 }
 .ext-start__points ::marker {

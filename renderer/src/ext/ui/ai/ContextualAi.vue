@@ -283,7 +283,7 @@ async function ask(question: string) {
 }
 .ext-context-ai__history ul {
   display: grid;
-  gap: 2px;
+  gap: var(--ext-space-1);
   margin: 0;
   padding: 0;
   list-style: none;

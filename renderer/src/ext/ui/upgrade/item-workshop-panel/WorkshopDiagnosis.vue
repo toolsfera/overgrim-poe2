@@ -152,7 +152,8 @@ const sides = computed(() =>
 }
 .ext-workshop__pips {
   display: inline-flex;
-  gap: 3px;
+  --pip-gap: 3px;
+  gap: var(--pip-gap);
 }
 .ext-workshop__pips i {
   width: 0.6rem;

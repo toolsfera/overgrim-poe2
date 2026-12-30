@@ -76,7 +76,7 @@ const full = computed(() => `${value.value} ${name.value}`);
 .ext-price {
   display: inline-flex;
   align-items: center;
-  gap: 0.3em;
+  gap: var(--ext-space-1);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }

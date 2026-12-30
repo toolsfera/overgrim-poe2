@@ -146,7 +146,7 @@ function undock() {
 }
 .ext-side-panel__tag {
   flex-shrink: 0;
-  padding: 0 0.35rem;
+  padding: 0 var(--ext-space-1);
   border: 1px solid var(--ext-line);
   border-radius: var(--ext-radius);
   color: var(--ext-muted);

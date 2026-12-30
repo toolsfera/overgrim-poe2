@@ -43,7 +43,7 @@ defineProps<{ chip: SightChip; label?: string; editable: boolean }>();
   display: inline-flex;
   min-width: var(--ext-sight-icon, 1.75rem);
   align-items: center;
-  gap: 0.375rem;
+  gap: var(--ext-space-2);
   color: var(--ext-ink);
   font-size: var(--ext-text-sm);
 }

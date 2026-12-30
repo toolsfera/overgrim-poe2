@@ -175,7 +175,7 @@ export default defineComponent({
 /* O campo do EE2 ganha a cara dos campos do addon. */
 .ext-sgs__key {
   width: 9rem;
-  padding: 0.25rem var(--ext-space-1);
+  padding: var(--ext-space-1) var(--ext-space-1);
   background: var(--ext-bg);
   border: 1px solid var(--ext-field-line);
   border-radius: var(--ext-radius);

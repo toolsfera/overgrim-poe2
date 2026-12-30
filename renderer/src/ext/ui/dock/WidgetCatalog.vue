@@ -171,7 +171,7 @@ onMounted(() => {
 }
 .ext-catalog__name {
   margin: 0 0 var(--ext-space-1);
-  padding-bottom: 2px;
+  padding-bottom: var(--ext-space-1);
   border-bottom: 1px solid var(--ext-edge);
   color: var(--ext-gold);
   font-family: var(--ext-font-display);
@@ -193,7 +193,7 @@ onMounted(() => {
 .ext-catalog__text {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 0;
   min-width: 0;
   line-height: 1.2;
 }

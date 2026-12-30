@@ -261,7 +261,7 @@ watch(
   pointer-events: none;
 }
 .ext-hud__badge {
-  padding: 0 0.45rem;
+  padding: 0 var(--ext-space-2);
   border: 1px solid var(--ext-edge-on);
   border-radius: var(--ext-radius);
   color: var(--ext-gold);

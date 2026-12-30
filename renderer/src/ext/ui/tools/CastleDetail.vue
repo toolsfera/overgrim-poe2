@@ -70,7 +70,7 @@ const { t } = useExtI18n();
   display: inline-flex;
   align-items: center;
   gap: var(--ext-space-1);
-  padding: 0.125rem var(--ext-space-2);
+  padding: var(--ext-space-1) var(--ext-space-2);
   border: 1px solid var(--ext-line);
   border-radius: var(--ext-radius);
 }

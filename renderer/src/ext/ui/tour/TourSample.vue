@@ -73,8 +73,7 @@ const SIGHTS = [
 }
 .ext-tsample--gems {
   top: 9%;
-  left: 50%;
-  margin-left: -14rem;
+  left: calc(50% - 14rem);
   width: 28rem;
 }
 /* Acima da paginação do tour, perto de onde ela fica no jogo. */

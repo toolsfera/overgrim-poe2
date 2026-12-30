@@ -57,7 +57,7 @@ const { t } = useExtI18n();
 }
 /* Cada lugar é um botão: um clique marca como feito. */
 .ext-places :deep(.ext-sight) {
-  padding: 2px var(--ext-space-2) 2px 2px;
+  padding: 0 var(--ext-space-2) 0 var(--ext-space-1);
   border: 1px solid var(--ext-line);
   border-radius: var(--ext-radius);
   background: var(--ext-well);
@@ -94,7 +94,8 @@ const { t } = useExtI18n();
   flex-basis: 100%;
   gap: var(--ext-space-1);
   margin: 0;
-  padding: 0 0 0 2.125rem;
+  --sight-art: 2.125rem;
+  padding: 0 0 0 var(--sight-art);
   list-style: none;
 }
 </style>

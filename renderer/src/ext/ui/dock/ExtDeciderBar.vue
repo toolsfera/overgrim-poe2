@@ -349,7 +349,7 @@ useDeciderHeight(root, {
   gap: var(--ext-space-1);
 }
 .ext-decider__move-hint kbd {
-  padding: 0 0.35rem;
+  padding: 0 var(--ext-space-1);
   border: 1px solid var(--ext-field-line);
   border-radius: var(--ext-radius);
   background: var(--ext-well);

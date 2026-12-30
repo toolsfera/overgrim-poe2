@@ -25,7 +25,7 @@ function swatchesOf(skin: SkinDefinition): string[] {
 .ext-skins__swatches {
   position: relative;
   display: flex;
-  gap: 0.25rem;
+  gap: var(--ext-space-1);
   margin-top: auto;
 }
 .ext-skins__swatch {

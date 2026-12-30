@@ -56,7 +56,7 @@ const label = computed(() => {
   align-items: center;
   gap: var(--ext-space-1);
   min-height: var(--ext-control-sm);
-  padding: 0 0.375rem 0 0.125rem;
+  padding: 0 var(--ext-space-2) 0 var(--ext-space-1);
   border: 1px solid transparent;
   border-radius: var(--ext-radius);
   background: transparent;

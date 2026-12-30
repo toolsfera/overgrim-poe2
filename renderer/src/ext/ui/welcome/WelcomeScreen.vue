@@ -233,7 +233,7 @@ function finish(toHotkeys: boolean) {
   gap: var(--ext-space-5);
   box-sizing: border-box;
   min-height: 11rem;
-  padding: var(--ext-space-5) 2.5rem;
+  padding: var(--ext-space-5) var(--ext-space-5);
   background:
     linear-gradient(90deg, var(--ext-panel) 35%, transparent 75%),
     var(--art) right center / auto 130% no-repeat,
@@ -275,7 +275,7 @@ function finish(toHotkeys: boolean) {
   gap: var(--ext-space-4);
   box-sizing: border-box;
   min-height: 0;
-  padding: var(--ext-space-5) 2.5rem;
+  padding: var(--ext-space-5) var(--ext-space-5);
   overflow-y: auto;
 }
 .ext-welcome__row {
@@ -365,7 +365,7 @@ function finish(toHotkeys: boolean) {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--ext-space-3);
-  padding: var(--ext-space-4) 2.5rem;
+  padding: var(--ext-space-4) var(--ext-space-5);
   background: var(--ext-well);
 }
 .ext-welcome__steps {

@@ -72,16 +72,16 @@ onBeforeUnmount(() => popup?.destroy());
 .ext-impact-sources__items {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.3rem 0.9rem;
+  gap: var(--ext-space-1) var(--ext-space-3);
   margin: 0;
-  padding: 0.5rem 1rem 0.625rem;
+  padding: var(--ext-space-2) var(--ext-space-4) var(--ext-space-2);
   text-align: left;
   list-style: none;
 }
 .ext-impact-sources__items li {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: var(--ext-space-2);
   min-width: 0;
 }
 .ext-impact-sources__items :is(img, i) {

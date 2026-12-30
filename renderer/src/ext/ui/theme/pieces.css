@@ -50,7 +50,8 @@
 }
 @scope ([data-ext-button="lamina"]) to (:scope .ext-sample) {
   :scope .ext-button--cta:not(:disabled) {
-    padding-inline: 1.625rem;
+    --blade-tip: 1.625rem;
+    padding-inline: var(--blade-tip);
     border-color: transparent;
     clip-path: polygon(
       0.75rem 0,
@@ -239,7 +240,7 @@
     :scope .ext-gear .ext-gear__pick {
       display: flex;
       gap: var(--ext-space-2);
-      padding: 2px var(--ext-space-2);
+      padding: 0 var(--ext-space-2);
       text-align: start;
     }
     :scope .ext-gear__pick .ext-slot {
@@ -273,7 +274,7 @@
       justify-items: start;
       column-gap: var(--ext-space-2);
       height: 100%;
-      padding: 2px var(--ext-space-2);
+      padding: 0 var(--ext-space-2);
       text-align: start;
     }
     :scope .ext-gear__pick .ext-slot {
@@ -318,7 +319,8 @@
     align-content: center;
     justify-content: flex-start;
     gap: 0 var(--ext-space-4);
-    padding-inline-end: 13rem;
+    --banner-art: 13rem;
+    padding-inline-end: var(--banner-art);
   }
 }
 @scope ([data-ext-banner="baixo"]) to (:scope .ext-sample) {

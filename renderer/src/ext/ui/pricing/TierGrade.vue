@@ -43,7 +43,7 @@ const tooltipBody = computed(() =>
 .ext-grade {
   display: inline-flex;
   align-items: baseline;
-  gap: 0.375rem;
+  gap: var(--ext-space-2);
   line-height: 1.1;
   white-space: nowrap;
 }

@@ -162,7 +162,7 @@ function openBaseMods() {
   display: grid;
   grid-template-columns: 6.5rem 1fr;
   column-gap: var(--ext-space-2);
-  row-gap: 2px;
+  row-gap: var(--ext-space-1);
   padding: 0;
 }
 .ext-tiers__grade {
@@ -173,11 +173,11 @@ function openBaseMods() {
 .ext-tiers__rank {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: var(--ext-space-1);
   grid-row: span 2;
   align-self: start;
   justify-self: start;
-  padding: 0 0.375rem;
+  padding: 0 var(--ext-space-2);
   border: 1px solid var(--ext-line);
   border-radius: 3px;
   color: var(--ext-ink);
@@ -211,7 +211,7 @@ function openBaseMods() {
 .ext-tiers__status {
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
+  gap: var(--ext-space-2);
   color: var(--ext-muted);
   cursor: help;
 }

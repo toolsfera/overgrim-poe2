@@ -212,7 +212,7 @@ const { progressOf, setDone, setCost, nextIndex, spent } = useWorkshopProgress(
 }
 .ext-workshop__list {
   display: grid;
-  gap: 2px;
+  gap: var(--ext-space-1);
   margin: 0;
   padding-left: var(--ext-space-3);
   color: var(--ext-muted);

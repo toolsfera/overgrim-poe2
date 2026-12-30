@@ -123,7 +123,7 @@ const { reasonText } = useWorkshopSteps();
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 2px var(--ext-space-1);
+  gap: var(--ext-space-1) var(--ext-space-1);
 }
 .ext-next-upgrade__mods li[data-dim="true"] {
   opacity: var(--ext-dim);

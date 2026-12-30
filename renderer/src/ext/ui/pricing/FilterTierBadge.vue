@@ -67,7 +67,7 @@ const tooltipBody = computed(() => tierTooltipBody(props.rows, locale.value));
   display: inline-flex;
   flex: none;
   align-items: baseline;
-  gap: 0.75rem;
+  gap: var(--ext-space-3);
   font-size: 0.875rem;
   line-height: 1;
   white-space: nowrap;
@@ -76,7 +76,7 @@ const tooltipBody = computed(() => tierTooltipBody(props.rows, locale.value));
 .ext-ftier__grade {
   display: inline-flex;
   align-items: baseline;
-  gap: 0.375rem;
+  gap: var(--ext-space-2);
   width: 5.5rem;
 }
 .ext-ftier__roll {
@@ -92,7 +92,7 @@ const tooltipBody = computed(() => tierTooltipBody(props.rows, locale.value));
 .ext-ftier[data-stacked="true"] {
   flex-direction: column-reverse;
   align-items: flex-end;
-  gap: 0.25rem;
+  gap: var(--ext-space-1);
 }
 .ext-ftier[data-stacked="true"] .ext-ftier__grade {
   justify-content: flex-end;

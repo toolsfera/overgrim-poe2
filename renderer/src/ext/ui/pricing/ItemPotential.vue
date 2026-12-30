@@ -97,7 +97,7 @@ const summary = computed(() => {
 }
 .ext-potential ul {
   margin: 0;
-  padding-inline-start: 1.25rem;
+  padding-inline-start: var(--ext-space-5);
   list-style: disc;
 }
 .ext-potential .ext-potential__odds {

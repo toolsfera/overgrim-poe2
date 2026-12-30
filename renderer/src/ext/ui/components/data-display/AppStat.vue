@@ -61,7 +61,7 @@ withDefaults(
   grid-template-columns: auto 1fr;
   align-content: start;
   align-items: center;
-  gap: 2px var(--ext-space-2);
+  gap: var(--ext-space-1) var(--ext-space-2);
   padding: var(--ext-pad-row);
   border: 1px solid var(--ext-line);
   border-radius: var(--ext-radius);

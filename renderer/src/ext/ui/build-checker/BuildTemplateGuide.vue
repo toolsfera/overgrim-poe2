@@ -133,7 +133,7 @@ const slots = computed(() =>
 }
 .ext-tguide ol {
   margin: var(--ext-space-1) 0 0;
-  padding-inline-start: 1.25rem;
+  padding-inline-start: var(--ext-space-5);
   list-style: decimal;
   font-size: 0.875rem;
   line-height: 1.5;

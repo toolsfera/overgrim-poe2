@@ -31,7 +31,7 @@ const canRaise = computed(() => step(1));
 .ext-glevel {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
+  gap: var(--ext-space-1);
 }
 .ext-glevel strong {
   color: var(--ext-ink);
