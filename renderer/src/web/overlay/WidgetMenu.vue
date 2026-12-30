@@ -705,9 +705,9 @@ export default defineComponent({
 <style>
 /* [ext] No modo V3, o menu ocupa 100% da largura no topo, alinhado com dock e coluna lateral. */
 #overlay-window [data-wm-type="menu"]:has(.ext-menu--v3) {
-  top: var(--ext-edge, 0px) !important;
-  left: var(--ext-edge, 0px) !important;
-  right: var(--ext-edge, 0px) !important;
+  top: var(--ext-screen-edge, 0px) !important;
+  left: var(--ext-screen-edge, 0px) !important;
+  right: var(--ext-screen-edge, 0px) !important;
   transform: none !important;
   max-width: none !important;
   width: auto !important;

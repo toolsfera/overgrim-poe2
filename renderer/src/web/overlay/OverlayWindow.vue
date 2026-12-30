@@ -4,7 +4,7 @@
     class="relative isolate h-full w-full overflow-hidden"
     :style="{
       '--game-panel': poePanelWidth.toFixed(4) + 'px',
-      '--ext-edge': `${edgePadding()}px`,
+      '--ext-screen-edge': `${edgePadding()}px`,
     }"
   >
     <!-- <div style="border: 4px solid red; top: 0; left: 0; height: 100%; width: 100%; position: absolute;"></div> -->
