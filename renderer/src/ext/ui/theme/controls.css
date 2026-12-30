@@ -409,9 +409,11 @@ textarea.ext-input {
 
 /* --- Abas, chips e selos ----------------------------------------------- */
 .ext-tabs {
+  /* As opções são uma fileira só: o vão é a emenda entre elas. */
+  --tab-seam: 2px;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--ext-space-1);
+  gap: var(--tab-seam);
 }
 .ext-tabs__tab {
   display: inline-flex;
