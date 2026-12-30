@@ -1,0 +1,18 @@
+/* Usado pelas duas tabelas, e o texto apagado também pelo rodapé da janela. */
+.ext-ess__muted {
+  margin: var(--ext-space-1) 0;
+  color: var(--ext-muted);
+  font-size: 0.8125rem;
+  font-weight: normal;
+  font-family: var(--ext-font-body);
+}
+.ext-ess__table {
+  table-layout: fixed;
+  font-size: 0.8125rem;
+}
+.ext-ess__col-grade {
+  width: 5rem;
+}
+.ext-ess__grade {
+  color: var(--ext-muted);
+}

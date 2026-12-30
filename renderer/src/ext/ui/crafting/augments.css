@@ -1,0 +1,8 @@
+/* Texto apagado: na tabela e no rodapé da janela. */
+.ext-aug__muted {
+  margin: var(--ext-space-1) 0;
+  color: var(--ext-muted);
+  font-size: 0.8125rem;
+  font-weight: normal;
+  font-family: var(--ext-font-body);
+}
