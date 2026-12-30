@@ -96,7 +96,7 @@ Para criar uma peça ou uma opção:
 
 1. uma linha em `PIECES`;
 2. o desenho em `renderer/src/ext/ui/theme/pieces.css`, pelo atributo `data-ext-<peça>`;
-3. o nome em `settings.pieces` (`pt.ts` e `en.ts`).
+3. o nome em `settings.pieces` (`i18n/pt/settings.ts` e `i18n/en/settings.ts`).
 
 As cores saem dos tokens da skin (`--ext-gold`, `--ext-glow`...). Nenhuma opção fixa um tom.
 
@@ -201,7 +201,7 @@ O `cta` tem a altura do nível 2, com 1rem dos lados e letra de 1rem. A letra da
   traz "Desfazer" por 5 segundos. Numa lista que se mexe, a linha espera no lugar (`gem-swaps-store.ts`).
 - **Ficha de um assunto** (chefe, mecânica): `AppMasterDetail`, com `StepList` de um lado e `ItemPrices` do outro.
 - **Estado vazio ou sem resultados:** `<AppEmptyState scene="..." :headline="..." :title="..." :description="...">`
-  com CTAs no slot padrão (`components/AppEmptyState.vue`). Usa pintura de relíquia sombria em
+  com CTAs no slot padrão (`components/feedback/AppEmptyState.vue`). Usa pintura de relíquia sombria em
   `public/images/ext/empty/vazio-*.webp` com máscara radial (sem caixa tracejada); novos domínios devem gerar uma
   relíquia própria no mesmo estilo de óleo sombrio sobre pedra molhada. Os memes (`scene="meme"`) entram só de vez em
   quando, nunca como padrão de toda lista vazia.
@@ -229,6 +229,19 @@ O overlay cobre do 4K ao notebook. A escala vertical já sai de `renderer/src/ex
 | Notebooks | 1920×1080 (@125% / @150%) e HD | 100%–150%           | 1536×864, 1366×768, 1280×720         | `scaleFor(height)` reduz até `0.85` abaixo de `850px` de altura. Topo e rodapé sempre em 1 linha compacta (etapa da build vira chip único, sem 2ª faixa fixa). Em largura `<= 1400px`, coluna direita estreita (~`340–360px`) ou alternável sobre o painel quando uma tabela larga (Bases, Augments, Mercado) estiver aberta; grupos do rodapé em pílulas compactas (ícone + título, sem subtítulo). |
 
 Toda tela nova ou rearranjo de overlay deve ser revisado ao menos em `1920×1080`, `1680×1080` e um viewport de notebook (`1366×768` ou `1536×864`).
+
+## Respiro
+
+`padding`, `margin` e `gap` usam só a escala, em `var(--ext-space-N)` ou nas classes `p-N`, `m-N` e `gap-N` do Tailwind:
+
+| Passo | 1   | 2   | 3   | 4   | 5   |
+| ----- | --- | --- | --- | --- | --- |
+| px    | 4   | 8   | 12  | 16  | 20  |
+
+- **5 é o teto.** Precisa de mais? A tela pede outra divisão, não mais vazio.
+- **Medida de desenho não é respiro.** Largura da arte, emenda, seta e tracinho ganham nome numa variável local
+  (`--pip-gap: 2px`) e entram por ela.
+- A peça "Espaço" muda os passos de uma vez, e por isso medida solta fica para trás.
 
 ## Regras
 

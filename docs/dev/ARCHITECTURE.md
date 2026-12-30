@@ -40,7 +40,7 @@ e os testes do upstream já enxergam o código, sem precisar mudar nenhuma confi
 ```
 overgrim-poe2/
 ├── main/src/ext/                     # Código novo do processo principal (arquivos, processos)
-│   ├── http/                         #   rotas /ext-api/ no servidor do EE2 + guarda de origem
+│   ├── http/                         #   roteador de /ext-api/ no servidor do EE2 + guarda de origem
 │   ├── ai-command/                   #   executa o comando de IA configurado (stdin/stdout, timeout, sem shell)
 │   └── build-files/                  #   lista e observa as pastas de builds (PoB e do jogo)
 │
@@ -54,6 +54,7 @@ overgrim-poe2/
 │   │   ├── ai/                       #   pedido e leitura da tradução de notas
 │   │   └── settings/                 #   reexporta ipc/ext/addon-settings.ts
 │   ├── adapters/                     # Ligação com o EE2 e com serviços externos
+│   │   ├── ee2/                      #   fachada: tudo o que a interface usa das telas do EE2
 │   │   ├── ee2-item/                 #   ParsedItem do EE2 → entradas do core (ex.: WaystoneInput)
 │   │   ├── ee2-config/               #   onde as configurações do addon ficam na config do EE2
 │   │   ├── ee2-data/                 #   consultas aos dados do EE2 (ex.: mods de waystone)
@@ -63,7 +64,11 @@ overgrim-poe2/
 │   │   └── host/                     #   chamadas às rotas /ext-api/ do main (IA, arquivos)
 │   ├── ui/                           # Componentes Vue das features novas
 │   │   ├── theme/                    #   design tokens, molduras SVG, fontes livres (+ LICENSES.md)
-│   │   ├── components/               #   componentes temáticos reutilizáveis
+│   │   ├── components/               #   peças `App*`: ui, feedback, data-display e patterns
+│   │   ├── layouts/                  #   AppOverlayShell (o overlay), AppView (a janela) e a moldura
+│   │   ├── composables/              #   o que várias telas usam: ordenação, espera, busca salva
+│   │   ├── stores/                   #   defineExtStore e o que zera ao trocar de personagem, liga ou build
+│   │   ├── i18n/{pt,en}/             #   textos, um arquivo por assunto
 │   │   ├── settings/                 #   seções novas da janela de configurações
 │   │   ├── build-checker/
 │   │   └── waystone/
@@ -95,7 +100,7 @@ Lista completa do que tocamos fora de `ext/`. Cada um é marcado com `// [ext]` 
 | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `renderer/src/web/map-check/MapCheck.vue`                                                                                                                                                           | Renderiza `ext/ui/waystone/WaystoneVerdict.vue` dentro do map-check e passa o aviso de cada linha (`use-waystone-evaluation.ts`)                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `renderer/src/web/map-check/MapStatButton.vue`                                                                                                                                                      | Prop `extMark`: etiqueta de perigo do addon (`WaystoneMark.vue`) na linha do mod                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| `renderer/src/web/settings/SettingsWindow.vue`                                                                                                                                                      | Página "Addon" (`ext/ui/settings/SettingsAddon.vue`) no menu geral e no do item-check; título com o nome do addon; com o servidor de desenvolvimento, a página "Desenvolvedor" (`ext/ui/settings/dev-page.ts`)                                                                                                                                                                                                                                                                                                                              |
+| `renderer/src/web/settings/SettingsWindow.vue`                                                                                                                                                      | Página "Addon" (`ext/ui/settings/settings-pages.ts`) no menu geral e no do item-check; título com o nome do addon; com o servidor de desenvolvimento, a página "Desenvolvedor" (`ext/ui/settings/dev-page.ts`)                                                                                                                                                                                                                                                                                                                              |
 | `renderer/src/web/i18n.ts`                                                                                                                                                                          | `installExtMessages` no `loadLang`: textos do addon (`ext.*`) existem antes de qualquer componente montar                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | `renderer/src/web/price-check/CheckedItem.vue`                                                                                                                                                      | Renderiza `ext/ui/pricing/RareEstimate.vue`, `ext/ui/pricing/ModTiers.vue`, `ext/ui/pricing/UniqueRank.vue` e `ext/ui/pricing/GemGuide.vue` abaixo da tendência de preço; `v-if` da tendência pela opção do poe.ninja                                                                                                                                                                                                                                                                                                                       |
 | `renderer/src/web/price-check/trade/TradeItem.vue`                                                                                                                                                  | Nome da moeda do anúncio no idioma da interface (`currencyName` de `ext/ui/i18n.ts`); vendedor com reticências quando não cabe; botão de viajar ao refúgio na última coluna (opção `travelToHideout`)                                                                                                                                                                                                                                                                                                                                       |
@@ -193,7 +198,29 @@ ui  ──►  adapters  ──►  core
 - `adapters` é a única camada que conhece os tipos do EE2 (`ParsedItem`, config) e o IPC.
 - `ui` não chama a rede nem o disco diretamente.
 - Componentes Vue não contêm regra de negócio.
-- A meta é verificar essas regras no lint (`no-restricted-imports` restrito a `src/ext/**`).
+- `ui` fala com o EE2 só por `adapters/ee2/`: nada de `@/web/` numa tela.
+- O ESLint barra quem foge disso (`renderer/eslint.config.mjs`), e `src/ext/architecture.test.ts` confere o resto.
+
+### Estado compartilhado
+
+Estado que mais de um componente usa mora num `*-store.ts` ao lado da tela, com `defineExtStore(id, { scope, state })`.
+
+- `scope` diz quando ele zera sozinho: `character`, `league` ou `build` na troca de cada um. `session` e `app` só zeram
+  quando alguém pede (`resetExtStores`).
+- O reset volta ao estado inicial na memória. **Nunca** apaga o que está salvo no perfil; liste esses arquivos em `stored`.
+- `state` roda de novo a cada reset, então não pode ter efeito. Relógio e variável de módulo vão em `onReset`.
+- Nos testes, `resetExtStores("all")` no `beforeEach`. Com o app em dev, a aba Desenvolvedor lista todas.
+
+### Espera, falha e erro
+
+- Dado que vem de fora usa `useAsyncState` e se desenha com `AppAsyncState`: espera, falha com "Tentar de novo" e vazio.
+- Erro ao desenhar fica dentro da janela dele: o `AppErrorBoundary`, em `Widget.vue`, mostra o aviso e o resto do overlay segue.
+
+### Rotas do processo principal
+
+Cada assunto tem o seu `routes.ts` em `main/src/ext/<assunto>/`, uma lista de `{ method, path, handle }`. O que `handle`
+devolve vira JSON; `undefined` vira 204; para recusar, lance `HttpError(status, código)`. A guarda de origem e o limite do
+corpo ficam em `http/router.ts`, iguais para todas.
 
 ## 4. Fluxos principais
 
@@ -540,7 +567,7 @@ painéis de `ui/floating/` (Preço rápido, Contador de craft e Buscas do baú),
 
 ### Moldura, aviso e fontes
 
-- `ui/components/AppWindowFrame.vue` envolve o painel de cada widget do addon com enfeites em SVG
+- `ui/layouts/AppWindowFrame.vue` envolve o painel de cada widget do addon com enfeites em SVG
   desenhados para o projeto (sem arte do jogo). O painel guarda a própria borda e rolagem; a
   moldura ocupa 14px em cima e embaixo e 10px dos lados, e os enfeites não pegam o mouse.
 - `ui/about/AboutAddon.vue` (seção "Sobre e fontes" da página do addon) mostra o aviso de que o
@@ -557,10 +584,15 @@ painéis de `ui/floating/` (Preço rápido, Contador de craft e Buscas do baú),
 - **Erros esperados** (arquivo inválido, API fora do ar) são `Result` do `neverthrow`, que o EE2 já usa.
   Exceções ficam para bugs.
 - **Nomes:** arquivos em `kebab-case`, tipos em `PascalCase`, funções em `camelCase` com verbo
-  (`parseBuildPlan`, `evaluateWaystone`). Termos do jogo em inglês, iguais aos dos dados.
+  (`parseBuildPlan`, `evaluateWaystone`). Termos do jogo em inglês, iguais aos dos dados. Componente e layout
+  compartilhado começa com `App`. Nome diz o que guarda: nada de `a`, `x` ou `v`.
+- **Tela com até 450 linhas.** Passou disso, divida por assunto: contas num `use-*.ts`, uma seção num componente. O estilo vai
+  junto do elemento; `:is()` num `<style scoped>` do pai ainda alcança o filho.
 - **Textos de UI** sempre via i18n (EN e PT-BR), nunca hardcoded.
-- **Formatação e lint:** Prettier e ESLint do upstream, sem regras a menos.
-- **Comentários e testes em português**; identificadores em inglês. Comentários explicam o porquê.
+- **Formatação e lint:** Prettier e ESLint do upstream, sem regras a menos. As de leitura do addon estão em
+  `renderer/eslint.reading.mjs`: chaves sempre, respiro entre blocos, saída cedo no lugar de `else` e até 4 níveis.
+- **Comentários e testes em português**; identificadores em inglês. Comentário explica o porquê, curto: `/** */` em cima de
+  declaração, `//` na linha de uma armadilha dentro da função.
 - **Dependências novas** só com justificativa: cada uma muda o `package-lock.json` do upstream e gera
   conflito em toda sincronização.
 
@@ -576,7 +608,8 @@ painéis de `ui/floating/` (Preço rápido, Contador de craft e Buscas do baú),
 
 - Testes ficam ao lado do código (`*.test.ts`); fixtures compartilhados em `fixtures/`.
 - Todo bug de parsing ganha um fixture novo antes da correção.
-- CI (`.github/workflows/addon-ci.yml`): testes, typecheck e build em todo push na `main`.
+- CI (`.github/workflows/addon-ci.yml`): testes, tipos, lint, formato e build em todo push na `main`. Lint e formato cobrem
+  `renderer/src/ext`, `main/src/ext`, `ipc/ext` e `tests/main-ext`.
 
 ## 7. Configurações e tema
 
@@ -669,7 +702,7 @@ Duas peças globais, ligadas em `web/App.vue`, valem para todas as telas, as do 
   Esc, sair do campo ou clicar solta na hora. Não crie outro debounce por tela. Enquanto espera, o campo fica
   com `composing`, que o `v-model` do Vue respeita; um campo com `:value` próprio precisa fazer como o
   `AppInput`, senão um redesenho apaga o que foi digitado.
-- `ui/components/AppScrollTop.vue` acha a área rolada e mostra a setinha no canto dela.
+- `ui/components/ui/AppScrollTop.vue` acha a área rolada e mostra a setinha no canto dela.
 
 ## Aviso de etapa e respec do guia
 
@@ -739,7 +772,7 @@ guarda parte de cada grupo, que abre com o mouse em cima. Dentro da aba a janela
 overlay fechado (faixa de experiência) não usa o respiro.
 
 `AppWindowFrame` desenha os cantos em toda janela e os ornamentos do meio só no lado que encosta na borda do
-monitor (`core/layout/frame-edges.ts`, medido em `ui/components/use-frame-edges.ts`).
+monitor (`core/layout/frame-edges.ts`, medido em `ui/layouts/use-frame-edges.ts`).
 
 ## Qual janela usar
 

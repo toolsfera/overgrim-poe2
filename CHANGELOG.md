@@ -43,6 +43,15 @@ All notable changes to Overgrim. The base app changes are in the [Exiled Exchang
 - Loot filter, new "Map icons": one shape per subject on the in-game map (omens are a moon, essences a pentagon, runes an upside-down house), and you can change any of them. Colour and size still tell the value. Off by default.
 - Build Checker: a file that never answers becomes a message instead of an endless loader.
 - The loader now always sits in the middle of the space it fills.
+- UI improvements: every window shares the same shell and one spacing scale, so tables fit a little more on screen.
+- Backend improvements: the app's internals were reorganized and are checked on every change.
+- If a window breaks, only that window shows a message with a "Try again" button; the rest of the overlay keeps working.
+- Runes, Essences and Omens: when the data fails to load, a "Try again" button replaces restarting the app.
+- Fixed the pinned side column, which forgot your choice when the app restarted.
+- Fixed "Changed your gear?" in the Build Checker: the undo button stays on the same line as the piece.
+- Fixed thin outlines and the empty affix slot in the Item Workshop, which did not show inside the overlay.
+- Fixed Item Workshop: a side with no useful mod now stands out as the warning it was meant to be.
+- Fixed Search everything, which could fail to open when the recent searches file was damaged.
 - Loot filter: in My highlights, click an item to change its look, with the remove button always in view, and opening the level comparison no longer pushes the page down.
 - Tables: the row under the mouse and the chosen row now stand out in every skin. Cart, check and close icons also react to a click on the space around them.
 - Essences: the sheet shows what each version gives on the chosen piece, instead of only the strongest one.

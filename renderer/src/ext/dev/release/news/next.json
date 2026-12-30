@@ -6,8 +6,8 @@
   "changes": [
     {
       "type": "changed",
-      "pt": "Janelas redesenhadas: o próximo passo no alto, cada assunto na sua faixa e mais respiro, também na janela solta.",
-      "en": "Redesigned windows: the next step on top, one band per subject and more breathing room, floating windows included."
+      "pt": "Janelas redesenhadas: o próximo passo no alto, cada assunto na sua faixa, o mesmo respiro em todas e mais linhas por tabela.",
+      "en": "Redesigned windows: the next step on top, one band per subject, the same spacing everywhere and more rows per table."
     },
     {
       "type": "changed",
@@ -101,8 +101,8 @@
     },
     {
       "type": "fixed",
-      "pt": "Organizar janelas agora ignora os widgets fixos do jogo, que ficam esmaecidos atrás do overlay sem quebrar o encaixe.",
-      "en": "Organize windows now ignores pinned in-game HUD widgets, which dim behind the overlay without breaking window layout."
+      "pt": "Organizar janelas ignora os fixos do jogo, a coluna lateral fixa não se solta ao reiniciar e, se uma janela falhar, só ela para.",
+      "en": "Organize windows ignores pinned HUD widgets, the pinned side column survives a restart and, if a window fails, only that one stops."
     }
   ]
 }
