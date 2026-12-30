@@ -144,15 +144,7 @@ export default defineComponent({
   padding: 0 var(--ext-control-sm-pad);
   font-size: var(--ext-control-sm-text);
 }
-/* Sem elemento com estas duas classes hoje. */
-.ext-ess__section .ext-ess__muted {
-  display: block;
-  font-family: var(--ext-font-body);
-}
 .ext-ess__foot {
   margin-top: var(--ext-space-3);
-}
-.ext-ess .ext-ess__slots {
-  margin-top: var(--ext-space-2);
 }
 </style>

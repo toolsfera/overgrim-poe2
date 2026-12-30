@@ -21,7 +21,6 @@
 .map-session .ext-icon {
   margin-right: var(--ext-space-1);
 }
-.map-session__icon .ext-icon,
 .map-session__stats .ext-icon {
   margin-right: 0;
 }

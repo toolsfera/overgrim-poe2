@@ -133,7 +133,4 @@ export default defineComponent({
 .ext-aug__foot {
   margin-top: var(--ext-space-3);
 }
-.ext-aug .ext-aug__slots {
-  margin-top: var(--ext-space-2);
-}
 </style>

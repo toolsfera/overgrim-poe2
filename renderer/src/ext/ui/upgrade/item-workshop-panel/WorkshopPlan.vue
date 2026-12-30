@@ -156,10 +156,7 @@ const { progressOf, setDone, setCost, nextIndex, spent } = useWorkshopProgress(
   color: var(--ext-muted);
   font-size: 0.875rem;
 }
-.ext-workshop__pool p {
-  margin: 0;
-}
-.ext-workshop__pool[data-empty="true"] p {
+.ext-workshop__pool[data-empty="true"] :deep(summary) {
   color: var(--ext-verdict-caution);
 }
 .ext-workshop__steps {

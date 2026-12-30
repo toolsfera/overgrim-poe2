@@ -11,7 +11,7 @@
           :label="t('map_session.maps')"
           :note="
             view.completed
-              ? t('map_session.maps_done', [view.completed])
+              ? t('map_session.maps_done', [view.completed], view.completed)
               : undefined
           "
           >{{ view.maps }}</AppStat

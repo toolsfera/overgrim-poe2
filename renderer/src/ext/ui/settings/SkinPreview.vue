@@ -153,7 +153,6 @@ function memeKey(slug: SkinMemeSlug): string {
 .ext-skins__memes-wrap {
   position: relative;
   padding: var(--ext-space-2) var(--ext-space-3) var(--ext-space-3);
-  border-top: 1px solid color-mix(in srgb, var(--ext-line) 75%, transparent);
   background: color-mix(in srgb, var(--ext-panel) 84%, transparent);
 }
 .ext-skins__memes-label {

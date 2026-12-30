@@ -185,9 +185,6 @@ const text = (text: LocalizedText) => localize(text, locale.value);
   color: var(--ext-gold);
   font-size: var(--ext-text-md);
 }
-.ext-lore__role small {
-  margin-inline-start: var(--ext-space-2);
-}
 /* Onde se encontra e a wiki ficam no pé, na mesma altura em todos da fileira. */
 .ext-lore__body > footer {
   display: flex;
