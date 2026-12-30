@@ -12,61 +12,13 @@
         }}</span>
       </p>
     </section>
-    <section
+    <BlockedSave
       v-if="blocked"
-      class="ext-part lf-blocked"
-      data-tone="care"
-      role="alert"
-    >
-      <p class="lf-warn">
-        <AppIcon name="armour" class="lf-icon" />{{
-          t("loot_filter.blocked_title")
-        }}
-      </p>
-      <p>{{ t("loot_filter.blocked_manual", [name]) }}</p>
-      <button
-        type="button"
-        class="lf-folder"
-        :title="t('loot_filter.open_folder')"
-        @click="openFolder"
-      >
-        <AppIcon name="folder" class="lf-icon" /><span>{{
-          blocked.folder
-        }}</span>
-      </button>
-      <p v-if="folderError" class="lf-warn">{{ folderError }}</p>
-      <div class="lf-paste-head">
-        <span class="lf-muted"
-          ><AppIcon name="note" class="lf-icon" />{{
-            t("loot_filter.paste_file", [name, lineCount])
-          }}</span
-        >
-        <AppButton @click="copy"
-          ><AppIcon name="copy" class="lf-icon" />{{
-            t("loot_filter.copy_all")
-          }}</AppButton
-        >
-      </div>
-      <textarea
-        class="lf-paste"
-        readonly
-        rows="8"
-        spellcheck="false"
-        :value="generatedText"
-        :aria-label="t('loot_filter.paste_file', [name, lineCount])"
-        @focus="($event.target as HTMLTextAreaElement).select()"
-      />
-      <AppCollapsible class="lf-allow" :label="t('loot_filter.blocked_allow')">
-        <ol>
-          <li>{{ t("loot_filter.blocked_step1") }}</li>
-          <li>{{ t("loot_filter.blocked_step2") }}</li>
-          <li>
-            {{ t("loot_filter.blocked_step3") }}
-            <code class="lf-path">{{ blocked.appPath }}</code>
-          </li>
-        </ol>
-      </AppCollapsible>
-    </section>
+      :name="name"
+      :folder="blocked.folder"
+      :app-path="blocked.appPath"
+      @copy="copy"
+    />
     <div class="lf-home__cols">
       <AppTopicBand
         :title="t('loot_filter.strictness')"
@@ -239,9 +191,9 @@ import {
   type FilterStyleId,
   type StrictnessLevel,
 } from "../../core/loot-filter/types";
-import { openFilterFolder } from "../../adapters/host/loot-filter-client";
 import { useExtI18n } from "../i18n";
 import { strictnessImage } from "./loot-filter-options";
+import BlockedSave from "./BlockedSave.vue";
 import MapIconsPanel from "./MapIconsPanel.vue";
 import SoundBoard from "./SoundBoard.vue";
 import StrictnessPreview from "./StrictnessPreview.vue";
@@ -302,22 +254,11 @@ const shaLabel = computed(() =>
     : t("loot_filter.sha_bundled"),
 );
 
-/** Gravação negada pelo Windows: pasta para criar o arquivo à mão e executável a liberar. */
+/** Gravação negada pelo Windows. */
 const blocked = computed(() =>
   saveState.value.kind === "blocked" ? saveState.value : null,
 );
-const folderError = ref("");
-const lineCount = computed(() => generatedText.value.split("\n").length);
 const copyMsg = ref("");
-
-async function openFolder() {
-  folderError.value = "";
-  const result = await openFilterFolder();
-
-  if (result.isErr()) {
-    folderError.value = t("loot_filter.open_folder_error", [result.error.code]);
-  }
-}
 
 async function copy() {
   try {
@@ -420,60 +361,6 @@ onBeforeUnmount(() => clearTimeout(timer));
 }
 .lf-warn {
   color: var(--ext-verdict-skip);
-}
-.lf-folder {
-  display: flex;
-  align-items: center;
-  justify-self: start;
-  max-width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--ext-gold);
-  font: inherit;
-  text-align: left;
-  text-decoration: underline;
-  cursor: pointer;
-  word-break: break-all;
-}
-.lf-folder:hover {
-  color: var(--ext-ink);
-}
-.lf-paste-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ext-space-2);
-}
-.lf-paste {
-  width: 100%;
-  min-height: 9rem;
-  resize: vertical;
-  padding: var(--ext-space-2);
-  border: 1px solid var(--ext-line);
-  background: rgb(0 0 0 / 35%);
-  color: var(--ext-ink);
-  font:
-    0.75rem/1.4 ui-monospace,
-    Consolas,
-    monospace;
-  white-space: pre;
-}
-.lf-blocked ol {
-  margin: 0;
-  padding-left: var(--ext-space-4);
-  display: grid;
-  gap: var(--ext-space-1);
-}
-.lf-path {
-  display: block;
-  margin-top: var(--ext-space-1);
-  font-size: 0.75rem;
-  word-break: break-all;
-  user-select: all;
-}
-.lf-icon {
-  margin-right: var(--ext-space-2);
 }
 .lf-name {
   display: flex;

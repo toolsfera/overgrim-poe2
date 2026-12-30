@@ -287,3 +287,8 @@ export function useGemPlan(source: Readonly<GemPlanSource>) {
 
   return { uncut, lowGems, lowExpected, capacity, todo, outsideCards, rest };
 }
+
+export type GemPlan = ReturnType<typeof useGemPlan>;
+export type GemCard =
+  | GemPlan["todo"]["value"][number]
+  | GemPlan["rest"]["value"][number]["cards"][number];

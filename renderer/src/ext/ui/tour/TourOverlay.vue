@@ -92,33 +92,26 @@ import {
 import { AppConfig } from "../../adapters/ee2/config";
 import type { WidgetManager } from "../../adapters/ee2/overlay";
 import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
-import { placeCallout } from "../../core/layout/callout";
-import type { Box } from "../../core/layout/free-spot";
 import { AppBadge, AppButton, AppKeyValueList, AppIcon } from "../components";
-import {
-  activeDockId,
-  DOCKABLE_TYPES,
-  isDockableType,
-  overlayOpenedByHotkey,
-} from "../dock/dock-store";
+import { activeDockId, overlayOpenedByHotkey } from "../dock/dock-store";
 import { useDialog } from "../composables/use-dialog";
 import { widgetImage } from "../dock/widget-icons";
 import { useExtI18n } from "../i18n";
-import { priceKey } from "./price-key";
+import { fillNewMenu } from "./new-menu";
 import TourPages from "./TourPages.vue";
 import TourSample from "./TourSample.vue";
 import { inMenu, TOUR_STEPS, type TourStep } from "./tour-steps";
 import { endTour, startTour, tourFull, tourStep } from "./tour-store";
+import { rectOf, useTourSpot } from "./use-tour-spot";
+import { useTourText } from "./use-tour-text";
 
 /**
  * Tour de apresentação: escurece a tela, acende uma parte do addon por vez e explica em poucas
- * linhas. Começa curto, só com o essencial; as outras janelas são por escolha. Embaixo, a paginação leva a qualquer etapa. Abre sozinho na primeira vez que o overlay é aberto e, depois, pelo botão do menu.
+ * linhas. Começa curto, só com o essencial; as outras janelas são por escolha. Abre sozinho na
+ * primeira vez que o overlay é aberto e, depois, pelo botão do menu.
  */
 const { t } = useExtI18n();
 const wm = inject<WidgetManager>("wm")!;
-
-/** Folga em volta do que está aceso. */
-const PAD_PX = 6;
 
 const settingsOpen = computed(() =>
   wm.widgets.value.some(
@@ -153,38 +146,8 @@ const itemFacts = computed(() =>
 const find = (type: string) =>
   wm.widgets.value.find((widget) => widget.wmType === type);
 
-function rectOf(selector: string): Box | null {
-  const rect = document.querySelector(selector)?.getBoundingClientRect();
-  return rect?.width && rect.height ? rect : null;
-}
-
-/**
- * Instalação nova: o menu vem quase vazio, e não haveria o que mostrar. Põe nele as janelas do
- * addon, fechadas; quem já montou o menu fica com o seu.
- */
-async function fillNewMenu() {
-  if (wm.widgets.value.some((widget) => isDockableType(widget.wmType))) {
-    return;
-  }
-
-  for (const type of DOCKABLE_TYPES) {
-    wm.create(type);
-  }
-
-  // Janela nova se mostra ao montar.
-  await nextTick();
-
-  for (const widget of wm.widgets.value) {
-    if (isDockableType(widget.wmType)) {
-      wm.hide(widget.wmId);
-    }
-  }
-
-  await nextTick();
-}
-
 async function begin() {
-  await fillNewMenu();
+  await fillNewMenu(wm);
   const { layout, craftLog } = getAddonSettings(AppConfig());
   steps.value = TOUR_STEPS.filter(
     (step) => step.needs !== "craft" || craftLog.hotkey,
@@ -335,128 +298,11 @@ function onKey(event: KeyboardEvent) {
   event.preventDefault();
 }
 
-/**
- * O alvo muda de lugar sozinho (janela abrindo, painel se ajeitando): mede a
- * cada quadro.
- */
-const box = shallowRef<Box | null>(null);
-const card = ref<HTMLElement | null>(null);
-const pages = ref<ComponentPublicInstance | null>(null);
-/** Folga entre o cartão, a paginação e a borda da tela. */
-const CARD_GAP_PX = 12;
-const cardAt = shallowRef({ left: 0, top: 0 });
-let frame = 0;
-const same = (left: Box | null, right: Box | null) =>
-  left === right ||
-  (!!left &&
-    !!right &&
-    left.left === right.left &&
-    left.top === right.top &&
-    left.right === right.right &&
-    left.bottom === right.bottom);
-
-function follow() {
-  frame = requestAnimationFrame(follow);
-  const selector = step.value?.target;
-  const rect = selector ? rectOf(selector) : null;
-  const next = rect && {
-    left: rect.left - PAD_PX,
-    top: rect.top - PAD_PX,
-    right: rect.right + PAD_PX,
-    bottom: rect.bottom + PAD_PX,
-  };
-
-  if (!same(box.value, next)) {
-    box.value = next;
-  }
-
-  if (!card.value) {
-    return;
-  }
-
-  const size = {
-    width: card.value.offsetWidth,
-    height: card.value.offsetHeight,
-  };
-  const screen = { width: window.innerWidth, height: window.innerHeight };
-  const bar = (
-    pages.value?.$el as HTMLElement | undefined
-  )?.getBoundingClientRect();
-  // Acima da paginação, e não por cima dela.
-  const floor = (bar?.top ?? screen.height) - CARD_GAP_PX - size.height;
-  let { left, top } = placeCallout(next, size, screen);
-
-  if (step.value?.opens) {
-    // A janela ocupa quase a tela toda: no canto, o cartão deixa o começo dela à vista.
-    left = screen.width - size.width - 2 * CARD_GAP_PX;
-    top = floor;
-  } else if (bar && left < bar.right && left + size.width > bar.left) {
-    top = Math.min(top, floor);
-  }
-
-  if (left !== cardAt.value.left || top !== cardAt.value.top) {
-    cardAt.value = { left, top };
-  }
-}
-
-watch(
-  () => !!step.value && shown.value,
-  (active) => {
-    cancelAnimationFrame(frame);
-
-    if (active) {
-      follow();
-    }
-  },
-  { immediate: true },
-);
+const { card, pages, box, spotStyle, cardStyle } = useTourSpot(step, shown);
 onMounted(() => window.addEventListener("keydown", onKey));
-onBeforeUnmount(() => {
-  window.removeEventListener("keydown", onKey);
-  cancelAnimationFrame(frame);
-});
+onBeforeUnmount(() => window.removeEventListener("keydown", onKey));
 
-const spotStyle = computed(() => {
-  const spot = box.value;
-  return spot
-    ? {
-        left: `${spot.left}px`,
-        top: `${spot.top}px`,
-        width: `${spot.right - spot.left}px`,
-        height: `${spot.bottom - spot.top}px`,
-      }
-    : { left: "50%", top: "50%", width: "0px", height: "0px" };
-});
-const cardStyle = computed(() => ({
-  left: `${cardAt.value.left}px`,
-  top: `${cardAt.value.top}px`,
-}));
-
-/** Um texto do passo, com as teclas de verdade desta pessoa em destaque. */
-function withKeys(part: "text" | "tip"): { text: string; key?: boolean }[] {
-  if (!step.value) {
-    return [];
-  }
-
-  const config = AppConfig();
-  const keys: Record<string, string> = {
-    overlay: config.overlayKey,
-    price: priceKey(),
-    craft: getAddonSettings(config).craftLog.hotkey ?? "",
-  };
-  const marks = Object.fromEntries(
-    Object.keys(keys).map((name) => [name, `\u0000${name}\u0000`]),
-  );
-  return t(`tour.step.${step.value.id}.${part}`, marks)
-    .split("\u0000")
-    .map((piece, i) =>
-      i % 2 ? { text: keys[piece], key: true } : { text: piece },
-    )
-    .filter((piece) => piece.text);
-}
-
-const text = computed(() => withKeys("text"));
-const tip = computed(() => withKeys("tip"));
+const { text, tip } = useTourText(step);
 </script>
 
 <style scoped>
