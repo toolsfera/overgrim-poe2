@@ -15,9 +15,16 @@ let server: Server | undefined;
 let tempDir: string | undefined;
 
 afterEach(async () => {
-  if (server) await new Promise((r) => server!.close(r));
+  if (server) {
+    await new Promise((resolve) => server!.close(resolve));
+  }
+
   server = undefined;
-  if (tempDir) await rm(tempDir, { recursive: true, force: true });
+
+  if (tempDir) {
+    await rm(tempDir, { recursive: true, force: true });
+  }
+
   tempDir = undefined;
 });
 
@@ -35,7 +42,7 @@ async function start(
     devServerUrl,
     toolStorage,
   });
-  await new Promise<void>((r) => server!.listen(0, "127.0.0.1", r));
+  await new Promise<void>((resolve) => server!.listen(0, "127.0.0.1", resolve));
   return `http://127.0.0.1:${(server!.address() as AddressInfo).port}`;
 }
 
@@ -110,7 +117,7 @@ describe("rota de IA", () => {
       ok: false,
       error: { kind: "disabled" },
     });
-    await new Promise((r) => server!.close(r));
+    await new Promise((resolve) => server!.close(resolve));
 
     base = await start({ ai: { enabled: true, command: "" } });
     expect(await (await post(base, { prompt: "x" })).json()).toEqual({
@@ -169,7 +176,7 @@ describe("tool storage", () => {
     });
     expect(putRes.status).toBe(204);
 
-    await new Promise((r) => server!.close(r));
+    await new Promise((resolve) => server!.close(resolve));
     server = undefined;
 
     const base2 = await start({}, undefined, new ToolStorage(dir));
@@ -244,7 +251,7 @@ describe("tool storage", () => {
       put("second"),
       put("third"),
     ]);
-    expect(results.map((r) => r.status)).toEqual([204, 204, 204]);
+    expect(results.map((result) => result.status)).toEqual([204, 204, 204]);
 
     const getRes = await fetch(url, { headers: clientHeaders });
     expect(getRes.status).toBe(200);
@@ -263,9 +270,12 @@ describe("login do trade", () => {
         opened.push(host);
       },
     });
-    await new Promise<void>((r) => server!.listen(0, "127.0.0.1", r));
+    await new Promise<void>((resolve) =>
+      server!.listen(0, "127.0.0.1", resolve),
+    );
     return `http://127.0.0.1:${(server!.address() as AddressInfo).port}`;
   }
+
   const login = (base: string, host: string, headers = {}) =>
     fetch(`${base}${TRADE_LOGIN_ROUTE}?host=${encodeURIComponent(host)}`, {
       method: "POST",
@@ -323,7 +333,7 @@ describe("idioma do jogo", () => {
     tempDir = await mkdtemp(path.join(tmpdir(), "log-"));
     const file = path.join(tempDir, "Client.txt");
     expect(await ask(undefined, file)).toMatchObject({ logFound: false });
-    await new Promise((r) => server!.close(r));
+    await new Promise((resolve) => server!.close(resolve));
     await writeFile(file, "");
     expect(await ask(undefined, file)).toMatchObject({ logFound: true });
   });

@@ -80,14 +80,24 @@ const UUID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
 /** O rascunho conferido e cortado nos limites, ou `null`. */
 export function readFeedbackDraft(raw: unknown): FeedbackDraft | null {
-  if (!raw || typeof raw !== "object") return null;
+  if (!raw || typeof raw !== "object") {
+    return null;
+  }
+
   const draft = raw as Record<string, unknown>;
   const text = (key: string) =>
     typeof draft[key] === "string" ? draft[key].trim() : "";
   const kind = FEEDBACK_KINDS.find((key) => key === draft.kind);
   const message = text("message").slice(0, FEEDBACK_LIMITS.message);
-  if (!kind || message.length < FEEDBACK_LIMITS.messageMin) return null;
-  if (typeof draft.id !== "string" || !UUID.test(draft.id)) return null;
+
+  if (!kind || message.length < FEEDBACK_LIMITS.messageMin) {
+    return null;
+  }
+
+  if (typeof draft.id !== "string" || !UUID.test(draft.id)) {
+    return null;
+  }
+
   return {
     id: draft.id,
     kind,
@@ -106,25 +116,35 @@ const bytes = (text: string) => new TextEncoder().encode(text).length;
 
 /** O fim do texto que cabe em `max` caracteres, começando numa linha inteira. */
 export function tail(text: string, max: number): string {
-  if (text.length <= max) return text;
+  if (text.length <= max) {
+    return text;
+  }
+
   const cut = text.slice(-max);
   return cut.slice(cut.indexOf("\n") + 1);
 }
 
 function head(text: string, max: number): string {
   let cut = text.slice(0, max);
-  while (bytes(cut) > max) cut = cut.slice(0, -Math.ceil(cut.length / 20));
+
+  while (bytes(cut) > max) {
+    cut = cut.slice(0, -Math.ceil(cut.length / 20));
+  }
+
   return cut;
 }
 
 /** O fim do log de hoje que o site aceita. */
 export function fitLog(log: string): string {
   let cut = tail(log, FEEDBACK_LIMITS.log);
+
   while (
     bytes(cut) > FEEDBACK_LIMITS.log ||
     bytes(JSON.stringify(cut)) > FEEDBACK_LIMITS.logInJson
-  )
+  ) {
     cut = tail(cut, Math.floor(cut.length * 0.9));
+  }
+
   return cut;
 }
 
@@ -157,8 +177,9 @@ export function cleanLog(log: string, names: readonly string[] = []): string {
       "$1$2***",
     )
     .replace(/\b[0-9a-f]{32,}\b/gi, "***");
+
   // Nome curto apagaria pedaços de palavra comum.
-  for (const name of names.filter((name) => name.trim().length >= 3))
+  for (const name of names.filter((name) => name.trim().length >= 3)) {
     text = text.replace(
       new RegExp(
         `(?<![\\p{L}\\p{N}])${escape(name.trim())}(?![\\p{L}\\p{N}])`,
@@ -166,5 +187,7 @@ export function cleanLog(log: string, names: readonly string[] = []): string {
       ),
       "***",
     );
+  }
+
   return text;
 }

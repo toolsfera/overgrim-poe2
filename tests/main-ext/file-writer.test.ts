@@ -17,12 +17,13 @@ describe("FileWriter client-log", () => {
   it("cria a pasta csv-data e grava eventos concorrentes sem erro", async () => {
     const dir = await mkdtemp(join(tmpdir(), "ext-fw-"));
     state.userData = dir;
+
     try {
       const handlers = new Map<string, Array<(e: unknown) => unknown>>();
       const server = {
-        onEventAnyClient: (name: string, fn: (e: unknown) => unknown) => {
+        onEventAnyClient: (name: string, handler: (e: unknown) => unknown) => {
           const list = handlers.get(name) ?? [];
-          list.push(fn);
+          list.push(handler);
           handlers.set(name, list);
         },
       };

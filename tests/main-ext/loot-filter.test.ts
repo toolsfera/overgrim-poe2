@@ -34,7 +34,10 @@ beforeEach(() => {
   fs.writeFileSync(path.join(tmp, "bundled.filter"), "bundled $type->x");
 });
 afterEach(async () => {
-  if (server) await new Promise((r) => server!.close(r));
+  if (server) {
+    await new Promise((resolve) => server!.close(resolve));
+  }
+
   server = undefined;
   fs.rmSync(tmp, { recursive: true, force: true });
 });
@@ -44,69 +47,78 @@ function fakeFetch(opts: { offline?: boolean; body?: string } = {}) {
   const impl = (async (input: string | URL | Request) => {
     const url = String(input);
     urls.push(url);
-    if (opts.offline) throw new Error("offline");
-    if (url.includes("api.github.com"))
+
+    if (opts.offline) {
+      throw new Error("offline");
+    }
+
+    if (url.includes("api.github.com")) {
       return new Response(JSON.stringify({ sha: SHA }));
+    }
+
     return new Response(opts.body ?? FILTER);
   }) as typeof fetch;
   return { impl, urls };
 }
 
-function deps(f: typeof fetch, now = () => 1_000_000): LootFilterSourceDeps {
+function deps(
+  fetcher: typeof fetch,
+  now = () => 1_000_000,
+): LootFilterSourceDeps {
   return {
     cacheDir: path.join(tmp, "cache"),
     bundledPath: path.join(tmp, "bundled.filter"),
-    fetch: f,
+    fetch: fetcher,
     now,
   };
 }
 
 describe("fonte do filtro", () => {
   it("online: baixa do GitHub e grava o cache", async () => {
-    const f = fakeFetch();
-    const r = await getLootFilterSource(deps(f.impl), "default");
-    expect(r).toMatchObject({ origin: "github", sha: SHA, text: FILTER });
+    const fetcher = fakeFetch();
+    const result = await getLootFilterSource(deps(fetcher.impl), "default");
+    expect(result).toMatchObject({ origin: "github", sha: SHA, text: FILTER });
     expect(fs.existsSync(path.join(tmp, "cache", "default.filter"))).toBe(true);
-    expect(f.urls[1]).toBe(
+    expect(fetcher.urls[1]).toBe(
       `https://raw.githubusercontent.com/NeverSinkDev/NeverSink-Filter-for-PoE2/${SHA}/NeverSink's%20filter%202%20-%200-SOFT.filter`,
     );
   });
 
   it("segunda chamada em menos de 6 h não faz requisição", async () => {
-    const f = fakeFetch();
-    await getLootFilterSource(deps(f.impl), "default");
-    const n = f.urls.length;
-    const r = await getLootFilterSource(
-      deps(f.impl, () => 1_000_000 + HOUR),
+    const fetcher = fakeFetch();
+    await getLootFilterSource(deps(fetcher.impl), "default");
+    const callsBefore = fetcher.urls.length;
+    const result = await getLootFilterSource(
+      deps(fetcher.impl, () => 1_000_000 + HOUR),
       "default",
     );
-    expect(r.origin).toBe("cache");
-    expect(f.urls.length).toBe(n);
+    expect(result.origin).toBe("cache");
+    expect(fetcher.urls.length).toBe(callsBefore);
   });
 
   it("offline com cache serve o cache", async () => {
     await getLootFilterSource(deps(fakeFetch().impl), "default");
-    const r = await getLootFilterSource(
+    const result = await getLootFilterSource(
       deps(fakeFetch({ offline: true }).impl, () => 1_000_000 + 7 * HOUR),
       "default",
     );
-    expect(r).toMatchObject({ origin: "cache", text: FILTER });
+    expect(result).toMatchObject({ origin: "cache", text: FILTER });
   });
 
   it("offline sem cache usa a cópia embutida", async () => {
-    const r = await getLootFilterSource(
+    const result = await getLootFilterSource(
       deps(fakeFetch({ offline: true }).impl),
       "default",
     );
-    expect(r).toMatchObject({ origin: "bundled", sha: null });
+    expect(result).toMatchObject({ origin: "bundled", sha: null });
   });
 
   it("estilo sem cache offline cai no padrão", async () => {
-    const r = await getLootFilterSource(
+    const result = await getLootFilterSource(
       deps(fakeFetch({ offline: true }).impl),
       "vaal",
     );
-    expect(r).toMatchObject({
+    expect(result).toMatchObject({
       origin: "bundled",
       style: "default",
       fellBackToDefault: true,
@@ -114,17 +126,17 @@ describe("fonte do filtro", () => {
   });
 
   it("monta a URL de estilo com a pasta e o nome corretos", async () => {
-    const f = fakeFetch();
-    await getLootFilterSource(deps(f.impl), "vaal");
-    expect(decodeURIComponent(f.urls[1])).toContain(
+    const fetcher = fakeFetch();
+    await getLootFilterSource(deps(fetcher.impl), "vaal");
+    expect(decodeURIComponent(fetcher.urls[1])).toContain(
       `/${SHA}/(STYLE) VAAL/NeverSink's filter 2 - 0-SOFT (vaal) .filter`,
     );
   });
 
   it("download inválido não vai para o cache", async () => {
-    const f = fakeFetch({ body: "<html>erro</html>" });
-    const r = await getLootFilterSource(deps(f.impl), "default");
-    expect(r.origin).toBe("bundled");
+    const fetcher = fakeFetch({ body: "<html>erro</html>" });
+    const result = await getLootFilterSource(deps(fetcher.impl), "default");
+    expect(result.origin).toBe("bundled");
     expect(fs.existsSync(path.join(tmp, "cache", "default.filter"))).toBe(
       false,
     );
@@ -133,11 +145,11 @@ describe("fonte do filtro", () => {
 
 describe("gravação do filtro", () => {
   it("grava em Documentos/My Games/Path of Exile 2", async () => {
-    const p = await writeLootFilter(tmp, "Meu Filtro", FILTER);
-    expect(p).toBe(
+    const savedPath = await writeLootFilter(tmp, "Meu Filtro", FILTER);
+    expect(savedPath).toBe(
       path.join(tmp, "My Games", "Path of Exile 2", "Meu Filtro.filter"),
     );
-    expect(fs.readFileSync(p, "utf8")).toBe(FILTER);
+    expect(fs.readFileSync(savedPath, "utf8")).toBe(FILTER);
   });
 
   it.each([
@@ -230,6 +242,7 @@ describe("sons próprios", () => {
 
 describe("rotas HTTP", () => {
   const opened: string[] = [];
+
   async function start(filterDocumentsDir?: string): Promise<string> {
     server = createServer();
     addExtRoutes(server, {
@@ -246,9 +259,12 @@ describe("rotas HTTP", () => {
         fetch: fakeFetch({ offline: true }).impl,
       },
     });
-    await new Promise<void>((r) => server!.listen(0, "127.0.0.1", r));
+    await new Promise<void>((resolve) =>
+      server!.listen(0, "127.0.0.1", resolve),
+    );
     return `http://127.0.0.1:${(server!.address() as AddressInfo).port}`;
   }
+
   const headers = {
     [EXT_CLIENT_HEADER]: "1",
     "content-type": "application/json",
@@ -289,7 +305,7 @@ describe("rotas HTTP", () => {
         method: "POST",
         headers,
         body: JSON.stringify({ name: "abc", content }),
-      }).then((r) => r.json());
+      }).then((response) => response.json());
     expect((await post(FILTER)).soundsCopied).toBeUndefined();
     const withSound = `${FILTER}\tCustomAlertSound "Overgrim/ec-01.mp3" 300\n`;
     expect((await post(withSound)).soundsCopied).toBe(2);

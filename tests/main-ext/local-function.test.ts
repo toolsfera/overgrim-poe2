@@ -30,9 +30,16 @@ let server: Server | undefined;
 let tempDir: string | undefined;
 
 afterEach(async () => {
-  if (server) await new Promise((resolve) => server!.close(resolve));
+  if (server) {
+    await new Promise((resolve) => server!.close(resolve));
+  }
+
   server = undefined;
-  if (tempDir) await rm(tempDir, { recursive: true, force: true });
+
+  if (tempDir) {
+    await rm(tempDir, { recursive: true, force: true });
+  }
+
   tempDir = undefined;
 });
 
@@ -64,6 +71,7 @@ describe("localFunction", () => {
 
   it("rejeita nomes inválidos", async () => {
     tempDir = await mkdtemp(path.join(tmpdir(), "overgrim-local-fn-"));
+
     for (const bad of ["../escape", "foo/bar", "", "with space", "a.b"]) {
       expect(
         await localFunction(bad, null, { enabled: true, rootDir: tempDir }),

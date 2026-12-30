@@ -45,6 +45,7 @@ function manifest(
     ),
   };
 }
+
 const DAY1 = "2026-12-23T10:00:00.000Z";
 const DAY2 = "2026-12-24T10:00:00.000Z";
 const DAY3 = "2026-12-25T10:00:00.000Z";
@@ -62,11 +63,13 @@ async function bundle(files: Files, builtAt: string) {
     ...files,
     "manifest.json": JSON.stringify(manifest(files, builtAt)),
   };
+
   for (const [path, text] of Object.entries(all)) {
     await mkdir(dirname(join(root, "app", path)), { recursive: true });
     await writeFile(join(root, "app", path), text);
   }
 }
+
 /** Um servidor de mentira; `asked` guarda o que foi pedido. */
 function store(remote: Files | null, asked: string[] = []) {
   return new GameDataStore({
@@ -83,6 +86,7 @@ function store(remote: Files | null, asked: string[] = []) {
     }) as unknown as typeof fetch,
   });
 }
+
 const published = (files: Files, builtAt = DAY2, game = "1.0.0d"): Files => ({
   ...files,
   "manifest.json": JSON.stringify(manifest(files, builtAt, game)),
@@ -202,19 +206,22 @@ describe("dados do jogo sem reinstalar", () => {
     await data.start();
     await data.check();
     await data.apply();
+
     for (const path of [
       "/ext-data/../main.js",
       "/ext-data/pob-engine/host.lua",
       "/ext-data/outro/x.json",
       "/index.html",
-    ])
+    ]) {
       expect(data.resolve(path)).toBeNull();
+    }
   });
 });
 
 describe("manifesto", () => {
   it("só aceita JSON em pasta simples", () => {
     expect(isGameDataFile("reference/gem-names.pt.json")).toBe(true);
+
     for (const bad of [
       "../x.json",
       "a/../x.json",
@@ -224,8 +231,9 @@ describe("manifesto", () => {
       "pob-engine/host.lua",
       "manifest.json",
       "a/x.json.js",
-    ])
+    ]) {
       expect(isGameDataFile(bad)).toBe(false);
+    }
   });
   it("recusa outro formato e tamanho absurdo", () => {
     const good = manifest(OLD, DAY1);
@@ -258,8 +266,8 @@ describe("versão do jogo", () => {
   });
   it("vem da última vez que o jogo abriu", async () => {
     const clientLog = join(root, "Client.txt");
-    const line = (v: string) =>
-      `2026/12/23 07:25:10 529171 a1 [INFO Client 1] [HTTP2] User agent: PoE poe2_production/tags/${v} Windows x64\r\n`;
+    const line = (version: string) =>
+      `2026/12/23 07:25:10 529171 a1 [INFO Client 1] [HTTP2] User agent: PoE poe2_production/tags/${version} Windows x64\r\n`;
     const config = { readClientLog: true, clientLog };
     const game = new InstalledGame();
     await writeFile(clientLog, line("1.0.0b") + line("1.0.0c"));

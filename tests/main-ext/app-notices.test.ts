@@ -50,8 +50,11 @@ describe("contrato dos avisos", () => {
 
   it("link só para o site e o repositório do projeto", () => {
     const urls = [APP_SITE_URL, `${APP_REPO_URL}/issues/3`];
-    for (const url of urls)
+
+    for (const url of urls) {
       expect(readAppNotices(file(notice({ url })))).toHaveLength(1);
+    }
+
     const outside = [
       "https://exemplo.com",
       `${APP_SITE_URL}.exemplo.com`,
@@ -59,8 +62,10 @@ describe("contrato dos avisos", () => {
       "javascript:alert(1)",
       "http://overgrim.com",
     ];
-    for (const url of outside)
+
+    for (const url of outside) {
       expect(readAppNotices(file(notice({ url })))).toEqual([]);
+    }
   });
 
   it("texto longo é cortado e a lista tem teto", () => {
@@ -105,6 +110,7 @@ describe("busca dos avisos", () => {
       }),
     };
   }
+
   const ok = () => Response.json(file(notice()));
   const HOUR = 60 * 60 * 1000;
 
@@ -123,6 +129,7 @@ describe("busca dos avisos", () => {
     let answer = ok;
     const { notices, wait } = store(() => answer());
     await notices.checkIfDue();
+
     for (const bad of [
       () => new Response("", { status: 404 }),
       () => new Response("não é json"),

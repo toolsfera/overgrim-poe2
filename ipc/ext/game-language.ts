@@ -23,9 +23,17 @@ export const isGameLanguage = (value: unknown): value is GameLanguage =>
 export function gameLanguageFromConfig(ini: string): GameLanguage | null {
   const section = /^\[LANGUAGE\]\s*$([^]*?)(?=^\[|$(?![^]))/im.exec(ini)?.[1];
   const code = section && /^language\s*=\s*([a-z]+)/im.exec(section)?.[1];
-  if (!code) return null;
+
+  if (!code) {
+    return null;
+  }
+
   const short = code.toLowerCase();
-  if (short === "zh") return "cmn-Hant";
+
+  if (short === "zh") {
+    return "cmn-Hant";
+  }
+
   return isGameLanguage(short) ? short : null;
 }
 

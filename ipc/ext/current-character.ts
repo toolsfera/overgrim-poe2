@@ -43,14 +43,19 @@ const SAFE_ZONE = /town|hideout/i;
 export function levelUpOf(message: string): CurrentCharacter | null {
   for (const pattern of LEVEL_UP) {
     const groups = message.match(pattern)?.groups;
+
     // Mensagem de chat ("#Fulano: … is now level 5") não é subida de nível.
-    if (!groups || /[:@#$%&]/.test(groups.name)) continue;
+    if (!groups || /[:@#$%&]/.test(groups.name)) {
+      continue;
+    }
+
     return {
       name: groups.name,
       className: groups.cls,
       level: Number(groups.level),
     };
   }
+
   return null;
 }
 
@@ -64,19 +69,34 @@ export function lastLevelUp(logText: string): CurrentCharacter | null {
   let zone = "";
   let lastAny: CurrentCharacter | null = null;
   let lastCombat: CurrentCharacter | null = null;
+
   for (const raw of lines) {
     const line = raw.trim();
     const area = LOAD_ZONE.exec(line);
+
     if (area) {
       zone = area[1];
       continue;
     }
+
     const start = line.indexOf(MESSAGE_START);
-    if (start < 0) continue;
+
+    if (start < 0) {
+      continue;
+    }
+
     const found = levelUpOf(line.slice(start + MESSAGE_START.length));
-    if (!found) continue;
+
+    if (!found) {
+      continue;
+    }
+
     lastAny = found;
-    if (!zone || !SAFE_ZONE.test(zone)) lastCombat = found;
+
+    if (!zone || !SAFE_ZONE.test(zone)) {
+      lastCombat = found;
+    }
   }
+
   return lastCombat ?? lastAny;
 }

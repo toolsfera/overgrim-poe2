@@ -662,7 +662,11 @@ export function readAddonSettings(raw: unknown): AddonSettings {
 export function splitArgs(line: string): string[] {
   const out: string[] = [];
   const pattern = /"([^"]*)"|(\S+)/g;
-  for (const match of line.matchAll(pattern)) out.push(match[1] ?? match[2]);
+
+  for (const match of line.matchAll(pattern)) {
+    out.push(match[1] ?? match[2]);
+  }
+
   return out;
 }
 
@@ -676,34 +680,56 @@ export function joinArgs(args: string[]): string {
 /** Só ids simples de guia e textos não vazios, sem repetir, dentro dos limites. */
 function readSavedSearches(raw: unknown): Record<string, string[]> {
   const out: Record<string, string[]> = {};
+
   for (const [guide, list] of Object.entries(asRecord(raw))) {
-    if (!/^[a-z][a-z0-9-]*$/.test(guide) || !Array.isArray(list)) continue;
+    if (!/^[a-z][a-z0-9-]*$/.test(guide) || !Array.isArray(list)) {
+      continue;
+    }
+
     const seen = new Set<string>();
     const queries: string[] = [];
+
     for (const item of list) {
-      if (typeof item !== "string") continue;
+      if (typeof item !== "string") {
+        continue;
+      }
+
       const query = item.trim().slice(0, SAVED_SEARCH_LIMITS.length);
-      if (!query || seen.has(query)) continue;
+
+      if (!query || seen.has(query)) {
+        continue;
+      }
+
       seen.add(query);
       queries.push(query);
     }
+
     if (queries.length) {
       out[guide] = queries.slice(0, SAVED_SEARCH_LIMITS.perGuide);
     }
   }
+
   return out;
 }
 
 /** Nome e texto não vazios, cortados nos limites; nome repetido fica o primeiro. */
 function readGameSearches(raw: unknown): SavedGameSearch[] {
-  if (!Array.isArray(raw)) return [];
+  if (!Array.isArray(raw)) {
+    return [];
+  }
+
   const out: SavedGameSearch[] = [];
   const names = new Set<string>();
+
   for (const item of raw) {
     const entry = asRecord(item);
     const name = str(entry.name, "").trim().slice(0, GAME_SEARCH_LIMITS.name);
     const text = str(entry.text, "").trim().slice(0, GAME_SEARCH_LIMITS.text);
-    if (!name || !text || names.has(name)) continue;
+
+    if (!name || !text || names.has(name)) {
+      continue;
+    }
+
     names.add(name);
     const hotkey =
       typeof entry.hotkey === "string" && entry.hotkey.trim()
@@ -711,12 +737,24 @@ function readGameSearches(raw: unknown): SavedGameSearch[] {
         : null;
     const saved: SavedGameSearch = { name, text, hotkey };
     const terms = readBuilderTerms(entry.terms);
-    if (terms.length) saved.terms = terms;
+
+    if (terms.length) {
+      saved.terms = terms;
+    }
+
     const place = GAME_SEARCH_PLACES.find((id) => id === entry.place);
-    if (place) saved.place = place;
+
+    if (place) {
+      saved.place = place;
+    }
+
     out.push(saved);
-    if (out.length >= GAME_SEARCH_LIMITS.saved) break;
+
+    if (out.length >= GAME_SEARCH_LIMITS.saved) {
+      break;
+    }
   }
+
   return out;
 }
 
@@ -725,21 +763,28 @@ const TERM_ROLES = new Set(["all", "any", "none"]);
 
 /** Termos com tipo e papel conhecidos e valor não vazio; mínimo só em `stat`. */
 export function readBuilderTerms(raw: unknown): BuilderTerm[] {
-  if (!Array.isArray(raw)) return [];
+  if (!Array.isArray(raw)) {
+    return [];
+  }
+
   const out: BuilderTerm[] = [];
+
   for (const item of raw) {
     const entry = asRecord(item);
     const kind = str(entry.kind, "");
     const role = str(entry.role, "");
     const value = str(entry.value, "").slice(0, GAME_SEARCH_LIMITS.value);
+
     if (!TERM_KINDS.has(kind) || !TERM_ROLES.has(role) || !value.trim()) {
       continue;
     }
+
     const term: BuilderTerm = {
       kind: kind as BuilderTerm["kind"],
       role: role as BuilderTerm["role"],
       value,
     };
+
     if (
       kind === "stat" &&
       typeof entry.min === "number" &&
@@ -748,9 +793,14 @@ export function readBuilderTerms(raw: unknown): BuilderTerm[] {
     ) {
       term.min = Math.floor(entry.min);
     }
+
     out.push(term);
-    if (out.length >= GAME_SEARCH_LIMITS.terms) break;
+
+    if (out.length >= GAME_SEARCH_LIMITS.terms) {
+      break;
+    }
   }
+
   return out;
 }
 
@@ -785,6 +835,9 @@ function clampInt(
   max: number,
   fallback: number,
 ): number {
-  if (typeof value !== "number" || !Number.isFinite(value)) return fallback;
+  if (typeof value !== "number" || !Number.isFinite(value)) {
+    return fallback;
+  }
+
   return Math.min(max, Math.max(min, Math.round(value)));
 }

@@ -5,17 +5,10 @@ import {
 } from "@vue/eslint-config-typescript";
 import { standard } from "@vue/eslint-config-standard-with-typescript";
 import prettier from "eslint-config-prettier";
+import { READING_RULES } from "./eslint.reading.mjs";
 
 // https://github.com/vuejs/eslint-config-standard/pull/71
 standard[standard.length - 1].files = ["**/*.ts", "**/*.vue"];
-
-// [ext] Índice de laço, unidades, idiomas, siglas do domínio e nomes que vêm do Vue e do EE2 (`t`, `el`, `wm`).
-const SHORT_NAMES = [
-  ...["i", "_", "t", "el", "wm", "id", "to", "ok"],
-  ...["pt", "en", "ms", "px", "fs", "ip", "ui", "db", "ai"],
-];
-// [ext]
-const BLOCKS = ["function", "class", "if", "for", "while", "switch", "try"];
 
 export default defineConfigWithVueTs(
   { ignores: ["src/*.d.ts"] },
@@ -72,21 +65,7 @@ export default defineConfigWithVueTs(
   // [ext] Leitura do código do addon: chaves sempre, respiro entre blocos e saída cedo no lugar de `else`.
   {
     files: ["src/ext/**/*.{ts,vue}"],
-    rules: {
-      "id-length": [
-        "error",
-        { min: 3, properties: "never", exceptions: SHORT_NAMES },
-      ],
-      "curly": ["error", "all"],
-      "no-else-return": ["error", { allowElseIf: false }],
-      "no-lonely-if": "error",
-      "max-depth": ["error", 4],
-      "@stylistic/padding-line-between-statements": [
-        "error",
-        { blankLine: "always", prev: "*", next: BLOCKS },
-        { blankLine: "always", prev: BLOCKS, next: "*" },
-      ],
-    },
+    rules: READING_RULES,
   },
   {
     files: ["src/ext/**/*.test.ts"],
