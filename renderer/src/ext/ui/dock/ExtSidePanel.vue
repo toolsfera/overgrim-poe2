@@ -86,7 +86,7 @@ const visible = computed(
     zonesAllowed.value && sideWidgets.value.length > 0 && !sideCollapsed.value,
 );
 
-// Auto-recolhe a coluna lateral quando está vazia e o usuário não fixou.
+/** Auto-recolhe a coluna lateral quando está vazia e o usuário não fixou. */
 function isSideWidgetEmpty(widget: Widget | undefined): boolean {
   if (!widget) {
     return true;

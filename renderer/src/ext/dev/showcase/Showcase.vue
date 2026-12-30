@@ -488,7 +488,7 @@ const buildWidget = reactive({
   pobFile: "Witch.xml",
   planFile: null,
 }) as unknown as BuildCheckerWidget;
-// A janela de preço de verdade, com as colunas que ela abre ao lado.
+/** A janela de preço de verdade, com as colunas que ela abre ao lado. */
 const priceWindow = reactive(
   findWidget<PriceCheckWidget>("price-check", defaultConfig())!,
 );
@@ -555,7 +555,10 @@ if (props.scene.startsWith("area-card-open")) {
   provide("wm", { widgets: ref([]), create: () => undefined });
 }
 
-// "area-card:G3_5" escolhe a área; "area-card-open:…" mostra com o overlay aberto.
+/**
+ * "area-card:G3_5" escolhe a área; "area-card-open:…" mostra com o overlay
+ * aberto.
+ */
 const areaOpen = props.scene.startsWith("area-card-open");
 
 if (props.scene.startsWith("area-card")) {
@@ -574,7 +577,7 @@ if (props.scene.startsWith("area-card")) {
   };
 }
 
-// A janela de verdade: a captura manda o item pelo mesmo evento da tecla.
+/** A janela de verdade: a captura manda o item pelo mesmo evento da tecla. */
 const craftWindow = reactive(craftLogWindow(1));
 
 if (props.scene === "craft-log-window") {
@@ -732,7 +735,10 @@ if (props.scene.endsWith("-search")) {
   };
 }
 
-// `&patch=` em qualquer cena: o que a pessoa vê em cada etapa de um patch do jogo.
+/**
+ * `&patch=` em qualquer cena: o que a pessoa vê em cada etapa de um patch do
+ * jogo.
+ */
 const patchStage = new URLSearchParams(location.search).get("patch");
 
 if (patchStage) {

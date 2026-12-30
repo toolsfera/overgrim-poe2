@@ -24,8 +24,6 @@ const TOP = 3;
 export const toneAt = (position: number, gain: number) =>
   !changes(gain) ? "idle" : position < TOP && gain > 0 ? "top" : undefined;
 
-// --- Mods -------------------------------------------------------------------
-
 /** Peças que ninguém escolhe pelo dano da habilidade, ou que o jogo ainda não tem. */
 const SKIPPED_TYPES = new Set([
   "Flask",
@@ -170,8 +168,6 @@ export function modReport(
     unread: probes.length - rows.length,
   };
 }
-
-// --- Habilidades e reforços ---------------------------------------------------
 
 /** As de mais dano primeiro; depois, as que rendem à principal; por fim, as que o PoB não mede. */
 export function sortSkills(skills: readonly EngineSkill[]): EngineSkill[] {

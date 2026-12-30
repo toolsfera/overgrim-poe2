@@ -32,7 +32,6 @@ defineProps<{
   augment: AugmentRow;
   /** A peça escolhida, já no idioma da tela. */
   pieceName: string;
-  /** O grupo dela. */
   group: AugmentGroupId;
   /** Os outros grupos em que o item também entra. */
   elsewhere: AugmentGroupId[];

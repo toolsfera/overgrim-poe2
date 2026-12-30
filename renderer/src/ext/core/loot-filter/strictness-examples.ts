@@ -7,7 +7,9 @@ export const CAMPAIGN_MAX_LEVEL = 64;
 /** Primeiro nível de rigor que tira as regras de campanha. */
 export const CAMPAIGN_STRICT_FROM = 4;
 
-// A mesma amostra em todos os níveis, com itens que somem em rigor crescente.
+/**
+ * A mesma amostra em todos os níveis, com itens que somem em rigor crescente.
+ */
 const items: {
   baseType: string;
   itemClass: string;

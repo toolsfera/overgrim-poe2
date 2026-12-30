@@ -1,5 +1,7 @@
-// [ext] Pasta de dados do app. Precisa ser o primeiro import do main.ts: server.ts e outros leem
-// userData já no import.
+/**
+ * [ext] Pasta de dados do app. Precisa ser o primeiro import do main.ts:
+ * server.ts e outros leem userData já no import.
+ */
 import { app } from "electron";
 import path from "node:path";
 import { APP_NAME } from "../../../ipc/ext/brand";

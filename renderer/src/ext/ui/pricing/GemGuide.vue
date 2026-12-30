@@ -130,7 +130,10 @@ const hasBuildGuide = computed(
     Boolean(selectedBuild.value?.guideGems),
 );
 
-// Reaproveita o mesmo cálculo de passos do overlay/verificador (sem duplicar gem-steps.ts).
+/**
+ * Reaproveita o mesmo cálculo de passos do overlay/verificador (sem duplicar
+ * gem-steps.ts).
+ */
 const planSource = reactive({
   character: computed(
     () =>

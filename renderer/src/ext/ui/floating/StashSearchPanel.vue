@@ -151,7 +151,10 @@ const hasHotkeys = computed(() =>
 /** As aspas são do jogo (busca exata), não do nome. */
 const plain = (text: string) => text.replace(/^"([^"]*)"$/, "$1");
 
-// O widget é a própria configuração guardada: mudar ele e salvar é como o EE2 faz.
+/**
+ * O widget é a própria configuração guardada: mudar ele e salvar é como o EE2
+ * faz.
+ */
 function change(edit: (config: StashSearchWidget) => void) {
   edit(props.config);
   saveConfig();

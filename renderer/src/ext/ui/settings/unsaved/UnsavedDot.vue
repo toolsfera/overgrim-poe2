@@ -28,8 +28,10 @@ const props = defineProps<{
 
 const { t } = useExtI18n();
 
-// Prop booleana ausente vira `false` no Vue: `dirty` só força a mostrar. Sem `k`,
-// quem manda é só o `dirty` (comparações feitas pela própria página).
+/**
+ * Prop booleana ausente vira `false` no Vue: `dirty` só força a mostrar. Sem
+ * `k`, quem manda é só o `dirty` (comparações feitas pela própria página).
+ */
 const show = computed(() => {
   if (props.dirty) {
     return true;

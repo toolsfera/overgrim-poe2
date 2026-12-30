@@ -338,7 +338,6 @@ function adviseFor(
       : [{ kind: "regal" }];
   }
 
-  // Raro.
   const advice: Advice[] = [];
   const open = slots.prefix + slots.suffix;
   const known = slots.unknown === 0;

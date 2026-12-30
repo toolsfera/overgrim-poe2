@@ -6,7 +6,7 @@ import {
   type LootFilterStyle,
 } from "../../../../ipc/ext/loot-filter";
 
-// Upstream fixo: nunca vem da requisição.
+/** Upstream fixo: nunca vem da requisição. */
 const REPO = "NeverSinkDev/NeverSink-Filter-for-PoE2";
 const BRANCH = "main";
 const COMMIT_URL = `https://api.github.com/repos/${REPO}/commits/${BRANCH}`;

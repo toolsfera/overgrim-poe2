@@ -59,7 +59,7 @@ const props = withDefaults(
   }>(),
   { label: undefined, zoom: 1 },
 );
-// O SVG inline compartilha o documento: cada um tem o seu gradiente.
+/** O SVG inline compartilha o documento: cada um tem o seu gradiente. */
 const uid = `lf-glyph-${++instances}`;
 const color = computed(() => cssColorOf(props.icon.color));
 const px = computed(() => (SIZE_PX[props.icon.size] ?? 15) * props.zoom);

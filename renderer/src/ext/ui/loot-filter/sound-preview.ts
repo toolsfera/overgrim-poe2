@@ -1,6 +1,9 @@
-// Prévia dos sons de alerta do filtro. Com os sons próprios ligados, toca o mesmo
-// arquivo que o jogo vai tocar; desligados, os sons são do jogo (não vêm com o app) e
-// cada número toca um carrilhão sintetizado, só para distinguir um do outro.
+/**
+ * Prévia dos sons de alerta do filtro. Com os sons próprios ligados, toca o
+ * mesmo arquivo que o jogo vai tocar; desligados, os sons são do jogo (não vêm
+ * com o app) e cada número toca um carrilhão sintetizado, só para distinguir um
+ * do outro.
+ */
 import { loadSound, SOUNDS_URL } from "../../adapters/ext-data/load-sound";
 import { shallowRef } from "vue";
 import { customSoundFile } from "../../core/loot-filter/custom-sounds";
@@ -13,7 +16,10 @@ let playing: HTMLAudioElement | undefined;
 
 let ctx: AudioContext | undefined;
 
-// Semitons acima de Lá 440 para as notas de cada som; mais notas = alerta mais chamativo.
+/**
+ * Semitons acima de Lá 440 para as notas de cada som; mais notas = alerta mais
+ * chamativo.
+ */
 const PATTERNS: Record<number, number[]> = {
   1: [12, 19, 24],
   2: [7, 12, 16],

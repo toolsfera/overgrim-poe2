@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { itemPlace } from "./cursor-place";
 
-// Pontos medidos num print do jogo em 2560 x 1440.
+/** Pontos medidos num print do jogo em 2560 x 1440. */
 const entry = (posX: number, posY: number) =>
   itemPlace({ x: posX, y: posY }, { width: 2560, height: 1440 });
 

@@ -232,9 +232,12 @@ function setTimeoutSeconds(event: Event) {
   input.value = String(ai.timeoutSeconds);
 }
 
-// Teste da IA: roda o comando salvo com um pedido curto. Por segurança o host só
-// executa o comando da config salva, então mudanças ainda não salvas bloqueiam o teste
-// (com o motivo na tela) em vez de testar outra coisa em silêncio.
+/**
+ * Teste da IA: roda o comando salvo com um pedido curto. Por segurança o host
+ * só executa o comando da config salva, então mudanças ainda não salvas
+ * bloqueiam o teste (com o motivo na tela) em vez de testar outra coisa em
+ * silêncio.
+ */
 const aiConfigForTest = computed(() => JSON.stringify(ai));
 const aiUnsaved = computed(
   () =>

@@ -12,7 +12,10 @@ function gems(list: object[]): Gem[] {
   return result.value;
 }
 
-// Tipos copiados do PoB (src/Data/Skills): Fireball, Skeletal Warrior e alguns suportes.
+/**
+ * Tipos copiados do PoB (src/Data/Skills): Fireball, Skeletal Warrior e alguns
+ * suportes.
+ */
 const [fireball, skeletons, barrier, bowOnly, minionOnly, noMinion, anySkill] =
   gems([
     {

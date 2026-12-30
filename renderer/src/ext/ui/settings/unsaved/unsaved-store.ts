@@ -175,8 +175,6 @@ function normalizeExtSettings(config: Config): void {
   }
 }
 
-// --- Diálogo -------------------------------------------------------------------
-
 export type UnsavedChoice = "save" | "discard" | "back";
 
 export const unsavedDialogOpen = computed(() => pendingChoice.value !== null);

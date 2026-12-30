@@ -328,7 +328,7 @@ async function copy() {
   }
 }
 
-// Restaurar exige segundo clique em até 4s.
+/** Restaurar exige segundo clique em até 4s. */
 const confirming = ref(false);
 let timer: ReturnType<typeof setTimeout> | undefined;
 

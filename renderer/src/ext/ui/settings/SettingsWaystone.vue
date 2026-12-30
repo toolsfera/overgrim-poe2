@@ -68,7 +68,7 @@ import { originalOf } from "./unsaved/unsaved-store";
 const props = defineProps<{ config: Config }>();
 const { t } = useExtI18n();
 
-// Waystone: mora na config do map-check (é o que o veredito lê).
+/** Waystone: mora na config do map-check (é o que o veredito lê). */
 const mapConfig = computed(
   () => findWidget<ItemCheckWidget>("item-check", props.config)?.maps,
 );

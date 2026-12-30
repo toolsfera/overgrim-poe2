@@ -270,7 +270,10 @@ const { sort, sorted, sortBy } = useSort(
   { key: "fit", direction: "desc" },
 );
 
-// Runas usadas sempre: o EE2 as põe sozinho nos itens checados com todos os encaixes vazios.
+/**
+ * Runas usadas sempre: o EE2 as põe sozinho nos itens checados com todos os
+ * encaixes vazios.
+ */
 const config = computed(() => AppConfig<PriceCheckWidget>("price-check")!);
 const scopes = computed(() => {
   const category = props.item.category ?? ItemCategory.Unknown;

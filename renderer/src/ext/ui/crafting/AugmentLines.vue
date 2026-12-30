@@ -68,7 +68,7 @@ const shown = computed(() =>
     ? props.lines.filter((line) => line.bonded.length)
     : props.lines,
 );
-// Em inglês não há o que marcar como "não traduzido".
+/** Em inglês não há o que marcar como "não traduzido". */
 const translatable = computed(() => AppConfig().language !== "en");
 </script>
 

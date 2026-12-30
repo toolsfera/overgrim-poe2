@@ -83,7 +83,9 @@ const props = defineProps<{
 
 const { t } = useExtI18n();
 
-// Ids de gradiente únicos por instância (o SVG inline compartilha o documento).
+/**
+ * Ids de gradiente únicos por instância (o SVG inline compartilha o documento).
+ */
 const uid = `lf-mark-${++instances}`;
 const hasMarks = computed(
   () =>
@@ -95,7 +97,10 @@ const hasMarks = computed(
 );
 const beamColor = computed(() => cssColorOf(props.visuals.effect?.color ?? ""));
 
-// Prévia em escala: tamanho 28 do jogo = 18px, 36 = 23px (teto), sem tamanho = 18px.
+/**
+ * Prévia em escala: tamanho 28 do jogo = 18px, 36 = 23px (teto), sem tamanho =
+ * 18px.
+ */
 const PREVIEW_PX_PER_SIZE = 18 / 28;
 const PREVIEW_MAX_PX = 23;
 

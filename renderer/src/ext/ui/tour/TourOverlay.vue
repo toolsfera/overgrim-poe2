@@ -335,7 +335,10 @@ function onKey(event: KeyboardEvent) {
   event.preventDefault();
 }
 
-// O alvo muda de lugar sozinho (janela abrindo, painel se ajeitando): mede a cada quadro.
+/**
+ * O alvo muda de lugar sozinho (janela abrindo, painel se ajeitando): mede a
+ * cada quadro.
+ */
 const box = shallowRef<Box | null>(null);
 const card = ref<HTMLElement | null>(null);
 const pages = ref<ComponentPublicInstance | null>(null);

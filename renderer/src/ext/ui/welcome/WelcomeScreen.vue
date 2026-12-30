@@ -227,7 +227,7 @@ const KEYS = [
 ] as const;
 const leagues = useLeagues();
 
-// Cada etapa começa do alto, mesmo que a anterior tenha sido rolada.
+/** Cada etapa começa do alto, mesmo que a anterior tenha sido rolada. */
 const body = ref<HTMLElement | null>(null);
 watch(step, () => body.value?.scrollTo(0, 0));
 

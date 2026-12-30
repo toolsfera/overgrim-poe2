@@ -10,8 +10,11 @@ interface CampaignStop {
   rewards: PendingReward[];
 }
 
-// Trechos da rota 1.0, conferidos nos guias citados em campaign-release.mjs.
-// Separar os trechos evita fazer a ordem de nível passar por uma conexão do jogo.
+/**
+ * Trechos da rota 1.0, conferidos nos guias citados em campaign-release.mjs.
+ * Separar os trechos evita fazer a ordem de nível passar por uma conexão do
+ * jogo.
+ */
 const routeSections = [
   ["G1_1", "G1_town", "G1_2", "G1_4", "G1_6", "G1_7"],
   ["G1_5", "G1_4"],

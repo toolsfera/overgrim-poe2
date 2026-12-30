@@ -94,8 +94,6 @@ function rebuild(
   };
 }
 
-// --- movimentos de base ---
-
 function baseTypeIndex(block: FilterBlock): number {
   return block.lines.findIndex(
     (line) => !line.commented && line.keyword === "BaseType",
@@ -211,8 +209,6 @@ export function withBaseMove(
 
   return next;
 }
-
-// --- ajustes por bloco ---
 
 function applyTier(block: FilterBlock, tier: TierOverride): FilterBlock {
   let out = applyVisibility(block, tier.visible);
