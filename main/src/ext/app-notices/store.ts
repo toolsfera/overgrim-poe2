@@ -39,8 +39,15 @@ export class AppNoticeStore {
 
   async checkIfDue(): Promise<void> {
     const { url } = this.options;
-    if (!url) return;
-    if (this.checkedAt !== null && this.now() - this.checkedAt < DUE_MS) return;
+
+    if (!url) {
+      return;
+    }
+
+    if (this.checkedAt !== null && this.now() - this.checkedAt < DUE_MS) {
+      return;
+    }
+
     this.running ??= this.download(url)
       .then(({ notices, game }) => {
         this.notices = notices;
@@ -61,15 +68,30 @@ export class AppNoticeStore {
       signal: AbortSignal.timeout(TIMEOUT_MS),
       redirect: "error",
     });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
     const { bytes } = APP_NOTICES_LIMITS;
-    if (Number(response.headers.get("content-length") ?? 0) > bytes)
+
+    if (Number(response.headers.get("content-length") ?? 0) > bytes) {
       throw new Error("size");
+    }
+
     const body = await response.text();
-    if (Buffer.byteLength(body) > bytes) throw new Error("size");
+
+    if (Buffer.byteLength(body) > bytes) {
+      throw new Error("size");
+    }
+
     const raw: unknown = JSON.parse(body);
     const notices = readAppNotices(raw, PROJECT_URLS);
-    if (!notices) throw new Error("format");
+
+    if (!notices) {
+      throw new Error("format");
+    }
+
     return { notices, game: readLatestGame(raw) };
   }
 

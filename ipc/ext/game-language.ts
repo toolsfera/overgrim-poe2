@@ -36,11 +36,11 @@ export interface EnglishNames {
 }
 
 export function englishNamesFromConfig(ini: string): EnglishNames {
-  const on = (key: string) =>
+  const isOn = (key: string) =>
     new RegExp(`^${key}\\s*=\\s*true\\s*$`, "im").test(ini);
   return {
-    items: on("show_english_item_names"),
-    skills: on("show_english_skill_names"),
+    items: isOn("show_english_item_names"),
+    skills: isOn("show_english_skill_names"),
   };
 }
 

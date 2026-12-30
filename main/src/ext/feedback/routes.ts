@@ -38,7 +38,10 @@ export function feedbackRoutes(
       path: CLIENT_ERROR_ROUTE,
       handle: async ({ readText }) => {
         const message = parseJson(await readText(CLIENT_ERROR_BYTES));
-        if (typeof message === "string") feedback.clientError(message);
+
+        if (typeof message === "string") {
+          feedback.clientError(message);
+        }
       },
     },
   ];

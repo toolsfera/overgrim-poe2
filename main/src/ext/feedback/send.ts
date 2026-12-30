@@ -13,8 +13,12 @@ export async function sendFeedback(
   payload: FeedbackPayload,
   fetch: typeof globalThis.fetch,
 ): Promise<FeedbackResult> {
-  if (!url) return { ok: false, error: "not-ready" };
+  if (!url) {
+    return { ok: false, error: "not-ready" };
+  }
+
   let response: Response;
+
   try {
     response = await fetch(url, {
       method: "POST",
@@ -27,6 +31,7 @@ export async function sendFeedback(
   } catch {
     return { ok: false, error: "offline" };
   }
+
   if (response.status === 429) {
     const seconds = Number(response.headers.get("retry-after"));
     return {
@@ -35,9 +40,15 @@ export async function sendFeedback(
       retryMinutes: seconds > 0 ? Math.ceil(seconds / 60) : WAIT_MINUTES,
     };
   }
-  if (response.status === 400 || response.status === 413)
+
+  if (response.status === 400 || response.status === 413) {
     return { ok: false, error: "invalid" };
-  if (!response.ok) return { ok: false, error: "server" };
+  }
+
+  if (!response.ok) {
+    return { ok: false, error: "server" };
+  }
+
   // Uma página no lugar da resposta (site fora do ar, verificação de navegador) não é um envio.
   const body = (await response.json().catch(() => null)) as {
     code?: unknown;

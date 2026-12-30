@@ -16,6 +16,7 @@ export function syncStartWithWindows(
   if (opts.platform !== "win32" || !opts.isPackaged || opts.isPortable) {
     return false;
   }
+
   opts.setLoginItemSettings({ openAtLogin: enabled });
   return true;
 }

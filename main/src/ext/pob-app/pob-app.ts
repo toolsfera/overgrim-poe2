@@ -17,14 +17,18 @@ function isPobExe(name: string): boolean {
 
 async function exeIn(dir: string): Promise<string | null> {
   let entries: Dirent[];
+
   try {
     entries = await fs.readdir(dir, { withFileTypes: true });
   } catch {
     return null;
   }
+
   const exe = entries.find(
-    (e) =>
-      e.isFile() && isPobExe(e.name) && e.name.toLowerCase() !== "update.exe",
+    (entry) =>
+      entry.isFile() &&
+      isPobExe(entry.name) &&
+      entry.name.toLowerCase() !== "update.exe",
   );
   return exe ? path.join(dir, exe.name) : null;
 }
@@ -44,11 +48,16 @@ export async function findPobExe(opts: {
     opts.appData && path.join(opts.appData, INSTALL_DIR),
     opts.localAppData && path.join(opts.localAppData, "Programs", INSTALL_DIR),
     opts.pobFolder && path.dirname(path.resolve(opts.pobFolder)),
-  ].filter((d): d is string => Boolean(d));
+  ].filter((folder): folder is string => Boolean(folder));
+
   for (const dir of dirs) {
     const exe = await exeIn(dir);
-    if (exe) return exe;
+
+    if (exe) {
+      return exe;
+    }
   }
+
   return await (opts.search ?? searchPobExe)();
 }
 
@@ -74,8 +83,11 @@ export function tasklistPids(output: string, image: string): number[] {
 async function run(file: string, args: string[]): Promise<string> {
   return await new Promise((resolve, reject) => {
     execFile(file, args, { windowsHide: true }, (error, stdout) => {
-      if (error) reject(error);
-      else resolve(stdout);
+      if (error) {
+        reject(error);
+      } else {
+        resolve(stdout);
+      }
     });
   });
 }
@@ -100,14 +112,18 @@ export interface PobAppOptions {
 export async function pobAppStatus(
   opts: PobAppOptions,
 ): Promise<PobAppResponse> {
-  if (process.platform !== "win32") return { ok: false, error: "unsupported" };
+  if (process.platform !== "win32") {
+    return { ok: false, error: "unsupported" };
+  }
+
   const exe = await findPobExe(opts);
+
   try {
     const image = exe ? path.basename(exe) : DEFAULT_EXE;
     const running = tasklistHasImage(await listProcesses(image), image);
     return { ok: true, exe, running };
-  } catch (e) {
-    return { ok: false, error: "failed", detail: (e as Error).message };
+  } catch (error) {
+    return { ok: false, error: "failed", detail: (error as Error).message };
   }
 }
 
@@ -117,13 +133,21 @@ export async function pobAppStatus(
  */
 export async function openPobApp(opts: PobAppOptions): Promise<PobAppResponse> {
   const status = await pobAppStatus(opts);
-  if (!status.ok) return status;
+
+  if (!status.ok) {
+    return status;
+  }
+
   if (status.running) {
     const image = status.exe ? path.basename(status.exe) : DEFAULT_EXE;
     await bringToFront(tasklistPids(await listProcesses(image), image));
     return status;
   }
-  if (!status.exe) return { ok: false, error: "not-found" };
+
+  if (!status.exe) {
+    return { ok: false, error: "not-found" };
+  }
+
   try {
     await allowNextToFront();
     const child = spawn(status.exe, [], {
@@ -133,8 +157,8 @@ export async function openPobApp(opts: PobAppOptions): Promise<PobAppResponse> {
     });
     child.unref();
     return { ok: true, exe: status.exe, running: true };
-  } catch (e) {
-    return { ok: false, error: "failed", detail: (e as Error).message };
+  } catch (error) {
+    return { ok: false, error: "failed", detail: (error as Error).message };
   }
 }
 
@@ -145,12 +169,18 @@ export async function closePobApp(
   opts: PobAppOptions,
 ): Promise<PobAppResponse> {
   const status = await pobAppStatus(opts);
-  if (!status.ok || !status.running) return status;
+
+  if (!status.ok || !status.running) {
+    return status;
+  }
+
   const image = status.exe ? path.basename(status.exe) : DEFAULT_EXE;
+
   try {
     await run("taskkill", ["/IM", image]);
-  } catch (e) {
-    return { ok: false, error: "failed", detail: (e as Error).message };
+  } catch (error) {
+    return { ok: false, error: "failed", detail: (error as Error).message };
   }
+
   return { ok: true, exe: status.exe, running: false };
 }

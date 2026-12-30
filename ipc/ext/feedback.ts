@@ -81,22 +81,22 @@ const UUID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 /** O rascunho conferido e cortado nos limites, ou `null`. */
 export function readFeedbackDraft(raw: unknown): FeedbackDraft | null {
   if (!raw || typeof raw !== "object") return null;
-  const r = raw as Record<string, unknown>;
+  const draft = raw as Record<string, unknown>;
   const text = (key: string) =>
-    typeof r[key] === "string" ? r[key].trim() : "";
-  const kind = FEEDBACK_KINDS.find((k) => k === r.kind);
+    typeof draft[key] === "string" ? draft[key].trim() : "";
+  const kind = FEEDBACK_KINDS.find((key) => key === draft.kind);
   const message = text("message").slice(0, FEEDBACK_LIMITS.message);
   if (!kind || message.length < FEEDBACK_LIMITS.messageMin) return null;
-  if (typeof r.id !== "string" || !UUID.test(r.id)) return null;
+  if (typeof draft.id !== "string" || !UUID.test(draft.id)) return null;
   return {
-    id: r.id,
+    id: draft.id,
     kind,
     message,
     area: text("area")
       .replace(/[^a-z0-9-]/g, "")
       .slice(0, FEEDBACK_LIMITS.area),
     contact: text("contact").slice(0, FEEDBACK_LIMITS.contact),
-    canPublish: kind === "praise" && r.canPublish === true,
+    canPublish: kind === "praise" && draft.canPublish === true,
     itemText: head(text("itemText"), FEEDBACK_LIMITS.itemText),
     log: fitLog(text("log")),
   };
@@ -158,7 +158,7 @@ export function cleanLog(log: string, names: readonly string[] = []): string {
     )
     .replace(/\b[0-9a-f]{32,}\b/gi, "***");
   // Nome curto apagaria pedaços de palavra comum.
-  for (const name of names.filter((n) => n.trim().length >= 3))
+  for (const name of names.filter((name) => name.trim().length >= 3))
     text = text.replace(
       new RegExp(
         `(?<![\\p{L}\\p{N}])${escape(name.trim())}(?![\\p{L}\\p{N}])`,

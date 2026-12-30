@@ -27,7 +27,10 @@ export async function localFunction<T = unknown>(
   opts: LocalFunctionOptions = {},
 ): Promise<T | null> {
   const enabled = opts.enabled ?? Boolean(process.env.VITE_DEV_SERVER_URL);
-  if (!enabled || !VALID_NAME.test(name)) return null;
+
+  if (!enabled || !VALID_NAME.test(name)) {
+    return null;
+  }
 
   const rootDir = opts.rootDir ?? path.resolve(__dirname, "../..");
   const script = path.join(
@@ -61,15 +64,18 @@ export async function localFunction<T = unknown>(
           resolve(null);
           return;
         }
+
         const lines = stdout
           .split(/\r?\n/)
           .map((line) => line.trim())
           .filter((line) => line.length > 0);
         const last = lines[lines.length - 1];
+
         if (!last || last === "null") {
           resolve(null);
           return;
         }
+
         try {
           resolve(JSON.parse(last) as T);
         } catch {

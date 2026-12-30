@@ -43,16 +43,21 @@ export function serveRoutes(
   devServerUrl?: string,
 ): void {
   server.addListener("request", (req, res) => {
-    if (!req.url?.startsWith(EXT_API_PREFIX)) return;
+    if (!req.url?.startsWith(EXT_API_PREFIX)) {
+      return;
+    }
 
     const port = (server.address() as AddressInfo | null)?.port ?? 0;
+
     if (!isTrustedAppRequest(req, appOrigins(port, devServerUrl))) {
       sendJson(res, 403, { error: "forbidden" });
       return;
     }
 
     void answer(routes, req, res).catch((error: unknown) => {
-      if (!res.headersSent) sendJson(res, 500, { error: String(error) });
+      if (!res.headersSent) {
+        sendJson(res, 500, { error: String(error) });
+      }
     });
   });
 }
@@ -70,7 +75,9 @@ async function answer(
   );
 
   try {
-    if (!route) throw new HttpError(404, "not-found");
+    if (!route) {
+      throw new HttpError(404, "not-found");
+    }
 
     const body = await route.handle({
       url,
@@ -83,10 +90,17 @@ async function answer(
       res.end();
       return;
     }
+
     sendJson(res, 200, body);
   } catch (error) {
-    if (error instanceof BodyTooLarge) return;
-    if (!(error instanceof HttpError)) throw error;
+    if (error instanceof BodyTooLarge) {
+      return;
+    }
+
+    if (!(error instanceof HttpError)) {
+      throw error;
+    }
+
     sendJson(res, error.status, { error: error.code, ...error.details });
   }
 }
@@ -101,11 +115,13 @@ async function readText(
 
     req.on("data", (chunk: Buffer) => {
       size += chunk.length;
+
       if (size > maxBytes) {
         req.destroy();
         reject(new BodyTooLarge());
         return;
       }
+
       chunks.push(chunk);
     });
     req.on("end", () => {

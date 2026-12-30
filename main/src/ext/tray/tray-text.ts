@@ -51,21 +51,21 @@ const pt: TrayText = {
   checkingUpdate: "Procurando atualização…",
   upToDate: "Procurar atualização (está em dia)",
   updateFailed: "Procurar atualização (a última falhou)",
-  downloadingUpdate: (v) => `Baixando a versão ${v}…`,
-  installUpdate: (v) => `Instalar a versão ${v} e reiniciar`,
-  downloadUpdate: (v) => `Baixar a versão ${v}`,
+  downloadingUpdate: (version) => `Baixando a versão ${version}…`,
+  installUpdate: (version) => `Instalar a versão ${version} e reiniciar`,
+  downloadUpdate: (version) => `Baixar a versão ${version}`,
   openSite: "Site e manual",
   openConfigFolder: "Abrir pasta de configuração",
   configFolderError: "Não foi possível abrir a pasta de configuração.",
   quit: "Sair",
   updateDialog: {
-    upToDate: (v) => `Você já está na versão mais recente (${v}).`,
-    downloading: (v) =>
-      `A versão ${v} está disponível e já está sendo baixada. Aviso quando terminar.`,
-    downloaded: (v) =>
-      `A versão ${v} foi baixada. Instalar agora? O addon reinicia.`,
-    available: (v) =>
-      `A versão ${v} está disponível. Baixe pela página de versões.`,
+    upToDate: (version) => `Você já está na versão mais recente (${version}).`,
+    downloading: (version) =>
+      `A versão ${version} está disponível e já está sendo baixada. Aviso quando terminar.`,
+    downloaded: (version) =>
+      `A versão ${version} foi baixada. Instalar agora? O addon reinicia.`,
+    available: (version) =>
+      `A versão ${version} está disponível. Baixe pela página de versões.`,
     notPublished:
       "Não encontrei nenhuma versão publicada. A página de versões do projeto não está acessível (repositório privado ou sem versões publicadas).",
     failed:
@@ -92,21 +92,21 @@ const en: TrayText = {
   checkingUpdate: "Checking for updates…",
   upToDate: "Check for updates (up to date)",
   updateFailed: "Check for updates (last check failed)",
-  downloadingUpdate: (v) => `Downloading version ${v}…`,
-  installUpdate: (v) => `Install version ${v} and restart`,
-  downloadUpdate: (v) => `Download version ${v}`,
+  downloadingUpdate: (version) => `Downloading version ${version}…`,
+  installUpdate: (version) => `Install version ${version} and restart`,
+  downloadUpdate: (version) => `Download version ${version}`,
   openSite: "Website and manual",
   openConfigFolder: "Open config folder",
   configFolderError: "Could not open the config folder.",
   quit: "Quit",
   updateDialog: {
-    upToDate: (v) => `You're on the latest version (${v}).`,
-    downloading: (v) =>
-      `Version ${v} is available and is being downloaded. You'll be notified when it's ready.`,
-    downloaded: (v) =>
-      `Version ${v} has been downloaded. Install now? The addon will restart.`,
-    available: (v) =>
-      `Version ${v} is available. Download it from the releases page.`,
+    upToDate: (version) => `You're on the latest version (${version}).`,
+    downloading: (version) =>
+      `Version ${version} is available and is being downloaded. You'll be notified when it's ready.`,
+    downloaded: (version) =>
+      `Version ${version} has been downloaded. Install now? The addon will restart.`,
+    available: (version) =>
+      `Version ${version} is available. Download it from the releases page.`,
     notPublished:
       "No published version was found. The project's releases page isn't reachable (private repository or no releases yet).",
     failed: "Couldn't check for updates. Check your connection and try again.",

@@ -40,11 +40,18 @@ export async function findPobEngine(
   where: PobAppOptions,
 ): Promise<string | null> {
   const exe = await findPobExe(where);
-  if (!exe) return null;
+
+  if (!exe) {
+    return null;
+  }
+
   const dir = path.dirname(exe);
+
   try {
-    for (const file of ["lua51.dll", "Launch.lua"])
+    for (const file of ["lua51.dll", "Launch.lua"]) {
       await fs.access(path.join(dir, file));
+    }
+
     return dir;
   } catch {
     return null;
@@ -96,14 +103,25 @@ export class PobEngine {
       .update(JSON.stringify(character))
       .digest("hex");
     const turn = this.queue.then(async () => {
-      if (this.imported?.id === id) return this.imported.xml;
+      if (this.imported?.id === id) {
+        return this.imported.xml;
+      }
+
       clearTimeout(this.idle);
+
       try {
-        if (!this.child || this.pobDir !== pobDir) await this.open(pobDir);
+        if (!this.child || this.pobDir !== pobDir) {
+          await this.open(pobDir);
+        }
+
         // A build aberta no motor passa a ser esta.
         this.build = "";
         const reply = await this.exchange({ op: "import", xml, character });
-        if (!reply.ok || typeof reply.result !== "string") return null;
+
+        if (!reply.ok || typeof reply.result !== "string") {
+          return null;
+        }
+
         this.imported = { id, xml: reply.result };
         return reply.result;
       } catch {
@@ -137,33 +155,55 @@ export class PobEngine {
       .digest("hex");
     const key = `${id}:${JSON.stringify(query)}`;
     const known = this.answers.get(key);
+
     if (known) {
       this.rest();
       return known;
     }
+
     try {
-      if (!this.child || this.pobDir !== pobDir) await this.open(pobDir);
+      if (!this.child || this.pobDir !== pobDir) {
+        await this.open(pobDir);
+      }
+
       if (this.build !== id) {
         this.build = "";
         const loaded = await this.exchange({ op: "load", ...build });
-        if (!loaded.ok) return this.failed(loaded.detail);
+
+        if (!loaded.ok) {
+          return this.failed(loaded.detail);
+        }
+
         this.build = id;
       }
+
       const reply = await this.exchange(query);
-      if (!reply.ok) return this.failed(reply.detail);
+
+      if (!reply.ok) {
+        return this.failed(reply.detail);
+      }
+
       const response = {
         ok: true,
         result: reply.result,
       } as PobEngineResponse;
       this.answers.set(key, response);
       const [oldest] = this.answers.keys();
-      if (this.answers.size > MAX_ANSWERS) this.answers.delete(oldest);
+
+      if (this.answers.size > MAX_ANSWERS) {
+        this.answers.delete(oldest);
+      }
+
       return response;
-    } catch (e) {
+    } catch (error) {
       // Travou ou caiu: o próximo pedido abre outro processo.
       this.stop();
-      if (e instanceof EngineTimeout) return { ok: false, error: "timeout" };
-      return this.failed((e as Error).message);
+
+      if (error instanceof EngineTimeout) {
+        return { ok: false, error: "timeout" };
+      }
+
+      return this.failed((error as Error).message);
     } finally {
       this.rest();
     }
@@ -187,13 +227,15 @@ export class PobEngine {
     await fs.mkdir(userDir, { recursive: true });
     this.child = start(pobDir, await this.scriptsDir());
     this.pobDir = pobDir;
+
     try {
       // O jogo vem antes da conta.
-      if (this.child.pid)
+      if (this.child.pid) {
         os.setPriority(
           this.child.pid,
           os.constants.priority.PRIORITY_BELOW_NORMAL,
         );
+      }
     } catch {
       // Sem permissão para mudar a prioridade: segue na normal.
     }
@@ -208,6 +250,7 @@ export class PobEngine {
         // Próxima candidata.
       }
     }
+
     throw new Error("engine scripts not found");
   }
 
@@ -242,8 +285,13 @@ export class PobEngine {
       };
       child.on("message", (message) => {
         const reply = message as { id: number; text: string };
-        if (reply.id !== id) return;
+
+        if (reply.id !== id) {
+          return;
+        }
+
         done();
+
         try {
           resolve(JSON.parse(reply.text) as { ok: boolean });
         } catch {
@@ -254,9 +302,9 @@ export class PobEngine {
         done();
         reject(new Error(`engine exited (${code ?? "killed"})`));
       });
-      child.on("error", (e) => {
+      child.on("error", (error) => {
         done();
-        reject(e);
+        reject(error);
       });
       child.send({ id, text: JSON.stringify(request) });
     });

@@ -26,6 +26,7 @@ export function resolveAutoUpdatePolicy(
       allowAutoCheck: opts.enabled,
     };
   }
+
   if (opts.hasNoUpdatesFlag) {
     return {
       noDownloadReason: "disabled-by-flag",
@@ -34,6 +35,7 @@ export function resolveAutoUpdatePolicy(
       allowAutoCheck: false,
     };
   }
+
   if (!opts.enabled) {
     return {
       noDownloadReason: "disabled-by-setting",
@@ -42,6 +44,7 @@ export function resolveAutoUpdatePolicy(
       allowAutoCheck: false,
     };
   }
+
   return {
     noDownloadReason: null,
     autoDownload: true,

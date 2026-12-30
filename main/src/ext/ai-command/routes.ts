@@ -38,6 +38,7 @@ async function runAi(
   const request = parseJson(body) as
     { prompt?: unknown; research?: unknown } | null | undefined;
   const prompt = request?.prompt;
+
   if (typeof prompt !== "string" || prompt.length > AI_MAX_PROMPT_CHARS) {
     return {
       ok: false,
@@ -46,10 +47,17 @@ async function runAi(
   }
 
   const { ai } = await savedAddonSettings(loadConfig);
-  if (!ai.enabled) return { ok: false, error: { kind: "disabled" } };
-  if (!ai.command) return { ok: false, error: { kind: "not-configured" } };
+
+  if (!ai.enabled) {
+    return { ok: false, error: { kind: "disabled" } };
+  }
+
+  if (!ai.command) {
+    return { ok: false, error: { kind: "not-configured" } };
+  }
 
   const delivery = deliverPrompt(ai.args, prompt);
+
   if (!delivery.ok) {
     return {
       ok: false,

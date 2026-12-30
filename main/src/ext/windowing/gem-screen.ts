@@ -5,7 +5,7 @@ const POLL_MS = 650;
 const LEAVE_CONFIRM_TICKS = 2;
 const CENTER_FRACS = [0.46, 0.48, 0.5, 0.52, 0.54, 0.56];
 
-type PixelCheck = (r: number, g: number, b: number) => boolean;
+type PixelCheck = (red: number, green: number, blue: number) => boolean;
 
 /**
  * Amostra leve de pixels (BGRA) em uma caixa relativa à altura da janela e ao centro horizontal.
@@ -14,30 +14,38 @@ function regionFrac(
   bgra: Uint8Array,
   width: number,
   height: number,
-  cx: number,
+  centerX: number,
   dx0: number,
   dy0: number,
   dx1: number,
   dy1: number,
   pred: PixelCheck,
 ): number {
-  const x0 = Math.max(0, Math.floor(cx + dx0 * height));
-  const y0 = Math.max(0, Math.floor(dy0 * height));
-  const x1 = Math.min(width, Math.floor(cx + dx1 * height));
-  const y1 = Math.min(height, Math.floor(dy1 * height));
-  if (x1 <= x0 || y1 <= y0) return 0;
+  const startX = Math.max(0, Math.floor(centerX + dx0 * height));
+  const startY = Math.max(0, Math.floor(dy0 * height));
+  const endX = Math.min(width, Math.floor(centerX + dx1 * height));
+  const endY = Math.min(height, Math.floor(dy1 * height));
 
-  const stepX = Math.max(1, Math.floor((x1 - x0) / 24));
-  const stepY = Math.max(1, Math.floor((y1 - y0) / 12));
+  if (endX <= startX || endY <= startY) {
+    return 0;
+  }
+
+  const stepX = Math.max(1, Math.floor((endX - startX) / 24));
+  const stepY = Math.max(1, Math.floor((endY - startY) / 12));
   let total = 0;
   let hits = 0;
-  for (let y = y0; y < y1; y += stepY) {
-    for (let x = x0; x < x1; x += stepX) {
-      const i = (y * width + x) * 4;
+
+  for (let posY = startY; posY < endY; posY += stepY) {
+    for (let posX = startX; posX < endX; posX += stepX) {
+      const i = (posY * width + posX) * 4;
       total++;
-      if (pred(bgra[i + 2], bgra[i + 1], bgra[i])) hits++;
+
+      if (pred(bgra[i + 2], bgra[i + 1], bgra[i])) {
+        hits++;
+      }
     }
   }
+
   return total > 0 ? hits / total : 0;
 }
 
@@ -54,47 +62,58 @@ export function detectGemCuttingScreen(
   if (width < 320 || height < 240 || bgra.length < width * height * 4) {
     return false;
   }
+
   for (const frac of CENTER_FRACS) {
-    const cx = width * frac;
+    const centerX = width * frac;
     const gold = regionFrac(
       bgra,
       width,
       height,
-      cx,
+      centerX,
       -0.1,
       0.042,
       0.1,
       0.062,
-      (r, g, b) => r > 145 && g > 115 && r - b > 30,
+      (red, green, blue) => red > 145 && green > 115 && red - blue > 30,
     );
-    if (gold < 0.35) continue;
+
+    if (gold < 0.35) {
+      continue;
+    }
 
     const closeRed = regionFrac(
       bgra,
       width,
       height,
-      cx,
+      centerX,
       0.355,
       0.062,
       0.388,
       0.09,
-      (r, g, b) => r > 115 && g < 70 && b < 60,
+      (red, green, blue) => red > 115 && green < 70 && blue < 60,
     );
-    if (closeRed < 0.025) continue;
+
+    if (closeRed < 0.025) {
+      continue;
+    }
 
     const searchDark = regionFrac(
       bgra,
       width,
       height,
-      cx,
+      centerX,
       -0.11,
       0.91,
       0.11,
       0.935,
-      (r, g, b) => r < 55 && g < 55 && b < 55,
+      (red, green, blue) => red < 55 && green < 55 && blue < 55,
     );
-    if (searchDark >= 0.55) return true;
+
+    if (searchDark >= 0.55) {
+      return true;
+    }
   }
+
   return false;
 }
 
@@ -133,22 +152,34 @@ export function watchGemScreen(
       stop();
       return;
     }
+
     const { width, height } = poeWindow.bounds;
-    if (width <= 0 || height <= 0) return;
+
+    if (width <= 0 || height <= 0) {
+      return;
+    }
 
     let buf: Buffer;
+
     try {
       buf = poeWindow.screenshot();
     } catch {
       return;
     }
-    if (buf.length < width * height * 4) return;
+
+    if (buf.length < width * height * 4) {
+      return;
+    }
 
     if (detectGemCuttingScreen(buf, width, height)) {
       nonCutStreak = 0;
-      if (current !== "cut") emitScreen("cut");
+
+      if (current !== "cut") {
+        emitScreen("cut");
+      }
     } else if (current !== "skills") {
       nonCutStreak++;
+
       if (nonCutStreak >= LEAVE_CONFIRM_TICKS) {
         nonCutStreak = 0;
         emitScreen("skills");
@@ -158,7 +189,9 @@ export function watchGemScreen(
 
   const sync = (): void => {
     if (watching && isLive()) {
-      if (timer === undefined) timer = setInterval(poll, POLL_MS);
+      if (timer === undefined) {
+        timer = setInterval(poll, POLL_MS);
+      }
     } else {
       stop();
     }

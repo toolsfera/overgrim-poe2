@@ -23,6 +23,7 @@ export async function readGameLanguage(
           "Path of Exile 2",
           "poe2_production_Config.ini",
         );
+
   try {
     const ini = await fs.readFile(file, "utf8");
     return {

@@ -33,8 +33,8 @@ export interface AppNotice {
 const LEVELS: readonly string[] = ["info", "attention", "urgent"];
 const VERSION = /^(?:\d{1,4}\.\d{1,4}\.\d{1,4})?$/;
 
-const isRecord = (v: unknown): v is Record<string, unknown> =>
-  !!v && typeof v === "object" && !Array.isArray(v);
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  !!value && typeof value === "object" && !Array.isArray(value);
 
 /** `https://site` e `https://site/...`, nunca `https://site.outro.com`. */
 function isInside(homes: readonly string[], url: string): boolean {
@@ -104,11 +104,13 @@ export function readLatestGame(raw: unknown): string | null {
     : null;
 }
 
-function compareVersions(a: string, b: string): number {
+function compareVersions(left: string, right: string): number {
   // "0.2.0-beta.1" conta como 0.2.0.
-  const [x, y] = [a, b].map((v) => v.split("-")[0].split(".").map(Number));
-  const at = x.findIndex((part, i) => part !== y[i]);
-  return at < 0 ? 0 : x[at] - y[at];
+  const [leftParts, rightParts] = [left, right].map((version) =>
+    version.split("-")[0].split(".").map(Number),
+  );
+  const index = leftParts.findIndex((part, i) => part !== rightParts[i]);
+  return index < 0 ? 0 : leftParts[index] - rightParts[index];
 }
 
 /** Os que valem para esta versão do app, agora. */

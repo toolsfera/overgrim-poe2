@@ -8,7 +8,10 @@ import { HttpError, parseJson, type Route } from "./router";
 import type { ToolStorage } from "./tool-storage";
 
 function keyOf(rest: string): ToolStorageKey {
-  if (!isToolStorageKey(rest)) throw new HttpError(404, "not-found");
+  if (!isToolStorageKey(rest)) {
+    throw new HttpError(404, "not-found");
+  }
+
   return rest;
 }
 
@@ -29,9 +32,11 @@ export function toolStorageRoutes(storage: ToolStorage): Route[] {
       handle: async ({ rest, readText }) => {
         const key = keyOf(rest);
         const body = await readText(TOOL_STORAGE_MAX_BYTES);
+
         if (parseJson(body) === undefined) {
           throw new HttpError(400, "invalid-json");
         }
+
         await storage.write(key, body);
       },
     },

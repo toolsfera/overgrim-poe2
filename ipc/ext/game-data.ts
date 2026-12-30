@@ -69,12 +69,12 @@ export const isGameVersion = (version: unknown): version is string =>
   typeof version === "string" && GAME.test(version);
 
 /** Negativo se `a` é mais velha que `b`. Versão que não dá para ler não é nem mais nova nem mais velha. */
-export function compareGameVersions(a: string, b: string): number {
-  const x = gameParts(a);
-  const y = gameParts(b);
-  if (!x || !y) return 0;
-  const at = x.findIndex((part, i) => part !== y[i]);
-  return at < 0 ? 0 : x[at] - y[at];
+export function compareGameVersions(left: string, right: string): number {
+  const leftParts = gameParts(left);
+  const rightParts = gameParts(right);
+  if (!leftParts || !rightParts) return 0;
+  const index = leftParts.findIndex((part, i) => part !== rightParts[i]);
+  return index < 0 ? 0 : leftParts[index] - rightParts[index];
 }
 
 /**
@@ -97,8 +97,8 @@ export function gameVersionFromExport(
     : base;
 }
 
-const isRecord = (v: unknown): v is Record<string, unknown> =>
-  !!v && typeof v === "object" && !Array.isArray(v);
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  !!value && typeof value === "object" && !Array.isArray(value);
 
 /** Um manifesto feito para uma versão do app depois desta. */
 export const isNewerFormat = (raw: unknown): boolean =>
@@ -141,9 +141,11 @@ export function readManifest(raw: unknown): GameDataManifest | null {
     export: raw.export,
     builtAt,
     files: checked,
-    changes: changes.flatMap((c) =>
-      isRecord(c) && typeof c.pt === "string" && typeof c.en === "string"
-        ? [{ pt: c.pt.slice(0, 300), en: c.en.slice(0, 300) }]
+    changes: changes.flatMap((change) =>
+      isRecord(change) &&
+      typeof change.pt === "string" &&
+      typeof change.en === "string"
+        ? [{ pt: change.pt.slice(0, 300), en: change.en.slice(0, 300) }]
         : [],
     ),
   };

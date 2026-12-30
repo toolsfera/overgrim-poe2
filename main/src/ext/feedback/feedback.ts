@@ -53,7 +53,11 @@ export class Feedback {
     raw: unknown,
   ): Promise<FeedbackResult> {
     const draft = readFeedbackDraft(raw);
-    if (!draft) return { ok: false, error: "invalid" };
+
+    if (!draft) {
+      return { ok: false, error: "invalid" };
+    }
+
     const settings = readConfig(config);
     return await sendFeedback(
       this.deps.url,
@@ -71,8 +75,15 @@ export class Feedback {
   /** Um erro que se repete em cada quadro não pode encher o log. */
   clientError(message: string): void {
     const text = message.trim().slice(0, ERROR_CHARS);
-    if (!text || text === this.lastError) return;
-    if (++this.errors > ERRORS_PER_SESSION) return;
+
+    if (!text || text === this.lastError) {
+      return;
+    }
+
+    if (++this.errors > ERRORS_PER_SESSION) {
+      return;
+    }
+
     this.lastError = text;
     this.deps.writeLog(`error [renderer] ${text}`);
   }
@@ -102,11 +113,13 @@ interface Settings {
 
 function readConfig(config: string | null): Settings {
   let raw: Record<string, unknown> = {};
+
   try {
     raw = (JSON.parse(config ?? "{}") ?? {}) as Record<string, unknown>;
   } catch {
     // Configuração estragada: o relato vai sem estes campos.
   }
+
   const text = (value: unknown) => (typeof value === "string" ? value : "");
   return {
     account: text(raw.accountName),
@@ -117,11 +130,13 @@ function readConfig(config: string | null): Settings {
 
 function names(settings: Settings, character: string): string[] {
   let user = "";
+
   try {
     user = os.userInfo().username;
   } catch {
     // Sem perfil de usuário: a pasta do Windows já é apagada pelo caminho.
   }
+
   // "Conta#1234" também aparece só como "Conta".
   return [user, settings.account, settings.account.split("#")[0], character];
 }

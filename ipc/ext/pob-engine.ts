@@ -172,32 +172,38 @@ export function readEngineBuild(value: unknown): EngineBuild | null {
 /** A pergunta que veio da tela, conferida; `null` se não é nenhuma das conhecidas. */
 export function readEngineQuery(value: unknown): EngineQuery | null {
   if (typeof value !== "object" || value === null) return null;
-  const { op, index, slot, mods, text, without, swaps } = value as Record<
-    string,
-    unknown
-  >;
-  if (op === "skills") return { op };
-  if (op === "item") {
+  const {
+    op: operation,
+    index,
+    slot,
+    mods,
+    text,
+    without,
+    swaps,
+  } = value as Record<string, unknown>;
+  if (operation === "skills") return { op: operation };
+  if (operation === "item") {
     const piece = { slot, text };
     return isPiece(piece)
       ? {
-          op,
+          op: operation,
           slot: piece.slot,
           text: piece.text,
           ...(without === true ? { without } : {}),
         }
       : null;
   }
-  if (op === "swaps") return isSwapList(swaps) ? { op, swaps } : null;
+  if (operation === "swaps")
+    return isSwapList(swaps) ? { op: operation, swaps } : null;
   if (!isIndex(index)) return null;
-  if (op === "supports")
+  if (operation === "supports")
     return slot === undefined
-      ? { op, index }
+      ? { op: operation, index }
       : isIndex(slot)
-        ? { op, index, slot }
+        ? { op: operation, index, slot }
         : null;
   if (
-    op === "mods" &&
+    operation === "mods" &&
     Array.isArray(mods) &&
     mods.length <= POB_ENGINE_MAX_MODS &&
     mods.every(
@@ -207,6 +213,6 @@ export function readEngineQuery(value: unknown): EngineQuery | null {
         lines.every((line) => typeof line === "string" && line.length <= 300),
     )
   )
-    return { op, index, mods: mods as string[][] };
+    return { op: operation, index, mods: mods as string[][] };
   return null;
 }

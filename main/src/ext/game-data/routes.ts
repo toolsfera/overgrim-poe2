@@ -48,6 +48,7 @@ export function gameDataRoutes({
           void gameData.checkIfDue();
           void appNotices?.checkIfDue();
         }
+
         return await status();
       },
     },

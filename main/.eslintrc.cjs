@@ -1,3 +1,23 @@
+// [ext]
+const SHORT_NAMES = [
+  "i",
+  "_",
+  "id",
+  "to",
+  "ok",
+  "pt",
+  "en",
+  "ms",
+  "px",
+  "fs",
+  "ip",
+  "os",
+  "ui",
+  "db",
+  "ai",
+];
+const BLOCKS = ["function", "class", "if", "for", "while", "switch", "try"];
+
 module.exports = {
   root: true,
   env: {
@@ -46,6 +66,25 @@ module.exports = {
       files: ["*.ts"],
       parserOptions: {
         project: "./tsconfig.json",
+      },
+    },
+    // [ext] As mesmas regras de leitura do renderer (renderer/eslint.config.mjs).
+    {
+      files: ["src/ext/**/*.ts"],
+      rules: {
+        "id-length": [
+          "error",
+          { min: 3, properties: "never", exceptions: SHORT_NAMES },
+        ],
+        "curly": ["error", "all"],
+        "no-else-return": ["error", { allowElseIf: false }],
+        "no-lonely-if": "error",
+        "max-depth": ["error", 4],
+        "padding-line-between-statements": [
+          "error",
+          { blankLine: "always", prev: "*", next: BLOCKS },
+          { blankLine: "always", prev: BLOCKS, next: "*" },
+        ],
       },
     },
   ],

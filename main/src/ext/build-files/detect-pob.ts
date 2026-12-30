@@ -22,15 +22,19 @@ function isPoe2Exe(dir: string, name: string): boolean {
 type Match = (dir: string, entries: Dirent[]) => string | null;
 
 const buildsBesideExe: Match = (dir, entries) => {
-  const hasExe = entries.some((e) => e.isFile() && isPobExe(e.name));
+  const hasExe = entries.some(
+    (entry) => entry.isFile() && isPobExe(entry.name),
+  );
   const builds = entries.find(
-    (e) => e.isDirectory() && e.name.toLowerCase() === "builds",
+    (entry) => entry.isDirectory() && entry.name.toLowerCase() === "builds",
   );
   return hasExe && builds ? path.join(dir, builds.name) : null;
 };
 
 const poe2Exe: Match = (dir, entries) => {
-  const exe = entries.find((e) => e.isFile() && isPoe2Exe(dir, e.name));
+  const exe = entries.find(
+    (entry) => entry.isFile() && isPoe2Exe(dir, entry.name),
+  );
   return exe ? path.join(dir, exe.name) : null;
 };
 
@@ -40,10 +44,15 @@ async function searchPortablePob(
   match: Match,
 ): Promise<string | null> {
   const budget = { dirs: 0 };
+
   for (const root of roots) {
     const found = await searchDir(root, 0, budget, match);
-    if (found) return found;
+
+    if (found) {
+      return found;
+    }
   }
+
   return null;
 }
 
@@ -53,8 +62,12 @@ async function searchDir(
   budget: { dirs: number },
   match: Match,
 ): Promise<string | null> {
-  if (budget.dirs++ >= MAX_DIRS) return null;
+  if (budget.dirs++ >= MAX_DIRS) {
+    return null;
+  }
+
   let entries: Dirent[];
+
   try {
     entries = await fs.readdir(dir, { withFileTypes: true });
   } catch {
@@ -62,21 +75,38 @@ async function searchDir(
   }
 
   const hit = match(dir, entries);
-  if (hit) return hit;
 
-  if (depth >= MAX_DEPTH) return null;
+  if (hit) {
+    return hit;
+  }
+
+  if (depth >= MAX_DEPTH) {
+    return null;
+  }
+
   for (const entry of entries) {
-    if (!entry.isDirectory()) continue;
+    if (!entry.isDirectory()) {
+      continue;
+    }
+
     const name = entry.name.toLowerCase();
-    if (name.startsWith(".") || SKIP_DIRS.has(name)) continue;
+
+    if (name.startsWith(".") || SKIP_DIRS.has(name)) {
+      continue;
+    }
+
     const found = await searchDir(
       path.join(dir, entry.name),
       depth + 1,
       budget,
       match,
     );
-    if (found) return found;
+
+    if (found) {
+      return found;
+    }
   }
+
   return null;
 }
 
@@ -96,7 +126,7 @@ function commonRoots(documentsDir: string): string[] {
     path.join(home, "Downloads"),
     process.env.APPDATA,
     process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, "Programs"),
-  ].filter((r): r is string => Boolean(r));
+  ].filter((folder): folder is string => Boolean(folder));
 }
 
 let cachedExe: { exe: string | null; at: number } | null = null;
@@ -108,13 +138,18 @@ export async function searchPobExe(
   roots: string[] = [
     ...commonRoots(path.join(os.homedir(), "Documents")),
     ...[process.env.ProgramFiles, process.env["ProgramFiles(x86)"]].filter(
-      (r): r is string => Boolean(r),
+      (folder): folder is string => Boolean(folder),
     ),
   ],
 ): Promise<string | null> {
-  if (cachedExe?.exe && (await isFile(cachedExe.exe))) return cachedExe.exe;
-  if (cachedExe && Date.now() - cachedExe.at < EXE_RETRY_AFTER_MS)
+  if (cachedExe?.exe && (await isFile(cachedExe.exe))) {
     return cachedExe.exe;
+  }
+
+  if (cachedExe && Date.now() - cachedExe.at < EXE_RETRY_AFTER_MS) {
+    return cachedExe.exe;
+  }
+
   const exe = await searchPortablePob(roots, poe2Exe);
   cachedExe = { exe, at: Date.now() };
   return exe;
@@ -141,11 +176,18 @@ export async function detectPobBuildsFolder(
   documentsDir: string,
 ): Promise<string> {
   const standard = path.join(documentsDir, "Path of Building (PoE2)", "Builds");
-  if (await isDirectory(standard)) return standard;
 
-  if (cached && (await isDirectory(cached.folder))) return cached.folder;
-  if (cached?.folder === standard && Date.now() - cached.at < RETRY_AFTER_MS)
+  if (await isDirectory(standard)) {
     return standard;
+  }
+
+  if (cached && (await isDirectory(cached.folder))) {
+    return cached.folder;
+  }
+
+  if (cached?.folder === standard && Date.now() - cached.at < RETRY_AFTER_MS) {
+    return standard;
+  }
 
   const found = await searchPortablePob(
     commonRoots(documentsDir),

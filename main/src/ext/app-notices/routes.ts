@@ -16,6 +16,7 @@ export function appNoticeRoutes(
         if ((await savedAddonSettings(loadConfig)).autoGameData) {
           await notices.checkIfDue();
         }
+
         return notices.current();
       },
     },

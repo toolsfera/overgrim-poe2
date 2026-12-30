@@ -50,13 +50,20 @@ export class CharacterImports {
       this.restored = true;
       await this.restore();
     }
+
     const file = path.join(pobDir, FILE);
+
     try {
       const { mtimeMs, size } = await fs.stat(file);
       const seen = `${file}@${mtimeMs}`;
-      if (this.seen === seen || size > MAX_BYTES) return this.last;
+
+      if (this.seen === seen || size > MAX_BYTES) {
+        return this.last;
+      }
+
       const character = readImport(JSON.parse(await fs.readFile(file, "utf8")));
       this.seen = seen;
+
       if (character && mtimeMs > (this.last?.modifiedMs ?? 0)) {
         this.last = { character, modifiedMs: mtimeMs };
         await fs.writeFile(this.copy, JSON.stringify(this.last), "utf8");
@@ -64,6 +71,7 @@ export class CharacterImports {
     } catch {
       // Sem importação, ou o PoB ainda está gravando: na próxima volta ele estará inteiro.
     }
+
     return this.last;
   }
 
@@ -73,8 +81,10 @@ export class CharacterImports {
         modifiedMs?: unknown;
       } | null;
       const character = readImport(saved);
-      if (character && typeof saved?.modifiedMs === "number")
+
+      if (character && typeof saved?.modifiedMs === "number") {
         this.last = { character, modifiedMs: saved.modifiedMs };
+      }
     } catch {
       // Sem cópia ou estragada: a próxima importação a faz.
     }
@@ -90,18 +100,24 @@ export class CharacterImports {
     read: (file: string) => Promise<string | null>,
   ): Promise<BuildFileEntry | null> {
     const { name } = found.character;
+
     for (const entry of [...files].sort(
-      (a, b) => b.modifiedMs - a.modifiedMs,
+      (left, right) => right.modifiedMs - left.modifiedMs,
     )) {
       const key = `${name}|${entry.file}@${entry.modifiedMs}`;
       let owner = this.owners.get(key);
+
       if (owner === undefined) {
         const xml = await read(entry.file);
         owner = xml !== null && isBuildOf(xml, name);
         this.owners.set(key, owner);
       }
-      if (owner) return entry.modifiedMs < found.modifiedMs ? entry : null;
+
+      if (owner) {
+        return entry.modifiedMs < found.modifiedMs ? entry : null;
+      }
     }
+
     return null;
   }
 }

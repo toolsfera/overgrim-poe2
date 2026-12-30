@@ -23,13 +23,21 @@ export function pobEngineRoutes(
           { query?: unknown } | null | undefined;
         const query = readEngineQuery(request?.query);
         const build = readEngineBuild(request);
-        if (!query || !build) throw new HttpError(400, "invalid-query");
+
+        if (!query || !build) {
+          throw new HttpError(400, "invalid-query");
+        }
 
         if (process.platform !== "win32") {
           return { ok: false, error: "unsupported" };
         }
+
         const pobDir = await findPobEngine(await pobSearchOptions(loadConfig));
-        if (!pobDir) return { ok: false, error: "not-found" };
+
+        if (!pobDir) {
+          return { ok: false, error: "not-found" };
+        }
+
         return await engine.ask(pobDir, build, query);
       },
     },

@@ -56,7 +56,7 @@ export interface LootFilterBlockedResponse {
 }
 
 export function isLootFilterStyle(value: unknown): value is LootFilterStyle {
-  return LOOT_FILTER_STYLES.some((s) => s === value);
+  return LOOT_FILTER_STYLES.some((style) => style === value);
 }
 
 /** Nome de arquivo seguro: sem pasta, sem ponto, só letras, números, espaço, `_` e `-`. */

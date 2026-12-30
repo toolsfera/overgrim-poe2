@@ -21,14 +21,19 @@ export class LogFiles {
   ) {}
 
   append(message: string): void {
-    if (isKeyLine(message)) return;
+    if (isKeyLine(message)) {
+      return;
+    }
+
     try {
       const file = this.open();
+
       if (this.size > this.maxBytes) {
         const kept = tail(fs.readFileSync(file, "utf8"), this.maxBytes / 2);
         fs.writeFileSync(file, kept);
         this.size = Buffer.byteLength(kept);
       }
+
       fs.appendFileSync(file, message);
       this.size += Buffer.byteLength(message);
     } catch {
@@ -47,12 +52,14 @@ export class LogFiles {
   private open(): string {
     const name = this.fileName();
     const file = path.join(this.dir, name);
+
     if (name !== this.name) {
       fs.mkdirSync(this.dir, { recursive: true });
       this.name = name;
       this.size = fs.existsSync(file) ? fs.statSync(file).size : 0;
       this.dropOld();
     }
+
     return file;
   }
 
@@ -62,14 +69,16 @@ export class LogFiles {
       .filter((name) => NAME.test(name) && name !== this.name)
       .sort()
       .slice(0, -(KEEP_DAYS - 1));
-    for (const name of old)
+
+    for (const name of old) {
       fs.rmSync(path.join(this.dir, name), { force: true });
+    }
   }
 
   /** O dia é o do relógio da pessoa. */
   private fileName(): string {
-    const at = this.now();
-    const two = (n: number) => String(n).padStart(2, "0");
-    return `${at.getFullYear()}-${two(at.getMonth() + 1)}-${two(at.getDate())}.log`;
+    const date = this.now();
+    const two = (value: number) => String(value).padStart(2, "0");
+    return `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}.log`;
   }
 }

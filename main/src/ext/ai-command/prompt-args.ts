@@ -17,12 +17,14 @@ export function deliverPrompt(args: string[], prompt: string): PromptDelivery {
   if (!args.some((arg) => arg.includes(AI_PROMPT_PLACEHOLDER))) {
     return { ok: true, args, input: prompt };
   }
+
   if (prompt.length > MAX_PROMPT_ARG_CHARS) {
     return {
       ok: false,
       detail: `prompt too long to pass as an argument (${prompt.length} > ${MAX_PROMPT_ARG_CHARS} chars)`,
     };
   }
+
   return {
     ok: true,
     args: args.map((arg) => arg.split(AI_PROMPT_PLACEHOLDER).join(prompt)),

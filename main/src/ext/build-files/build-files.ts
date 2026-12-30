@@ -38,7 +38,11 @@ export function resolveBuildFolder(
 ): string {
   const configured =
     kind === "pob" ? settings.pobFolder : settings.gameBuildPlansFolder;
-  if (configured) return path.resolve(configured);
+
+  if (configured) {
+    return path.resolve(configured);
+  }
+
   return kind === "pob"
     ? path.join(documentsDir, "Path of Building (PoE2)", "Builds")
     : path.join(documentsDir, "My Games", "Path of Exile 2");
@@ -53,14 +57,16 @@ export async function listBuildFiles(
   kind: BuildFileKind,
 ): Promise<Outcome<BuildFileEntry[]>> {
   try {
-    if (!(await fs.stat(folder)).isDirectory()) throw new Error("not a folder");
+    if (!(await fs.stat(folder)).isDirectory()) {
+      throw new Error("not a folder");
+    }
   } catch {
     return { ok: false, error: { kind: "folder-not-found", folder } };
   }
 
   const files: BuildFileEntry[] = [];
   await walk(folder, "", 0, kind, files);
-  files.sort((a, b) => b.modifiedMs - a.modifiedMs);
+  files.sort((left, right) => right.modifiedMs - left.modifiedMs);
   return { ok: true, value: files };
 }
 
@@ -72,6 +78,7 @@ async function walk(
   out: BuildFileEntry[],
 ): Promise<void> {
   let entries: Dirent[];
+
   try {
     entries = await fs.readdir(path.join(root, relative), {
       withFileTypes: true,
@@ -81,8 +88,12 @@ async function walk(
   }
 
   for (const entry of entries) {
-    if (out.length >= MAX_FILES) return;
+    if (out.length >= MAX_FILES) {
+      return;
+    }
+
     const rel = relative ? `${relative}/${entry.name}` : entry.name;
+
     if (entry.isDirectory() && depth < MAX_DEPTH) {
       await walk(root, rel, depth + 1, kind, out);
     } else if (entry.isFile() && hasExtension(entry.name, kind)) {
@@ -109,7 +120,10 @@ async function resolveInside(
   kind: BuildFileKind,
   file: string,
 ): Promise<string | null> {
-  if (!hasExtension(file, kind)) return null;
+  if (!hasExtension(file, kind)) {
+    return null;
+  }
+
   try {
     const root = await fs.realpath(folder);
     const target = await fs.realpath(path.resolve(root, file));
@@ -126,18 +140,27 @@ export async function readBuildFile(
 ): Promise<Outcome<string>> {
   const invalid = { ok: false, error: { kind: "invalid-file" } } as const;
   const target = await resolveInside(folder, kind, file);
-  if (!target) return invalid;
+
+  if (!target) {
+    return invalid;
+  }
 
   try {
     const stat = await fs.stat(target);
-    if (!stat.isFile()) return invalid;
-    if (stat.size > MAX_FILE_BYTES)
+
+    if (!stat.isFile()) {
+      return invalid;
+    }
+
+    if (stat.size > MAX_FILE_BYTES) {
       return { ok: false, error: { kind: "too-large" } };
+    }
+
     return { ok: true, value: await fs.readFile(target, "utf8") };
-  } catch (e) {
+  } catch (error) {
     return {
       ok: false,
-      error: { kind: "read-failed", detail: (e as Error).message },
+      error: { kind: "read-failed", detail: (error as Error).message },
     };
   }
 }
@@ -150,16 +173,22 @@ export async function trashBuildFile(
   trash: (fullPath: string) => Promise<void>,
 ): Promise<Outcome<null>> {
   const target = await resolveInside(folder, kind, file);
-  if (!target) return { ok: false, error: { kind: "invalid-file" } };
+
+  if (!target) {
+    return { ok: false, error: { kind: "invalid-file" } };
+  }
+
   try {
-    if (!(await fs.stat(target)).isFile())
+    if (!(await fs.stat(target)).isFile()) {
       return { ok: false, error: { kind: "invalid-file" } };
+    }
+
     await trash(target);
     return { ok: true, value: null };
-  } catch (e) {
+  } catch (error) {
     return {
       ok: false,
-      error: { kind: "trash-failed", detail: (e as Error).message },
+      error: { kind: "trash-failed", detail: (error as Error).message },
     };
   }
 }

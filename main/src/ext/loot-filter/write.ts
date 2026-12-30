@@ -47,25 +47,33 @@ export async function writeLootFilter(
   content: unknown,
   write: WriteFileFn = writeFile,
 ): Promise<string> {
-  if (!isValidFilterName(name)) throw new LootFilterWriteError("invalid-name");
+  if (!isValidFilterName(name)) {
+    throw new LootFilterWriteError("invalid-name");
+  }
+
   if (
     typeof content !== "string" ||
     Buffer.byteLength(content, "utf8") > LOOT_FILTER_MAX_BYTES
   ) {
     throw new LootFilterWriteError("invalid-content");
   }
+
   const folder = lootFilterFolder(documentsDir);
   await mkdir(folder, { recursive: true });
   const fullPath = path.join(folder, `${name}.filter`);
+
   try {
     await write(fullPath, content, "utf8");
-  } catch (e) {
-    const code = (e as NodeJS.ErrnoException).code ?? "";
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code ?? "";
+
     if (BLOCKED_CODES.has(code) && (await isFolder(folder))) {
       throw new LootFilterWriteError("blocked");
     }
-    throw e;
+
+    throw error;
   }
+
   return fullPath;
 }
 
@@ -83,14 +91,25 @@ export function usesCustomSounds(content: string): boolean {
 }
 
 async function firstFolder(candidates: string[]): Promise<string | null> {
-  for (const dir of candidates) if (await isFolder(dir)) return dir;
+  for (const dir of candidates) {
+    if (await isFolder(dir)) {
+      return dir;
+    }
+  }
+
   return null;
 }
 
 /** Mesmo conteúdo? O tamanho não basta: MP3 de mesma duração têm tamanho igual. */
-async function sameFile(a: string, b: string): Promise<boolean> {
+async function sameFile(
+  firstPath: string,
+  secondPath: string,
+): Promise<boolean> {
   try {
-    const [left, right] = await Promise.all([readFile(a), readFile(b)]);
+    const [left, right] = await Promise.all([
+      readFile(firstPath),
+      readFile(secondPath),
+    ]);
     return left.equals(right);
   } catch {
     return false;
@@ -107,20 +126,33 @@ export async function syncLootFilterSounds(
   copy: (from: string, to: string) => Promise<void> = copyFile,
 ): Promise<number> {
   const source = await firstFolder(soundDirs);
-  if (!source) return 0;
+
+  if (!source) {
+    return 0;
+  }
+
   const target = path.join(
     lootFilterFolder(documentsDir),
     LOOT_FILTER_SOUND_FOLDER,
   );
   await mkdir(target, { recursive: true });
   let copied = 0;
+
   for (const name of await readdir(source)) {
-    if (!LOOT_FILTER_SOUND_FILE.test(name)) continue;
+    if (!LOOT_FILTER_SOUND_FILE.test(name)) {
+      continue;
+    }
+
     const from = path.join(source, name);
     const to = path.join(target, name);
-    if (await sameFile(from, to)) continue;
+
+    if (await sameFile(from, to)) {
+      continue;
+    }
+
     await copy(from, to);
     copied++;
   }
+
   return copied;
 }

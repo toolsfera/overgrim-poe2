@@ -12,6 +12,10 @@ export async function readCampaignLog(
   config: LogConfig,
 ): Promise<CampaignLogResponse> {
   const tail = await readLogTail(config, TAIL_BYTES);
-  if (!tail.ok || !tail.enabled) return tail;
+
+  if (!tail.ok || !tail.enabled) {
+    return tail;
+  }
+
   return { ok: true, enabled: true, lines: campaignLines(tail.text) };
 }

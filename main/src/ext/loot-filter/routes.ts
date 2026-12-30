@@ -52,7 +52,11 @@ export function lootFilterRoutes({
         const parsed = parseJson(
           await readText(LOOT_FILTER_MAX_BYTES * 2 + 1024),
         ) as { name?: unknown; content?: unknown } | undefined;
-        if (parsed === undefined) throw new HttpError(400, "invalid-json");
+
+        if (parsed === undefined) {
+          throw new HttpError(400, "invalid-json");
+        }
+
         return await saveFilter(
           gameDocuments(),
           parsed,
@@ -68,9 +72,11 @@ export function lootFilterRoutes({
       path: LOOT_FILTER_SOURCE_ROUTE,
       handle: async ({ url }) => {
         const style = url.searchParams.get("style") ?? "default";
+
         if (!isLootFilterStyle(style)) {
           throw new HttpError(400, "invalid-style");
         }
+
         return await getLootFilterSource(
           {
             fetch: globalThis.fetch,
@@ -105,11 +111,18 @@ async function saveFilter(
   soundDirs: string[],
 ): Promise<LootFilterWriteResponse> {
   let path: string;
+
   try {
     path = await writeLootFilter(documentsDir, name, content);
   } catch (error) {
-    if (!(error instanceof LootFilterWriteError)) throw error;
-    if (error.message !== "blocked") throw new HttpError(400, error.message);
+    if (!(error instanceof LootFilterWriteError)) {
+      throw error;
+    }
+
+    if (error.message !== "blocked") {
+      throw new HttpError(400, error.message);
+    }
+
     // `appPath`: o executável que o usuário precisa liberar no Windows.
     throw new HttpError(403, "blocked", {
       folder: lootFilterFolder(documentsDir),
@@ -117,7 +130,10 @@ async function saveFilter(
     } satisfies Omit<LootFilterBlockedResponse, "error">);
   }
 
-  if (!soundDirs.length || !usesCustomSounds(String(content))) return { path };
+  if (!soundDirs.length || !usesCustomSounds(String(content))) {
+    return { path };
+  }
+
   try {
     return {
       path,

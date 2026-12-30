@@ -15,6 +15,10 @@ export async function readCurrentCharacter(
   config: LogConfig,
 ): Promise<CurrentCharacterResponse> {
   const tail = await readLogTail(config, TAIL_BYTES);
-  if (!tail.ok || !tail.enabled) return tail;
+
+  if (!tail.ok || !tail.enabled) {
+    return tail;
+  }
+
   return { ok: true, enabled: true, character: lastLevelUp(tail.text) };
 }

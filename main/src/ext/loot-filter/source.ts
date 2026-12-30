@@ -37,7 +37,7 @@ function upstreamPath(style: LootFilterStyle): string {
 function fileUrl(sha: string, style: LootFilterStyle): string {
   const encoded = upstreamPath(style)
     .split("/")
-    .map((s) => encodeURIComponent(s))
+    .map((part) => encodeURIComponent(part))
     .join("/");
   return `${RAW_BASE}/${sha}/${encoded}`;
 }
@@ -51,9 +51,14 @@ async function timedFetch(
   const timer = setTimeout(() => {
     ctrl.abort();
   }, TIMEOUT_MS);
+
   try {
     const res = await deps.fetch(url, { headers, signal: ctrl.signal });
-    if (!res.ok) throw new Error(`http ${res.status}`);
+
+    if (!res.ok) {
+      throw new Error(`http ${res.status}`);
+    }
+
     return res;
   } finally {
     clearTimeout(timer);
@@ -98,13 +103,15 @@ async function readBundled(deps: LootFilterSourceDeps): Promise<string> {
     ? deps.bundledPath
     : [deps.bundledPath];
   let last: unknown;
-  for (const p of paths) {
+
+  for (const candidatePath of paths) {
     try {
-      return await readFile(p, "utf8");
-    } catch (e) {
-      last = e;
+      return await readFile(candidatePath, "utf8");
+    } catch (error) {
+      last = error;
     }
   }
+
   throw last instanceof Error ? last : new Error("bundled filter not found");
 }
 
@@ -124,27 +131,37 @@ async function fromNetworkOrCache(
 
   try {
     let sha = meta.sha;
+
     if (!fresh || !sha) {
       const res = await timedFetch(deps, COMMIT_URL, {
         "Accept": "application/vnd.github+json",
         "User-Agent": "overgrim",
       });
       const json = (await res.json()) as { sha?: unknown };
-      if (typeof json.sha !== "string" || !/^[0-9a-f]{7,64}$/i.test(json.sha))
+
+      if (typeof json.sha !== "string" || !/^[0-9a-f]{7,64}$/i.test(json.sha)) {
         throw new Error("bad sha");
+      }
+
       sha = json.sha;
       meta.sha = sha;
       meta.checkedAt = deps.now();
     }
+
     if (cached !== null && cachedSha === sha) {
       await writeMeta(deps.cacheDir, meta);
       return { text: cached, sha, origin: "cache", style };
     }
+
     const res = await timedFetch(deps, fileUrl(sha, style), {
       "User-Agent": "overgrim",
     });
     const text = await res.text();
-    if (!looksLikeFilter(text)) throw new Error("invalid filter");
+
+    if (!looksLikeFilter(text)) {
+      throw new Error("invalid filter");
+    }
+
     meta.files[style] = sha;
     await mkdir(deps.cacheDir, { recursive: true });
     await writeFile(path.join(deps.cacheDir, `${style}.filter`), text, "utf8");
@@ -154,6 +171,7 @@ async function fromNetworkOrCache(
     if (cached !== null) {
       return { text: cached, sha: cachedSha, origin: "cache", style };
     }
+
     return null;
   }
 }
@@ -168,12 +186,19 @@ export async function getLootFilterSource(
   style: LootFilterStyle,
 ): Promise<LootFilterSourceResponse> {
   const got = await fromNetworkOrCache(deps, style);
-  if (got) return { ...got, fellBackToDefault: false };
+
+  if (got) {
+    return { ...got, fellBackToDefault: false };
+  }
 
   if (style !== "default") {
     const def = await fromNetworkOrCache(deps, "default");
-    if (def) return { ...def, fellBackToDefault: true };
+
+    if (def) {
+      return { ...def, fellBackToDefault: true };
+    }
   }
+
   return {
     text: await readBundled(deps),
     sha: null,

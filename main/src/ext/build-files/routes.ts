@@ -85,13 +85,18 @@ async function buildFolder(
   url: URL,
 ): Promise<BuildFolder | null> {
   const kind = url.searchParams.get("kind");
-  if (kind !== "pob" && kind !== "plan") return null;
+
+  if (kind !== "pob" && kind !== "plan") {
+    return null;
+  }
 
   const { buildChecker } = await savedAddonSettings(loadConfig);
+
   // Sem pasta configurada, o PoB pode estar em Documentos ou numa instalação portátil.
   if (kind === "pob" && !buildChecker.pobFolder) {
     return { kind, folder: await detectPobBuildsFolder(documentsDir()) };
   }
+
   return {
     kind,
     folder: resolveBuildFolder(kind, buildChecker, documentsDir()),
@@ -103,10 +108,16 @@ async function listFiles(
   url: URL,
 ): Promise<BuildFilesListResponse> {
   const target = await buildFolder(deps, url);
-  if (!target) return { ok: false, error: { kind: "invalid-file" } };
+
+  if (!target) {
+    return { ok: false, error: { kind: "invalid-file" } };
+  }
 
   const listed = await listBuildFiles(target.folder, target.kind);
-  if (!listed.ok) return listed;
+
+  if (!listed.ok) {
+    return listed;
+  }
 
   const fresh = await freshImport(deps, target, listed.value);
   return {
@@ -127,12 +138,20 @@ async function freshImport(
   { folder, kind }: BuildFolder,
   files: readonly BuildFileEntry[],
 ): Promise<{ file: string; pobDir: string; found: PobImport } | null> {
-  if (kind !== "pob" || !characterImports || !pobEngine) return null;
-  if (process.platform !== "win32") return null;
+  if (kind !== "pob" || !characterImports || !pobEngine) {
+    return null;
+  }
+
+  if (process.platform !== "win32") {
+    return null;
+  }
 
   const pobDir = await findPobEngine(await pobSearchOptions(loadConfig));
   const found = pobDir && (await characterImports.latest(pobDir));
-  if (!found) return null;
+
+  if (!found) {
+    return null;
+  }
 
   const entry = await characterImports.target(files, found, async (file) => {
     const read = await readBuildFile(folder, kind, file);
@@ -147,10 +166,16 @@ async function readFile(
 ): Promise<BuildFileReadResponse> {
   const target = await buildFolder(deps, url);
   const file = url.searchParams.get("file");
-  if (!target || !file) return { ok: false, error: { kind: "invalid-file" } };
+
+  if (!target || !file) {
+    return { ok: false, error: { kind: "invalid-file" } };
+  }
 
   const read = await readBuildFile(target.folder, target.kind, file);
-  if (!read.ok) return read;
+
+  if (!read.ok) {
+    return read;
+  }
 
   const listed = await listBuildFiles(target.folder, target.kind);
   const fresh = listed.ok && (await freshImport(deps, target, listed.value));
@@ -172,6 +197,7 @@ async function trashFile(
 ): Promise<BuildFileTrashResponse> {
   const target = await buildFolder(deps, url);
   const file = url.searchParams.get("file");
+
   if (!target || target.kind !== "pob" || !file || !deps.trashItem) {
     return { ok: false, error: { kind: "invalid-file" } };
   }

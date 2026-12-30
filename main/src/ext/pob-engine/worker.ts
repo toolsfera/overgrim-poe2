@@ -29,16 +29,21 @@ const state = newState();
 openLibs(state);
 
 function check(status: number): void {
-  if (status === 0) return;
+  if (status === 0) {
+    return;
+  }
+
   const message = String(toText(state, -1, null));
   setTop(state, 0);
   throw new Error(message);
 }
+
 function run(file: string): void {
   const code = fs.readFileSync(path.join(scriptsDir, file), "utf8");
   check(loadBuffer(state, code, Buffer.byteLength(code), `@${file}`));
   check(call(state, 0, 0, 0));
 }
+
 function ask(text: string): string {
   getField(state, GLOBALS, "handle");
   pushText(state, text, Buffer.byteLength(text));
@@ -49,21 +54,27 @@ function ask(text: string): string {
 }
 
 let failure: string | undefined;
+
 try {
   run("host.lua");
   run("queries.lua");
-} catch (e) {
-  failure = (e as Error).message;
+} catch (error) {
+  failure = (error as Error).message;
 }
 
 process.on("message", ({ id, text }: { id: number; text: string }) => {
   let answer: string;
+
   try {
-    if (failure) throw new Error(failure);
+    if (failure) {
+      throw new Error(failure);
+    }
+
     answer = ask(text);
-  } catch (e) {
-    answer = JSON.stringify({ ok: false, detail: (e as Error).message });
+  } catch (error) {
+    answer = JSON.stringify({ ok: false, detail: (error as Error).message });
   }
+
   process.send?.({ id, text: answer });
 });
 // O app fechou: este processo não fica para trás.

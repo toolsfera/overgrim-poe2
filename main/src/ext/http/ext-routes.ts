@@ -62,18 +62,30 @@ export function addExtRoutes(server: Server, deps: ExtRoutesDeps): void {
     ...pobAppRoutes(loadConfig, deps.localFunction),
   ];
 
-  if (deps.toolStorage) routes.push(...toolStorageRoutes(deps.toolStorage));
+  if (deps.toolStorage) {
+    routes.push(...toolStorageRoutes(deps.toolStorage));
+  }
+
   if (deps.openTradeLogin) {
     routes.push(...tradeLoginRoutes(deps.openTradeLogin));
   }
+
   if (deps.gameData) {
     routes.push(...gameDataRoutes({ ...deps, gameData: deps.gameData }));
   }
+
   if (deps.appNotices) {
     routes.push(...appNoticeRoutes(deps.appNotices, loadConfig));
   }
-  if (deps.diskUsage) routes.push(...diskUsageRoutes(deps.diskUsage));
-  if (deps.feedback) routes.push(...feedbackRoutes(deps.feedback, loadConfig));
+
+  if (deps.diskUsage) {
+    routes.push(...diskUsageRoutes(deps.diskUsage));
+  }
+
+  if (deps.feedback) {
+    routes.push(...feedbackRoutes(deps.feedback, loadConfig));
+  }
+
   if (deps.pobEngine) {
     routes.push(...pobEngineRoutes(deps.pobEngine, loadConfig));
   }

@@ -39,33 +39,44 @@ export function watchHudButton(overlay: BrowserWindow, inGame: () => boolean) {
   const bounds = new Map<string, Rectangle>();
   const syncOne = (name: string) => {
     const button = windows.get(name);
-    if (!button || button.isDestroyed()) return;
-    const at = bounds.get(name);
-    if (!inGame() || !at) {
+
+    if (!button || button.isDestroyed()) {
+      return;
+    }
+
+    const place = bounds.get(name);
+
+    if (!inGame() || !place) {
       button.hide();
       return;
     }
-    button.setBounds(at);
+
+    button.setBounds(place);
     button.showInactive();
     button.setAlwaysOnTop(true, "screen-saver");
   };
   const sync = () => {
     [...windows.keys()].forEach(syncOne);
   };
-  const place = (at: Rectangle & { window: string }) => {
-    bounds.set(at.window, {
-      x: Math.round(at.x),
-      y: Math.round(at.y),
-      width: Math.round(at.width),
-      height: Math.round(at.height),
+  const place = (place: Rectangle & { window: string }) => {
+    bounds.set(place.window, {
+      x: Math.round(place.x),
+      y: Math.round(place.y),
+      width: Math.round(place.width),
+      height: Math.round(place.height),
     });
-    syncOne(at.window);
+    syncOne(place.window);
   };
   overlay.webContents.on("did-create-window", (created, { frameName }) => {
-    if (!isHudButtonWindow(frameName)) return;
+    if (!isHudButtonWindow(frameName)) {
+      return;
+    }
+
     windows.set(frameName, created);
     created.on("closed", () => {
-      if (windows.get(frameName) === created) windows.delete(frameName);
+      if (windows.get(frameName) === created) {
+        windows.delete(frameName);
+      }
     });
     syncOne(frameName);
   });

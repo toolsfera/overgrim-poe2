@@ -27,7 +27,7 @@ function pathExts(env: NodeJS.ProcessEnv): string[] {
   return (env.PATHEXT ?? ".COM;.EXE;.BAT;.CMD")
     .split(";")
     .filter(Boolean)
-    .map((e) => e.toLowerCase());
+    .map((part) => part.toLowerCase());
 }
 
 /** Primeiro arquivo que o Windows rodaria para `name` (PATH x PATHEXT). */
@@ -35,12 +35,17 @@ function findOnPath(name: string, sys: ResolveEnv): string | undefined {
   const hasDir = /[\\/]/.test(name);
   const dirs = hasDir ? [""] : pathDirs(sys.env);
   const exts = path.win32.extname(name) ? [""] : pathExts(sys.env);
+
   for (const dir of dirs) {
     for (const ext of exts) {
       const file = hasDir ? name + ext : path.win32.join(dir, name + ext);
-      if (sys.exists(file)) return file;
+
+      if (sys.exists(file)) {
+        return file;
+      }
     }
   }
+
   return undefined;
 }
 
@@ -55,23 +60,43 @@ export function resolveCommand(
   args: string[],
   sys: ResolveEnv = realEnv,
 ): { command: string; args: string[] } {
-  if (sys.platform !== "win32") return { command, args };
+  if (sys.platform !== "win32") {
+    return { command, args };
+  }
+
   const file = findOnPath(command, sys);
-  if (!file) return { command, args };
+
+  if (!file) {
+    return { command, args };
+  }
+
   const ext = path.win32.extname(file).toLowerCase();
-  if (ext !== ".cmd" && ext !== ".bat") return { command: file, args };
+
+  if (ext !== ".cmd" && ext !== ".bat") {
+    return { command: file, args };
+  }
 
   let text: string;
+
   try {
     text = sys.readText(file);
   } catch {
     return { command, args };
   }
+
   const script = NPM_SHIM_SCRIPT.exec(text)?.[1];
-  if (!script) return { command, args };
+
+  if (!script) {
+    return { command, args };
+  }
+
   const dir = path.win32.dirname(file);
   const localNode = path.win32.join(dir, "node.exe");
   const node = sys.exists(localNode) ? localNode : findOnPath("node.exe", sys);
-  if (!node) return { command, args };
+
+  if (!node) {
+    return { command, args };
+  }
+
   return { command: node, args: [path.win32.join(dir, script), ...args] };
 }

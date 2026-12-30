@@ -18,7 +18,10 @@ let api: User32 | null | undefined;
 
 /** O Windows só deixa mudar a janela da frente quem recebeu o último clique: aqui, o do botão. */
 async function user32(): Promise<User32 | null> {
-  if (api !== undefined) return api;
+  if (api !== undefined) {
+    return api;
+  }
+
   try {
     const { default: ffi } = (await import("koffi")) as {
       default: typeof koffi;
@@ -46,18 +49,30 @@ async function user32(): Promise<User32 | null> {
   } catch {
     api = null;
   }
+
   return api;
 }
 
 /** Traz para a frente a janela de um destes processos; `false` se não achou ou não deu. */
 export async function bringToFront(pids: readonly number[]): Promise<boolean> {
   const win = await user32();
-  if (!win || !pids.length) return false;
-  for (let w = win.next(null); w; w = win.next(w)) {
-    if (!win.visible(w) || !pids.includes(win.pidOf(w))) continue;
-    if (win.minimized(w)) win.show(w, SW_RESTORE);
-    return win.focus(w);
+
+  if (!win || !pids.length) {
+    return false;
   }
+
+  for (let found = win.next(null); found; found = win.next(found)) {
+    if (!win.visible(found) || !pids.includes(win.pidOf(found))) {
+      continue;
+    }
+
+    if (win.minimized(found)) {
+      win.show(found, SW_RESTORE);
+    }
+
+    return win.focus(found);
+  }
+
   return false;
 }
 
