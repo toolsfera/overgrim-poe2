@@ -28,12 +28,12 @@ export async function fetchPriceData(
       }
 
       lastResponse = response;
-    } catch (e) {
-      if ((e as Error).name === "AbortError") {
-        throw e;
+    } catch (error) {
+      if ((error as Error).name === "AbortError") {
+        throw error;
       }
 
-      lastError = e;
+      lastError = error;
     }
   }
 

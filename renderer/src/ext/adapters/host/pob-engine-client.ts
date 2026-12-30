@@ -43,9 +43,9 @@ export async function askPobEngine<Q extends EngineQuery>(
     return answer.ok
       ? ok(answer.result)
       : err({ kind: answer.error, detail: answer.detail });
-  } catch (e) {
+  } catch (error) {
     return signal.aborted
       ? err({ kind: "timeout" })
-      : err({ kind: "host-unreachable", detail: (e as Error).message });
+      : err({ kind: "host-unreachable", detail: (error as Error).message });
   }
 }

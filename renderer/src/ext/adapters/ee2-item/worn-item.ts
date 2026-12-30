@@ -37,7 +37,7 @@ function linesOf(item: ParsedItem, implicit: boolean): string[] {
         IMPLICIT.has(info.type) === implicit,
     )
     .flatMap((mod) =>
-      mod.stats.map((s) => statLine(s.stat.ref, s.roll?.value)),
+      mod.stats.map((stat) => statLine(stat.stat.ref, stat.roll?.value)),
     );
 }
 

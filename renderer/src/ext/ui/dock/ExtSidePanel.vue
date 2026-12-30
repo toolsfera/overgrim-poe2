@@ -69,13 +69,16 @@ const side = computed(() =>
 );
 
 const sideWidgets = computed(() => {
-  if (!layout.value.dock) return [];
+  if (!layout.value.dock) {
+    return [];
+  }
+
   return wm.widgets.value.filter(
-    (w) => w.wmWants === "show" && isWidgetSided(w),
+    (widget) => widget.wmWants === "show" && isWidgetSided(widget),
   );
 });
 const activeWidget = computed(() =>
-  sideWidgets.value.find((w) => w.wmId === activeSideId.value),
+  sideWidgets.value.find((widget) => widget.wmId === activeSideId.value),
 );
 
 const visible = computed(
@@ -85,36 +88,52 @@ const visible = computed(
 
 // Auto-recolhe a coluna lateral quando está vazia e o usuário não fixou.
 function isSideWidgetEmpty(widget: Widget | undefined): boolean {
-  if (!widget) return true;
+  if (!widget) {
+    return true;
+  }
+
   if (widget.wmType === "item-search") {
-    const w = widget as Widget & { ocrGemsKey?: unknown; items?: unknown[] };
-    return Array.isArray(w.items) && w.items.length === 0;
+    const search = widget as Widget & {
+      ocrGemsKey?: unknown;
+      items?: unknown[];
+    };
+    return Array.isArray(search.items) && search.items.length === 0;
   }
+
   if (widget.wmType === "stash-search") {
-    const w = widget as Widget & { entries?: unknown[] };
-    return Array.isArray(w.entries) && w.entries.length === 0;
+    const search = widget as Widget & { entries?: unknown[] };
+    return Array.isArray(search.entries) && search.entries.length === 0;
   }
+
   return false;
 }
+
 let autoCollapsedOnce = false;
 watch(
   () => [overlayOpenedByHotkey.value, sideWidgets.value.length] as const,
   ([open, count]) => {
-    if (!open || !count || autoCollapsedOnce || sidePinned.value) return;
+    if (!open || !count || autoCollapsedOnce || sidePinned.value) {
+      return;
+    }
+
     autoCollapsedOnce = true;
     const current =
-      sideWidgets.value.find((w) => w.wmId === activeSideId.value) ??
+      sideWidgets.value.find((widget) => widget.wmId === activeSideId.value) ??
       sideWidgets.value[0];
-    if (isSideWidgetEmpty(current)) sideCollapsed.value = true;
+
+    if (isSideWidgetEmpty(current)) {
+      sideCollapsed.value = true;
+    }
   },
   { immediate: true },
 );
 
 // Widget recém-aberto vira o ativo; fechando o ativo, passa para o último que sobrou.
 watch(
-  () => sideWidgets.value.map((w) => w.wmId),
+  () => sideWidgets.value.map((widget) => widget.wmId),
   (ids, previous = []) => {
     const opened = ids.find((id) => !previous.includes(id));
+
     if (opened != null) {
       activeSideId.value = opened;
       sideCollapsed.value = false;
@@ -131,8 +150,12 @@ watch(
 
 // Em notebooks estreitos (<= 1400px), abas de tabela larga recolhem a coluna lateral sozinhas.
 watch(activeDockId, (id) => {
-  if (!spec.value.narrowWidth || id == null) return;
-  const tab = wm.widgets.value.find((w) => w.wmId === id);
+  if (!spec.value.narrowWidth || id == null) {
+    return;
+  }
+
+  const tab = wm.widgets.value.find((widget) => widget.wmId === id);
+
   if (tab && dockTabWidth(tab.wmType) >= 60) {
     sideCollapsed.value = true;
   }
@@ -147,7 +170,10 @@ const menuObserver = new ResizeObserver(() => scheduleMeasure());
 let observedMenu: Element | null = null;
 
 function scheduleMeasure() {
-  if (sideRaf) cancelAnimationFrame(sideRaf);
+  if (sideRaf) {
+    cancelAnimationFrame(sideRaf);
+  }
+
   sideRaf = requestAnimationFrame(() => {
     sideRaf = 0;
     measureMenu();
@@ -157,30 +183,52 @@ function scheduleMeasure() {
 
 function measureMenu() {
   const menu = document.querySelector(MENU_SELECTOR);
+
   if (menu !== observedMenu) {
-    if (observedMenu) menuObserver.unobserve(observedMenu);
-    if (menu) menuObserver.observe(menu);
+    if (observedMenu) {
+      menuObserver.unobserve(observedMenu);
+    }
+
+    if (menu) {
+      menuObserver.observe(menu);
+    }
+
     observedMenu = menu;
   }
+
   if (!menu || !visible.value) {
-    if (menuBottom.value !== 0) menuBottom.value = 0;
+    if (menuBottom.value !== 0) {
+      menuBottom.value = 0;
+    }
+
     return;
   }
+
   const next = occupiedTop(
     [menu.getBoundingClientRect(), stripBox.value],
     window.innerHeight,
   );
-  if (menuBottom.value !== next) menuBottom.value = next;
+
+  if (menuBottom.value !== next) {
+    menuBottom.value = next;
+  }
 }
 
 function publishWidth() {
   if (!visible.value || !root.value) {
-    if (sideColumnWidth.value !== 0) sideColumnWidth.value = 0;
+    if (sideColumnWidth.value !== 0) {
+      sideColumnWidth.value = 0;
+    }
+
     return;
   }
+
   const width = Math.round(root.value.getBoundingClientRect().width);
   const next = width > 0 ? width : spec.value.sideWidth;
-  if (sideColumnWidth.value !== next) sideColumnWidth.value = next;
+
+  if (sideColumnWidth.value !== next) {
+    sideColumnWidth.value = next;
+  }
 }
 
 const panelStyle = computed(() => {
@@ -197,7 +245,11 @@ onMounted(() => {
   sidePanel.value = body.value;
   window.addEventListener("resize", measureMenu);
   window.addEventListener("resize", publishWidth);
-  if (root.value) menuObserver.observe(root.value);
+
+  if (root.value) {
+    menuObserver.observe(root.value);
+  }
+
   nextTick(() => {
     measureMenu();
     publishWidth();
@@ -205,7 +257,10 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
-  if (sideRaf) cancelAnimationFrame(sideRaf);
+  if (sideRaf) {
+    cancelAnimationFrame(sideRaf);
+  }
+
   sidePanel.value = null;
   sideColumnWidth.value = 0;
   window.removeEventListener("resize", measureMenu);
@@ -222,7 +277,7 @@ watch(
     edgePadding(),
     stripBox.value,
     (
-      wm.widgets.value.find((w) => w.wmType === "menu") as
+      wm.widgets.value.find((widget) => widget.wmType === "menu") as
         WidgetMenu | undefined
     )?.anchor,
   ],

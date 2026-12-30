@@ -18,7 +18,7 @@ const find = (texts: object, key: string) =>
   key
     .split(".")
     .reduce<unknown>(
-      (at, part) => (at as Record<string, unknown> | undefined)?.[part],
+      (result, part) => (result as Record<string, unknown> | undefined)?.[part],
       texts,
     );
 

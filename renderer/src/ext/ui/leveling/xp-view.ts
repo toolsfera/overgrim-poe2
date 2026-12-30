@@ -47,14 +47,29 @@ export function useXpView(props: XpProps) {
     return t("xp.range", [low, high]);
   });
   const tone = computed(() => {
-    if (!ready.value) return undefined;
-    if (advice.value === "good") return "good";
+    if (!ready.value) {
+      return undefined;
+    }
+
+    if (advice.value === "good") {
+      return "good";
+    }
+
     return exp.value >= 50 ? "warn" : "bad";
   });
   const headline = computed(() => {
-    if (!props.known) return t("xp.need_level");
-    if (props.resting) return t(`xp.resting.${props.resting}`);
-    if (!props.area) return t("xp.need_area");
+    if (!props.known) {
+      return t("xp.need_level");
+    }
+
+    if (props.resting) {
+      return t(`xp.resting.${props.resting}`);
+    }
+
+    if (!props.area) {
+      return t("xp.need_area");
+    }
+
     return t(`xp.advice.${advice.value}`);
   });
   return { ready, expText, explain, rangeText, tone, headline };

@@ -85,21 +85,25 @@ const { layout, dockAllowed } = useOverlayZones();
 
 /** As janelas do painel, abertas ou não. */
 const windows = computed(() => {
-  if (!layout.value.dock) return [];
-  return wm.widgets.value.filter(isWidgetDocked).map((w) => {
-    const key = registry.widgets.find(({ widget }) => widget.type === w.wmType)
-      ?.widget.trNameKey;
+  if (!layout.value.dock) {
+    return [];
+  }
+
+  return wm.widgets.value.filter(isWidgetDocked).map((window) => {
+    const key = registry.widgets.find(
+      ({ widget }) => widget.type === window.wmType,
+    )?.widget.trNameKey;
     return {
-      wmId: w.wmId,
-      type: w.wmType,
-      open: w.wmWants === "show",
-      name: key ? tGlobal(key) : w.wmType,
-      icon: WIDGET_TYPE_ICONS[w.wmType],
-      image: widgetImage(w.wmType),
+      wmId: window.wmId,
+      type: window.wmType,
+      open: window.wmWants === "show",
+      name: key ? tGlobal(key) : window.wmType,
+      icon: WIDGET_TYPE_ICONS[window.wmType],
+      image: widgetImage(window.wmType),
     };
   });
 });
-const tabs = computed(() => windows.value.filter((w) => w.open));
+const tabs = computed(() => windows.value.filter((window) => window.open));
 
 useDockNotices(tabs);
 
@@ -110,9 +114,15 @@ watch(
   () => tabs.value.map((tab) => tab.wmId),
   (ids, previous = []) => {
     const opened = ids.find((id) => !previous.includes(id));
-    if (opened != null) activeDockId.value = opened;
-    else if (activeDockId.value == null || !ids.includes(activeDockId.value))
+
+    if (opened != null) {
+      activeDockId.value = opened;
+    } else if (
+      activeDockId.value == null ||
+      !ids.includes(activeDockId.value)
+    ) {
       activeDockId.value = ids.length ? ids[ids.length - 1] : null;
+    }
   },
   { immediate: true },
 );
@@ -131,15 +141,21 @@ const dockStyle = useDockPlace(root, visible, tabWidth, drag);
 
 /** Tira só a aba ativa do painel; ela volta pelo botão na própria janela. */
 function undock() {
-  if (activeDockId.value != null)
+  if (activeDockId.value != null) {
     wm.setFlag(activeDockId.value, UNDOCKED_FLAG, true);
-}
-function closeOthers() {
-  const keep = activeDockId.value;
-  for (const tab of tabs.value) {
-    if (tab.wmId !== keep) wm.hide(tab.wmId);
   }
 }
+
+function closeOthers() {
+  const keep = activeDockId.value;
+
+  for (const tab of tabs.value) {
+    if (tab.wmId !== keep) {
+      wm.hide(tab.wmId);
+    }
+  }
+}
+
 function switchSide() {
   updateLayout({
     dockSide: layout.value.dockSide === "right" ? "left" : "right",

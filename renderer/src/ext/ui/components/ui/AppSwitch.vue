@@ -26,7 +26,9 @@ const props = withDefaults(
   }>(),
   { label: undefined, ariaLabel: undefined },
 );
-const emit = defineEmits<{ (e: "update:modelValue", value: boolean): void }>();
+const emit = defineEmits<{
+  (event: "update:modelValue", value: boolean): void;
+}>();
 
 /** Quem usa pode perguntar antes de ligar: até o sim, a chave volta para o lugar. */
 async function change(input: HTMLInputElement) {

@@ -25,7 +25,10 @@ export function baseScore(base: BaseItem): number | undefined {
     return base.stats.dps;
   }
 
-  const defence = DEFENCES.reduce((sum, k) => sum + (base.stats[k] ?? 0), 0);
+  const defence = DEFENCES.reduce(
+    (sum, key) => sum + (base.stats[key] ?? 0),
+    0,
+  );
   return defence > 0 ? defence : undefined;
 }
 
@@ -67,7 +70,7 @@ export function baseReport(
   guide: SlotRecommendations = {},
   limit = 2,
 ): BaseRow[] {
-  const byName = new Map(bases.map((b) => [b.name, b]));
+  const byName = new Map(bases.map((base) => [base.name, base]));
   const { strength, dexterity, intelligence } = character.stats;
   const lacks = (need: number, have: number | undefined) =>
     have === undefined ? 0 : Math.max(0, need - have);
@@ -119,22 +122,25 @@ export function baseReport(
     const otherProfile = profile.subType !== current.subType;
     const candidates = bases
       .filter(
-        (b) =>
-          b.type === current.type &&
-          b.subType === profile.subType &&
-          b.name !== current.name &&
-          !isRunicVariant(b.name),
+        (base) =>
+          base.type === current.type &&
+          base.subType === profile.subType &&
+          base.name !== current.name &&
+          !isRunicVariant(base.name),
       )
       .map(scored)
       // Outro tipo de defesa não se compara pela soma: vale a melhor do tipo certo.
-      .filter((c) => c.score > (otherProfile ? 0 : currentScore));
+      .filter((base) => base.score > (otherProfile ? 0 : currentScore));
     const better = candidates
-      .filter((c) => c.base.level <= character.level)
-      .sort((a, b) => b.score - a.score || b.base.level - a.base.level)
+      .filter((candidate) => candidate.base.level <= character.level)
+      .sort(
+        (left, right) =>
+          right.score - left.score || right.base.level - left.base.level,
+      )
       .slice(0, limit);
     const next = better.length
       ? undefined
-      : candidates.sort((a, b) => a.base.level - b.base.level)[0];
+      : candidates.sort((left, right) => left.base.level - right.base.level)[0];
     return [
       {
         ...row,
@@ -182,24 +188,24 @@ export function basesForBuild(
   bases: readonly BaseItem[],
   itemClass: string,
 ): BuildBaseFit {
-  const byName = new Map(bases.map((b) => [b.name, b]));
+  const byName = new Map(bases.map((base) => [base.name, base]));
   const current =
     character.items
       .map((item) => baseOf(item, byName))
-      .find((b) => b?.type === itemClass) ?? null;
+      .find((item) => item?.type === itemClass) ?? null;
   const allowed = new Set<string>();
 
-  for (const b of bases) {
-    if (b.type !== itemClass || isRunicVariant(b.name)) {
+  for (const base of bases) {
+    if (base.type !== itemClass || isRunicVariant(base.name)) {
       continue;
     }
 
-    if (current && b.subType !== current.subType) {
+    if (current && base.subType !== current.subType) {
       continue;
     }
 
-    if (canWear(b, character) || b.name === current?.name) {
-      allowed.add(b.name);
+    if (canWear(base, character) || base.name === current?.name) {
+      allowed.add(base.name);
     }
   }
 
@@ -288,7 +294,7 @@ function plannedName(
   character: Pick<CharacterSnapshot, "skills">,
 ) {
   for (const group of character.skills) {
-    const gem = group.gems.find((g) => g.gemId === gemId);
+    const gem = group.gems.find((gem) => gem.gemId === gemId);
 
     if (gem) {
       return gem.name;
@@ -314,17 +320,19 @@ export function guideSkillsMissing(
   character: Pick<CharacterSnapshot, "skills">,
   guideGems: readonly PlannedGem[],
 ): GuideSkillMissing[] {
-  const groups = character.skills.filter((s) => s.enabled);
+  const groups = character.skills.filter((skill) => skill.enabled);
   return guideGems
     .filter(
       (planned) =>
-        !groups.some((g) =>
-          g.gems.some((gem) => gem.enabled && gem.gemId === planned.gemId),
+        !groups.some((group) =>
+          group.gems.some((gem) => gem.enabled && gem.gemId === planned.gemId),
         ),
     )
     .map((planned) => ({
       name: plannedName(planned.gemId, character),
-      supports: planned.supports.map((s) => plannedName(s.gemId, character)),
+      supports: planned.supports.map((support) =>
+        plannedName(support.gemId, character),
+      ),
     }));
 }
 
@@ -338,7 +346,7 @@ export function skillSupportHints(
   gems: readonly Gem[],
   guideGems?: readonly PlannedGem[],
 ): SkillSupportHint[] {
-  const byName = new Map(gems.map((g) => [g.name, g]));
+  const byName = new Map(gems.map((gem) => [gem.name, gem]));
   const out: SkillSupportHint[] = [];
 
   for (const group of character.skills) {
@@ -346,9 +354,9 @@ export function skillSupportHints(
       continue;
     }
 
-    const active = group.gems.filter((g) => g.enabled);
+    const active = group.gems.filter((gem) => gem.enabled);
     const found = active
-      .filter((g) => !g.isSupport)
+      .filter((gem) => !gem.isSupport)
       .map(({ name, gemId }) => ({
         // "Spectre: Vaal Guard": a gema é Spectre, o resto é o monstro.
         skill: byName.get(name) ?? byName.get(name.split(": ")[0]),
@@ -370,7 +378,7 @@ export function skillSupportHints(
     const used: string[] = [];
     const misfits: string[] = [];
 
-    for (const gem of active.filter((g) => g.isSupport)) {
+    for (const gem of active.filter((gem) => gem.isSupport)) {
       const support = byName.get(gem.name);
 
       if (!support) {
@@ -402,8 +410,8 @@ function guideDiff(
   guideGems: readonly PlannedGem[],
   character: Pick<CharacterSnapshot, "skills">,
 ): SkillGuideDiff {
-  const planned = guideGems.find((p) =>
-    active.some((gem) => !gem.isSupport && gem.gemId === p.gemId),
+  const planned = guideGems.find((guideGem) =>
+    active.some((gem) => !gem.isSupport && gem.gemId === guideGem.gemId),
   );
 
   if (!planned) {
@@ -411,12 +419,12 @@ function guideDiff(
   }
 
   const has = new Set(active.map((gem) => gem.gemId));
-  const wanted = new Set(planned.supports.map((s) => s.gemId));
+  const wanted = new Set(planned.supports.map((support) => support.gemId));
   return {
     inGuide: true,
     missing: planned.supports
-      .filter((s) => !has.has(s.gemId))
-      .map((s) => plannedName(s.gemId, character)),
+      .filter((support) => !has.has(support.gemId))
+      .map((support) => plannedName(support.gemId, character)),
     extra: active
       .filter((gem) => gem.isSupport && !wanted.has(gem.gemId))
       .map((gem) => gem.name),

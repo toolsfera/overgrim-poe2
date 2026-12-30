@@ -28,7 +28,10 @@ export function windowAdvicePrompt(
   locale: string,
 ): string {
   const language = locale === "pt" ? "Brazilian Portuguese" : "English";
-  const list = entries.map((e) => ({ ...e, topics: WINDOW_TOPICS[e.id] }));
+  const list = entries.map((entry) => ({
+    ...entry,
+    topics: WINDOW_TOPICS[entry.id],
+  }));
   return [
     "You help a Path of Exile 2 player find the right window of a companion app.",
     "Pick the windows from the list below that answer the player's question, best first. Usually one is enough; never more than 3.",
@@ -57,7 +60,7 @@ export function parseWindowAdvice(
     return { answer: aiAnswerText(output, 400), picks: [] };
   }
 
-  const known = new Set(entries.map((e) => e.id));
+  const known = new Set(entries.map((entry) => entry.id));
   const picks: WindowPick[] = [];
 
   for (const raw of Array.isArray(parsed.windows) ? parsed.windows : []) {
@@ -96,17 +99,17 @@ function words(text: string): string[] {
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .split(/[^a-z0-9]+/)
-    .filter((w) => w.length >= 2 && !NOISE.has(w));
+    .filter((part) => part.length >= 2 && !NOISE.has(part));
 }
 
 /** Mesma palavra, ou mesma raiz: "gemas" acha "gema", "resistências" acha "resistência". */
-function sameWord(a: string, b: string): boolean {
-  if (a === b) {
+function sameWord(left: string, right: string): boolean {
+  if (left === right) {
     return true;
   }
 
-  const root = Math.min(a.length, b.length);
-  return root >= 4 && a.slice(0, root) === b.slice(0, root);
+  const root = Math.min(left.length, right.length);
+  return root >= 4 && left.slice(0, root) === right.slice(0, root);
 }
 
 /** Sem a IA: as janelas cujo nome, assunto ou descrição batem com a pergunta. */
@@ -133,17 +136,17 @@ export function matchWindows(
           Math.max(
             0,
             ...fields.map(([list, weight]) =>
-              list.some((w) => sameWord(word, w)) ? weight : 0,
+              list.some((text) => sameWord(word, text)) ? weight : 0,
             ),
           ),
         0,
       );
       return { id: entry.id, score };
     })
-    .filter((e) => e.score > 0)
-    .sort((a, b) => b.score - a.score);
+    .filter((entry) => entry.score > 0)
+    .sort((left, right) => right.score - left.score);
   return scored
-    .filter((e) => e.score > scored[0].score / 2)
+    .filter((entry) => entry.score > scored[0].score / 2)
     .slice(0, MAX_PICKS)
     .map(({ id }) => ({ id, why: "" }));
 }

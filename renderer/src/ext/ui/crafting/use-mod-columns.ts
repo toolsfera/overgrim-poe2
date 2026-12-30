@@ -55,7 +55,7 @@ export function useModColumns(
   );
   const levelTabs = computed(() => {
     const own = build.value?.character.level;
-    const steps = LEVEL_STEPS.filter((n) => !own || n > own);
+    const steps = LEVEL_STEPS.filter((total) => !own || total > own);
     return [...(own ? [own] : []), ...steps].map((value) => ({
       value,
       label: String(value),
@@ -78,53 +78,60 @@ export function useModColumns(
   );
 
   function view(
-    g: ModGroup,
+    group: ModGroup,
   ): Omit<ModGroupView, "side"> & { haystack: string; theme: ModTheme } {
-    const best = bestAvailable(g, level.value);
-    const shown = tierModText((best ?? g.tiers[g.tiers.length - 1]).text);
-    const tiers = g.tiers.map((tier, i) => ({
+    const best = bestAvailable(group, level.value);
+    const shown = tierModText(
+      (best ?? group.tiers[group.tiers.length - 1]).text,
+    );
+    const tiers = group.tiers.map((tier, i) => ({
       id: tier.id,
       rank: i + 1,
       level: tier.level,
       fits: tier.level <= level.value,
       text: tierModText(tier.text).text,
     }));
-    const rank = best ? g.tiers.indexOf(best) + 1 : 0;
+    const rank = best ? group.tiers.indexOf(best) + 1 : 0;
     return {
-      key: g.key,
-      available: g.available > 0,
+      key: group.key,
+      available: group.available > 0,
       text: shown.text,
       translated: shown.translated,
       rankLabel: t("crafting.mods.tier_of", {
         rank,
-        total: g.tiers.length,
+        total: group.tiers.length,
       }),
-      icon: THEME_ICONS[modTheme(g.tiers[0].text)],
+      icon: THEME_ICONS[modTheme(group.tiers[0].text)],
       lockedLabel: t("crafting.mods.from_level", [
-        g.tiers[g.tiers.length - 1].level,
+        group.tiers[group.tiers.length - 1].level,
       ]),
       onItem: state.highlight.length
-        ? groupHasStats(g, state.highlight)
+        ? groupHasStats(group, state.highlight)
         : false,
       guideRank: priorityFor(
-        g.tiers[0].text.replace(" / ", "\n"),
+        group.tiers[0].text.replace(" / ", "\n"),
         priorities.value,
       )?.rank,
-      theme: modTheme(g.tiers[0].text),
+      theme: modTheme(group.tiers[0].text),
       tiers,
-      haystack: searchHaystack([shown.text, ...g.tiers.map((x) => x.text)]),
+      haystack: searchHaystack([
+        shown.text,
+        ...group.tiers.map((tier) => tier.text),
+      ]),
     };
   }
 
   const terms = computed(() => searchTerms(query.value));
   const theme = ref<ModTheme | "guide" | null>(null);
   const matching = (list: ModGroup[]) =>
-    list.map(view).filter((g) => matchesSearch(g.haystack, terms.value));
-  const themed = (g: ReturnType<typeof view>) =>
+    list
+      .map(view)
+      .filter((group) => matchesSearch(group.haystack, terms.value));
+  const themed = (group: ReturnType<typeof view>) =>
     activeTheme.value === null ||
     (activeTheme.value === "guide"
-      ? g.guideRank !== undefined
-      : g.theme === activeTheme.value);
+      ? group.guideRank !== undefined
+      : group.theme === activeTheme.value);
   const found = computed(() => ({
     prefixes: matching(mods.value.prefixes),
     suffixes: matching(mods.value.suffixes),
@@ -135,9 +142,9 @@ export function useModColumns(
   ]);
   /** Só os assuntos que esta base tem; o do guia vem na frente. */
   const themeTabs = computed(() => {
-    const count = (test: (g: ReturnType<typeof view>) => boolean) =>
+    const count = (test: (group: ReturnType<typeof view>) => boolean) =>
       allFound.value.filter(test).length;
-    const guided = count((g) => g.guideRank !== undefined);
+    const guided = count((group) => group.guideRank !== undefined);
     return [
       { value: null, label: t("crafting.mods.theme.all"), icon: undefined },
       ...(guided
@@ -154,7 +161,7 @@ export function useModColumns(
         value: id,
         label: t(`crafting.mods.theme.${id}`),
         icon: THEME_ICONS[id],
-        count: count((g) => g.theme === id),
+        count: count((group) => group.theme === id),
       })).filter((tab) => tab.count),
     ];
   });
@@ -166,8 +173,11 @@ export function useModColumns(
   );
 
   /** Os do item checado, depois os do guia pela ordem dele, depois por assunto. */
-  const rank = (g: ReturnType<typeof view>) =>
-    g.onItem ? 0 : (g.guideRank ?? GUIDE_END + MOD_THEMES.indexOf(g.theme));
+  const rank = (group: ReturnType<typeof view>) =>
+    group.onItem
+      ? 0
+      : (group.guideRank ?? GUIDE_END + MOD_THEMES.indexOf(group.theme));
+
   function column(
     id: "prefix" | "suffix",
     title: string,
@@ -175,22 +185,26 @@ export function useModColumns(
   ) {
     const shown = list
       .filter(themed)
-      .map((g) => ({ ...g, side: id }))
-      .sort((a, b) => rank(a) - rank(b));
+      .map((group) => ({ ...group, side: id }))
+      .sort((left, right) => rank(left) - rank(right));
     return {
       id,
       title,
       hint: t(`crafting.mods.hint_${id}`),
-      groups: shown.filter((g) => g.available),
-      locked: shown.filter((g) => !g.available),
+      groups: shown.filter((group) => group.available),
+      locked: shown.filter((group) => !group.available),
     };
   }
+
   const columns = computed(() => [
     column("prefix", t("crafting.mods.prefixes"), found.value.prefixes),
     column("suffix", t("crafting.mods.suffixes"), found.value.suffixes),
   ]);
   const resultCount = computed(() =>
-    columns.value.reduce((n, c) => n + c.groups.length + c.locked.length, 0),
+    columns.value.reduce(
+      (total, column) => total + column.groups.length + column.locked.length,
+      0,
+    ),
   );
 
   return {

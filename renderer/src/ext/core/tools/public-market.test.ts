@@ -114,8 +114,8 @@ describe("exchangeQuote", () => {
 });
 
 describe("pairTrend", () => {
-  const hour = (at: number, exalted: number): ExchangeHour => ({
-    hour: at,
+  const hour = (position: number, exalted: number): ExchangeHour => ({
+    hour: position,
     markets: [
       {
         league: "Standard",
@@ -142,8 +142,8 @@ describe("pairTrend", () => {
 });
 
 describe("buildTrendChart", () => {
-  const hour = (at: number, exalted: number): ExchangeHour => ({
-    hour: at,
+  const hour = (position: number, exalted: number): ExchangeHour => ({
+    hour: position,
     markets: [
       {
         league: "Standard",
@@ -154,9 +154,9 @@ describe("buildTrendChart", () => {
   });
 
   it("quebra o segmento e conta lacunas quando falta hora no intervalo", () => {
-    const t0 = 1_700_000_000;
+    const value = 1_700_000_000;
     const trend = pairTrend(
-      [hour(t0 + 10_800, 300), hour(t0 + 3_600, 200), hour(t0, 100)],
+      [hour(value + 10_800, 300), hour(value + 3_600, 200), hour(value, 100)],
       "Standard",
       "divine",
       "exalted",
@@ -168,8 +168,8 @@ describe("buildTrendChart", () => {
     expect(chart.segments[1]).toHaveLength(1);
     expect(chart.singlePoint).toBe(false);
     // Posição X usa tempo real: t0+3600 fica a 1/3 da largura, não na metade.
-    const [p0, p1, p2] = chart.points;
-    const ratio = (p1.x - p0.x) / (p2.x - p0.x);
+    const [point, chartPoint, third] = chart.points;
+    const ratio = (chartPoint.x - point.x) / (third.x - point.x);
     expect(ratio).toBeCloseTo(1 / 3, 2);
   });
 

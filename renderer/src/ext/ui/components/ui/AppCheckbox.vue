@@ -32,7 +32,7 @@ const props = withDefaults(
 const emit = defineEmits<{
   // O Vue 3.2 não tem componente genérico; o tipo certo é o do v-model de quem usa.
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  (e: "update:modelValue", value: any): void;
+  (event: "update:modelValue", value: any): void;
 }>();
 
 const list = computed(() =>
@@ -44,16 +44,16 @@ const checked = computed(() =>
   list.value ? list.value.includes(props.value) : Boolean(props.modelValue),
 );
 
-function toggle(e: Event) {
-  const input = e.target as HTMLInputElement;
-  const on = input.checked;
+function toggle(event: Event) {
+  const input = event.target as HTMLInputElement;
+  const enabled = input.checked;
   emit(
     "update:modelValue",
     list.value
-      ? on
+      ? enabled
         ? [...list.value, props.value]
-        : list.value.filter((v) => v !== props.value)
-      : on,
+        : list.value.filter((value) => value !== props.value)
+      : enabled,
   );
   // Quem usa pode recusar a mudança: o desenho segue o valor, não o clique.
   queueMicrotask(() => (input.checked = checked.value));

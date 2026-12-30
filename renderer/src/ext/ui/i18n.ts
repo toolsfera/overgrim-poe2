@@ -25,11 +25,17 @@ export function installExtMessages(
 ): void {
   // O fallback do EE2 é "en"; ele sempre precisa ter os textos.
   composer.mergeLocaleMessage("en", { ext: en });
+
   if (lang !== "en") {
     composer.mergeLocaleMessage(lang, { ext: messages[lang] ?? en });
   }
+
   const fixes = ee2Fixes[lang];
-  if (fixes) composer.mergeLocaleMessage(lang, fixes);
+
+  if (fixes) {
+    composer.mergeLocaleMessage(lang, fixes);
+  }
+
   // Datas relativas dos anúncios ("há 2 h") no idioma da interface, não em inglês.
   LuxonSettings.defaultLocale = intlLocale(lang);
 }
@@ -54,7 +60,7 @@ export function useExtI18n() {
   const i18n = useI18n({ useScope: "global" });
   return {
     t: (key: string, ...args: unknown[]) =>
-      (i18n.t as (...a: unknown[]) => string)(extKey(key), ...args),
+      (i18n.t as (...list: unknown[]) => string)(extKey(key), ...args),
     locale: i18n.locale,
   };
 }
@@ -67,6 +73,7 @@ export function localize(text: LocalizedText, locale: string): string {
 /** Número com o separador decimal do idioma da interface ("148,1" em português). */
 export function formatNumber(value: number, locale: string): string {
   const tag = intlLocale(locale);
+
   try {
     return new Intl.NumberFormat(tag, { maximumFractionDigits: 1 }).format(
       value,

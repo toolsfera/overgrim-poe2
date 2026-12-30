@@ -21,12 +21,12 @@ export const WALLET_SCALE_STEP = 0.025;
 const MAX_VISUAL_DEPTH = 4;
 const OVERLAP_TOLERANCE_PX = 4;
 
-function overlaps(a: HudRect, b: HudRect): boolean {
+function overlaps(left: HudRect, right: HudRect): boolean {
   return (
-    a.left < b.right - OVERLAP_TOLERANCE_PX &&
-    a.right > b.left + OVERLAP_TOLERANCE_PX &&
-    a.top < b.bottom - OVERLAP_TOLERANCE_PX &&
-    a.bottom > b.top + OVERLAP_TOLERANCE_PX
+    left.left < right.right - OVERLAP_TOLERANCE_PX &&
+    left.right > right.left + OVERLAP_TOLERANCE_PX &&
+    left.top < right.bottom - OVERLAP_TOLERANCE_PX &&
+    left.bottom > right.top + OVERLAP_TOLERANCE_PX
   );
 }
 
@@ -54,7 +54,7 @@ export function computeHudWallet(
     }
   });
   const entryIndex = new Map<number, number>();
-  rects.forEach((r, idx) => entryIndex.set(r.id, idx));
+  rects.forEach((rect, idx) => entryIndex.set(rect.id, idx));
 
   for (const seed of rects) {
     if (visited.has(seed.id)) {
@@ -81,21 +81,21 @@ export function computeHudWallet(
       continue;
     }
 
-    cluster.sort((a, b) => {
-      const ra = rankOf.get(a.id) ?? Number.MAX_SAFE_INTEGER;
-      const rb = rankOf.get(b.id) ?? Number.MAX_SAFE_INTEGER;
+    cluster.sort((left, right) => {
+      const leftRank = rankOf.get(left.id) ?? Number.MAX_SAFE_INTEGER;
+      const rightRank = rankOf.get(right.id) ?? Number.MAX_SAFE_INTEGER;
 
-      if (ra !== rb) {
-        return ra - rb;
+      if (leftRank !== rightRank) {
+        return leftRank - rightRank;
       }
 
-      return (entryIndex.get(a.id) ?? 0) - (entryIndex.get(b.id) ?? 0);
+      return (entryIndex.get(left.id) ?? 0) - (entryIndex.get(right.id) ?? 0);
     });
 
     const clusterId = cluster[0].id;
     const maxDepth = Math.min(cluster.length - 1, MAX_VISUAL_DEPTH);
-    const minTop = Math.min(...cluster.map((r) => r.top));
-    const maxBottom = Math.max(...cluster.map((r) => r.bottom));
+    const minTop = Math.min(...cluster.map((rect) => rect.top));
+    const maxBottom = Math.max(...cluster.map((rect) => rect.bottom));
     const needed = maxDepth * WALLET_STEP_PX + 8;
     const stepDir: "up" | "down" =
       minTop >= needed

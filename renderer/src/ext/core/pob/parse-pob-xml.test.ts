@@ -26,7 +26,7 @@ describe("parsePobXml", () => {
   });
 
   it("lê grupos e gemas, normalizando o id e marcando supports", () => {
-    expect(build.skills.map((s) => [s.label, s.enabled])).toEqual([
+    expect(build.skills.map((skill) => [skill.label, skill.enabled])).toEqual([
       ["Main", true],
       ["Minions", true],
       ["Disabled", false],

@@ -42,7 +42,11 @@ function use() {
     autoGameLanguage: false,
   });
   config.language = props.language;
-  if (props.language !== "cmn-Hant") config.realm = "pc-ggg";
+
+  if (props.language !== "cmn-Hant") {
+    config.realm = "pc-ggg";
+  }
+
   saveConfig({ fromSettings: true });
 }
 </script>

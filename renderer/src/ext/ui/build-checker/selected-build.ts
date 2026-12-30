@@ -22,7 +22,9 @@ let refreshBuild: (() => Promise<void>) | undefined;
 export function registerBuildRefresh(refresh: () => Promise<void>): () => void {
   refreshBuild = refresh;
   return () => {
-    if (refreshBuild === refresh) refreshBuild = undefined;
+    if (refreshBuild === refresh) {
+      refreshBuild = undefined;
+    }
   };
 }
 

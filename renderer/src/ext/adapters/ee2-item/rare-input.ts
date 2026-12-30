@@ -200,7 +200,7 @@ export function normalizeRareTags(
   }
 
   const combined = stats
-    .map((s) => `${s.translation.string} ${s.stat.ref}`)
+    .map((stat) => `${stat.translation.string} ${stat.stat.ref}`)
     .join(" ");
   const recognized = out.some((tag) =>
     CANONICAL_TAG_KEYS.has(tag.toLowerCase()),
@@ -232,7 +232,7 @@ export function isEstimableRare(item: ParsedItem): boolean {
 /** Sem a cópia avançada (Ctrl+Alt+C) o jogo não informa tiers e a estimativa não tem base. */
 export function hasModTiers(item: ParsedItem): boolean {
   return item.newMods.some(
-    (m) => ROLLED.has(m.info.type) && m.info.tier !== undefined,
+    (mod) => ROLLED.has(mod.info.type) && mod.info.tier !== undefined,
   );
 }
 
@@ -243,15 +243,15 @@ export function rareInputFromItem(item: ParsedItem): RareEstimateInput {
     slot: itemSlot(item),
     itemLevel: item.itemLevel,
     mods: item.newMods
-      .filter((m) => ROLLED.has(m.info.type))
-      .map((m) => ({
+      .filter((mod) => ROLLED.has(mod.info.type))
+      .map((mod) => ({
         generation:
-          m.info.generation === "prefix" || m.info.generation === "suffix"
-            ? m.info.generation
+          mod.info.generation === "prefix" || mod.info.generation === "suffix"
+            ? mod.info.generation
             : undefined,
-        tier: m.info.tier,
-        tags: normalizeRareTags(m.info.tags, m.stats, clientTags),
-        label: modLabel(m, itemLines(item)),
+        tier: mod.info.tier,
+        tags: normalizeRareTags(mod.info.tags, mod.stats, clientTags),
+        label: modLabel(mod, itemLines(item)),
       })),
   };
 }
@@ -264,12 +264,14 @@ export function modLabel(
   return cleanEffect(
     mod.stats
       .map(
-        (s) =>
-          statLabelFromLines(s.translation.string, lines) ??
+        (stat) =>
+          statLabelFromLines(stat.translation.string, lines) ??
           statLabel(
-            s.translation.string,
+            stat.translation.string,
             // Texto "reduced" com valor guardado negativo: mostra como o jogo (35% reduced).
-            s.roll && s.translation.negate ? -s.roll.value : s.roll?.value,
+            stat.roll && stat.translation.negate
+              ? -stat.roll.value
+              : stat.roll?.value,
           ),
       )
       .join(" / "),

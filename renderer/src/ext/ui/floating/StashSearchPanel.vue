@@ -135,7 +135,7 @@ import { useExtI18n } from "../i18n";
 
 /** Buscas prontas para colar no baú com um clique; dá para criar e apagar aqui mesmo. */
 const props = defineProps<{ config: StashSearchWidget }>();
-const emit = defineEmits<{ (e: "search", text: string): void }>();
+const emit = defineEmits<{ (event: "search", text: string): void }>();
 const { t } = useExtI18n();
 const openWidget = useOpenWidget();
 
@@ -157,20 +157,31 @@ function change(edit: (config: StashSearchWidget) => void) {
   saveConfig();
   pushHostConfig();
 }
+
 function toggleEdit() {
-  if (editing.value && draft.text.trim()) add();
+  if (editing.value && draft.text.trim()) {
+    add();
+  }
+
   editing.value = !editing.value;
 }
+
 function rename(event: Event) {
   const { value } = event.target as HTMLInputElement;
   change((config) => (config.wmTitle = value));
 }
-function setHotkeys(on: boolean) {
-  change((config) => (config.enableHotkeys = on));
+
+function setHotkeys(enabled: boolean) {
+  change((config) => (config.enableHotkeys = enabled));
 }
+
 function add() {
   const text = draft.text.trim();
-  if (!text) return;
+
+  if (!text) {
+    return;
+  }
+
   change((config) => {
     const id = Math.max(0, ...config.entries.map((entry) => entry.id)) + 1;
     config.entries.push({ id, name: draft.name.trim(), text, hotkey: null });
@@ -179,6 +190,7 @@ function add() {
   draft.name = "";
   creating.value = false;
 }
+
 function remove(id: number) {
   const before = [...props.config.entries];
   change((config) => {

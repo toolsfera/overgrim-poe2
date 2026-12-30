@@ -18,11 +18,11 @@ const doc = parseFilter(source);
 const KNOWN = new Set(
   source
     .split("\n")
-    .map((l) => /^\s+([A-Za-z]+)/.exec(l.replace(/^\s*#\s*/, " "))?.[1])
-    .filter((k): k is string => !!k),
+    .map((line) => /^\s+([A-Za-z]+)/.exec(line.replace(/^\s*#\s*/, " "))?.[1])
+    .filter((text): text is string => !!text),
 );
 
-for (const k of [
+for (const key of [
   "SetFontSize",
   "SetTextColor",
   "SetBorderColor",
@@ -32,7 +32,7 @@ for (const k of [
   "PlayEffect",
   "MinimapIcon",
 ]) {
-  KNOWN.add(k);
+  KNOWN.add(key);
 }
 
 /** Erros de sintaxe do texto, um por linha problemática. */
@@ -40,14 +40,14 @@ function syntaxErrors(text: string): string[] {
   const errors: string[] = [];
   text.split("\n").forEach((raw, i) => {
     const line = raw.replace(/\s+#.*$/, "").trimEnd();
-    const at = `linha ${i + 1}: ${raw}`;
+    const path = `linha ${i + 1}: ${raw}`;
 
     if (line.trim() === "" || line.trimStart().startsWith("#")) {
       return;
     }
 
     if (/undefined|NaN|null|\[object/.test(line)) {
-      errors.push(at);
+      errors.push(path);
     }
 
     if (/^(Show|Hide|Minimal)\b/.test(line)) {
@@ -57,26 +57,28 @@ function syntaxErrors(text: string): string[] {
     const [keyword, ...args] = line.trim().split(/\s+/);
 
     if (!/^\s/.test(line) || !KNOWN.has(keyword)) {
-      errors.push(at);
+      errors.push(path);
       return;
     }
 
     if (/^Set\w+Color$/.test(keyword)) {
-      const n = args.map(Number);
+      const list = args.map(Number);
       const ok =
-        (n.length === 3 || n.length === 4) &&
-        n.every((v) => Number.isInteger(v) && v >= 0 && v <= 255);
+        (list.length === 3 || list.length === 4) &&
+        list.every(
+          (value) => Number.isInteger(value) && value >= 0 && value <= 255,
+        );
 
       if (!ok) {
-        errors.push(at);
+        errors.push(path);
       }
     }
 
     if (keyword === "SetFontSize") {
-      const v = Number(args[0]);
+      const value = Number(args[0]);
 
-      if (!Number.isInteger(v) || v < 1 || v > 45) {
-        errors.push(at);
+      if (!Number.isInteger(value) || value < 1 || value > 45) {
+        errors.push(path);
       }
     }
 
@@ -84,22 +86,26 @@ function syntaxErrors(text: string): string[] {
       const [id, vol = "100"] = args.map(String);
 
       if (!/^\d+$/.test(id) || !/^\d+$/.test(vol) || Number(vol) > 300) {
-        errors.push(at);
+        errors.push(path);
       }
     }
 
     if (keyword === "CustomAlertSound") {
-      const m = /^CustomAlertSound "Overgrim\/([^"]+)" (\d+)$/.exec(
+      const match = /^CustomAlertSound "Overgrim\/([^"]+)" (\d+)$/.exec(
         line.trim(),
       );
 
-      if (!m || !CUSTOM_SOUND_FILES.includes(m[1]) || Number(m[2]) > 300) {
-        errors.push(at);
+      if (
+        !match ||
+        !CUSTOM_SOUND_FILES.includes(match[1]) ||
+        Number(match[2]) > 300
+      ) {
+        errors.push(path);
       }
     }
 
     if (keyword === "MinimapIcon" && !/^[0-2]$/.test(args[0] ?? "-1")) {
-      errors.push(at);
+      errors.push(path);
     }
   });
   return errors;
@@ -107,15 +113,15 @@ function syntaxErrors(text: string): string[] {
 
 /** Personalização pesada: mexe em blocos de todo tipo, de uma vez. */
 function stressOverrides(): Pick<FilterOverrides, "tiers" | "moves"> {
-  const blocks = blocksOf(doc).filter((b) => !b.commented);
+  const blocks = blocksOf(doc).filter((block) => !block.commented);
   const tiers: FilterOverrides["tiers"] = {};
-  blocks.forEach((b, i) => {
+  blocks.forEach((right, i) => {
     if (i % 7 === 0) {
-      tiers[b.key] = { visible: false };
+      tiers[right.key] = { visible: false };
     } else if (i % 7 === 1) {
-      tiers[b.key] = { visible: true };
+      tiers[right.key] = { visible: true };
     } else if (i % 7 === 2) {
-      tiers[b.key] = {
+      tiers[right.key] = {
         visuals: {
           fontSize: 45,
           textColor: { r: 255, g: 0, b: 0, a: 255 },
@@ -127,17 +133,19 @@ function stressOverrides(): Pick<FilterOverrides, "tiers" | "moves"> {
         },
       };
     } else if (i % 7 === 3) {
-      tiers[b.key] = {
+      tiers[right.key] = {
         visuals: { sound: null, effect: null, minimapIcon: null },
       };
     }
   });
-  const withBases = blocks.filter((b) =>
-    b.lines.some((l) => l.keyword === "BaseType" && l.text.includes("==")),
+  const withBases = blocks.filter((block) =>
+    block.lines.some(
+      (line) => line.keyword === "BaseType" && line.text.includes("=="),
+    ),
   );
   const [from, to] = withBases;
   const base = /"([^"]+)"/.exec(
-    from.lines.find((l) => l.keyword === "BaseType")!.text,
+    from.lines.find((line) => line.keyword === "BaseType")!.text,
   )![1];
   return { tiers, moves: [{ baseType: base, from: from.key, to: to.key }] };
 }

@@ -95,15 +95,15 @@ const props = defineProps<{
   entries: ReadonlyArray<{ type: string; name: string; present: boolean }>;
   autofocus?: boolean;
 }>();
-const emit = defineEmits<{ (e: "pick", type: string): void }>();
+const emit = defineEmits<{ (event: "pick", type: string): void }>();
 
 const { t } = useExtI18n();
-const { te } = useI18n({ useScope: "global" });
+const { te: hasText } = useI18n({ useScope: "global" });
 const query = ref("");
 const searchInput = ref<{ $el?: HTMLElement } | null>(null);
 
-const fold = (s: string) =>
-  s
+const fold = (text: string) =>
+  text
     .normalize("NFD")
     .replace(/\p{Diacritic}/gu, "")
     .toLowerCase();
@@ -111,26 +111,38 @@ const fold = (s: string) =>
 /** Tipo novo do upstream ainda sem descrição: fica só o nome. */
 function about(type: string): string {
   const key = `widget_menu.about.${type}`;
-  return te(extKey(key)) ? t(key) : "";
+  return hasText(extKey(key)) ? t(key) : "";
 }
 
 const filtered = computed(() => {
   const needle = fold(query.value.trim());
-  if (!needle) return props.entries;
+
+  if (!needle) {
+    return props.entries;
+  }
+
   return props.entries.filter((entry) =>
     fold(`${entry.name} ${about(entry.type)}`).includes(needle),
   );
 });
 
-const groups = computed(() => groupByCategory(filtered.value, (e) => e.type));
+const groups = computed(() =>
+  groupByCategory(filtered.value, (entry) => entry.type),
+);
 
 function pickFirst() {
   const first = groups.value[0]?.items[0];
-  if (first) emit("pick", first.type);
+
+  if (first) {
+    emit("pick", first.type);
+  }
 }
 
 onMounted(() => {
-  if (!props.autofocus) return;
+  if (!props.autofocus) {
+    return;
+  }
+
   nextTick(() => {
     searchInput.value?.$el?.querySelector("input")?.focus();
   }).catch(() => undefined);

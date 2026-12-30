@@ -52,11 +52,18 @@ const { t } = useExtI18n();
 wm.hide(props.config.wmId);
 
 const pressedAt = ref({ x: 1, y: 1 });
-const events = MainProcess.onEvent("MAIN->CLIENT::item-text", (e) => {
-  if (e.target !== CRAFT_LOG_TARGET) return;
-  pressedAt.value = e.position;
-  if (captureCraftItem(e.clipboard)) wm.show(props.config.wmId);
-  else showToast({ severity: "info", summary: t("craft_log.not_craftable") });
+const events = MainProcess.onEvent("MAIN->CLIENT::item-text", (event) => {
+  if (event.target !== CRAFT_LOG_TARGET) {
+    return;
+  }
+
+  pressedAt.value = event.position;
+
+  if (captureCraftItem(event.clipboard)) {
+    wm.show(props.config.wmId);
+  } else {
+    showToast({ severity: "info", summary: t("craft_log.not_craftable") });
+  }
 });
 onUnmounted(() => events.abort());
 

@@ -84,6 +84,10 @@ export function provideOverlayZones(wm: WidgetManager): OverlayZones {
 
 export function useOverlayZones(): OverlayZones {
   const zones = inject(ZONES_KEY);
-  if (!zones) throw new Error("useOverlayZones: falta a AppOverlayShell");
+
+  if (!zones) {
+    throw new Error("useOverlayZones: falta a AppOverlayShell");
+  }
+
   return zones;
 }

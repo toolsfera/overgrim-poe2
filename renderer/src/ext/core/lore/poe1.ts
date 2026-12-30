@@ -54,9 +54,9 @@ export function parsePoe1Lore(json: string): Result<Poe1Lore, JsonReadError> {
       essentials: items("essentials").map((text, i) =>
         localizedField({ text }, "text", `$.essentials[${i}]`),
       ),
-      chapters: items("chapters").map((c, i): Poe1Chapter => {
+      chapters: items("chapters").map((item, i): Poe1Chapter => {
         const path = `$.chapters[${i}]`;
-        const obj = asObject(c, path);
+        const obj = asObject(item, path);
         return {
           id: requiredString(obj, "id", path),
           title: localizedField(obj, "title", path),
@@ -65,9 +65,9 @@ export function parsePoe1Lore(json: string): Result<Poe1Lore, JsonReadError> {
           ...(obj.link ? { link: localizedField(obj, "link", path) } : {}),
         };
       }),
-      people: items("people").map((p, i): Poe1Person => {
+      people: items("people").map((item, i): Poe1Person => {
         const path = `$.people[${i}]`;
-        const obj = asObject(p, path);
+        const obj = asObject(item, path);
         const namePt = optionalString(obj, "namePt", path);
         return {
           id: requiredString(obj, "id", path),

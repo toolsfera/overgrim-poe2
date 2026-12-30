@@ -13,7 +13,10 @@ export function useEssenceText() {
     slots.map((slot) => t(`crafting.essences.slot.${slot}`)).join(", ");
   const effectText = (effects: EssenceEffect[]) =>
     effects
-      .map((e) => essenceEffectText(e) || t("crafting.essences.special_text"))
+      .map(
+        (effect) =>
+          essenceEffectText(effect) || t("crafting.essences.special_text"),
+      )
       .join(" / ");
 
   return { slotList, effectText };

@@ -49,16 +49,21 @@ export function marketTargets(
 }
 
 export function sameTargets(
-  a: Partial<MarketTargets> | undefined,
-  b: MarketTargets,
+  left: Partial<MarketTargets> | undefined,
+  right: MarketTargets,
 ): boolean {
   const key = (list: readonly string[] = []) => list.join("\n");
-  return key(a?.bases) === key(b.bases) && key(a?.items) === key(b.items);
+  return (
+    key(left?.bases) === key(right.bases) &&
+    key(left?.items) === key(right.items)
+  );
 }
 
 /** A lista exata de bases do bloco e quais nomes procurados estão nela. */
 function matchBlock(block: FilterBlock, targets: MarketTargets) {
-  const lines = block.lines.filter((l) => block.commented || !l.commented);
+  const lines = block.lines.filter(
+    (line) => block.commented || !line.commented,
+  );
   const bases = lines.filter((line) => line.keyword === "BaseType");
 
   if (
@@ -75,7 +80,9 @@ function matchBlock(block: FilterBlock, targets: MarketTargets) {
     return undefined;
   }
 
-  const names = quotedValues(bases[0].text).filter((n) => wanted.includes(n));
+  const names = quotedValues(bases[0].text).filter((value) =>
+    wanted.includes(value),
+  );
   return names.length ? { base: bases[0], names } : undefined;
 }
 
@@ -180,7 +187,7 @@ export function protectMarketItems(
         headerRest: " # Overgrim: always show",
         lines: [
           ...block.lines
-            .filter((l) => block.commented || !l.commented)
+            .filter((line) => block.commented || !line.commented)
             .filter((line) => !isVisualKeyword(line.keyword))
             .map((line) => ({
               ...line,

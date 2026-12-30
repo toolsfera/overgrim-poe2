@@ -8,9 +8,16 @@ import { pt } from "./pt";
 const BAD = /\brol(?:a|e[mi]|o[us]?)(?!e)[a-zçãõáéíóú]*\b/i;
 
 type Texts = { [key: string]: string | Texts };
+
 function texts(value: unknown): string[] {
-  if (typeof value === "string") return [value];
-  if (!value || typeof value !== "object") return [];
+  if (typeof value === "string") {
+    return [value];
+  }
+
+  if (!value || typeof value !== "object") {
+    return [];
+  }
+
   return Object.values(value as Texts).flatMap(texts);
 }
 
@@ -22,6 +29,7 @@ describe("textos em português", () => {
     // O que o addon corrige por cima do EE2 não aparece mais na tela.
     const merge = (base: Texts, over: Texts): Texts => {
       const out = { ...base };
+
       for (const [key, value] of Object.entries(over)) {
         const old = out[key];
         out[key] =
@@ -29,6 +37,7 @@ describe("textos em português", () => {
             ? merge(old, value)
             : value;
       }
+
       return out;
     };
     const shown = [...texts(pt), ...texts(merge(host, ee2Pt as Texts))];
@@ -37,7 +46,9 @@ describe("textos em português", () => {
 
   it("nem nos dados traduzidos", () => {
     const folder = "public/ext-data/crafting";
-    const files = readdirSync(folder).filter((f) => f.endsWith(".pt.json"));
+    const files = readdirSync(folder).filter((text) =>
+      text.endsWith(".pt.json"),
+    );
     const shown = files.flatMap((file) =>
       Object.values(
         JSON.parse(readFileSync(join(folder, file), "utf8")) as Record<

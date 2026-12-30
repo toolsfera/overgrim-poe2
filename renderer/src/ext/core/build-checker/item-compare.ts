@@ -56,10 +56,11 @@ const EVEN_MARGIN = 0.15;
 export function lineValue(text: string): number {
   const plain = text.replace(
     /\((-?\d+(?:\.\d+)?)-(-?\d+(?:\.\d+)?)\)/g,
-    (_, a: string, b: string) => String((Number(a) + Number(b)) / 2),
+    (_, match: string, found: string) =>
+      String((Number(match) + Number(found)) / 2),
   );
-  const numbers = [...plain.matchAll(/-?\d+(?:\.\d+)?/g)].map((m) =>
-    Number(m[0]),
+  const numbers = [...plain.matchAll(/-?\d+(?:\.\d+)?/g)].map((match) =>
+    Number(match[0]),
   );
 
   if (!numbers.length) {
@@ -204,12 +205,12 @@ const modKey = ({ text, value }: CompareMod) =>
 
 /** As duas listas são da mesma peça? O PoB pode faltar com uma linha ou outra. */
 export function sameMods(
-  a: readonly CompareMod[],
-  b: readonly CompareMod[],
+  left: readonly CompareMod[],
+  right: readonly CompareMod[],
 ): boolean {
-  const known = new Set(b.map(modKey));
-  const hits = a.filter((mod) => known.has(modKey(mod))).length;
-  return hits >= 2 && hits >= 0.8 * Math.max(a.length, b.length);
+  const known = new Set(right.map(modKey));
+  const hits = left.filter((mod) => known.has(modKey(mod))).length;
+  return hits >= 2 && hits >= 0.8 * Math.max(left.length, right.length);
 }
 
 export interface Replacement {
@@ -237,7 +238,9 @@ export function chooseReplacement<T>(
     return undefined;
   }
 
-  const match = slots.findIndex((s) => s.item && sameMods(candidate, s.mods));
+  const match = slots.findIndex(
+    (slot) => slot.item && sameMods(candidate, slot.mods),
+  );
   const outdated = where?.worn === false ? match : -1;
   const own = where?.worn
     ? (where.index ?? Math.max(match, 0))
@@ -247,14 +250,14 @@ export function chooseReplacement<T>(
   let index = slots[picked] && picked !== outdated ? picked : own;
 
   if (index < 0) {
-    index = slots.findIndex((s) => !s.item);
+    index = slots.findIndex((slot) => !slot.item);
   }
 
   if (index < 0) {
     const best = bestReplacement(
       candidate,
-      slots.flatMap((s, item) =>
-        item === outdated ? [] : { item, mods: s.mods },
+      slots.flatMap((slot, item) =>
+        item === outdated ? [] : { item, mods: slot.mods },
       ),
       priorities,
     );

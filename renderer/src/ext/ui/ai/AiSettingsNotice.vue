@@ -46,9 +46,17 @@ const target = computed(() =>
 
 function openSetting() {
   const widget = settings.value;
-  if (!wm || !widget || !target.value) return;
+
+  if (!wm || !widget || !target.value) {
+    return;
+  }
+
   wm.setFlag(widget.wmId, AI_SETTINGS_FLAG + target.value, true);
-  if (widget.wmWants !== "show") wm.show(widget.wmId);
+
+  if (widget.wmWants !== "show") {
+    wm.show(widget.wmId);
+  }
+
   wm.bringToTop(widget.wmId);
 }
 </script>

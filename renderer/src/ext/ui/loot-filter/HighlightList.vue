@@ -207,8 +207,8 @@ import { AppButton, AppEmptyState, AppIcon, AppSwitch } from "../components";
 
 defineProps<{ catalog: BaseChoice[] }>();
 const emit = defineEmits<{
-  (e: "open-resale"): void;
-  (e: "go", view: "build" | "market"): void;
+  (event: "open-resale"): void;
+  (event: "go", view: "build" | "market"): void;
 }>();
 const { t } = useExtI18n();
 
@@ -222,8 +222,8 @@ const supported = computed(
 );
 const enabled = computed({
   get: () => settings.value.enabled,
-  set: (on: boolean) =>
-    setPersonalHighlights({ ...settings.value, enabled: on }),
+  set: (enabled: boolean) =>
+    setPersonalHighlights({ ...settings.value, enabled: enabled }),
 });
 
 const PURPOSES: HighlightPurpose[] = ["build", "craft", "market"];
@@ -246,30 +246,39 @@ const visualsOf = (entry: PersonalHighlight) =>
   );
 /** Item com o editor de visual aberto; um por vez. */
 const styling = ref<string | null>(null);
+
 function toggleStyling(baseType: string) {
   styling.value = styling.value === baseType ? null : baseType;
 }
 
 const formOpen = ref(false);
 const editing = ref<PersonalHighlight | null>(null);
+
 function openForm(entry: PersonalHighlight | null) {
   editing.value = entry;
   formOpen.value = true;
 }
 
 function save(entry: PersonalHighlight) {
-  const known = entries.value.some((e) => e.baseType === entry.baseType);
+  const known = entries.value.some(
+    (highlight) => highlight.baseType === entry.baseType,
+  );
   setPersonalHighlights({
     // O primeiro destaque já liga o recurso; depois vale a escolha do jogador.
     enabled: enabled.value || (!entries.value.length && supported.value),
     entries: known
-      ? entries.value.map((e) =>
-          e.baseType === entry.baseType ? { ...entry, visuals: e.visuals } : e,
+      ? entries.value.map((highlight) =>
+          highlight.baseType === entry.baseType
+            ? { ...entry, visuals: highlight.visuals }
+            : highlight,
         )
       : [...entries.value, entry],
   });
   editing.value = null;
-  if (known) formOpen.value = false;
+
+  if (known) {
+    formOpen.value = false;
+  }
 }
 
 function remove(baseType: string) {
@@ -278,7 +287,11 @@ function remove(baseType: string) {
     ...settings.value,
     entries: entries.value.filter((entry) => entry.baseType !== baseType),
   });
-  if (editing.value?.baseType === baseType) formOpen.value = false;
+
+  if (editing.value?.baseType === baseType) {
+    formOpen.value = false;
+  }
+
   offerUndo("highlight", () => setPersonalHighlights(before));
 }
 
@@ -287,7 +300,11 @@ const weaponFilterClasses = new Set(
 );
 const buildWeaponClasses = computed(() => {
   const build = selectedBuild.value;
-  if (!build) return [];
+
+  if (!build) {
+    return [];
+  }
+
   const guide = Object.entries(build.slots ?? {}).map(([slot, gear]) => ({
     slot,
     baseType: gear?.baseType,
@@ -304,6 +321,7 @@ const resaleLevels = computed(
       ]),
     ),
 );
+
 /** A regra de valor do filtro vem antes e já cobre tudo o que este destaque pegaria. */
 function alreadyInFilter(entry: PersonalHighlight): boolean {
   const from = resaleLevels.value.get(entry.baseType);

@@ -226,7 +226,10 @@ export default defineComponent({
 
     function divines(name: string): number | undefined {
       // Ler a taxa refaz a tabela quando os preços chegam.
-      if (!ninja.xchgRate.value) return undefined;
+      if (!ninja.xchgRate.value) {
+        return undefined;
+      }
+
       return ninja.findPriceByQuery({ ns: "ITEM", name })?.primaryValue;
     }
 
@@ -277,23 +280,26 @@ export default defineComponent({
     );
     const query = toRef(guideQueries, "omens");
     const total = computed(() =>
-      allSections.value.reduce((n, s) => n + s.rows.length, 0),
+      allSections.value.reduce(
+        (total, section) => total + section.rows.length,
+        0,
+      ),
     );
     const sections = computed(() => {
       const terms = searchTerms(query.value);
       return allSections.value
-        .map((s) => ({
-          ...s,
-          rows: s.rows.filter(
-            (r) =>
-              (!aim.value || r.aim?.includes(aim.value)) &&
-              matchesSearch(r.haystack, terms),
+        .map((section) => ({
+          ...section,
+          rows: section.rows.filter(
+            (row) =>
+              (!aim.value || row.aim?.includes(aim.value)) &&
+              matchesSearch(row.haystack, terms),
           ),
         }))
-        .filter((s) => s.rows.length);
+        .filter((section) => section.rows.length);
     });
     const { sort, sorted, sortBy, ariaSort } = useSort(
-      computed(() => sections.value.flatMap((s) => s.rows)),
+      computed(() => sections.value.flatMap((section) => section.rows)),
       {
         name: { value: (row) => row.name },
         price: { value: (row) => row.value, first: "desc" },
@@ -314,11 +320,11 @@ export default defineComponent({
         : sections.value,
     );
     const shown = computed(() =>
-      sections.value.reduce((n, s) => n + s.rows.length, 0),
+      sections.value.reduce((total, section) => total + section.rows.length, 0),
     );
 
     const { current, open, rowAttrs } = useCatalog(
-      computed(() => ordered.value.flatMap((s) => s.rows)),
+      computed(() => ordered.value.flatMap((section) => section.rows)),
       (row) => row.id,
     );
     const howTo = computed(() =>

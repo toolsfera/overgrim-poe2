@@ -31,7 +31,7 @@ import { useExtI18n } from "../i18n";
 
 /** Antes de contar o que a pessoa ainda não viveu no jogo. */
 const props = defineProps<{ scope: SpoilerScope }>();
-const emit = defineEmits<{ (e: "close" | "confirm"): void }>();
+const emit = defineEmits<{ (event: "close" | "confirm"): void }>();
 const { t } = useExtI18n();
 const what = computed(() =>
   typeof props.scope === "number"

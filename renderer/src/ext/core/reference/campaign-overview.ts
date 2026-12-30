@@ -39,7 +39,7 @@ export function campaignOverview(
   const here = areaId ? findArea(data, areaId) : undefined;
   const areas = new Map(data.areas.map((area) => [area.id, area]));
   const order = new Map(data.areas.map((area, i) => [area.id, i]));
-  const progress = (value: (r: QuestReward) => number, act?: number) => {
+  const progress = (value: (reward: QuestReward) => number, act?: number) => {
     const result: Progress = { done: 0, total: 0 };
 
     for (const reward of data.rewards) {
@@ -65,10 +65,10 @@ export function campaignOverview(
   return {
     here,
     rewards: progress(() => 1),
-    points: progress((r) => r.points),
+    points: progress((reward) => reward.points),
     spirit: progress(spiritOf),
     byAct: new Map(
-      [...new Set(data.areas.map((a) => a.act))].map((act) => [
+      [...new Set(data.areas.map((area) => area.act))].map((act) => [
         act,
         progress(() => 1, act),
       ]),
@@ -81,7 +81,8 @@ export function campaignOverview(
           : [];
       })
       .sort(
-        (a, b) => (order.get(a.area.id) ?? 0) - (order.get(b.area.id) ?? 0),
+        (left, right) =>
+          (order.get(left.area.id) ?? 0) - (order.get(right.area.id) ?? 0),
       ),
   };
 }

@@ -36,7 +36,7 @@ const props = withDefaults(
 const emit = defineEmits<{
   // O Vue 3.2 não tem componente genérico; o tipo certo é o do v-model de quem usa.
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  (e: "update:modelValue", value: any): void;
+  (event: "update:modelValue", value: any): void;
 }>();
 const value = computed({
   get: () => props.modelValue,

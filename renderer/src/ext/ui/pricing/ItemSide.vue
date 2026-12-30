@@ -67,16 +67,18 @@ import { isWaystone } from "./use-item-views";
  */
 defineProps<{ item: ParsedItem }>();
 const { t } = useExtI18n();
+
 function refreshBuildFromItem() {
   refreshSelectedBuild().catch(() => undefined);
 }
+
 /** Sem build, o guia ou modelo que marca os mods. */
 const { guide } = useModGuide(() => undefined);
 const wm = inject<WidgetManager>("wm")!;
 const maps = computed(
   () =>
     (
-      wm.widgets.value.find((w) => w.wmType === "item-check") as
+      wm.widgets.value.find((widget) => widget.wmType === "item-check") as
         ItemCheckWidget | undefined
     )?.maps,
 );

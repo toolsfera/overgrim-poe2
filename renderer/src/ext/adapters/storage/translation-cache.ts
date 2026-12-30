@@ -27,10 +27,10 @@ export function localStorageTranslationCache(
       entries = new Map(
         Array.isArray(raw)
           ? raw.filter(
-              (e): e is [string, string] =>
-                Array.isArray(e) &&
-                typeof e[0] === "string" &&
-                typeof e[1] === "string",
+              (entry): entry is [string, string] =>
+                Array.isArray(entry) &&
+                typeof entry[0] === "string" &&
+                typeof entry[1] === "string",
             )
           : [],
       );
@@ -46,9 +46,9 @@ export function localStorageTranslationCache(
     set(newEntries) {
       const map = load();
 
-      for (const [k, v] of newEntries) {
-        map.delete(k);
-        map.set(k, v);
+      for (const [key, value] of newEntries) {
+        map.delete(key);
+        map.set(key, value);
       }
 
       while (map.size > MAX_ENTRIES) {

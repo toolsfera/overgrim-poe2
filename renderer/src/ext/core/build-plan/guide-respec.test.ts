@@ -36,7 +36,8 @@ const plan: BuildPlan = {
   ],
 };
 const hash = (id: string) => tree.byId.get(id)!.hash;
-const names = (nodes: { name: string }[] = []) => nodes.map((n) => n.name);
+const names = (nodes: { name: string }[] = []) =>
+  nodes.map((node) => node.name);
 const old = ["slowed_enemies6", "slowed_enemies8", "slowed_enemies10"];
 
 it("lê os nós com o número do PoB, o nome nos dois idiomas e as ligações", () => {
@@ -111,7 +112,7 @@ it("some quando a build importada depois do nível já devolveu os nós", () => 
 
 it("junta os repetidos e põe os notáveis primeiro", () => {
   const rows = groupNodes(guideRespec(plan, tree, 45)!.leave);
-  expect(rows.map((r) => [r.node.name, r.count])).toEqual([
+  expect(rows.map((row) => [row.node.name, row.count])).toEqual([
     ["Chronomancy", 1],
     ["Duration", 2],
   ]);

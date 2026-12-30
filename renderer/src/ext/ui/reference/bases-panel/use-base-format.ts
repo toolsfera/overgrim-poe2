@@ -5,13 +5,18 @@ import { intlLocale, useExtI18n } from "../../i18n";
 export function useBaseFormat() {
   const { t, locale } = useExtI18n();
 
-  const number = (n: number, digits = 2) =>
+  const number = (value: number, digits = 2) =>
     new Intl.NumberFormat(intlLocale(locale.value), {
       maximumFractionDigits: digits,
-    }).format(n);
+    }).format(value);
+
   function format(stat: BaseStat, base: BaseItem): string {
     const value = base.stats[stat];
-    if (value === undefined) return "–";
+
+    if (value === undefined) {
+      return "–";
+    }
+
     switch (stat) {
       case "block":
       case "crit":
@@ -29,6 +34,7 @@ export function useBaseFormat() {
         return number(value, stat === "aps" ? 2 : 1);
     }
   }
+
   function requirements(base: BaseItem): string {
     const parts = (["str", "dex", "int"] as const)
       .filter((attr) => base[attr] > 0)

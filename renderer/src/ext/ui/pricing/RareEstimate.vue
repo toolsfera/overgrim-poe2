@@ -145,7 +145,7 @@ loadRareEstimateWeights()
       (error) => (loadError.value = error),
     ),
   )
-  .catch((e: unknown) => (loadError.value = String(e)))
+  .catch((error: unknown) => (loadError.value = String(error)))
   .finally(() => (pending.value = false));
 const slow = useSlowFlag(pending);
 
@@ -168,7 +168,10 @@ const verdictLabel = computed(() =>
 );
 
 const calcTooltip = computed(() => {
-  if (!estimate.value || !weights.value) return null;
+  if (!estimate.value || !weights.value) {
+    return null;
+  }
+
   return formatRareEstimateTooltip(
     estimate.value,
     weights.value,
@@ -181,7 +184,10 @@ const calcTooltip = computed(() => {
 
 /** "Afixos livres: 1 prefixo e 2 sufixos"; some quando não há nada livre ou o item não aceita craft. */
 const openAffixes = computed(() => {
-  if (!estimate.value || !input.value.canCraft) return "";
+  if (!estimate.value || !input.value.canCraft) {
+    return "";
+  }
+
   const { openPrefixes, openSuffixes } = estimate.value;
   const parts = [
     openPrefixes ? t("rare_estimate.prefixes", openPrefixes) : "",

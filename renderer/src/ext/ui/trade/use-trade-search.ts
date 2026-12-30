@@ -45,8 +45,14 @@ export function useTradeSearch<T>(
   );
   /** A mesma busca no site oficial. */
   const tradeUrl = computed(() => {
-    if (!siteUrl.value) return undefined;
-    if (queryId.value) return `${siteUrl.value}/${queryId.value}`;
+    if (!siteUrl.value) {
+      return undefined;
+    }
+
+    if (queryId.value) {
+      return `${siteUrl.value}/${queryId.value}`;
+    }
+
     const query = queries()[used.value ?? 0];
     return query ? siteFor(query) : siteUrl.value;
   });
@@ -55,64 +61,104 @@ export function useTradeSearch<T>(
     `${siteUrl.value}?q=${encodeURIComponent(JSON.stringify(query))}`;
 
   /** As falhas comuns do trade, no idioma da tela: quanto esperar, ou que falta entrar na conta. */
-  function message(e: unknown): string {
-    const text = e instanceof Error ? e.message : String(e);
+  function message(entry: unknown): string {
+    const text = entry instanceof Error ? entry.message : String(entry);
+
     if (/unauthorized/i.test(text)) {
       tradeSignedIn.value = false;
       return t("trade_dialog.sign_in");
     }
+
     const wait = /Retry after (\d+)/i.exec(text)?.[1];
     return wait ? t("trade_dialog.wait", { n: wait }) : text;
   }
 
   async function nextPage(): Promise<T[]> {
     const ids = pending.value.slice(0, PAGE);
-    if (!queryId.value || !ids.length) return [];
+
+    if (!queryId.value || !ids.length) {
+      return [];
+    }
+
     const found = await requestResults(queryId.value, ids, {
       accountName: AppConfig().accountName,
     });
     pending.value = pending.value.slice(PAGE);
     signedIn.value ||= found.some((result) => result.hideoutToken);
-    if (found.length) tradeSignedIn.value = signedIn.value;
+
+    if (found.length) {
+      tradeSignedIn.value = signedIn.value;
+    }
+
     return found.map(toRow);
   }
 
   async function search() {
-    if (!league.value || loading.value) return;
+    if (!league.value || loading.value) {
+      return;
+    }
+
     const mine = ++run;
     loading.value = true;
     error.value = "";
     signedIn.value = false;
+
     try {
       let list: Awaited<ReturnType<typeof requestTradeResultList>> | undefined;
+
       for (const [index, query] of queries().entries()) {
         list = await requestTradeResultList(query as TradeBody, league.value);
-        if (mine !== run) return;
+
+        if (mine !== run) {
+          return;
+        }
+
         used.value = index;
-        if (list.total > 0) break;
+
+        if (list.total > 0) {
+          break;
+        }
       }
-      if (!list) return;
+
+      if (!list) {
+        return;
+      }
+
       queryId.value = list.id;
       total.value = list.total;
       pending.value = [...list.result];
       const first = await nextPage();
-      if (mine === run) rows.value = first;
-    } catch (e) {
-      if (mine === run) error.value = message(e);
+
+      if (mine === run) {
+        rows.value = first;
+      }
+    } catch (failure) {
+      if (mine === run) {
+        error.value = message(failure);
+      }
     } finally {
-      if (mine === run) loading.value = false;
+      if (mine === run) {
+        loading.value = false;
+      }
     }
   }
 
   async function loadMore() {
-    if (loadingMore.value || loading.value) return;
+    if (loadingMore.value || loading.value) {
+      return;
+    }
+
     const mine = run;
     loadingMore.value = true;
+
     try {
       const more = await nextPage();
-      if (mine === run) rows.value = [...(rows.value ?? []), ...more];
-    } catch (e) {
-      error.value = message(e);
+
+      if (mine === run) {
+        rows.value = [...(rows.value ?? []), ...more];
+      }
+    } catch (failure) {
+      error.value = message(failure);
     } finally {
       loadingMore.value = false;
     }
@@ -131,7 +177,9 @@ export function useTradeSearch<T>(
 
   // Entrou no trade: busca de novo, agora com o código da viagem.
   watch(loginRevision, () => {
-    if (rows.value) search().catch(() => undefined);
+    if (rows.value) {
+      search().catch(() => undefined);
+    }
   });
 
   return {

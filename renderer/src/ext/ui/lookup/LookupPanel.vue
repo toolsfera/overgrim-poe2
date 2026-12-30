@@ -167,6 +167,7 @@ export default defineComponent({
     const current = computed(() => results.value[active.value]);
     const lines = computed(() => current.value?.lines() ?? []);
     const sheetOpen = ref(false);
+
     function choose(i: number) {
       active.value = i;
       sheetOpen.value = true;
@@ -178,8 +179,10 @@ export default defineComponent({
         input.value?.select();
       }).catch(() => undefined);
     }
+
     onMounted(focusInput);
     watch(() => state.focusTick, focusInput);
+
     function search(query: string) {
       state.query = query;
       focusInput();
@@ -192,24 +195,25 @@ export default defineComponent({
       openWidget?.(prepareGuide(row));
     }
 
-    function onKey(e: KeyboardEvent) {
-      const n = results.value.length;
-      if (e.key === "ArrowDown" && n) {
-        active.value = (active.value + 1) % n;
-        e.preventDefault();
-      } else if (e.key === "ArrowUp" && n) {
-        active.value = (active.value - 1 + n) % n;
-        e.preventDefault();
+    function onKey(event: KeyboardEvent) {
+      const length = results.value.length;
+
+      if (event.key === "ArrowDown" && length) {
+        active.value = (active.value + 1) % length;
+        event.preventDefault();
+      } else if (event.key === "ArrowUp" && length) {
+        active.value = (active.value - 1 + length) % length;
+        event.preventDefault();
       } else if (
-        e.key === "Enter" &&
-        n &&
-        e.target instanceof HTMLInputElement
+        event.key === "Enter" &&
+        length &&
+        event.target instanceof HTMLInputElement
       ) {
         open(results.value[active.value]);
-        e.preventDefault();
-      } else if (e.key === "Escape" && state.query) {
+        event.preventDefault();
+      } else if (event.key === "Escape" && state.query) {
         state.query = "";
-        e.preventDefault();
+        event.preventDefault();
       }
     }
 

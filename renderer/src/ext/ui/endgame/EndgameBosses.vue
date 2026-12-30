@@ -128,7 +128,7 @@ const props = defineProps<{
   char: string;
   canOpenMechanic?: boolean;
 }>();
-const emit = defineEmits<{ (e: "mechanic", id: string): void }>();
+const emit = defineEmits<{ (event: "mechanic", id: string): void }>();
 const { t } = useExtI18n();
 const { say, name } = useNames();
 
@@ -136,12 +136,12 @@ const won = computed(
   () =>
     new Set(
       props.bosses
-        .filter((b) => props.marks.done.includes(bossMark(b.id)))
-        .map((b) => b.id),
+        .filter((boss) => props.marks.done.includes(bossMark(boss.id)))
+        .map((boss) => boss.id),
     ),
 );
 const boss = computed(
-  () => props.bosses.find((b) => b.id === state.boss) ?? props.bosses[0],
+  () => props.bosses.find((boss) => boss.id === state.boss) ?? props.bosses[0],
 );
 /** Só soma quando toda chave tem preço: uma entrada pela metade engana. */
 const entry = computed(() => {
@@ -163,6 +163,7 @@ const where = computed(() =>
 );
 
 const layout = useTemplateRef("layout");
+
 function pick(id: string) {
   state.boss = id;
   return layout.value?.reveal();

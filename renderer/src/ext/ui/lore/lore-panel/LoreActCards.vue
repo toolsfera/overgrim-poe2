@@ -120,7 +120,7 @@ const emit = defineEmits<{
 }>();
 
 const { t, locale } = useExtI18n();
-const text = (v: LocalizedText) => localize(v, locale.value);
+const text = (text: LocalizedText) => localize(text, locale.value);
 </script>
 
 <style src="./lore-shared.css" scoped></style>

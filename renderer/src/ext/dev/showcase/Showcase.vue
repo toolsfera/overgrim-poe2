@@ -443,6 +443,7 @@ const priceItem = computed(() => {
 const leagueReady = ref(false);
 // A janela real do EE2 fornece o navegador embutido; aqui links não abrem nada.
 provide<(url: string) => void>("builtin-browser", () => undefined);
+
 if (["price-gem", "build", "campaign-now"].includes(props.scene)) {
   // Gerenciador de janelas de mentira: os atalhos para os guias aparecem como no overlay.
   provide("wm", {
@@ -452,7 +453,11 @@ if (["price-gem", "build", "campaign-now"].includes(props.scene)) {
     bringToTop: () => undefined,
   });
 }
-if (props.scene === "craft-log") CRAFT_STEPS.forEach(captureCraftItem);
+
+if (props.scene === "craft-log") {
+  CRAFT_STEPS.forEach(captureCraftItem);
+}
+
 const socketItem = ref(
   props.scene === "sockets" ? parse(SOCKET_SCEPTRE) : null,
 );
@@ -487,6 +492,7 @@ const buildWidget = reactive({
 const priceWindow = reactive(
   findWidget<PriceCheckWidget>("price-check", defaultConfig())!,
 );
+
 if (props.scene.startsWith("price-window")) {
   provide("wm", {
     widgets: ref([
@@ -534,6 +540,7 @@ if (props.scene.startsWith("price-window")) {
     }),
   );
 }
+
 if (props.scene.startsWith("build-step")) {
   setCampaignLiveForPreview({
     areaId: "G1_town",
@@ -543,10 +550,14 @@ if (props.scene.startsWith("build-step")) {
   });
   overlayOpenedByHotkey.value = props.scene.endsWith("open");
 }
-if (props.scene.startsWith("area-card-open"))
+
+if (props.scene.startsWith("area-card-open")) {
   provide("wm", { widgets: ref([]), create: () => undefined });
+}
+
 // "area-card:G3_5" escolhe a área; "area-card-open:…" mostra com o overlay aberto.
 const areaOpen = props.scene.startsWith("area-card-open");
+
 if (props.scene.startsWith("area-card")) {
   const areaId = props.scene.split(":")[1] ?? "G3_9";
   setCampaignLiveForPreview({
@@ -562,8 +573,10 @@ if (props.scene.startsWith("area-card")) {
     },
   };
 }
+
 // A janela de verdade: a captura manda o item pelo mesmo evento da tecla.
 const craftWindow = reactive(craftLogWindow(1));
+
 if (props.scene === "craft-log-window") {
   const show = (wants: "show" | "hide") => () => {
     craftWindow.wmWants = wants;
@@ -590,6 +603,7 @@ if (props.scene === "craft-log-window") {
     ),
   );
 }
+
 if (props.scene === "build-worn") {
   provide("wm", {
     widgets: ref([]),
@@ -597,8 +611,11 @@ if (props.scene === "build-worn") {
     active: ref(true),
   });
 }
-if (["loot-build", "loot-home", "loot-customize"].includes(props.scene))
+
+if (["loot-build", "loot-home", "loot-customize"].includes(props.scene)) {
   loadSource("default").catch(() => undefined);
+}
+
 if (props.scene === "loot-highlights") {
   loadSource("default")
     .then(() => {
@@ -614,10 +631,10 @@ if (props.scene === "loot-highlights") {
       lootOverrides.value = {
         ...lootOverrides.value,
         curatedDrops: curatableDrops.value
-          .filter((d) => names.includes(d.baseType))
-          .map((d) => ({
-            blockKey: d.blockKey,
-            baseType: d.baseType,
+          .filter((drop) => names.includes(drop.baseType))
+          .map((drop) => ({
+            blockKey: drop.blockKey,
+            baseType: drop.baseType,
             style: "label",
           })),
         personalHighlights: {
@@ -635,6 +652,7 @@ if (props.scene === "loot-highlights") {
     })
     .catch(() => undefined);
 }
+
 const edgeWidgets = [
   { pos: "tl", x: 70, y: 97 },
   { pos: "bc", x: 99, y: 3 },
@@ -645,6 +663,7 @@ const edgeWidgets = [
   wmType: "experience-tracker",
   anchor,
 }));
+
 if (props.scene === "xp-edge") {
   provide("wm", {
     widgets: ref([]),
@@ -652,29 +671,33 @@ if (props.scene === "xp-edge") {
     active: ref(false),
   });
 }
+
 if (props.scene.startsWith("menu") || props.scene.includes("-menu")) {
   const OPEN = ["ext-build-checker", "ext-bases", "stash-search"];
   const SKIP = ["menu", "delve-grid", "price-check", "item-check"];
   const shown = ref(
     registry.widgets
       .map(({ widget }) => widget)
-      .filter((w) => !SKIP.includes(w.type) && w.type !== "ext-crafting-bench")
+      .filter(
+        (spec) =>
+          !SKIP.includes(spec.type) && spec.type !== "ext-crafting-bench",
+      )
       .slice(0, 30)
-      .map((w, i) => ({
+      .map((spec, i) => ({
         wmId: i + 10,
-        wmType: w.type,
-        wmTitle: DEFAULT_SAVED_ICONS[w.type]
-          ? `{icon=${DEFAULT_SAVED_ICONS[w.type]}}`
+        wmType: spec.type,
+        wmTitle: DEFAULT_SAVED_ICONS[spec.type]
+          ? `{icon=${DEFAULT_SAVED_ICONS[spec.type]}}`
           : "",
-        wmWants: OPEN.includes(w.type) ? "show" : "hide",
-        wmFlags: ["ext-gem-steps", "experience-tracker"].includes(w.type)
+        wmWants: OPEN.includes(spec.type) ? "show" : "hide",
+        wmFlags: ["ext-gem-steps", "experience-tracker"].includes(spec.type)
           ? []
           : ["invisible-on-blur"],
         anchor: { pos: "tl", x: 0, y: 0 },
       })),
   );
   const change = (wmId: number, wmWants: "show" | "hide") => {
-    shown.value.find((w) => w.wmId === wmId)!.wmWants = wmWants;
+    shown.value.find((widget) => widget.wmId === wmId)!.wmWants = wmWants;
   };
   provide("wm", {
     widgets: shown,
@@ -684,14 +707,18 @@ if (props.scene.startsWith("menu") || props.scene.includes("-menu")) {
     create: () => undefined,
     show: (wmId: number) => change(wmId, "show"),
     hide: (wmId: number) => change(wmId, "hide"),
-    setFlag(wmId: number, flag: string, on: boolean) {
-      const widget = shown.value.find((w) => w.wmId === wmId)!;
-      widget.wmFlags = widget.wmFlags.filter((f) => f !== flag);
-      if (on) widget.wmFlags.push(flag);
+    setFlag(wmId: number, flag: string, enabled: boolean) {
+      const widget = shown.value.find((widget) => widget.wmId === wmId)!;
+      widget.wmFlags = widget.wmFlags.filter((wmFlag) => wmFlag !== flag);
+
+      if (enabled) {
+        widget.wmFlags.push(flag);
+      }
     },
     bringToTop: () => undefined,
   });
 }
+
 // Cenas "-search": buscas salvas de exemplo; a captura clica na primeira.
 if (props.scene.endsWith("-search")) {
   (AppConfig() as unknown as Record<string, unknown>).ext = {
@@ -704,9 +731,11 @@ if (props.scene.endsWith("-search")) {
     },
   };
 }
+
 // `&patch=` em qualquer cena: o que a pessoa vê em cada etapa de um patch do jogo.
 const patchStage = new URLSearchParams(location.search).get("patch");
-if (patchStage)
+
+if (patchStage) {
   onMounted(async () => {
     const now = await (await fetch("/ext-data/manifest.json")).json();
     const old = { ...now, game: "1.0.0c", builtAt: "2026-12-23", changes: [] };
@@ -724,22 +753,27 @@ if (patchStage)
       old.builtAt,
     );
   });
+}
+
 if (props.scene === "bases") {
   // Arcos do mais forte para o mais fraco: mostra dano por tipo e DPS.
   basesState.itemClass = "Bow";
   basesState.sort = "dps";
   basesState.direction = "desc";
 }
+
 if (props.scene === "gems-supports") {
   // O atalho "Suportes que servem" do price check, numa Bola de Fogo.
   gemsState.supportsFor = "Fireball";
   gemsState.attribute = "dex";
 }
+
 if (props.scene === "gems") {
   // Suportes de Inteligência: mostra o filtro e as descrições.
   gemsState.kind = "support";
   gemsState.attribute = "int";
 }
+
 if (props.scene.startsWith("campaign") || props.scene.startsWith("lore")) {
   // Personagem no ato 2, com o primeiro ato quase todo pego.
   AppConfig().readClientLog = true;
@@ -757,14 +791,17 @@ if (props.scene.startsWith("campaign") || props.scene.startsWith("lore")) {
     ],
   });
 }
+
 if (props.scene === "lore-act2") {
   // Rola até o chefe da área em que o personagem de exemplo está.
   loreState.focus = "jamanra";
 }
+
 if (props.scene === "lookup") {
   // Uma palavra que acha linhas de vários guias.
   lookupState.query = "gelo";
 }
+
 if (props.scene.startsWith("mods")) {
   // Botas de nível 78 com vida, velocidade de movimento e resistência a fogo.
   showItemInModsByBase(
@@ -773,6 +810,7 @@ if (props.scene.startsWith("mods")) {
     [3299347043, 2250533757, 3372524247],
   );
 }
+
 if (props.scene.startsWith("game-search")) {
   // Buscas salvas de exemplo; a de botas saiu do montador e volta para ele em "Editar".
   (AppConfig() as unknown as Record<string, unknown>).ext = {
@@ -810,6 +848,7 @@ if (props.scene.startsWith("game-search")) {
     },
   };
 }
+
 if (
   props.scene === "sockets" ||
   props.scene.startsWith("price-window") ||
@@ -822,18 +861,23 @@ if (
     .then(() => usePoeninja().queuePricesFetch())
     .catch(() => undefined);
 }
+
 if (props.scene in PRICE_ITEMS) {
   AppConfig().leagueId = SHOWCASE_LEAGUE;
+
   if (props.scene === "price-unique") {
     // Sem busca automática no trade: a cena mostra só o preço real do poe.ninja.
     AppConfig<PriceCheckWidget>("price-check")!.smartInitialSearch = false;
   }
+
   const ninja = usePoeninja();
   // No app os preços já estão carregados quando o item é checado: espera o mesmo aqui.
   watch(
     () => ninja.xchgRate.value,
     (rate) => {
-      if (rate != null) leagueReady.value = true;
+      if (rate != null) {
+        leagueReady.value = true;
+      }
     },
   );
   useLeagues()
@@ -864,6 +908,7 @@ const SETTINGS_PAGES: Record<string, unknown> = {
   price: SettingsPrice,
 };
 const settingsPage = SETTINGS_PAGES[props.scene.replace("settings-page-", "")];
+
 // Configurações com duas mudanças por mod, para a cena mostrar o editor em uso.
 if (props.scene === "settings-hotkeys") {
   // F5 já é do /hideout: mostra o aviso de tecla repetida.
@@ -879,7 +924,9 @@ if (props.scene === "settings-hotkeys") {
     },
   };
 }
+
 const itemCheck = findWidget<ItemCheckWidget>("item-check", appConfig);
+
 if (itemCheck) {
   setWaystoneSettings(itemCheck.maps, {
     damagePresetId: null,
@@ -909,6 +956,7 @@ loadBuildCheckerRules()
           '<Gem gemId="Metadata/Items/Gems/SupportGemRapidAttacks" nameSpec="Rapid Attacks I" level="1" quality="0" enabled="true"/>',
       );
       const analysis = analyzeBuild(xml, planJson, rules.value).unwrapOr(null);
+
       if (analysis && props.scene.includes("ring")) {
         analysis.character.items = [
           ...analysis.character.items.filter((i) => !i.slot.startsWith("ring")),
@@ -948,6 +996,7 @@ loadBuildCheckerRules()
           },
         ];
       }
+
       // Respec do guia no nível 45, com a build importada um nível antes. "-only": sem gemas.
       if (analysis?.plan && props.scene.startsWith("build-step-respec")) {
         const passive = (nodeId: string, min: number, max: number) => ({
@@ -964,12 +1013,17 @@ loadBuildCheckerRules()
           passive("minion_reservation7_", 45, 100),
           passive("minion_reservation8", 45, 100),
         ];
-        if (props.scene.includes("only")) analysis.plan.gems = [];
+
+        if (props.scene.includes("only")) {
+          analysis.plan.gems = [];
+        }
+
         analysis.character.level = 44;
         analysis.character.passives = [44495, 20718, 13294, 39990];
         campaignLive.charLevel = 45;
         campaignLive.charClass = "Witch";
       }
+
       build.value = analysis;
       selectedBuild.value = analysis;
     }

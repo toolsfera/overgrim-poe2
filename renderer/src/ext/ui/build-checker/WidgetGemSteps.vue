@@ -277,7 +277,8 @@ export default defineComponent({
         props.config.wmWants === "show" &&
         !gameWidgetsHidden.value &&
         !wm.widgets.value.some(
-          (w) => w.wmZorder === "exclusive" && w.wmWants === "show",
+          (widget) =>
+            widget.wmZorder === "exclusive" && widget.wmWants === "show",
         ),
     );
     const gemArt = computed(() => widgetImage(GEM_STEPS_TYPE));
@@ -298,27 +299,35 @@ export default defineComponent({
     const activeTarget = ref<{ skillId: string; skillRef: string } | null>(
       null,
     );
+
     function onActiveTarget(
       target: { skillId: string; skillRef: string } | null,
     ) {
       // Outra habilidade em foco: o que o PoB respondeu da anterior não vale mais.
-      if (target?.skillId !== activeTarget.value?.skillId)
+      if (target?.skillId !== activeTarget.value?.skillId) {
         pobOpen.value = false;
+      }
+
       activeTarget.value = target;
     }
 
     const gems = ref<Gem[]>([]);
     const gemsByName = computed(
-      () => new Map(gems.value.map((g) => [g.name, g])),
+      () => new Map(gems.value.map((gem) => [gem.name, gem])),
     );
     loadGems()
-      .then((r) => {
-        if (r.isOk()) gems.value = r.value.filter((g) => isKnownGem(g.name));
+      .then((result) => {
+        if (result.isOk()) {
+          gems.value = result.value.filter((gem) => isKnownGem(gem.name));
+        }
       })
       .catch(() => undefined);
 
     function applyMode(next: OverlayMode) {
-      if (next === mode.value) return;
+      if (next === mode.value) {
+        return;
+      }
+
       if (next === "cut") {
         savedSkillsAnchor.value = { ...props.config.anchor };
         mode.value = "cut";
@@ -327,6 +336,7 @@ export default defineComponent({
         mode.value = "skills";
         props.config.anchor = { ...savedSkillsAnchor.value };
       }
+
       pobOpen.value = false;
       notesOpen.value = false;
       nextTick(placeButtons).catch(() => undefined);
@@ -343,7 +353,10 @@ export default defineComponent({
     watch(
       watchScreenActive,
       (active) => {
-        if (!Host.isElectron) return;
+        if (!Host.isElectron) {
+          return;
+        }
+
         Host.sendEvent({
           name: "OVERLAY->MAIN::gem-screen-watch",
           payload: { active },
@@ -354,12 +367,16 @@ export default defineComponent({
     const screenSub = Host.onEvent(
       "MAIN->OVERLAY::gem-screen",
       ({ screen }) => {
-        if (off.value || !inGame.value) return;
+        if (off.value || !inGame.value) {
+          return;
+        }
+
         applyMode(screen);
       },
     );
     onBeforeUnmount(() => {
       screenSub.abort();
+
       if (Host.isElectron) {
         Host.sendEvent({
           name: "OVERLAY->MAIN::gem-screen-watch",
@@ -385,39 +402,54 @@ export default defineComponent({
 
     /** Trocar de habilidade no meio da conta descarta a resposta da anterior. */
     let pobRequest = 0;
+
     async function loadPobSupports(skillId: string, skillRef: string) {
       const request = ++pobRequest;
       const engineBuild = selectedBuildForEngine.value;
+
       if (!engineBuild) {
         pobState.value = { loading: false, error: true, items: [] };
         return;
       }
+
       pobState.value = { loading: true, error: false, items: [] };
       const skillsAnswer = await askPobEngine(engineBuild, { op: "skills" });
-      if (request !== pobRequest) return;
+
+      if (request !== pobRequest) {
+        return;
+      }
+
       if (skillsAnswer.isErr()) {
         pobState.value = { loading: false, error: true, items: [] };
         return;
       }
+
       const skill = skillsAnswer.value.skills.find(
-        (s) =>
-          (skillId && s.id === skillId) ||
-          s.name === skillRef ||
-          s.name.split(": ")[0] === skillRef,
+        (skill) =>
+          (skillId && skill.id === skillId) ||
+          skill.name === skillRef ||
+          skill.name.split(": ")[0] === skillRef,
       );
+
       if (!skill) {
         pobState.value = { loading: false, error: false, items: [] };
         return;
       }
+
       const optionsAnswer = await askPobEngine(engineBuild, {
         op: "supports",
         index: skill.index,
       });
-      if (request !== pobRequest) return;
+
+      if (request !== pobRequest) {
+        return;
+      }
+
       if (optionsAnswer.isErr()) {
         pobState.value = { loading: false, error: true, items: [] };
         return;
       }
+
       const report = supportReport(
         optionsAnswer.value.options,
         gemsByName.value,
@@ -451,6 +483,7 @@ export default defineComponent({
         nextTick(placeButtons).catch(() => undefined);
         return;
       }
+
       lastPobQuery.value = { skillId, skillRef };
       pobOpen.value = true;
       loadPobSupports(skillId, skillRef).catch(() => {
@@ -464,12 +497,17 @@ export default defineComponent({
 
     const openingPob = ref(false);
     const { update: updatePob } = usePobUpdate();
+
     async function openPob() {
-      if (openingPob.value) return;
+      if (openingPob.value) {
+        return;
+      }
+
       openingPob.value = true;
       await updatePob();
       openingPob.value = false;
     }
+
     refreshPobStatus().catch(() => undefined);
 
     function handleHudAction(act: string) {
@@ -558,30 +596,44 @@ export default defineComponent({
       isSwapAct(act) && isSwapPending(JSON.parse(act) as SwapMark);
 
     function buttonTitle(button: GameButton) {
-      if (button.act.startsWith("alert:")) return button.act.slice(6);
+      if (button.act.startsWith("alert:")) {
+        return button.act.slice(6);
+      }
+
       // O botão por cima da linha esconde a dica dela: o motivo do alerta vai nele.
-      if (button.over)
+      if (button.over) {
         return (
           root.value?.querySelector<HTMLElement>(
             `[data-hud-act="${CSS.escape(button.act)}"]`,
           )?.dataset.alert ?? ""
         );
-      if (button.act === "corner")
+      }
+
+      if (button.act === "corner") {
         return t(off.value ? "hud.show_in_game" : "hud.hide_in_game");
+      }
+
       return t(
         waits(button.act) ? "undo.button" : "build_checker.gems.swapped",
       );
     }
 
     function buttonStyle(act: string) {
-      const c = colors.value;
-      if (!c) return undefined;
+      const currentColors = colors.value;
+
+      if (!currentColors) {
+        return undefined;
+      }
+
       // O olho não tem caixa; marcar e desfazer têm, com o fundo da skin.
-      if (act === "corner") return { color: c.gold };
+      if (act === "corner") {
+        return { color: currentColors.gold };
+      }
+
       return {
-        color: waits(act) ? c.gold : c.done,
-        borderColor: c.line,
-        background: c.background,
+        color: waits(act) ? currentColors.gold : currentColors.done,
+        borderColor: currentColors.line,
+        background: currentColors.background,
       };
     }
 

@@ -36,15 +36,21 @@ onMounted(() => {
 
 async function toggle() {
   toggling.value = true;
+
   // Fechado, abrir já traz o personagem; aberto, o botão fecha.
   if (pobStatus.value?.running) {
     const detail = await togglePobApp();
-    if (detail)
+
+    if (detail) {
       showToast({
         severity: "error",
         summary: t("build_checker.pob_app.failed", { detail }),
       });
-  } else await update();
+    }
+  } else {
+    await update();
+  }
+
   toggling.value = false;
 }
 </script>

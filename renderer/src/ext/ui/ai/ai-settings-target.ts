@@ -5,7 +5,10 @@ export type AiSetting = (typeof AI_SETTINGS)[number];
 export const AI_SETTINGS_FLAG = "settings::ai=";
 
 export function aiSettingFromFlag(flag: string): AiSetting | undefined {
-  if (!flag.startsWith(AI_SETTINGS_FLAG)) return undefined;
+  if (!flag.startsWith(AI_SETTINGS_FLAG)) {
+    return undefined;
+  }
+
   const setting = flag.slice(AI_SETTINGS_FLAG.length);
   return AI_SETTINGS.find((candidate) => candidate === setting);
 }

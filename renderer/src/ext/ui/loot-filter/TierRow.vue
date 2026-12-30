@@ -164,21 +164,27 @@ const label = computed(() => labelOf(props.tier, props.wanted));
 const code = computed(() =>
   t("loot_filter_tabs.tier.code", [`${blockType.value} | ${props.tier.tier}`]),
 );
+
 function optionText(tier: CatalogTier): string {
   const { sample, text } = labelOf(tier);
   return `${sample}: ${text}`;
 }
+
 /** Outra linha do mesmo grupo diz a mesma coisa: o código desempata. */
 const ambiguous = computed(() =>
   props.siblings.some(
-    (s) => s.key !== props.tier.key && optionText(s) === optionText(props.tier),
+    (sibling) =>
+      sibling.key !== props.tier.key &&
+      optionText(sibling) === optionText(props.tier),
   ),
 );
 
 /** Tiers de destino de uma base: irmãos com lista exata de bases. */
 const targets = computed(() =>
   props.tier.movable
-    ? props.siblings.filter((s) => s.key !== props.tier.key && s.movable)
+    ? props.siblings.filter(
+        (sibling) => sibling.key !== props.tier.key && sibling.movable,
+      )
     : [],
 );
 
@@ -186,7 +192,7 @@ const changed = computed(
   () =>
     props.tier.key in overrides.value.tiers ||
     overrides.value.moves.some(
-      (m) => m.from === props.tier.key || m.to === props.tier.key,
+      (move) => move.from === props.tier.key || move.to === props.tier.key,
     ),
 );
 
@@ -200,11 +206,14 @@ function onVisible(visible: boolean) {
   });
 }
 
-function onMove(base: string, e: Event) {
-  const select = e.target as HTMLSelectElement;
+function onMove(base: string, event: Event) {
+  const select = event.target as HTMLSelectElement;
   const to = select.value;
   select.value = "";
-  if (to) moveBase(base, props.tier.key, to);
+
+  if (to) {
+    moveBase(base, props.tier.key, to);
+  }
 }
 
 function reset() {

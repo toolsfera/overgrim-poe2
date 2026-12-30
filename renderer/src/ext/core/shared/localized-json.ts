@@ -17,8 +17,8 @@ export function list<T>(
   read: Read<T>,
 ) {
   return optionalArray(obj, key, path).map((raw, i) => {
-    const at = `${path}.${key}[${i}]`;
-    return read(asObject(raw, at), at);
+    const text = `${path}.${key}[${i}]`;
+    return read(asObject(raw, text), text);
   });
 }
 export const strings = (obj: JsonObject, key: string, path: string) =>
@@ -44,6 +44,6 @@ export function both(
   return text;
 }
 export const texts = (obj: JsonObject, key: string, path: string) =>
-  list(obj, key, path, (raw, at) => both({ text: raw }, "text", at));
+  list(obj, key, path, (raw, path) => both({ text: raw }, "text", path));
 export const maybe = (obj: JsonObject, key: string, path: string) =>
   obj[key] ? both(obj, key, path) : undefined;

@@ -43,6 +43,7 @@ export function stripBesideMenu(
   const top = Math.max(0, Math.min(box.top, screen.height - height));
   const right = screen.width - box.right - GAP - edge;
   const left = box.left - GAP - edge;
+
   if (Math.max(right, left) < MIN_WIDTH) {
     const below = box.bottom + GAP;
     return {
@@ -55,6 +56,7 @@ export function stripBesideMenu(
       height,
     };
   }
+
   return right >= left
     ? { left: box.right + GAP, top, width: right, height }
     : { left: edge, top, width: left, height };

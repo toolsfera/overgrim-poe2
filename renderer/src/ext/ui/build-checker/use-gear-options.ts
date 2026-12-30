@@ -39,7 +39,11 @@ export function useGearOptions(
   );
   const baseOptions = computed((): GearBaseOption[] => {
     const character = selectedBuild.value?.character;
-    if (!character) return [];
+
+    if (!character) {
+      return [];
+    }
+
     return usableBases(row.value, knownBases.value, character).map(
       ({ base, gain }) => {
         const summary = joinNote(
@@ -51,11 +55,13 @@ export function useGearOptions(
         const stats = baseStats(base);
         const implicits = [];
         const skills = [];
+
         for (const implicit of base.implicits) {
           const match =
             /^\{variant:(\d+)\}Grants Skill: Level \(([\d-]+)\) (.+)$/i.exec(
               implicit,
             );
+
           if (match) {
             const [, variant, range, name] = match;
             skills.push({ variant, range, name });
@@ -65,6 +71,7 @@ export function useGearOptions(
             );
           }
         }
+
         const range = skills[0]?.range;
         const sharedRange =
           range && skills.every((skill) => skill.range === range) ? range : "";

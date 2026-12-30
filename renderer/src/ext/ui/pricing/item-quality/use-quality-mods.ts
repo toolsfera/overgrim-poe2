@@ -71,7 +71,10 @@ export interface ModGroup {
 }
 
 export function fitLevel(useful: number, total: number): FitLevel {
-  if (useful >= 3 || (useful >= 2 && useful * 2 >= total)) return "good";
+  if (useful >= 3 || (useful >= 2 && useful * 2 >= total)) {
+    return "good";
+  }
+
   return useful ? "some" : "none";
 }
 
@@ -96,6 +99,7 @@ export function useQualityMods(input: {
   /** O que costuma dar cada tipo de mod; o texto do item não diz qual presságio foi usado. */
   function sourceOf(kind: string): string | undefined {
     const item = input.item();
+
     switch (kind) {
       case "fractured":
         return "Fracturing Orb";
@@ -107,7 +111,11 @@ export function useQualityMods(input: {
         return item.info.refName;
       case "desecrated": {
         const slot = itemSlot(item) ?? "";
-        if (/^(?:weapon|quiver)/.test(slot)) return "Preserved Jawbone";
+
+        if (/^(?:weapon|quiver)/.test(slot)) {
+          return "Preserved Jawbone";
+        }
+
         return /^(?:ring|amulet|belt)/.test(slot)
           ? "Preserved Collarbone"
           : "Preserved Rib";
@@ -117,7 +125,11 @@ export function useQualityMods(input: {
 
   function guideReasons(label: string, refs: string[]): FitReason[] {
     const wanted = modGuide.value?.priorities ?? [];
-    if (LOSS.test(label)) return [];
+
+    if (LOSS.test(label)) {
+      return [];
+    }
+
     return refs.flatMap((ref) => {
       const priority = priorityFor(ref, wanted);
       return priority
@@ -160,9 +172,15 @@ export function useQualityMods(input: {
 
   const guideNote = computed(() => {
     const guide = modGuide.value;
-    if (!guide || !rows.value.length) return "";
-    if (!guide.priorities.length)
+
+    if (!guide || !rows.value.length) {
+      return "";
+    }
+
+    if (!guide.priorities.length) {
       return t(`quality.${guide.kind}.no_piece`, { name: guide.name });
+    }
+
     return input.compact()
       ? t(`quality.${guide.kind}.by`, { name: guide.name })
       : "";
@@ -187,6 +205,7 @@ export function useQualityMods(input: {
   function reasonNote(reason: Exclude<FitReason, { kind: "priority" }>): Note {
     const fill = (text: string, count: number) =>
       text.replace("{n}", num(count));
+
     switch (reason.kind) {
       case "res":
         return {
@@ -227,9 +246,14 @@ export function useQualityMods(input: {
   /** Por que um mod fora do guia ainda interessa: ajuda a build ou ajuda a vender. */
   function maybeNotes(row: Row): Note[] {
     const notes: Note[] = [];
+
     for (const ref of row.refs) {
       const interest = modInterest(row.label, ref, fitBuild.value!);
-      if (!interest) continue;
+
+      if (!interest) {
+        continue;
+      }
+
       const gems = interest.kind === "skills" ? interest.gems : [];
       notes.push({
         short: whyShort(interest.kind),
@@ -237,13 +261,16 @@ export function useQualityMods(input: {
       });
       break;
     }
+
     if (
       marketWeights.value &&
       row.rolled &&
       modPoints(row.rolled, marketWeights.value, itemSlot(input.item())) >=
         SOUGHT_AFTER_POINTS
-    )
+    ) {
       notes.push({ short: why.value.sells, text: t("quality.maybe.sells") });
+    }
+
     return notes;
   }
 
@@ -255,6 +282,7 @@ export function useQualityMods(input: {
       rank: undefined as number | undefined,
     });
     const guide = modGuide.value;
+
     if (!fitBuild.value && guide?.priorities.length) {
       const wanted = rows.value
         .filter((row) => row.reasons.length)
@@ -279,8 +307,10 @@ export function useQualityMods(input: {
         },
       ].filter((group) => group.rows.length);
     }
-    if (!fitBuild.value)
+
+    if (!fitBuild.value) {
       return [{ id: "all", title: "", rows: rows.value.map(plain) }];
+    }
 
     const useful = modRows.value
       .filter((row) => row.reasons.length)
@@ -347,7 +377,11 @@ export function useQualityMods(input: {
   );
   const fit = computed<FitLevel | undefined>(() => {
     const total = modRows.value.length;
-    if (!fitBuild.value || !total) return undefined;
+
+    if (!fitBuild.value || !total) {
+      return undefined;
+    }
+
     return fitLevel(usefulCount.value, total);
   });
 

@@ -101,18 +101,18 @@ it("accepts a full batch beyond the default AI card limit and deduplicates recom
 
 it("aplica o estilo da lista a todos e o do item por cima", () => {
   const names = ["Orb of Transmutation", "Chaos Orb"];
-  const drops = listCuratableDrops(source).filter((d) =>
-    names.includes(d.baseType),
+  const drops = listCuratableDrops(source).filter((drop) =>
+    names.includes(drop.baseType),
   );
   expect(drops).toHaveLength(2);
   const gold = { r: 255, g: 200, b: 0, a: 255 };
   const doc = applyCuratedDrops(
     source,
-    drops.map((d) => ({
-      blockKey: d.blockKey,
-      baseType: d.baseType,
+    drops.map((drop) => ({
+      blockKey: drop.blockKey,
+      baseType: drop.baseType,
       style: "marker" as const,
-      ...(d.baseType === names[1]
+      ...(drop.baseType === names[1]
         ? { visuals: { fontSize: 45, minimapIcon: null } }
         : {}),
     })),
@@ -141,8 +141,8 @@ it("aplica o estilo da lista a todos e o do item por cima", () => {
     }
 
     const keywords = block.lines
-      .filter((l) => !l.commented && l.keyword.startsWith("Set"))
-      .map((l) => l.keyword);
+      .filter((line) => !line.commented && line.keyword.startsWith("Set"))
+      .map((line) => line.keyword);
     expect(new Set(keywords).size).toBe(keywords.length);
   }
 });
@@ -159,7 +159,7 @@ it("a categoria ganha da lista, e o item ganha da categoria", () => {
   });
   expect(dropStyle(undefined, "omen")).toEqual({});
   const essence = listCuratableDrops(source).find(
-    (d) => d.group === "essence",
+    (drop) => drop.group === "essence",
   )!;
   const [block] = applyCuratedDrops(
     source,

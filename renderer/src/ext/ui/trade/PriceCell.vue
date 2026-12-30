@@ -39,7 +39,10 @@ usePoeninja().queuePricesFetch();
 
 const NAMESPACE = { item: "ITEM", gem: "GEM", unique: "UNIQUE" } as const;
 const price = computed(() => {
-  if (props.divines !== undefined) return props.divines;
+  if (props.divines !== undefined) {
+    return props.divines;
+  }
+
   return props.kind === "base"
     ? undefined
     : priceByName(NAMESPACE[props.kind], props.item);

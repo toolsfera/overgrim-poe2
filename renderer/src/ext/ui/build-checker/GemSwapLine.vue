@@ -116,7 +116,7 @@ const props = withDefaults(
     size: undefined,
   },
 );
-const emit = defineEmits<{ (e: "open"): void }>();
+const emit = defineEmits<{ (event: "open"): void }>();
 const { t } = useExtI18n();
 const { alertOf } = useGemLine();
 const alert = computed(() => alertOf(props));

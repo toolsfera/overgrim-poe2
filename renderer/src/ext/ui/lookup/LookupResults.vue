@@ -109,9 +109,9 @@ defineProps<{
   sheetOpen: boolean;
 }>();
 const emit = defineEmits<{
-  (e: "choose", index: number): void;
-  (e: "open", row: LookupRow): void;
-  (e: "update:sheetOpen", open: boolean): void;
+  (event: "choose", index: number): void;
+  (event: "open", row: LookupRow): void;
+  (event: "update:sheetOpen", open: boolean): void;
 }>();
 
 const BUYABLE: Partial<Record<LookupKind, BuyKind>> = {
@@ -134,10 +134,15 @@ const openWidget = useOpenWidget();
 
 const kindOf = (row: LookupRow) =>
   [t(`lookup.kinds.${row.kind}`), row.detail].filter(Boolean).join(", ");
+
 /** Achado pelo que faz, e não pelo nome: a linha do texto que bateu. */
 function matchOf(row: LookupRow): string {
   const terms = searchTerms(state.query);
-  if (matchesSearch(searchHaystack([row.label, row.id]), terms)) return "";
+
+  if (matchesSearch(searchHaystack([row.label, row.id]), terms)) {
+    return "";
+  }
+
   return (
     row.lines().find((line) => matchesSearch(searchHaystack([line]), terms)) ??
     ""
@@ -145,8 +150,8 @@ function matchOf(row: LookupRow): string {
 }
 
 function priceOf(row: LookupRow): number | undefined {
-  const ns = PRICE_NS[row.kind];
-  return ns && priceByName(ns, row.id);
+  const namespace = PRICE_NS[row.kind];
+  return namespace && priceByName(namespace, row.id);
 }
 </script>
 

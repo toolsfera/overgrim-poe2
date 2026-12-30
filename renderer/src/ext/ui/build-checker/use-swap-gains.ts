@@ -20,16 +20,26 @@ export function useSwapGains(swaps: () => EngineSwap[]) {
     ([build]) => {
       const id = ++last;
       const asked = swaps();
+
       // Marcar uma troca refaz as contas: até elas chegarem, valem as de antes.
-      if (!build) gains.value = new Map();
-      if (!build || !asked.length) return;
+      if (!build) {
+        gains.value = new Map();
+      }
+
+      if (!build || !asked.length) {
+        return;
+      }
+
       askPobEngine(build, { op: "swaps", swaps: asked })
         .then((answer) => {
-          if (id !== last) return;
+          if (id !== last) {
+            return;
+          }
+
           const list = answer.unwrapOr([]);
           gains.value = new Map(
-            asked.flatMap((swap, at) => {
-              const gain = list[at];
+            asked.flatMap((swap, index) => {
+              const gain = list[index];
               return gain ? [[keyOf(swap), gain] as const] : [];
             }),
           );

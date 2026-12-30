@@ -24,6 +24,10 @@ export function formatUniquePrice(
 /** "+12%" / "−8%", com o sinal de menos tipográfico. */
 export function formatChange(change: number, locale: string): string {
   const value = formatNumber(Math.abs(Math.round(change)), locale);
-  if (Math.round(change) === 0) return "0%";
+
+  if (Math.round(change) === 0) {
+    return "0%";
+  }
+
   return `${change > 0 ? "+" : "−"}${value}%`;
 }

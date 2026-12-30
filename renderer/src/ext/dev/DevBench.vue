@@ -75,12 +75,13 @@ loadBuildCheckerRules()
       buildError.value = rules.error;
       return;
     }
+
     analyzeBuild(pobXml, planJson, rules.value).match(
       (value) => (buildAnalysis.value = value),
-      (e) => (buildError.value = e.detail),
+      (error) => (buildError.value = error.detail),
     );
   })
-  .catch((e: unknown) => (buildError.value = String(e)));
+  .catch((error: unknown) => (buildError.value = String(error)));
 
 const TABS = ["waystone", "settings", "build"] as const;
 const view = ref<(typeof TABS)[number]>("waystone");

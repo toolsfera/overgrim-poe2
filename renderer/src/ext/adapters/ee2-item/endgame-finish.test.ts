@@ -39,7 +39,7 @@ describe("endgameFinishPlan", () => {
       }),
     );
     expect(plan.locked).toBe(false);
-    expect(plan.steps.map((s) => s.kind)).toEqual([
+    expect(plan.steps.map((step) => step.kind)).toEqual([
       "quality",
       "sockets",
       "desecrate",
@@ -55,7 +55,7 @@ describe("endgameFinishPlan", () => {
         quality: 0,
       }),
     );
-    expect(plan.steps.map((s) => s.kind)).toEqual([
+    expect(plan.steps.map((step) => step.kind)).toEqual([
       "catalysts",
       "anoint",
       "desecrate",
@@ -74,6 +74,6 @@ describe("endgameFinishPlan", () => {
         } as unknown as ParsedItem["augmentSockets"],
       }),
     );
-    expect(plan.steps.map((s) => s.kind)).toEqual(["desecrate", "vaal"]);
+    expect(plan.steps.map((step) => step.kind)).toEqual(["desecrate", "vaal"]);
   });
 });

@@ -41,7 +41,7 @@ export interface CampaignData {
 }
 
 function strings(raw: unknown, path: string): string[] {
-  if (!Array.isArray(raw) || raw.some((v) => typeof v !== "string")) {
+  if (!Array.isArray(raw) || raw.some((value) => typeof value !== "string")) {
     throw new FieldError(path, "string[]");
   }
 
@@ -58,9 +58,9 @@ export function parseCampaign(
       throw new FieldError("$.areas", "array");
     }
 
-    const areas = root.areas.map((a, i): CampaignArea => {
+    const areas = root.areas.map((left, i): CampaignArea => {
       const path = `$.areas[${i}]`;
-      const obj = asObject(a, path);
+      const obj = asObject(left, path);
       return {
         id: requiredString(obj, "id", path),
         name: requiredString(obj, "name", path),
@@ -73,16 +73,16 @@ export function parseCampaign(
       };
     });
     const rewards = optionalArray(root, "rewards", "$").map(
-      (r, i): QuestReward => {
+      (result, i): QuestReward => {
         const path = `$.rewards[${i}]`;
-        const obj = asObject(r, path);
+        const obj = asObject(result, path);
         return {
           area: requiredString(obj, "area", path),
           quest: requiredString(obj, "quest", path),
           stats:
             obj.stats === undefined ? [] : strings(obj.stats, `${path}.stats`),
-          options: optionalArray(obj, "options", path).map((o, j) =>
-            strings(o, `${path}.options[${j}]`),
+          options: optionalArray(obj, "options", path).map((other, index) =>
+            strings(other, `${path}.options[${index}]`),
           ),
           points: optionalNumber(obj, "points", path) ?? 0,
         };
@@ -106,8 +106,8 @@ export function campaignByAct(
 ): ActView[] {
   const rewardsOf = new Map<string, QuestReward[]>();
 
-  for (const r of data.rewards) {
-    rewardsOf.set(r.area, [...(rewardsOf.get(r.area) ?? []), r]);
+  for (const reward of data.rewards) {
+    rewardsOf.set(reward.area, [...(rewardsOf.get(reward.area) ?? []), reward]);
   }
 
   const acts = new Map<number, ActView>();
@@ -136,13 +136,13 @@ export function campaignByAct(
   }
 
   return [...acts.values()]
-    .filter((a) => a.areas.length)
-    .sort((a, b) => a.act - b.act);
+    .filter((act) => act.areas.length)
+    .sort((left, right) => left.act - right.act);
 }
 
 /** Soma dos pontos de passiva que as missões dão na campanha. */
 export function totalQuestPoints(data: CampaignData): number {
-  return data.rewards.reduce((sum, r) => sum + r.points, 0);
+  return data.rewards.reduce((sum, reward) => sum + reward.points, 0);
 }
 
 /** A área de um id do log do jogo (que vem em minúsculas), contando as variantes. */
@@ -152,14 +152,15 @@ export function findArea(
 ): CampaignArea | undefined {
   const id = zone.toLowerCase();
   return data.areas.find(
-    (a) =>
-      a.id.toLowerCase() === id || a.alias.some((x) => x.toLowerCase() === id),
+    (area) =>
+      area.id.toLowerCase() === id ||
+      area.alias.some((alia) => alia.toLowerCase() === id),
   );
 }
 
 /** Chave estável de uma recompensa, para guardar se já foi pega. */
-export function rewardKey(r: QuestReward): string {
-  return `${r.area}:${r.quest}`;
+export function rewardKey(reward: QuestReward): string {
+  return `${reward.area}:${reward.quest}`;
 }
 
 export type Resting = "town" | "hideout";

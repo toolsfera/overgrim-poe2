@@ -19,8 +19,8 @@ export type BuildSource =
   | { kind: "unknown" };
 
 const HOSTS = [
-  ...BUILD_SITES.map((s) => s.link),
-  ...GUIDE_SITES.map((s) => s.link),
+  ...BUILD_SITES.map((site) => site.link),
+  ...GUIDE_SITES.map((text) => text.link),
 ];
 
 /** O navegador esconde o `https://`, e há quem copie com `www.`: os dois viram o endereço completo. */
@@ -46,7 +46,7 @@ export function detectBuildSource(input: string): BuildSource {
       }
     }
 
-    const guide = GUIDE_SITES.find((s) => s.link.test(text));
+    const guide = GUIDE_SITES.find((site) => site.link.test(text));
     return guide
       ? { kind: "guide-page", site: guide.label }
       : { kind: "unknown" };

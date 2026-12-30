@@ -42,39 +42,66 @@ export function useBuildWatch(
   // segundos: salvar no PoB já põe o arquivo na lista e reanalisa a build escolhida.
   const POLL_MS = 4000;
   let pollTimer: ReturnType<typeof setInterval> | undefined;
+
   function filesKey(files: BuildFileEntry[]): string {
-    return files.map((f) => `${f.file}@${f.modifiedMs}`).join("|");
+    return files.map((file) => `${file.file}@${file.modifiedMs}`).join("|");
   }
+
   async function pollFiles() {
-    if (busy.value) return;
+    if (busy.value) {
+      return;
+    }
+
     const lists: Array<[BuildFileKind, typeof pobFiles, string | null]> = [
       ["pob", pobFiles, props.config.pobFile],
       ["plan", planFiles, props.config.planFile],
     ];
     let selectedChanged = false;
+
     for (const [kind, target, selected] of lists) {
       const result = await listBuildFiles(kind);
-      if (!result.isOk()) continue;
+
+      if (!result.isOk()) {
+        continue;
+      }
+
       const files = result.value.files;
-      if (filesKey(files) === filesKey(target.value)) continue;
+
+      if (filesKey(files) === filesKey(target.value)) {
+        continue;
+      }
+
       const stamp = (list: BuildFileEntry[]) =>
-        list.find((f) => f.file === selected)?.modifiedMs;
-      if (selected && stamp(files) !== stamp(target.value))
+        list.find((entry) => entry.file === selected)?.modifiedMs;
+
+      if (selected && stamp(files) !== stamp(target.value)) {
         selectedChanged = true;
+      }
+
       target.value = files;
-      if (kind === "pob") pobFolder.value = result.value.folder;
+
+      if (kind === "pob") {
+        pobFolder.value = result.value.folder;
+      }
     }
-    if (selectedChanged && !busy.value) await analyze();
+
+    if (selectedChanged && !busy.value) {
+      await analyze();
+    }
+
     await refreshPobStatus();
   }
+
   function startPolling() {
     stopPolling();
     pollTimer = setInterval(() => inBackground(pollFiles()), POLL_MS);
   }
+
   function stopPolling() {
     clearInterval(pollTimer);
     pollTimer = undefined;
   }
+
   onBeforeUnmount(stopPolling);
 
   // Com o PoB aberto ou as gemas fixas na tela, a build salva entra sozinha, mesmo com
@@ -84,7 +111,8 @@ export function useBuildWatch(
       awaitingBuildFile.value ||
       pobStatus.value?.running === true ||
       wm.widgets.value.some(
-        (w) => w.wmType === GEM_STEPS_TYPE && w.wmWants === "show",
+        (widget) =>
+          widget.wmType === GEM_STEPS_TYPE && widget.wmWants === "show",
       ),
   );
   // Pedido de outra tela para ler a build de novo; a de um link é baixada outra vez.
@@ -92,14 +120,18 @@ export function useBuildWatch(
     registerBuildRefresh(async () => {
       try {
         const link = props.config.pobLink;
-        if (link && pastedXml.value) await loadLink(link);
+
+        if (link && pastedXml.value) {
+          await loadLink(link);
+        }
+
         await refreshLists();
         await refreshPobStatus();
-      } catch (e) {
+      } catch (error) {
         busy.value = false;
         doneReading();
-        errors.value = [String(e)];
-        throw e;
+        errors.value = [String(error)];
+        throw error;
       }
     }),
   );
@@ -111,9 +143,16 @@ export function useBuildWatch(
     ({ game, overlay }) => {
       const back = away && (game || overlay);
       away = !game && !overlay;
-      if (!back) return;
+
+      if (!back) {
+        return;
+      }
+
       inBackground(pollFiles());
-      if (logOn.value) inBackground(refreshLive());
+
+      if (logOn.value) {
+        inBackground(refreshLive());
+      }
     },
   );
   onBeforeUnmount(() => focusSub.abort());
@@ -121,8 +160,14 @@ export function useBuildWatch(
 
   // Só roda polling quando a aba está realmente visível (não quando inativa no dock) ou observando PoB/gemas.
   const isEffectivelyVisible = computed(() => {
-    if (props.config.wmWants !== "show") return false;
-    if (!isWidgetDocked(props.config)) return true;
+    if (props.config.wmWants !== "show") {
+      return false;
+    }
+
+    if (!isWidgetDocked(props.config)) {
+      return true;
+    }
+
     return activeDockId.value === props.config.wmId;
   });
   watch(
@@ -132,12 +177,19 @@ export function useBuildWatch(
         inBackground(refreshLists());
         inBackground(refreshPobStatus());
       }
-      if (vis || watchOn) startPolling();
-      else stopPolling();
+
+      if (vis || watchOn) {
+        startPolling();
+      } else {
+        stopPolling();
+      }
+
       // Fora de vista, a build ainda serve às outras janelas: lê uma vez.
       const { pobFile, planFile } = props.config;
-      if (!vis && !analysis.value && !busy.value && (pobFile || planFile))
+
+      if (!vis && !analysis.value && !busy.value && (pobFile || planFile)) {
         inBackground(analyze());
+      }
     },
     { immediate: true },
   );

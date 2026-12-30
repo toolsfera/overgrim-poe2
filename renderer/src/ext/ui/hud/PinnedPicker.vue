@@ -60,9 +60,12 @@ const nameFor = (type: string, widget?: Widget) =>
 
 const rows = computed<Row[]>(() =>
   PIN_TYPES.flatMap((type): Row[] => {
-    const made = wm.widgets.value.filter((w) => w.wmType === type);
-    if (!made.length)
+    const made = wm.widgets.value.filter((widget) => widget.wmType === type);
+
+    if (!made.length) {
       return [{ key: type, type, name: nameFor(type), on: false }];
+    }
+
     return made.map((widget) => ({
       key: String(widget.wmId),
       type,
@@ -73,18 +76,24 @@ const rows = computed<Row[]>(() =>
   }),
 );
 
-async function set({ type, widget }: Row, on: boolean) {
-  if (widget && !on) {
+async function set({ type, widget }: Row, enabled: boolean) {
+  if (widget && !enabled) {
     unpinWidget(wm, widget);
     return;
   }
+
   if (!widget) {
     wm.create(type);
     // A janela nova só recebe as marcas dela ao ser montada.
     await nextTick();
   }
-  const target = widget ?? wm.widgets.value.find((w) => w.wmType === type);
-  if (target) pinWidget(wm, target.wmId);
+
+  const target =
+    widget ?? wm.widgets.value.find((widget) => widget.wmType === type);
+
+  if (target) {
+    pinWidget(wm, target.wmId);
+  }
 }
 </script>
 

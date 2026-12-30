@@ -43,20 +43,35 @@ export interface ModTierRow {
 type Translate = (key: string, ...args: unknown[]) => string;
 
 export function tierStatus(report: TierReport): TierStatus {
-  if (!report.rank) return "none";
-  if (report.rank === 1) return "best";
+  if (!report.rank) {
+    return "none";
+  }
+
+  if (report.rank === 1) {
+    return "best";
+  }
+
   if (!report.bestRankAtLevel || report.rank <= report.bestRankAtLevel) {
     return "cap";
   }
+
   return "reach";
 }
 
 /** Em PoE o número menor é o melhor; o tooltip diz isso com todas as letras. */
 function tierHint(rank: number | undefined, total: number, t: Translate) {
-  if (!rank) return t("crafting.tiers.unknown");
-  if (rank === 1) return t("crafting.tiers.tier_hint_best", { total });
-  if (rank >= total)
+  if (!rank) {
+    return t("crafting.tiers.unknown");
+  }
+
+  if (rank === 1) {
+    return t("crafting.tiers.tier_hint_best", { total });
+  }
+
+  if (rank >= total) {
     return t("crafting.tiers.tier_hint_worst", { rank, total });
+  }
+
   return t("crafting.tiers.tier_hint", { rank, total, above: rank - 1 });
 }
 
@@ -66,7 +81,10 @@ function rollText(
   t: Translate,
   num: (value: number) => string,
 ): Pick<ModTierRow, "roll" | "rollPct" | "rollHint" | "rollLevel"> {
-  if (report.rollQuality === undefined) return {};
+  if (report.rollQuality === undefined) {
+    return {};
+  }
+
   const pct = Math.round(report.rollQuality * 100);
   const stat = report.current?.stats[0];
   return {
@@ -104,7 +122,7 @@ export function tierRowHint(row: ModTierRow, t: Translate): string {
 
 export function tierTooltipTitle(rows: readonly ModTierRow[]): string {
   return rows
-    .map((r) => r.label)
+    .map((row) => row.label)
     .filter(Boolean)
     .join(" · ");
 }
@@ -131,16 +149,16 @@ export function buildModTierRows(
 ): ModTierRow[] {
   const mods = itemModTiers(item, data) ?? [];
   return mods
-    .filter((m) => m.report)
-    .map((m) => {
-      const report = m.report!;
-      const s = tierStatus(report);
+    .filter((mod) => mod.report)
+    .map((mod) => {
+      const report = mod.report!;
+      const status = tierStatus(report);
       const above = report.rank && report.rank > 1 ? report.rank - 1 : 0;
       return {
-        modifier: m.modifier,
-        label: m.label,
-        fractured: m.fractured,
-        status: s,
+        modifier: mod.modifier,
+        label: mod.label,
+        fractured: mod.fractured,
+        status: status,
         rank: report.rank,
         total: report.total,
         tier: report.rank
@@ -152,11 +170,11 @@ export function buildModTierRows(
           : "",
         tierHint: tierHint(report.rank, report.total, t),
         statusText:
-          s === "best"
+          status === "best"
             ? t("crafting.tiers.best")
-            : s === "cap"
+            : status === "cap"
               ? t("crafting.tiers.at_cap")
-              : s === "reach"
+              : status === "reach"
                 ? t("crafting.tiers.can_reach", {
                     rank: report.bestRankAtLevel,
                   })
@@ -199,7 +217,10 @@ export function useModTierRows(
   watch(
     visible,
     (isVisible) => {
-      if (!isVisible || loaded) return;
+      if (!isVisible || loaded) {
+        return;
+      }
+
       loaded = true;
       loadModTiers()
         .then((result) =>
@@ -208,7 +229,7 @@ export function useModTierRows(
             (error) => (loadError.value = error),
           ),
         )
-        .catch((e: unknown) => (loadError.value = String(e)));
+        .catch((error: unknown) => (loadError.value = String(error)));
     },
     { immediate: true },
   );
@@ -221,8 +242,8 @@ export function useModTierRows(
 
   /** Linhas dos mods dados (um filtro pode juntar vários mods do item). */
   function rowsFor(modifiers: readonly ParsedModifier[]): ModTierRow[] {
-    const wanted = new Set(modifiers.map((m) => toRaw(m)));
-    return rows.value.filter((r) => wanted.has(toRaw(r.modifier)));
+    const wanted = new Set(modifiers.map((modifier) => toRaw(modifier)));
+    return rows.value.filter((row) => wanted.has(toRaw(row.modifier)));
   }
 
   return { visible, rows, loadError, rowsFor };

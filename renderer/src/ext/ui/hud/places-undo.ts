@@ -12,8 +12,10 @@ type Placed = Widget & { anchor?: Anchor };
 /** Guarda onde tudo estava ao entrar no modo de mover, para "Desfazer". */
 export function usePlacesUndo() {
   let before = read();
-  watch(movingHud, (on) => {
-    if (on) before = read();
+  watch(movingHud, (enabled) => {
+    if (enabled) {
+      before = read();
+    }
   });
 
   function read() {
@@ -33,14 +35,20 @@ export function usePlacesUndo() {
   return {
     undo() {
       const config = AppConfig();
+
       for (const { wmId, anchor, wmFlags } of before.widgets) {
         const widget = (config.widgets as Placed[]).find(
-          (w) => w.wmId === wmId,
+          (widget) => widget.wmId === wmId,
         );
-        if (!widget) continue;
+
+        if (!widget) {
+          continue;
+        }
+
         widget.anchor = { ...anchor };
         widget.wmFlags = [...wmFlags];
       }
+
       const settings = getAddonSettings(config);
       setAddonSettings(config, {
         ...settings,

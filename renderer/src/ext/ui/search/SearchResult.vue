@@ -116,7 +116,10 @@ export default defineComponent({
           .catch(() => undefined);
       },
       save() {
-        if (!saveName.value.trim()) return;
+        if (!saveName.value.trim()) {
+          return;
+        }
+
         emit("save", { name: saveName.value, text: props.text });
         saveName.value = props.name;
         saving.value = Boolean(props.name);

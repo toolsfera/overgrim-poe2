@@ -143,15 +143,18 @@ const view = computed(() =>
   sessionOverview(props.history.map(({ session }) => session)),
 );
 const number = (value: number) => formatNumber(value, locale.value);
+
 function shortTime(ms: number) {
   const total = Math.round(ms / 60_000);
   const hours = Math.floor(total / 60);
   return hours ? `${hours} h ${total % 60} min` : `${total} min`;
 }
+
 function minutes(ms: number) {
   const seconds = Math.round(ms / 1000);
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }
+
 const dateFormat = computed(
   () =>
     new Intl.DateTimeFormat(intlLocale(locale.value), {
@@ -161,7 +164,7 @@ const dateFormat = computed(
       minute: "2-digit",
     }),
 );
-const date = (at: number) => dateFormat.value.format(at);
+const date = (time: number) => dateFormat.value.format(time);
 </script>
 
 <style scoped>

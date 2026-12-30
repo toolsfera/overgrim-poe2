@@ -79,7 +79,7 @@ defineProps<{
   /** Mostra o "não vou usar"; com o overlay fechado não há como clicar. */
   skippable: boolean;
 }>();
-const emit = defineEmits<{ (e: "skip", id: string): void }>();
+const emit = defineEmits<{ (event: "skip", id: string): void }>();
 const { t } = useExtI18n();
 </script>
 

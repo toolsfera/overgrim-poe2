@@ -38,10 +38,10 @@ const TYPES: Record<string, string[]> = {
 
 /** Textos dos mods que podem sair em alguma base deste tipo. */
 function modsOf(slot: string): string[] {
-  const kinds = Object.values(bases).filter((b) =>
-    TYPES[slot].includes(b.type),
+  const kinds = Object.values(bases).filter((base) =>
+    TYPES[slot].includes(base.type),
   );
-  const tagSets = [...new Set(kinds.map((b) => b.tags.join()))].map(
+  const tagSets = [...new Set(kinds.map((kind) => kind.tags.join()))].map(
     (tags) => new Set(tags.split(",")),
   );
   return (
@@ -49,8 +49,8 @@ function modsOf(slot: string): string[] {
       .filter((mod) =>
         tagSets.some((tags) => {
           // Como no jogo: vale o peso da primeira tag que a base tem.
-          const at = mod.weightKey.findIndex((key) => tags.has(key));
-          return at >= 0 && mod.weightVal[at] > 0;
+          const index = mod.weightKey.findIndex((key) => tags.has(key));
+          return index >= 0 && mod.weightVal[index] > 0;
         }),
       )
       // O app lê os stats sem o "+", também no meio da frase.
@@ -67,7 +67,9 @@ const refs = new Set(
 describe("modelos de build", () => {
   it("têm id único, nome nos dois idiomas e peças conhecidas", () => {
     expect(templates.length).toBeGreaterThan(0);
-    expect(new Set(templates.map((x) => x.id)).size).toBe(templates.length);
+    expect(new Set(templates.map((template) => template.id)).size).toBe(
+      templates.length,
+    );
 
     for (const template of templates) {
       expect(template.name.pt && template.name.en).toBeTruthy();
@@ -79,7 +81,7 @@ describe("modelos de build", () => {
 
   it("só pedem mods que o jogo põe naquela peça e que o app reconhece", () => {
     const wrong: string[] = [];
-    const bySlot = new Map(Object.keys(TYPES).map((s) => [s, modsOf(s)]));
+    const bySlot = new Map(Object.keys(TYPES).map((key) => [key, modsOf(key)]));
 
     for (const { id, slots } of templates) {
       for (const [slot, priorities] of Object.entries(slots)) {

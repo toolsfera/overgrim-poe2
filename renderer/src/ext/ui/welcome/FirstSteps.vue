@@ -96,13 +96,14 @@ const visible = computed(
     // O aviso da build usa o mesmo lugar e é mais urgente.
     !stepReady.value &&
     !wm.widgets.value.some(
-      (w) => w.wmZorder === "exclusive" && w.wmWants === "show",
+      (widget) => widget.wmZorder === "exclusive" && widget.wmWants === "show",
     ),
 );
 // Terminou: mostra tudo marcado enquanto o overlay está aberto e não volta mais.
 watch(overlayOpenedByHotkey, (open) => {
-  if (!open && firstStepsOn.value && done.value === firstSteps.value.length)
+  if (!open && firstStepsOn.value && done.value === firstSteps.value.length) {
     hideFirstSteps();
+  }
 });
 
 const strip = useMenuStrip(visible);
@@ -118,6 +119,7 @@ const place = computed(() => ({
 const card = ref<HTMLElement | null>(null);
 let floatingWidgets: Element[] = [];
 let mine: typeof stripBox.value = null;
+
 function publish() {
   const box = card.value?.getBoundingClientRect();
   overlapsWidget.value =
@@ -127,27 +129,38 @@ function publish() {
         getComputedStyle(widget).visibility !== "hidden" &&
         boxesOverlap(box, widget.getBoundingClientRect()),
     );
-  if (box && !overlapsWidget.value) stripBox.value = mine = box;
-  else {
-    if (stripBox.value === mine) stripBox.value = null;
+
+  if (box && !overlapsWidget.value) {
+    stripBox.value = mine = box;
+  } else {
+    if (stripBox.value === mine) {
+      stripBox.value = null;
+    }
+
     mine = null;
   }
 }
+
 const sizes = new ResizeObserver(publish);
 const positions = new MutationObserver(publish);
 watch(
-  () => [card.value, ...wm.widgets.value.map((w) => w.wmWants)],
+  () => [card.value, ...wm.widgets.value.map((widget) => widget.wmWants)],
   () => {
     sizes.disconnect();
     positions.disconnect();
     floatingWidgets = card.value
       ? [...document.querySelectorAll("[data-wm-widget]")]
       : [];
-    if (card.value) sizes.observe(card.value);
+
+    if (card.value) {
+      sizes.observe(card.value);
+    }
+
     for (const widget of floatingWidgets) {
       sizes.observe(widget);
       positions.observe(widget, { attributeFilter: ["style", "class"] });
     }
+
     publish();
   },
   { flush: "post" },
@@ -156,7 +169,10 @@ watch(strip, publish, { flush: "post" });
 onBeforeUnmount(() => {
   sizes.disconnect();
   positions.disconnect();
-  if (stripBox.value === mine) stripBox.value = null;
+
+  if (stripBox.value === mine) {
+    stripBox.value = null;
+  }
 });
 </script>
 

@@ -9,9 +9,14 @@ export function useBuildLink(
   pastedXml: Ref<string | null>,
 ) {
   const linkKey = computed(() => {
-    if (props.config.planFile) return `guide:${props.config.planFile}`;
-    if (!pastedXml.value && props.config.pobFile)
+    if (props.config.planFile) {
+      return `guide:${props.config.planFile}`;
+    }
+
+    if (!pastedXml.value && props.config.pobFile) {
       return `pob:${props.config.pobFile}`;
+    }
+
     return "manual";
   });
   const buildUrl = computed(() =>
@@ -30,10 +35,12 @@ export function useBuildLink(
 
   function saveBuildLink() {
     const url = buildLinkUrl(linkDraft.value);
+
     if (!url) {
       linkError.value = true;
       return;
     }
+
     props.config.buildLinks = {
       ...props.config.buildLinks,
       [linkKey.value]: url,

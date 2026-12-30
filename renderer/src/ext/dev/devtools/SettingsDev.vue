@@ -217,7 +217,7 @@ const notices = computed(() =>
 /** O jogo instalado só o app sabe, pelo log; a mais nova é a mesma dos dados. */
 const versions = computed<Version[]>(() => {
   const list = status.value?.versions ?? [];
-  const latest = list.find((v) => v.id === "data")?.latest ?? null;
+  const latest = list.find((value) => value.id === "data")?.latest ?? null;
   const ours = gameData.value?.installed ?? null;
   const state =
     !ours || !latest ? "unknown" : ours === latest ? "current" : "behind";
@@ -225,8 +225,15 @@ const versions = computed<Version[]>(() => {
 });
 const outcome = computed(() => {
   const { state, step, failed } = job.value!;
-  if (state === "running") return step ?? "rodando";
-  if (state === "failed") return `falhou em ${failed.join(", ")}`;
+
+  if (state === "running") {
+    return step ?? "rodando";
+  }
+
+  if (state === "failed") {
+    return `falhou em ${failed.join(", ")}`;
+  }
+
   return state === "passed" ? "terminou sem erro" : "parado";
 });
 const duration = computed(() => {
@@ -245,11 +252,12 @@ const ago = (iso: string) =>
 
 async function load(fresh = false): Promise<void> {
   loading.value = true;
+
   try {
     status.value = await fetchStatus(fresh);
     error.value = "";
-  } catch (e) {
-    error.value = (e as Error).message;
+  } catch (failure) {
+    error.value = (failure as Error).message;
   } finally {
     loading.value = false;
   }
@@ -259,31 +267,42 @@ let timer: ReturnType<typeof setTimeout> | undefined;
 let gone = false;
 
 function show(answer: JobAnswer): void {
-  if (gone) return;
+  if (gone) {
+    return;
+  }
+
   const ended = running.value && answer.job?.state !== "running";
   commands.value = answer.commands;
   job.value = answer.job;
   now.value = Date.now();
   // Quem subiu para ler o meio da saída continua onde está.
   const box = output.value;
-  if (!box || box.scrollHeight - box.scrollTop - box.clientHeight < 40)
+
+  if (!box || box.scrollHeight - box.scrollTop - box.clientHeight < 40) {
     nextTick(() => {
       output.value?.scrollTo({ top: output.value.scrollHeight });
     });
+  }
+
   clearTimeout(timer);
-  if (running.value) timer = setTimeout(() => act(fetchJob), POLL_MS);
+
+  if (running.value) {
+    timer = setTimeout(() => act(fetchJob), POLL_MS);
+  }
   // O comando pode ter mudado os dados ou o relatório.
-  else if (ended) load();
+  else if (ended) {
+    load();
+  }
 }
 
 async function act(request: () => Promise<JobAnswer>): Promise<void> {
   try {
     show(await request());
-  } catch (e) {
+  } catch (error) {
     showToast({
       severity: "error",
       summary: "O servidor de desenvolvimento não respondeu.",
-      detail: (e as Error).message,
+      detail: (error as Error).message,
     });
   }
 }

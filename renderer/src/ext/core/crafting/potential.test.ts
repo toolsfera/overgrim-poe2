@@ -127,7 +127,7 @@ describe("itemPotential", () => {
 
   it("some para peça cheia, corrompida, única ou com mod de lado desconhecido", () => {
     const full = ["prefix", "suffix"].flatMap((gen) =>
-      [1, 2, 3].map((n) => mod(gen as "prefix", `${gen} ${n}`)),
+      [1, 2, 3].map((value) => mod(gen as "prefix", `${gen} ${value}`)),
     );
 
     for (const item of [

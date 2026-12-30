@@ -26,18 +26,18 @@ describe("itemDestination", () => {
   });
 
   it("encaixe vira fragmento de artífice e avisa a runa perdida", () => {
-    const d = itemDestination({
+    const destination = itemDestination({
       ...base,
       sockets: 2,
       socketed: ["Iron Rune"],
       quality: 12,
     });
-    expect(d.kind).toBe("salvage");
-    expect(d.yields).toEqual([
+    expect(destination.kind).toBe("salvage");
+    expect(destination.yields).toEqual([
       { kind: "artificer-shard", count: 2 },
       { kind: "quality-currency", salvageClass: "armour", count: 2 },
     ]);
-    expect(d.lost).toEqual(["Iron Rune"]);
+    expect(destination.lost).toEqual(["Iron Rune"]);
   });
 
   it("qualidade baixa sozinha não compensa a bancada", () => {
@@ -45,12 +45,12 @@ describe("itemDestination", () => {
   });
 
   it("joia sem classe de bancada e com qualidade alta desencanta", () => {
-    const d = itemDestination({
+    const destination = itemDestination({
       ...base,
       salvageClass: undefined,
       quality: 20,
     });
-    expect(d.kind).toBe("disenchant");
+    expect(destination.kind).toBe("disenchant");
   });
 
   it("mágico rende transmutação, único rende acaso e normal só ouro", () => {

@@ -109,14 +109,20 @@ const isGem = computed(
     props.item.info.namespace === "GEM" && isKnownGem(props.item.info.refName),
 );
 const gems = ref<Gem[]>([]);
+
 if (isGem.value || uncut.value) {
   loadGems()
-    .then((r) => {
-      if (r.isOk()) gems.value = r.value.filter((g) => isKnownGem(g.name));
+    .then((result) => {
+      if (result.isOk()) {
+        gems.value = result.value.filter((gem) => isKnownGem(gem.name));
+      }
     })
     .catch(() => undefined);
 }
-const gemsByName = computed(() => new Map(gems.value.map((g) => [g.name, g])));
+
+const gemsByName = computed(
+  () => new Map(gems.value.map((gem) => [gem.name, gem])),
+);
 
 const hasBuildGuide = computed(
   () =>
@@ -165,45 +171,50 @@ interface Suggestion {
 
 /** O que cortar com esta pedra bruta, do que mais rende ao que menos rende. */
 const suggestions = computed<Suggestion[]>(() => {
-  if (!uncut.value || !hasBuildGuide.value) return [];
+  if (!uncut.value || !hasBuildGuide.value) {
+    return [];
+  }
+
   return uncutGemSuggestions(uncut.value, {
     cards: cardSummaries.value,
     lowGems: plan.lowGems.value,
     gems: gemsByName.value,
   })
     .slice(0, MAX_SUGGESTIONS)
-    .map((s, index) => {
-      const cut = gemsByName.value.get(s.gemRef);
+    .map((suggestion, index) => {
+      const cut = gemsByName.value.get(suggestion.gemRef);
       const action =
-        s.action === "level-up"
-          ? t("build_checker.gems.guide.level_up", [s.nowLevel ?? 1])
-          : t(`build_checker.gems.action.${s.action}`);
+        suggestion.action === "level-up"
+          ? t("build_checker.gems.guide.level_up", [suggestion.nowLevel ?? 1])
+          : t(`build_checker.gems.action.${suggestion.action}`);
       return {
-        key: `${index}-${s.gemRef}-${s.skillName}`,
-        cutName: localGemName(gemToCut(s.gemRef)),
+        key: `${index}-${suggestion.gemRef}-${suggestion.skillName}`,
+        cutName: localGemName(gemToCut(suggestion.gemRef)),
         cutText: cut?.tier
           ? [shortLevel(cut.tier), groups(cut)].filter(Boolean).join(" · ")
           : "",
         line: {
-          name: localGemName(s.gemRef),
-          icon: gemIcon(s.gemRef) ?? genericGemIcon(s.kind === "support"),
+          name: localGemName(suggestion.gemRef),
+          icon:
+            gemIcon(suggestion.gemRef) ??
+            genericGemIcon(suggestion.kind === "support"),
           why:
-            s.kind === "support"
+            suggestion.kind === "support"
               ? [
                   t("build_checker.gems.guide.for_skill", {
-                    skill: s.skillName,
+                    skill: suggestion.skillName,
                   }),
-                  s.replacesRef
+                  suggestion.replacesRef
                     ? t("build_checker.gems.guide.replaces", [
-                        localGemName(s.replacesRef),
+                        localGemName(suggestion.replacesRef),
                       ])
                     : "",
                 ]
                   .filter(Boolean)
                   .join(", ")
               : action,
-          gain: gainOf(s.gain),
-          ...roleOf(s.role, s.gain),
+          gain: gainOf(suggestion.gain),
+          ...roleOf(suggestion.role, suggestion.gain),
           flags: [],
         },
       };
@@ -212,7 +223,7 @@ const suggestions = computed<Suggestion[]>(() => {
 
 const gem = computed(() =>
   isGem.value
-    ? gems.value.find((g) => g.name === props.item.info.refName)
+    ? gems.value.find((gem) => gem.name === props.item.info.refName)
     : undefined,
 );
 
@@ -231,15 +242,24 @@ const view = computed(() => {
       icon: genericGemIcon(kind === "support"),
     };
   }
-  const g = gem.value;
-  if (!g) return undefined;
-  const kind = g.tier
-    ? t(`reference.gems.in_price.${g.support ? "support" : "skill"}`, [g.tier])
+
+  const currentGem = gem.value;
+
+  if (!currentGem) {
+    return undefined;
+  }
+
+  const kind = currentGem.tier
+    ? t(`reference.gems.in_price.${currentGem.support ? "support" : "skill"}`, [
+        currentGem.tier,
+      ])
     : t("reference.gems.in_price.no_tier");
   return {
-    name: localGemName(g.name),
-    about: [kind, g.tags.map(tagName).join(", ")].filter(Boolean).join(" · "),
-    icon: gemIcon(g.name) ?? genericGemIcon(g.support),
+    name: localGemName(currentGem.name),
+    about: [kind, currentGem.tags.map(tagName).join(", ")]
+      .filter(Boolean)
+      .join(" · "),
+    icon: gemIcon(currentGem.name) ?? genericGemIcon(currentGem.support),
   };
 });
 
@@ -253,7 +273,7 @@ interface Answer {
 
 /** A resposta, antes dos detalhes: esta gema serve para a build? */
 const answer = computed<Answer | undefined>(() => {
-  if (!hasBuildGuide.value)
+  if (!hasBuildGuide.value) {
     return uncut.value
       ? {
           tone: "none",
@@ -261,7 +281,9 @@ const answer = computed<Answer | undefined>(() => {
           title: t("build_checker.gems.guide.no_build"),
         }
       : undefined;
-  if (uncut.value)
+  }
+
+  if (uncut.value) {
     return suggestions.value.length
       ? {
           tone: "good",
@@ -273,25 +295,36 @@ const answer = computed<Answer | undefined>(() => {
           icon: "check",
           title: t("build_checker.gems.guide.no_pending", [uncut.value.level]),
         };
-  if (!gem.value) return undefined;
+  }
+
+  if (!gem.value) {
+    return undefined;
+  }
+
   const hint = readyGemBuildHint(gem.value.name, {
     cards: cardSummaries.value,
     character: selectedBuild.value!.character,
     guideGems: selectedBuild.value!.guideGems,
   });
-  if (hint.status === "outside")
+
+  if (hint.status === "outside") {
     return {
       tone: "none",
       icon: "minus",
       title: t("build_checker.gems.guide.ready_outside"),
     };
+  }
+
   const skill = localGemName(hint.skillName);
-  if (hint.status === "equipped")
+
+  if (hint.status === "equipped") {
     return {
       tone: "calm",
       icon: "check",
       title: t("build_checker.gems.guide.ready_equipped", { skill }),
     };
+  }
+
   return {
     tone: "good",
     icon: "check",
@@ -307,7 +340,10 @@ const answer = computed<Answer | undefined>(() => {
 });
 
 function openGem() {
-  if (!gem.value) return;
+  if (!gem.value) {
+    return;
+  }
+
   gemsState.kind = null;
   gemsState.attribute = null;
   gemsState.supportsFor = null;
@@ -316,7 +352,10 @@ function openGem() {
 }
 
 function openSupports() {
-  if (!gem.value) return;
+  if (!gem.value) {
+    return;
+  }
+
   gemsState.attribute = null;
   gemsState.query = "";
   gemsState.supportsFor = gem.value.name;

@@ -31,7 +31,7 @@ export function useBaseComparison(
     const chosen =
       piece.value?.itemClass === state.itemClass
         ? piece.value
-        : worn.value.find((p) => p.itemClass === state.itemClass);
+        : worn.value.find((piece) => piece.itemClass === state.itemClass);
     return chosen && build.value
       ? baseReport(build.value, all.value, selectedBuild.value?.slots).find(
           (row) => row.slot === chosen.slot,
@@ -41,9 +41,13 @@ export function useBaseComparison(
   /** A base que a pessoa veste nesta classe (única não conta: a base dela não se troca). */
   const current = computed(() => {
     const row = wornRow.value;
-    if (row?.current) return row.current;
+
+    if (row?.current) {
+      return row.current;
+    }
+
     return row?.item
-      ? baseOf(row.item, new Map(all.value.map((b) => [b.name, b])))
+      ? baseOf(row.item, new Map(all.value.map((item) => [item.name, item])))
       : undefined;
   });
 
@@ -57,6 +61,7 @@ export function useBaseComparison(
       ? parts.join(", ")
       : base.implicits.map((line) => tierModText(line).text).join(", ");
   }
+
   function missingText({ missing }: BetterBase): string {
     const list = (["str", "dex", "int"] as const)
       .filter((attr) => missing[attr])
@@ -65,10 +70,15 @@ export function useBaseComparison(
       ? t("build_checker.hints.attributes_missing", [list.join(", ")])
       : "";
   }
+
   /** A sua base e a próxima: a melhor que o nível já permite ou a que vem depois. */
   const mine = computed(() => {
     const row = wornRow.value;
-    if (!row?.current) return undefined;
+
+    if (!row?.current) {
+      return undefined;
+    }
+
     const best = row.better[0];
     const next = best ?? row.next;
     const piece = {
@@ -79,7 +89,8 @@ export function useBaseComparison(
       image: itemIcon(row.current.name),
       note: statsText(row.current),
     };
-    if (!next)
+
+    if (!next) {
       return {
         piece,
         goal: {
@@ -92,6 +103,8 @@ export function useBaseComparison(
           ),
         },
       };
+    }
+
     return {
       piece,
       goal: {

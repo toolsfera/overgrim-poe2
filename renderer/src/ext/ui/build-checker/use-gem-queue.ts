@@ -74,15 +74,18 @@ export function useGemQueue(todo: Readonly<Ref<readonly GemCard[]>>) {
   return computed(() =>
     todo.value
       .flatMap((card) => (card.missing ? [missingRow(card)] : stepRows(card)))
-      .sort((a, b) => b.score - a.score),
+      .sort((left, right) => right.score - left.score),
   );
 }
 
 /** As linhas debaixo da habilidade delas, sem mudar a ordem: a primeira troca continua no alto. */
 export function bySkill(rows: readonly GemQueueRow[]) {
   const groups = new Map<GemQueueRow["skill"], GemQueueRow[]>();
-  for (const row of rows)
+
+  for (const row of rows) {
     groups.set(row.skill, [...(groups.get(row.skill) ?? []), row]);
+  }
+
   return [...groups].map(([skill, list]) => ({
     key: list[0].key,
     skill,

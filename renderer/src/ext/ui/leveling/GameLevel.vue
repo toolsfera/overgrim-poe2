@@ -3,7 +3,7 @@
   <span class="ext-glevel">
     <i :data-tick="down" :data-off="!down || undefined">−</i>
     <strong>{{ known ? level : "?" }}</strong>
-    <i :data-tick="up" :data-off="!up || undefined">+</i>
+    <i :data-tick="canRaise" :data-off="!canRaise || undefined">+</i>
   </span>
 </template>
 
@@ -17,14 +17,14 @@ import { MAX_CHARACTER_LEVEL } from "../../core/shared/level-range";
 
 /** O nível durante o jogo, com − e + clicáveis. */
 const props = defineProps<{ level: number; known: boolean }>();
-const step = (by: number) => {
-  const next = props.level + by;
+const step = (value: number) => {
+  const next = props.level + value;
   return next >= 1 && next <= MAX_CHARACTER_LEVEL
-    ? JSON.stringify(["level", by])
+    ? JSON.stringify(["level", value])
     : undefined;
 };
 const down = computed(() => step(-1));
-const up = computed(() => step(1));
+const canRaise = computed(() => step(1));
 </script>
 
 <style scoped>

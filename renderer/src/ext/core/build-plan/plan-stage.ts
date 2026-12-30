@@ -17,14 +17,18 @@ export interface PlanStage {
 export function planStageForLevel(plan: BuildPlan, level: number): PlanStage {
   return {
     level,
-    passives: plan.passives.filter((p) => isLevelInRange(level, p.levels)),
+    passives: plan.passives.filter((passive) =>
+      isLevelInRange(level, passive.levels),
+    ),
     gems: plan.gems
-      .filter((g) => isLevelInRange(level, g.levels))
-      .map((g) => ({
-        ...g,
-        supports: g.supports.filter((s) => isLevelInRange(level, s.levels)),
+      .filter((gem) => isLevelInRange(level, gem.levels))
+      .map((gem) => ({
+        ...gem,
+        supports: gem.supports.filter((support) =>
+          isLevelInRange(level, support.levels),
+        ),
       })),
-    slots: plan.slots.filter((s) => isLevelInRange(level, s.levels)),
+    slots: plan.slots.filter((slot) => isLevelInRange(level, slot.levels)),
   };
 }
 
@@ -44,9 +48,10 @@ export function upcomingRespecs(
 ): PlannedRespec[] {
   return plan.passives
     .filter(
-      (p) =>
-        p.levels.max < MAX_CHARACTER_LEVEL && isLevelInRange(level, p.levels),
+      (passive) =>
+        passive.levels.max < MAX_CHARACTER_LEVEL &&
+        isLevelInRange(level, passive.levels),
     )
     .map((passive) => ({ atLevel: passive.levels.max + 1, passive }))
-    .sort((a, b) => a.atLevel - b.atLevel);
+    .sort((left, right) => left.atLevel - right.atLevel);
 }

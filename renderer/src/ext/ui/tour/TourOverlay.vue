@@ -57,7 +57,7 @@
         <AppButton
           v-if="position > 0"
           :label="t('tour.back')"
-          @click="go(-1)"
+          @click="start(-1)"
         />
         <AppButton
           v-if="!tourFull && (last || position === 0)"
@@ -70,7 +70,7 @@
           :label="
             t(last ? 'tour.finish' : position ? 'tour.next' : 'tour.start')
           "
-          @click="go(1)"
+          @click="start(1)"
         />
       </footer>
     </section>
@@ -121,7 +121,9 @@ const wm = inject<WidgetManager>("wm")!;
 const PAD_PX = 6;
 
 const settingsOpen = computed(() =>
-  wm.widgets.value.some((w) => w.wmType === "settings" && w.wmWants === "show"),
+  wm.widgets.value.some(
+    (widget) => widget.wmType === "settings" && widget.wmWants === "show",
+  ),
 );
 const shown = computed(
   () => overlayOpenedByHotkey.value && !settingsOpen.value,
@@ -130,7 +132,7 @@ const shown = computed(
 /** Os passos que existem na tela desta pessoa, decididos ao começar. */
 const steps = shallowRef<TourStep[]>([]);
 const path = computed(() =>
-  tourFull.value ? steps.value : steps.value.filter((s) => s.core),
+  tourFull.value ? steps.value : steps.value.filter((step) => step.core),
 );
 const position = computed(() => tourStep.value ?? 0);
 const step = computed(() =>
@@ -148,7 +150,8 @@ const itemFacts = computed(() =>
   })),
 );
 
-const find = (type: string) => wm.widgets.value.find((w) => w.wmType === type);
+const find = (type: string) =>
+  wm.widgets.value.find((widget) => widget.wmType === type);
 
 function rectOf(selector: string): Box | null {
   const rect = document.querySelector(selector)?.getBoundingClientRect();
@@ -160,12 +163,23 @@ function rectOf(selector: string): Box | null {
  * addon, fechadas; quem já montou o menu fica com o seu.
  */
 async function fillNewMenu() {
-  if (wm.widgets.value.some((w) => isDockableType(w.wmType))) return;
-  for (const type of DOCKABLE_TYPES) wm.create(type);
+  if (wm.widgets.value.some((widget) => isDockableType(widget.wmType))) {
+    return;
+  }
+
+  for (const type of DOCKABLE_TYPES) {
+    wm.create(type);
+  }
+
   // Janela nova se mostra ao montar.
   await nextTick();
-  for (const w of wm.widgets.value)
-    if (isDockableType(w.wmType)) wm.hide(w.wmId);
+
+  for (const widget of wm.widgets.value) {
+    if (isDockableType(widget.wmType)) {
+      wm.hide(widget.wmId);
+    }
+  }
+
   await nextTick();
 }
 
@@ -173,15 +187,26 @@ async function begin() {
   await fillNewMenu();
   const { layout, craftLog } = getAddonSettings(AppConfig());
   steps.value = TOUR_STEPS.filter(
-    (s) => s.needs !== "craft" || craftLog.hotkey,
-  ).flatMap((s): TourStep[] => {
-    if (!s.opens) return !s.target || rectOf(s.target) ? [s] : [];
+    (step) => step.needs !== "craft" || craftLog.hotkey,
+  ).flatMap((step): TourStep[] => {
+    if (!step.opens) {
+      return !step.target || rectOf(step.target) ? [step] : [];
+    }
+
     // Tirada do menu, ela não entra; com o painel desligado, acende só o ícone dela.
-    if (!find(s.opens)) return [];
+    if (!find(step.opens)) {
+      return [];
+    }
+
     return [
       layout.dock
-        ? { ...s, target: ".ext-dock" }
-        : { ...s, opens: undefined, art: s.opens, target: inMenu(s.opens) },
+        ? { ...step, target: ".ext-dock" }
+        : {
+            ...step,
+            opens: undefined,
+            art: step.opens,
+            target: inMenu(step.opens),
+          },
     ];
   });
 }
@@ -190,12 +215,19 @@ async function begin() {
 watch(
   shown,
   (value) => {
-    if (!value || tourStep.value !== null) return;
+    if (!value || tourStep.value !== null) {
+      return;
+    }
+
     const { tourSeen, welcomeSeen } = getAddonSettings(AppConfig());
     // Fechou as boas-vindas antes do fim: elas vêm primeiro, por causa do idioma.
     const settings = find("settings");
-    if (!welcomeSeen && settings) wm.show(settings.wmId);
-    else if (!tourSeen) startTour();
+
+    if (!welcomeSeen && settings) {
+      wm.show(settings.wmId);
+    } else if (!tourSeen) {
+      startTour();
+    }
   },
   { immediate: true },
 );
@@ -203,53 +235,83 @@ watch(
 /** Janela que o tour abriu agora, e a aba que estava na frente antes dele. */
 let opened: number | null = null;
 let tabBefore: number | null | undefined;
+
 function restore() {
-  if (opened !== null) wm.hide(opened);
+  if (opened !== null) {
+    wm.hide(opened);
+  }
+
   opened = null;
   const tab = tabBefore;
   tabBefore = undefined;
-  if (tab != null)
+
+  if (tab != null) {
     nextTick(() => (activeDockId.value = tab)).catch(() => undefined);
+  }
 }
 
 const nextButton = ref<ComponentPublicInstance | null>(null);
 watch(tourStep, async (value, before) => {
-  if (value !== null && before === null) await begin();
+  if (value !== null && before === null) {
+    await begin();
+  }
+
   const type = step.value?.opens;
   const target = type ? find(type) : undefined;
-  if (!target) restore();
-  else {
-    if (tabBefore === undefined) tabBefore = activeDockId.value;
+
+  if (!target) {
+    restore();
+  } else {
+    if (tabBefore === undefined) {
+      tabBefore = activeDockId.value;
+    }
+
     const last = opened;
     opened = null;
+
     if (target.wmWants !== "show") {
       wm.show(target.wmId);
       opened = target.wmId;
     }
+
     // Só depois de a nova aparecer: sem nenhuma aba, o painel fecharia e abriria de novo.
-    if (last !== null && last !== target.wmId) wm.hide(last);
+    if (last !== null && last !== target.wmId) {
+      wm.hide(last);
+    }
+
     await nextTick();
     activeDockId.value = target.wmId;
   }
+
   await nextTick();
   (nextButton.value?.$el as HTMLElement | undefined)?.focus();
 });
 
-function jump(at: number) {
-  tourStep.value = at;
+function jump(position: number) {
+  tourStep.value = position;
 }
-function go(delta: number) {
-  if (tourStep.value === null) return;
+
+function start(delta: number) {
+  if (tourStep.value === null) {
+    return;
+  }
+
   const next = tourStep.value + delta;
-  if (next >= path.value.length) close();
-  else tourStep.value = Math.max(0, next);
+
+  if (next >= path.value.length) {
+    close();
+  } else {
+    tourStep.value = Math.max(0, next);
+  }
 }
+
 /** No começo, segue por todas as janelas; no fim do tour curto, vai para a primeira que ele não mostrou. */
 function showAll() {
-  const next = last.value ? steps.value.findIndex((s) => !s.core) : 1;
+  const next = last.value ? steps.value.findIndex((step) => !step.core) : 1;
   tourFull.value = true;
   tourStep.value = Math.max(1, next);
 }
+
 function close() {
   restore();
   endTour();
@@ -258,10 +320,18 @@ function close() {
 useDialog(() => Boolean(step.value && shown.value), close);
 
 function onKey(event: KeyboardEvent) {
-  if (!step.value || !shown.value) return;
-  if (event.key === "ArrowRight") go(1);
-  else if (event.key === "ArrowLeft") go(-1);
-  else return;
+  if (!step.value || !shown.value) {
+    return;
+  }
+
+  if (event.key === "ArrowRight") {
+    start(1);
+  } else if (event.key === "ArrowLeft") {
+    start(-1);
+  } else {
+    return;
+  }
+
   event.preventDefault();
 }
 
@@ -273,14 +343,15 @@ const pages = ref<ComponentPublicInstance | null>(null);
 const CARD_GAP_PX = 12;
 const cardAt = shallowRef({ left: 0, top: 0 });
 let frame = 0;
-const same = (a: Box | null, b: Box | null) =>
-  a === b ||
-  (!!a &&
-    !!b &&
-    a.left === b.left &&
-    a.top === b.top &&
-    a.right === b.right &&
-    a.bottom === b.bottom);
+const same = (left: Box | null, right: Box | null) =>
+  left === right ||
+  (!!left &&
+    !!right &&
+    left.left === right.left &&
+    left.top === right.top &&
+    left.right === right.right &&
+    left.bottom === right.bottom);
+
 function follow() {
   frame = requestAnimationFrame(follow);
   const selector = step.value?.target;
@@ -291,8 +362,15 @@ function follow() {
     right: rect.right + PAD_PX,
     bottom: rect.bottom + PAD_PX,
   };
-  if (!same(box.value, next)) box.value = next;
-  if (!card.value) return;
+
+  if (!same(box.value, next)) {
+    box.value = next;
+  }
+
+  if (!card.value) {
+    return;
+  }
+
   const size = {
     width: card.value.offsetWidth,
     height: card.value.offsetHeight,
@@ -304,20 +382,28 @@ function follow() {
   // Acima da paginação, e não por cima dela.
   const floor = (bar?.top ?? screen.height) - CARD_GAP_PX - size.height;
   let { left, top } = placeCallout(next, size, screen);
+
   if (step.value?.opens) {
     // A janela ocupa quase a tela toda: no canto, o cartão deixa o começo dela à vista.
     left = screen.width - size.width - 2 * CARD_GAP_PX;
     top = floor;
-  } else if (bar && left < bar.right && left + size.width > bar.left)
+  } else if (bar && left < bar.right && left + size.width > bar.left) {
     top = Math.min(top, floor);
-  if (left !== cardAt.value.left || top !== cardAt.value.top)
+  }
+
+  if (left !== cardAt.value.left || top !== cardAt.value.top) {
     cardAt.value = { left, top };
+  }
 }
+
 watch(
   () => !!step.value && shown.value,
   (active) => {
     cancelAnimationFrame(frame);
-    if (active) follow();
+
+    if (active) {
+      follow();
+    }
   },
   { immediate: true },
 );
@@ -345,7 +431,10 @@ const cardStyle = computed(() => ({
 
 /** Um texto do passo, com as teclas de verdade desta pessoa em destaque. */
 function withKeys(part: "text" | "tip"): { text: string; key?: boolean }[] {
-  if (!step.value) return [];
+  if (!step.value) {
+    return [];
+  }
+
   const config = AppConfig();
   const keys: Record<string, string> = {
     overlay: config.overlayKey,
@@ -362,6 +451,7 @@ function withKeys(part: "text" | "tip"): { text: string; key?: boolean }[] {
     )
     .filter((piece) => piece.text);
 }
+
 const text = computed(() => withKeys("text"));
 const tip = computed(() => withKeys("tip"));
 </script>

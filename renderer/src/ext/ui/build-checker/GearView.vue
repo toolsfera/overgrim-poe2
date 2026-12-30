@@ -80,6 +80,7 @@ const current = computed(
 );
 
 const layout = useTemplateRef("layout");
+
 function pick(slot: EquipmentSlot) {
   selected.value = slot;
   return layout.value?.reveal();

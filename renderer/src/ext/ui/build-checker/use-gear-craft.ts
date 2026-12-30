@@ -24,8 +24,11 @@ export function useGearCraft(row: Readonly<Ref<GearRow>>) {
   /** Vale craftar a que já visto? A mesma resposta da Oficina, com o primeiro passo. */
   const craft = computed((): GearCraft => {
     const diagnosis = diagnose(worn.value);
-    if (!diagnosis || !worn.value?.diagnosis)
+
+    if (!diagnosis || !worn.value?.diagnosis) {
       return { verdict: t("build_checker.gear.craft_none") };
+    }
+
     const own = workshopVerdict(worn.value.diagnosis, diagnosis, true);
     const behind = row.value.gear === "replace";
     const verdict =

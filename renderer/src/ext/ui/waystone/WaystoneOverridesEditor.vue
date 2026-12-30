@@ -108,7 +108,7 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  (e: "update:overrides", overrides: UserModOverride[]): void;
+  (event: "update:overrides", overrides: UserModOverride[]): void;
 }>();
 
 const { t } = useExtI18n();
@@ -127,7 +127,10 @@ const rows = computed(() => result.value.rows);
 const total = computed(() => result.value.total);
 
 function ruleLabel(rule: DangerRule | undefined): string {
-  if (!rule) return t("settings.waystone.preset_none");
+  if (!rule) {
+    return t("settings.waystone.preset_none");
+  }
+
   return rule.decision === "deadly"
     ? t("waystone.deadly")
     : t(`waystone.severity.${rule.severity}`);
@@ -148,7 +151,10 @@ function resetAll() {
 }
 
 function restore() {
-  if (undo.value) emit("update:overrides", undo.value);
+  if (undo.value) {
+    emit("update:overrides", undo.value);
+  }
+
   undo.value = null;
 }
 

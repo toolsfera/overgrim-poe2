@@ -38,12 +38,17 @@ const { t } = useExtI18n();
 const nameOk = computed(() => isValidFilterName(filterName.value.trim()));
 const message = computed(() => {
   const { kind } = saveState.value;
-  if (kind === "error" || kind === "blocked")
+
+  if (kind === "error" || kind === "blocked") {
     return t("loot_filter.highlights.save_failed");
-  if (saveState.value.kind === "saved")
+  }
+
+  if (saveState.value.kind === "saved") {
     return t("loot_filter.state_saved", [
       saveState.value.at.toLocaleTimeString([], { timeStyle: "short" }),
     ]);
+  }
+
   return t(
     `loot_filter.highlights.${autoSave.value ? "autosave_help" : "save_help"}`,
   );

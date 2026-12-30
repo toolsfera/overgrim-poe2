@@ -45,10 +45,17 @@ export function useGemLine() {
 
   /** O dano ou, quando ele não muda, a vida efetiva. Sem mudança, não há o que dizer. */
   function gainOf(gain?: Gain): GemGainText | undefined {
-    if (!gain) return undefined;
+    if (!gain) {
+      return undefined;
+    }
+
     const isLife = !changes(gain.damage) && changes(gain.life);
     const value = isLife ? gain.life : gain.damage;
-    if (!changes(value)) return undefined;
+
+    if (!changes(value)) {
+      return undefined;
+    }
+
     const measured = gain.own !== undefined && gain.share !== undefined;
     const hints = [
       t("item_impact.source"),
@@ -71,7 +78,10 @@ export function useGemLine() {
 
   /** "Utilidade" é o que sobra quando nada descreve a gema: só vale dizer se o PoB mediu zero. */
   function roleOf(role?: string, gain?: Gain) {
-    if (!role || (role === "utility" && !gain)) return {};
+    if (!role || (role === "utility" && !gain)) {
+      return {};
+    }
+
     return {
       role: t(`build_checker.gems.role.${role}`),
       roleHint: gain ? t("build_checker.gems.gain.same_hint") : undefined,
@@ -80,7 +90,8 @@ export function useGemLine() {
 
   function flagsOf(step: Pick<GemStepView, "incompatibleGuide" | "attrAlert">) {
     const flags: GemLine["flags"] = [];
-    if (step.incompatibleGuide)
+
+    if (step.incompatibleGuide) {
       flags.push({
         label: t("build_checker.gems.guide_incompatible_badge"),
         hint: t(
@@ -89,26 +100,37 @@ export function useGemLine() {
             : "build_checker.gems.guide_incompatible_generic",
         ),
       });
-    if (step.attrAlert)
+    }
+
+    if (step.attrAlert) {
       flags.push({
         label: t("build_checker.gems.attr_full", {
           attr: t(`build_checker.gems.attr_short.${step.attrAlert}`),
         }),
       });
+    }
+
     return flags;
   }
 
   function whyOf(step: GemStepView): string {
-    if (step.socket)
+    if (step.socket) {
       return t("build_checker.gems.open_socket", [
         step.socket.number,
         step.socket.name,
       ]);
-    if (!step.take) return t("build_checker.gems.put_free");
-    if (!step.put)
+    }
+
+    if (!step.take) {
+      return t("build_checker.gems.put_free");
+    }
+
+    if (!step.put) {
       return t(
         `build_checker.gems.take_out.${step.useless ? "useless" : "unused"}`,
       );
+    }
+
     return t(
       `build_checker.gems.guide.${step.kind === "upgrade" ? "upgrade" : "swap"}`,
       [step.take.name],

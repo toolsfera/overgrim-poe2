@@ -18,7 +18,7 @@ import { useExtI18n } from "../i18n";
 /** Preço ou item, em tela estreita demais para os dois lado a lado. */
 defineProps<{ modelValue: "price" | "side" }>();
 const emit = defineEmits<{
-  (e: "update:modelValue", value: "price" | "side"): void;
+  (event: "update:modelValue", value: "price" | "side"): void;
 }>();
 const { t } = useExtI18n();
 </script>

@@ -33,7 +33,7 @@ defineProps<{
 const emit = defineEmits<{
   // O Vue 3.2 não tem componente genérico; o tipo certo é o do v-model de quem usa.
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  (e: "sort", key: any): void;
+  (event: "sort", key: any): void;
 }>();
 const { t } = useExtI18n();
 </script>

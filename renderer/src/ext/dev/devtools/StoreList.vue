@@ -43,12 +43,22 @@ const stores = shallowRef<Array<ExtStoreInfo & { now: string }>>([]);
 
 /** Há elementos da página e listas enormes no meio do estado: mostra só o que cabe numa linha. */
 function describe(value: unknown): string {
-  if (value instanceof Element) return "elemento da página";
-  if (value instanceof Map) return `${value.size} itens`;
-  if (Array.isArray(value)) return `${value.length} itens`;
+  if (value instanceof Element) {
+    return "elemento da página";
+  }
+
+  if (value instanceof Map) {
+    return `${value.size} itens`;
+  }
+
+  if (Array.isArray(value)) {
+    return `${value.length} itens`;
+  }
+
   if (typeof value === "object" && value !== null) {
     return `{${Object.keys(value).slice(0, 6).join(", ")}}`;
   }
+
   return typeof value === "string" ? `"${value}"` : String(value);
 }
 
@@ -61,6 +71,7 @@ function read() {
       .slice(0, MAX_LENGTH),
   }));
 }
+
 read();
 </script>
 

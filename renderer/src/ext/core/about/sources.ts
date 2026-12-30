@@ -41,27 +41,27 @@ export function parseDataSources(
 
     return {
       reviewedAt,
-      sources: root.sources.map((s, i) => {
+      sources: root.sources.map((text, i) => {
         const path = `$.sources[${i}]`;
-        const o = asObject(s, path);
-        const url = requiredString(o, "url", path);
+        const object = asObject(text, path);
+        const url = requiredString(object, "url", path);
 
         // Só links https: a lista abre no navegador do app.
         if (!url.startsWith("https://")) {
           throw new FieldError(`${path}.url`, "https URL");
         }
 
-        const feeds = asObject(o.feeds, `${path}.feeds`);
+        const feeds = asObject(object.feeds, `${path}.feeds`);
         const source: DataSource = {
-          id: requiredString(o, "id", path),
-          name: requiredString(o, "name", path),
+          id: requiredString(object, "id", path),
+          name: requiredString(object, "name", path),
           url,
           feeds: {
             en: requiredString(feeds, "en", `${path}.feeds`),
             pt: optionalString(feeds, "pt", `${path}.feeds`),
           },
         };
-        const license = optionalString(o, "license", path);
+        const license = optionalString(object, "license", path);
 
         if (license) {
           source.license = license;

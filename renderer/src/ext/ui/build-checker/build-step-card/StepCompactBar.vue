@@ -166,8 +166,8 @@ defineProps<{
 }>();
 const emit = defineEmits<{
   /** `anchor`: o grupo clicado, para o quadro abrir embaixo dele. */
-  (e: "toggle", group: StepPopoverGroup, anchor?: HTMLElement | null): void;
-  (e: "done" | "snooze" | "openPob"): void;
+  (event: "toggle", group: StepPopoverGroup, anchor?: HTMLElement | null): void;
+  (event: "done" | "snooze" | "openPob"): void;
 }>();
 const { t } = useExtI18n();
 

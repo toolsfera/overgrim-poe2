@@ -30,18 +30,22 @@ export function readJson<T>(
 
   try {
     raw = JSON.parse(json);
-  } catch (e) {
-    return err({ kind: "invalid-json", message: (e as Error).message });
+  } catch (error) {
+    return err({ kind: "invalid-json", message: (error as Error).message });
   }
 
   try {
     return ok(read(raw));
-  } catch (e) {
-    if (e instanceof FieldError) {
-      return err({ kind: "invalid-field", path: e.path, expected: e.expected });
+  } catch (error) {
+    if (error instanceof FieldError) {
+      return err({
+        kind: "invalid-field",
+        path: error.path,
+        expected: error.expected,
+      });
     }
 
-    throw e;
+    throw error;
   }
 }
 

@@ -22,6 +22,7 @@ it("mantém o progresso até a releitura mesmo quando a importação já termino
 
   const { update } = usePobUpdate();
   const pending = update(true);
+
   try {
     expect(pobUpdating.value).toBe(true);
     await vi.waitFor(() => expect(refresh).toHaveBeenCalledOnce());
@@ -49,6 +50,7 @@ it("encerra o indicador quando a releitura falha", async () => {
   vi.mocked(pobApp).mockResolvedValue(
     ok({ ok: true, exe, running: true, sync: { state: "done" } }),
   );
+
   try {
     expect(await usePobUpdate().update()).toBe("blocked");
     expect(pobUpdating.value).toBe(false);

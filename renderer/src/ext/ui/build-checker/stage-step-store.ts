@@ -52,8 +52,11 @@ const key = computed(
 const choices = computed<StepChoices>(
   () => stored.value[key.value] ?? { done: 0, skipped: [] },
 );
+
 function save(patch: Partial<StepChoices>) {
-  const others = Object.entries(stored.value).filter(([k]) => k !== key.value);
+  const others = Object.entries(stored.value).filter(
+    ([name]) => name !== key.value,
+  );
   stored.value = Object.fromEntries([
     ...others.slice(1 - MAX_BUILDS),
     [key.value, { ...choices.value, ...patch }],
@@ -111,7 +114,11 @@ export const stepGuideLink = computed(() => plan.value?.link);
 /** O que falta para a etapa do guia no nível de agora; `null` sem guia ou com outro personagem. */
 export const currentStep = computed(() => {
   const build = selectedBuild.value;
-  if (!build?.plan || otherCharacter.value) return null;
+
+  if (!build?.plan || otherCharacter.value) {
+    return null;
+  }
+
   const step = stageStep(
     build.character,
     build.plan,
@@ -125,7 +132,10 @@ export const currentStep = computed(() => {
 const passiveTree = shallowRef<PassiveTree | null>(null);
 /** O respec que o guia pede no nível de agora e ainda não foi feito. */
 export const currentRespec = computed(() => {
-  if (!plan.value || !passiveTree.value || otherCharacter.value) return null;
+  if (!plan.value || !passiveTree.value || otherCharacter.value) {
+    return null;
+  }
+
   const character = selectedBuild.value?.character;
   const respec = guideRespec(
     plan.value,
@@ -161,6 +171,7 @@ function undoable(what: "step" | "skip", change: () => void) {
   change();
   offerUndo(what, () => (stored.value = before));
 }
+
 export function finishStep(): void {
   undoable("step", () =>
     save({
@@ -179,18 +190,24 @@ export function skipChange(id: string): void {
  */
 export function watchBuildSteps(): void {
   const { t } = useExtI18n();
-  if (AppConfig().readClientLog)
+
+  if (AppConfig().readClientLog) {
     fetchCurrentCharacter()
       .then((res) => {
-        if (res.isOk() && res.value.ok && res.value.enabled)
+        if (res.isOk() && res.value.ok && res.value.enabled) {
           loggedLevel.value = res.value.character;
+        }
       })
       .catch(() => undefined);
+  }
 
   watch(
     plan,
     async (value) => {
-      if (!value || passiveTree.value || !respecLevels(value).length) return;
+      if (!value || passiveTree.value || !respecLevels(value).length) {
+        return;
+      }
+
       passiveTree.value = (await loadPassiveTree()).unwrapOr(null);
     },
     { immediate: true },
@@ -200,10 +217,18 @@ export function watchBuildSteps(): void {
     [() => currentRespec.value?.atLevel, () => campaignLive.charLevel],
     ([atLevel, level]) => {
       const respec = `${key.value}|${atLevel}`;
-      if (!atLevel || level !== atLevel || toasted === respec) return;
+
+      if (!atLevel || level !== atLevel || toasted === respec) {
+        return;
+      }
+
       toasted = respec;
+
       // Na cidade, o cartão com os detalhes já aparece.
-      if (inTown.value) return;
+      if (inTown.value) {
+        return;
+      }
+
       showToast({
         severity: "info",
         summary: t("build_step.respec.toast", { level: atLevel }),
@@ -219,12 +244,18 @@ export function watchBuildSteps(): void {
     [stepReady, key, stage],
     ([ready]) => {
       awaitingBuildFile.value = ready;
+
       if (!ready) {
         stepPushed.value = false;
         return;
       }
+
       checkSnooze();
-      if (!shouldAnnounce(choices.value, stage.value, checkedAt.value)) return;
+
+      if (!shouldAnnounce(choices.value, stage.value, checkedAt.value)) {
+        return;
+      }
+
       save({ announced: stage.value });
       stepPushed.value = true;
       clearTimeout(timer);

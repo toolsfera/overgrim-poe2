@@ -168,25 +168,29 @@ const mark = (id: string) => `stage:${id}`;
 const done = (id: string) => props.marks.done.includes(mark(id));
 /** A primeira etapa que falta; com todas feitas, a última. */
 const current = computed(() => {
-  const open = props.guide.stages.findIndex((s) => !done(s.id));
+  const open = props.guide.stages.findIndex((stage) => !done(stage.id));
   return open < 0 ? props.guide.stages.length - 1 : open;
 });
 const shown = ref(current.value + 1);
 const stage = computed(() => props.guide.stages[shown.value - 1]);
 const stages = computed(() =>
-  props.guide.stages.map((s, i) => ({
+  props.guide.stages.map((stage, i) => ({
     value: i + 1,
     label: String(i + 1),
-    note: say(s.name),
-    progress: done(s.id) ? 1 : 0,
+    note: say(stage.name),
+    progress: done(stage.id) ? 1 : 0,
   })),
 );
 
 function toggle() {
-  const on = !done(stage.value.id);
-  setEndgameDone(props.char, mark(stage.value.id), on);
-  if (on) shown.value = current.value + 1;
+  const enabled = !done(stage.value.id);
+  setEndgameDone(props.char, mark(stage.value.id), enabled);
+
+  if (enabled) {
+    shown.value = current.value + 1;
+  }
 }
+
 /** "6-10" vira "6 a 10". */
 const span = (range: string) =>
   range.includes("-") ? t("endgame.start.span", range.split("-")) : range;

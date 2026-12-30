@@ -51,7 +51,10 @@ function statsOf(
   }));
 }
 
-export function snapshotOf(item: ParsedItem, at: number): ItemSnapshot | null {
+export function snapshotOf(
+  item: ParsedItem,
+  position: number,
+): ItemSnapshot | null {
   const { category } = item;
 
   if (!category || item.isUnidentified) {
@@ -68,7 +71,7 @@ export function snapshotOf(item: ParsedItem, at: number): ItemSnapshot | null {
     (item.weaponELEMENTAL ?? 0) +
     (item.weaponCHAOS ?? 0);
   return {
-    at,
+    at: position,
     name:
       "name" in item && typeof item.name === "string"
         ? item.name
@@ -115,9 +118,9 @@ export function isSimpleCopy(text: string): boolean {
 /** Do texto copiado: o item da janela de preço pode ter runas e qualidade simuladas. */
 export function snapshotFromText(
   text: string,
-  at: number,
+  position: number,
 ): ItemSnapshot | null {
   return parseClipboard(text)
-    .map((item) => snapshotOf(item, at))
+    .map((item) => snapshotOf(item, position))
     .unwrapOr(null);
 }

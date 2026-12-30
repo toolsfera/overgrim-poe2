@@ -21,8 +21,8 @@ export const changes = (gain: number) => Math.abs(gain) >= NOTHING;
 
 /** Quantos ganhos ficam em destaque numa lista já ordenada. */
 const TOP = 3;
-export const toneAt = (at: number, gain: number) =>
-  !changes(gain) ? "idle" : at < TOP && gain > 0 ? "top" : undefined;
+export const toneAt = (position: number, gain: number) =>
+  !changes(gain) ? "idle" : position < TOP && gain > 0 ? "top" : undefined;
 
 // --- Mods -------------------------------------------------------------------
 
@@ -85,7 +85,9 @@ export function modProbes(data: ModTierData, level: number): ModProbe[] {
   const sets = tagSets(data);
   const typesOf = (mod: TierMod) => [
     ...new Set(
-      sets.filter(({ tags }) => spawnWeight(mod, tags) > 0).map((s) => s.type),
+      sets
+        .filter(({ tags }) => spawnWeight(mod, tags) > 0)
+        .map((set) => set.type),
     ),
   ];
   const families = new Map<
@@ -105,8 +107,8 @@ export function modProbes(data: ModTierData, level: number): ModProbe[] {
     }
 
     const key = mod.stats
-      .map((s) => s.hash)
-      .sort((a, b) => a - b)
+      .map((stat) => stat.hash)
+      .sort((left, right) => left - right)
       .join();
     const family = families.get(key);
 
@@ -160,10 +162,10 @@ export function modReport(
   return {
     damage: rows
       .filter((row) => changes(row.damage))
-      .sort((a, b) => b.damage - a.damage),
+      .sort((left, right) => right.damage - left.damage),
     life: rows
       .filter((row) => changes(row.life))
-      .sort((a, b) => b.life - a.life),
+      .sort((left, right) => right.life - left.life),
     nothing: rows.filter((row) => !changes(row.damage) && !changes(row.life)),
     unread: probes.length - rows.length,
   };
@@ -174,14 +176,16 @@ export function modReport(
 /** As de mais dano primeiro; depois, as que rendem à principal; por fim, as que o PoB não mede. */
 export function sortSkills(skills: readonly EngineSkill[]): EngineSkill[] {
   return [...skills].sort(
-    (a, b) =>
-      b.damage - a.damage || (b.helps?.gain ?? 0) - (a.helps?.gain ?? 0),
+    (left, right) =>
+      right.damage - left.damage ||
+      (right.helps?.gain ?? 0) - (left.helps?.gain ?? 0),
   );
 }
 
 /** O reforço que sai por padrão: o que menos muda o dano hoje. */
 export function weakestSlot(skill: EngineSkill): number | undefined {
-  return [...skill.supports].sort((a, b) => a.gain - b.gain)[0]?.slot;
+  return [...skill.supports].sort((left, right) => left.gain - right.gain)[0]
+    ?.slot;
 }
 
 /**
@@ -278,8 +282,8 @@ export function supportReport(
     }
   }
 
-  report.better.sort((a, b) => b.gain - a.gain);
-  report.same.sort((a, b) => a.name.localeCompare(b.name));
+  report.better.sort((left, right) => right.gain - left.gain);
+  report.same.sort((left, right) => left.name.localeCompare(right.name));
   return report;
 }
 
@@ -300,8 +304,11 @@ export function gainCaution(
   /** O encaixe que sai; 0 é pôr a mais. */
   slot: number,
 ): GainCaution {
-  const top = skills.reduce((a, b) => (b.damage > a.damage ? b : a), skill);
-  const leaving = skill.supports.find((s) => s.slot === slot);
+  const top = skills.reduce(
+    (result, right) => (right.damage > result.damage ? right : result),
+    skill,
+  );
+  const leaving = skill.supports.find((support) => support.slot === slot);
   return {
     stronger:
       skill.damage > 0 && skill.damage < top.damage * WEAK_SHARE

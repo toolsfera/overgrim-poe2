@@ -44,12 +44,14 @@ export function useWaystoneSearch(blocks: Ref<SearchBlocks | null>) {
   });
 
   loadWaystoneData()
-    .then((r) =>
-      r.match(
+    .then((result) =>
+      result.match(
         (data) => {
           presets.value = data.presets;
           knownMods.value = [
-            ...data.presets.flatMap((p) => p.mods.map((m) => m.statRef)),
+            ...data.presets.flatMap((preset) =>
+              preset.mods.map((mod) => mod.statRef),
+            ),
             ...Object.keys(data.weights.value.mods),
           ];
         },
@@ -62,25 +64,29 @@ export function useWaystoneSearch(blocks: Ref<SearchBlocks | null>) {
   const allLabels = computed(() =>
     blocks.value
       ? [
-          ...blocks.value.waystone.properties.map((p) => p.label),
+          ...blocks.value.waystone.properties.map((property) => property.label),
           ...blocks.value.waystone.otherLabels,
         ]
-          .map((k) => clientLabel(k))
-          .filter((l): l is string => Boolean(l))
+          .map((key) => clientLabel(key))
+          .filter((text): text is string => Boolean(text))
       : [],
   );
   const properties = computed(() =>
-    (blocks.value?.waystone.properties ?? []).map((p) => ({
-      id: p.id,
-      label: labelOf(p.label),
-      raw: clientLabel(p.label),
+    (blocks.value?.waystone.properties ?? []).map((property) => ({
+      id: property.id,
+      label: labelOf(property.label),
+      raw: clientLabel(property.label),
     })),
   );
 
   /** Perigos da build atual (presets do avaliador e ajustes do jogador). */
   const dangers = computed(() => {
     const maps = AppConfig<ItemCheckWidget>("item-check")?.maps;
-    if (!maps || !presets.value.length) return [];
+
+    if (!maps || !presets.value.length) {
+      return [];
+    }
+
     const settings = getWaystoneSettings(maps);
     const rules = buildDangerRules(
       selectActivePresets(presets.value, settings),
@@ -92,75 +98,105 @@ export function useWaystoneSearch(blocks: Ref<SearchBlocks | null>) {
         rule,
         text: statLine(statRef)?.text,
       }))
-      .filter((d): d is typeof d & { text: string } => Boolean(d.text));
+      .filter((data): data is typeof data & { text: string } =>
+        Boolean(data.text),
+      );
     const texts = [...new Set(knownMods.value)]
       .map((ref) => statLine(ref)?.text)
-      .filter((x): x is string => Boolean(x));
+      .filter((text): text is string => Boolean(text));
     return list
-      .map((d) => ({
-        statRef: d.statRef,
-        decision: d.rule.decision,
-        text: cleanEffect(d.text).replace(/#/g, "X"),
-        fragment: statFragment(d.text, [
-          ...texts.filter((x) => x !== d.text),
+      .map((data) => ({
+        statRef: data.statRef,
+        decision: data.rule.decision,
+        text: cleanEffect(data.text).replace(/#/g, "X"),
+        fragment: statFragment(data.text, [
+          ...texts.filter((text) => text !== data.text),
           ...allLabels.value,
         ]),
-        strong: d.rule.decision === "deadly" || d.rule.severity >= 2,
-        severity: d.rule.decision === "deadly" ? 4 : d.rule.severity,
+        strong: data.rule.decision === "deadly" || data.rule.severity >= 2,
+        severity: data.rule.decision === "deadly" ? 4 : data.rule.severity,
       }))
-      .sort((a, b) => b.severity - a.severity || a.text.localeCompare(b.text));
+      .sort(
+        (left, right) =>
+          right.severity - left.severity || left.text.localeCompare(right.text),
+      );
   });
 
   function excludeStrong() {
-    way.exclude = dangers.value.filter((d) => d.strong).map((d) => d.statRef);
+    way.exclude = dangers.value
+      .filter((danger) => danger.strong)
+      .map((danger) => danger.statRef);
   }
+
   // Marca os fatais e os avisos fortes quando a lista chega.
-  watch(() => dangers.value.map((d) => d.statRef).join("\n"), excludeStrong, {
-    immediate: true,
-  });
+  watch(
+    () => dangers.value.map((danger) => danger.statRef).join("\n"),
+    excludeStrong,
+    {
+      immediate: true,
+    },
+  );
   /** Os que valem a pena olhar ficam à vista; os leves, recolhidos. */
   const dangerGroups = computed(() =>
     [true, false]
       .map((strong) => {
-        const list = dangers.value.filter((d) => d.strong === strong);
+        const list = dangers.value.filter((danger) => danger.strong === strong);
         return {
           strong,
           list,
-          excluded: list.filter((d) => way.exclude.includes(d.statRef)).length,
+          excluded: list.filter((data) => way.exclude.includes(data.statRef))
+            .length,
         };
       })
       .filter((group) => group.list.length),
   );
   const excludedCount = computed(
-    () => dangers.value.filter((d) => way.exclude.includes(d.statRef)).length,
+    () =>
+      dangers.value.filter((danger) => way.exclude.includes(danger.statRef))
+        .length,
   );
+
   function toggleExclude(statRef: string) {
     way.exclude = way.exclude.includes(statRef)
-      ? way.exclude.filter((s) => s !== statRef)
+      ? way.exclude.filter((text) => text !== statRef)
       : [...way.exclude, statRef];
   }
 
   const waystoneSearch = computed(() => {
-    const b = blocks.value;
-    if (!b) return "";
-    const include: string[] = [];
-    if (way.tierOn) {
-      const template = baseNameTemplate(b.waystone.baseName);
-      const lo = Math.max(1, Math.min(way.tierMin || 1, way.tierMax || 16));
-      const hi = Math.min(16, Math.max(way.tierMin || 1, way.tierMax || 16));
-      if (template) include.push(tierFragment(template, lo, hi));
+    const currentBlocks = blocks.value;
+
+    if (!currentBlocks) {
+      return "";
     }
-    for (const p of properties.value) {
-      const state = way.props[p.id];
-      if (!state?.on || !p.raw) continue;
+
+    const include: string[] = [];
+
+    if (way.tierOn) {
+      const template = baseNameTemplate(currentBlocks.waystone.baseName);
+      const low = Math.max(1, Math.min(way.tierMin || 1, way.tierMax || 16));
+      const high = Math.min(16, Math.max(way.tierMin || 1, way.tierMax || 16));
+
+      if (template) {
+        include.push(tierFragment(template, low, high));
+      }
+    }
+
+    for (const property of properties.value) {
+      const state = way.props[property.id];
+
+      if (!state?.on || !property.raw) {
+        continue;
+      }
+
       include.push(
         propertyFragment(
-          p.raw,
-          allLabels.value.filter((l) => l !== p.raw),
+          property.raw,
+          allLabels.value.filter((label) => label !== property.raw),
           state.min || 0,
         ),
       );
     }
+
     const corrupted = clientLabel("CORRUPTED")?.toLowerCase();
     const extra =
       corrupted && way.corrupted !== "any"
@@ -171,8 +207,8 @@ export function useWaystoneSearch(blocks: Ref<SearchBlocks | null>) {
       mode: "all",
       extra,
       exclude: dangers.value
-        .filter((d) => way.exclude.includes(d.statRef))
-        .map((d) => d.fragment),
+        .filter((danger) => way.exclude.includes(danger.statRef))
+        .map((danger) => danger.fragment),
     });
   });
 

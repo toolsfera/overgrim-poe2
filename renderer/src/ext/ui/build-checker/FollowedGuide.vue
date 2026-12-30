@@ -48,6 +48,7 @@ const dismissed = useToolStorage<string>("followed-notice", "");
 const mark = computed(() =>
   guide.value ? `${guide.value.kind}:${guide.value.name}` : "",
 );
+
 function stop() {
   pickTemplate("");
   saveConfig();

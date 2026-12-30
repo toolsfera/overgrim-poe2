@@ -70,7 +70,7 @@ function strings(raw: unknown, path: string): string[] {
     return [];
   }
 
-  if (!Array.isArray(raw) || raw.some((v) => typeof v !== "string")) {
+  if (!Array.isArray(raw) || raw.some((value) => typeof value !== "string")) {
     throw new FieldError(path, "string[]");
   }
 
@@ -85,11 +85,11 @@ function optionalObject(
   return obj[key] === undefined ? {} : asObject(obj[key], `${path}.${key}`);
 }
 
-function readDamage(w: JsonObject, path: string): BaseDamage[] {
+function readDamage(object: JsonObject, path: string): BaseDamage[] {
   const out: BaseDamage[] = [];
 
   for (const kind of DAMAGE_KINDS) {
-    const raw = w[kind];
+    const raw = object[kind];
 
     if (raw === undefined) {
       continue;
@@ -98,7 +98,7 @@ function readDamage(w: JsonObject, path: string): BaseDamage[] {
     if (
       !Array.isArray(raw) ||
       raw.length !== 2 ||
-      raw.some((v) => typeof v !== "number")
+      raw.some((value) => typeof value !== "number")
     ) {
       throw new FieldError(`${path}.${kind}`, "[number, number]");
     }
@@ -109,38 +109,38 @@ function readDamage(w: JsonObject, path: string): BaseDamage[] {
   return out;
 }
 
-const round = (n: number, digits: number) => {
-  const f = 10 ** digits;
-  return Math.round(n * f) / f;
+const round = (value: number, digits: number) => {
+  const amount = 10 ** digits;
+  return Math.round(value * amount) / amount;
 };
 
 /** Dano médio por golpe somando todos os tipos. */
 export function averageHit(damage: BaseDamage[]): number {
-  return damage.reduce((sum, d) => sum + (d.min + d.max) / 2, 0);
+  return damage.reduce((sum, damage) => sum + (damage.min + damage.max) / 2, 0);
 }
 
 function readBase(raw: unknown, path: string): BaseItem {
   const obj = asObject(raw, path);
-  const a = optionalObject(obj, "armour", path);
-  const w = optionalObject(obj, "weapon", path);
-  const f = optionalObject(obj, "flask", path);
-  const damage = readDamage(w, `${path}.weapon`);
-  const aps = optionalNumber(w, "aps", `${path}.weapon`);
+  const object = optionalObject(obj, "armour", path);
+  const weapon = optionalObject(obj, "weapon", path);
+  const file = optionalObject(obj, "flask", path);
+  const damage = readDamage(weapon, `${path}.weapon`);
+  const aps = optionalNumber(weapon, "aps", `${path}.weapon`);
   const stats: Partial<Record<BaseStat, number>> = {
-    armour: optionalNumber(a, "armour", `${path}.armour`),
-    evasion: optionalNumber(a, "evasion", `${path}.armour`),
-    energyShield: optionalNumber(a, "energyShield", `${path}.armour`),
-    block: optionalNumber(a, "block", `${path}.armour`),
-    movement: optionalNumber(a, "movement", `${path}.armour`),
+    armour: optionalNumber(object, "armour", `${path}.armour`),
+    evasion: optionalNumber(object, "evasion", `${path}.armour`),
+    energyShield: optionalNumber(object, "energyShield", `${path}.armour`),
+    block: optionalNumber(object, "block", `${path}.armour`),
+    movement: optionalNumber(object, "movement", `${path}.armour`),
     damage: damage.length ? round(averageHit(damage), 1) : undefined,
-    crit: optionalNumber(w, "crit", `${path}.weapon`),
+    crit: optionalNumber(weapon, "crit", `${path}.weapon`),
     aps,
     dps: damage.length && aps ? round(averageHit(damage) * aps, 1) : undefined,
-    reload: optionalNumber(w, "reload", `${path}.weapon`),
-    life: optionalNumber(f, "life", `${path}.flask`),
-    mana: optionalNumber(f, "mana", `${path}.flask`),
-    duration: optionalNumber(f, "duration", `${path}.flask`),
-    charges: optionalNumber(f, "chargesMax", `${path}.flask`),
+    reload: optionalNumber(weapon, "reload", `${path}.weapon`),
+    life: optionalNumber(file, "life", `${path}.flask`),
+    mana: optionalNumber(file, "mana", `${path}.flask`),
+    duration: optionalNumber(file, "duration", `${path}.flask`),
+    charges: optionalNumber(file, "chargesMax", `${path}.flask`),
   };
 
   for (const key of BASE_STATS) {
@@ -161,8 +161,8 @@ function readBase(raw: unknown, path: string): BaseItem {
     implicits: strings(obj.implicits, `${path}.implicits`),
     damage,
     stats,
-    chargesUsed: optionalNumber(f, "chargesUsed", `${path}.flask`) ?? null,
-    buffs: strings(f.buff, `${path}.flask.buff`),
+    chargesUsed: optionalNumber(file, "chargesUsed", `${path}.flask`) ?? null,
+    buffs: strings(file.buff, `${path}.flask.buff`),
   };
 }
 
@@ -174,7 +174,7 @@ export function parseBaseData(json: string): Result<BaseItem[], JsonReadError> {
       throw new FieldError("$.bases", "array");
     }
 
-    return root.bases.map((b, i) => readBase(b, `$.bases[${i}]`));
+    return root.bases.map((right, i) => readBase(right, `$.bases[${i}]`));
   });
 }
 
@@ -190,8 +190,8 @@ export function isRunicVariant(name: string): boolean {
 export function baseClasses(list: BaseItem[]): Map<string, number> {
   const out = new Map<string, number>();
 
-  for (const b of list) {
-    out.set(b.type, (out.get(b.type) ?? 0) + 1);
+  for (const item of list) {
+    out.set(item.type, (out.get(item.type) ?? 0) + 1);
   }
 
   return out;
@@ -199,7 +199,9 @@ export function baseClasses(list: BaseItem[]): Map<string, number> {
 
 /** Colunas numéricas que fazem sentido para estas bases (alguma tem valor). */
 export function statColumns(list: BaseItem[]): BaseStat[] {
-  return BASE_STATS.filter((s) => list.some((b) => b.stats[s] !== undefined));
+  return BASE_STATS.filter((text) =>
+    list.some((item) => item.stats[text] !== undefined),
+  );
 }
 
 export type BaseSortKey = BaseStat | "level" | "name";
@@ -212,31 +214,35 @@ export function sortBases(
   list: BaseItem[],
   key: BaseSortKey,
   direction: "asc" | "desc",
-  label: (b: BaseItem) => string = (b) => b.name,
+  label: (item: BaseItem) => string = (item) => item.name,
 ): BaseItem[] {
   const sign = direction === "asc" ? 1 : -1;
-  const value = (b: BaseItem) =>
-    key === "level" ? b.level : key === "name" ? 0 : b.stats[key];
-  return [...list].sort((a, b) => {
+  const value = (item: BaseItem) =>
+    key === "level" ? item.level : key === "name" ? 0 : item.stats[key];
+  return [...list].sort((left, right) => {
     if (key === "name") {
-      return sign * label(a).localeCompare(label(b));
+      return sign * label(left).localeCompare(label(right));
     }
 
-    const va = value(a);
-    const vb = value(b);
+    const amount = value(left);
+    const rightValue = value(right);
 
-    if (va === undefined && vb !== undefined) {
+    if (amount === undefined && rightValue !== undefined) {
       return 1;
     }
 
-    if (vb === undefined && va !== undefined) {
+    if (rightValue === undefined && amount !== undefined) {
       return -1;
     }
 
-    if (va !== undefined && vb !== undefined && va !== vb) {
-      return sign * (va - vb);
+    if (
+      amount !== undefined &&
+      rightValue !== undefined &&
+      amount !== rightValue
+    ) {
+      return sign * (amount - rightValue);
     }
 
-    return a.level - b.level || label(a).localeCompare(label(b));
+    return left.level - right.level || label(left).localeCompare(label(right));
   });
 }

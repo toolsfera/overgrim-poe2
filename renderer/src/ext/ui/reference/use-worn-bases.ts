@@ -20,14 +20,15 @@ export function useBases() {
   if (!started) {
     started = true;
     loadBases()
-      .then((r) =>
-        r.match(
+      .then((result) =>
+        result.match(
           (list) => (bases.value = list),
-          (e) => (error.value = e),
+          (reason) => (error.value = reason),
         ),
       )
-      .catch((e: unknown) => (error.value = String(e)));
+      .catch((failure: unknown) => (error.value = String(failure)));
   }
+
   return { bases, error };
 }
 
@@ -47,15 +48,23 @@ export function useWornPieces() {
   const { bases: list } = useBases();
   return computed((): WornPiece[] => {
     const build = selectedBuild.value;
-    if (!build || !list.value.length) return [];
-    const byName = new Map(list.value.map((b) => [b.name, b]));
+
+    if (!build || !list.value.length) {
+      return [];
+    }
+
+    const byName = new Map(list.value.map((right) => [right.name, right]));
     return EQUIPMENT_SLOTS.flatMap((slot) => {
       const item = build.character.items.find((i) => i.slot === slot);
       // `baseOf` pula as únicas: aqui a base delas também diz a classe do lugar.
       const base =
         (item && (baseOf(item, byName) ?? byName.get(item.baseType ?? ""))) ??
         byName.get(build.slots?.[slot]?.baseType ?? "");
-      if (!base) return [];
+
+      if (!base) {
+        return [];
+      }
+
       return [
         {
           slot,

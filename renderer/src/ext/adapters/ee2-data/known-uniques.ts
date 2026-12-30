@@ -62,7 +62,7 @@ export const liveUniquePrice: LivePrice = (name, base) => {
  * vale a primeira que tiver preço.
  */
 export function priceByName(
-  ns: "ITEM" | "GEM" | "UNIQUE",
+  namespace: "ITEM" | "GEM" | "UNIQUE",
   name: string,
 ): number | undefined {
   const ninja = usePoeninja();
@@ -72,8 +72,8 @@ export function priceByName(
     return undefined;
   }
 
-  if (ns !== "UNIQUE") {
-    return ninja.findPriceByQuery({ ns, name })?.primaryValue;
+  if (namespace !== "UNIQUE") {
+    return ninja.findPriceByQuery({ ns: namespace, name })?.primaryValue;
   }
 
   for (const item of ITEM_BY_REF("UNIQUE", name) ?? []) {

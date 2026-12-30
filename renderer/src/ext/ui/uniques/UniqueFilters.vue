@@ -75,8 +75,8 @@ const emit = defineEmits<{ "update:category": [category: string | null] }>();
 const { t } = useExtI18n();
 
 const categories = computed(() => {
-  const present = new Set(props.ranked.map((u) => u.category));
-  return CATEGORIES.filter((c) => present.has(c));
+  const present = new Set(props.ranked.map((unique) => unique.category));
+  return CATEGORIES.filter((category) => present.has(category));
 });
 
 const viewTabs = computed(() =>

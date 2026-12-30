@@ -51,7 +51,7 @@ defineProps<{
   /** Com ação, a linha inteira escolhe a troca. */
   act?: string;
 }>();
-const emit = defineEmits<{ (e: "pick"): void }>();
+const emit = defineEmits<{ (event: "pick"): void }>();
 </script>
 
 <style scoped>

@@ -96,7 +96,14 @@ const slots = computed(() =>
   SLOT_ORDER.flatMap((id) => {
     const priorities = template.value?.slots[id];
     return priorities
-      ? [{ id, mods: priorities.map((p) => plainPriority(priorityLabel(p))) }]
+      ? [
+          {
+            id,
+            mods: priorities.map((priority) =>
+              plainPriority(priorityLabel(priority)),
+            ),
+          },
+        ]
       : [];
   }),
 );

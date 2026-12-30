@@ -3,11 +3,16 @@ import { GAP_PX, type Box } from "./free-spot";
 import { largestHole, splitArea } from "./split-area";
 
 const screen = { width: 2560, height: 1440 };
-const box = (left: number, top: number, w: number, h: number): Box => ({
+const box = (
+  left: number,
+  top: number,
+  width: number,
+  height: number,
+): Box => ({
   left,
   top,
-  right: left + w,
-  bottom: top + h,
+  right: left + width,
+  bottom: top + height,
 });
 const menu = box(0, 0, 1000, 160);
 

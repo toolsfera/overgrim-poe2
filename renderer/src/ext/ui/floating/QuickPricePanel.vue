@@ -145,12 +145,18 @@ const DIVINE = "Divine Orb";
 function marketOf(info: BaseType) {
   // Ler a taxa refaz a conta quando os preços chegam.
   const rate = ninja.xchgRate.value;
-  if (!rate) return {};
+
+  if (!rate) {
+    return {};
+  }
+
   // "1 divino" não diz nada: o divino aparece na moeda menor.
-  if (info.refName === DIVINE)
+  if (info.refName === DIVINE) {
     return {
       price: { amount: rate, currency: ninja.xchgRateCurrency.value?.id },
     };
+  }
+
   const market = ninja.findPriceByQuery({
     ns: info.namespace,
     name: info.refName,
@@ -161,10 +167,12 @@ function marketOf(info: BaseType) {
     change: Math.round(market?.sparkline?.totalChange ?? 0),
   };
 }
+
 const isPinned = (info: BaseType) =>
   pricePins.value.some(
     (pin) => pin.ns === info.namespace && pin.ref === info.refName,
   );
+
 function rowOf(info: BaseType) {
   // Moeda e runa também têm `craftable`: base é só o que não se troca em pilha.
   const kind: BuyKind =

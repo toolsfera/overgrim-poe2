@@ -38,10 +38,10 @@ describe("xpRuler", () => {
   it("marca a faixa boa e a área atual", () => {
     const { low, high } = goodXpAreas(42);
     const cells = xpRuler(42, 44);
-    expect(cells.filter((c) => c.good).map((c) => c.level)).toEqual(
+    expect(cells.filter((cell) => cell.good).map((cell) => cell.level)).toEqual(
       Array.from({ length: high - low + 1 }, (_, i) => low + i),
     );
-    expect(cells.find((c) => c.here)?.level).toBe(44);
+    expect(cells.find((cell) => cell.here)?.level).toBe(44);
   });
 
   it("área fora da régua fica na ponta", () => {

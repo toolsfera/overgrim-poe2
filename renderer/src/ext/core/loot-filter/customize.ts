@@ -38,16 +38,16 @@ const EDITABLE_VISUALS = new Set([
  */
 export function applyOverrides(
   doc: FilterDocument,
-  o: Overrides,
+  overrides: Overrides,
 ): CustomizeResult {
   const orphans = new Set<string>();
   let blocks = indexBlocks(doc);
 
-  for (const move of o.moves) {
+  for (const move of overrides.moves) {
     blocks = applyMove(blocks, move, orphans);
   }
 
-  for (const [key, tier] of Object.entries(o.tiers)) {
+  for (const [key, tier] of Object.entries(overrides.tiers)) {
     const block = blocks.get(key);
 
     if (!block) {
@@ -97,7 +97,9 @@ function rebuild(
 // --- movimentos de base ---
 
 function baseTypeIndex(block: FilterBlock): number {
-  return block.lines.findIndex((l) => !l.commented && l.keyword === "BaseType");
+  return block.lines.findIndex(
+    (line) => !line.commented && line.keyword === "BaseType",
+  );
 }
 
 /** `BaseType == "A" "B"`: só listas exatas aceitam mover bases. */
@@ -106,12 +108,12 @@ export function isExactBaseLine(line: BodyLine | undefined): boolean {
 }
 
 function quoteAll(values: string[]): string {
-  return values.map((v) => `"${v}"`).join(" ");
+  return values.map((value) => `"${value}"`).join(" ");
 }
 
 function withBases(block: FilterBlock, index: number, bases: string[]) {
-  const lines = block.lines.map((l, i) =>
-    i === index ? { ...l, text: `BaseType == ${quoteAll(bases)}` } : l,
+  const lines = block.lines.map((line, i) =>
+    i === index ? { ...line, text: `BaseType == ${quoteAll(bases)}` } : line,
   );
   return { ...block, lines };
 }
@@ -120,7 +122,7 @@ function commentBlock(block: FilterBlock): FilterBlock {
   return {
     ...block,
     commented: true,
-    lines: block.lines.map((l) => ({ ...l, commented: true })),
+    lines: block.lines.map((line) => ({ ...line, commented: true })),
   };
 }
 
@@ -128,7 +130,7 @@ function uncommentBlock(block: FilterBlock): FilterBlock {
   return {
     ...block,
     commented: false,
-    lines: block.lines.map((l) => ({ ...l, commented: false })),
+    lines: block.lines.map((line) => ({ ...line, commented: false })),
   };
 }
 
@@ -168,7 +170,7 @@ function applyMove(
     return blocks;
   }
 
-  const remaining = fromBases.filter((b) => b !== move.baseType);
+  const remaining = fromBases.filter((base) => base !== move.baseType);
   const toBases = quotedValues(to.lines[toIndex].text);
   const merged = [...new Set([...toBases, move.baseType])].sort();
   const emptied = remaining.length === 0;
@@ -192,10 +194,16 @@ export function withBaseMove(
   native: boolean,
 ): BaseMove[] {
   const next = moves
-    .map((m) => (m.baseType === baseType && m.to === from ? { ...m, to } : m))
-    .filter((m) => m.from !== m.to);
-  const arrived = moves.some((m) => m.baseType === baseType && m.to === from);
-  const left = moves.some((m) => m.baseType === baseType && m.from === from);
+    .map((move) =>
+      move.baseType === baseType && move.to === from ? { ...move, to } : move,
+    )
+    .filter((move) => move.from !== move.to);
+  const arrived = moves.some(
+    (move) => move.baseType === baseType && move.to === from,
+  );
+  const left = moves.some(
+    (move) => move.baseType === baseType && move.from === from,
+  );
 
   if (from !== to && !left && (native || !arrived)) {
     next.push({ baseType, from, to });
@@ -234,17 +242,17 @@ function applyVisibility(
 
 export function mergeVisuals(
   base: FilterVisuals,
-  o: VisualOverride,
+  override: VisualOverride,
 ): FilterVisuals {
   const merged: Record<string, unknown> = { ...base };
 
-  for (const [field, value] of Object.entries(o)) {
+  for (const [field, value] of Object.entries(override)) {
     if (value !== undefined) {
       merged[field] = value;
     }
   }
 
-  const kept = Object.entries(merged).filter(([, v]) => v !== null);
+  const kept = Object.entries(merged).filter(([, value]) => value !== null);
   return Object.fromEntries(kept) as FilterVisuals;
 }
 
@@ -265,31 +273,34 @@ function insertionPoint(lines: BodyLine[], firstVisual: number): number {
     return firstVisual;
   }
 
-  const cont = lines.findIndex((l) => !l.commented && l.keyword === "Continue");
+  const cont = lines.findIndex(
+    (line) => !line.commented && line.keyword === "Continue",
+  );
   return cont >= 0 ? cont : lines.length;
 }
 
 /** Troca só as linhas visuais do bloco; som, efeito e ícone `null` saem. */
 export function applyVisuals(
   block: FilterBlock,
-  o: VisualOverride,
+  override: VisualOverride,
 ): FilterBlock {
-  if (!Object.keys(o).length) {
+  if (!Object.keys(override).length) {
     return block;
   }
 
-  const merged = mergeVisuals(readVisuals(block.lines), o);
+  const merged = mergeVisuals(readVisuals(block.lines), override);
   const firstVisual = block.lines.findIndex(isEditableVisual);
-  const rest = block.lines.filter((l) => !isEditableVisual(l));
-  const at =
+  const rest = block.lines.filter((line) => !isEditableVisual(line));
+  const index =
     firstVisual >= 0
-      ? block.lines.slice(0, firstVisual).filter((l) => !isEditableVisual(l))
-          .length
+      ? block.lines
+          .slice(0, firstVisual)
+          .filter((line) => !isEditableVisual(line)).length
       : insertionPoint(rest, -1);
   const lines = [
-    ...rest.slice(0, at),
+    ...rest.slice(0, index),
     ...toLines(visualLineTexts(merged)),
-    ...rest.slice(at),
+    ...rest.slice(index),
   ];
   return { ...block, lines };
 }

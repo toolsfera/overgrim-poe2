@@ -9,11 +9,20 @@ export function placeTabs(
   cap: number,
 ): number[] {
   const slots = shown.filter((id) => open.includes(id)).slice(0, cap);
+
   for (const id of open) {
-    if (slots.length >= cap) break;
-    if (!slots.includes(id)) slots.push(id);
+    if (slots.length >= cap) {
+      break;
+    }
+
+    if (!slots.includes(id)) {
+      slots.push(id);
+    }
   }
-  if (active !== null && open.includes(active) && !slots.includes(active))
+
+  if (active !== null && open.includes(active) && !slots.includes(active)) {
     slots[slots.length - 1] = active;
+  }
+
   return slots;
 }

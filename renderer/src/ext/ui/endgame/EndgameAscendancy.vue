@@ -122,11 +122,14 @@ const next = computed(
     props.trials.find((trial) => trial.points > report.value!.used),
 );
 /** O próximo par já está no alto. */
-const others = computed(() => props.trials.filter((x) => x !== next.value));
+const others = computed(() =>
+  props.trials.filter((trial) => trial !== next.value),
+);
 const isDone = (points: number) =>
   Boolean(report.value && points <= report.value.used);
 const pair = (trial: AscendancyTrial) =>
   t("endgame.asc.points", [trial.points - 1, trial.points]);
+
 function cellOf(node: PassiveNode): AppCard {
   const text = { en: node.name, pt: node.namePt };
   const note = notes.value?.get(node.id);

@@ -123,6 +123,7 @@ const { t, locale } = useExtI18n();
 const query = ref("");
 
 const labelOf = useTierLabel();
+
 function sectionTitle({ code, title }: CatalogSection): string {
   return (locale.value === "pt" ? filterSections[code] : undefined) ?? title;
 }
@@ -131,18 +132,20 @@ function prettyType(type: string): string {
   return type.split("->").join(" › ");
 }
 
-function tierMatches(tier: CatalogTier, q: string): boolean {
+function tierMatches(tier: CatalogTier, text: string): boolean {
   return (
-    tier.tier.toLowerCase().includes(q) ||
-    labelOf(tier).text.toLowerCase().includes(q) ||
-    tierExamples(tier).some((base) => baseMatches(base, q))
+    tier.tier.toLowerCase().includes(text) ||
+    labelOf(tier).text.toLowerCase().includes(text) ||
+    tierExamples(tier).some((base) => baseMatches(base, text))
   );
 }
 
 /** A base que a busca procura nesta regra; sem busca, a regra escolhe o exemplo. */
 function wantedBase(tier: CatalogTier): string | undefined {
-  const q = query.value.trim().toLowerCase();
-  return q ? tier.bases.find((base) => baseMatches(base, q)) : undefined;
+  const lowered = query.value.trim().toLowerCase();
+  return lowered
+    ? tier.bases.find((base) => baseMatches(base, lowered))
+    : undefined;
 }
 
 function tierExamples({ bases, classes }: CatalogTier): string[] {
@@ -151,52 +154,75 @@ function tierExamples({ bases, classes }: CatalogTier): string[] {
     : classes.map((itemClass) => sampleBaseOfClass(itemClass) ?? itemClass);
 }
 
-function baseMatches(base: string, q: string): boolean {
+function baseMatches(base: string, text: string): boolean {
   return (
-    base.toLowerCase().includes(q) ||
-    localizedBaseName(base).toLowerCase().includes(q)
+    base.toLowerCase().includes(text) ||
+    localizedBaseName(base).toLowerCase().includes(text)
   );
 }
 
 /** Seções do catálogo, filtradas pela busca (tipo que casa mostra todos os tiers). */
 const filteredSections = computed<CatalogSection[]>(() => {
-  const q = query.value.trim().toLowerCase();
-  if (!q) return catalog.value;
+  const lowered = query.value.trim().toLowerCase();
+
+  if (!lowered) {
+    return catalog.value;
+  }
+
   const result: CatalogSection[] = [];
+
   for (const section of catalog.value) {
     const types = [];
+
     for (const type of section.types) {
-      if (prettyType(type.type).toLowerCase().includes(q)) {
+      if (prettyType(type.type).toLowerCase().includes(lowered)) {
         types.push(type);
         continue;
       }
-      const tiers = type.tiers.filter((tier) => tierMatches(tier, q));
-      if (tiers.length) types.push({ type: type.type, tiers });
+
+      const tiers = type.tiers.filter((tier) => tierMatches(tier, lowered));
+
+      if (tiers.length) {
+        types.push({ type: type.type, tiers });
+      }
     }
-    if (types.length) result.push({ ...section, types });
+
+    if (types.length) {
+      result.push({ ...section, types });
+    }
   }
+
   return result;
 });
 
 const sections = computed(() => {
-  const q = query.value.trim().toLowerCase();
+  const lowered = query.value.trim().toLowerCase();
   return filteredSections.value.map((section) => {
     const examples = new Set<string>();
     const extra = new Set<string>();
     const matches = new Set<string>();
-    for (const { tiers } of section.types) {
-      for (const tier of tiers) {
-        const candidates = tierExamples(tier);
-        const [first, ...rest] = candidates;
-        if (first) examples.add(first);
-        for (const base of rest) extra.add(base);
-        if (q) {
-          for (const base of candidates) {
-            if (baseMatches(base, q)) matches.add(base);
+
+    for (const tier of section.types.flatMap(({ tiers }) => tiers)) {
+      const candidates = tierExamples(tier);
+      const [first, ...rest] = candidates;
+
+      if (first) {
+        examples.add(first);
+      }
+
+      for (const base of rest) {
+        extra.add(base);
+      }
+
+      if (lowered) {
+        for (const base of candidates) {
+          if (baseMatches(base, lowered)) {
+            matches.add(base);
           }
         }
       }
     }
+
     const names = [...new Set([...matches, ...examples, ...extra])].slice(0, 3);
     return {
       ...section,
@@ -215,10 +241,12 @@ const current = computed(
     sections.value[0],
 );
 const layout = useTemplateRef("layout");
+
 function pick(code: string) {
   picked.value = code;
   return layout.value?.reveal();
 }
+
 function showAll(visible: boolean) {
   const before = setTiersVisible(
     current.value.types.flatMap(({ tiers }) => tiers.map(({ key }) => key)),
@@ -228,13 +256,13 @@ function showAll(visible: boolean) {
 }
 
 function tierCount(section: CatalogSection): number {
-  return section.types.reduce((n, type) => n + type.tiers.length, 0);
+  return section.types.reduce((total, type) => total + type.tiers.length, 0);
 }
 
 /** Tiers completos do tipo (a busca pode ter filtrado a lista mostrada). */
 function siblingsOf(code: string, typeName: string): CatalogTier[] {
-  const section = catalog.value.find((s) => s.code === code);
-  return section?.types.find((x) => x.type === typeName)?.tiers ?? [];
+  const section = catalog.value.find((section) => section.code === code);
+  return section?.types.find((type) => type.type === typeName)?.tiers ?? [];
 }
 </script>
 

@@ -30,7 +30,10 @@ export interface UpgradeCandidate {
 }
 
 function isMod(value: unknown): value is ItemModForFit {
-  if (!value || typeof value !== "object") return false;
+  if (!value || typeof value !== "object") {
+    return false;
+  }
+
   const mod = value as Partial<ItemModForFit>;
   return (
     typeof mod.label === "string" &&
@@ -40,7 +43,10 @@ function isMod(value: unknown): value is ItemModForFit {
 }
 
 function isDiagnosis(value: unknown): value is DiagnosisItem {
-  if (!value || typeof value !== "object") return false;
+  if (!value || typeof value !== "object") {
+    return false;
+  }
+
   const item = value as Partial<DiagnosisItem>;
   return (
     typeof item.rarity === "string" &&
@@ -56,7 +62,10 @@ function isDiagnosis(value: unknown): value is DiagnosisItem {
 }
 
 function isCandidate(value: unknown): value is UpgradeCandidate {
-  if (!value || typeof value !== "object") return false;
+  if (!value || typeof value !== "object") {
+    return false;
+  }
+
   const candidate = value as Partial<UpgradeCandidate>;
   return (
     typeof candidate.id === "string" &&
@@ -83,13 +92,20 @@ export function makeUpgradeCandidate(
   item: ParsedItem,
   tiers?: ModTierData,
 ): UpgradeCandidate | null {
-  if (item.isUnidentified || !item.category || !itemSlot(item)) return null;
+  if (item.isUnidentified || !item.category || !itemSlot(item)) {
+    return null;
+  }
+
   const mods = itemModsForFit(item)
     .filter((mod) => mod.label)
     .slice(0, 24);
+
   for (const mod of item.unknownModifiers.slice(0, 24 - mods.length)) {
-    if (mod.text) mods.push({ label: mod.text, refs: [] });
+    if (mod.text) {
+      mods.push({ label: mod.text, refs: [] });
+    }
   }
+
   const damage =
     (item.weaponPHYSICAL ?? 0) +
     (item.weaponELEMENTAL ?? 0) +
@@ -136,8 +152,15 @@ export function pinUpgradeCandidate(candidate: UpgradeCandidate) {
 export function refreshUpgradeCandidate(candidate: UpgradeCandidate) {
   const list = upgradeCandidates.value;
   const index = list.findIndex(({ id }) => id === candidate.id);
-  if (index < 0) return;
-  if (JSON.stringify(list[index]) === JSON.stringify(candidate)) return;
+
+  if (index < 0) {
+    return;
+  }
+
+  if (JSON.stringify(list[index]) === JSON.stringify(candidate)) {
+    return;
+  }
+
   candidates.value = list.map((entry, i) => (i === index ? candidate : entry));
 }
 

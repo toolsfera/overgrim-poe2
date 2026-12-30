@@ -48,10 +48,10 @@ export function sectionTitles(doc: FilterDocument): Map<string, string> {
     }
 
     for (const line of item.lines) {
-      const m = SECTION_TITLE.exec(line);
+      const match = SECTION_TITLE.exec(line);
 
-      if (m && !titles.has(m[1])) {
-        titles.set(m[1], m[2].trim());
+      if (match && !titles.has(match[1])) {
+        titles.set(match[1], match[2].trim());
       }
     }
   }
@@ -69,7 +69,9 @@ export function catalogTier(block: FilterBlock): CatalogTier {
     visuals: blockVisuals(block),
     bases: rule.bases,
     movable: isExactBaseLine(
-      block.lines.find((l) => !l.commented && l.keyword === "BaseType"),
+      block.lines.find(
+        (line) => !line.commented && line.keyword === "BaseType",
+      ),
     ),
     classes: rule.classes,
     rule,
@@ -89,7 +91,7 @@ export function buildCatalog(doc: FilterDocument): CatalogSection[] {
       continue;
     }
 
-    let section = sections.find((s) => s.code === block.section);
+    let section = sections.find((section) => section.code === block.section);
 
     if (!section) {
       section = {

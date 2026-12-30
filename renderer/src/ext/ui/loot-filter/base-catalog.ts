@@ -10,22 +10,31 @@ export type BaseChoice = Pick<PersonalHighlight, "baseType" | "itemClass"> & {
 
 export function equipmentBases(): BaseChoice[] {
   const bases = new Map<string, BaseChoice>();
+
   for (const item of ITEMS_ITERATOR('"craftable"')) {
     const category = item.craftable?.category;
+
     if (
       item.namespace !== "ITEM" ||
       !category ||
       !item.refName ||
       !categorySlot(category)
-    )
+    ) {
       continue;
+    }
+
     const itemClass = filterClassOfCategory(category, item.refName);
-    if (itemClass)
+
+    if (itemClass) {
       bases.set(item.refName, {
         baseType: item.refName,
         itemClass,
         name: item.name,
       });
+    }
   }
-  return [...bases.values()].sort((a, b) => a.name.localeCompare(b.name));
+
+  return [...bases.values()].sort((left, right) =>
+    left.name.localeCompare(right.name),
+  );
 }

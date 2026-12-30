@@ -12,7 +12,10 @@ export function useDockNotices(tabs: Readonly<Ref<readonly unknown[]>>): void {
   watchAppNotices(
     () => overlayOpenedByHotkey.value,
     (notice) => {
-      if (tabs.value.length) return;
+      if (tabs.value.length) {
+        return;
+      }
+
       showToast({
         severity: notice.level === "info" ? "info" : "warn",
         summary: localize(notice.title, locale.value),
@@ -26,7 +29,10 @@ export function useDockNotices(tabs: Readonly<Ref<readonly unknown[]>>): void {
     () => overlayOpenedByHotkey.value,
     (notice) => {
       // Com o painel na tela, a faixa dele já diz. O que só informa não interrompe ninguém.
-      if (tabs.value.length || notice.kind === "updated") return;
+      if (tabs.value.length || notice.kind === "updated") {
+        return;
+      }
+
       showToast({
         severity:
           notice.kind === "behind" || notice.kind === "app" ? "warn" : "info",

@@ -20,13 +20,17 @@ defineExtStore("accepted-outside", {
 function listOf(key: string): string[] {
   const raw: unknown = stored.value?.[key];
   return Array.isArray(raw)
-    ? raw.filter((v): v is string => typeof v === "string")
+    ? raw.filter((value): value is string => typeof value === "string")
     : [];
 }
 
 function save(key: string, ids: string[]) {
   const next = { ...stored.value, [key]: ids };
-  if (!ids.length) Reflect.deleteProperty(next, key);
+
+  if (!ids.length) {
+    Reflect.deleteProperty(next, key);
+  }
+
   stored.value = next;
 }
 
@@ -45,9 +49,17 @@ export function isOutsideAccepted(gemId: string): boolean {
 /** Aceita e para de avisar sobre uma skill fora do guia, com Desfazer. */
 export function acceptOutsideSkill(gemId: string): void {
   const key = selectedBuildKey.value;
-  if (!key || !gemId) return;
+
+  if (!key || !gemId) {
+    return;
+  }
+
   const before = listOf(key);
-  if (before.includes(gemId)) return;
+
+  if (before.includes(gemId)) {
+    return;
+  }
+
   save(key, [...before, gemId]);
   offerUndo("outside_skill_accepted", () => save(key, before));
 }
@@ -55,6 +67,10 @@ export function acceptOutsideSkill(gemId: string): void {
 /** Volta a mostrar os avisos de todas as skills aceitas da build atual. */
 export function restoreAllOutside(): void {
   const key = selectedBuildKey.value;
-  if (!key) return;
+
+  if (!key) {
+    return;
+  }
+
   save(key, []);
 }

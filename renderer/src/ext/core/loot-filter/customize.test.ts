@@ -7,12 +7,13 @@ import { applyStrictness } from "./strictness";
 const text = readPublicFile("ext-data/loot-filter/default.filter");
 const doc = parseFilter(text);
 
-function block(d: typeof doc, key: string) {
-  return blocksOf(d).find((b) => b.key === key)!;
+function block(document: typeof doc, key: string) {
+  return blocksOf(document).find((block) => block.key === key)!;
 }
 
-function baseLine(d: typeof doc, key: string): string {
-  return block(d, key).lines.find((l) => l.keyword === "BaseType")!.text;
+function baseLine(document: typeof doc, key: string): string {
+  return block(document, key).lines.find((line) => line.keyword === "BaseType")!
+    .text;
 }
 
 describe("applyOverrides", () => {
@@ -27,7 +28,7 @@ describe("applyOverrides", () => {
   it("força Show em bloco escondido pelo rigor", () => {
     const strict = applyStrictness(doc, 6);
     const hidden = blocksOf(strict).find(
-      (b) => b.action === "Hide" && !b.commented,
+      (block) => block.action === "Hide" && !block.commented,
     )!;
     const { doc: out } = applyOverrides(strict, {
       tiers: { [hidden.key]: { visible: true } },
@@ -39,23 +40,26 @@ describe("applyOverrides", () => {
 
   it("descomenta bloco comentado ao forçar Show", () => {
     const strict = applyStrictness(doc, 6);
-    const muted = blocksOf(strict).find((b) => b.commented)!;
+    const muted = blocksOf(strict).find((block) => block.commented)!;
     const { doc: out } = applyOverrides(strict, {
       tiers: { [muted.key]: { visible: true } },
       moves: [],
     });
     expect(block(out, muted.key).commented).toBe(false);
-    expect(block(out, muted.key).lines.every((l) => !l.commented)).toBe(true);
+    expect(block(out, muted.key).lines.every((line) => !line.commented)).toBe(
+      true,
+    );
   });
 
   it("move uma base para outro tier, em ordem alfabética", () => {
     const from = blocksOf(doc).find(
-      (b) =>
-        b.type === "currency" &&
-        b.key !== "currency|b|0" &&
-        !b.commented &&
-        b.lines.some(
-          (l) => l.keyword === "BaseType" && l.text.includes('"Regal Orb"'),
+      (block) =>
+        block.type === "currency" &&
+        block.key !== "currency|b|0" &&
+        !block.commented &&
+        block.lines.some(
+          (line) =>
+            line.keyword === "BaseType" && line.text.includes('"Regal Orb"'),
         ),
     )!;
     const { doc: out, orphans } = applyOverrides(doc, {
@@ -66,42 +70,50 @@ describe("applyOverrides", () => {
     expect(baseLine(out, from.key)).not.toContain('"Regal Orb"');
     const target = baseLine(out, "currency|b|0");
     expect(target).toContain('"Regal Orb"');
-    const values = [...target.matchAll(/"([^"]*)"/g)].map((m) => m[1]);
+    const values = [...target.matchAll(/"([^"]*)"/g)].map((match) => match[1]);
     expect(values).toEqual([...values].sort());
     expect(serializeFilter(out)).toContain('"Regal Orb"');
   });
 
   it("comenta o bloco que ficou sem bases", () => {
     const exact = blocksOf(doc).filter(
-      (b) => !b.commented && b.lines.some((l) => isExactBaseLine(l)),
+      (block) =>
+        !block.commented && block.lines.some((line) => isExactBaseLine(line)),
     );
     const single = exact.find(
-      (b) =>
-        b.lines.some(
-          (l) =>
-            l.keyword === "BaseType" && (l.text.match(/"/g) ?? []).length === 2,
-        ) && exact.some((o) => o.type === b.type && o.key !== b.key),
+      (block) =>
+        block.lines.some(
+          (line) =>
+            line.keyword === "BaseType" &&
+            (line.text.match(/"/g) ?? []).length === 2,
+        ) &&
+        exact.some(
+          (filterBlock) =>
+            filterBlock.type === block.type && filterBlock.key !== block.key,
+        ),
     )!;
     const target = exact.find(
-      (b) => b.type === single.type && b.key !== single.key,
+      (block) => block.type === single.type && block.key !== single.key,
     )!;
     const base = /"([^"]*)"/.exec(
-      single.lines.find((l) => l.keyword === "BaseType")!.text,
+      single.lines.find((line) => line.keyword === "BaseType")!.text,
     )![1];
     const { doc: out } = applyOverrides(doc, {
       tiers: {},
       moves: [{ baseType: base, from: single.key, to: target.key }],
     });
     expect(block(out, single.key).commented).toBe(true);
-    expect(block(out, single.key).lines.every((l) => l.commented)).toBe(true);
+    expect(block(out, single.key).lines.every((line) => line.commented)).toBe(
+      true,
+    );
   });
 
   it("troca a cor do texto e remove o ícone do minimapa", () => {
     const key = blocksOf(doc).find(
-      (b) =>
-        !b.commented &&
-        b.lines.some((l) => l.keyword === "MinimapIcon") &&
-        b.lines.some((l) => l.keyword === "SetTextColor"),
+      (block) =>
+        !block.commented &&
+        block.lines.some((line) => line.keyword === "MinimapIcon") &&
+        block.lines.some((line) => line.keyword === "SetTextColor"),
     )!.key;
     const { doc: out } = applyOverrides(doc, {
       tiers: {
@@ -112,9 +124,11 @@ describe("applyOverrides", () => {
       moves: [],
     });
     const lines = block(out, key).lines;
-    expect(lines.some((l) => l.text === "SetTextColor 1 2 3")).toBe(true);
-    expect(lines.some((l) => l.keyword === "MinimapIcon")).toBe(false);
-    expect(lines.filter((l) => l.keyword === "SetTextColor").length).toBe(1);
+    expect(lines.some((line) => line.text === "SetTextColor 1 2 3")).toBe(true);
+    expect(lines.some((line) => line.keyword === "MinimapIcon")).toBe(false);
+    expect(lines.filter((line) => line.keyword === "SetTextColor").length).toBe(
+      1,
+    );
   });
 
   it("chave inexistente vira órfã, sem lançar erro", () => {

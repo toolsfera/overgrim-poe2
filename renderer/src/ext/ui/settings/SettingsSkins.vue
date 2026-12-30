@@ -318,8 +318,8 @@ function memeKey(slug: SkinMemeSlug): string {
 }
 
 function swatchesOf(skin: SkinDefinition): string[] {
-  const { bg, panel, accent, gold, glow } = skin.palette;
-  return [bg, panel, accent, gold, glow];
+  const { bg: background, panel, accent, gold, glow } = skin.palette;
+  return [background, panel, accent, gold, glow];
 }
 
 const before = computed(() => {
@@ -336,7 +336,10 @@ const only = (key: keyof AppearanceSettings): AppearanceSettings => ({
 });
 
 function appearanceChanged(key: keyof AppearanceSettings): boolean {
-  if (!before.value) return false;
+  if (!before.value) {
+    return false;
+  }
+
   return addon.appearance[key] !== before.value[key];
 }
 </script>

@@ -22,6 +22,7 @@ if (typeof window !== "undefined") {
 /** Registra a caixa base (sem transform de wallet) de um widget HUD visível. */
 export function registerHudRect(rect: HudRect): void {
   const prev = rects.value[rect.id];
+
   if (
     prev &&
     Math.abs(prev.left - rect.left) < 1 &&
@@ -31,12 +32,16 @@ export function registerHudRect(rect: HudRect): void {
   ) {
     return;
   }
+
   rects.value = { ...rects.value, [rect.id]: rect };
 }
 
 /** Remove um widget do cálculo do wallet sem usar delete dinâmico. */
 export function unregisterHudRect(id: number): void {
-  if (!(id in rects.value)) return;
+  if (!(id in rects.value)) {
+    return;
+  }
+
   rects.value = Object.fromEntries(
     Object.entries(rects.value).filter(([key]) => Number(key) !== id),
   );
@@ -44,7 +49,10 @@ export function unregisterHudRect(id: number): void {
 
 /** Traz o widget clicado para a frente da pilha wallet dele. */
 export function bringToFrontWallet(id: number): void {
-  if (walletOrder.value[0] === id) return;
+  if (walletOrder.value[0] === id) {
+    return;
+  }
+
   walletOrder.value = [id, ...walletOrder.value.filter((item) => item !== id)];
 }
 

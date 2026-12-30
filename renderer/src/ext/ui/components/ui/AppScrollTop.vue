@@ -44,8 +44,14 @@ function scrolled(el: Element): boolean {
 }
 
 function watchArea(next: Element) {
-  if (next === area) return;
-  if (area) resized.unobserve(area);
+  if (next === area) {
+    return;
+  }
+
+  if (area) {
+    resized.unobserve(area);
+  }
+
   area = next;
   resized.observe(next);
 }
@@ -55,35 +61,58 @@ function place() {
     corner.value = undefined;
     return;
   }
+
   const rect = area.getBoundingClientRect();
   // A barra de rolagem fica entre o conteúdo e a borda.
   const right = rect.left + area.clientLeft + area.clientWidth;
   const left = `${Math.round(right - SIZE - GAP)}px`;
   const top = `${Math.round(rect.bottom - SIZE - GAP)}px`;
-  if (corner.value?.left !== left || corner.value.top !== top)
+
+  if (corner.value?.left !== left || corner.value.top !== top) {
     corner.value = { left, top };
+  }
 }
 
-function onScroll(e: Event) {
-  if (!(e.target instanceof Element) || e.target.clientHeight < MIN_HEIGHT)
+function onScroll(event: Event) {
+  if (
+    !(event.target instanceof Element) ||
+    event.target.clientHeight < MIN_HEIGHT
+  ) {
     return;
-  watchArea(e.target);
+  }
+
+  watchArea(event.target);
   place();
 }
 
 let moveRaf = 0;
 let lastMoveTarget: EventTarget | null = null;
+
 /** Com duas telas roladas, vale a que está sob o mouse; também acompanha uma janela arrastada. */
-function onMove(e: PointerEvent) {
-  if (e.target === lastMoveTarget) return;
-  lastMoveTarget = e.target;
-  if (moveRaf) cancelAnimationFrame(moveRaf);
-  const target = e.target;
+function onMove(event: PointerEvent) {
+  if (event.target === lastMoveTarget) {
+    return;
+  }
+
+  lastMoveTarget = event.target;
+
+  if (moveRaf) {
+    cancelAnimationFrame(moveRaf);
+  }
+
+  const target = event.target;
   moveRaf = requestAnimationFrame(() => {
     moveRaf = 0;
     let el = target instanceof Element ? target : null;
-    while (el && !scrolled(el)) el = el.parentElement;
-    if (el) watchArea(el);
+
+    while (el && !scrolled(el)) {
+      el = el.parentElement;
+    }
+
+    if (el) {
+      watchArea(el);
+    }
+
     place();
   });
 }
@@ -99,7 +128,10 @@ onMounted(() => {
   window.addEventListener("pointermove", onMove, passive);
 });
 onBeforeUnmount(() => {
-  if (moveRaf) cancelAnimationFrame(moveRaf);
+  if (moveRaf) {
+    cancelAnimationFrame(moveRaf);
+  }
+
   window.removeEventListener("scroll", onScroll, passive);
   window.removeEventListener("pointermove", onMove, passive);
   resized.disconnect();

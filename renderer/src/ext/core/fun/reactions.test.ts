@@ -35,8 +35,13 @@ const mod = (
   generation: RareModInput["generation"],
 ): RareModInput => ({ label, tier, tags, generation });
 
-const MS = mod("30% increased Movement Speed", 1, ["speed"], "prefix");
-const EV = mod(
+const rareModInput = mod(
+  "30% increased Movement Speed",
+  1,
+  ["speed"],
+  "prefix",
+);
+const evasionMod = mod(
   "26% increased Evasion and Energy Shield",
   1,
   ["defences"],
@@ -55,20 +60,24 @@ function react(mods: RareModInput[], canCraft = true) {
 
 describe("pickReaction", () => {
   it("quase perfeito: aponta o mod inútil de tag menos útil", () => {
-    const reaction = react([MS, EV, MANA, ATTR, COLD, LIGHT]);
+    const reaction = react([rareModInput, evasionMod, MANA, ATTR, COLD, LIGHT]);
     expect(reaction).toMatchObject({
       kind: "almost-perfect",
-      best: MS.label,
+      best: rareModInput.label,
       dud: ATTR.label,
     });
   });
 
   it("perfeito: nenhum mod fraco", () => {
-    expect(react([MS, LIFE, EV, COLD, LIGHT])?.kind).toBe("perfect");
+    expect(react([rareModInput, LIFE, evasionMod, COLD, LIGHT])?.kind).toBe(
+      "perfect",
+    );
   });
 
   it("corrompido com afixo livre e mods bons", () => {
-    expect(react([MS, LIFE, EV, COLD, LIGHT], false)?.kind).toBe("bricked");
+    expect(
+      react([rareModInput, LIFE, evasionMod, COLD, LIGHT], false)?.kind,
+    ).toBe("bricked");
   });
 
   it("lixo: nada bom e nota de vendor", () => {
@@ -83,17 +92,23 @@ describe("pickReaction", () => {
   });
 
   it("sem reação para item com poucos mods ou mediano", () => {
-    expect(react([MS, LIFE])).toBeNull();
+    expect(react([rareModInput, LIFE])).toBeNull();
     expect(
-      react([MS, MANA, ATTR, mod("+10 to Strength", 5, [], "suffix"), COLD]),
+      react([
+        rareModInput,
+        MANA,
+        ATTR,
+        mod("+10 to Strength", 5, [], "suffix"),
+        COLD,
+      ]),
     ).toBeNull();
   });
 
   it("a legenda escolhida é estável para a mesma peça", () => {
-    const a = react([MS, EV, MANA, ATTR, COLD, LIGHT]);
-    const b = react([MS, EV, MANA, ATTR, COLD, LIGHT]);
-    expect(a?.variant).toBe(b?.variant);
-    expect(a?.variant).toBeGreaterThanOrEqual(0);
-    expect(a?.variant).toBeLessThan(3);
+    const reaction = react([rareModInput, evasionMod, MANA, ATTR, COLD, LIGHT]);
+    const right = react([rareModInput, evasionMod, MANA, ATTR, COLD, LIGHT]);
+    expect(reaction?.variant).toBe(right?.variant);
+    expect(reaction?.variant).toBeGreaterThanOrEqual(0);
+    expect(reaction?.variant).toBeLessThan(3);
   });
 });

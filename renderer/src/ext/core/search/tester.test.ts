@@ -27,9 +27,9 @@ describe("teste da busca contra um item", () => {
       },
       { role: "none", fragment: "frio|elétrico" },
     ]);
-    const r = testSearch(search, ITEM);
-    expect(r.ok).toBe(true);
-    expect(r.terms.map((t) => t.match)).toEqual([
+    const result = testSearch(search, ITEM);
+    expect(result.ok).toBe(true);
+    expect(result.terms.map((t) => t.match)).toEqual([
       "62 de vida",
       "movimento aumentada em 25%",
       undefined,

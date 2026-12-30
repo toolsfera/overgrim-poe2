@@ -36,25 +36,32 @@ export function useLoreProgress(gate: ReturnType<typeof useSpoilerGate>) {
   const areaNames = ref<SightsByArea>(new Map());
   const error = ref<string | null>(null);
 
-  if (!live.seen && !live.areaId) loadCampaignHistory();
+  if (!live.seen && !live.areaId) {
+    loadCampaignHistory();
+  }
+
   Promise.all([loadLore(), loadCampaign()])
-    .then(([l, c]) => {
-      if (l.isErr()) error.value = l.error;
-      else if (c.isErr()) error.value = c.error;
-      else {
-        lore.value = l.value;
-        campaign.value = c.value;
+    .then(([loreResult, campaignResult]) => {
+      if (loreResult.isErr()) {
+        error.value = loreResult.error;
+      } else if (campaignResult.isErr()) {
+        error.value = campaignResult.error;
+      } else {
+        lore.value = loreResult.value;
+        campaign.value = campaignResult.value;
       }
     })
-    .catch((e: unknown) => (error.value = String(e)));
+    .catch((failure: unknown) => (error.value = String(failure)));
   // Só os nomes traduzidos das áreas: sem eles fica o nome em inglês.
   loadAreaSights()
-    .then((r) => {
-      if (r.isOk()) areaNames.value = r.value;
+    .then((result) => {
+      if (result.isOk()) {
+        areaNames.value = result.value;
+      }
     })
     .catch(() => undefined);
 
-  const text = (v: LocalizedText) => localize(v, locale.value);
+  const text = (text: LocalizedText) => localize(text, locale.value);
   const areas = computed(() => campaign.value?.areas ?? []);
 
   /** Nome da área no idioma da tela. */
@@ -85,7 +92,10 @@ export function useLoreProgress(gate: ReturnType<typeof useSpoilerGate>) {
     furtherProgress(logProgress.value, levelProgress.value),
   );
   const progress = computed((): LoreProgress => {
-    if (state.spoilers) return ALL_PROGRESS;
+    if (state.spoilers) {
+      return ALL_PROGRESS;
+    }
+
     return openedThrough.value
       ? furtherProgress(
           effectiveProgress.value,
@@ -94,11 +104,11 @@ export function useLoreProgress(gate: ReturnType<typeof useSpoilerGate>) {
       : effectiveProgress.value;
   });
 
-  const when = (at: string) =>
+  const when = (date: string) =>
     new Intl.DateTimeFormat(intlLocale(locale.value), {
       dateStyle: "short",
       timeStyle: "short",
-    }).format(new Date(at));
+    }).format(new Date(date));
   const limitHint = computed(() => {
     if (state.spoilers) {
       const consent = gate.consentOf("all");
@@ -109,17 +119,22 @@ export function useLoreProgress(gate: ReturnType<typeof useSpoilerGate>) {
         .filter(Boolean)
         .join(" ");
     }
+
     if (logProgress.value.index >= 0 || openedThrough.value) {
       const reached = areas.value[progress.value.index];
-      if (reached)
+
+      if (reached) {
         return t("lore.hint_reached", [areaName(reached.id, reached.name)]);
+      }
     }
+
     if (levelProgress.value.index >= 0) {
       return t("lore.hint_by_level", {
         level: fallbackLevel.value,
         act: levelProgress.value.act,
       });
     }
+
     return logOn.value ? t("lore.hint_waiting") : t("lore.hint_log_off");
   });
 

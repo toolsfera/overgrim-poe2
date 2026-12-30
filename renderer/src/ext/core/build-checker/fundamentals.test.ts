@@ -9,7 +9,7 @@ const rules = parseFundamentalsRules(
   readPublicFile("ext-data/build-checker/rules.json"),
 )._unsafeUnwrap();
 
-const kinds = (findings: Finding[]) => findings.map((f) => f.kind);
+const kinds = (findings: Finding[]) => findings.map((finding) => finding.kind);
 
 describe("rules.json empacotado", () => {
   it("é válido e interpola", () => {
@@ -60,14 +60,17 @@ describe("checkFundamentals", () => {
       "spirit-unused", // 45
     ]);
     expect(
-      findings.find((f) => f.kind === "elemental-res-below-cap")?.params,
+      findings.find((finding) => finding.kind === "elemental-res-below-cap")
+        ?.params,
     ).toEqual({
       element: "cold",
       value: 61,
       cap: 75,
       missing: 14,
     });
-    expect(findings.find((f) => f.kind === "pool-low")?.params).toMatchObject({
+    expect(
+      findings.find((finding) => finding.kind === "pool-low")?.params,
+    ).toMatchObject({
       pool: 2070,
       expected: 2360,
     });
@@ -81,7 +84,9 @@ describe("checkFundamentals", () => {
       items: [],
     };
     expect(
-      kinds(checkFundamentals(empty, rules)).every((k) => k === "slot-empty"),
+      kinds(checkFundamentals(empty, rules)).every(
+        (kind) => kind === "slot-empty",
+      ),
     ).toBe(true);
   });
 
@@ -137,14 +142,14 @@ describe("checkFundamentals", () => {
   });
 
   it("resistência muito abaixo do cap tem prioridade máxima", () => {
-    const c: CharacterSnapshot = {
+    const snapshot: CharacterSnapshot = {
       level: 40,
       stats: { fireResist: 30 },
       skills: [],
       items: [],
     };
-    const res = checkFundamentals(c, rules).find(
-      (f) => f.area === "resistances",
+    const res = checkFundamentals(snapshot, rules).find(
+      (fundamental) => fundamental.area === "resistances",
     );
     expect(res?.priority).toBe(3);
   });

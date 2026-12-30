@@ -60,25 +60,25 @@ export function parseStash(json: string): Result<StashData, JsonReadError> {
     return {
       patch: requiredString(root, "patch", "$"),
       reviewedAt: requiredString(root, "reviewedAt", "$"),
-      tabs: list(root, "tabs", "$", (o, at) => ({
-        id: requiredString(o, "id", at),
-        name: both(o, "name", at),
-        points: requiredNumber(o, "points", at),
-        holds: both(o, "holds", at),
-        skip: both(o, "skip", at),
-        mechanic: o.mechanic === true,
+      tabs: list(root, "tabs", "$", (object, path) => ({
+        id: requiredString(object, "id", path),
+        name: both(object, "name", path),
+        points: requiredNumber(object, "points", path),
+        holds: both(object, "holds", path),
+        skip: both(object, "skip", path),
+        mechanic: object.mechanic === true,
       })),
-      styles: list(root, "styles", "$", (o, at) => ({
-        id: requiredString(o, "id", at),
-        name: both(o, "name", at),
-        buy: strings(o, "buy", at),
-        skip: strings(o, "skip", at),
-        wait: maybe(o, "wait", at),
+      styles: list(root, "styles", "$", (object, path) => ({
+        id: requiredString(object, "id", path),
+        name: both(object, "name", path),
+        buy: strings(object, "buy", path),
+        skip: strings(object, "skip", path),
+        wait: maybe(object, "wait", path),
       })),
-      layouts: list(root, "layouts", "$", (o, at) => ({
-        id: requiredString(o, "id", at),
-        name: both(o, "name", at),
-        tabs: list(o, "tabs", at, (tab, tabAt) => ({
+      layouts: list(root, "layouts", "$", (object, path) => ({
+        id: requiredString(object, "id", path),
+        name: both(object, "name", path),
+        tabs: list(object, "tabs", path, (tab, tabAt) => ({
           tab: optionalString(tab, "tab", tabAt),
           name: maybe(tab, "name", tabAt),
           what: both(tab, "what", tabAt),

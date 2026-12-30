@@ -164,9 +164,9 @@ const props = defineProps<{
   soundType?: string;
 }>();
 const emit = defineEmits<{
-  (e: "change", patch: VisualOverride): void;
+  (event: "change", patch: VisualOverride): void;
   /** Volta um campo para o que era sem o ajuste. */
-  (e: "clear", field: keyof VisualOverride): void;
+  (event: "clear", field: keyof VisualOverride): void;
 }>();
 
 const { t } = useExtI18n();
@@ -182,61 +182,71 @@ function visual(patch: VisualOverride) {
   emit("change", patch);
 }
 
-function onFontSize(e: Event) {
-  const n = Math.round(Number((e.target as HTMLInputElement).value));
-  if (Number.isFinite(n)) visual({ fontSize: Math.min(45, Math.max(1, n)) });
+function onFontSize(event: Event) {
+  const value = Math.round(Number((event.target as HTMLInputElement).value));
+
+  if (Number.isFinite(value)) {
+    visual({ fontSize: Math.min(45, Math.max(1, value)) });
+  }
 }
 
-function onColor(field: ColorField, e: Event) {
-  const hex = (e.target as HTMLInputElement).value;
+function onColor(field: ColorField, event: Event) {
+  const hex = (event.target as HTMLInputElement).value;
   visual({ [field]: hexToRgba(hex, props.visuals[field]) });
 }
 
 const noBorder = computed(() => isNoBorder(props.visuals.borderColor));
 
-function onNoBorder(on: boolean) {
-  if (on) {
+function onNoBorder(enabled: boolean) {
+  if (enabled) {
     visual({ borderColor: NO_BORDER });
   } else {
     emit("clear", "borderColor");
   }
 }
 
-function presetStyle(p: LabelPreset) {
+function presetStyle(preset: LabelPreset) {
   return {
-    color: rgbaCss(p.text),
-    background: rgbaCss(p.background),
-    border: `1px solid ${rgbaCss(p.border)}`,
+    color: rgbaCss(preset.text),
+    background: rgbaCss(preset.background),
+    border: `1px solid ${rgbaCss(preset.border)}`,
   };
 }
 
 /** Aplica texto, fundo e borda do preset; com "sem borda" marcado, a borda continua invisível. */
-function applyPreset(p: LabelPreset) {
+function applyPreset(preset: LabelPreset) {
   visual({
-    textColor: p.text,
-    backgroundColor: p.background,
-    borderColor: noBorder.value ? NO_BORDER : p.border,
+    textColor: preset.text,
+    backgroundColor: preset.background,
+    borderColor: noBorder.value ? NO_BORDER : preset.border,
   });
 }
 
-function onSoundId(e: Event) {
-  const id = Number((e.target as HTMLSelectElement).value);
+function onSoundId(event: Event) {
+  const id = Number((event.target as HTMLSelectElement).value);
   visual({
     sound: id ? { id, volume: props.visuals.sound?.volume ?? 300 } : null,
   });
 }
 
-function onVolume(e: Event) {
+function onVolume(event: Event) {
   const sound = props.visuals.sound;
-  if (!sound) return;
-  const n = Math.round(Number((e.target as HTMLInputElement).value));
-  if (Number.isFinite(n)) {
-    visual({ sound: { id: sound.id, volume: Math.min(300, Math.max(0, n)) } });
+
+  if (!sound) {
+    return;
+  }
+
+  const value = Math.round(Number((event.target as HTMLInputElement).value));
+
+  if (Number.isFinite(value)) {
+    visual({
+      sound: { id: sound.id, volume: Math.min(300, Math.max(0, value)) },
+    });
   }
 }
 
-function onEffectColor(e: Event) {
-  const color = (e.target as HTMLSelectElement).value;
+function onEffectColor(event: Event) {
+  const color = (event.target as HTMLSelectElement).value;
   visual({
     effect: color ? { color, temp: props.visuals.effect?.temp ?? false } : null,
   });
@@ -244,6 +254,7 @@ function onEffectColor(e: Event) {
 
 function onEffectTemp(temp: boolean) {
   const effect = props.visuals.effect;
+
   if (effect) {
     visual({
       effect: {
@@ -254,20 +265,29 @@ function onEffectTemp(temp: boolean) {
   }
 }
 
-function onMinimapToggle(e: Event) {
-  const on = (e.target as HTMLSelectElement).value === "on";
+function onMinimapToggle(event: Event) {
+  const enabled = (event.target as HTMLSelectElement).value === "on";
   visual({
-    minimapIcon: on ? { size: 1, color: "White", shape: "Circle" } : null,
+    minimapIcon: enabled ? { size: 1, color: "White", shape: "Circle" } : null,
   });
 }
 
-function onMinimap(field: "size" | "color" | "shape", e: Event) {
+function onMinimap(field: "size" | "color" | "shape", event: Event) {
   const icon = props.visuals.minimapIcon;
-  if (!icon) return;
-  const raw = (e.target as HTMLSelectElement).value;
+
+  if (!icon) {
+    return;
+  }
+
+  const raw = (event.target as HTMLSelectElement).value;
   const next: NonNullable<FilterVisuals["minimapIcon"]> = { ...icon };
-  if (field === "size") next.size = Number(raw) as 0 | 1 | 2;
-  else next[field] = raw;
+
+  if (field === "size") {
+    next.size = Number(raw) as 0 | 1 | 2;
+  } else {
+    next[field] = raw;
+  }
+
   visual({ minimapIcon: next });
 }
 </script>

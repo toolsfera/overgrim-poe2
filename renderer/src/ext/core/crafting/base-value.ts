@@ -164,7 +164,7 @@ export function baseValue(input: BaseValueInput): BaseValue {
 
   if (input.seenPrice) {
     // Com um preço de verdade, os palpites só confundiriam.
-    const guesses = reasons.filter((r) => r.side === "market");
+    const guesses = reasons.filter((reason) => reason.side === "market");
 
     for (const guess of guesses) {
       reasons.splice(reasons.indexOf(guess), 1);

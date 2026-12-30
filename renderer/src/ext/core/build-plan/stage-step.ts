@@ -23,7 +23,7 @@ export function stageRange(plan: BuildPlan, level: number): StageRange {
     }
   }
 
-  const sorted = [...starts].sort((a, b) => a - b);
+  const sorted = [...starts].sort((left, right) => left - right);
   const next = sorted.find((start) => start > level);
   return {
     min: sorted.filter((start) => start <= level).pop() ?? 1,
@@ -68,7 +68,7 @@ export function stageStep(
 
   for (const planned of gems) {
     const skill = gemDisplayName(planned.gemId);
-    const group = groups.find((g) => has(g, planned.gemId));
+    const group = groups.find((group) => has(group, planned.gemId));
 
     if (!group) {
       changes.push({ id: planned.gemId, kind: "add", gem: skill });
@@ -109,7 +109,7 @@ export function stageStep(
     ...range,
     changes: changes
       .filter((change) => !skipped.includes(change.id))
-      .sort((a, b) => order[a.kind] - order[b.kind]),
+      .sort((left, right) => order[left.kind] - order[right.kind]),
     stale: !isLevelInRange(character.level, range),
   };
 }

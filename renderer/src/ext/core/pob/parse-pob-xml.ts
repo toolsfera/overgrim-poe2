@@ -110,7 +110,8 @@ function readSkills(skills: XmlElement | undefined): SnapshotSkill[] {
 
   const sets = childrenNamed(skills, "SkillSet");
   const container = sets.length
-    ? (sets.find((s) => s.attrs.id === skills.attrs.activeSkillSet) ?? sets[0])
+    ? (sets.find((set) => set.attrs.id === skills.attrs.activeSkillSet) ??
+      sets[0])
     : skills;
 
   return childrenNamed(container, "Skill").map((skill) => ({
@@ -154,7 +155,8 @@ function readItems(items: XmlElement | undefined): SnapshotItem[] {
   );
   const sets = childrenNamed(items, "ItemSet");
   const container = sets.length
-    ? (sets.find((s) => s.attrs.id === items.attrs.activeItemSet) ?? sets[0])
+    ? (sets.find((set) => set.attrs.id === items.attrs.activeItemSet) ??
+      sets[0])
     : items;
 
   const out: SnapshotItem[] = [];
@@ -180,19 +182,19 @@ function readItems(items: XmlElement | undefined): SnapshotItem[] {
 export function readItemText(text: string): Omit<SnapshotItem, "slot"> {
   const lines = text
     .split(/\r?\n/)
-    .map((l) => l.trim())
+    .map((line) => line.trim())
     .filter(Boolean);
-  const rarityLine = lines.findIndex((l) => l.startsWith("Rarity:"));
+  const rarityLine = lines.findIndex((line) => line.startsWith("Rarity:"));
   const rarity = rarityLine === -1 ? undefined : readRarity(lines[rarityLine]);
 
   const header =
     rarityLine === -1 ? [] : lines.slice(rarityLine + 1, rarityLine + 3);
   const named = rarity === "rare" || rarity === "unique";
   const levelReq = lines
-    .map((l) => /^(?:LevelReq|Requires Level):?\s*(\d+)/i.exec(l))
+    .map((line) => /^(?:LevelReq|Requires Level):?\s*(\d+)/i.exec(line))
     .find(Boolean);
   const number = (key: RegExp) => {
-    const match = lines.map((l) => key.exec(l)).find(Boolean);
+    const match = lines.map((line) => key.exec(line)).find(Boolean);
     return match ? Number(match[1]) : undefined;
   };
 
@@ -218,7 +220,7 @@ function resolveRanges(text: string, range: number): string {
     /\((-?\d+(?:\.\d+)?)-(-?\d+(?:\.\d+)?)\)/g,
     (_, min: string, max: string) => {
       const decimals = Math.max(
-        ...[min, max].map((n) => n.split(".")[1]?.length ?? 0),
+        ...[min, max].map((text) => text.split(".")[1]?.length ?? 0),
       );
       const value = Number(min) + range * (Number(max) - Number(min));
       return String(Number(value.toFixed(decimals)));
@@ -234,22 +236,24 @@ function readItemMods(lines: string[]): {
   implicits?: string[];
   mods?: string[];
 } {
-  const at = lines.findIndex((l) => /^Implicits:\s*\d+/i.test(l));
+  const index = lines.findIndex((line) => /^Implicits:\s*\d+/i.test(line));
 
-  if (at === -1) {
+  if (index === -1) {
     return {};
   }
 
-  const count = Number(/(\d+)/.exec(lines[at])![1]);
-  const clean = (l: string) => {
-    const range = /\{range:([\d.]+)\}/.exec(l)?.[1];
-    const text = l.replace(/^(?:\{[^}]*\})+/, "").trim();
+  const count = Number(/(\d+)/.exec(lines[index])![1]);
+  const clean = (line: string) => {
+    const range = /\{range:([\d.]+)\}/.exec(line)?.[1];
+    const text = line.replace(/^(?:\{[^}]*\})+/, "").trim();
     return range === undefined ? text : resolveRanges(text, Number(range));
   };
   const rest = lines
-    .slice(at + 1)
+    .slice(index + 1)
     .map(clean)
-    .filter((l) => l && !/^(?:Corrupted|Mirrored|Sanctified)$/i.test(l));
+    .filter(
+      (text) => text && !/^(?:Corrupted|Mirrored|Sanctified)$/i.test(text),
+    );
   return {
     implicits: rest.slice(0, count),
     mods: rest.slice(count, count + MAX_ITEM_MODS),

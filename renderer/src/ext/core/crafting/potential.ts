@@ -100,7 +100,9 @@ export function itemPotential({
     open += free;
     total += pool.total - (pool.useful.length - fresh.length);
     useful += fresh.length;
-    added.push(...fresh.sort((a, b) => rank(a) - rank(b)).slice(0, free));
+    added.push(
+      ...fresh.sort((left, right) => rank(left) - rank(right)).slice(0, free),
+    );
   }
 
   if (!open) {

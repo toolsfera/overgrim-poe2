@@ -16,17 +16,19 @@ const nodes = [...tree.nodes.values()];
 describe("guia de fim de jogo", () => {
   it("toda figura, item e mecânica citada existe", () => {
     const art = [
-      ...guide.stages.map((s) => s.art),
-      ...guide.maps.map((m) => m.art),
-      ...guide.rewards.flatMap((r) => r.art ?? []),
-      ...guide.atlas.trees.map((x) => x.mechanic),
+      ...guide.stages.map((stage) => stage.art),
+      ...guide.maps.map((map) => map.art),
+      ...guide.rewards.flatMap((reward) => reward.art ?? []),
+      ...guide.atlas.trees.map((tree) => tree.mechanic),
     ];
     expect(
-      art.filter((a) => !existsSync(`public/images/ext/endgame/${a}.webp`)),
+      art.filter(
+        (text) => !existsSync(`public/images/ext/endgame/${text}.webp`),
+      ),
     ).toEqual([]);
     const items = read("data/en/items.ndjson");
     const cited = [
-      ...guide.rewards.flatMap((r) => r.item ?? []),
+      ...guide.rewards.flatMap((reward) => reward.item ?? []),
       ...[...raw.matchAll(/\[\[([^\]]+)\]\]/g)].map(([, name]) => name),
     ];
     expect(
@@ -35,9 +37,9 @@ describe("guia de fim de jogo", () => {
     const { mechanics } = parseMechanics(
       read("ext-data/endgame/mechanics.json"),
     )._unsafeUnwrap();
-    const known = mechanics.map((m) => m.id);
+    const known = mechanics.map((mechanic) => mechanic.id);
     expect(
-      guide.atlas.trees.filter((x) => !known.includes(x.mechanic)),
+      guide.atlas.trees.filter((tree) => !known.includes(tree.mechanic)),
     ).toEqual([]);
   });
 
@@ -50,7 +52,7 @@ describe("rota do Atlas", () => {
   const steps = atlasRoute(tree, guide.atlas.route);
 
   it("cada passo existe na árvore e custa o que o guia diz", () => {
-    expect(steps.map((s) => [s.target.name.en, s.total])).toEqual([
+    expect(steps.map((step) => [step.target.name.en, step.total])).toEqual([
       ["Eons of Contamination", 3],
       ["Eons of Domination", 6],
       ["Adaptive Biology", 8],
@@ -65,7 +67,9 @@ describe("rota do Atlas", () => {
   });
 
   it("não passa pelo nó que só abre depois do Monólito Ardente", () => {
-    const names = steps.flatMap((s) => s.path.map((n) => n.name.en));
+    const names = steps.flatMap((step) =>
+      step.path.map((node) => node.name.en),
+    );
     expect(names).not.toContain("Cataclysm's Wake");
     expect(new Set(names).size).toBe(names.length);
   });
@@ -73,8 +77,8 @@ describe("rota do Atlas", () => {
   it("as escolhas sugeridas são opções do próprio nó", () => {
     for (const { node, first, later } of guide.atlas.choices) {
       const options = nodes
-        .find((n) => n.name.en === node)
-        ?.options.map((o) => o.name.en);
+        .find((atlasNode) => atlasNode.name.en === node)
+        ?.options.map((option) => option.name.en);
       expect(options).toContain(first);
 
       if (later) {
@@ -96,8 +100,8 @@ describe("retratos da campanha", () => {
     )._unsafeUnwrap();
     const missing = [...areas.values()]
       .flatMap((area) => area.sights)
-      .filter((s) => s.kind === "boss" || s.kind === "rare")
-      .map((s) => portraitSlug(s.name.en))
+      .filter((sight) => sight.kind === "boss" || sight.kind === "rare")
+      .map((sight) => portraitSlug(sight.name.en))
       .filter(
         (slug) => !existsSync(`public/images/ext/sights/heads/${slug}.webp`),
       );

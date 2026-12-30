@@ -242,6 +242,7 @@ export function formatTierTooltipBody(
 
   if (row.rank && row.total) {
     let rankText: string;
+
     if (row.rank === 1) {
       rankText = msg.best.replace("{total}", String(row.total));
     } else if (row.rank >= row.total) {
@@ -259,6 +260,7 @@ export function formatTierTooltipBody(
         .replace("{total}", String(row.total))
         .replace("{above}", above);
     }
+
     paragraphs.push(
       row.gradeText ? `${row.gradeText} · ${rankText}` : rankText,
     );
@@ -325,69 +327,83 @@ export function formatRareEstimateTooltip(
   verdictLabel: string,
 ): { title: string; body: string } {
   const lang = locale === "pt" ? PRICING_MESSAGES.pt : PRICING_MESSAGES.en;
-  const rc = lang.rare_calc;
-  const n = (v: number) => fmtNum(v, locale);
+  const rareCalc = lang.rare_calc;
+  const count = (value: number) => fmtNum(value, locale);
 
   const tiersList = Object.entries(weights.tierPoints)
-    .sort(([a], [b]) => Number(a) - Number(b))
-    .map(([tier, pts]) => `T${tier}=${n(pts)}`)
+    .sort(([left], [right]) => Number(left) - Number(right))
+    .map(([tier, pts]) => `T${tier}=${count(pts)}`)
     .join(", ");
 
-  const paragraphs: string[] = [rc.intro.replace("{tiers}", tiersList)];
+  const paragraphs: string[] = [rareCalc.intro.replace("{tiers}", tiersList)];
 
-  const modLines = estimate.reasons.map((r) => {
-    const tagText = r.tag ? (lang.tag_names[r.tag] ?? r.tag) : rc.default_tag;
-    return rc.mod_line
-      .replace("{label}", r.label)
-      .replace("{tier}", String(r.tier ?? "?"))
-      .replace("{tp}", n(r.tierPoints))
+  const modLines = estimate.reasons.map((reason) => {
+    const tagText = reason.tag
+      ? (lang.tag_names[reason.tag] ?? reason.tag)
+      : rareCalc.default_tag;
+    return rareCalc.mod_line
+      .replace("{label}", reason.label)
+      .replace("{tier}", String(reason.tier ?? "?"))
+      .replace("{tp}", count(reason.tierPoints))
       .replace("{tag}", tagText)
-      .replace("{tw}", n(r.tagWeight))
-      .replace("{pts}", n(r.points));
+      .replace("{tw}", count(reason.tagWeight))
+      .replace("{pts}", count(reason.points));
   });
+
   if (estimate.zeroPointMods === 1) {
-    modLines.push(rc.zero_one);
+    modLines.push(rareCalc.zero_one);
   } else if (estimate.zeroPointMods > 1) {
-    modLines.push(rc.zero_many.replace("{n}", String(estimate.zeroPointMods)));
+    modLines.push(
+      rareCalc.zero_many.replace("{n}", String(estimate.zeroPointMods)),
+    );
   }
-  if (modLines.length) paragraphs.push(modLines.join("\n"));
+
+  if (modLines.length) {
+    paragraphs.push(modLines.join("\n"));
+  }
 
   const bonusLines: string[] = [];
+
   if (estimate.comboDetails.length) {
     const list = estimate.comboDetails
-      .map((c) => `${comboLabel(c.id)} (+${n(c.bonus)})`)
+      .map((detail) => `${comboLabel(detail.id)} (+${count(detail.bonus)})`)
       .join(", ");
     bonusLines.push(
-      rc.combos
+      rareCalc.combos
         .replace("{maxTier}", String(weights.comboMaxTier))
         .replace("{list}", list),
     );
   }
+
   const openCount = estimate.openPrefixes + estimate.openSuffixes;
   const maxTotal = weights.maxAffixesPerType * 2;
+
   if (!input.canCraft) {
-    bonusLines.push(rc.open_locked);
+    bonusLines.push(rareCalc.open_locked);
   } else if (openCount > 0) {
     bonusLines.push(
-      rc.open_affixes
-        .replace("{pts}", n(estimate.craftScore))
+      rareCalc.open_affixes
+        .replace("{pts}", count(estimate.craftScore))
         .replace("{open}", String(openCount)),
     );
   } else {
-    bonusLines.push(rc.open_full.replaceAll("{max}", String(maxTotal)));
+    bonusLines.push(rareCalc.open_full.replaceAll("{max}", String(maxTotal)));
   }
-  if (bonusLines.length) paragraphs.push(bonusLines.join("\n"));
+
+  if (bonusLines.length) {
+    paragraphs.push(bonusLines.join("\n"));
+  }
 
   const promisingMax =
     Math.round((weights.verdict.promisingAt - 0.1) * 10) / 10;
   paragraphs.push(
-    rc.total
-      .replace("{score}", n(estimate.score))
+    rareCalc.total
+      .replace("{score}", count(estimate.score))
       .replace("{verdict}", verdictLabel)
-      .replaceAll("{check}", n(weights.verdict.checkAt))
-      .replace("{promisingMax}", n(promisingMax))
-      .replace("{promising}", n(weights.verdict.promisingAt)),
+      .replaceAll("{check}", count(weights.verdict.checkAt))
+      .replace("{promisingMax}", count(promisingMax))
+      .replace("{promising}", count(weights.verdict.promisingAt)),
   );
 
-  return { title: rc.title, body: paragraphs.join("\n\n") };
+  return { title: rareCalc.title, body: paragraphs.join("\n\n") };
 }

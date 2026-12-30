@@ -75,11 +75,15 @@ const active = ref<(typeof tabs)[number]["id"]>("home");
 const tabItems = computed(() =>
   tabs.map(({ id, label, icon }) => ({ value: id, label: t(label), icon })),
 );
-const current = computed(() => tabs.find((x) => x.id === active.value)?.view);
+const current = computed(
+  () => tabs.find((tab) => tab.id === active.value)?.view,
+);
 
 followMarketPrices();
 onMounted(() => {
-  if (!sourceDoc.value) loadSource().catch(() => {});
+  if (!sourceDoc.value) {
+    loadSource().catch(() => {});
+  }
 });
 </script>
 

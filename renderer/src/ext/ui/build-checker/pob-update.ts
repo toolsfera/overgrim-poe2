@@ -21,8 +21,12 @@ export function usePobUpdate() {
   const { t } = useExtI18n();
 
   async function update(force = false): Promise<PobUpdateOutcome> {
-    if (pobUpdating.value) return "blocked";
+    if (pobUpdating.value) {
+      return "blocked";
+    }
+
     pobUpdating.value = true;
+
     try {
       return await importAndRefresh(force);
     } catch {
@@ -45,17 +49,29 @@ export function usePobUpdate() {
       });
       return "blocked" as const;
     };
-    if (res.isErr()) return fail(res.error.detail);
-    if (!res.value.ok) return fail(res.value.detail ?? res.value.error);
+
+    if (res.isErr()) {
+      return fail(res.error.detail);
+    }
+
+    if (!res.value.ok) {
+      return fail(res.value.detail ?? res.value.error);
+    }
+
     pobStatus.value = { exe: res.value.exe, running: res.value.running };
 
     const { sync } = res.value;
-    if (!sync) return "plain";
+
+    if (!sync) {
+      return "plain";
+    }
+
     if (sync.state === "done") {
       await refreshSelectedBuild();
       showToast({ summary: t("build_checker.pob_app.synced") });
       return "done";
     }
+
     if (sync.state === "rate-limited") {
       showToast({
         severity: "error",
@@ -67,6 +83,7 @@ export function usePobUpdate() {
       pobRateLimit.value = { retryInSec: sync.retryInSec };
       return "blocked";
     }
+
     return fail(sync.detail ?? t("build_checker.pob_app.sync_failed"));
   }
 

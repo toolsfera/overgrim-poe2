@@ -25,7 +25,7 @@ import type { BuildSync } from "./use-item-comparison";
 
 /** O que está no corpo não é o que a build carregada diz: avisa e deixa corrigir. */
 defineProps<{ sync?: BuildSync }>();
-const emit = defineEmits<{ (e: "update"): void }>();
+const emit = defineEmits<{ (event: "update"): void }>();
 const { t } = useExtI18n();
 </script>
 

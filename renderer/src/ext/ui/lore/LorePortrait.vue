@@ -87,13 +87,17 @@ function onImageLoad(event: Event) {
   const { naturalWidth } = event.target as HTMLImageElement;
   setPortraitLoad(shownSrc.value, naturalWidth > 0 ? "ready" : "broken");
 }
+
 const onImageError = () => setPortraitLoad(shownSrc.value, "broken");
 
 /** Espaço reservado para a imagem grande e a legenda; em rem, segue o tamanho da fonte. */
 const ROOM_REM = { width: 24, height: 34 };
 
 function show() {
-  if (!loaded.value || !shownSrc.value || !root.value) return;
+  if (!loaded.value || !shownSrc.value || !root.value) {
+    return;
+  }
+
   const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
   const width = ROOM_REM.width * rem;
   const height = Math.min(ROOM_REM.height * rem, window.innerHeight - 16);

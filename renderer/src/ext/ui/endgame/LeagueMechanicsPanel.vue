@@ -136,7 +136,7 @@ const openWidget = useOpenWidget();
 const { data, error } = useLoaded(loadMechanics);
 const mechanic = computed(
   () =>
-    data.value?.mechanics.find((m) => m.id === state.mechanic) ??
+    data.value?.mechanics.find((mechanic) => mechanic.id === state.mechanic) ??
     data.value?.mechanics[0],
 );
 const hasSide = computed(() => {
@@ -159,10 +159,12 @@ const groups = computed(() =>
 );
 
 const layout = useTemplateRef("layout");
+
 function pick(id: string) {
   state.mechanic = id;
   return layout.value?.reveal();
 }
+
 /** O passo a passo do chefe fica na janela Endgame. */
 function openBoss(id: string) {
   state.boss = id;

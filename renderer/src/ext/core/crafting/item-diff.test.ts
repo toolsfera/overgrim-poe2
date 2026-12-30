@@ -39,7 +39,7 @@ describe("diffItems", () => {
       item(),
       item({ stats: [stat("life", 62), stat("spirit", 10)] }),
     );
-    expect(diff.stats.map((s) => s.kind)).toEqual([
+    expect(diff.stats.map((stat) => stat.kind)).toEqual([
       "added",
       "removed",
       "changed",
@@ -50,7 +50,7 @@ describe("diffItems", () => {
   it("soma dois mods do mesmo stat", () => {
     const advanced = item({ stats: [stat("life", 30), stat("life", 20)] });
     const simple = item({ stats: [stat("life", 50)] });
-    expect(diffItems(advanced, simple).stats.map((s) => s.kind)).toEqual([
+    expect(diffItems(advanced, simple).stats.map((stat) => stat.kind)).toEqual([
       "kept",
     ]);
   });
@@ -124,7 +124,7 @@ describe("recordSnapshot", () => {
     }
 
     expect(list).toHaveLength(MAX_ITEMS);
-    expect(list.some((h) => h.steps.length === 2)).toBe(true);
+    expect(list.some((history) => history.steps.length === 2)).toBe(true);
   });
 
   it("passando do limite de passos, guarda o começo e os mais novos", () => {
@@ -144,9 +144,9 @@ describe("recordSnapshot", () => {
     let list = recordSnapshot([], item({ name: "Olhada" }));
     list = recordSnapshot(list, item({ name: "Craft" }));
     list = recordSnapshot(list, item({ name: "Craft", stats: [] }));
-    const names = (at: number) =>
-      recordSnapshot(list, item({ name: "Nova", at })).map(
-        (h) => h.steps[0].name,
+    const names = (position: number) =>
+      recordSnapshot(list, item({ name: "Nova", at: position })).map(
+        (history) => history.steps[0].name,
       );
     expect(names(SINGLE_MAX_AGE_MS)).toEqual(["Nova", "Craft", "Olhada"]);
     expect(names(SINGLE_MAX_AGE_MS + 1)).toEqual(["Nova", "Craft"]);

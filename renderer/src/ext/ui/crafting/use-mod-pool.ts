@@ -31,35 +31,53 @@ export function useModPool(data: Ref<ModTierData | null>) {
     state.fromItem = false;
     state.highlight = [];
   }
+
   function pickClass(id: string) {
     const pool = data.value && basePools(data.value, id)[0];
-    if (pool) setBase(pool.bases[0]);
+
+    if (pool) {
+      setBase(pool.bases[0]);
+    }
   }
+
   function pickPiece(piece: WornPiece | undefined) {
-    if (piece && data.value?.bases[piece.base]) setBase(piece.base);
+    if (piece && data.value?.bases[piece.base]) {
+      setBase(piece.base);
+    }
   }
 
   const pools = computed(() =>
     data.value ? basePools(data.value, itemClass.value) : [],
   );
   const poolKey = computed(
-    () => pools.value.find((p) => p.bases.includes(state.base))?.key,
+    () => pools.value.find((pool) => pool.bases.includes(state.base))?.key,
   );
+
   /** O nome do grupo: o tipo de defesa, o elemento, ou a própria base quando é especial. */
   function poolLabel(pool: BasePool): string {
     const defences = poolDefences(pool);
+
     if (defences) {
       return defences
         .map((kind) => t(`reference.bases.stat.${kind}`))
         .join(" + ");
     }
+
     const element = poolElement(pool);
-    if (element) return t(`crafting.mods.element.${element}`);
-    if (pool.tags.includes("warstaff")) return t("crafting.mods.warstaff");
+
+    if (element) {
+      return t(`crafting.mods.element.${element}`);
+    }
+
+    if (pool.tags.includes("warstaff")) {
+      return t("crafting.mods.warstaff");
+    }
+
     return pool.bases.length > SPECIAL_POOL
       ? t("crafting.mods.any_base")
       : localItemName(pool.bases[0]);
   }
+
   const poolTabs = computed(() =>
     pools.value.map((pool) => ({
       value: pool.key,
@@ -67,9 +85,13 @@ export function useModPool(data: Ref<ModTierData | null>) {
       hint: t("crafting.mods.pool_hint", { n: pool.bases.length }),
     })),
   );
+
   function pickPool(key: string) {
-    const pool = pools.value.find((p) => p.key === key);
-    if (pool) setBase(pool.bases[0]);
+    const pool = pools.value.find((pool) => pool.key === key);
+
+    if (pool) {
+      setBase(pool.bases[0]);
+    }
   }
 
   return {

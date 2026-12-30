@@ -17,11 +17,11 @@ const raw = [
   read("ext-data/endgame/mechanics.json"),
 ].join("\n");
 
-const names = (ns: string) =>
+const names = (text: string) =>
   new Set(
     read("data/en/items.ndjson")
       .split("\n")
-      .filter((line) => line.includes(`"namespace": "${ns}"`))
+      .filter((line) => line.includes(`"namespace": "${text}"`))
       .map((line) => (JSON.parse(line) as { refName?: string }).refName),
   );
 
@@ -29,27 +29,29 @@ describe("dados do fim de jogo", () => {
   it("todo item citado existe no jogo", () => {
     const items = names("ITEM");
     const cited = [
-      ...endgame.objectives.flatMap((o) => o.items),
-      ...endgame.bosses.flatMap((b) => b.keys.map((k) => k.item)),
-      ...endgame.trials.flatMap((t) => t.ways.map((w) => w.key)),
+      ...endgame.objectives.flatMap((objective) => objective.items),
+      ...endgame.bosses.flatMap((boss) => boss.keys.map((key) => key.item)),
+      ...endgame.trials.flatMap((t) => t.ways.map((way) => way.key)),
       ...endgame.tips.flatMap((t) => t.item ?? []),
-      ...mechanics.flatMap((m) => [
-        ...m.rewards.flatMap((r) => r.items),
-        ...m.more.flatMap((x) => x.item ?? []),
-        ...(m.tablet ? [m.tablet] : []),
+      ...mechanics.flatMap((mechanic) => [
+        ...mechanic.rewards.flatMap((reward) => reward.items),
+        ...mechanic.more.flatMap((entry) => entry.item ?? []),
+        ...(mechanic.tablet ? [mechanic.tablet] : []),
       ]),
       ...[...raw.matchAll(/\[\[([^\]]+)\]\]/g)].map(([, name]) => name),
     ];
     expect(cited.filter((name) => !items.has(name))).toEqual([]);
     const uniques = names("UNIQUE");
     expect(
-      endgame.bosses.flatMap((b) => b.uniques).filter((u) => !uniques.has(u)),
+      endgame.bosses
+        .flatMap((boss) => boss.uniques)
+        .filter((text) => !uniques.has(text)),
     ).toEqual([]);
   });
 
   it("chefe, mecânica e arte apontam para o que existe", () => {
-    const bosses = new Set(endgame.bosses.map((b) => b.id));
-    const kinds = new Set(mechanics.map((m) => m.id));
+    const bosses = new Set(endgame.bosses.map((boss) => boss.id));
+    const kinds = new Set(mechanics.map((mechanic) => mechanic.id));
 
     for (const { boss, mechanic } of endgame.objectives) {
       if (boss) {
@@ -74,23 +76,27 @@ describe("dados do fim de jogo", () => {
     }
 
     const art = [
-      ...endgame.objectives.map((o) => o.art),
+      ...endgame.objectives.map((objective) => objective.art),
       ...bosses,
       ...kinds,
-      ...mechanics.flatMap((m) => m.more.flatMap((x) => x.art ?? [])),
+      ...mechanics.flatMap((mechanic) =>
+        mechanic.more.flatMap((entry) => entry.art ?? []),
+      ),
       ...endgame.tips.flatMap((t) => t.art ?? []),
     ];
     expect(
-      art.filter((a) => !existsSync(`public/images/ext/endgame/${a}.webp`)),
+      art.filter(
+        (text) => !existsSync(`public/images/ext/endgame/${text}.webp`),
+      ),
     ).toEqual([]);
   });
 
   it("toda área acompanhada é uma área de fim de jogo", () => {
     const areas = [
-      ...endgame.objectives.flatMap((o) => o.seen),
-      ...endgame.bosses.flatMap((b) => b.areas),
+      ...endgame.objectives.flatMap((objective) => objective.seen),
+      ...endgame.bosses.flatMap((boss) => boss.areas),
     ];
-    expect(areas.filter((a) => !isEndgameArea(a))).toEqual([]);
+    expect(areas.filter((area) => !isEndgameArea(area))).toEqual([]);
     expect(isEndgameArea("g3_town")).toBe(false);
   });
 
@@ -105,8 +111,12 @@ describe("dados do fim de jogo", () => {
 });
 
 describe("progresso", () => {
-  const tower = endgame.objectives.find((o) => o.id === "tower")!;
-  const monolith = endgame.objectives.find((o) => o.id === "monolith")!;
+  const tower = endgame.objectives.find(
+    (objective) => objective.id === "tower",
+  )!;
+  const monolith = endgame.objectives.find(
+    (objective) => objective.id === "monolith",
+  )!;
   it("visitar não é terminar", () => {
     const marks = { done: [], visited: ["mapprecursortowerdesert"] };
     expect(objectiveState(tower, marks)).toBe("seen");
@@ -136,7 +146,7 @@ describe("ascendência", () => {
     const report = ascendancyReport(tree, [...build, hash("auras33")]);
     expect(report.used).toBe(4);
     expect(report.missing).toBe(4);
-    expect(report.taken.map((n) => n.name).sort()).toEqual([
+    expect(report.taken.map((node) => node.name).sort()).toEqual([
       "Incessant Cacophony",
       "Rupture the Soul",
     ]);
@@ -151,7 +161,7 @@ describe("ascendência", () => {
       ].map((nodeId) => ({ nodeId, levels: { min: 1, max: 100 } })),
     };
     expect(
-      ascendancyReport(tree, build, plan).guideMissing.map((n) => n.name),
+      ascendancyReport(tree, build, plan).guideMissing.map((node) => node.name),
     ).toEqual(["Price of Power"]);
   });
 });

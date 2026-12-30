@@ -38,7 +38,10 @@ export function useQualityGuide(input: {
     () => comparisonRows.value.filter((row) => row.hasCandidate).length,
   );
   const guideCoverage = computed(() => {
-    if (!fromGuide.value || !comparisonRows.value.length) return "";
+    if (!fromGuide.value || !comparisonRows.value.length) {
+      return "";
+    }
+
     return t("quality.answer.guide_coverage", {
       hits: num(guideCoverageHits.value),
       total: num(comparisonRows.value.length),
@@ -47,12 +50,22 @@ export function useQualityGuide(input: {
   const guideCoverageTone = computed(() => {
     const hits = guideCoverageHits.value;
     const total = comparisonRows.value.length;
-    if (!total || hits === 0) return "muted" as const;
-    if (hits >= 3 || hits === total) return "good" as const;
+
+    if (!total || hits === 0) {
+      return "muted" as const;
+    }
+
+    if (hits >= 3 || hits === total) {
+      return "good" as const;
+    }
+
     return "gold" as const;
   });
   const compareHeaderText = computed(() => {
-    if (!worn.value) return equippedText.value;
+    if (!worn.value) {
+      return equippedText.value;
+    }
+
     const slot = replacedSlotLabel.value;
     const name = equippedBaseLabel.value;
     return name
@@ -76,7 +89,11 @@ export function useQualityGuide(input: {
   );
   const uniqueNote = computed(() => {
     const target = guideUnique.value;
-    if (!target) return "";
+
+    if (!target) {
+      return "";
+    }
+
     const name = uniqueForTrade(target).name;
     return t(
       input.valued()
@@ -96,7 +113,10 @@ export function useQualityGuide(input: {
     guideBase.value ? localizedBaseName(guideBase.value) : "",
   );
   const guideBaseText = computed(() => {
-    if (!localizedGuideBase.value || guideUnique.value) return "";
+    if (!localizedGuideBase.value || guideUnique.value) {
+      return "";
+    }
+
     const tpl = isGuideBase.value
       ? msg.value.compare.guide_base_match
       : msg.value.compare.guide_base_other;

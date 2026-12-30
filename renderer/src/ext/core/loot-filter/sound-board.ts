@@ -32,8 +32,8 @@ const ORDER = [
 ].map((name) => `${name}.mp3`);
 
 const rank = (file: string) => {
-  const at = ORDER.indexOf(file);
-  return at < 0 ? ORDER.length : at;
+  const index = ORDER.indexOf(file);
+  return index < 0 ? ORDER.length : index;
 };
 
 /** Só o que o jogo vai tocar de verdade: regra escondida ou comentada não conta. */
@@ -59,6 +59,7 @@ export function soundBoard(doc: FilterDocument): BoardSound[] {
   }
 
   return [...board.values()].sort(
-    (a, b) => rank(a.file) - rank(b.file) || a.file.localeCompare(b.file),
+    (left, right) =>
+      rank(left.file) - rank(right.file) || left.file.localeCompare(right.file),
   );
 }

@@ -53,8 +53,8 @@ defineProps<{
   swaps: readonly DoneSwap[];
 }>();
 const emit = defineEmits<{
-  (e: "undoWorn", slot: EquipmentSlot): void;
-  (e: "undoSwap", at: number): void;
+  (event: "undoWorn", slot: EquipmentSlot): void;
+  (event: "undoSwap", position: number): void;
 }>();
 const { t } = useExtI18n();
 

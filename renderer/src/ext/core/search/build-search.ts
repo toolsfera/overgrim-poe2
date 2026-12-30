@@ -81,10 +81,10 @@ export function buildItemSearch(input: BuildSearchInput): string {
   };
   const fragments = [...best]
     .sort(
-      ([a, x], [b, y]) =>
-        Number(COMMON.has(a)) - Number(COMMON.has(b)) ||
-        x.rank - y.rank ||
-        y.slots - x.slots,
+      ([left, leftScore], [right, rightScore]) =>
+        Number(COMMON.has(left)) - Number(COMMON.has(right)) ||
+        leftScore.rank - rightScore.rank ||
+        rightScore.slots - leftScore.slots,
     )
     .map(([ref]) => {
       const stat = resolve(ref);
@@ -105,7 +105,7 @@ export function buildItemSearch(input: BuildSearchInput): string {
 
   // Um trecho comprido tira o lugar de dois mods: só entra se sobrar espaço.
   const long = (fragment?: string) => (fragment?.length ?? 0) > LONG_FRAGMENT;
-  fragments.sort((a, b) => Number(long(a)) - Number(long(b)));
+  fragments.sort((left, right) => Number(long(left)) - Number(long(right)));
 
   let text = "";
   const include: string[] = [];

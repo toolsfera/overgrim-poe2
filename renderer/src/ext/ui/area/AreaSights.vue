@@ -81,18 +81,27 @@ const act = computed(
     areaSights.value.get(areaId.value ?? "")?.act,
 );
 const openWidget = useOpenWidget();
+
 function openAct() {
-  if (!act.value) return;
+  if (!act.value) {
+    return;
+  }
+
   campaignState.query = "";
   campaignState.focusAct = act.value;
   openWidget?.("ext-campaign");
 }
+
 const deaths = computed(() =>
   areaId.value ? (campaignLive.deaths[campaignLive.zone] ?? 0) : 0,
 );
 const chips = computed(() => {
   const id = areaId.value;
-  if (!id) return [];
+
+  if (!id) {
+    return [];
+  }
+
   return fightsFirst(
     sightRows(
       id,
@@ -112,12 +121,18 @@ const LETTER_REM = 0.47;
 const named = computed(() => {
   let left = props.room - chips.value.length * ICON_REM;
   const keys = new Set<string>();
+
   for (const { key, fight, state, shortName } of chips.value) {
     const width = 0.5 + shortName.length * LETTER_REM;
-    if (!fight || state !== "open" || width > left) continue;
+
+    if (!fight || state !== "open" || width > left) {
+      continue;
+    }
+
     keys.add(key);
     left -= width;
   }
+
   return keys;
 });
 /** O cartão que abre com o mouse durante o jogo lê daqui. */

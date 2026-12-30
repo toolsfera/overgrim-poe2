@@ -69,26 +69,26 @@ const nameOf = useWidgetName();
 const switcherItems = computed(() =>
   wm.widgets.value
     .filter(
-      (w) =>
-        !w.wmFlags.includes("menu::skip") &&
-        w.wmZorder !== "exclusive" &&
-        isSideWidgetType(w.wmType),
+      (widget) =>
+        !widget.wmFlags.includes("menu::skip") &&
+        widget.wmZorder !== "exclusive" &&
+        isSideWidgetType(widget.wmType),
     )
-    .map((w) => {
+    .map((sideWidget) => {
       const spec = registry.widgets.find(
-        ({ widget }) => widget.type === w.wmType,
+        ({ widget }) => widget.type === sideWidget.wmType,
       )?.widget;
-      const shown = w.wmWants === "show";
+      const shown = sideWidget.wmWants === "show";
       const focused =
-        shown && !sideCollapsed.value && activeSideId.value === w.wmId;
-      const name = nameOf(w.wmType, w);
+        shown && !sideCollapsed.value && activeSideId.value === sideWidget.wmId;
+      const name = nameOf(sideWidget.wmType, sideWidget);
       return {
-        wmId: w.wmId,
-        wmType: w.wmType,
+        wmId: sideWidget.wmId,
+        wmType: sideWidget.wmType,
         name,
         label: name,
-        icon: WIDGET_TYPE_ICONS[w.wmType],
-        image: widgetImage(w.wmType),
+        icon: WIDGET_TYPE_ICONS[sideWidget.wmType],
+        image: widgetImage(sideWidget.wmType),
         removable: spec?.instances === "multi",
         shown,
         focused,
@@ -101,16 +101,19 @@ const switcherGroups = computed(() =>
 );
 
 const confirmId = ref<number | null>(null);
+
 function removeLabel(item: { wmId: number; name: string }) {
   return confirmId.value === item.wmId
     ? t("widget_menu.remove_confirm")
     : t("widget_menu.remove", [item.name]);
 }
+
 function removeWidget(wmId: number) {
   if (confirmId.value !== wmId) {
     confirmId.value = wmId;
     return;
   }
+
   confirmId.value = null;
   const before = AppConfig().widgets;
   wm.remove(wmId);

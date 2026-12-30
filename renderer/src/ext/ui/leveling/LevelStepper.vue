@@ -37,12 +37,13 @@ import { useExtI18n } from "../i18n";
 
 /** O nível do personagem, para corrigir quando o log não disse o certo. */
 defineProps<{ level: number; known: boolean }>();
-const emit = defineEmits<{ (e: "level", value: number): void }>();
+const emit = defineEmits<{ (event: "level", value: number): void }>();
 const { t } = useExtI18n();
 
 function set(value: string | number | undefined) {
-  if (typeof value === "number" && value >= 1 && value <= 100)
+  if (typeof value === "number" && value >= 1 && value <= 100) {
     emit("level", Math.round(value));
+  }
 }
 </script>
 

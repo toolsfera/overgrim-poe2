@@ -7,6 +7,7 @@ export function aiErrorMessage(
   t: ReturnType<typeof useExtI18n>["t"],
 ): string {
   const key = `settings.ai.result.${error.kind}`;
+
   switch (error.kind) {
     case "bad-request":
     case "spawn-failed":

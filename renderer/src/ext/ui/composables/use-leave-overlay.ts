@@ -7,8 +7,14 @@ import type { WidgetManager } from "../../adapters/ee2/overlay";
  */
 export function useLeaveOverlay(leave: () => void): void {
   const wm = inject<WidgetManager | null>("wm", null);
-  if (!wm) return;
+
+  if (!wm) {
+    return;
+  }
+
   watch(wm.active, (active) => {
-    if (!active) leave();
+    if (!active) {
+      leave();
+    }
   });
 }

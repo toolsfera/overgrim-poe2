@@ -16,6 +16,7 @@ export interface BuildCheckerWidget extends Widget {
 export function buildLinkUrl(input: string): string | null {
   try {
     const url = new URL(input.trim());
+
     if (
       (url.protocol === "https:" || url.protocol === "http:") &&
       !url.username &&
@@ -26,5 +27,6 @@ export function buildLinkUrl(input: string): string | null {
   } catch {
     // URLs inválidas não são abertas nem salvas.
   }
+
   return null;
 }

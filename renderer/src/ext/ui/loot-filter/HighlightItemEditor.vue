@@ -28,7 +28,7 @@ import VisualEditor from "./VisualEditor.vue";
 
 /** Editor de um item só, na largura toda da grade, logo abaixo dele. */
 defineProps<{ name: string; visuals: FilterVisuals; changed: boolean }>();
-const emit = defineEmits<{ (e: "edit", edit: VisualEdit): void }>();
+const emit = defineEmits<{ (event: "edit", edit: VisualEdit): void }>();
 const { t } = useExtI18n();
 </script>
 

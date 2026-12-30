@@ -42,7 +42,7 @@ export function highlightVariants(
           !excluded.has(base.name) &&
           base.subType === anchor.subType,
       )
-      .sort((a, b) => b.level - a.level)
+      .sort((left, right) => right.level - left.level)
       .slice(0, 3);
   });
 }

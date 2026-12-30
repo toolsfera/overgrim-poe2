@@ -258,12 +258,19 @@ import OrbAdvice from "./OrbAdvice.vue";
 /** `embedded`: ao lado do preço, já no item checado, sem banner nem lista de itens. */
 const wm = inject<WidgetManager | null>("wm", null);
 const hasSettings = computed(() =>
-  Boolean(wm?.widgets.value.some((w) => w.wmType === "settings")),
+  Boolean(wm?.widgets.value.some((widget) => widget.wmType === "settings")),
 );
+
 function openSettings() {
-  const settings = wm?.widgets.value.find((w) => w.wmType === "settings");
-  if (settings && wm) wm.show(settings.wmId);
+  const settings = wm?.widgets.value.find(
+    (widget) => widget.wmType === "settings",
+  );
+
+  if (settings && wm) {
+    wm.show(settings.wmId);
+  }
 }
+
 const props = defineProps<{ embedded?: boolean }>();
 const { t, locale } = useExtI18n();
 const { reasonText } = useWorkshopSteps();
@@ -277,13 +284,15 @@ const hotkey = computed(
 );
 const open = computed(
   () =>
-    craftHistory.value.find((h) => h.id === openCraftId.value) ??
+    craftHistory.value.find((history) => history.id === openCraftId.value) ??
     craftHistory.value[0],
 );
 watch(
   open,
   (value) => {
-    if (value && value.id !== openCraftId.value) openCraftId.value = value.id;
+    if (value && value.id !== openCraftId.value) {
+      openCraftId.value = value.id;
+    }
   },
   { immediate: true },
 );
@@ -307,6 +316,7 @@ watch(
   () => [open.value?.id, open.value?.steps.length],
   () => (pinned.value = null),
 );
+
 function showView(value: "last" | "total") {
   view.value = value;
   pinned.value = null;
@@ -334,6 +344,7 @@ const diff = computed(() =>
 function nameOf(action: CraftAction | undefined): string {
   return action ? localItemName(OPTION_ITEM[action]) : "";
 }
+
 /** Vários passos juntos não têm uma moeda só. */
 const actionName = computed(() =>
   toIndex.value - fromIndex.value === 1 ? nameOf(diff.value.action) : "",
@@ -351,7 +362,10 @@ interface ChangeRow {
 }
 const changes = computed<ChangeRow[]>(() => {
   const mods = diff.value.stats.flatMap((change): ChangeRow[] => {
-    if (change.kind === "kept") return [];
+    if (change.kind === "kept") {
+      return [];
+    }
+
     const stat = change.kind === "removed" ? change.before : change.after;
     const reason = reasonsFor(stat.label, [stat.ref])[0];
     return [
@@ -376,23 +390,40 @@ const changes = computed<ChangeRow[]>(() => {
   return [...mods, ...props];
 });
 const kept = computed(() =>
-  diff.value.stats.flatMap((s) => (s.kind === "kept" ? [s.after.label] : [])),
+  diff.value.stats.flatMap((stat) =>
+    stat.kind === "kept" ? [stat.after.label] : [],
+  ),
 );
 
 /** Compara quanto os mods de cada lado ajudam a build; valor que subiu desempata. */
 const verdict = computed(() => {
-  if (!fitBuild.value) return undefined;
+  if (!fitBuild.value) {
+    return undefined;
+  }
+
   let score = 0;
+
   for (const change of diff.value.stats) {
-    if (change.kind === "kept") continue;
+    if (change.kind === "kept") {
+      continue;
+    }
+
     const stat = change.kind === "removed" ? change.before : change.after;
     const weight = fitWeight(reasonsFor(stat.label, [stat.ref]));
-    if (change.kind === "added") score += weight;
-    else if (change.kind === "removed") score -= weight;
-    else if (change.delta && change.before.value)
+
+    if (change.kind === "added") {
+      score += weight;
+    } else if (change.kind === "removed") {
+      score -= weight;
+    } else if (change.delta && change.before.value) {
       score += (weight * change.delta) / Math.abs(change.before.value);
+    }
   }
-  if (Math.abs(score) < 0.005) return "same";
+
+  if (Math.abs(score) < 0.005) {
+    return "same";
+  }
+
   return score > 0 ? "better" : "worse";
 });
 

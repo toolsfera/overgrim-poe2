@@ -75,7 +75,7 @@ defineProps<{
   fromBuild: LookupRow[];
   guides: LookupGuide[];
 }>();
-const emit = defineEmits<{ (e: "search", query: string): void }>();
+const emit = defineEmits<{ (event: "search", query: string): void }>();
 
 const EXAMPLES = ["mod", "gem", "area", "effect"] as const;
 

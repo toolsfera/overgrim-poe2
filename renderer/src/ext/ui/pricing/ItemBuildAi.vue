@@ -99,7 +99,11 @@ const isCatalyst = computed(
 const canEditSockets = computed(() => {
   const plainNormal =
     props.item.rarity === ItemRarity.Normal && props.item.newMods.length === 0;
-  if (plainNormal) return false;
+
+  if (plainNormal) {
+    return false;
+  }
+
   return (
     (props.item.augmentSockets?.augments.length ?? 0) > 0 || isCatalyst.value
   );
@@ -117,12 +121,18 @@ watch(
 
 function toggleUpgrade() {
   showUpgrade.value = !showUpgrade.value;
-  if (showUpgrade.value) showSockets.value = false;
+
+  if (showUpgrade.value) {
+    showSockets.value = false;
+  }
 }
 
 function toggleSockets() {
   showSockets.value = !showSockets.value;
-  if (showSockets.value) showUpgrade.value = false;
+
+  if (showSockets.value) {
+    showUpgrade.value = false;
+  }
 }
 
 /** Com os dados de tier, a Oficina sabe o lado e o tier de cada mod. */
@@ -135,21 +145,34 @@ async function fullCandidate() {
 watch(
   () => (pinned.value ? candidate.value?.id : undefined),
   async (id) => {
-    if (!id) return;
+    if (!id) {
+      return;
+    }
+
     const full = await fullCandidate();
-    if (full?.id === id) refreshUpgradeCandidate(full);
+
+    if (full?.id === id) {
+      refreshUpgradeCandidate(full);
+    }
   },
   { immediate: true },
 );
 
 async function pinAndOpen() {
-  if (!candidate.value) return;
+  if (!candidate.value) {
+    return;
+  }
+
   if (pinned.value) {
     selectedCandidateId.value = candidate.value.id;
   } else {
     const full = await fullCandidate();
-    if (full) pinUpgradeCandidate(full);
+
+    if (full) {
+      pinUpgradeCandidate(full);
+    }
   }
+
   openWidget?.("ext-upgrade");
 }
 </script>

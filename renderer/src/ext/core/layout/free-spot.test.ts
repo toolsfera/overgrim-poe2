@@ -2,11 +2,16 @@ import { expect, it } from "vitest";
 import { freeSpot, GAP_PX, overlaps, type Box } from "./free-spot";
 
 const screen = { width: 2560, height: 1440 };
-const box = (left: number, top: number, w: number, h: number): Box => ({
+const box = (
+  left: number,
+  top: number,
+  width: number,
+  height: number,
+): Box => ({
   left,
   top,
-  right: left + w,
-  bottom: top + h,
+  right: left + width,
+  bottom: top + height,
 });
 const menu = box(0, 0, 1100, 282);
 const strip = box(1104, 0, 1452, 282);
@@ -54,5 +59,5 @@ it("o lugar escolhido nunca cobre outra janela", () => {
     Math.min(700, spot.maxWidth),
     Math.min(500, spot.maxHeight),
   );
-  expect(others.some((o) => overlaps(placed, o))).toBe(false);
+  expect(others.some((other) => overlaps(placed, other))).toBe(false);
 });

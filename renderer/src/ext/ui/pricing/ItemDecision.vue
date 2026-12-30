@@ -66,7 +66,7 @@ const props = defineProps<{
   /** Janela estreita: o nome em cima, a resposta embaixo. */
   compact?: boolean;
 }>();
-const emit = defineEmits<{ (e: "close"): void }>();
+const emit = defineEmits<{ (event: "close"): void }>();
 const { t } = useExtI18n();
 const joint = useJointView();
 const image = computed(() => {
@@ -97,7 +97,10 @@ const action = computed(() =>
   decision.value ? t(`item_decision.action.${decision.value.action}`) : "",
 );
 const why = computed(() => {
-  if (!decision.value) return "";
+  if (!decision.value) {
+    return "";
+  }
+
   const { reason, cheap } = decision.value;
   const parts = [
     reason !== "none" && t(`item_decision.reason.${reason}`),

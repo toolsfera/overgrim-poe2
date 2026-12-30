@@ -69,19 +69,19 @@ const { t, locale } = useExtI18n();
 const data = ref<Poe1Lore | null>(null);
 const error = ref("");
 loadPoe1Lore()
-  .then((r) =>
-    r.match(
+  .then((result) =>
+    result.match(
       (value) => {
         data.value = value;
       },
-      (e) => {
-        error.value = e;
+      (reason) => {
+        error.value = reason;
       },
     ),
   )
-  .catch((e: unknown) => (error.value = String(e)));
+  .catch((failure: unknown) => (error.value = String(failure)));
 
-const text = (v: LocalizedText) => localize(v, locale.value);
+const text = (text: LocalizedText) => localize(text, locale.value);
 </script>
 
 <style scoped>

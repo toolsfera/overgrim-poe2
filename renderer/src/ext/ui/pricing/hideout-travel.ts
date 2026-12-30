@@ -26,29 +26,39 @@ export const tradeSignedIn = ref<boolean>();
 export const loginRevision = ref(0);
 
 export async function travel(id: string, token: string) {
-  if (traveling.value) return;
+  if (traveling.value) {
+    return;
+  }
+
   traveling.value = id;
   travelError.value = undefined;
   const result = await travelToHideout(token);
   traveling.value = undefined;
+
   if (result.isErr()) {
     travelError.value = result.error;
     return;
   }
+
   // Devolve o foco ao jogo, que começa a viagem.
   Host.sendEvent({ name: "OVERLAY->MAIN::focus-game", payload: undefined });
 }
 
 export async function login() {
-  if (loginOpen.value) return;
+  if (loginOpen.value) {
+    return;
+  }
+
   loginOpen.value = true;
   travelError.value = undefined;
   const result = await openTradeLogin();
   loginOpen.value = false;
+
   if (result.isErr()) {
     travelError.value = result.error;
     return;
   }
+
   // Os anúncios guardados vieram sem o código da viagem, que só vem para quem entrou.
   forgetTradeResults();
   loginRevision.value++;

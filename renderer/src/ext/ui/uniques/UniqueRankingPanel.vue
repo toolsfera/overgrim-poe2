@@ -157,10 +157,13 @@ export default defineComponent({
     watch(
       () => props.active,
       (active) => {
-        if (!active) return;
+        if (!active) {
+          return;
+        }
+
         busy.value = true;
         refresh()
-          .catch((e: unknown) => (error.value = String(e)))
+          .catch((failure: unknown) => (error.value = String(failure)))
           .finally(() => (busy.value = false));
       },
       { immediate: true },
@@ -187,7 +190,10 @@ export default defineComponent({
     });
 
     const sourceText = computed(() => {
-      if (!snapshot.value) return "";
+      if (!snapshot.value) {
+        return "";
+      }
+
       const when =
         DateTime.fromISO(snapshot.value.fetchedAt).toRelative() ??
         snapshot.value.fetchedAt;

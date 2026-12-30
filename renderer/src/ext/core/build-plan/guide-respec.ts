@@ -21,7 +21,9 @@ export interface GuideRespec {
 }
 
 const plannedAt = (plan: BuildPlan, level: number) =>
-  new Set(planStageForLevel(plan, level).passives.map((p) => p.nodeId));
+  new Set(
+    planStageForLevel(plan, level).passives.map((passive) => passive.nodeId),
+  );
 
 /** Os níveis em que algum nó sai do guia e não volta logo em seguida. */
 export function respecLevels(plan: BuildPlan): number[] {
@@ -35,7 +37,7 @@ export function respecLevels(plan: BuildPlan): number[] {
     }
   }
 
-  return [...levels].sort((a, b) => a - b);
+  return [...levels].sort((left, right) => left - right);
 }
 
 /**
@@ -48,7 +50,9 @@ export function guideRespec(
   level: number,
   owned?: OwnedPassives,
 ): GuideRespec | null {
-  const reached = respecLevels(plan).filter((at) => at <= level);
+  const reached = respecLevels(plan).filter(
+    (respecLevel) => respecLevel <= level,
+  );
   const atLevel = reached[reached.length - 1];
 
   if (atLevel === undefined) {
@@ -75,8 +79,11 @@ export function guideRespec(
 
   const leave = nodesOf(
     plan.passives
-      .filter((p) => swaps.includes(p.levels.max + 1) && !now.has(p.nodeId))
-      .map((p) => p.nodeId),
+      .filter(
+        (passive) =>
+          swaps.includes(passive.levels.max + 1) && !now.has(passive.nodeId),
+      )
+      .map((passive) => passive.nodeId),
   ).filter((node) => !upToDate || have.has(node.hash));
 
   if (!leave.length) {
@@ -86,12 +93,12 @@ export function guideRespec(
   const take = nodesOf(
     plan.passives
       .filter(
-        (p) =>
-          swaps.includes(p.levels.min) &&
-          now.has(p.nodeId) &&
-          !plannedAt(plan, p.levels.min - 1).has(p.nodeId),
+        (passive) =>
+          swaps.includes(passive.levels.min) &&
+          now.has(passive.nodeId) &&
+          !plannedAt(plan, passive.levels.min - 1).has(passive.nodeId),
       )
-      .map((p) => p.nodeId),
+      .map((passive) => passive.nodeId),
   )
     .filter((node) => !have.has(node.hash))
     // O guia também começa aqui o resto da árvore: isso é o caminho normal, não a troca.
@@ -106,7 +113,12 @@ export function guideRespec(
     atLevel,
     leave,
     take,
-    first: missingPath(tree, have, planned, new Set(take.map((n) => n.hash))),
+    first: missingPath(
+      tree,
+      have,
+      planned,
+      new Set(take.map((node) => node.hash)),
+    ),
   };
 }
 
@@ -125,18 +137,18 @@ function missingPath(
 
   const queue = [...have];
 
-  for (const at of queue) {
-    for (const next of tree.links.get(at) ?? []) {
+  for (const current of queue) {
+    for (const next of tree.links.get(current) ?? []) {
       if (cameFrom.has(next) || !planned.has(next)) {
         continue;
       }
 
-      cameFrom.set(next, at);
+      cameFrom.set(next, current);
 
       if (targets.has(next)) {
         const path: PassiveNode[] = [];
 
-        for (let step = at; !have.has(step); step = cameFrom.get(step)!) {
+        for (let step = current; !have.has(step); step = cameFrom.get(step)!) {
           path.unshift(planned.get(step)!);
         }
 
@@ -167,6 +179,6 @@ export function groupNodes(
   }
 
   return [...groups.values()].sort(
-    (a, b) => Number(b.node.notable) - Number(a.node.notable),
+    (left, right) => Number(right.node.notable) - Number(left.node.notable),
   );
 }

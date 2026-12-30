@@ -48,65 +48,71 @@ interface Condition {
 
 function parseCondition(text: string): Condition {
   const rest = text.trim().replace(/^\S+\s*/, "");
-  const op = rest.match(OPERATOR)?.[1] ?? "";
+  const operation = rest.match(OPERATOR)?.[1] ?? "";
   const body = rest.replace(OPERATOR, "");
   const values = [...body.matchAll(/"([^"]*)"|(\S+)/g)].map(
-    (m) => m[1] ?? m[2],
+    (match) => match[1] ?? match[2],
   );
-  return { op, values };
+  return { op: operation, values };
 }
 
-function compare(op: string, a: number, b: number): boolean {
-  switch (op) {
+function compare(text: string, value: number, amount: number): boolean {
+  switch (text) {
     case "<":
-      return a < b;
+      return value < amount;
     case "<=":
-      return a <= b;
+      return value <= amount;
     case ">":
-      return a > b;
+      return value > amount;
     case ">=":
-      return a >= b;
+      return value >= amount;
     case "!":
     case "!=":
-      return a !== b;
+      return value !== amount;
     default:
-      return a === b;
+      return value === amount;
   }
 }
 
-function matchText(value: string, { op, values }: Condition): boolean {
-  const v = value.toLowerCase();
-  const exact = op === "==" || op === "!=";
-  const hit = values.some((x) => {
-    const w = x.toLowerCase();
-    return exact ? v === w : v.includes(w);
+function matchText(
+  value: string,
+  { op: operation, values }: Condition,
+): boolean {
+  const lowered = value.toLowerCase();
+  const exact = operation === "==" || operation === "!=";
+  const hit = values.some((value) => {
+    const text = value.toLowerCase();
+    return exact ? lowered === text : lowered.includes(text);
   });
-  return op === "!" || op === "!=" ? !hit : hit;
+  return operation === "!" || operation === "!=" ? !hit : hit;
 }
 
-function matchNumber(value: number, { op, values }: Condition): boolean {
+function matchNumber(
+  value: number,
+  { op: operation, values }: Condition,
+): boolean {
   const nums = values.map(Number).filter(Number.isFinite);
 
   if (nums.length === 0) {
     return true;
   }
 
-  if (op === "!" || op === "!=") {
-    return nums.every((n) => value !== n);
+  if (operation === "!" || operation === "!=") {
+    return nums.every((num) => value !== num);
   }
 
-  if (op === "" || op === "=" || op === "==") {
-    return nums.some((n) => value === n);
+  if (operation === "" || operation === "=" || operation === "==") {
+    return nums.some((num) => value === num);
   }
 
-  return compare(op, value, nums[0]);
+  return compare(operation, value, nums[0]);
 }
 
 function matchRarity(value: string, cond: Condition): boolean {
   const idx = RARITIES.indexOf(value);
-  const nums = cond.values.map((v) => RARITIES.indexOf(v));
+  const nums = cond.values.map((value) => RARITIES.indexOf(value));
 
-  if (nums.some((n) => n < 0)) {
+  if (nums.some((num) => num < 0)) {
     return true;
   }
 
@@ -114,7 +120,7 @@ function matchRarity(value: string, cond: Condition): boolean {
 }
 
 function matchBool(value: boolean, { values }: Condition): boolean {
-  return values.some((v) => v.toLowerCase() === String(value));
+  return values.some((text) => text.toLowerCase() === String(value));
 }
 
 const NUMERIC: Record<string, keyof FilterItem> = {
@@ -157,42 +163,42 @@ const ABSENT_FLAGS = new Set([
 /** `true`/`false` se a palavra é avaliável; `null` se o simulador não a conhece. */
 function evalLine(line: BodyLine, item: FilterItem): boolean | null {
   const cond = parseCondition(line.text);
-  const kw = line.keyword;
+  const keyword = line.keyword;
 
-  if (kw === "Class") {
+  if (keyword === "Class") {
     return matchText(item.itemClass, cond);
   }
 
-  if (kw === "BaseType") {
+  if (keyword === "BaseType") {
     return matchText(item.baseType, cond);
   }
 
-  if (kw === "Rarity") {
+  if (keyword === "Rarity") {
     return matchRarity(item.rarity, cond);
   }
 
-  if (kw in NUMERIC) {
-    const v =
-      (item[NUMERIC[kw]] as number | undefined) ??
-      (ZERO_WHEN_ABSENT.has(kw) ? 0 : undefined);
-    return v === undefined ? false : matchNumber(v, cond);
+  if (keyword in NUMERIC) {
+    const value =
+      (item[NUMERIC[keyword]] as number | undefined) ??
+      (ZERO_WHEN_ABSENT.has(keyword) ? 0 : undefined);
+    return value === undefined ? false : matchNumber(value, cond);
   }
 
-  if (kw in DEFENCE && item.baseDefences) {
-    return matchNumber(item.baseDefences[DEFENCE[kw]] ?? 0, cond);
+  if (keyword in DEFENCE && item.baseDefences) {
+    return matchNumber(item.baseDefences[DEFENCE[keyword]] ?? 0, cond);
   }
 
-  if (kw in BOOLEAN) {
-    const v = item[BOOLEAN[kw]] as boolean | undefined;
-    return v === undefined ? false : matchBool(v, cond);
+  if (keyword in BOOLEAN) {
+    const flag = item[BOOLEAN[keyword]] as boolean | undefined;
+    return flag === undefined ? false : matchBool(flag, cond);
   }
 
-  if (ABSENT_FLAGS.has(kw)) {
+  if (ABSENT_FLAGS.has(keyword)) {
     return !matchBool(true, cond);
   }
 
   // Só item não identificado tem tier; num identificado a condição nunca vale.
-  if (kw === "UnidentifiedItemTier" && item.identified === true) {
+  if (keyword === "UnidentifiedItemTier" && item.identified === true) {
     return false;
   }
 
@@ -210,11 +216,11 @@ function blockMatches(
       continue;
     }
 
-    const r = evalLine(line, item);
+    const flag = evalLine(line, item);
 
-    if (r === null) {
+    if (flag === null) {
       unknown.push(line.keyword);
-    } else if (!r) {
+    } else if (!flag) {
       return false;
     }
   }
@@ -223,13 +229,15 @@ function blockMatches(
 }
 
 function hasContinue(block: FilterBlock): boolean {
-  return block.lines.some((l) => !l.commented && l.keyword === "Continue");
+  return block.lines.some(
+    (line) => !line.commented && line.keyword === "Continue",
+  );
 }
 
 function mergeVisuals(into: FilterVisuals, from: FilterVisuals): void {
-  for (const [k, v] of Object.entries(from)) {
-    if (v !== undefined) {
-      (into as Record<string, unknown>)[k] = v;
+  for (const [key, value] of Object.entries(from)) {
+    if (value !== undefined) {
+      (into as Record<string, unknown>)[key] = value;
     }
   }
 }
@@ -255,7 +263,7 @@ export function simulateItem(
       continue;
     }
 
-    unknown.forEach((k) => unevaluated.add(k));
+    unknown.forEach((key) => unevaluated.add(key));
     mergeVisuals(visuals, readVisuals(entry.lines));
 
     if (hasContinue(entry)) {

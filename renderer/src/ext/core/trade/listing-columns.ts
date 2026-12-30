@@ -49,12 +49,12 @@ function cellOf(text: string): ModCell | undefined {
     return undefined;
   }
 
-  const values = found.map((m) => Number(m[0].replace(",", ".")));
+  const values = found.map((match) => Number(match[0].replace(",", ".")));
   const last = found[found.length - 1];
   const percent = text[last.index + last[0].length] === "%" ? "%" : "";
   return {
-    text: found.map((m) => m[0]).join("–") + percent,
-    value: values.reduce((sum, n) => sum + n, 0) / values.length,
+    text: found.map((match) => match[0]).join("–") + percent,
+    value: values.reduce((sum, value) => sum + value, 0) / values.length,
   };
 }
 

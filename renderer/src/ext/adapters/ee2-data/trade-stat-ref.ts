@@ -64,7 +64,9 @@ function statByText(text: string): Stat | undefined {
   }
 
   const exact = found.stats.find((stat) =>
-    stat.matchers.some((m) => m.string === matchStr || m.advanced === matchStr),
+    stat.matchers.some(
+      (matcher) => matcher.string === matchStr || matcher.advanced === matchStr,
+    ),
   );
   return exact ?? found.stats[0];
 }
@@ -95,7 +97,8 @@ export function tradeLineBetter(
 
   const line = text.replace(/[+-]?\d+(?:[.,]\d+)?/g, "#").trim();
   const negated = stat.matchers.some(
-    (m) => m.negate && (m.string === line || m.advanced === line),
+    (matcher) =>
+      matcher.negate && (matcher.string === line || matcher.advanced === line),
   );
   return stat.better > 0 === !negated ? 1 : -1;
 }

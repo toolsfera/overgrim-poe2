@@ -38,7 +38,7 @@ import { showToast } from "../toast/toast-store";
 import { COFFEE_URL, PIX_CODE } from "./support-link";
 
 /** Os jeitos de apoiar o projeto: Pix, por QR ou código, e Buy Me a Coffee. */
-const emit = defineEmits<{ (e: "close"): void }>();
+const emit = defineEmits<{ (event: "close"): void }>();
 const { t } = useExtI18n();
 
 /** O QR que o próprio site gera para a página, com a margem branca que a câmera precisa. */
@@ -48,6 +48,7 @@ const COPIED_MS = 2500;
 
 const copied = ref(false);
 let timer: ReturnType<typeof setTimeout> | undefined;
+
 async function copy() {
   try {
     await navigator.clipboard.writeText(PIX_CODE);
@@ -55,6 +56,7 @@ async function copy() {
     showToast({ severity: "error", summary: t("support.copy_failed") });
     return;
   }
+
   copied.value = true;
   clearTimeout(timer);
   timer = setTimeout(() => (copied.value = false), COPIED_MS);

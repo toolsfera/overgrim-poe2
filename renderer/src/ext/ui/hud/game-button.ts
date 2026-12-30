@@ -91,21 +91,27 @@ export function useGameButtons(
   function showTip(button: HTMLElement | null) {
     const text = button?.dataset.tip?.trim();
     const box = widget.value?.getBoundingClientRect();
-    if (!button || !text || !box) return tooltip.hide();
-    const at = button.getBoundingClientRect();
-    const top = at.top + origin.y;
+
+    if (!button || !text || !box) {
+      return tooltip.hide();
+    }
+
+    const place = button.getBoundingClientRect();
+    const top = place.top + origin.y;
+
     if (box.height <= box.width / 2) {
       tooltip.show(
         text,
-        new DOMRect(at.left + origin.x, top, at.width, at.height),
+        new DOMRect(place.left + origin.x, top, place.width, place.height),
         "top",
       );
       return;
     }
+
     const roomLeft = box.left > window.innerWidth - box.right;
     tooltip.show(
       text,
-      new DOMRect(box.left, top, box.width, at.height),
+      new DOMRect(box.left, top, box.width, place.height),
       roomLeft ? "left" : "right",
     );
   }
@@ -113,7 +119,11 @@ export function useGameButtons(
   /** A faixa da direita do widget, do botão mais à esquerda até a borda. */
   function layout() {
     const box = widget.value?.getBoundingClientRect();
-    if (!box?.width) return null;
+
+    if (!box?.width) {
+      return null;
+    }
+
     const cWidth = options.cornerWidth?.() ?? CORNER_PX;
     /** O widget pode dizer onde o olho fica; senão, é no canto de cima, à direita. */
     const slotEl = widget.value!.querySelector("[data-hud-corner]");
@@ -173,7 +183,7 @@ export function useGameButtons(
                 height,
               };
             })
-            .filter((b) => b.width > 0 && b.height > 0)
+            .filter((right) => right.width > 0 && right.height > 0)
         : [];
     const walletTabs =
       options.includeWalletTabs && !onlyCorner()
@@ -196,28 +206,37 @@ export function useGameButtons(
     const all = includeCorner
       ? [corner, ...ticks, ...hudActions, ...walletTabs]
       : [...ticks, ...hudActions, ...walletTabs];
-    if (!all.length) return null;
-    const left = Math.floor(Math.min(...all.map((b) => b.left)));
-    const top = Math.floor(Math.min(...all.map((b) => b.top)));
+
+    if (!all.length) {
+      return null;
+    }
+
+    const left = Math.floor(Math.min(...all.map((right) => right.left)));
+    const top = Math.floor(Math.min(...all.map((right) => right.top)));
     return {
       window: {
         x: window.screenX + left,
         y: window.screenY + top,
-        width: Math.ceil(Math.max(...all.map((b) => b.left + b.width)) - left),
-        height: Math.ceil(Math.max(...all.map((b) => b.top + b.height)) - top),
+        width: Math.ceil(
+          Math.max(...all.map((right) => right.left + right.width)) - left,
+        ),
+        height: Math.ceil(
+          Math.max(...all.map((right) => right.top + right.height)) - top,
+        ),
       },
-      buttons: all.map((b): GameButton => ({
-        act: b.act,
-        ...(b.over ? { over: true } : {}),
+      buttons: all.map((right): GameButton => ({
+        act: right.act,
+        ...(right.over ? { over: true } : {}),
         style: {
-          left: `${b.left - left}px`,
-          top: `${b.top - top}px`,
-          width: `${b.width}px`,
-          height: `${b.height}px`,
+          left: `${right.left - left}px`,
+          top: `${right.top - top}px`,
+          width: `${right.width}px`,
+          height: `${right.height}px`,
         },
       })),
     };
   }
+
   function close() {
     tooltip.hide();
     options.onHover?.(undefined);
@@ -225,35 +244,53 @@ export function useGameButtons(
     child?.close();
     child = null;
   }
+
   function place() {
-    const at = live() ? layout() : null;
-    if (!at) return close();
-    buttons.value = at.buttons;
+    const place = live() ? layout() : null;
+
+    if (!place) {
+      return close();
+    }
+
+    buttons.value = place.buttons;
     origin = {
-      x: at.window.x - window.screenX,
-      y: at.window.y - window.screenY,
+      x: place.window.x - window.screenX,
+      y: place.window.y - window.screenY,
     };
     Host.sendEvent({
       name: "OVERLAY->MAIN::hud-button",
-      payload: { window: hudButtonWindow(name), ...at.window },
+      payload: { window: hudButtonWindow(name), ...place.window },
     });
-    if (child && !child.closed) return;
+
+    if (child && !child.closed) {
+      return;
+    }
+
     child = window.open("about:blank", hudButtonWindow(name), "popup");
-    if (!child) return;
+
+    if (!child) {
+      return;
+    }
+
     const style = child.document.createElement("style");
     style.textContent = STYLE;
     child.document.head.append(style);
     // Direto no documento: o Vue descarta o clique, porque o relógio dos eventos é o de outra janela.
-    child.document.addEventListener("click", (e) => {
-      const button = (e.target as Element | null)?.closest("button");
+    child.document.addEventListener("click", (event) => {
+      const button = (event.target as Element | null)?.closest("button");
       const act = button?.getAttribute("data-act");
-      if (!act) return;
+
+      if (!act) {
+        return;
+      }
+
       onClick(act);
       // O clique costuma mudar o que o botão faz: "marcar" vira "desfazer".
       nextTick(() => showTip(button ?? null)).catch(() => undefined);
     });
-    child.document.addEventListener("mouseover", (e) => {
-      const button = (e.target as Element | null)?.closest("button") ?? null;
+    child.document.addEventListener("mouseover", (event) => {
+      const button =
+        (event.target as Element | null)?.closest("button") ?? null;
       options.onHover?.(button?.getAttribute("data-act") ?? undefined);
       showTip(button);
     });
@@ -265,9 +302,14 @@ export function useGameButtons(
   }
 
   let rafId = 0;
+
   function schedulePlace() {
     place();
-    if (rafId) cancelAnimationFrame(rafId);
+
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+    }
+
     rafId = requestAnimationFrame(() => {
       rafId = 0;
       place();
@@ -277,17 +319,29 @@ export function useGameButtons(
   const observer = new ResizeObserver(schedulePlace);
   /** A linha que leva o olho cresce por dentro, sem mudar o tamanho do widget: também conta. */
   let cornerLine: Element | null = null;
+
   function watchCornerLine(line: Element | null) {
-    if (line === cornerLine) return;
-    if (cornerLine) observer.unobserve(cornerLine);
-    if (line) observer.observe(line);
+    if (line === cornerLine) {
+      return;
+    }
+
+    if (cornerLine) {
+      observer.unobserve(cornerLine);
+    }
+
+    if (line) {
+      observer.observe(line);
+    }
+
     cornerLine = line;
   }
+
   const styleObserver = new MutationObserver(schedulePlace);
   onMounted(() => {
     if (widget.value) {
       observer.observe(widget.value);
       const hostWidget = widget.value.closest("[data-wm-widget]");
+
       if (hostWidget) {
         styleObserver.observe(hostWidget, {
           attributes: true,
@@ -295,6 +349,7 @@ export function useGameButtons(
         });
       }
     }
+
     // Recarregar a página do overlay deixaria a janelinha órfã na tela.
     window.addEventListener("pagehide", close);
   });
@@ -304,7 +359,10 @@ export function useGameButtons(
     { deep: true, immediate: true },
   );
   onBeforeUnmount(() => {
-    if (rafId) cancelAnimationFrame(rafId);
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+    }
+
     observer.disconnect();
     styleObserver.disconnect();
     window.removeEventListener("pagehide", close);
@@ -312,17 +370,20 @@ export function useGameButtons(
   });
   /** A janelinha não tem as folhas de estilo daqui: as cores da skin vão no próprio botão. */
   const colors = computed(() => {
-    if (!body.value || !widget.value) return undefined;
+    if (!body.value || !widget.value) {
+      return undefined;
+    }
+
     const skin = getComputedStyle(widget.value);
-    const of = (name: string) => skin.getPropertyValue(`--ext-${name}`);
+    const termsOf = (name: string) => skin.getPropertyValue(`--ext-${name}`);
     return {
-      gold: of("gold"),
-      bronze: of("bronze"),
-      glow: of("glow"),
-      done: of("verdict-run"),
-      line: of("field-line"),
-      background: of("panel"),
-      raised: of("panel-raised"),
+      gold: termsOf("gold"),
+      bronze: termsOf("bronze"),
+      glow: termsOf("glow"),
+      done: termsOf("verdict-run"),
+      line: termsOf("field-line"),
+      background: termsOf("panel"),
+      raised: termsOf("panel-raised"),
     };
   });
   return { body, buttons, colors, place };

@@ -91,7 +91,7 @@ function commentBlock(block: FilterBlock): FilterBlock {
   return {
     ...block,
     commented: true,
-    lines: block.lines.map((l) => ({ ...l, commented: true })),
+    lines: block.lines.map((line) => ({ ...line, commented: true })),
   };
 }
 
@@ -99,7 +99,7 @@ function commentBlock(block: FilterBlock): FilterBlock {
 export function muteBlock(block: FilterBlock): FilterBlock {
   return {
     ...block,
-    lines: block.lines.filter((l) => !DROPPED_WHEN_HIDDEN.has(l.keyword)),
+    lines: block.lines.filter((line) => !DROPPED_WHEN_HIDDEN.has(line.keyword)),
   };
 }
 
@@ -116,16 +116,16 @@ function withTypeLine<T extends { lines: string[] }>(
   chunk: T,
   level: StrictnessLevel,
 ): T {
-  if (!chunk.lines.some((l) => l.startsWith("# TYPE:"))) {
+  if (!chunk.lines.some((line) => line.startsWith("# TYPE:"))) {
     return chunk;
   }
 
   return {
     ...chunk,
-    lines: chunk.lines.map((l) =>
-      l.startsWith("# TYPE:")
-        ? l.replace(/^(# TYPE:\s+)\S+/, `$1${STRICTNESS_NAMES[level]}`)
-        : l,
+    lines: chunk.lines.map((line) =>
+      line.startsWith("# TYPE:")
+        ? line.replace(/^(# TYPE:\s+)\S+/, `$1${STRICTNESS_NAMES[level]}`)
+        : line,
     ),
   };
 }

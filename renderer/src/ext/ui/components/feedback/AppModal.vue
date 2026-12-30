@@ -48,7 +48,7 @@ withDefaults(
   }>(),
   { intro: undefined, width: "40rem" },
 );
-const emit = defineEmits<{ (e: "close"): void }>();
+const emit = defineEmits<{ (event: "close"): void }>();
 const { t } = useExtI18n();
 useDialog(
   () => true,
@@ -56,8 +56,11 @@ useDialog(
 );
 
 function onKey(event: KeyboardEvent) {
-  if (event.key === "Escape") emit("close");
+  if (event.key === "Escape") {
+    emit("close");
+  }
 }
+
 onMounted(() => window.addEventListener("keydown", onKey));
 onBeforeUnmount(() => window.removeEventListener("keydown", onKey));
 </script>

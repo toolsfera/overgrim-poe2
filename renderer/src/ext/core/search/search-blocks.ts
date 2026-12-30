@@ -52,33 +52,33 @@ export function parseSearchBlocks(
       waystone: {
         baseName: requiredString(way, "baseName", "$.waystone"),
         properties: list(way.properties, "$.waystone.properties").map(
-          (p, i) => {
+          (part, i) => {
             const path = `$.waystone.properties[${i}]`;
-            const o = asObject(p, path);
+            const object = asObject(part, path);
             return {
-              id: requiredString(o, "id", path),
-              label: requiredString(o, "label", path),
-              min: requiredNumber(o, "min", path),
+              id: requiredString(object, "id", path),
+              label: requiredString(object, "label", path),
+              min: requiredNumber(object, "min", path),
             };
           },
         ),
         otherLabels: list(way.otherLabels, "$.waystone.otherLabels").map(
-          (l, i) => {
-            if (typeof l !== "string") {
+          (line, i) => {
+            if (typeof line !== "string") {
               throw new FieldError(`$.waystone.otherLabels[${i}]`, "string");
             }
 
-            return l;
+            return line;
           },
         ),
       },
-      vendor: list(root.vendor, "$.vendor").map((v, i) => {
+      vendor: list(root.vendor, "$.vendor").map((value, i) => {
         const path = `$.vendor[${i}]`;
-        const o = asObject(v, path);
+        const object = asObject(value, path);
         return {
-          id: requiredString(o, "id", path),
-          ref: requiredString(o, "ref", path),
-          min: requiredNumber(o, "min", path),
+          id: requiredString(object, "id", path),
+          ref: requiredString(object, "ref", path),
+          min: requiredNumber(object, "min", path),
         };
       }),
     };

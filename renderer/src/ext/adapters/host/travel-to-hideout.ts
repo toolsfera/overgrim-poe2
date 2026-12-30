@@ -29,8 +29,8 @@ export async function travelToHideout(
       },
       body: JSON.stringify({ token }),
     });
-  } catch (e) {
-    return err({ kind: "failed", detail: String(e) });
+  } catch (error) {
+    return err({ kind: "failed", detail: String(error) });
   }
 
   const body = (await response.json().catch(() => null)) as {
@@ -73,7 +73,7 @@ export async function openTradeLogin(): Promise<Result<null, TravelError>> {
     }
 
     return err({ kind: "failed", detail: `HTTP ${response.status}` });
-  } catch (e) {
-    return err({ kind: "failed", detail: String(e) });
+  } catch (error) {
+    return err({ kind: "failed", detail: String(error) });
   }
 }

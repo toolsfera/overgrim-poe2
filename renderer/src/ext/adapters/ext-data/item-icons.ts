@@ -23,8 +23,8 @@ export async function loadItemIcons(baseUrl: string): Promise<void> {
     if (res.ok) {
       file = (await res.json()) as IconFile;
     }
-  } catch (e) {
-    console.warn("item icons", e);
+  } catch (error) {
+    console.warn("item icons", error);
   }
 }
 

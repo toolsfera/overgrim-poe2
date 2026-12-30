@@ -45,32 +45,52 @@ export function useDockDrag(
    * Arrasta o painel pelo espaço vazio da barra das abas. Solto encostado numa borda
    * lateral, ele volta a ficar preso naquele lado.
    */
-  function startMove(e: MouseEvent) {
-    if (e.button !== 0 || e.target !== e.currentTarget) return;
-    e.preventDefault();
-    const panel = (e.currentTarget as HTMLElement).closest(".ext-dock");
-    if (!panel) return;
+  function startMove(event: MouseEvent) {
+    if (event.button !== 0 || event.target !== event.currentTarget) {
+      return;
+    }
+
+    event.preventDefault();
+    const panel = (event.currentTarget as HTMLElement).closest(".ext-dock");
+
+    if (!panel) {
+      return;
+    }
+
     const rect = panel.getBoundingClientRect();
-    const vw = window.innerWidth / 100;
-    const vh = window.innerHeight / 100;
-    const offsetX = e.clientX - rect.left;
-    const offsetY = e.clientY - rect.top;
-    function move(ev: MouseEvent) {
-      const walked = Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY);
-      if (!dragPos.value && walked < DRAG_START_PX) return;
-      const x = (ev.clientX - offsetX) / vw;
-      const y = (ev.clientY - offsetY) / vh;
+    const viewWidth = window.innerWidth / 100;
+    const viewHeight = window.innerHeight / 100;
+    const offsetX = event.clientX - rect.left;
+    const offsetY = event.clientY - rect.top;
+
+    function move(moveEvent: MouseEvent) {
+      const walked = Math.hypot(
+        moveEvent.clientX - event.clientX,
+        moveEvent.clientY - event.clientY,
+      );
+
+      if (!dragPos.value && walked < DRAG_START_PX) {
+        return;
+      }
+
+      const posX = (moveEvent.clientX - offsetX) / viewWidth;
+      const posY = (moveEvent.clientY - offsetY) / viewHeight;
       dragPos.value = {
-        x: Math.round(Math.min(100 - width.value, Math.max(0, x)) * 10) / 10,
-        y: Math.round(Math.min(100 - DOCK_HEIGHT, Math.max(0, y)) * 10) / 10,
+        x: Math.round(Math.min(100 - width.value, Math.max(0, posX)) * 10) / 10,
+        y: Math.round(Math.min(100 - DOCK_HEIGHT, Math.max(0, posY)) * 10) / 10,
       };
     }
+
     function end() {
       document.removeEventListener("mousemove", move);
       document.removeEventListener("mouseup", end);
       const dropped = dragPos.value;
       dragPos.value = null;
-      if (!dropped) return;
+
+      if (!dropped) {
+        return;
+      }
+
       if (dropped.x <= SNAP_PERCENT) {
         updateLayout({ dockSide: "left", dockPos: null });
       } else if (dropped.x + width.value >= 100 - SNAP_PERCENT) {
@@ -79,36 +99,43 @@ export function useDockDrag(
         updateLayout({ dockPos: dropped });
       }
     }
+
     document.addEventListener("mousemove", move);
     document.addEventListener("mouseup", end);
   }
 
-  function startResize(e: MouseEvent) {
+  function startResize(event: MouseEvent) {
     const onePercent = window.innerWidth / 100;
-    const startX = e.clientX;
+    const startX = event.clientX;
     const startWidth =
       (root.value?.getBoundingClientRect().width ?? 0) / onePercent;
     // Preso à direita a borda de arrasto fica à esquerda; solto ou à esquerda, à direita.
     const direction = !pos.value && layout.value.dockSide === "right" ? -1 : 1;
-    function move(ev: MouseEvent) {
+
+    function move(moveEvent: MouseEvent) {
       const next =
-        startWidth + (direction * (ev.clientX - startX)) / onePercent;
+        startWidth + (direction * (moveEvent.clientX - startX)) / onePercent;
       dragWidth.value = Math.round(
         Math.min(DOCK_WIDTH_LIMITS.max, Math.max(DOCK_WIDTH_LIMITS.min, next)),
       );
     }
+
     function end() {
       document.removeEventListener("mousemove", move);
       document.removeEventListener("mouseup", end);
-      if (dragWidth.value != null)
+
+      if (dragWidth.value != null) {
         updateLayout(
           // Puxada até o fim da tela, volta a ocupar tudo.
           dragWidth.value >= DOCK_WIDTH_LIMITS.max
             ? { dockFill: true }
             : { dockFill: false, dockWidth: dragWidth.value },
         );
+      }
+
       dragWidth.value = null;
     }
+
     document.addEventListener("mousemove", move);
     document.addEventListener("mouseup", end);
   }

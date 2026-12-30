@@ -90,9 +90,14 @@ const waystoneBefore = computed(() => {
   const original = originalOf(mapConfig.value);
   return original ? getWaystoneSettings(original) : null;
 });
+
 function waystoneChanged(...keys: (keyof WaystoneSettings)[]): boolean {
   const before = waystoneBefore.value;
-  if (!before) return false;
+
+  if (!before) {
+    return false;
+  }
+
   return keys.some(
     (key) =>
       JSON.stringify(waystone.value[key]) !== JSON.stringify(before[key]),

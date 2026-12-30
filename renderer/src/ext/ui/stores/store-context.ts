@@ -21,9 +21,15 @@ function watchChange(
   let known = current();
 
   watch(current, (value) => {
-    if (!value || value === known) return;
+    if (!value || value === known) {
+      return;
+    }
+
     const changed = Boolean(known);
     known = value;
-    if (changed) resetExtStores(scope);
+
+    if (changed) {
+      resetExtStores(scope);
+    }
   });
 }

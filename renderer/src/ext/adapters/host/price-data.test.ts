@@ -10,7 +10,7 @@ describe("fetchPriceData", () => {
     );
     const res = await fetchPriceData(proxy, "data/x.json", undefined, null);
     expect(await res.text()).toBe("ee2");
-    expect(proxy.mock.calls.map((c) => c[0])).toEqual([
+    expect(proxy.mock.calls.map((call) => call[0])).toEqual([
       "api.exiledexchange2.dev/proxy/data/x.json",
     ]);
   });

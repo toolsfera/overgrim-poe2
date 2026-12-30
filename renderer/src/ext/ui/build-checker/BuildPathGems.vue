@@ -96,7 +96,11 @@ const skills = computed(() =>
 const nextText = computed(() => {
   const now = stages.value[shown.value];
   const next = stages.value[shown.value + 1];
-  if (!now || !next) return undefined;
+
+  if (!now || !next) {
+    return undefined;
+  }
+
   const { enter, leave, supports } = stageChanges(now, next);
   const list = (names: string[]) => names.map(gemLabel).join(", ");
   const lines = [

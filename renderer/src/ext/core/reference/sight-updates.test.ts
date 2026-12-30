@@ -7,8 +7,8 @@ import {
   type UpdateArea,
 } from "./sight-updates";
 
-const AT = "2026-12-22T12:00:00.000Z";
-const same = (v: string) => ({ en: v, pt: v });
+const text = "2026-12-22T12:00:00.000Z";
+const same = (value: string) => ({ en: value, pt: value });
 const areas: UpdateArea[] = [
   {
     id: "G3_9",
@@ -51,7 +51,7 @@ describe("novidades da IA", () => {
         { op: "remove", area: "G3_9", en: "Nunca existiu" },
       ]),
       areas,
-      AT,
+      text,
     );
 
     if (typeof update === "string") {
@@ -60,17 +60,21 @@ describe("novidades da IA", () => {
 
     expect(update.sources).toEqual(["https://poe2db.tw/us/The_Molten_Vault"]);
     const list = applySightUpdates(base, [update]).get("G3_9")?.sights;
-    expect(list?.map((s) => s.name.pt)).toEqual(["Molten Flow", "Rei", "Novo"]);
+    expect(list?.map((sight) => sight.name.pt)).toEqual([
+      "Molten Flow",
+      "Rei",
+      "Novo",
+    ]);
     expect(base.get("G3_9")?.sights).toHaveLength(3);
   });
 
   it("recusa resposta sem pesquisa, sem fonte ou ilegível", () => {
-    expect(readSightUpdate(answer([], { searched: false }), areas, AT)).toBe(
+    expect(readSightUpdate(answer([], { searched: false }), areas, text)).toBe(
       "no-web",
     );
-    expect(readSightUpdate(answer([], { sources: [] }), areas, AT)).toBe(
+    expect(readSightUpdate(answer([], { sources: [] }), areas, text)).toBe(
       "no-web",
     );
-    expect(readSightUpdate("não sei", areas, AT)).toBe("unreadable");
+    expect(readSightUpdate("não sei", areas, text)).toBe("unreadable");
   });
 });

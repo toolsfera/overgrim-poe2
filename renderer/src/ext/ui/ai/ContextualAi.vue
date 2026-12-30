@@ -146,6 +146,7 @@ function show(chat: AiChat) {
   answer.value = chat.answer;
   error.value = "";
 }
+
 /** Volta à última conversa sobre o mesmo assunto (ex.: o mesmo item). */
 function restore() {
   answer.value = null;
@@ -154,26 +155,34 @@ function restore() {
   const last = props.subject
     ? chats.value.find((chat) => chat.subject === props.subject)
     : undefined;
-  if (last) show(last);
+
+  if (last) {
+    show(last);
+  }
 }
+
 watch([contextText, enabled, () => props.subject], restore);
 toolStorageReady("ai-history")
   .then(() => {
-    if (!busy.value && !answer.value) restore();
+    if (!busy.value && !answer.value) {
+      restore();
+    }
   })
   .catch(() => undefined);
 
-const when = (at: number) =>
+const when = (time: number) =>
   new Intl.DateTimeFormat(locale.value, {
     day: "2-digit",
     month: "2-digit",
     hour: "2-digit",
     minute: "2-digit",
-  }).format(at);
+  }).format(time);
 
 async function ask(question: string) {
-  if (busy.value || !enabled.value || !contextText.value || !question.trim())
+  if (busy.value || !enabled.value || !contextText.value || !question.trim()) {
     return;
+  }
+
   const prompt = contextualPrompt(
     question,
     contextText.value,
@@ -188,10 +197,15 @@ async function ask(question: string) {
   busy.value = true;
   const result = await runAi(prompt);
   busy.value = false;
-  if (!enabled.value || contextAtRequest !== contextText.value) return;
+
+  if (!enabled.value || contextAtRequest !== contextText.value) {
+    return;
+  }
+
   result.match(
     (output) => {
       const parsed = parseStructuredAnswer(output);
+
       if (parsed.summary || parsed.cards.length) {
         answer.value = parsed;
         save({
@@ -200,7 +214,9 @@ async function ask(question: string) {
           subject: props.subject,
           at: Date.now(),
         });
-      } else error.value = t("context_ai.empty");
+      } else {
+        error.value = t("context_ai.empty");
+      }
     },
     (failure) => (error.value = aiErrorMessage(failure, t)),
   );

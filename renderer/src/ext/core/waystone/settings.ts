@@ -75,7 +75,7 @@ export function applyOverrideChoice(
   choice: OverrideChoice,
   severity?: Severity,
 ): UserModOverride[] {
-  const rest = overrides.filter((o) => o.statRef !== statRef);
+  const rest = overrides.filter((override) => override.statRef !== statRef);
 
   if (choice === "preset") {
     return rest;

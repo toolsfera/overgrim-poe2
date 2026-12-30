@@ -8,13 +8,13 @@ function memoryStorage(initial: Record<string, string> = {}): Storage {
       return map.size;
     },
     clear: () => map.clear(),
-    getItem: (k) => map.get(k) ?? null,
+    getItem: (key) => map.get(key) ?? null,
     key: (i) => [...map.keys()][i] ?? null,
-    removeItem: (k) => {
-      map.delete(k);
+    removeItem: (key) => {
+      map.delete(key);
     },
-    setItem: (k, v) => {
-      map.set(k, v);
+    setItem: (key, text) => {
+      map.set(key, text);
     },
   };
 }

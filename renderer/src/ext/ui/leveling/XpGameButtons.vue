@@ -54,7 +54,7 @@ const props = defineProps<{
   area: number;
   resting?: Resting;
 }>();
-const emit = defineEmits<{ (e: "level", value: number): void }>();
+const emit = defineEmits<{ (event: "level", value: number): void }>();
 /** `["level", 1]` sobe um nível; `["xp", 0]` só explica o número; o resto é `[lugar, feito]`. */
 type Act = ["level" | "xp", number] | [string, boolean];
 const isLevel = (act: string) => (JSON.parse(act) as Act)[0] === "level";
@@ -71,7 +71,7 @@ const inGame = computed(
     !gameWidgetsHidden.value &&
     // O Ctrl+D na tela esconde o resto.
     !wm.widgets.value.some(
-      (w) => w.wmZorder === "exclusive" && w.wmWants === "show",
+      (widget) => widget.wmZorder === "exclusive" && widget.wmWants === "show",
     ),
 );
 /** O botão sob o mouse. Marcar troca o texto dele, então vale a chave do lugar. */
@@ -92,15 +92,25 @@ const { body, buttons, colors } = useGameButtons(
   ],
   () => false,
   (act) => {
-    if (isXp(act)) return;
+    if (isXp(act)) {
+      return;
+    }
+
     const [key, value] = JSON.parse(act) as Act;
-    if (typeof value === "number") emit("level", props.level + value);
-    else setMarked(key, value);
+
+    if (typeof value === "number") {
+      emit("level", props.level + value);
+    } else {
+      setMarked(key, value);
+    }
   },
   { noCorner: true, onHover: (act) => (over.value = act) },
 );
 const hovered = computed(() => {
-  if (!over.value || !props.strip) return undefined;
+  if (!over.value || !props.strip) {
+    return undefined;
+  }
+
   const [key] = JSON.parse(over.value) as Act;
   const chip =
     key === "xp"

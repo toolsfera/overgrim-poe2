@@ -15,6 +15,7 @@ describe("carregamento de O que ajuda", () => {
     vi.stubGlobal("fetch", fetch);
 
     const scope = effectScope();
+
     try {
       const { skills, retry } = scope.run(() =>
         useImpactQueries(

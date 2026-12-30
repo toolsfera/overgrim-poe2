@@ -8,7 +8,10 @@ export function defaultXpAnchor(thin: boolean): XpWidget["anchor"] {
 
 /** Cada formato conserva a última posição em que ficou. */
 export function setXpFormat(widget: XpLayout, thin: boolean): void {
-  if (Boolean(widget.thin) === thin) return;
+  if (Boolean(widget.thin) === thin) {
+    return;
+  }
+
   const previous = { ...widget.anchor };
   widget.anchor = widget.otherAnchor ?? defaultXpAnchor(thin);
   widget.otherAnchor = previous;

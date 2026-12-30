@@ -244,7 +244,7 @@ const props = defineProps<{
   /** Os do guia nesta habilidade. */
   guide: ReadonlySet<string>;
 }>();
-const emit = defineEmits<{ (e: "leave", slot: number): void }>();
+const emit = defineEmits<{ (event: "leave", slot: number): void }>();
 const { t, locale } = useExtI18n();
 const gainText = useGainText();
 const number = (value: number) => formatNumber(value, locale.value);
@@ -266,7 +266,7 @@ watch(
 const artOf = (name: string) => gemIcon(name) ?? genericGemIcon(true);
 const name = computed(() => localGemName(props.skill.name));
 const leaving = computed(() =>
-  props.skill.supports.find((s) => s.slot === props.slot),
+  props.skill.supports.find((support) => support.slot === props.slot),
 );
 /** O que a porcentagem esconde: habilidade de pouco dano, ou um reforço que está ali para proteger. */
 const cautions = computed(() => {
@@ -285,6 +285,7 @@ const cautions = computed(() => {
     guards && t("build_checker.impact.guards", { name: localGemName(guards) }),
   ].filter((line): line is string => !!line);
 });
+
 /** A dica da linha: o que a gema faz, o ganho em número e o cuidado a tomar. */
 function hintOf(name: string, gain: number): string {
   const added = damageAdded(props.skill, gain);
@@ -296,6 +297,7 @@ function hintOf(name: string, gain: number): string {
     .filter(Boolean)
     .join("\n\n");
 }
+
 const report = computed(() =>
   props.options
     ? supportReport(props.options.options, props.gems, {
@@ -313,7 +315,7 @@ const best = computed(() => {
 const shown = computed(() =>
   // Os do guia aparecem sempre, mesmo rendendo menos que os primeiros.
   (report.value?.better ?? []).filter(
-    (row, at) => all.value || at < FIRST || row.inGuide,
+    (row, index) => all.value || index < FIRST || row.inGuide,
   ),
 );
 const hidden = computed(

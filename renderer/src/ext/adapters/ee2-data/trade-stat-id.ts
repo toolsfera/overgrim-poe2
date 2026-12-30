@@ -39,7 +39,7 @@ export function statTradeId(template: string): string | undefined {
     }
 
     const stats = "stats" in entry ? entry.stats : [entry];
-    const stat = stats.find((s) => s.ref === ref) ?? stats[0];
+    const stat = stats.find((stat) => stat.ref === ref) ?? stats[0];
     const ids = stat?.trade.ids;
     const id =
       ids?.explicit?.[0] ??

@@ -136,8 +136,13 @@ const prices = usePoeninja();
 const league = useLeagues().selectedId;
 const ai = computed(() => getAddonSettings(getSavedConfig()).ai);
 const aiUnavailable = computed(() => {
-  if (!ai.value.enabled) return "disabled";
-  if (!ai.value.command.trim()) return "not-configured";
+  if (!ai.value.enabled) {
+    return "disabled";
+  }
+
+  if (!ai.value.command.trim()) {
+    return "not-configured";
+  }
 });
 const saved = computed(() => overrides.value.curatedDrops ?? []);
 const savedNames = computed(
@@ -205,7 +210,11 @@ onBeforeUnmount(() => {
 
 function apply() {
   const batch = selectedChoices.value;
-  if (!batch.length) return;
+
+  if (!batch.length) {
+    return;
+  }
+
   setCuratedDrops([...saved.value, ...batch]);
   const applied = new Set(batch.map((entry) => entry.baseType));
   suggestions.value = suggestions.value.filter(
@@ -220,7 +229,10 @@ function apply() {
 }
 
 async function generate() {
-  if (aiUnavailable.value || busy.value || !eligible.value.length) return;
+  if (aiUnavailable.value || busy.value || !eligible.value.length) {
+    return;
+  }
+
   const token = ++revision;
   busy.value = true;
   status.value = "";
@@ -235,9 +247,9 @@ async function generate() {
         : undefined,
     }))
     .sort(
-      (a, b) =>
-        (b.marketDivine ?? 0) - (a.marketDivine ?? 0) ||
-        a.drop.tier.localeCompare(b.drop.tier),
+      (left, right) =>
+        (right.marketDivine ?? 0) - (left.marketDivine ?? 0) ||
+        left.drop.tier.localeCompare(right.drop.tier),
     );
   const perGroup = new Map<string, number>();
   const shortlist = ranked.filter(({ drop }) => {
@@ -245,6 +257,7 @@ async function generate() {
     perGroup.set(drop.group, count + 1);
     return count < CURATION_BATCH_SIZE;
   });
+
   try {
     const response = await runAi(
       curateDropsPrompt(
@@ -278,19 +291,29 @@ async function generate() {
         locale.value,
       ),
     );
-    if (token !== revision) return;
+
+    if (token !== revision) {
+      return;
+    }
+
     if (response.isErr()) {
       aiError.value = response.error;
       return;
     }
+
     const next = readDropCuration(
       response.value,
       shortlist.map(({ drop }) => drop),
     );
     suggestions.value = [...suggestions.value, ...next];
-    if (!next.length) status.value = t("loot_filter.suggestions.ai_no_matches");
+
+    if (!next.length) {
+      status.value = t("loot_filter.suggestions.ai_no_matches");
+    }
   } finally {
-    if (token === revision) busy.value = false;
+    if (token === revision) {
+      busy.value = false;
+    }
   }
 }
 </script>

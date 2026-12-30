@@ -33,7 +33,7 @@ describe("caminho por tipo de build", () => {
     for (const { stages } of Object.values(paths)) {
       const from = stages.map((stage) => stage.from);
       expect(from[0]).toBe(1);
-      expect(from).toEqual([...from].sort((a, b) => a - b));
+      expect(from).toEqual([...from].sort((left, right) => left - right));
       expect(stages.every((stage) => stage.skills.length)).toBe(true);
     }
   });
@@ -91,15 +91,15 @@ describe("caminho por tipo de build", () => {
       from,
       skills: skills.map(([name, supports]) => ({
         name,
-        supports: supports.map((s) => ({ name: s, gain: 1 })),
+        supports: supports.map((support) => ({ name: support, gain: 1 })),
       })),
     });
-    const a = stage(1, ["Spark", ["Unleash"]], ["Frost Bomb", []]);
-    const b = stage(14, ["Spark", ["Unleash", "Pierce I"]], ["Arc", []]);
-    expect([1, 13, 14, 100].map((l) => stageIndexAt([a, b], l))).toEqual([
-      0, 0, 1, 1,
-    ]);
-    expect(stageChanges(a, b)).toEqual({
+    const left = stage(1, ["Spark", ["Unleash"]], ["Frost Bomb", []]);
+    const right = stage(14, ["Spark", ["Unleash", "Pierce I"]], ["Arc", []]);
+    expect(
+      [1, 13, 14, 100].map((value) => stageIndexAt([left, right], value)),
+    ).toEqual([0, 0, 1, 1]);
+    expect(stageChanges(left, right)).toEqual({
       enter: ["Arc"],
       leave: ["Frost Bomb"],
       supports: ["Pierce I"],

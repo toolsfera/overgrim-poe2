@@ -34,13 +34,13 @@ import { TOUR_CHAPTERS, type TourStep } from "./tour-steps";
 
 /** Todas as etapas do tour, por assunto: um clique vai direto para a que a pessoa quer rever. */
 const props = defineProps<{ steps: readonly TourStep[]; current: number }>();
-const emit = defineEmits<{ (e: "go", at: number): void }>();
+const emit = defineEmits<{ (event: "go", index: number): void }>();
 const { t } = useExtI18n();
 
 const chapters = computed(() => {
-  const pages = props.steps.map((step, at) => {
+  const pages = props.steps.map((step, index) => {
     const type = step.opens ?? step.art;
-    return { step, at, image: type && widgetImage(type) };
+    return { step, at: index, image: type && widgetImage(type) };
   });
   return TOUR_CHAPTERS.map((id) => ({
     id,

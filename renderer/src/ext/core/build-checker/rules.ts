@@ -84,11 +84,11 @@ function readCurve(
   path: string,
 ): LevelCurve {
   const curve = optionalArray(obj, key, path).map((item, i) => {
-    const p = `${path}.${key}[${i}]`;
-    const point = asObject(item, p);
+    const text = `${path}.${key}[${i}]`;
+    const point = asObject(item, text);
     return {
-      level: requiredNumber(point, "level", p),
-      minimum: requiredNumber(point, "minimum", p),
+      level: requiredNumber(point, "level", text),
+      minimum: requiredNumber(point, "minimum", text),
     };
   });
 
@@ -97,14 +97,14 @@ function readCurve(
   }
 
   assertAscending(
-    curve.map((p) => p.level),
+    curve.map((part) => part.level),
     `${path}.${key}`,
   );
   return curve;
 }
 
 function assertAscending(values: number[], path: string): void {
-  if (values.some((v, i) => i > 0 && v <= values[i - 1])) {
+  if (values.some((value, i) => i > 0 && value <= values[i - 1])) {
     throw new FieldError(path, "levels in ascending order");
   }
 }
@@ -119,13 +119,14 @@ export function curveAt(curve: LevelCurve, level: number): number | undefined {
   }
 
   for (let i = 1; i < curve.length; i++) {
-    const a = curve[i - 1];
-    const b = curve[i];
+    const left = curve[i - 1];
+    const right = curve[i];
 
-    if (level <= b.level) {
+    if (level <= right.level) {
       return (
-        a.minimum +
-        ((b.minimum - a.minimum) * (level - a.level)) / (b.level - a.level)
+        left.minimum +
+        ((right.minimum - left.minimum) * (level - left.level)) /
+          (right.level - left.level)
       );
     }
   }

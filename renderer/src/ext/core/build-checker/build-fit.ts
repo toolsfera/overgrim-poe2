@@ -132,26 +132,30 @@ export function buildGemTags(
 export function buildGaps(build: BuildForFit): Gaps {
   const gaps: Gaps = { res: [] };
 
-  for (const f of build.findings) {
-    const p = f.params;
+  for (const finding of build.findings) {
+    const params = finding.params;
 
-    if (f.kind === "elemental-res-below-cap") {
-      const element = String(p.element) as keyof typeof ELEMENT_WORD;
+    if (finding.kind === "elemental-res-below-cap") {
+      const element = String(params.element) as keyof typeof ELEMENT_WORD;
 
       if (element in ELEMENT_WORD) {
-        gaps.res.push({ kind: "res", element, missing: Number(p.missing) });
+        gaps.res.push({
+          kind: "res",
+          element,
+          missing: Number(params.missing),
+        });
       }
-    } else if (f.kind === "chaos-res-low") {
+    } else if (finding.kind === "chaos-res-low") {
       gaps.chaos = {
         kind: "chaos",
-        value: Number(p.value),
-        target: Number(p.target),
+        value: Number(params.value),
+        target: Number(params.target),
       };
-    } else if (f.kind === "pool-low") {
+    } else if (finding.kind === "pool-low") {
       gaps.pool = {
         kind: "pool",
-        pool: Number(p.pool),
-        expected: Number(p.expected),
+        pool: Number(params.pool),
+        expected: Number(params.expected),
       };
     }
   }
@@ -187,7 +191,7 @@ export function reasonsFor(
   }
 
   const out: FitReason[] = [...fromGuide];
-  out.push(...gaps.res.filter((r) => coversElement(ref, r.element)));
+  out.push(...gaps.res.filter((result) => coversElement(ref, result.element)));
 
   if (gaps.chaos && /Chaos Resistance/.test(ref)) {
     out.push(gaps.chaos);
@@ -226,15 +230,16 @@ export function reasonsFor(
  */
 export function fitWeight(reasons: readonly FitReason[]): number {
   return reasons.reduce(
-    (sum, r) => sum + (r.kind === "priority" ? 1 / Math.max(1, r.rank) : 0.5),
+    (sum, reason) =>
+      sum + (reason.kind === "priority" ? 1 / Math.max(1, reason.rank) : 0.5),
     0,
   );
 }
 
 export function dedupeReasons(reasons: FitReason[]): FitReason[] {
   const seen = new Set<string>();
-  return reasons.filter((r) => {
-    const key = JSON.stringify(r);
+  return reasons.filter((reason) => {
+    const key = JSON.stringify(reason);
 
     if (seen.has(key)) {
       return false;

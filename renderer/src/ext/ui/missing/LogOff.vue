@@ -27,7 +27,7 @@ import type { missingPt } from "./missing-messages";
 
 /** O log está desligado: o que a janela ganha com ele e o botão que liga, sem sair dela. */
 defineProps<{ gain: keyof typeof missingPt.log_gain }>();
-const emit = defineEmits<{ (e: "on"): void }>();
+const emit = defineEmits<{ (event: "on"): void }>();
 const { t } = useExtI18n();
 </script>
 

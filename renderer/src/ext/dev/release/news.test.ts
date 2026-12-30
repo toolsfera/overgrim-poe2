@@ -24,10 +24,12 @@ const manifest = {
 describe("o que o site conta", () => {
   it("os arquivos de novidades estão no formato", () => {
     const folder = "src/ext/dev/release/news/";
-    for (const name of readdirSync(folder))
+
+    for (const name of readdirSync(folder)) {
       expect(() =>
         readNews(JSON.parse(readFileSync(folder + name, "utf8"))),
       ).not.toThrow();
+    }
   });
   it("recusa idioma faltando, tipo estranho e texto comprido", () => {
     for (const bad of [
@@ -39,8 +41,9 @@ describe("o que o site conta", () => {
         changes: [{ ...change, pt: "x".repeat(NEWS_LIMITS.text + 1) }],
       },
       { ...file, changes: Array(NEWS_LIMITS.changes + 1).fill(change) },
-    ])
+    ]) {
       expect(() => readNews(bad)).toThrow();
+    }
   });
   it("versão do app e dados do jogo têm id próprio", () => {
     expect(appNews("0.2.0", "2026-12-30T10:00:00Z", file)).toMatchObject({
@@ -59,9 +62,11 @@ describe("o que o site conta", () => {
 
 describe("prévia da próxima versão", () => {
   const next = { title: text("Baú"), changes: [{ ...change, ...text("Baú") }] };
-  const at = { version: "0.1.0", date: "2026-12-26T10:00:00Z" };
+  const entry = { version: "0.1.0", date: "2026-12-26T10:00:00Z" };
   it("junta a versão que nunca saiu com o que veio depois", () => {
-    expect(previewNews({ ...at, released: false }, file, next)).toMatchObject({
+    expect(
+      previewNews({ ...entry, released: false }, file, next),
+    ).toMatchObject({
       id: "app-next",
       preview: true,
       title: text("Skins"),
@@ -69,7 +74,7 @@ describe("prévia da próxima versão", () => {
     });
   });
   it("depois de publicada, conta só o que veio depois", () => {
-    const released = { ...at, released: true };
+    const released = { ...entry, released: true };
     expect(previewNews(released, file, next)?.changes).toHaveLength(1);
     expect(previewNews(released, file, null)).toBeNull();
   });
@@ -94,9 +99,9 @@ describe("prévia da próxima versão", () => {
 
 describe("envelope", () => {
   const news = dataNews(manifest)!;
-  const at = new Date("2026-12-25T00:00:00Z");
+  const date = new Date("2026-12-25T00:00:00Z");
   it("o checksum é do conteúdo, e a assinatura cobre o envio", () => {
-    const sent = seal(news, "segredo", at);
+    const sent = seal(news, "segredo", date);
     expect(JSON.parse(sent.payload)).toEqual(news);
     expect(sent.checksum).toBe(
       createHash("sha256").update(sent.payload).digest("hex"),
@@ -108,7 +113,7 @@ describe("envelope", () => {
     );
   });
   it("reenviar o mesmo conteúdo repete o checksum, não a assinatura", () => {
-    const first = seal(news, "segredo", at);
+    const first = seal(news, "segredo", date);
     const later = seal(news, "segredo", new Date("2026-12-26T00:00:00Z"));
     expect(later.checksum).toBe(first.checksum);
     expect(later.signature).not.toBe(first.signature);

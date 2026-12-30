@@ -15,19 +15,23 @@ export function useLiveCharacter(analysis: Ref<BuildAnalysis | null>) {
 
   // Personagem em jogo: a subida de nível desta sessão, ou a última do log ao abrir.
   const liveFetched = ref<CurrentCharacterResponse | null>(null);
+
   async function refreshLive() {
     const res = await fetchCurrentCharacter();
     liveFetched.value = res.isOk()
       ? res.value
       : { ok: false, error: "read-failed" };
   }
+
   const liveChar = computed((): CurrentCharacter | null => {
-    if (campaignLive.charLevel > 0)
+    if (campaignLive.charLevel > 0) {
       return {
         name: campaignLive.charName,
         className: campaignLive.charClass,
         level: campaignLive.charLevel,
       };
+    }
+
     const res = liveFetched.value;
     return res?.ok && res.enabled ? res.character : null;
   });
@@ -36,9 +40,16 @@ export function useLiveCharacter(analysis: Ref<BuildAnalysis | null>) {
     return res && !res.ok ? res.error : null;
   });
   const mismatchText = computed(() => {
-    if (!analysis.value) return "";
+    if (!analysis.value) {
+      return "";
+    }
+
     const match = compareWithLive(analysis.value.character, liveChar.value);
-    if (!match) return "";
+
+    if (!match) {
+      return "";
+    }
+
     return match.kind === "other-class"
       ? t("build_checker.live.other_class", {
           buildClass: match.buildClass,

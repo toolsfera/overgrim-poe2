@@ -7,13 +7,13 @@ describe("extractSlotRecommendation", () => {
     readFixture("build-plans/synthetic-minions.build.json"),
   )._unsafeUnwrap();
   const noteOf = (inventoryId: string) =>
-    plan.slots.find((s) => s.inventoryId === inventoryId)!.noteText!;
+    plan.slots.find((slot) => slot.inventoryId === inventoryId)!.noteText!;
 
   it("lê base e prioridades de um slot comum", () => {
     const helm = extractSlotRecommendation(noteOf("Helm1"));
     expect(helm.baseType).toBe("Twig Circlet");
     expect(helm.attributeHint).toBeUndefined();
-    expect(helm.priorities.map((p) => p.template)).toEqual([
+    expect(helm.priorities.map((priority) => priority.template)).toEqual([
       "# to Level of all Minion Skills",
       "#% total Resistance",
       "# to maximum Life",
@@ -49,7 +49,7 @@ describe("extractSlotRecommendation", () => {
 
   it("nota de linha única é a base (frascos e charms)", () => {
     const charm = plan.slots.find(
-      (s) => s.inventoryId === "Trinket1" && s.x === 2,
+      (slot) => slot.inventoryId === "Trinket1" && slot.x === 2,
     )!;
     expect(extractSlotRecommendation(charm.noteText!)).toEqual({
       baseType: "Staunching Charm",

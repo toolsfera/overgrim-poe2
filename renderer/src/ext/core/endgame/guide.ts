@@ -67,62 +67,62 @@ export function parseGuide(json: string): Result<EndgameGuide, JsonReadError> {
     const atlas = asObject(root.atlas, "$.atlas");
     return {
       patch: requiredString(root, "patch", "$"),
-      stages: list(root, "stages", "$", (o, at) => ({
-        id: requiredString(o, "id", at),
-        art: requiredString(o, "art", at),
-        name: both(o, "name", at),
-        until: both(o, "until", at),
-        points: texts(o, "points", at),
+      stages: list(root, "stages", "$", (object, path) => ({
+        id: requiredString(object, "id", path),
+        art: requiredString(object, "art", path),
+        name: both(object, "name", path),
+        until: both(object, "until", path),
+        points: texts(object, "points", path),
       })),
-      maps: list(root, "maps", "$", (o, at) => ({
-        id: requiredString(o, "id", at),
-        art: requiredString(o, "art", at),
-        name: both(o, "name", at),
-        when: both(o, "when", at),
-        why: both(o, "why", at),
+      maps: list(root, "maps", "$", (object, path) => ({
+        id: requiredString(object, "id", path),
+        art: requiredString(object, "art", path),
+        name: both(object, "name", path),
+        when: both(object, "when", path),
+        why: both(object, "why", path),
       })),
       later: texts(root, "later", "$"),
-      tiers: list(root, "tiers", "$", (o, at) => ({
-        tier: requiredString(o, "tier", at),
-        level: requiredString(o, "level", at),
-        prepare: both(o, "prepare", at),
-        use: both(o, "use", at),
+      tiers: list(root, "tiers", "$", (object, path) => ({
+        tier: requiredString(object, "tier", path),
+        level: requiredString(object, "level", path),
+        prepare: both(object, "prepare", path),
+        use: both(object, "use", path),
       })),
-      risk: list(root, "risk", "$", (o, at) => ({
-        mods: requiredString(o, "mods", at),
-        tablets: requiredNumber(o, "tablets", at),
-        revives: both(o, "revives", at),
-        use: both(o, "use", at),
+      risk: list(root, "risk", "$", (object, path) => ({
+        mods: requiredString(object, "mods", path),
+        tablets: requiredNumber(object, "tablets", path),
+        revives: both(object, "revives", path),
+        use: both(object, "use", path),
       })),
-      rewards: list(root, "rewards", "$", (o, at) => ({
-        id: requiredString(o, "id", at),
-        name: both(o, "name", at),
-        points: texts(o, "points", at),
-        art: optionalString(o, "art", at),
-        item: optionalString(o, "item", at),
+      rewards: list(root, "rewards", "$", (object, path) => ({
+        id: requiredString(object, "id", path),
+        name: both(object, "name", path),
+        points: texts(object, "points", path),
+        art: optionalString(object, "art", path),
+        item: optionalString(object, "item", path),
       })),
       atlas: {
         total: requiredNumber(atlas, "total", "$.atlas"),
-        route: list(atlas, "route", "$.atlas", (o, at) => ({
-          target: requiredString(o, "target", at),
-          via: strings(o, "via", at),
-          why: both(o, "why", at),
+        route: list(atlas, "route", "$.atlas", (object, path) => ({
+          target: requiredString(object, "target", path),
+          via: strings(object, "via", path),
+          why: both(object, "why", path),
         })),
         rest: both(atlas, "rest", "$.atlas"),
-        choices: list(atlas, "choices", "$.atlas", (o, at) => ({
-          node: requiredString(o, "node", at),
-          first: requiredString(o, "first", at),
-          later: optionalString(o, "later", at),
+        choices: list(atlas, "choices", "$.atlas", (object, path) => ({
+          node: requiredString(object, "node", path),
+          first: requiredString(object, "first", path),
+          later: optionalString(object, "later", path),
         })),
-        points: list(atlas, "points", "$.atlas", (o, at) => ({
-          from: both(o, "from", at),
-          gives: both(o, "gives", at),
-          note: both(o, "note", at),
+        points: list(atlas, "points", "$.atlas", (object, path) => ({
+          from: both(object, "from", path),
+          gives: both(object, "gives", path),
+          note: both(object, "note", path),
         })),
-        trees: list(atlas, "trees", "$.atlas", (o, at) => ({
-          mechanic: requiredString(o, "mechanic", at),
-          place: maybe(o, "place", at),
-          points: requiredNumber(o, "points", at),
+        trees: list(atlas, "trees", "$.atlas", (object, path) => ({
+          mechanic: requiredString(object, "mechanic", path),
+          place: maybe(object, "place", path),
+          points: requiredNumber(object, "points", path),
         })),
       },
     };

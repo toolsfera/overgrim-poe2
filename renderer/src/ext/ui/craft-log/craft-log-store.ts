@@ -15,12 +15,14 @@ import { defineExtStore } from "../stores/define-ext-store";
 const stored = useToolStorage<CraftHistory[]>("craft-log", []);
 
 function isHistory(value: unknown): value is CraftHistory {
-  const h = value as Partial<CraftHistory> | null;
+  const partial = value as Partial<CraftHistory> | null;
   return (
-    typeof h?.id === "number" &&
-    Array.isArray(h.steps) &&
-    h.steps.length > 0 &&
-    h.steps.every((s) => typeof s?.base === "string" && Array.isArray(s.stats))
+    typeof partial?.id === "number" &&
+    Array.isArray(partial.steps) &&
+    partial.steps.length > 0 &&
+    partial.steps.every(
+      (step) => typeof step?.base === "string" && Array.isArray(step.stats),
+    )
   );
 }
 
@@ -51,9 +53,17 @@ export const { openCraftId, lastCaptured, simpleCopy } = defineExtStore(
  */
 export function captureCraftItem(text: string): boolean {
   simpleCopy.value = isSimpleCopy(text);
-  if (simpleCopy.value) return true;
+
+  if (simpleCopy.value) {
+    return true;
+  }
+
   const snapshot = snapshotFromText(text, Date.now());
-  if (!snapshot) return false;
+
+  if (!snapshot) {
+    return false;
+  }
+
   const next = recordSnapshot(craftHistory.value, snapshot);
   stored.value = next;
   openCraftId.value = next[0].id;
@@ -64,7 +74,7 @@ export function captureCraftItem(text: string): boolean {
 
 export function forgetCraft(id: number): void {
   const before = stored.value;
-  stored.value = craftHistory.value.filter((h) => h.id !== id);
+  stored.value = craftHistory.value.filter((history) => history.id !== id);
   openCraftId.value = stored.value[0]?.id ?? null;
   offerUndo("craft", () => {
     stored.value = before;

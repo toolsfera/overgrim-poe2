@@ -40,11 +40,14 @@ export function useWornCandidates() {
   if (!started) {
     started = true;
     loadModTiers()
-      .then((r) => {
-        if (r.isOk()) tiers.value = r.value;
+      .then((result) => {
+        if (result.isOk()) {
+          tiers.value = result.value;
+        }
       })
       .catch(() => undefined);
   }
+
   const pieces = useWornPieces();
   const { bases } = useBases();
   const label = (text: string) => tierModText(text).text;
@@ -52,7 +55,11 @@ export function useWornCandidates() {
   return computed((): WornCandidate[] => {
     const build = selectedBuild.value;
     const data = tiers.value;
-    if (!build || !data) return [];
+
+    if (!build || !data) {
+      return [];
+    }
+
     const states = new Map(
       gearReport(
         build.character,

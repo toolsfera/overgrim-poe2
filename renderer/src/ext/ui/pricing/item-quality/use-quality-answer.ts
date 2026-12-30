@@ -64,7 +64,11 @@ export function useQualityAnswer(input: {
 
   const buildName = computed(() => {
     const character = build.value?.character;
-    if (!character) return "";
+
+    if (!character) {
+      return "";
+    }
+
     return t("build_checker.summary", {
       cls: character.ascendancy ?? character.className ?? "?",
       level: character.level,
@@ -80,6 +84,7 @@ export function useQualityAnswer(input: {
   /** Só para peça inacabada, com build escolhida; dá para desligar nas configurações. */
   const potential = computed(() => {
     const { tiers } = catalog.value;
+
     if (
       !getAddonSettings(AppConfig()).priceCheck.showPotential ||
       !fitBuild.value ||
@@ -87,8 +92,10 @@ export function useQualityAnswer(input: {
       !valued.value ||
       !active.value ||
       input.item().isUnmodifiable
-    )
+    ) {
       return undefined;
+    }
+
     return itemPotential({
       item: diagnosisItemOf(input.item(), tiers),
       build: fitBuild.value,
@@ -140,21 +147,35 @@ export function useQualityAnswer(input: {
       },
   );
   const headline = computed(() => {
-    if (!answer.value) return "";
-    if (worn.value) return t("quality.replace.worn_headline");
+    if (!answer.value) {
+      return "";
+    }
+
+    if (worn.value) {
+      return t("quality.replace.worn_headline");
+    }
+
     const name = equippedName.value;
     const key = answer.value.key;
-    if (key === "work")
+
+    if (key === "work") {
       return name
         ? t("quality.answer.headline.work_named", { name })
         : t("quality.answer.headline.work");
+    }
+
     if (swap.value === "worse" && name) {
       return t(`quality.answer.headline.${key}_named`, { name });
     }
-    if (key === "discard" && !swap.value)
+
+    if (key === "discard" && !swap.value) {
       return t("quality.answer.headline.discard_without_swap");
-    if (key === "sell" && !swap.value)
+    }
+
+    if (key === "sell" && !swap.value) {
       return t("quality.answer.headline.sell_without_swap");
+    }
+
     return t(`quality.answer.headline.${key}`);
   });
   /**
@@ -162,11 +183,16 @@ export function useQualityAnswer(input: {
    * e da coluna de venda. Sem build, a conta é a do guia ou modelo.
    */
   const shownAnswer = computed(() => {
-    if (!input.embedded())
+    if (!input.embedded()) {
       return (
         answer.value && { tone: answer.value.tone, headline: headline.value }
       );
-    if (worn.value) return { tone: "go" as const, headline: headline.value };
+    }
+
+    if (worn.value) {
+      return { tone: "go" as const, headline: headline.value };
+    }
+
     if (swap.value) {
       const { key, tone } = itemAnswer({
         swap: swap.value,
@@ -181,10 +207,14 @@ export function useQualityAnswer(input: {
         }),
       };
     }
+
     const guide = modGuide.value;
     const total = modRows.value.length;
-    if (!total || (!fitBuild.value && !guide?.priorities.length))
+
+    if (!total || (!fitBuild.value && !guide?.priorities.length)) {
       return undefined;
+    }
+
     const useful = modRows.value.filter((row) => row.reasons.length).length;
     const level = fitLevel(useful, total);
     const side = fitBuild.value ? "verdict." : `${guide?.kind}.fit_`;
@@ -236,8 +266,11 @@ export function useQualityAnswer(input: {
               .map((reason) =>
                 t(`quality.value.reason.${reason.key}`, reason.params ?? {}),
               ) ?? []);
-      if (id === "build")
+
+      if (id === "build") {
         hints.unshift(buildName.value || t("quality.no_build"));
+      }
+
       if (id !== "swap" && change.value?.[id]) {
         hints.push(
           t(
@@ -247,6 +280,7 @@ export function useQualityAnswer(input: {
           ),
         );
       }
+
       return {
         id,
         label: t(`quality.answer.label.${id}`),

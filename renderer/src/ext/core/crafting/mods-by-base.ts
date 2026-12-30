@@ -34,14 +34,18 @@ export function itemClasses(data: ModTierData): Map<string, string[]> {
   }
 
   for (const list of out.values()) {
-    list.sort((a, b) => a.localeCompare(b));
+    list.sort((left, right) => left.localeCompare(right));
   }
 
-  return new Map([...out.entries()].sort(([a], [b]) => a.localeCompare(b)));
+  return new Map(
+    [...out.entries()].sort(([left], [right]) => left.localeCompare(right)),
+  );
 }
 
 function groupKey(mod: TierMod): string {
-  const hashes = mod.stats.map((s) => s.hash).sort((a, b) => a - b);
+  const hashes = mod.stats
+    .map((stat) => stat.hash)
+    .sort((left, right) => left - right);
   return `${mod.gen}:${hashes.join(",")}`;
 }
 
@@ -74,7 +78,7 @@ export function modsForBase(
         gen: mod.gen,
         tiers: [],
         available: 0,
-        hashes: mod.stats.map((s) => s.hash),
+        hashes: mod.stats.map((stat) => stat.hash),
       };
       groups.set(key, group);
     }
@@ -84,22 +88,23 @@ export function modsForBase(
 
   const all = [...groups.values()];
 
-  for (const g of all) {
-    g.tiers.sort(
-      (a, b) =>
-        b.level - a.level || (b.stats[0]?.max ?? 0) - (a.stats[0]?.max ?? 0),
+  for (const group of all) {
+    group.tiers.sort(
+      (left, right) =>
+        right.level - left.level ||
+        (right.stats[0]?.max ?? 0) - (left.stats[0]?.max ?? 0),
     );
-    g.available = g.tiers.filter((t) => t.level <= itemLevel).length;
+    group.available = group.tiers.filter((t) => t.level <= itemLevel).length;
   }
 
-  const order = (a: ModGroup, b: ModGroup) =>
-    Number(b.available > 0) - Number(a.available > 0) ||
-    a.tiers[a.tiers.length - 1].text.localeCompare(
-      b.tiers[b.tiers.length - 1].text,
+  const order = (left: ModGroup, right: ModGroup) =>
+    Number(right.available > 0) - Number(left.available > 0) ||
+    left.tiers[left.tiers.length - 1].text.localeCompare(
+      right.tiers[right.tiers.length - 1].text,
     );
   return {
-    prefixes: all.filter((g) => g.gen === "prefix").sort(order),
-    suffixes: all.filter((g) => g.gen === "suffix").sort(order),
+    prefixes: all.filter((group) => group.gen === "prefix").sort(order),
+    suffixes: all.filter((group) => group.gen === "suffix").sort(order),
   };
 }
 
@@ -118,9 +123,10 @@ export function candidateCounts(mods: BaseMods): {
   groupsPrefix: number;
   groupsSuffix: number;
 } {
-  const sum = (list: ModGroup[]) => list.reduce((n, g) => n + g.available, 0);
+  const sum = (list: ModGroup[]) =>
+    list.reduce((total, group) => total + group.available, 0);
   const groups = (list: ModGroup[]) =>
-    list.filter((g) => g.available > 0).length;
+    list.filter((group) => group.available > 0).length;
   return {
     prefixes: sum(mods.prefixes),
     suffixes: sum(mods.suffixes),
@@ -131,5 +137,5 @@ export function candidateCounts(mods: BaseMods): {
 
 /** Grupo que tem estes ids de trade (para marcar os mods que o item já tem). */
 export function groupHasStats(group: ModGroup, hashes: number[]): boolean {
-  return hashes.some((h) => group.hashes.includes(h));
+  return hashes.some((hash) => group.hashes.includes(hash));
 }

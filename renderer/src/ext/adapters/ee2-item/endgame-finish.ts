@@ -73,7 +73,7 @@ export function endgameFinishPlan(item: ParsedItem): EndgameFinishPlan {
 
   if (item.augmentSockets) {
     const sockets = item.augmentSockets.augments;
-    const hasEmpty = sockets.some((s) => s === null);
+    const hasEmpty = sockets.some((socket) => socket === null);
     const belowMax = sockets.length < maxSocketsFor(category);
 
     if (hasEmpty || belowMax) {
@@ -92,7 +92,7 @@ export function endgameFinishPlan(item: ParsedItem): EndgameFinishPlan {
   }
 
   const hasDesecrated = item.newMods.some(
-    (m) => m.info.type === ModifierType.Desecrated,
+    (mod) => mod.info.type === ModifierType.Desecrated,
   );
 
   if (item.rarity === ItemRarity.Rare && !hasDesecrated) {

@@ -152,7 +152,7 @@ const props = defineProps<{
   guideGems?: PlannedGem[];
   expanded: boolean;
 }>();
-const emit = defineEmits<{ (e: "expand"): void }>();
+const emit = defineEmits<{ (event: "expand"): void }>();
 const { t } = useExtI18n();
 const { lineOf, shortLevel } = useGemLine();
 const { todo, outsideCards, capacity, lowGems, lowExpected } =

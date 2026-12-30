@@ -18,29 +18,45 @@ export function gemUse(
   const found = new Map<string, GemUse[]>();
   const add = (name: string, use: GemUse) => {
     const list = found.get(name) ?? [];
+
     // O guia repete a gema a cada etapa: vale a primeira.
-    if (!list.some((u) => u.from === use.from && u.skill === use.skill))
+    if (
+      !list.some(
+        (gemUse) => gemUse.from === use.from && gemUse.skill === use.skill,
+      )
+    ) {
       found.set(name, [...list, use]);
+    }
   };
+
   for (const { gems, enabled } of character?.skills ?? []) {
-    if (!enabled) continue;
+    if (!enabled) {
+      continue;
+    }
+
     const skill = gems.find((gem) => !gem.isSupport)?.name;
-    for (const gem of gems)
+
+    for (const gem of gems) {
       add(gem.name, {
         from: "build",
         level: gem.level,
         skill: gem.isSupport ? skill : undefined,
       });
+    }
   }
+
   for (const gem of plan?.gems ?? []) {
     const skill = gemDisplayName(gem.gemId);
     add(skill, { from: "guide", level: gem.levels.min });
-    for (const support of gem.supports)
+
+    for (const support of gem.supports) {
       add(gemDisplayName(support.gemId), {
         from: "guide",
         level: support.levels.min,
         skill,
       });
+    }
   }
+
   return found;
 }

@@ -25,7 +25,7 @@ const visible = computed(
     !wm.active.value &&
     !gameWidgetsHidden.value &&
     !wm.widgets.value.some(
-      (w) => w.wmZorder === "exclusive" && w.wmWants === "show",
+      (widget) => widget.wmZorder === "exclusive" && widget.wmWants === "show",
     ),
 );
 const tray = computed(() =>

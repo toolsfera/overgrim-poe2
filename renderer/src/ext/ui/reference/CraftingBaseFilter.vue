@@ -104,9 +104,9 @@ const props = defineProps<{
   subject: string;
 }>();
 const emit = defineEmits<{
-  (e: "update:itemLevel", value: number | ""): void;
-  (e: "addSuggested" | "clear"): void;
-  (e: "remove", name: string): void;
+  (event: "update:itemLevel", value: number | ""): void;
+  (event: "addSuggested" | "clear"): void;
+  (event: "remove", name: string): void;
 }>();
 const { t } = useExtI18n();
 const filter = computed(() =>
@@ -126,7 +126,10 @@ function updateLevel(event: Event) {
 }
 
 async function copyFilter() {
-  if (!filter.value) return;
+  if (!filter.value) {
+    return;
+  }
+
   try {
     await navigator.clipboard.writeText(filter.value);
     copyStatus.value = t("reference.bases.crafting.copied");
@@ -138,7 +141,10 @@ async function copyFilter() {
 }
 
 function downloadFilter() {
-  if (!filter.value) return;
+  if (!filter.value) {
+    return;
+  }
+
   const url = URL.createObjectURL(
     new Blob([filter.value], { type: "text/plain" }),
   );

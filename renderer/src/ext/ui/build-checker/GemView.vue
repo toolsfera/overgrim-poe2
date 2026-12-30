@@ -183,9 +183,9 @@ const props = defineProps<{
   guideGems?: PlannedGem[];
 }>();
 const emit = defineEmits<{
-  (e: "pending" | "low", count: number): void;
+  (event: "pending" | "low", count: number): void;
   /** Ver a mesma habilidade em "O que ajuda". */
-  (e: "impact"): void;
+  (event: "impact"): void;
 }>();
 
 const { t } = useExtI18n();
@@ -240,7 +240,7 @@ const groups = computed(() => [
 type Card =
   (typeof todo.value)[number] | (typeof rest.value)[number]["cards"][number];
 const cards = computed<Card[]>(() =>
-  groups.value.flatMap((g): Card[] => g.cards),
+  groups.value.flatMap((group): Card[] => group.cards),
 );
 const current = computed(
   () =>
@@ -257,6 +257,7 @@ const noteOf = (card: Card) =>
 watch(current, (card) => (openSkill.value ??= card?.ref), { immediate: true });
 
 const layout = useTemplateRef("layout");
+
 function pick(card: Card) {
   openSkill.value = card.ref;
   return layout.value?.reveal();
@@ -267,7 +268,10 @@ const openHint = (gem: string) =>
 
 /** Abre o guia de gemas já buscando esta gema. */
 function openGem(name: string) {
-  if (!openWidget) return;
+  if (!openWidget) {
+    return;
+  }
+
   gemsState.kind = null;
   gemsState.attribute = null;
   gemsState.supportsFor = null;

@@ -60,14 +60,17 @@ export function pickReaction(
     return null;
   }
 
-  const great = mods.filter((m) => m.points >= rules.greatAt);
-  const good = mods.filter((m) => m.points >= rules.goodAt);
+  const great = mods.filter((mod) => mod.points >= rules.greatAt);
+  const good = mods.filter((mod) => mod.points >= rules.goodAt);
   // O pior primeiro; no empate, o de tag menos útil (o mais "por que isso existe").
   const duds = mods
-    .filter((m) => m.points < rules.dudBelow)
-    .sort((a, b) => a.points - b.points || a.tagWeight - b.tagWeight);
-  const best = [...mods].sort((a, b) => b.points - a.points)[0];
-  const variant = hashLabels(mods.map((m) => m.label)) % rules.variants;
+    .filter((mod) => mod.points < rules.dudBelow)
+    .sort(
+      (left, right) =>
+        left.points - right.points || left.tagWeight - right.tagWeight,
+    );
+  const best = [...mods].sort((left, right) => right.points - left.points)[0];
+  const variant = hashLabels(mods.map((mod) => mod.label)) % rules.variants;
   const open = estimate.openPrefixes + estimate.openSuffixes;
 
   if (!input.canCraft && open > 0 && great.length >= 1 && good.length >= 2) {
@@ -103,8 +106,8 @@ export function pickReaction(
 function hashLabels(labels: string[]): number {
   let hash = 0x811c9dc5;
 
-  for (const ch of labels.join("\n")) {
-    hash ^= ch.charCodeAt(0);
+  for (const text of labels.join("\n")) {
+    hash ^= text.charCodeAt(0);
     hash = Math.imul(hash, 0x01000193) >>> 0;
   }
 

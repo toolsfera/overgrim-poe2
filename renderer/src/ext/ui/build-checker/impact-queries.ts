@@ -62,14 +62,20 @@ export function useImpactQueries(
         target.value = { ...target.value, loading: true, error: null };
         askPobEngine(source, query)
           .then((answer) => {
-            if (id !== last) return;
+            if (id !== last) {
+              return;
+            }
+
             target.value = answer.match(
               (result) => ({ data: read(result), loading: false, error: null }),
               (error) => ({ data: null, loading: false, error }),
             );
           })
           .catch((error: unknown) => {
-            if (id !== last) return;
+            if (id !== last) {
+              return;
+            }
+
             target.value = {
               data: null,
               loading: false,
@@ -91,14 +97,21 @@ export function useImpactQueries(
   /** A habilidade escolhida continua escolhida quando a build muda, pelo nome. */
   const chosen = ref<string | null>(null);
   const skill = computed(
-    () => list.value.find((s) => s.name === chosen.value) ?? list.value[0],
+    () =>
+      list.value.find((skill) => skill.name === chosen.value) ?? list.value[0],
   );
   /** O reforço que sai; 0 é "pôr a mais". `null` fica com o que menos rende. */
   const leaving = ref<number | null>(null);
   const slot = computed(() => {
     const current = skill.value;
-    if (!current) return 0;
-    const known = current.supports.some((s) => s.slot === leaving.value);
+
+    if (!current) {
+      return 0;
+    }
+
+    const known = current.supports.some(
+      (support) => support.slot === leaving.value,
+    );
     return known || leaving.value === 0
       ? leaving.value!
       : (weakestSlot(current) ?? 0);
@@ -108,21 +121,31 @@ export function useImpactQueries(
     () => (leaving.value = null),
   );
 
-  const skillsAsker = asker<{ op: "skills" }, EngineSkills>(skills, (r) => {
-    if (!Array.isArray(r?.skills))
-      throw new Error("Invalid PoB skills response");
-    return {
-      ...r,
-      skills: r.skills.map((s) => ({ ...s, name: gameSkillName(s) })),
-    };
-  });
+  const skillsAsker = asker<{ op: "skills" }, EngineSkills>(
+    skills,
+    (skills) => {
+      if (!Array.isArray(skills?.skills)) {
+        throw new Error("Invalid PoB skills response");
+      }
+
+      return {
+        ...skills,
+        skills: skills.skills.map((skill) => ({
+          ...skill,
+          name: gameSkillName(skill),
+        })),
+      };
+    },
+  );
   const optionsAsker = asker<
     Extract<EngineQuery, { op: "supports" }>,
     EngineOptions
-  >(options, (r) => {
-    if (!Array.isArray(r?.options))
+  >(options, (options) => {
+    if (!Array.isArray(options?.options)) {
       throw new Error("Invalid PoB supports response");
-    return r;
+    }
+
+    return options;
   });
 
   let probes: ModProbe[] = [];
@@ -130,28 +153,38 @@ export function useImpactQueries(
     Extract<EngineQuery, { op: "mods" }>,
     { probes: ModProbe[]; gains: EngineModGain[] }
   >(mods, (gains) => {
-    if (!Array.isArray(gains)) throw new Error("Invalid PoB mods response");
+    if (!Array.isArray(gains)) {
+      throw new Error("Invalid PoB mods response");
+    }
+
     return { probes, gains };
   });
 
   let measured: EngineBuild | null = null;
   watch(
     [build, active],
-    ([source, on]) => {
+    ([source, enabled]) => {
       if (!source) {
         measured = null;
         skillsAsker.clear();
         return;
       }
-      if (!on || source === measured) return;
+
+      if (!enabled || source === measured) {
+        return;
+      }
+
       measured = source;
       skillsAsker.ask(source, { op: "skills" });
     },
     { immediate: true },
   );
+
   /** Tenta de novo depois de uma falha. */
   function retry() {
-    if (build.value) skillsAsker.ask(build.value, { op: "skills" });
+    if (build.value) {
+      skillsAsker.ask(build.value, { op: "skills" });
+    }
   }
 
   watch([skill, slot], ([current, out], [before]) => {
@@ -159,7 +192,11 @@ export function useImpactQueries(
       optionsAsker.clear();
       return;
     }
-    if (current.name !== before?.name) optionsAsker.clear();
+
+    if (current.name !== before?.name) {
+      optionsAsker.clear();
+    }
+
     optionsAsker.ask(build.value, {
       op: "supports",
       index: current.index,
@@ -168,11 +205,16 @@ export function useImpactQueries(
   });
   watch([skill, tiers], ([current, data], [before]) => {
     const level = skills.value.data?.level;
+
     if (!current || !data || !level || !build.value) {
       modsAsker.clear();
       return;
     }
-    if (current.name !== before?.name) modsAsker.clear();
+
+    if (current.name !== before?.name) {
+      modsAsker.clear();
+    }
+
     probes = modProbes(data, level);
     modsAsker.ask(build.value, {
       op: "mods",

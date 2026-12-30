@@ -34,19 +34,25 @@ export function useCastles() {
   let controller: AbortController | undefined;
 
   const all = computed(() => snapshot.value?.data ?? []);
-  const byIndex = computed(() => new Map(all.value.map((c) => [c.index, c])));
+  const byIndex = computed(
+    () => new Map(all.value.map((castle) => [castle.index, castle])),
+  );
   /** Sem escolha, o que está para mudar de dono; sem nenhum, o maior. */
   const selected = computed(
     () =>
       (selectedId.value === null
         ? undefined
         : byIndex.value.get(selectedId.value)) ??
-      all.value.find((c) => c.flags?.UnderAttack) ??
+      all.value.find((castle) => castle.flags?.UnderAttack) ??
       sorted.value[0],
   );
   const facts = computed(() => {
     const castle = selected.value;
-    if (!castle) return [];
+
+    if (!castle) {
+      return [];
+    }
+
     const label = (key: string) => t(`tools_new.castles.${key}`);
     return [
       { label: label("owner"), value: castle.account || label("unclaimed") },
@@ -68,28 +74,30 @@ export function useCastles() {
   );
   const factions = computed(() => factionCounts(all.value));
   const flagCount = computed(() => ({
-    UnderAttack: all.value.filter((c) => c.flags?.UnderAttack).length,
-    BloodMoon: all.value.filter((c) => c.flags?.BloodMoon).length,
+    UnderAttack: all.value.filter((castle) => castle.flags?.UnderAttack).length,
+    BloodMoon: all.value.filter((castle) => castle.flags?.BloodMoon).length,
   }));
   const shown = computed(() => {
     const wanted = query.value.toLowerCase();
     return all.value.filter(
-      (c) =>
-        (!faction.value || c.faction === faction.value) &&
-        (!status.value || c.flags?.[status.value]) &&
-        (!wanted || c.account?.toLowerCase().includes(wanted)),
+      (castle) =>
+        (!faction.value || castle.faction === faction.value) &&
+        (!status.value || castle.flags?.[status.value]) &&
+        (!wanted || castle.account?.toLowerCase().includes(wanted)),
     );
   });
-  const visible = computed(() => new Set(shown.value.map((c) => c.index)));
+  const visible = computed(
+    () => new Set(shown.value.map((castle) => castle.index)),
+  );
 
   const { sort, sorted, sortBy, ariaSort } = useSort(
     shown,
     {
-      faction: { value: (c) => c.faction },
-      owner: { value: (c) => c.account?.toLowerCase() },
+      faction: { value: (castle) => castle.faction },
+      owner: { value: (castle) => castle.account?.toLowerCase() },
       // O mais fraco primeiro: é o que dá para tomar.
-      strength: { value: (c) => c.relative_strength, first: "asc" },
-      commanders: { value: (c) => c.commanders, first: "desc" },
+      strength: { value: (castle) => castle.relative_strength, first: "asc" },
+      commanders: { value: (castle) => castle.commanders, first: "desc" },
     },
     { key: "commanders", direction: "desc" },
   );
@@ -107,23 +115,36 @@ export function useCastles() {
   /** "há 3 horas", na maior unidade que cabe. */
   function ago(iso: string | null | undefined): string {
     const minutes = (Date.parse(iso ?? "") - Date.now()) / 60_000;
-    if (!Number.isFinite(minutes)) return t("tools_new.castles.unknown_time");
+
+    if (!Number.isFinite(minutes)) {
+      return t("tools_new.castles.unknown_time");
+    }
+
     const format = new Intl.RelativeTimeFormat(intlLocale(locale.value), {
       numeric: "auto",
     });
-    if (minutes > -60) return format.format(Math.round(minutes), "minute");
-    if (minutes > -60 * 24)
+
+    if (minutes > -60) {
+      return format.format(Math.round(minutes), "minute");
+    }
+
+    if (minutes > -60 * 24) {
       return format.format(Math.round(minutes / 60), "hour");
+    }
+
     return format.format(Math.round(minutes / 60 / 24), "day");
   }
 
   watch([faction, status, query], () => (limit.value = PAGE));
+
   function strength(castle: Castle) {
     return `${formatNumber(Math.round(castle.relative_strength * 100), locale.value)}%`;
   }
+
   function flagName(flag: Flag) {
     return t(`tools_new.castles.${flag === "UnderAttack" ? "attack" : "moon"}`);
   }
+
   function describe(castle: Castle): string {
     return [
       `#${castle.index} ${castle.faction}`,
@@ -133,18 +154,29 @@ export function useCastles() {
   }
 
   async function refresh() {
-    if (!league.value || busy.value) return;
+    if (!league.value || busy.value) {
+      return;
+    }
+
     const request = new AbortController();
     controller = request;
     busy.value = true;
     error.value = "";
+
     try {
       snapshot.value = await loadCastles(league.value, request.signal);
-      if (!factions.value.some((f) => f.faction === faction.value))
+
+      if (!factions.value.some((file) => file.faction === faction.value)) {
         faction.value = "";
-      if (status.value && !flagCount.value[status.value]) status.value = "";
-    } catch (e) {
-      if (!request.signal.aborted) error.value = String(e);
+      }
+
+      if (status.value && !flagCount.value[status.value]) {
+        status.value = "";
+      }
+    } catch (failure) {
+      if (!request.signal.aborted) {
+        error.value = String(failure);
+      }
     } finally {
       busy.value = false;
     }

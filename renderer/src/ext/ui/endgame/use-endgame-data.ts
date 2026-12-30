@@ -15,10 +15,10 @@ export function useLoaded<T>(load: () => Promise<Result<T, string>>): {
     .then((result) =>
       result.match(
         (value) => (data.value = value),
-        (e) => (error.value = e),
+        (reason) => (error.value = reason),
       ),
     )
-    .catch((e: unknown) => (error.value = String(e)));
+    .catch((failure: unknown) => (error.value = String(failure)));
   return { data, error };
 }
 

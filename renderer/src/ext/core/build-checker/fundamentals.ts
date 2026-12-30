@@ -71,20 +71,23 @@ export function checkFundamentals(
 /** Maior prioridade primeiro, preservando a ordem original dentro da mesma prioridade. */
 export function sortByPriority(findings: Finding[]): Finding[] {
   return findings
-    .map((f, i) => [f, i] as const)
-    .sort(([a, ia], [b, ib]) => b.priority - a.priority || ia - ib)
-    .map(([f]) => f);
+    .map((finding, i) => [finding, i] as const)
+    .sort(
+      ([left, leftIndex], [right, rightIndex]) =>
+        right.priority - left.priority || leftIndex - rightIndex,
+    )
+    .map(([finding]) => finding);
 }
 
 function checkResistances(
-  c: CharacterSnapshot,
+  snapshot: CharacterSnapshot,
   rules: FundamentalsRules,
 ): Finding[] {
   const out: Finding[] = [];
   const cap = rules.resistances.elementalCap;
 
   for (const [element, key] of ELEMENTS) {
-    const value = c.stats[key];
+    const value = snapshot.stats[key];
 
     if (value === undefined || value >= cap) {
       continue;
@@ -99,8 +102,8 @@ function checkResistances(
     });
   }
 
-  const chaos = c.stats.chaosResist;
-  const chaosTarget = chaosTargetAt(rules, c.level);
+  const chaos = snapshot.stats.chaosResist;
+  const chaosTarget = chaosTargetAt(rules, snapshot.level);
 
   if (chaos !== undefined && chaosTarget !== undefined && chaos < chaosTarget) {
     out.push({
@@ -118,14 +121,17 @@ function checkResistances(
   return out;
 }
 
-function checkPool(c: CharacterSnapshot, rules: FundamentalsRules): Finding[] {
-  const { life, energyShield } = c.stats;
+function checkPool(
+  snapshot: CharacterSnapshot,
+  rules: FundamentalsRules,
+): Finding[] {
+  const { life, energyShield } = snapshot.stats;
 
   if (life === undefined && energyShield === undefined) {
     return [];
   }
 
-  const expected = curveAt(rules.pool, c.level);
+  const expected = curveAt(rules.pool, snapshot.level);
 
   if (expected === undefined) {
     return [];
@@ -152,13 +158,16 @@ function checkPool(c: CharacterSnapshot, rules: FundamentalsRules): Finding[] {
   ];
 }
 
-function checkGems(c: CharacterSnapshot, rules: FundamentalsRules): Finding[] {
+function checkGems(
+  snapshot: CharacterSnapshot,
+  rules: FundamentalsRules,
+): Finding[] {
   const out: Finding[] = [];
-  const expected = curveAt(rules.gems.skillGemLevel, c.level);
-  const groups = c.skills.filter((s) => s.enabled);
+  const expected = curveAt(rules.gems.skillGemLevel, snapshot.level);
+  const groups = snapshot.skills.filter((skill) => skill.enabled);
 
   for (const group of groups) {
-    const actives = group.gems.filter((g) => g.enabled && !g.isSupport);
+    const actives = group.gems.filter((gem) => gem.enabled && !gem.isSupport);
 
     if (!actives.length) {
       continue;
@@ -181,7 +190,7 @@ function checkGems(c: CharacterSnapshot, rules: FundamentalsRules): Finding[] {
       }
     }
 
-    if (!group.gems.some((g) => g.enabled && g.isSupport)) {
+    if (!group.gems.some((gem) => gem.enabled && gem.isSupport)) {
       out.push({
         kind: "skill-without-supports",
         area: "gems",
@@ -191,7 +200,7 @@ function checkGems(c: CharacterSnapshot, rules: FundamentalsRules): Finding[] {
     }
   }
 
-  const unused = c.stats.spiritUnreserved;
+  const unused = snapshot.stats.spiritUnreserved;
 
   if (unused !== undefined && unused >= rules.gems.unusedSpiritWarnAt) {
     out.push({
@@ -205,9 +214,12 @@ function checkGems(c: CharacterSnapshot, rules: FundamentalsRules): Finding[] {
   return out;
 }
 
-function checkSlots(c: CharacterSnapshot, rules: FundamentalsRules): Finding[] {
+function checkSlots(
+  snapshot: CharacterSnapshot,
+  rules: FundamentalsRules,
+): Finding[] {
   const out: Finding[] = [];
-  const bySlot = new Map(c.items.map((item) => [item.slot, item]));
+  const bySlot = new Map(snapshot.items.map((item) => [item.slot, item]));
 
   for (const slot of REQUIRED_SLOTS) {
     if (!bySlot.has(slot)) {
@@ -221,7 +233,7 @@ function checkSlots(c: CharacterSnapshot, rules: FundamentalsRules): Finding[] {
     }
   }
 
-  for (const item of c.items) {
+  for (const item of snapshot.items) {
     // Únicos de nível baixo costumam ser escolha da build, não esquecimento.
     if (item.rarity === "unique" || item.requiredLevel === undefined) {
       continue;
@@ -232,7 +244,7 @@ function checkSlots(c: CharacterSnapshot, rules: FundamentalsRules): Finding[] {
       continue;
     }
 
-    const gap = c.level - item.requiredLevel;
+    const gap = snapshot.level - item.requiredLevel;
 
     if (gap < rules.slots.levelingItemGap) {
       continue;

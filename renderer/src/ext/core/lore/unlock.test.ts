@@ -31,12 +31,12 @@ const AREAS = [
   area("G2_3", 2, ["G2_3a", "G2_3s"]),
 ];
 
-const person = (id: string, act: number, at?: string): LoreCharacter => ({
+const person = (id: string, act: number, text?: string): LoreCharacter => ({
   id,
   name: id,
   act,
   kind: "boss",
-  ...(at ? { area: at } : {}),
+  ...(text ? { area: text } : {}),
   role: { en: "" },
   summary: { en: "" },
   wiki: "https://www.poe2wiki.net/wiki/X",
@@ -84,7 +84,9 @@ describe("história sem spoiler", () => {
 
   it("lista quem tem história na área atual", () => {
     const list = [person("j", 2, "G2_3"), person("g", 1, "G1_15")];
-    expect(charactersAt(AREAS, list, "g2_3s").map((c) => c.id)).toEqual(["j"]);
+    expect(
+      charactersAt(AREAS, list, "g2_3s").map((character) => character.id),
+    ).toEqual(["j"]);
     expect(charactersAt(AREAS, list, "nowhere")).toEqual([]);
   });
 

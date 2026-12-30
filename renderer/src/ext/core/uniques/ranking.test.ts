@@ -72,7 +72,7 @@ describe("rankUniques", () => {
   it("ordena pelo preço ajustado, não pelo preço bruto", () => {
     const { ranked } = rankUniques({ lines }, []);
     // 200 com 2 anúncios vale 200 × 0,52 = 104, pouco acima de 100 com 800.
-    expect(ranked.map((u) => u.name)).toEqual([
+    expect(ranked.map((unique) => unique.name)).toEqual([
       "Rare listing",
       "Liquid",
       "Cheap",
@@ -101,7 +101,9 @@ describe("rankUniques", () => {
     expect(ranked[0].listings).toBe(10);
     expect(ranked[0].thin).toBe(false);
     expect(ranked[0].reference.base).toBe("Robe");
-    expect(ranked[0].others.map((o) => o.base)).toEqual(["Runemastered Robe"]);
+    expect(ranked[0].others.map((other) => other.base)).toEqual([
+      "Runemastered Robe",
+    ]);
   });
 
   it("usa o preço ao vivo quando existe", () => {
@@ -122,7 +124,7 @@ describe("rankUniques", () => {
       { name: "Zeta", bases: ["Ring"] },
       { name: "Alpha", bases: ["Amulet"] },
     ]);
-    expect(unpriced.map((u) => u.name)).toEqual(["Alpha", "Zeta"]);
+    expect(unpriced.map((unique) => unique.name)).toEqual(["Alpha", "Zeta"]);
   });
 });
 

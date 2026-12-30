@@ -63,7 +63,9 @@ export function useBaseRows({
   const { t } = useExtI18n();
   const modBases = ref<Set<string>>(new Set());
   loadModTiers()
-    .then((r) => r.map((d) => (modBases.value = new Set(Object.keys(d.bases)))))
+    .then((result) =>
+      result.map((data) => (modBases.value = new Set(Object.keys(data.bases)))),
+    )
     // Sem os tiers, só some o atalho "Mods" de cada linha.
     .catch(() => undefined);
 
@@ -71,10 +73,12 @@ export function useBaseRows({
   /** Melhor valor de cada coluna entre as bases mostradas. */
   const best = computed(() => {
     const out = new Map<BaseStat, number>();
+
     for (const stat of columns.value) {
       const values = shown.value
-        .map((b) => b.stats[stat])
-        .filter((v): v is number => v !== undefined);
+        .map((item) => item.stats[stat])
+        .filter((value): value is number => value !== undefined);
+
       if (values.length > 1) {
         out.set(
           stat,
@@ -82,6 +86,7 @@ export function useBaseRows({
         );
       }
     }
+
     return out;
   });
 
@@ -92,20 +97,29 @@ export function useBaseRows({
   /** Anel e amuleto só têm o implícito para comparar; nas outras ele fica na ficha. */
   const showImplicit = computed(() => columns.value.length < 2);
   const hasDiff = computed(() => currentScore.value !== undefined);
+
   function diffOf(base: BaseItem): { diff: number; diffText: string } {
     const score = baseScore(base);
-    if (!currentScore.value || score === undefined)
+
+    if (!currentScore.value || score === undefined) {
       return { diff: 0, diffText: "–" };
+    }
+
     const diff = Math.round((score / currentScore.value - 1) * 100);
-    if (base.name === current.value?.name) return { diff: 0, diffText: "–" };
+
+    if (base.name === current.value?.name) {
+      return { diff: 0, diffText: "–" };
+    }
+
     return {
       diff,
       diffText: `${diff > 0 ? "+" : diff < 0 ? "−" : ""}${Math.abs(diff)}%`,
     };
   }
+
   const terms = computed(() => searchTerms(query.value));
   const rows = computed(() => {
-    const label = (b: BaseItem) => localItemName(b.name);
+    const label = (item: BaseItem) => localItemName(item.name);
     return sortBases(shown.value, state.sort, state.direction, label)
       .map((base) => {
         const implicits = [...base.implicits, ...base.buffs].map(tierModText);
@@ -116,17 +130,22 @@ export function useBaseRows({
           icon: itemIcon(base.name),
           requirements: requirements(base),
           values: Object.fromEntries(
-            columns.value.map((s) => [s, format(s, base)]),
+            columns.value.map((column) => [column, format(column, base)]),
           ) as Record<BaseStat, string>,
           best: columns.value.filter(
-            (s) =>
-              base.stats[s] !== undefined &&
-              best.value.get(s) === base.stats[s],
+            (column) =>
+              base.stats[column] !== undefined &&
+              best.value.get(column) === base.stats[column],
           ),
           fill: Object.fromEntries(
             columns.value
-              .filter((s) => BAR_STATS.has(s) && best.value.get(s))
-              .map((s) => [s, (base.stats[s] ?? 0) / best.value.get(s)!]),
+              .filter(
+                (column) => BAR_STATS.has(column) && best.value.get(column),
+              )
+              .map((column) => [
+                column,
+                (base.stats[column] ?? 0) / best.value.get(column)!,
+              ]),
           ) as Partial<Record<BaseStat, number>>,
           implicits,
           hasMods: modBases.value.has(base.name),
@@ -143,7 +162,7 @@ export function useBaseRows({
             base.name,
             base.subType ?? "",
             ...base.implicits,
-            ...implicits.map((l) => l.text),
+            ...implicits.map((implicit) => implicit.text),
           ]),
         };
       })
@@ -153,17 +172,23 @@ export function useBaseRows({
   /** A linha clicada; sem clique, a próxima base da pessoa, a que ela usa ou a primeira. */
   const opened = ref("");
   const open = ref(false);
+
   function pick(name: string) {
     opened.value = name;
     open.value = true;
   }
+
   const detail = computed(() => {
     const row =
-      rows.value.find((r) => r.base.name === opened.value) ??
-      rows.value.find((r) => r.base.name === mine.value?.next?.ref) ??
-      rows.value.find((r) => r.tag === "current") ??
+      rows.value.find((row) => row.base.name === opened.value) ??
+      rows.value.find((row) => row.base.name === mine.value?.next?.ref) ??
+      rows.value.find((row) => row.tag === "current") ??
       rows.value[0];
-    if (!row) return undefined;
+
+    if (!row) {
+      return undefined;
+    }
+
     const yours =
       current.value && current.value.name !== row.base.name
         ? current.value
@@ -208,11 +233,12 @@ export function useBaseRows({
       sortable: false,
       extra: true,
     },
-    ...columns.value.map((s, i) => ({
-      key: s,
+    ...columns.value.map((column, i) => ({
+      key: column,
       extra: i >= MAIN_COLUMNS || undefined,
-      label: t(`reference.bases.stat.${s}`),
-      hint: s === "movement" ? t("reference.bases.movement_hint") : undefined,
+      label: t(`reference.bases.stat.${column}`),
+      hint:
+        column === "movement" ? t("reference.bases.movement_hint") : undefined,
       sortable: true,
       numeric: true,
     })),
@@ -241,6 +267,7 @@ export function useBaseRows({
 
   function sortBy(key: string) {
     const sortKey = key as BaseSortKey;
+
     if (state.sort === sortKey) {
       state.direction = state.direction === "asc" ? "desc" : "asc";
     } else {

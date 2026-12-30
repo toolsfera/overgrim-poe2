@@ -100,8 +100,8 @@ const props = defineProps<{
   error?: string | null;
 }>();
 const emit = defineEmits<{
-  (e: "enable" | "start" | "stop"): void;
-  (e: "update:name", name: string): void;
+  (event: "enable" | "start" | "stop"): void;
+  (event: "update:name", name: string): void;
 }>();
 const { t, locale } = useExtI18n();
 const MAX_ROWS = 12;
@@ -118,7 +118,10 @@ const tally = computed(() => {
       share: percent.format(times / Math.max(1, props.rolls)),
       fresh: props.last.includes(text),
     }))
-    .sort((a, b) => Number(b.fresh) - Number(a.fresh) || b.times - a.times)
+    .sort(
+      (left, right) =>
+        Number(right.fresh) - Number(left.fresh) || right.times - left.times,
+    )
     .slice(0, MAX_ROWS);
 });
 </script>

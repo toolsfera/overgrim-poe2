@@ -119,42 +119,48 @@ describe("bases melhores no nível", () => {
     partial: Partial<CharacterSnapshot>,
     guide?: Parameters<typeof baseReport>[2],
   ) =>
-    baseReport(character(partial), BASES, guide).find((r) => r.slot === slot)!;
+    baseReport(character(partial), BASES, guide).find(
+      (row) => row.slot === slot,
+    )!;
 
   it("sugere bases da mesma classe e perfil que o nível já permite", () => {
-    const r = row("boots", {
+    const baseRow = row("boots", {
       items: [boots("Iron Greaves of the Fox", "magic")],
     });
-    expect(r.current?.name).toBe("Iron Greaves");
+    expect(baseRow.current?.name).toBe("Iron Greaves");
     // Sem a rúnica, sem a de nível 70 e sem a de outro perfil (energia).
-    expect(r.state).toBe("better");
-    expect(r.better.map((b) => b.base.name)).toEqual(["Plated Greaves"]);
+    expect(baseRow.state).toBe("better");
+    expect(baseRow.better.map((base) => base.base.name)).toEqual([
+      "Plated Greaves",
+    ]);
   });
 
   it("quem já tem a melhor vê a próxima e o nível dela", () => {
-    const r = row("boots", { items: [boots("Plated Greaves", "rare")] });
-    expect(r.state).toBe("best");
-    expect(r.next?.base.name).toBe("Bronze Greaves");
+    const baseRow = row("boots", { items: [boots("Plated Greaves", "rare")] });
+    expect(baseRow.state).toBe("best");
+    expect(baseRow.next?.base.name).toBe("Bronze Greaves");
   });
 
   it("segue o tipo de defesa que o guia usa no lugar", () => {
-    const r = row(
+    const baseRow = row(
       "boots",
       { items: [boots("Plated Greaves", "rare")] },
       { boots: { baseType: "Silk Slippers", priorities: [] } },
     );
-    expect(r.otherProfile).toBe(true);
-    expect(r.better.map((b) => b.base.name)).toEqual(["Silk Slippers"]);
+    expect(baseRow.otherProfile).toBe(true);
+    expect(baseRow.better.map((base) => base.base.name)).toEqual([
+      "Silk Slippers",
+    ]);
   });
 
   it("diz o atributo que falta para vestir", () => {
-    const list = BASES.map((b) =>
-      b.name === "Plated Greaves" ? { ...b, str: 60 } : b,
+    const list = BASES.map((item) =>
+      item.name === "Plated Greaves" ? { ...item, str: 60 } : item,
     );
     const items = [boots("Iron Greaves", "rare")];
     const missing = (strength?: number) =>
       baseReport(character({ items, stats: { strength } }), list).find(
-        (r) => r.slot === "boots",
+        (row) => row.slot === "boots",
       )!.better[0].missing.str;
     expect(missing(45)).toBe(15);
     expect(missing(80)).toBe(0);
@@ -173,7 +179,7 @@ describe("bases melhores no nível", () => {
       }),
       BASES,
     );
-    const state = Object.fromEntries(list.map((r) => [r.slot, r.state]));
+    const state = Object.fromEntries(list.map((row) => [row.slot, row.state]));
     expect(state).toEqual({
       weapon1: "better",
       helmet: "empty",

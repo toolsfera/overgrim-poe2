@@ -186,7 +186,7 @@ const number = (value: number) =>
 
 const tiers = shallowRef<ModTierData | null>(null);
 loadModTiers()
-  .then((r) => (tiers.value = r.unwrapOr(null)))
+  .then((result) => (tiers.value = result.unwrapOr(null)))
   .catch(() => undefined);
 
 const build = selectedBuildForEngine;
@@ -198,11 +198,15 @@ watch(
   [openSkill, list],
   ([name]) => {
     const open = list.value.find((item) => item.name.split(": ")[0] === name);
-    if (open) choose(open.name);
+
+    if (open) {
+      choose(open.name);
+    }
   },
   { immediate: true },
 );
 const layout = useTemplateRef("layout");
+
 function pick(name: string) {
   openSkill.value = name.split(": ")[0];
   choose(name);
@@ -211,7 +215,11 @@ function pick(name: string) {
 
 const tips = computed(() => {
   const { data, error } = skills.value;
-  if (!build.value || !data || error) return [];
+
+  if (!build.value || !data || error) {
+    return [];
+  }
+
   return [
     [
       t("build_checker.impact.source", { level: data.level }),
@@ -227,7 +235,9 @@ const report = computed(() => {
   return data && modReport(data.probes, data.gains);
 });
 const failure = computed(() => options.value.error ?? mods.value.error);
-const byName = computed(() => new Map(props.gems.map((g) => [g.name, g])));
+const byName = computed(
+  () => new Map(props.gems.map((gem) => [gem.name, gem])),
+);
 const artOf = (name: string) => gemIcon(name) ?? genericGemIcon(false);
 const helps = (item: EngineSkill) => changes(item.helps?.gain ?? 0);
 /** A habilidade de maior dano, que esta reforça. */
@@ -256,13 +266,15 @@ const priorities = computed(() =>
 );
 const guideOf = (name: string) => guide.value.get(name) ?? new Set<string>();
 const known = computed(() => [
-  ...list.value.flatMap((item) => item.supports.map((s) => s.name)),
+  ...list.value.flatMap((item) => item.supports.map((support) => support.name)),
   ...[...guide.value.values()].flatMap((names) => [...names]),
 ]);
 
 function stateOf(item: EngineSkill): string {
-  if (item.damage > 0)
+  if (item.damage > 0) {
     return `${t("build_checker.impact.dps", { n: number(item.damage) })}, ${t(`build_checker.impact.by.${item.owner}`)}`;
+  }
+
   return item.helps && helps(item)
     ? t("build_checker.impact.helps", {
         gain: gainText(item.helps.gain),

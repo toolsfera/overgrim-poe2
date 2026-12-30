@@ -26,7 +26,7 @@ export function parsePricedItems(json: string): PricedItem[] {
         return variant ? [{ name, base: variant, divine: primaryValue }] : [];
       }),
     )
-    .sort((a, b) => b.divine - a.divine);
+    .sort((left, right) => right.divine - left.divine);
 }
 
 let cached: { json: string; items: PricedItem[] } | undefined;
@@ -51,8 +51,8 @@ export function pricedItems(): LeaguePrices | null {
         json: overview.json,
         items: parsePricedItems(overview.json),
       };
-    } catch (e) {
-      console.warn("priced items", e);
+    } catch (error) {
+      console.warn("priced items", error);
       return null;
     }
   }

@@ -51,20 +51,20 @@ export function useGems() {
   const className = useItemClassName();
 
   loadGems()
-    .then((r) =>
-      r.match(
+    .then((result) =>
+      result.match(
         // Só gemas de verdade: o PoB lista junto habilidades de ascendência.
-        (list) => (all.value = list.filter((g) => isKnownGem(g.name))),
-        (e) => (error.value = e),
+        (list) => (all.value = list.filter((gem) => isKnownGem(gem.name))),
+        (reason) => (error.value = reason),
       ),
     )
-    .catch((e: unknown) => (error.value = String(e)));
+    .catch((failure: unknown) => (error.value = String(failure)));
 
   const tagName = useGemTagName();
   const { groups } = useGemCut();
 
   const views = computed(() =>
-    sortGems(all.value, (g) => localGemName(g.name)).map((gem) => {
+    sortGems(all.value, (gem) => localGemName(gem.name)).map((gem) => {
       const label = localGemName(gem.name);
       const tags = gem.tags.map(tagName);
       const weapons = gem.weapons.map(className);
@@ -101,7 +101,9 @@ export function useGems() {
   /** Habilidade escolhida em "suportes que servem" (do price check ou do build checker). */
   const skillFilter = computed(() => {
     const gem = state.supportsFor
-      ? all.value.find((g) => g.name === state.supportsFor && !g.support)
+      ? all.value.find(
+          (group) => group.name === state.supportsFor && !group.support,
+        )
       : undefined;
     return gem
       ? {
@@ -126,10 +128,10 @@ export function useGems() {
       }),
     );
     return views.value.filter(
-      (v) =>
-        allowed.has(v.gem) &&
-        (!state.mine || !inUse.value.size || inUse.value.has(v.gem.name)) &&
-        matchesSearch(v.haystack, terms.value),
+      (view) =>
+        allowed.has(view.gem) &&
+        (!state.mine || !inUse.value.size || inUse.value.has(view.gem.name)) &&
+        matchesSearch(view.haystack, terms.value),
     );
   });
   watch(
@@ -145,8 +147,8 @@ export function useGems() {
   const { sort, sorted, sortBy, ariaSort } = useSort(
     rows,
     {
-      name: { value: (v) => v.label },
-      tier: { value: (v) => v.gem.tier || undefined, first: "desc" },
+      name: { value: (value) => value.label },
+      tier: { value: (value) => value.gem.tier || undefined, first: "desc" },
     },
     { key: "", direction: "asc" },
   );

@@ -19,6 +19,6 @@ export function blockLines(block: FilterBlock): string[] {
   const head = `${block.commented ? "#" : ""}${block.action}${block.headerRest}`;
   return [
     head,
-    ...block.lines.map((l) => `${l.commented ? "#" : ""}\t${l.text}`),
+    ...block.lines.map((line) => `${line.commented ? "#" : ""}\t${line.text}`),
   ];
 }

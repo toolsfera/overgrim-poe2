@@ -10,14 +10,19 @@ import { largestHole } from "./split-area";
 import { overlaps, type Box } from "./free-spot";
 
 const screen = { width: 2560, height: 1440 };
-const box = (left: number, top: number, w: number, h: number): Box => ({
+const box = (
+  left: number,
+  top: number,
+  width: number,
+  height: number,
+): Box => ({
   left,
   top,
-  right: left + w,
-  bottom: top + h,
+  right: left + width,
+  bottom: top + height,
 });
-const win = (left: number, top: number, w: number, h: number) => ({
-  wanted: box(left, top, w, h),
+const win = (left: number, top: number, width: number, height: number) => ({
+  wanted: box(left, top, width, height),
   free: false,
 });
 const menu = { ...box(0, 0, 1086, 275), covers: true };
@@ -31,9 +36,9 @@ const boxesOf = (windows: LayoutWindow[], around = obstacles) => {
 };
 const clean = (boxes: Box[], around: Box[] = obstacles) =>
   boxes.every(
-    (a, i) =>
-      !around.some((o) => overlaps(a, o)) &&
-      !boxes.some((o, j) => j > i && overlaps(a, o)),
+    (left, i) =>
+      !around.some((box) => overlaps(left, box)) &&
+      !boxes.some((box, index) => index > i && overlaps(left, box)),
   );
 
 describe("arrangeWindows", () => {
@@ -46,14 +51,14 @@ describe("arrangeWindows", () => {
   ];
   const heights = Array.from({ length: 24 }, (_, i) => 150 + i * 50);
 
-  it.each(heights)("nada cobre nada com a campanha em %i px", (h) => {
-    expect(clean(boxesOf(user(h)))).toBe(true);
-    expect(clean(boxesOf(user(h).reverse()))).toBe(true);
+  it.each(heights)("nada cobre nada com a campanha em %i px", (value) => {
+    expect(clean(boxesOf(user(value)))).toBe(true);
+    expect(clean(boxesOf(user(value).reverse()))).toBe(true);
   });
 
   it("organizar de novo não muda o que já está organizado", () => {
-    for (const h of heights) {
-      const first = boxesOf(user(h));
+    for (const height of heights) {
+      const first = boxesOf(user(height));
       const again = arrangeWindows(
         first.map((wanted) => ({ wanted, free: false })),
         obstacles,
@@ -66,12 +71,12 @@ describe("arrangeWindows", () => {
   it("sem lugar para todas, nenhuma fica atrás do menu nem fora da tela", () => {
     const many = Array.from({ length: 9 }, () => win(300, 0, 700, 420));
 
-    for (const b of boxesOf(many)) {
-      expect(overlaps(b, menu) || overlaps(b, strip)).toBe(false);
-      expect(b.left).toBeGreaterThanOrEqual(0);
-      expect(b.right).toBeLessThanOrEqual(screen.width);
-      expect(b.bottom).toBeLessThanOrEqual(screen.height);
-      expect(b.bottom - b.top).toBeGreaterThan(200);
+    for (const box of boxesOf(many)) {
+      expect(overlaps(box, menu) || overlaps(box, strip)).toBe(false);
+      expect(box.left).toBeGreaterThanOrEqual(0);
+      expect(box.right).toBeLessThanOrEqual(screen.width);
+      expect(box.bottom).toBeLessThanOrEqual(screen.height);
+      expect(box.bottom - box.top).toBeGreaterThan(200);
     }
   });
 
@@ -94,15 +99,15 @@ describe("stackByWidth", () => {
     const { order, spots } = stackByWidth(windows, obstacles, screen);
     expect(order).toEqual([3, 0, 1, 2]);
     const stacked = order.map((i) => occupied(windows[i], spots[i]));
-    expect(stacked.every((b) => b.left === stacked[0].left)).toBe(true);
-    const tops = stacked.map((b) => b.top);
-    expect(tops).toEqual([...tops].sort((a, b) => a - b));
+    expect(stacked.every((box) => box.left === stacked[0].left)).toBe(true);
+    const tops = stacked.map((box) => box.top);
+    expect(tops).toEqual([...tops].sort((left, right) => left - right));
     expect(clean(stacked)).toBe(true);
   });
 
   it("clicar de novo dá o mesmo resultado, com qualquer altura", () => {
-    for (let h = 150; h <= 1300; h += 50) {
-      const windows = user(h);
+    for (let value = 150; value <= 1300; value += 50) {
+      const windows = user(value);
       const first = stackByWidth(windows, obstacles, screen);
       const boxes = windows.map((one, i) => occupied(one, first.spots[i]));
       expect(clean(boxes)).toBe(true);
@@ -176,9 +181,9 @@ describe("topBand", () => {
     const boxes = rest.map((one, i) => occupied(one, spots[i]));
     expect(clean(boxes)).toBe(true);
 
-    for (const b of boxes) {
-      expect(overlaps(b, bandBox)).toBe(false);
-      expect(b.top).toBeGreaterThan(bandBox.bottom);
+    for (const box of boxes) {
+      expect(overlaps(box, bandBox)).toBe(false);
+      expect(box.top).toBeGreaterThan(bandBox.bottom);
     }
   });
 

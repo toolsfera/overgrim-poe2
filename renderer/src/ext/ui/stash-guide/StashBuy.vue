@@ -117,8 +117,12 @@ const styles = computed(() =>
   })),
 );
 const advice = computed(() => {
-  const style = props.data.styles.find((s) => s.id === state.style);
-  if (!style) return null;
+  const style = props.data.styles.find((style) => style.id === state.style);
+
+  if (!style) {
+    return null;
+  }
+
   const { next, then, skip } = stashAdvice(props.data.tabs, style, state.owned);
   // Quem ainda não precisa de nenhuma vê a primeira como a próxima depois dessa fase.
   return style.wait && next

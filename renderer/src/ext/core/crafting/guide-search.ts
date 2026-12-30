@@ -53,5 +53,5 @@ export function addSavedSearch(list: string[], query: string): string[] {
 }
 
 export function removeSavedSearch(list: string[], query: string): string[] {
-  return list.filter((q) => q !== query);
+  return list.filter((text) => text !== query);
 }

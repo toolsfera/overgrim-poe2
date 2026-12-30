@@ -151,6 +151,7 @@ const ninja = usePoeninja();
 const { fitBuild, reasonsFor } = useFitBuild(() => props.item.category);
 
 const sockets = computed(() => props.item.augmentSockets?.augments);
+
 /** Encaixe que recebe a próxima runa: o primeiro vazio, ou o primeiro que dá para trocar. */
 function firstFree(from = 0): number {
   const list = sockets.value ?? [];
@@ -159,6 +160,7 @@ function firstFree(from = 0): number {
     order.find((i) => !list[i]) ?? order.find((i) => !list[i]?.socketBound) ?? 0
   );
 }
+
 const target = ref(firstFree());
 watch(
   () => props.item,
@@ -167,21 +169,32 @@ watch(
 const current = computed(() => sockets.value?.[target.value] ?? null);
 /** Só as runas simuladas; as que já estavam na peça não custam nada. */
 const added = computed(() =>
-  (sockets.value ?? []).flatMap((a) => (a && !a.existing ? [a.baseItem] : [])),
+  (sockets.value ?? []).flatMap((socket) =>
+    socket && !socket.existing ? [socket.baseItem] : [],
+  ),
 );
 
 function socketLabel(augment: EditorItem | null, index: number): string {
-  if (augment?.socketBound) return t("sockets.bound", [augment.name]);
+  if (augment?.socketBound) {
+    return t("sockets.bound", [augment.name]);
+  }
+
   return t("sockets.socket", [index + 1, augment?.name ?? t("sockets.empty")]);
 }
 
 function place(augment: EditorItem | null) {
   const index = target.value;
-  if (!sockets.value || sockets.value[index]?.socketBound) return;
+
+  if (!sockets.value || sockets.value[index]?.socketBound) {
+    return;
+  }
+
   useAugment(props.item, augment, index);
+
   // Com outro encaixe vazio, a próxima escolha já vai para ele.
-  if (augment && sockets.value.some((a) => !a))
+  if (augment && sockets.value.some((socket) => !socket)) {
     target.value = firstFree(index + 1);
+  }
 }
 
 type Kind = "Rune" | "SoulCore" | "Idol" | "Other";
@@ -195,7 +208,7 @@ const groups = computed(() =>
   ),
 );
 const byKind = computed<Record<Kind, EditorItem[]>>(() => ({
-  Rune: TIERS.flatMap((k) => groups.value.Rune[k]),
+  Rune: TIERS.flatMap((tier) => groups.value.Rune[tier]),
   SoulCore: [...groups.value.SoulCore.Normal, ...groups.value.SoulCore.Special],
   Idol: groups.value.Idol,
   Other: [...groups.value.Other, ...groups.value.Legacy],
@@ -204,11 +217,11 @@ const kind = ref<Kind>("Rune");
 const tier = ref<Tier>("Greater");
 const kindTabs = computed(() =>
   (Object.keys(byKind.value) as Kind[])
-    .filter((k) => byKind.value[k].length)
+    .filter((key) => byKind.value[key].length)
     .map((value) => ({ value, label: t(`sockets.kinds.${value}`) })),
 );
 const tierTabs = computed(() =>
-  TIERS.filter((k) => groups.value.Rune[k].length).map((value) => ({
+  TIERS.filter((tier) => groups.value.Rune[tier].length).map((value) => ({
     value,
     label: t(`sockets.tiers.${value}`),
   })),
@@ -262,12 +275,19 @@ const config = computed(() => AppConfig<PriceCheckWidget>("price-check")!);
 const scopes = computed(() => {
   const category = props.item.category ?? ItemCategory.Unknown;
   const out = [{ value: category as string, label: className(category) }];
-  if (category === ItemCategory.Wand || category === ItemCategory.Staff)
+
+  if (category === ItemCategory.Wand || category === ItemCategory.Staff) {
     out.push({ value: "casterWeapon", label: t("sockets.scope.caster") });
-  if (MARTIAL_WEAPON.has(category))
+  }
+
+  if (MARTIAL_WEAPON.has(category)) {
     out.push({ value: "martialWeapon", label: t("sockets.scope.martial") });
-  if (ARMOUR.has(category))
+  }
+
+  if (ARMOUR.has(category)) {
     out.push({ value: "armour", label: t("sockets.scope.armour") });
+  }
+
   out.push({ value: "all", label: t("sockets.scope.all") });
   return out;
 });
@@ -277,7 +297,7 @@ watch(
   (category) => (scope.value = category ?? ItemCategory.Unknown),
 );
 const names = computed(() =>
-  (sockets.value ?? []).map((a) => a?.refName ?? null),
+  (sockets.value ?? []).map((socket) => socket?.refName ?? null),
 );
 const stored = computed(() => config.value.savedAugments[scope.value] ?? []);
 const hasSaved = computed(() => stored.value.length > 0);
@@ -286,10 +306,12 @@ const saved = computed(
     hasSaved.value &&
     JSON.stringify(stored.value) === JSON.stringify(names.value),
 );
+
 function save() {
   config.value.savedAugments[scope.value] = names.value;
   saveConfig();
 }
+
 function forget() {
   config.value.savedAugments[scope.value] = [];
   saveConfig();

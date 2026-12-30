@@ -16,11 +16,11 @@ export function diffAgainstPlan(
   plan: BuildPlan,
 ): Finding[] {
   const stage = planStageForLevel(plan, character.level);
-  const groups = character.skills.filter((s) => s.enabled);
+  const groups = character.skills.filter((skill) => skill.enabled);
   const out: Finding[] = [];
 
   for (const planned of stage.gems) {
-    const group = groups.find((g) => hasGem(g, planned.gemId));
+    const group = groups.find((group) => hasGem(group, planned.gemId));
 
     if (!group) {
       out.push({
@@ -75,5 +75,5 @@ export function diffAgainstPlan(
 }
 
 function hasGem(group: SnapshotSkill, gemId: string): boolean {
-  return group.gems.some((g) => g.enabled && g.gemId === gemId);
+  return group.gems.some((gem) => gem.enabled && gem.gemId === gemId);
 }

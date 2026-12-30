@@ -24,9 +24,10 @@ export function useBuildPath() {
   if (!started) {
     started = true;
     loadBuildPaths()
-      .then((r) => (paths.value = r.unwrapOr({})))
+      .then((result) => (paths.value = result.unwrapOr({})))
       .catch(() => (started = false));
   }
+
   const { templateId, guide } = useModGuide(() => undefined);
   const path = computed<BuildPath | undefined>(
     () => paths.value[templateId.value],

@@ -52,7 +52,9 @@ export function activeWorn(
   worn: readonly WornItem[],
   pobItems: readonly SnapshotItem[],
 ): WornItem[] {
-  return worn.filter((w) => w.pob === pobSignature(pobItems, w.item.slot));
+  return worn.filter(
+    (item) => item.pob === pobSignature(pobItems, item.item.slot),
+  );
 }
 
 /**
@@ -69,11 +71,11 @@ export function placeWorn(
 ): { worn: WornItem[]; placed: WornItem } {
   const active = activeWorn(worn, pobItems);
   const entry = (slot: EquipmentSlot) =>
-    active.find((w) => w.item.slot === slot);
+    active.find((item) => item.item.slot === slot);
   const same = active.find(
-    (w) =>
-      slots.includes(w.item.slot) &&
-      signature(w.item) === signature(piece.item),
+    (item) =>
+      slots.includes(item.item.slot) &&
+      signature(item.item) === signature(piece.item),
   );
 
   let slot: EquipmentSlot;
@@ -82,9 +84,9 @@ export function placeWorn(
     slot = slots[(slots.indexOf(same.item.slot) + 1) % slots.length];
   } else {
     slot =
-      slots.find((s) => !entry(s) && !inSlot(pobItems, s)) ??
-      slots.find((s) => !entry(s)) ??
-      [...slots].sort((a, b) => entry(a)!.at - entry(b)!.at)[0];
+      slots.find((slot) => !entry(slot) && !inSlot(pobItems, slot)) ??
+      slots.find((slot) => !entry(slot)) ??
+      [...slots].sort((left, right) => entry(left)!.at - entry(right)!.at)[0];
   }
 
   const moved = same && same.item.slot !== slot ? same : undefined;
@@ -95,7 +97,9 @@ export function placeWorn(
     pob: pobSignature(pobItems, slot),
     replaced: old && !same ? { ...old, replaced: undefined } : undefined,
   };
-  const rest = active.filter((w) => w !== moved && w.item.slot !== slot);
+  const rest = active.filter(
+    (item) => item !== moved && item.item.slot !== slot,
+  );
 
   if (moved && old) {
     // As duas peças trocadas: elas invertem de lugar.
@@ -229,7 +233,10 @@ export function estimateStats(
   const plus = totalsOf(added);
   const minus = removed.map(totalsOf);
   const delta = (key: string) =>
-    Math.round((plus[key] ?? 0) - minus.reduce((s, m) => s + (m[key] ?? 0), 0));
+    Math.round(
+      (plus[key] ?? 0) -
+        minus.reduce((total, totals) => total + (totals[key] ?? 0), 0),
+    );
 
   for (const key of PLAIN) {
     const value = out[key];

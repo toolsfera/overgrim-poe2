@@ -70,8 +70,8 @@ const props = defineProps<{
   editable?: boolean;
 }>();
 const emit = defineEmits<{
-  (e: "full"): void;
-  (e: "level", value: number): void;
+  (event: "full"): void;
+  (event: "level", value: number): void;
 }>();
 const { t } = useExtI18n();
 const { ready, expText, explain, rangeText, tone, headline } = useXpView(props);

@@ -31,8 +31,8 @@ export async function runAi(
     }
 
     body = (await res.json()) as AiRunResponse;
-  } catch (e) {
-    return err({ kind: "host-unreachable", detail: (e as Error).message });
+  } catch (error) {
+    return err({ kind: "host-unreachable", detail: (error as Error).message });
   }
 
   return body.ok ? ok(body.output) : err(body.error);

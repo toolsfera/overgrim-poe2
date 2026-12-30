@@ -216,11 +216,11 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  (e: "focus-step", key: string): void;
-  (e: "toggle-pob", skillId: string, skillRef: string): void;
-  (e: "toggle-notes" | "expand"): void;
+  (event: "focus-step", key: string): void;
+  (event: "toggle-pob", skillId: string, skillRef: string): void;
+  (event: "toggle-notes" | "expand"): void;
   (
-    e: "active-target",
+    event: "active-target",
     target: { skillId: string; skillRef: string } | null,
   ): void;
 }>();
@@ -265,8 +265,15 @@ watch(target, (now) => emit("active-target", now), { immediate: true });
 
 const pobMessage = computed(() => {
   const { loading, error, items } = props.pobState;
-  if (loading) return t("build_checker.gems.cut.loading_pob");
-  if (error) return t("build_checker.gems.cut.no_pob");
+
+  if (loading) {
+    return t("build_checker.gems.cut.loading_pob");
+  }
+
+  if (error) {
+    return t("build_checker.gems.cut.no_pob");
+  }
+
   return items.length ? "" : t("build_checker.gems.cut.no_better");
 });
 

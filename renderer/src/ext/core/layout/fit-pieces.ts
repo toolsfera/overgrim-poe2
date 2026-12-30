@@ -26,7 +26,10 @@ export function wornFirst<T extends { id: string; art: string }>(
     art: wornArt.get(slot.id) ?? slot.art,
     worn: wornArt.has(slot.id),
   }));
-  return [...marked.filter((s) => s.worn), ...marked.filter((s) => !s.worn)];
+  return [
+    ...marked.filter((text) => text.worn),
+    ...marked.filter((text) => !text.worn),
+  ];
 }
 
 /**
@@ -40,28 +43,36 @@ export function fitPieces<T extends { id: string; worn: boolean }>(
   room: number,
   selected: readonly string[],
 ): Array<{ face: T[]; rest: T[] }> {
-  const count = groups.map((g) => Math.max(1, g.filter((s) => s.worn).length));
-  let left = room - count.reduce((sum, n) => sum + n, 0);
+  const count = groups.map((group) =>
+    Math.max(1, group.filter((text) => text.worn).length),
+  );
+  let left = room - count.reduce((sum, value) => sum + value, 0);
 
   for (; left > 0; left--) {
     // Quem mostra menos ganha primeiro; no empate, a ordem da tabela.
-    const growing = groups.flatMap((g, i) => (count[i] < g.length ? [i] : []));
+    const growing = groups.flatMap((group, i) =>
+      count[i] < group.length ? [i] : [],
+    );
 
     if (!growing.length) {
       break;
     }
 
-    count[growing.reduce((a, b) => (count[b] < count[a] ? b : a))]++;
+    count[
+      growing.reduce((total, right) =>
+        count[right] < count[total] ? right : total,
+      )
+    ]++;
   }
 
   return groups.map((slots, i) => {
     const face = slots.slice(0, count[i]);
-    const on = (slot: T) => selected.includes(slot.id);
+    const enabled = (slot: T) => selected.includes(slot.id);
 
-    for (const picked of slots.slice(count[i]).filter(on)) {
+    for (const picked of slots.slice(count[i]).filter(enabled)) {
       const last = face[face.length - 1];
 
-      if (!last.worn && !on(last)) {
+      if (!last.worn && !enabled(last)) {
         face.pop();
       }
 

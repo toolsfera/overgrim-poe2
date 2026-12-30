@@ -34,7 +34,7 @@ describe("nomes de gema em português", () => {
       "Morrigan's Insight",
     ];
     const missing = gems
-      .map((g) => g.name)
+      .map((gem) => gem.name)
       .filter((name) => localGemName(name) === name);
     expect(missing.filter((name) => !known.includes(name))).toEqual([]);
   });

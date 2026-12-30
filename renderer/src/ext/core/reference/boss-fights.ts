@@ -30,7 +30,8 @@ export function plainSpeech(words: string): string {
     .trim();
 }
 
-const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
+const same = (left: string, right: string) =>
+  left.toLowerCase() === right.toLowerCase();
 
 export interface FightTracker {
   /** Recebe o log na ordem; devolve o que ficou decidido com esta linha. */
@@ -55,12 +56,12 @@ export function createFightTracker(
 
       if (event.type === "load-zone") {
         const won = [...fights.values()]
-          .filter((f) => f.lines >= MIN_LINES && !f.sight.lastWords)
+          .filter((fight) => fight.lines >= MIN_LINES && !fight.sight.lastWords)
           .map(({ sight }) => ({ area, sight, sure: false }));
         // A batalha é a área inteira: sair dela vivo, depois de um tempo, é ter vencido.
         const battle = sights
           .get(area)
-          ?.sights.find((s) => s.kind === "battle");
+          ?.sights.find((sight) => sight.kind === "battle");
 
         if (battle && !died && event.ts - enteredAt >= MIN_BATTLE_MS) {
           won.push({ area, sight: battle, sure: false });
@@ -84,9 +85,9 @@ export function createFightTracker(
         speech &&
         sights
           .get(area)
-          ?.sights.find((s) =>
-            [...Object.values(s.name), ...(s.speakers ?? [])].some((n) =>
-              same(n, speech.name),
+          ?.sights.find((sight) =>
+            [...Object.values(sight.name), ...(sight.speakers ?? [])].some(
+              (count) => same(count, speech.name),
             ),
           );
 

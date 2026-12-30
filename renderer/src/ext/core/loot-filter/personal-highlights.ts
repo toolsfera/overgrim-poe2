@@ -114,7 +114,12 @@ function personalBlock(
     return null;
   }
 
-  const { r, g, b, a } = HIGHLIGHT_BORDERS[entry.purpose];
+  const {
+    r: result,
+    g: group,
+    b: right,
+    a: left,
+  } = HIGHLIGHT_BORDERS[entry.purpose];
   const replaces = new Set([
     "BaseType",
     "Class",
@@ -158,7 +163,7 @@ function personalBlock(
       line("Mirrored False"),
       line(`ItemLevel >= ${minItemLevel}`),
       ...preserved,
-      line(`SetBorderColor ${r} ${g} ${b} ${a}`),
+      line(`SetBorderColor ${result} ${group} ${right} ${left}`),
       ...(revealed
         ? [line("SetFontSize 28"), line("SetBackgroundColor 16 16 16 235")]
         : []),

@@ -94,6 +94,7 @@ export function listResaleBases(doc: FilterDocument): ResaleBase[] {
   }
 
   return [...found.values()].sort(
-    (a, b) => RESALE_GROUPS.indexOf(a.group) - RESALE_GROUPS.indexOf(b.group),
+    (left, right) =>
+      RESALE_GROUPS.indexOf(left.group) - RESALE_GROUPS.indexOf(right.group),
   );
 }

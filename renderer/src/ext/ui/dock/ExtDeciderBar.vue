@@ -175,39 +175,49 @@ const { screen, spec: layoutSpec, zonesAllowed: visible } = useOverlayZones();
 
 const availableSideWidgets = computed(() =>
   wm.widgets.value.filter(
-    (w) =>
-      !w.wmFlags.includes("menu::skip") &&
-      w.wmZorder !== "exclusive" &&
-      isSideWidgetType(w.wmType),
+    (widget) =>
+      !widget.wmFlags.includes("menu::skip") &&
+      widget.wmZorder !== "exclusive" &&
+      isSideWidgetType(widget.wmType),
   ),
 );
 const canReopenSide = computed(
   () =>
     availableSideWidgets.value.length > 0 &&
     (sideCollapsed.value ||
-      !availableSideWidgets.value.some((w) => w.wmWants === "show")),
+      !availableSideWidgets.value.some((widget) => widget.wmWants === "show")),
 );
+
 function reopenSide() {
   const target =
-    availableSideWidgets.value.find((w) => w.wmId === activeSideId.value) ??
-    availableSideWidgets.value[0];
-  if (target) focusSideWidget(wm, target.wmId);
+    availableSideWidgets.value.find(
+      (widget) => widget.wmId === activeSideId.value,
+    ) ?? availableSideWidgets.value[0];
+
+  if (target) {
+    focusSideWidget(wm, target.wmId);
+  }
 }
 
 const pinWidgets = computed(() =>
-  wm.widgets.value.filter(isPinKind).map((w) => ({
-    wmId: w.wmId,
+  wm.widgets.value.filter(isPinKind).map((widget) => ({
+    wmId: widget.wmId,
     name:
-      w.wmType === "experience-tracker" ? t("pins.area") : nameOf(w.wmType, w),
-    icon: WIDGET_TYPE_ICONS[w.wmType] ?? "pin",
-    image: widgetImage(w.wmType),
-    on: isPinned(w),
+      widget.wmType === "experience-tracker"
+        ? t("pins.area")
+        : nameOf(widget.wmType, widget),
+    icon: WIDGET_TYPE_ICONS[widget.wmType] ?? "pin",
+    image: widgetImage(widget.wmType),
+    on: isPinned(widget),
   })),
 );
 
 function togglePin(pin: { wmId: number; on: boolean }) {
-  if (pin.on) wm.hide(pin.wmId);
-  else pinWidget(wm, pin.wmId);
+  if (pin.on) {
+    wm.hide(pin.wmId);
+  } else {
+    pinWidget(wm, pin.wmId);
+  }
 }
 
 const pinning = ref(false);
@@ -240,15 +250,23 @@ const barStyle = computed(() => {
 });
 
 let publishRaf = 0;
+
 function publishHeightNow() {
   const next =
     !visible.value || atTop.value || !root.value
       ? 0
       : Math.ceil(root.value.getBoundingClientRect().height);
-  if (deciderHeight.value !== next) deciderHeight.value = next;
+
+  if (deciderHeight.value !== next) {
+    deciderHeight.value = next;
+  }
 }
+
 function publishHeight() {
-  if (publishRaf) cancelAnimationFrame(publishRaf);
+  if (publishRaf) {
+    cancelAnimationFrame(publishRaf);
+  }
+
   publishRaf = requestAnimationFrame(() => {
     publishRaf = 0;
     publishHeightNow();
@@ -257,11 +275,17 @@ function publishHeight() {
 
 const observer = new ResizeObserver(publishHeight);
 onMounted(() => {
-  if (root.value) observer.observe(root.value);
+  if (root.value) {
+    observer.observe(root.value);
+  }
+
   nextTick(publishHeight).catch(() => undefined);
 });
 onBeforeUnmount(() => {
-  if (publishRaf) cancelAnimationFrame(publishRaf);
+  if (publishRaf) {
+    cancelAnimationFrame(publishRaf);
+  }
+
   deciderHeight.value = 0;
   observer.disconnect();
 });

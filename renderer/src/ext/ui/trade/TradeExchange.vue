@@ -84,14 +84,25 @@ const units = computed(() =>
 
 function divines(name: string): number | undefined {
   // Ler a taxa refaz a conta quando os preços chegam.
-  if (!ninja.xchgRate.value) return undefined;
-  if (name === "Divine Orb") return 1;
+  if (!ninja.xchgRate.value) {
+    return undefined;
+  }
+
+  if (name === "Divine Orb") {
+    return 1;
+  }
+
   return ninja.findPriceByQuery({ ns: "ITEM", name, variant: undefined })
     ?.primaryValue;
 }
+
 const costs = computed(() => {
   const each = divines(props.item);
-  if (!each) return [];
+
+  if (!each) {
+    return [];
+  }
+
   return PAY.flatMap(([currency, name]) => {
     const paid = name === props.item ? undefined : divines(name);
     return paid ? [{ currency, amount: (each / paid) * units.value }] : [];
@@ -116,6 +127,7 @@ const site = computed(() => {
   };
   return `https://${poeWebApi()}/trade2/exchange/poe2/${encodeURIComponent(props.league)}?q=${encodeURIComponent(JSON.stringify(query))}`;
 });
+
 function openRates() {
   tradeTarget.value = undefined;
   openWidget?.("ext-currency-exchange");

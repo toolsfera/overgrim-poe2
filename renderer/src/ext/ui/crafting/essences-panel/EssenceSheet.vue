@@ -55,10 +55,10 @@ const { slotList, effectText } = useEssenceText();
 
 /** O que ela dá em cada peça, com as iguais juntas. */
 const everywhere = (row: Pick<EssenceRow, "cells">) =>
-  ESSENCE_GUIDE_GROUP_IDS.flatMap((g) =>
-    row.cells[g].lines.map(({ slots, effects }) => ({
-      label: row.cells[g].wholeGroup
-        ? t(`crafting.essences.group.${g}`)
+  ESSENCE_GUIDE_GROUP_IDS.flatMap((group) =>
+    row.cells[group].lines.map(({ slots, effects }) => ({
+      label: row.cells[group].wholeGroup
+        ? t(`crafting.essences.group.${group}`)
         : slotList(slots),
       value: effectText(effects),
     })),

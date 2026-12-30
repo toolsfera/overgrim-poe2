@@ -34,8 +34,11 @@ export function evaluateWaystone(
     context.weights.danger.properties,
   );
   const dangerScore =
-    sum(hits.filter((h) => h.decision === "warning").map((h) => h.severity)) +
-    sum(dangerFromProperties.map((c) => c.points));
+    sum(
+      hits
+        .filter((hit) => hit.decision === "warning")
+        .map((hit) => hit.severity),
+    ) + sum(dangerFromProperties.map((property) => property.points));
 
   const valueContributions = [
     ...tierContribution(input, context.weights.value.pointsPerTier),
@@ -50,7 +53,9 @@ export function evaluateWaystone(
       contributions: dangerFromProperties,
     },
     value: {
-      score: round(sum(valueContributions.map((c) => c.points))),
+      score: round(
+        sum(valueContributions.map((contribution) => contribution.points)),
+      ),
       contributions: valueContributions,
     },
     verdict: decideVerdict(hits, dangerScore, context.weights),
@@ -115,7 +120,7 @@ function decideVerdict(
   dangerScore: number,
   weights: WaystoneWeights,
 ): Verdict {
-  if (hits.some((h) => h.decision === "deadly")) {
+  if (hits.some((hit) => hit.decision === "deadly")) {
     return "skip";
   }
 

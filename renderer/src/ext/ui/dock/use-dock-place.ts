@@ -58,42 +58,73 @@ export function useDockPlace(
   let measureRaf = 0;
   const menuObserver = new ResizeObserver(() => measureMenu());
   let observed: Array<Element | null> = [];
+
   function measureMenuNow() {
     const menu = document.querySelector(MENU_SELECTOR);
-    const xp = document.querySelector(XP_SELECTOR);
-    if (menu !== observed[0] || xp !== observed[1]) {
+    const element = document.querySelector(XP_SELECTOR);
+
+    if (menu !== observed[0] || element !== observed[1]) {
       menuObserver.disconnect();
-      observed = [menu, xp];
-      for (const el of observed) if (el) menuObserver.observe(el);
+      observed = [menu, element];
+
+      for (const el of observed) {
+        if (el) {
+          menuObserver.observe(el);
+        }
+      }
     }
+
     const dock = root.value;
+
     if (!dock || !visible.value) {
-      if (menuBottom.value !== 0) menuBottom.value = 0;
-      if (coversXp.value !== false) coversXp.value = false;
+      if (menuBottom.value !== 0) {
+        menuBottom.value = 0;
+      }
+
+      if (coversXp.value !== false) {
+        coversXp.value = false;
+      }
+
       return;
     }
-    const d = dock.getBoundingClientRect();
-    const x = xp?.getBoundingClientRect();
+
+    const rect = dock.getBoundingClientRect();
+    const boundingClientRect = element?.getBoundingClientRect();
     const nextCovers =
-      !!x?.width &&
-      x.left < d.right &&
-      x.right > d.left &&
-      x.bottom > d.top &&
-      x.top > window.innerHeight * XP_ZONE;
-    if (coversXp.value !== nextCovers) coversXp.value = nextCovers;
+      !!boundingClientRect?.width &&
+      boundingClientRect.left < rect.right &&
+      boundingClientRect.right > rect.left &&
+      boundingClientRect.bottom > rect.top &&
+      boundingClientRect.top > window.innerHeight * XP_ZONE;
+
+    if (coversXp.value !== nextCovers) {
+      coversXp.value = nextCovers;
+    }
+
     if (!menu) {
-      if (menuBottom.value !== 0) menuBottom.value = 0;
+      if (menuBottom.value !== 0) {
+        menuBottom.value = 0;
+      }
+
       return;
     }
+
     const nextBottom = occupiedTop(
       [menu.getBoundingClientRect(), stripBox.value],
       window.innerHeight,
-      d,
+      rect,
     );
-    if (menuBottom.value !== nextBottom) menuBottom.value = nextBottom;
+
+    if (menuBottom.value !== nextBottom) {
+      menuBottom.value = nextBottom;
+    }
   }
+
   function measureMenu() {
-    if (measureRaf) cancelAnimationFrame(measureRaf);
+    if (measureRaf) {
+      cancelAnimationFrame(measureRaf);
+    }
+
     measureRaf = requestAnimationFrame(() => {
       measureRaf = 0;
       measureMenuNow();
@@ -102,7 +133,9 @@ export function useDockPlace(
 
   /** Preso e sem largura escolhida: toda a largura que as janelas soltas e a coluna lateral deixam. */
   const space = computed(() => {
-    if (!layout.value.dockFill || pos.value || resizing.value) return null;
+    if (!layout.value.dockFill || pos.value || resizing.value) {
+      return null;
+    }
 
     const edge = edgePadding();
     const reserve = sideReserve(sideColumnWidth.value);
@@ -125,10 +158,14 @@ export function useDockPlace(
     const style: Record<string, string> = { width: `${width.value}vw` };
     const edge = edgePadding();
     const bottomEdge = zoneBottom(deciderHeight.value, edge);
+
     if (space.value) {
       style.width = `${space.value.width}px`;
       style.left = `${space.value.left + edge}px`;
-    } else if (!pos.value) style[layout.value.dockSide] = `${edge}px`;
+    } else if (!pos.value) {
+      style[layout.value.dockSide] = `${edge}px`;
+    }
+
     if (pos.value) {
       // Mesmo com a largura mudando ao abrir uma aba, o painel não sai da tela.
       style.left = `min(${pos.value.x}vw, ${100 - width.value}vw)`;
@@ -143,6 +180,7 @@ export function useDockPlace(
       style.top = `${Math.ceil(top)}px`;
       style.bottom = `${bottomEdge}px`;
     }
+
     return style;
   });
 
@@ -151,7 +189,10 @@ export function useDockPlace(
     nextTick(measureMenu).catch(() => undefined);
   });
   onBeforeUnmount(() => {
-    if (measureRaf) cancelAnimationFrame(measureRaf);
+    if (measureRaf) {
+      cancelAnimationFrame(measureRaf);
+    }
+
     window.removeEventListener("resize", measureMenu);
     menuObserver.disconnect();
     coversXp.value = false;
@@ -171,12 +212,12 @@ export function useDockPlace(
       deciderHeight.value,
       sideColumnWidth.value,
       (
-        wm.widgets.value.find((w) => w.wmType === "menu") as
+        wm.widgets.value.find((widget) => widget.wmType === "menu") as
           WidgetMenu | undefined
       )?.anchor,
       wm.widgets.value
-        .filter((w) => w.wmType === "experience-tracker")
-        .map((w) => [w.wmWants, (w as WidgetMenu).anchor]),
+        .filter((widget) => widget.wmType === "experience-tracker")
+        .map((widget) => [widget.wmWants, (widget as WidgetMenu).anchor]),
     ],
     () => nextTick(measureMenu).catch(() => undefined),
     { deep: true },

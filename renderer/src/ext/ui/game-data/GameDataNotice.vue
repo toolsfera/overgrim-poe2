@@ -84,6 +84,7 @@ const icon = computed(() => {
 const appReady = computed(
   () => Host.updateInfo.value.state === "update-downloaded",
 );
+
 function restartApp() {
   Host.sendEvent({
     name: "CLIENT->MAIN::user-action",

@@ -57,7 +57,10 @@ export function useAugments() {
 
   function divines(name: string): number | undefined {
     // Ler a taxa refaz a tabela quando os preços chegam.
-    if (!ninja.xchgRate.value) return undefined;
+    if (!ninja.xchgRate.value) {
+      return undefined;
+    }
+
     return ninja.findPriceByQuery({ ns: "ITEM", name })?.primaryValue;
   }
 
@@ -68,13 +71,13 @@ export function useAugments() {
   const slot = ref("");
   const groups = computed(() =>
     AUGMENT_GROUP_IDS.filter(
-      (g) => !slot.value || AUGMENT_GROUP_SLOTS[g].includes(slot.value),
+      (group) => !slot.value || AUGMENT_GROUP_SLOTS[group].includes(slot.value),
     ),
   );
   const slotGroups = computed(() =>
-    AUGMENT_GROUP_IDS.map((g) => ({
-      label: t(`crafting.augments.group.${g}`),
-      slots: AUGMENT_GROUP_SLOTS[g].map((id) => ({
+    AUGMENT_GROUP_IDS.map((group) => ({
+      label: t(`crafting.augments.group.${group}`),
+      slots: AUGMENT_GROUP_SLOTS[group].map((id) => ({
         id,
         label: slotName(id),
       })),
@@ -83,9 +86,9 @@ export function useAugments() {
 
   /** "Tarja, Broquel" ou "Escudos" quando são os quatro. */
   function slotLabel(slots: string[]) {
-    const shields = SHIELD_SLOTS.every((s) => slots.includes(s));
+    const shields = SHIELD_SLOTS.every((section) => slots.includes(section));
     const rest = shields
-      ? slots.filter((s) => !SHIELD_SLOTS.includes(s))
+      ? slots.filter((section) => !SHIELD_SLOTS.includes(section))
       : slots;
     return [
       ...(shields ? [t("crafting.augments.shields")] : []),
@@ -102,26 +105,32 @@ export function useAugments() {
     line: AugmentCellLine,
     cell: AugmentCellLine[],
   ) {
-    if (line.slots.length) return slotLabel(line.slots);
-    if (cell.length === 1) return "";
+    if (line.slots.length) {
+      return slotLabel(line.slots);
+    }
+
+    if (cell.length === 1) {
+      return "";
+    }
+
     const rest = genericSlots(group, cell);
     return rest ? slotLabel(rest) : t("crafting.augments.others");
   }
 
   /** Runas comuns pela família no idioma do jogo, depois pela versão. */
   function sortRunes(list: Augment[]) {
-    const key = (a: Augment) => {
-      const { family, tier } = runeTier(a.name);
+    const key = (augment: Augment) => {
+      const { family, tier } = runeTier(augment.name);
       return { family: localItemName(family), tier };
     };
     return list
-      .map((a) => ({ a, k: key(a) }))
+      .map((augment) => ({ a: augment, k: key(augment) }))
       .sort(
-        (x, y) =>
-          x.k.family.localeCompare(y.k.family, locale.value) ||
-          x.k.tier - y.k.tier,
+        (left, right) =>
+          left.k.family.localeCompare(right.k.family, locale.value) ||
+          left.k.tier - right.k.tier,
       )
-      .map((x) => x.a);
+      .map((entry) => entry.a);
   }
 
   const allSections = computed(() => {
@@ -134,28 +143,35 @@ export function useAugments() {
         hint: SECTION_HINTS.has(id)
           ? t(`crafting.augments.section_hint.${id}`)
           : "",
-        rows: list.flatMap((a) => {
-          const full = augmentCells(a);
+        rows: list.flatMap((augment) => {
+          const full = augmentCells(augment);
           const raw = { ...full };
-          if (slot.value)
-            for (const g of groups.value)
-              raw[g] = augmentCellForSlot(raw[g], slot.value);
-          if (slot.value && !groups.value.some((g) => raw[g].length)) return [];
-          const parts: string[] = [a.name, title];
+
+          if (slot.value) {
+            for (const group of groups.value) {
+              raw[group] = augmentCellForSlot(raw[group], slot.value);
+            }
+          }
+
+          if (slot.value && !groups.value.some((group) => raw[group].length)) {
+            return [];
+          }
+
+          const parts: string[] = [augment.name, title];
           const view = (from: typeof full) =>
             Object.fromEntries(
-              AUGMENT_GROUP_IDS.map((g) => [
-                g,
-                from[g].map((line) => {
+              AUGMENT_GROUP_IDS.map((group) => [
+                group,
+                from[group].map((line) => {
                   const shown = {
-                    where: where(g, line, from[g]),
+                    where: where(group, line, from[group]),
                     lines: translateStatLines(line.lines),
                     bonded: translateStatLines(line.bonded),
                   };
                   parts.push(
                     shown.where,
-                    ...shown.lines.map((l) => l.text),
-                    ...shown.bonded.map((l) => l.text),
+                    ...shown.lines.map((line) => line.text),
+                    ...shown.bonded.map((line) => line.text),
                     ...line.lines,
                   );
                   return shown;
@@ -163,24 +179,26 @@ export function useAugments() {
               ]),
             );
           const cells = view(raw);
-          const name = localItemName(a.name);
+          const name = localItemName(augment.name);
           const tags = [
-            a.level > 0 ? t("crafting.augments.level", [a.level]) : "",
-            a.limit === 1 && id === "soulCore"
+            augment.level > 0
+              ? t("crafting.augments.level", [augment.level])
+              : "",
+            augment.limit === 1 && id === "soulCore"
               ? t("crafting.augments.one_per_item")
               : "",
           ]
             .filter(Boolean)
             .join(", ");
           const row = {
-            id: a.name,
+            id: augment.name,
             name,
             tags,
-            icon: itemIcon(a.name),
+            icon: itemIcon(augment.name),
             cells,
             // Sem peça escolhida é a mesma coisa: não refaz a conta.
             all: slot.value ? view(full) : cells,
-            value: divines(a.name),
+            value: divines(augment.name),
             haystack: searchHaystack([name, ...parts]),
           };
           return [row];
@@ -191,19 +209,22 @@ export function useAugments() {
 
   const query = toRef(guideQueries, "augments");
   const total = computed(() =>
-    allSections.value.reduce((n, s) => n + s.rows.length, 0),
+    allSections.value.reduce(
+      (total, section) => total + section.rows.length,
+      0,
+    ),
   );
   const sections = computed(() => {
     const terms = searchTerms(query.value);
     return allSections.value
-      .map((s) => ({
-        ...s,
-        rows: s.rows.filter((r) => matchesSearch(r.haystack, terms)),
+      .map((section) => ({
+        ...section,
+        rows: section.rows.filter((row) => matchesSearch(row.haystack, terms)),
       }))
-      .filter((s) => s.rows.length);
+      .filter((section) => section.rows.length);
   });
   const { sort, sorted, sortBy, ariaSort } = useSort(
-    computed(() => sections.value.flatMap((s) => s.rows)),
+    computed(() => sections.value.flatMap((section) => section.rows)),
     {
       name: { value: (row) => row.name },
       price: { value: (row) => row.value, first: "desc" },
@@ -224,7 +245,7 @@ export function useAugments() {
       : sections.value,
   );
   const shown = computed(() =>
-    sections.value.reduce((n, s) => n + s.rows.length, 0),
+    sections.value.reduce((total, section) => total + section.rows.length, 0),
   );
 
   return {

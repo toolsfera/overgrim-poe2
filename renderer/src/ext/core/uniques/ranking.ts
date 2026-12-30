@@ -209,22 +209,22 @@ export function rankUniques(
       live: divine !== reference.divine,
       others: lines
         .filter((line) => line !== reference)
-        .sort((a, b) => b.divine - a.divine),
+        .sort((left, right) => right.divine - left.divine),
     });
   }
 
   entries.sort(
-    (a, b) =>
-      b.adjusted - a.adjusted ||
-      b.listings - a.listings ||
-      a.name.localeCompare(b.name),
+    (left, right) =>
+      right.adjusted - left.adjusted ||
+      right.listings - left.listings ||
+      left.name.localeCompare(right.name),
   );
 
   return {
     ranked: entries.map((entry, i) => ({ ...entry, rank: i + 1 })),
     unpriced: known
       .filter((unique) => !byName.has(unique.name))
-      .sort((a, b) => a.name.localeCompare(b.name)),
+      .sort((left, right) => left.name.localeCompare(right.name)),
   };
 }
 
@@ -258,7 +258,7 @@ export function findInRanking(
   item: { name: string; base: string; corrupted: boolean },
   rules: RankingRules = DEFAULT_RANKING_RULES,
 ): UniqueMatch | undefined {
-  const entry = ranking.ranked.find((u) => u.name === item.name);
+  const entry = ranking.ranked.find((unique) => unique.name === item.name);
 
   if (!entry) {
     return undefined;
@@ -268,7 +268,7 @@ export function findInRanking(
     (line) => line.base === item.base,
   );
   const line =
-    lines.find((l) => Boolean(l.corrupted) === item.corrupted) ??
+    lines.find((line) => Boolean(line.corrupted) === item.corrupted) ??
     (item.corrupted ? undefined : lines[0]);
 
   if (!line || line === entry.reference) {

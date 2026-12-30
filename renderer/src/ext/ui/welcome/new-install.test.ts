@@ -9,9 +9,11 @@ it("começa com a skin da marca, o menu inteiro e nada em inglês ou do PoE1", (
   const read = (file: string) => fs.readFileSync(path.join(web, file), "utf8");
   expect(DEFAULT_SKIN_ID).toBe("overgrim");
   expect(read("overlay/WidgetMenu.vue")).toMatch(/^\s*alwaysShow: true,/m);
+
   for (const file of [
     "stash-search/WidgetStashSearch.vue",
     "overlay/WidgetImageStrip.vue",
-  ])
+  ]) {
     expect(read(file)).not.toContain("defaultInstances");
+  }
 });

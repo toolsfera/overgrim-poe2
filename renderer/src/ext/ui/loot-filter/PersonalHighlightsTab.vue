@@ -100,6 +100,7 @@ const groups = computed(() => [
   },
 ]);
 const layout = useTemplateRef("layout");
+
 function pick(view: (typeof views)[number]) {
   currentView.value = view;
   return layout.value?.reveal();
@@ -109,7 +110,11 @@ function addSuggestions(suggestions: PersonalHighlight[]) {
   const additions = suggestions.filter(
     (entry) => !alreadyAdded.value.has(entry.baseType),
   );
-  if (!additions.length) return;
+
+  if (!additions.length) {
+    return;
+  }
+
   setPersonalHighlights({
     enabled:
       (!!sourceDoc.value && supportsPersonalHighlights(sourceDoc.value)) ||

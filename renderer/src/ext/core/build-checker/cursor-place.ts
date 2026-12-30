@@ -22,26 +22,26 @@ export function itemPlace(
   cursor: { x: number; y: number },
   screen: { width: number; height: number },
 ): ItemPlace | undefined {
-  const x = (cursor.x - screen.width) / screen.height + PANEL_WIDTH;
-  const y = cursor.y / screen.height;
+  const posX = (cursor.x - screen.width) / screen.height + PANEL_WIDTH;
+  const posY = cursor.y / screen.height;
 
-  if (x < 0) {
+  if (posX < 0) {
     return cursor.x < screen.width / 2 ? { kind: "loose" } : undefined;
   }
 
-  if (y >= BAG_TOP) {
+  if (posY >= BAG_TOP) {
     return { kind: "loose" };
   }
 
-  if (y < WORN_TOP || y > WORN_BOTTOM) {
+  if (posY < WORN_TOP || posY > WORN_BOTTOM) {
     return undefined;
   }
 
-  if (x < OTHER_SET || x > PANEL_WIDTH - OTHER_SET) {
+  if (posX < OTHER_SET || posX > PANEL_WIDTH - OTHER_SET) {
     return undefined;
   }
 
-  const offset = x - PANEL_WIDTH / 2;
+  const offset = posX - PANEL_WIDTH / 2;
   return {
     kind: "worn",
     side: Math.abs(offset) <= MIDDLE ? "middle" : offset < 0 ? "left" : "right",

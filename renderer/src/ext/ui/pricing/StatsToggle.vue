@@ -37,11 +37,13 @@ const emit = defineEmits<{ (event: "toggle"): void }>();
 const { t } = useExtI18n();
 const label = computed(() => {
   const counts = [props.selected, props.total];
+
   if (props.collapsed) {
     return props.selected
       ? t("stats_filter.closed", counts)
       : t("stats_filter.none_closed");
   }
+
   return props.selected
     ? t("stats_filter.open", counts)
     : t("stats_filter.none_open");

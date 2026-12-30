@@ -169,7 +169,7 @@ const props = defineProps<{
   view: "build" | "craft";
 }>();
 const emit = defineEmits<{
-  (e: "add", entries: PersonalHighlight[]): void;
+  (event: "add", entries: PersonalHighlight[]): void;
 }>();
 const { t, locale } = useExtI18n();
 const build = selectedBuild;
@@ -178,13 +178,19 @@ const craftData = ref<CommunityCraftingBases>();
 const craftFailed = ref(false);
 onMounted(() => {
   loadBases().then((result) => {
-    if (result.isOk()) baseData.value = result.value;
+    if (result.isOk()) {
+      baseData.value = result.value;
+    }
   });
   loadCommunityCraftingBases().then((result) => {
-    if (result.isOk()) craftData.value = result.value;
-    else craftFailed.value = true;
+    if (result.isOk()) {
+      craftData.value = result.value;
+    } else {
+      craftFailed.value = true;
+    }
   });
 });
+
 function normalize(value: string) {
   return value.normalize("NFD").replace(/\p{M}/gu, "").trim().toLowerCase();
 }
@@ -226,8 +232,13 @@ const candidateData = computed(() => {
 const aiReasons = ref(new Map<string, string>());
 const ai = computed(() => getAddonSettings(getSavedConfig()).ai);
 const aiUnavailable = computed(() => {
-  if (!ai.value.enabled) return "disabled";
-  if (!ai.value.command.trim()) return "not-configured";
+  if (!ai.value.enabled) {
+    return "disabled";
+  }
+
+  if (!ai.value.command.trim()) {
+    return "not-configured";
+  }
 });
 const canAskAi = computed(
   () => !aiUnavailable.value && !!build.value && candidateData.value.length > 0,
@@ -251,7 +262,10 @@ const buildRows = computed(() => {
   const seen = new Set<string>();
   return ordered
     .filter((row) => {
-      if (seen.has(row.baseType)) return false;
+      if (seen.has(row.baseType)) {
+        return false;
+      }
+
       seen.add(row.baseType);
       return true;
     })
@@ -260,7 +274,10 @@ const buildRows = computed(() => {
 });
 
 const craftRows = computed(() => {
-  if (!craftData.value) return [];
+  if (!craftData.value) {
+    return [];
+  }
+
   const classes = new Set([
     ...candidates.value.map((base) => base.itemClass),
     ...(build.value?.character.items.flatMap(
@@ -273,7 +290,8 @@ const craftRows = computed(() => {
       return base && classes.has(base.itemClass) ? [{ ...base, rank }] : [];
     })
     .sort(
-      (a, b) => Number(b.rank === "preferred") - Number(a.rank === "preferred"),
+      (left, right) =>
+        Number(right.rank === "preferred") - Number(left.rank === "preferred"),
     )
     .slice(0, 8);
 });
@@ -314,19 +332,28 @@ const selectedEntries = computed<PersonalHighlight[]>(() =>
       minItemLevel,
     })),
 );
+
 function addSelected() {
-  if (!selectedEntries.value.length) return;
+  if (!selectedEntries.value.length) {
+    return;
+  }
+
   emit("add", selectedEntries.value);
   selectedNames.value = [];
 }
 
 async function askAi() {
   const current = build.value;
-  if (!current || !canAskAi.value || busy.value) return;
+
+  if (!current || !canAskAi.value || busy.value) {
+    return;
+  }
+
   const data = candidateData.value;
   busy.value = true;
   aiError.value = null;
   aiNoMatches.value = false;
+
   try {
     const response = await runAi(
       buildSuggestionsPrompt(
@@ -336,11 +363,16 @@ async function askAi() {
         locale.value,
       ),
     );
-    if (current !== build.value) return;
+
+    if (current !== build.value) {
+      return;
+    }
+
     if (response.isErr()) {
       aiError.value = response.error;
       return;
     }
+
     aiReasons.value = readHighlightSuggestions(
       response.value,
       new Set(data.map((base) => base.name)),

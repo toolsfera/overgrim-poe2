@@ -41,7 +41,9 @@ it("cada uma tem o seu tempo; sem desfazer, sai da lista", () => {
   toggleSwap(other);
   vi.advanceTimersByTime(1000);
   expect(isSwapPending(other)).toBe(true);
-  expect(doneSwapsOf("pob:a.xml").map((s) => s.skill)).toEqual([mark.skill]);
+  expect(doneSwapsOf("pob:a.xml").map((swap) => swap.skill)).toEqual([
+    mark.skill,
+  ]);
 });
 
 it("trocar de build antes do tempo não marca na outra", () => {

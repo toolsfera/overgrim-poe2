@@ -49,9 +49,13 @@ export function useBuildAnalysis(
     flush: "sync",
   });
   onBeforeUnmount(() => (buildPending.value = false));
+
   function doneReading() {
-    if (!restoring) reading.value = false;
+    if (!restoring) {
+      reading.value = false;
+    }
   }
+
   /** O link salvo já foi baixado (ou falhou): a leitura pode se dar por encerrada. */
   function finishRestore() {
     restoring = false;
@@ -97,8 +101,10 @@ export function useBuildAnalysis(
   const pastedPlan = ref<string | null>(null);
   /** De onde veio a build, para guardar as peças trocadas de cada uma. */
   const buildKey = computed(() => {
-    if (pastedXml.value)
+    if (pastedXml.value) {
       return props.config.pobLink ? `link:${props.config.pobLink}` : "code";
+    }
+
     return props.config.pobFile ? `pob:${props.config.pobFile}` : "";
   });
   // Trocar uma peça pelo atalho ou marcar uma gema como trocada (ou desfazer) refaz a análise.
@@ -106,13 +112,17 @@ export function useBuildAnalysis(
     () =>
       JSON.stringify([wornGearOf(buildKey.value), doneSwapsOf(buildKey.value)]),
     () => {
-      if (analysis.value) inBackground(analyze());
+      if (analysis.value) {
+        inBackground(analyze());
+      }
     },
   );
   watch(
     [() => props.config.pobFile, () => props.config.planFile, pastedXml],
     () => {
-      if (selectedBuild.value === analysis.value) selectedBuild.value = null;
+      if (selectedBuild.value === analysis.value) {
+        selectedBuild.value = null;
+      }
     },
     { flush: "sync" },
   );
@@ -123,7 +133,11 @@ export function useBuildAnalysis(
 
   async function refreshLists() {
     busy.value = true;
-    if (logOn.value) await refreshLive();
+
+    if (logOn.value) {
+      await refreshLive();
+    }
+
     const lists: Array<[BuildFileKind, typeof pobFiles]> = [
       ["pob", pobFiles],
       ["plan", planFiles],
@@ -131,17 +145,25 @@ export function useBuildAnalysis(
     const failures: string[] = [];
     const { pobFile, planFile } = props.config;
     const chosen = { pob: pobFile, plan: planFile };
+
     for (const [kind, target] of lists) {
       const result = await listBuildFiles(kind);
+
       if (result.isOk()) {
         target.value = result.value.files;
-        if (kind === "pob") pobFolder.value = result.value.folder;
+
+        if (kind === "pob") {
+          pobFolder.value = result.value.folder;
+        }
       }
       // Quem não usa PoB não tem a pasta dele: só é erro com um arquivo de lá escolhido.
-      else if (result.error.kind !== "folder-not-found" || chosen[kind])
+      else if (result.error.kind !== "folder-not-found" || chosen[kind]) {
         failures.push(fileError(result.error));
-      else if (kind === "pob") pobFolder.value = result.error.folder;
+      } else if (kind === "pob") {
+        pobFolder.value = result.error.folder;
+      }
     }
+
     busy.value = false;
     errors.value = failures;
     await analyze();
@@ -149,13 +171,19 @@ export function useBuildAnalysis(
 
   /** O guia vale sozinho para os avisos de nível: não precisa de build para comparar. */
   let ownPlan: BuildPlan | null = null;
+
   function publishPlan(json: string | undefined) {
     const plan = json ? parseBuildPlan(json).unwrapOr(null) : null;
-    if (plan || selectedPlan.value === ownPlan) selectedPlan.value = plan;
+
+    if (plan || selectedPlan.value === ownPlan) {
+      selectedPlan.value = plan;
+    }
+
     ownPlan = plan;
   }
 
   let analysisRequest = 0;
+
   async function analyze() {
     const request = ++analysisRequest;
     const { pobFile, planFile } = props.config;
@@ -163,33 +191,60 @@ export function useBuildAnalysis(
     const failures: string[] = [];
 
     let planJson = pastedPlan.value ?? undefined;
+
     if (planJson === undefined && planFile) {
       const read = await readBuildFile("plan", planFile);
-      if (read.isErr()) failures.push(fileError(read.error));
-      else planJson = read.value;
+
+      if (read.isErr()) {
+        failures.push(fileError(read.error));
+      } else {
+        planJson = read.value;
+      }
     }
-    if (request !== analysisRequest) return;
+
+    if (request !== analysisRequest) {
+      return;
+    }
+
     publishPlan(planJson);
+
     if (!pastedXml.value && !pobFile) {
       analysis.value = null;
+
       // Sem falha aqui, fica na tela a da lista de arquivos.
-      if (failures.length) errors.value = failures;
+      if (failures.length) {
+        errors.value = failures;
+      }
+
       busy.value = false;
       doneReading();
       return;
     }
 
     let xml = pastedXml.value;
+
     if (xml === null && pobFile) {
       const read = await readBuildFile("pob", pobFile);
-      if (read.isErr()) failures.push(fileError(read.error));
-      else xml = read.value;
+
+      if (read.isErr()) {
+        failures.push(fileError(read.error));
+      } else {
+        xml = read.value;
+      }
     }
+
     const rules = await loadBuildCheckerRules();
-    if (request !== analysisRequest) return;
-    if (rules.isErr()) failures.push(rules.error);
+
+    if (request !== analysisRequest) {
+      return;
+    }
+
+    if (rules.isErr()) {
+      failures.push(rules.error);
+    }
 
     analysis.value = null;
+
     if (xml !== null && rules.isOk()) {
       const worn = wornGearOf(buildKey.value);
       analyzedXml = xml;
@@ -197,13 +252,16 @@ export function useBuildAnalysis(
         swaps: doneSwapsOf(buildKey.value),
         savedAt: pastedXml.value
           ? undefined
-          : pobFiles.value.find((f) => f.file === pobFile)?.modifiedMs,
+          : pobFiles.value.find((file) => file.file === pobFile)?.modifiedMs,
       }).match(
         (value) => (analysis.value = value),
-        (e: AnalysisError) =>
-          failures.push(t("build_checker.errors.parse", { detail: e.detail })),
+        (error: AnalysisError) =>
+          failures.push(
+            t("build_checker.errors.parse", { detail: error.detail }),
+          ),
       );
     }
+
     errors.value = failures;
     busy.value = false;
     doneReading();
@@ -211,10 +269,10 @@ export function useBuildAnalysis(
 
   /** Para chamadas sem await (eventos, watch): uma falha inesperada vira mensagem. */
   function inBackground(task: Promise<void>) {
-    task.catch((e: unknown) => {
+    task.catch((error: unknown) => {
       busy.value = false;
       reading.value = false;
-      errors.value = [String(e)];
+      errors.value = [String(error)];
     });
   }
 
@@ -234,7 +292,7 @@ export function useBuildAnalysis(
     analyze,
     inBackground,
     undoWorn: (slot: EquipmentSlot) => undoWorn(buildKey.value, slot),
-    undoSwap: (at: number) => undoSwap(buildKey.value, at),
+    undoSwap: (time: number) => undoSwap(buildKey.value, time),
   };
 }
 

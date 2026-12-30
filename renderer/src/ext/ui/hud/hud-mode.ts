@@ -87,10 +87,14 @@ export function hudLeft(
   const top = bottom - own.height;
   const inRow = others
     .filter((box) => box.bottom > top && box.top < bottom)
-    .sort((a, b) => a.left - b.left);
+    .sort((left, right) => left.left - right.left);
   let left = edge;
-  for (const box of inRow)
-    if (box.left < left + own.width + GAP && box.right + GAP > left)
+
+  for (const box of inRow) {
+    if (box.left < left + own.width + GAP && box.right + GAP > left) {
       left = box.right + GAP;
+    }
+  }
+
   return left + own.width > screen.width - edge ? edge : left;
 }

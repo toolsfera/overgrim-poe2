@@ -41,7 +41,10 @@ const content = ref<HTMLElement | null>(null);
 let popup: Instance | undefined;
 
 onMounted(() => {
-  if (!anchor.value || !content.value) return;
+  if (!anchor.value || !content.value) {
+    return;
+  }
+
   popup = tippy(anchor.value, {
     content: content.value,
     appendTo: () => document.body,

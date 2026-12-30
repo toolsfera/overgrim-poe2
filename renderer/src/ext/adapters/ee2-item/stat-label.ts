@@ -30,11 +30,13 @@ export function statLabelFromLines(
     return undefined;
   }
 
-  const escaped = parts.map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  const re = new RegExp(`^${escaped.join(NUMBER)}`);
+  const escaped = parts.map((part) =>
+    part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+  );
+  const exp = new RegExp(`^${escaped.join(NUMBER)}`);
 
   for (const line of lines) {
-    const match = line.trim().match(re);
+    const match = line.trim().match(exp);
 
     if (!match) {
       continue;

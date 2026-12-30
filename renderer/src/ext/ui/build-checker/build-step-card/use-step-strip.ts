@@ -44,12 +44,18 @@ export function useStepStrip(
   const busy = computed(
     () =>
       !!wm?.widgets.value.some(
-        (w) => w.wmZorder === "exclusive" && w.wmWants === "show",
+        (widget) =>
+          widget.wmZorder === "exclusive" && widget.wmWants === "show",
       ),
   );
   watch([busy, open], ([isBusy, isOpen]) => {
-    if (isBusy || isOpen) stepPushed.value = false;
-    if (isOpen) checkSnooze();
+    if (isBusy || isOpen) {
+      stepPushed.value = false;
+    }
+
+    if (isOpen) {
+      checkSnooze();
+    }
   });
 
   const v3Active = computed(() => getAddonSettings(AppConfig()).layout.dock);
@@ -65,11 +71,19 @@ export function useStepStrip(
 
   function measureMenu() {
     const menu = document.querySelector(MENU_SELECTOR);
+
     if (menu !== observedMenu) {
-      if (observedMenu) menuObserver.unobserve(observedMenu);
-      if (menu) menuObserver.observe(menu);
+      if (observedMenu) {
+        menuObserver.unobserve(observedMenu);
+      }
+
+      if (menu) {
+        menuObserver.observe(menu);
+      }
+
       observedMenu = menu;
     }
+
     const rect = menu?.getBoundingClientRect();
     menuBottom.value = rect?.height ? Math.ceil(rect.bottom) : 0;
   }
@@ -91,24 +105,40 @@ export function useStepStrip(
   useDialog(
     () => stepChipOpen.value || openGroup.value !== null,
     () => {
-      if (openGroup.value !== null) openGroup.value = null;
-      else stepChipOpen.value = false;
+      if (openGroup.value !== null) {
+        openGroup.value = null;
+      } else {
+        stepChipOpen.value = false;
+      }
     },
   );
 
   const visible = computed(() => {
-    if (!stepReady.value || busy.value) return false;
-    if (stepPushed.value) return true;
-    if (!open.value || stepSnoozed.value) return false;
+    if (!stepReady.value || busy.value) {
+      return false;
+    }
+
+    if (stepPushed.value) {
+      return true;
+    }
+
+    if (!open.value || stepSnoozed.value) {
+      return false;
+    }
+
     if (v3Active.value && !layoutSpec.value.showStepInline) {
       return stepChipOpen.value;
     }
+
     return true;
   });
 
   watch(visible, (vis) => {
-    if (!vis) openGroup.value = null;
-    else nextTick(measureMenu).catch(() => undefined);
+    if (!vis) {
+      openGroup.value = null;
+    } else {
+      nextTick(measureMenu).catch(() => undefined);
+    }
   });
 
   const strip = useMenuStrip(visible);
@@ -117,6 +147,7 @@ export function useStepStrip(
     const target = compactRow.value
       ? compactBar.value?.closest(".ext-step__frame")
       : aside.value;
+
     if (target && visible.value) {
       measuredHeight.value = Math.ceil(target.getBoundingClientRect().height);
     }
@@ -126,6 +157,7 @@ export function useStepStrip(
     ([el, bar, isVis, isCompact]) => {
       heightObserver.disconnect();
       const target = isCompact ? bar?.closest(".ext-step__frame") : el;
+
       if (target && isVis) {
         heightObserver.observe(target);
         measuredHeight.value = Math.ceil(target.getBoundingClientRect().height);
@@ -146,6 +178,7 @@ export function useStepStrip(
         height: "auto",
       };
     }
+
     const { left, top, width, height } = strip.value;
     return {
       left: `${left}px`,
@@ -160,18 +193,20 @@ export function useStepStrip(
       stripBox.value = null;
       return;
     }
+
     if (compactRow.value) {
       const edge = edgePadding();
       const top = menuBottom.value ? menuBottom.value + 6 : edge;
-      const h = measuredHeight.value || 48;
+      const height = measuredHeight.value || 48;
       stripBox.value = {
         left: edge,
         right: window.innerWidth - edge,
         top,
-        bottom: top + h,
+        bottom: top + height,
       };
       return;
     }
+
     const { left, top, width, height } = strip.value;
     stripBox.value = {
       left,

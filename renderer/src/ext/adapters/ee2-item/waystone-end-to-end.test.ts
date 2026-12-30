@@ -43,7 +43,7 @@ describe("waystone ponta a ponta", () => {
       "damage-caster",
       "defense-es",
     ]);
-    expect(minion.danger.hits.map((h) => h.statRef)).toContain(
+    expect(minion.danger.hits.map((hit) => hit.statRef)).toContain(
       "Monsters fire # additional Projectiles",
     );
     expect(minion.danger.score).toBeGreaterThan(caster.danger.score);
@@ -56,7 +56,7 @@ describe("waystone ponta a ponta", () => {
       "damage-attack",
       "defense-life",
     ]);
-    expect(result.danger.hits.map((h) => h.statRef)).toEqual(
+    expect(result.danger.hits.map((hit) => hit.statRef)).toEqual(
       expect.arrayContaining([
         "Monsters are Armoured",
         "Players are periodically Cursed with Temporal Chains",

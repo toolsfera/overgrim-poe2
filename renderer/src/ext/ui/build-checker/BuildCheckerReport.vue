@@ -69,13 +69,17 @@ const { t } = useExtI18n();
 const bases = ref<BaseItem[]>([]);
 const gems = ref<Gem[]>([]);
 loadBases()
-  .then((r) => {
-    if (r.isOk()) bases.value = r.value;
+  .then((result) => {
+    if (result.isOk()) {
+      bases.value = result.value;
+    }
   })
   .catch(() => undefined);
 loadGems()
-  .then((r) => {
-    if (r.isOk()) gems.value = r.value.filter((g) => isKnownGem(g.name));
+  .then((result) => {
+    if (result.isOk()) {
+      gems.value = result.value.filter((gem) => isKnownGem(gem.name));
+    }
   })
   .catch(() => undefined);
 
@@ -94,8 +98,14 @@ const gemsLow = ref(0);
 const gemView = ref<InstanceType<typeof GemView> | null>(null);
 const impactView = ref<InstanceType<typeof ImpactView> | null>(null);
 const tips = computed(() => {
-  if (tab.value === "gems") return gemView.value?.tips ?? [];
-  if (tab.value === "impact") return impactView.value?.tips ?? [];
+  if (tab.value === "gems") {
+    return gemView.value?.tips ?? [];
+  }
+
+  if (tab.value === "impact") {
+    return impactView.value?.tips ?? [];
+  }
+
   return [];
 });
 defineExpose({ tips });
@@ -105,13 +115,13 @@ const options = computed(() => {
   const option = (
     id: "gear" | "gems",
     art: "bases" | "gems",
-    { key, n, count }: ReportNote,
+    { key, n: value, count }: ReportNote,
   ) => ({
     value: id,
     art,
     count,
     label: t(`build_checker.${id}.tab`),
-    note: t(`build_checker.${id}.${key}`, { n }, n),
+    note: t(`build_checker.${id}.${key}`, { n: value }, value),
   });
   return [
     option(

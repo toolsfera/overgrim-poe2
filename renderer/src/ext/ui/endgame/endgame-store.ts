@@ -46,21 +46,35 @@ function save(char: string, marks: EndgameMarks) {
   saveEndgameProgress(saved.marks);
 }
 
-export function setEndgameDone(char: string, id: string, on: boolean): void {
+export function setEndgameDone(
+  char: string,
+  id: string,
+  enabled: boolean,
+): void {
   // Desmarcar tira também do que ficou sem nome; senão voltaria sozinho.
-  for (const owner of on ? [char] : new Set([char, ""])) {
+  for (const owner of enabled ? [char] : new Set([char, ""])) {
     const marks = saved.marks[owner] ?? NONE;
-    const rest = marks.done.filter((x) => x !== id);
-    if (on || rest.length !== marks.done.length)
-      save(owner, { ...marks, done: on ? [...rest, id] : rest });
+    const rest = marks.done.filter((text) => text !== id);
+
+    if (enabled || rest.length !== marks.done.length) {
+      save(owner, { ...marks, done: enabled ? [...rest, id] : rest });
+    }
   }
 }
 
 /** O personagem entrou numa área (log do jogo, ao vivo ou lido de volta). */
 export function visitEndgameZone(char: string, zone: string): void {
   const area = zone.toLowerCase();
-  if (!isEndgameArea(area)) return;
+
+  if (!isEndgameArea(area)) {
+    return;
+  }
+
   const marks = saved.marks[char] ?? NONE;
-  if (marks.visited.includes(area)) return;
+
+  if (marks.visited.includes(area)) {
+    return;
+  }
+
   save(char, { ...marks, visited: [...marks.visited, area] });
 }

@@ -184,16 +184,16 @@ ${mods.join("\n")}`;
 const RARE_NAME = "Rapture Crusher\nRattling Sceptre";
 const MANA = `{ Prefix Modifier "Azure" (Tier: 8) — Mana }
 +44(40-54) to maximum Mana`;
-const INT = (n: number) => `{ Suffix Modifier "of the Pupil" (Tier: 6) }
-+${n}(13-20) to Intelligence`;
+const INT = (value: number) => `{ Suffix Modifier "of the Pupil" (Tier: 6) }
++${value}(13-20) to Intelligence`;
 const LEVEL = (
-  n: number,
+  value: number,
 ) => `{ Suffix Modifier "of Command" (Tier: 4) — Minion }
-+${n}(1-2) to Level of all Minion Skills`;
++${value}(1-2) to Level of all Minion Skills`;
 const LIFE = (
-  n: number,
+  value: number,
 ) => `{ Prefix Modifier "Vital" (Tier: 5) — Life, Minion }
-Minions have ${n}(21-25)% increased maximum Life`;
+Minions have ${value}(21-25)% increased maximum Life`;
 export const CRAFT_STEPS = [
   craftStep("Rare", RARE_NAME, [MANA, INT(14)]),
   craftStep("Rare", RARE_NAME, [MANA, INT(14), LEVEL(1)]),

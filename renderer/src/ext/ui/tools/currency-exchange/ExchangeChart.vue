@@ -92,11 +92,16 @@ const { label, rate, date, shortTime } = useExchangeFormat();
 const chartW = ref(560);
 const box = useTemplateRef("box");
 const observer = new ResizeObserver(([entry]) => {
-  if (entry.contentRect.width) chartW.value = entry.contentRect.width;
+  if (entry.contentRect.width) {
+    chartW.value = entry.contentRect.width;
+  }
 });
 watch(box, (el) => {
   observer.disconnect();
-  if (el) observer.observe(el);
+
+  if (el) {
+    observer.observe(el);
+  }
 });
 onBeforeUnmount(() => observer.disconnect());
 const CHART_H = 240;

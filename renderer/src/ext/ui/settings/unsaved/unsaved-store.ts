@@ -52,7 +52,11 @@ export function stopTracking(): void {
 /** Há alguma diferença entre a cópia e o retrato de quando a janela abriu. */
 export const hasUnsavedChanges = computed(() => {
   const t = tracking.value;
-  if (!t) return false;
+
+  if (!t) {
+    return false;
+  }
+
   return JSON.stringify(t.clone) !== t.snapshotJson;
 });
 
@@ -66,10 +70,17 @@ export function isFieldDirty(
   key: PropertyKey,
   base?: object | null,
 ): boolean {
-  if (!tracking.value || obj == null) return false;
+  if (!tracking.value || obj == null) {
+    return false;
+  }
+
   const current = (obj as Record<PropertyKey, unknown>)[key];
   const original = base !== undefined ? base : originals.get(toRaw(obj));
-  if (original == null) return true;
+
+  if (original == null) {
+    return true;
+  }
+
   return !sameValue(current, (original as Record<PropertyKey, unknown>)[key]);
 }
 
@@ -92,13 +103,23 @@ export function isListChanged(
   /** Lista original, quando a página troca o array inteiro (filtrar, arrastar). */
   base?: readonly unknown[] | null,
 ) {
-  if (!tracking.value || list == null) return false;
+  if (!tracking.value || list == null) {
+    return false;
+  }
+
   const before =
     base !== undefined
       ? base
       : (originals.get(toRaw(list)) as unknown[] | undefined);
-  if (!before) return true;
-  if (before.length !== list.length) return true;
+
+  if (!before) {
+    return true;
+  }
+
+  if (before.length !== list.length) {
+    return true;
+  }
+
   return list.some((item, i) =>
     typeof item === "object" && item !== null
       ? originals.get(toRaw(item)) !== before[i]
@@ -108,19 +129,29 @@ export function isListChanged(
 
 /** O objeto do retrato que corresponde a `obj` da cópia (ou undefined se é novo). */
 export function originalOf<T extends object>(obj: T | null | undefined) {
-  if (!tracking.value || obj == null) return undefined;
+  if (!tracking.value || obj == null) {
+    return undefined;
+  }
+
   return originals.get(toRaw(obj)) as T | undefined;
 }
 
-function sameValue(a: unknown, b: unknown): boolean {
-  return JSON.stringify(a) === JSON.stringify(b);
+function sameValue(left: unknown, right: unknown): boolean {
+  return JSON.stringify(left) === JSON.stringify(right);
 }
 
 /** Percorre cópia e retrato juntos (mesma forma, pois um é JSON do outro). */
 function mapTree(live: unknown, snap: unknown): void {
-  if (typeof live !== "object" || live === null) return;
-  if (typeof snap !== "object" || snap === null) return;
+  if (typeof live !== "object" || live === null) {
+    return;
+  }
+
+  if (typeof snap !== "object" || snap === null) {
+    return;
+  }
+
   originals.set(live, snap);
+
   for (const key of Object.keys(live)) {
     mapTree(
       (live as Record<string, unknown>)[key],
@@ -135,10 +166,13 @@ function mapTree(live: unknown, snap: unknown): void {
  */
 function normalizeExtSettings(config: Config): void {
   setAddonSettings(config, getAddonSettings(config));
-  const maps = config.widgets.find((w) => w.wmType === "item-check") as
-    { maps?: MapCheckConfig } | undefined;
-  if (maps?.maps)
+  const maps = config.widgets.find(
+    (widget) => widget.wmType === "item-check",
+  ) as { maps?: MapCheckConfig } | undefined;
+
+  if (maps?.maps) {
     setWaystoneSettings(maps.maps, getWaystoneSettings(maps.maps));
+  }
 }
 
 // --- Diálogo -------------------------------------------------------------------

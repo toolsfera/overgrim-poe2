@@ -69,13 +69,18 @@ const visible = computed(
     props.item.rarity === ItemRarity.Unique &&
     props.item.info.unique !== undefined,
 );
+
 if (visible.value && !ranking.value) {
-  refresh().catch((e: unknown) => (error.value = String(e)));
+  refresh().catch((failure: unknown) => (error.value = String(failure)));
 }
 
 const match = computed(() => {
   const base = props.item.info.unique?.base;
-  if (!ranking.value || !base) return undefined;
+
+  if (!ranking.value || !base) {
+    return undefined;
+  }
+
   return findInRanking(ranking.value, {
     name: props.item.info.refName,
     base,
@@ -84,7 +89,10 @@ const match = computed(() => {
 });
 
 const price = computed(() => {
-  if (!match.value) return "";
+  if (!match.value) {
+    return "";
+  }
+
   const divine = match.value.line?.divine ?? match.value.entry.divine;
   return formatUniquePrice(
     divine,
@@ -95,7 +103,10 @@ const price = computed(() => {
 });
 
 const thin = computed(() => {
-  if (!match.value) return false;
+  if (!match.value) {
+    return false;
+  }
+
   const listings = match.value.line?.listings ?? match.value.entry.listings;
   return listings < DEFAULT_RANKING_RULES.reliableListings;
 });

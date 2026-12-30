@@ -31,7 +31,7 @@ import { usePriceText } from "./use-price-text";
 
 /** O preço que os anúncios dão, ou o botão que vai buscá-los. Nunca a estimativa. */
 const props = defineProps<{ item: ParsedItem; searching: boolean }>();
-const emit = defineEmits<{ (e: "search"): void }>();
+const emit = defineEmits<{ (event: "search"): void }>();
 const { t } = useExtI18n();
 const priceText = usePriceText();
 const price = computed(() => seenPrice(props.item));

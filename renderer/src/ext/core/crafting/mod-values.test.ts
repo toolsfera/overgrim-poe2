@@ -3,8 +3,8 @@ import { splitModValues } from "./mod-values";
 
 const values = (text: string) =>
   splitModValues(text)
-    .filter((p) => p.value)
-    .map((p) => p.text);
+    .filter((value) => value.value)
+    .map((value) => value.text);
 
 describe("splitModValues", () => {
   it("pega faixas com sinal e porcentagem", () => {
@@ -29,7 +29,7 @@ describe("splitModValues", () => {
     const text = "Chance de bloqueio aumentada em (15-19)%";
     expect(
       splitModValues(text)
-        .map((p) => p.text)
+        .map((value) => value.text)
         .join(""),
     ).toBe(text);
   });

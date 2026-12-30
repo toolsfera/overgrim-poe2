@@ -86,7 +86,7 @@ function strings(
 
 function readSight(raw: unknown, path: string): AreaSight {
   const obj = asObject(raw, path);
-  const kind = SIGHT_KINDS.find((k) => k === obj.kind);
+  const kind = SIGHT_KINDS.find((key) => key === obj.kind);
 
   if (!kind) {
     throw new FieldError(`${path}.kind`, SIGHT_KINDS.join(" | "));
@@ -122,8 +122,8 @@ export function parseAreaSights(
             act: optionalNumber(obj, "act", path),
             level: optionalNumber(obj, "level", path),
             alias: strings(obj, "alias", path),
-            sights: optionalArray(obj, "sights", path).map((s, i) =>
-              readSight(s, `${path}.sights[${i}]`),
+            sights: optionalArray(obj, "sights", path).map((text, i) =>
+              readSight(text, `${path}.sights[${i}]`),
             ),
           },
         ];
@@ -151,7 +151,7 @@ export function sightAreaId(
   }
 
   for (const [key, { alias }] of sights) {
-    if ([key, ...(alias ?? [])].some((x) => x.toLowerCase() === id)) {
+    if ([key, ...(alias ?? [])].some((text) => text.toLowerCase() === id)) {
       return key;
     }
   }
@@ -184,14 +184,14 @@ export function sightRows(
   rewards: readonly QuestReward[],
   stateOf: (key: string) => SightState,
 ): SightRow[] {
-  const here = rewards.filter((r) => r.area === areaId);
+  const here = rewards.filter((reward) => reward.area === areaId);
   const rows = sights.map((sight): SightRow => {
     const key = sightKey(areaId, sight);
     return {
       key,
       kind: sight.kind,
       sight,
-      reward: here.find((r) => rewardKey(r) === key),
+      reward: here.find((reward) => rewardKey(reward) === key),
       state: stateOf(key),
     };
   });
@@ -199,7 +199,7 @@ export function sightRows(
   for (const reward of here) {
     const key = rewardKey(reward);
 
-    if (rows.some((r) => r.key === key)) {
+    if (rows.some((row) => row.key === key)) {
       continue;
     }
 
@@ -207,15 +207,16 @@ export function sightRows(
   }
 
   // Na campanha, o que dá algo permanente vale mais que o chefe comum.
-  const rank = (r: SightRow) => (r.reward ? -1 : SIGHT_KINDS.indexOf(r.kind));
-  return rows.sort((a, b) => rank(a) - rank(b));
+  const rank = (row: SightRow) =>
+    row.reward ? -1 : SIGHT_KINDS.indexOf(row.kind);
+  return rows.sort((left, right) => rank(left) - rank(right));
 }
 
 /** Sobre o jogo, o que se enfrenta vem antes: chefes, raros e depois o resto. */
 export function fightsFirst(rows: readonly SightRow[]): SightRow[] {
   const rank = ({ kind }: SightRow) =>
     kind === "boss" ? 0 : kind === "rare" ? 1 : 2;
-  return [...rows].sort((a, b) => rank(a) - rank(b));
+  return [...rows].sort((left, right) => rank(left) - rank(right));
 }
 
 /** Nome do arquivo do retrato: "Beira of the Rotten Pack" vira "beira-of-the-rotten-pack". */

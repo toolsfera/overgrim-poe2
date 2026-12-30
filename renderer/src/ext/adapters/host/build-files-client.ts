@@ -145,7 +145,7 @@ async function getJson<T>(
     }
 
     return ok((await res.json()) as T);
-  } catch (e) {
-    return err({ kind: "host-unreachable", detail: (e as Error).message });
+  } catch (error) {
+    return err({ kind: "host-unreachable", detail: (error as Error).message });
   }
 }

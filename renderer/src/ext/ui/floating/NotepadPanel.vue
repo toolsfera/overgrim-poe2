@@ -59,8 +59,8 @@ const props = defineProps<{
   moving: boolean;
 }>();
 const emit = defineEmits<{
-  (e: "title" | "body", value: string): void;
-  (e: "size", value: NotepadWidget["notepadSize"]): void;
+  (event: "title" | "body", value: string): void;
+  (event: "size", value: NotepadWidget["notepadSize"]): void;
 }>();
 const { t } = useExtI18n();
 
@@ -68,8 +68,8 @@ const WIDTHS = ["18rem", "32rem", "48rem"];
 const size = computed(() =>
   Math.min(WIDTHS.length - 1, Math.max(0, props.config.notepadSize)),
 );
-const resize = (by: number) =>
-  emit("size", (size.value + by) as NotepadWidget["notepadSize"]);
+const resize = (value: number) =>
+  emit("size", (size.value + value) as NotepadWidget["notepadSize"]);
 const ownTitle = computed(() =>
   isDefaultTitle(props.config.wmType, props.config.wmTitle)
     ? ""

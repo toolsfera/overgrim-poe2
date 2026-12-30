@@ -3,8 +3,10 @@ import { Host } from "../../adapters/ee2/ipc";
 import { scaleFor } from "../../core/layout/screen-scale";
 
 const height = shallowRef(typeof window === "undefined" ? 0 : innerHeight);
-if (typeof window !== "undefined")
+
+if (typeof window !== "undefined") {
   window.addEventListener("resize", () => (height.value = innerHeight));
+}
 
 /** A janela de configurações tem tamanho próprio: nela vale a letra escolhida. */
 const scale = computed(() =>

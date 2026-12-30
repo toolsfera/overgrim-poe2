@@ -30,8 +30,14 @@ export function useAsyncState<T>(
   let latest = 0;
 
   const status = computed<AsyncStatus>(() => {
-    if (pending.value) return "loading";
-    if (error.value !== null) return "error";
+    if (pending.value) {
+      return "loading";
+    }
+
+    if (error.value !== null) {
+      return "error";
+    }
+
     return isEmpty(data.value) ? "empty" : "ready";
   });
 
@@ -43,23 +49,36 @@ export function useAsyncState<T>(
 
     let failure: string | null = null;
     let value: T | undefined;
+
     try {
       const result = await load();
-      if (result.isOk()) value = result.value;
-      else failure = result.error;
+
+      if (result.isOk()) {
+        value = result.value;
+      } else {
+        failure = result.error;
+      }
     } catch (thrown) {
       failure = String(thrown);
     }
 
     // Uma tentativa mais nova já está a caminho: esta resposta não vale mais.
-    if (request !== latest) return;
-    if (failure === null) data.value = value as T;
+    if (request !== latest) {
+      return;
+    }
+
+    if (failure === null) {
+      data.value = value as T;
+    }
+
     error.value = failure;
     pending.value = false;
   }
 
   function start() {
-    if (!started) retry().catch(() => undefined);
+    if (!started) {
+      retry().catch(() => undefined);
+    }
   }
 
   return { data, error, status, start, retry };

@@ -19,7 +19,7 @@ export function applyUniformFontSize(doc: FilterDocument): FilterDocument {
         return item;
       }
 
-      if (!item.lines.some((l) => l.keyword === "SetFontSize")) {
+      if (!item.lines.some((line) => line.keyword === "SetFontSize")) {
         return item;
       }
 

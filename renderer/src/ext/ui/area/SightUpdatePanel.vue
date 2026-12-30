@@ -115,33 +115,46 @@ const found = ref<SightUpdate>();
 const saved = computed(() => sightUpdates.value[String(props.act)]);
 
 async function ask() {
-  if (busy.value) return;
+  if (busy.value) {
+    return;
+  }
+
   busy.value = true;
   error.value = "";
   found.value = undefined;
+
   try {
     const areas = props.areas;
     const response = await runAi(sightUpdatePrompt(props.act, areas), {
       research: true,
     });
+
     if (response.isErr()) {
       error.value = aiErrorMessage(response.error, t);
       return;
     }
+
     const update = readSightUpdate(
       response.value,
       areas,
       new Date().toISOString(),
     );
-    if (typeof update === "string") error.value = t(`sight_update.${update}`);
-    else found.value = update;
+
+    if (typeof update === "string") {
+      error.value = t(`sight_update.${update}`);
+    } else {
+      found.value = update;
+    }
   } finally {
     busy.value = false;
   }
 }
 
 function apply() {
-  if (!found.value) return;
+  if (!found.value) {
+    return;
+  }
+
   // O que já tinha sido aceito continua: a IA conferiu a lista com ele dentro.
   const before = saved.value?.changes ?? [];
   saveSightUpdate(props.act, {
@@ -155,11 +168,12 @@ function areaName(id: string): string {
   const name = areaSights.value.get(id)?.name;
   return name ? gameName(name) : id;
 }
+
 const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, "");
-const when = (at: string) =>
+const when = (date: string) =>
   new Intl.DateTimeFormat(intlLocale(locale.value), {
     dateStyle: "short",
-  }).format(new Date(at));
+  }).format(new Date(date));
 </script>
 
 <style scoped>

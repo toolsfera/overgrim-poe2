@@ -59,7 +59,10 @@ watch(
   async (wanted) => {
     peaks.value = [];
     const bars = await soundPeaks(wanted);
-    if (file.value === wanted) peaks.value = bars;
+
+    if (file.value === wanted) {
+      peaks.value = bars;
+    }
   },
   { immediate: true },
 );

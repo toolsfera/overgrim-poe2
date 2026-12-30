@@ -41,7 +41,8 @@ const MAIN_CURRENCIES = [
 export const mainCurrencies = (): BaseType[] =>
   MAIN_CURRENCIES.flatMap((ref) => ITEM_BY_REF("ITEM", ref)?.[0] ?? []);
 
-const same = (a: PricePin, b: PricePin) => a.ns === b.ns && a.ref === b.ref;
+const same = (left: PricePin, right: PricePin) =>
+  left.ns === right.ns && left.ref === right.ref;
 export function addPricePin({ namespace, refName }: BaseType): void {
   const pin: PricePin = { ns: namespace as Namespace, ref: refName };
   saved.value = [
@@ -62,15 +63,24 @@ export function clearPricePins(): void {
 
 /** Os nomes já prontos para a busca. Refeito quando o idioma dos dados troca o iterador. */
 let index: { from: unknown; rows: Array<{ info: BaseType; names: string[] }> };
+
 function priceable() {
-  if (index?.from === ITEMS_ITERATOR) return index.rows;
+  if (index?.from === ITEMS_ITERATOR) {
+    return index.rows;
+  }
+
   const items = new Map<string, BaseType>();
-  for (const ns of ["ITEM", "UNIQUE", "GEM"] satisfies Namespace[]) {
-    for (const info of ITEMS_ITERATOR(`": "${ns}"`)) {
-      const key = `${ns}:${info.refName}`;
-      if (!items.has(key)) items.set(key, info);
+
+  for (const namespace of ["ITEM", "UNIQUE", "GEM"] satisfies Namespace[]) {
+    for (const info of ITEMS_ITERATOR(`": "${namespace}"`)) {
+      const key = `${namespace}:${info.refName}`;
+
+      if (!items.has(key)) {
+        items.set(key, info);
+      }
     }
   }
+
   const rows = [...items.values()].map((info) => ({
     info,
     names: [info.name, info.refName].map(normalizeSearchText),
@@ -86,15 +96,29 @@ function priceable() {
  */
 export function findPriceable(query: string): BaseType[] {
   const terms = searchTerms(query);
-  if (!terms.length) return [];
+
+  if (!terms.length) {
+    return [];
+  }
+
   const start = terms.join(" ");
   return priceable()
     .flatMap(({ info, names }) => {
       const hits = names.filter((name) => terms.every((t) => name.includes(t)));
-      if (!hits.length) return [];
-      return [{ info, rank: hits.some((n) => n.startsWith(start)) ? 0 : 1 }];
+
+      if (!hits.length) {
+        return [];
+      }
+
+      return [
+        { info, rank: hits.some((hit) => hit.startsWith(start)) ? 0 : 1 },
+      ];
     })
-    .sort((a, b) => a.rank - b.rank || a.info.name.length - b.info.name.length)
+    .sort(
+      (left, right) =>
+        left.rank - right.rank ||
+        left.info.name.length - right.info.name.length,
+    )
     .slice(0, MAX_FOUND)
     .map(({ info }) => info);
 }

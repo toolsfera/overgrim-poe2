@@ -35,11 +35,11 @@ describe("montador livre", () => {
   });
 
   it("stat usa a linha do jogo e o mínimo", () => {
-    const r = termFragment(
+    const result = termFragment(
       { kind: "stat", role: "all", value: "# to maximum Life", min: 60 },
       resolve,
     );
-    expect(r).toEqual({
+    expect(result).toEqual({
       ok: true,
       fragment: "([7-9]\\d|6\\d|\\d\\d\\d).*máxima",
     });

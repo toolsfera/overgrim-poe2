@@ -28,11 +28,12 @@ export function useBaseFilters(
   const { t } = useExtI18n();
 
   const ofClass = computed(() =>
-    all.value.filter((b) => b.type === state.itemClass),
+    all.value.filter((item) => item.type === state.itemClass),
   );
   const runicCount = computed(
-    () => ofClass.value.filter((b) => isRunicVariant(b.name)).length,
+    () => ofClass.value.filter((item) => isRunicVariant(item.name)).length,
   );
+
   function pickClass(itemClass: string) {
     state.itemClass = itemClass;
     state.profile = undefined;
@@ -51,10 +52,13 @@ export function useBaseFilters(
       })
       .join(" + ");
   const profiles = computed(() => [
-    ...new Set(ofClass.value.flatMap((b) => b.subType ?? [])),
+    ...new Set(ofClass.value.flatMap((item) => item.subType ?? [])),
   ]);
   const profile = computed(() => {
-    if (state.profile === null) return null;
+    if (state.profile === null) {
+      return null;
+    }
+
     const wanted =
       state.profile ??
       (wornRow.value?.guideBase?.type === state.itemClass
@@ -67,15 +71,19 @@ export function useBaseFilters(
     ...profiles.value
       .map((id) => ({ value: id, label: profileLabel(id) }))
       .sort(
-        (a, b) =>
-          a.value.split("/").length - b.value.split("/").length ||
-          a.label.localeCompare(b.label),
+        (left, right) =>
+          left.value.split("/").length - right.value.split("/").length ||
+          left.label.localeCompare(right.label),
       ),
   ]);
 
   const wearHint = computed(() => {
     const character = build.value;
-    if (!character) return "";
+
+    if (!character) {
+      return "";
+    }
+
     const attrs = (
       [
         ["strength", "str"],
@@ -108,8 +116,10 @@ export function useBaseFilters(
           (!ranks || ranks.has(base.name))),
     );
   });
+
   function toggleMore() {
     state.more = !state.more;
+
     // Filtro escondido e ligado confunde: fechar desliga.
     if (!state.more) {
       state.runic = false;

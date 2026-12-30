@@ -34,7 +34,7 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  (e: "update:settings", settings: WaystoneSettings): void;
+  (event: "update:settings", settings: WaystoneSettings): void;
 }>();
 
 const { t, locale } = useExtI18n();
@@ -45,12 +45,12 @@ const axes = computed(() => [
   {
     key: "damagePresetId" as AxisKey,
     label: "waystone.damage",
-    presets: props.presets.filter((p) => p.axis === "damage"),
+    presets: props.presets.filter((preset) => preset.axis === "damage"),
   },
   {
     key: "defensePresetId" as AxisKey,
     label: "waystone.defense",
-    presets: props.presets.filter((p) => p.axis === "defense"),
+    presets: props.presets.filter((preset) => preset.axis === "defense"),
   },
 ]);
 

@@ -31,8 +31,14 @@ const { t } = useExtI18n();
 // Prop booleana ausente vira `false` no Vue: `dirty` só força a mostrar. Sem `k`,
 // quem manda é só o `dirty` (comparações feitas pela própria página).
 const show = computed(() => {
-  if (props.dirty) return true;
-  if (props.k === undefined) return false;
+  if (props.dirty) {
+    return true;
+  }
+
+  if (props.k === undefined) {
+    return false;
+  }
+
   return isFieldDirty(props.obj, props.k, props.base);
 });
 </script>

@@ -85,7 +85,7 @@ const RULES: Array<[OmenGroupId, RegExp]> = [
 ];
 
 export function omenGroup(omen: Omen): OmenGroupId {
-  return RULES.find(([, re]) => re.test(omen.text))?.[0] ?? "other";
+  return RULES.find(([, exp]) => exp.test(omen.text))?.[0] ?? "other";
 }
 
 export interface OmenSection {
@@ -102,7 +102,7 @@ export function omenSections(omens: Omen[]): OmenSection[] {
     byGroup.set(id, [...(byGroup.get(id) ?? []), omen]);
   }
 
-  return OMEN_GROUPS.filter((g) => byGroup.has(g.id)).map((group) => ({
+  return OMEN_GROUPS.filter((spec) => byGroup.has(spec.id)).map((group) => ({
     group,
     omens: byGroup.get(group.id)!,
   }));
@@ -162,9 +162,9 @@ export function parseOmens(json: string): Result<Omen[], JsonReadError> {
       throw new FieldError("$.omens", "array");
     }
 
-    return root.omens.map((o, i) => {
+    return root.omens.map((omen, i) => {
       const path = `$.omens[${i}]`;
-      const obj = asObject(o, path);
+      const obj = asObject(omen, path);
       return {
         id: requiredString(obj, "id", path),
         name: requiredString(obj, "name", path),

@@ -32,12 +32,12 @@ function build(): IndexedStat[] {
       const ids = (stat.trade as Stat["trade"] | undefined)?.ids ?? {};
       const kinds = Object.keys(ids);
 
-      if (kinds.length && kinds.every((k) => k === "pseudo")) {
+      if (kinds.length && kinds.every((kind) => kind === "pseudo")) {
         continue;
       }
 
-      for (const m of stat.matchers) {
-        const text = m.string.trim();
+      for (const matcher of stat.matchers) {
+        const text = matcher.string.trim();
 
         if (!text || seen.has(text)) {
           continue;
@@ -46,7 +46,7 @@ function build(): IndexedStat[] {
         seen.add(text);
 
         // Só a forma positiva leva a referência; as negadas entram como "outras".
-        if (m.negate || m.value !== undefined) {
+        if (matcher.negate || matcher.value !== undefined) {
           texts.push(text);
           continue;
         }
@@ -56,7 +56,7 @@ function build(): IndexedStat[] {
     }
   }
 
-  texts = [...texts, ...out.map((s) => s.text)];
+  texts = [...texts, ...out.map((stat) => stat.text)];
   return out;
 }
 
@@ -78,15 +78,15 @@ export function findStats(
 
   // As linhas mais curtas primeiro: costumam ser o mod que a pessoa procura.
   return all()
-    .filter((s) => matchesSearch(s.haystack, terms))
-    .sort((a, b) => a.text.length - b.text.length)
+    .filter((stat) => matchesSearch(stat.haystack, terms))
+    .sort((left, right) => left.text.length - right.text.length)
     .slice(0, limit)
-    .map((s) => ({ ref: s.ref, text: s.text }));
+    .map((stat) => ({ ref: stat.ref, text: stat.text }));
 }
 
 /** O texto do stat e todas as outras linhas do jogo, para o trecho não pegar outro mod. */
 export function resolveStatText(ref: string): StatText | undefined {
-  const stat = all().find((s) => s.ref === ref);
+  const stat = all().find((stat) => stat.ref === ref);
 
   if (!stat) {
     return undefined;

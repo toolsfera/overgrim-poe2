@@ -7,8 +7,10 @@ export default defineComponent({
   props: { text: { type: String, required: true } },
   setup(props) {
     return () =>
-      splitModValues(props.text).map((p) =>
-        p.value ? h("span", { class: "ext-mod-val" }, p.text) : p.text,
+      splitModValues(props.text).map((value) =>
+        value.value
+          ? h("span", { class: "ext-mod-val" }, value.text)
+          : value.text,
       );
   },
 });

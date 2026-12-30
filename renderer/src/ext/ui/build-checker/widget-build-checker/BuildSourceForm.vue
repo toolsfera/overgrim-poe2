@@ -152,7 +152,7 @@ const linkError = defineModel<boolean>("linkError", { required: true });
 const trashAsk = defineModel<string | null>("trashAsk", { required: true });
 const emit = defineEmits<{
   (
-    e:
+    event:
       | "load"
       | "clearPasted"
       | "toggleLink"
@@ -160,7 +160,7 @@ const emit = defineEmits<{
       | "removeLink"
       | "trash",
   ): void;
-  (e: "choose", key: "pobFile" | "planFile", event: Event): void;
+  (eventName: "choose", key: "pobFile" | "planFile", event: Event): void;
 }>();
 const { t } = useExtI18n();
 </script>

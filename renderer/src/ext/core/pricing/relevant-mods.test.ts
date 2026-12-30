@@ -13,7 +13,10 @@ const group = (id: string, ...rows: Row[]): ModGroup<Row> => ({
 });
 const run = (...groups: ModGroup<Row>[]) => {
   const { groups: shown, hidden } = relevantMods(groups, (row) => row.grade);
-  return { mods: shown.flatMap((g) => g.rows.map((r) => r.mod)), hidden };
+  return {
+    mods: shown.flatMap((group) => group.rows.map((row) => row.mod)),
+    hidden,
+  };
 };
 
 describe("relevantMods", () => {

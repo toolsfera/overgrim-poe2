@@ -31,8 +31,10 @@ export function isPinned(widget: PinState): boolean {
 }
 
 export function pinWidget(wm: WidgetManager, wmId: number): void {
-  for (const flag of [LEAVES_WITH_OVERLAY, OFF_GAME_FLAG, "menu::skip"])
+  for (const flag of [LEAVES_WITH_OVERLAY, OFF_GAME_FLAG, "menu::skip"]) {
     wm.setFlag(wmId, flag, false);
+  }
+
   wm.show(wmId);
 }
 
@@ -42,6 +44,10 @@ export function unpinWidget(
   { wmId, wmType }: Pick<Widget, "wmId" | "wmType">,
 ): void {
   wm.setFlag(wmId, OFF_GAME_FLAG, false);
-  if (staysByNature(wmType)) wm.hide(wmId);
-  else wm.setFlag(wmId, LEAVES_WITH_OVERLAY, true);
+
+  if (staysByNature(wmType)) {
+    wm.hide(wmId);
+  } else {
+    wm.setFlag(wmId, LEAVES_WITH_OVERLAY, true);
+  }
 }

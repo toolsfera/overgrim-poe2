@@ -27,7 +27,11 @@ export function useLookupHome(rows: Readonly<Ref<LookupRow[]>>) {
   const recent = computed(() => pick(savedKeys()));
   const fromBuild = computed(() => {
     const build = selectedBuild.value;
-    if (!build) return [];
+
+    if (!build) {
+      return [];
+    }
+
     const skills = build.character.skills
       .filter((group) => group.enabled)
       .flatMap((group) => group.gems.find((gem) => !gem.isSupport) ?? []);

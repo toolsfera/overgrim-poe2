@@ -37,7 +37,8 @@ function quoted(names: readonly string[]): string {
 
 function listOf(block: FilterBlock, keyword: string): string[] | undefined {
   const found = block.lines.find(
-    (l) => !l.commented && l.keyword === keyword && / == /.test(l.text),
+    (line) =>
+      !line.commented && line.keyword === keyword && / == /.test(line.text),
   );
   return found && quotedValues(found.text);
 }
@@ -85,8 +86,8 @@ export function bestRaresCut(doc: FilterDocument): Set<string> {
       .filter((block) => block.commented || block.action === "Hide")
       .flatMap((block) =>
         block.lines
-          .filter((l) => l.keyword === "BaseType")
-          .flatMap((l) => quotedValues(l.text)),
+          .filter((line) => line.keyword === "BaseType")
+          .flatMap((line) => quotedValues(line.text)),
       ),
   );
 }
@@ -96,8 +97,8 @@ export function fitsDefences(
   piece: Partial<Record<BuildDefence, number>>,
   defences: readonly BuildDefence[],
 ): boolean {
-  const own = BUILD_DEFENCES.filter((d) => (piece[d] ?? 0) > 0);
-  return own.length > 0 && own.every((d) => defences.includes(d));
+  const own = BUILD_DEFENCES.filter((defence) => (piece[defence] ?? 0) > 0);
+  return own.length > 0 && own.every((defence) => defences.includes(defence));
 }
 
 /**
@@ -107,10 +108,12 @@ export function fitsDefences(
 export function mainDefences(
   pieces: readonly Partial<Record<BuildDefence, number>>[],
 ): BuildDefence[] {
-  const count = (d: BuildDefence) =>
-    pieces.filter((piece) => (piece[d] ?? 0) > 0).length;
+  const count = (defence: BuildDefence) =>
+    pieces.filter((piece) => (piece[defence] ?? 0) > 0).length;
   const top = Math.max(0, ...BUILD_DEFENCES.map(count));
-  return top ? BUILD_DEFENCES.filter((d) => count(d) * 2 > top) : [];
+  return top
+    ? BUILD_DEFENCES.filter((defence) => count(defence) * 2 > top)
+    : [];
 }
 
 function rareBlock(
@@ -145,7 +148,7 @@ function rareBlocks(source: FilterDocument, build: BuildFilter): FilterBlock[] {
     build.showRares === "best"
       ? [`BaseType == ${quoted(bestRareBases(source))}`]
       : [];
-  const other = BUILD_DEFENCES.filter((d) => !defences.includes(d));
+  const other = BUILD_DEFENCES.filter((defence) => !defences.includes(defence));
   const plain = [...build.weaponClasses, ...JEWELLERY_CLASSES];
   return [
     rareBlock(0, plain, best),
@@ -153,7 +156,7 @@ function rareBlocks(source: FilterDocument, build: BuildFilter): FilterBlock[] {
       ? [
           rareBlock(1, ARMOUR_CLASSES, [
             ...best,
-            ...other.map((d) => `${DEFENCE_KEYWORD[d]} 0`),
+            ...other.map((defence) => `${DEFENCE_KEYWORD[defence]} 0`),
           ]),
         ]
       : []),
@@ -195,7 +198,7 @@ function unusedBlocks(
             headerRest: " # Overgrim: gear my build does not use",
             lines: [
               ...block.lines.filter(
-                (l) => !l.commented && l.keyword !== "Class",
+                (line) => !line.commented && line.keyword !== "Class",
               ),
               line(`Class == ${quoted(classes)}`),
               // Peça com qualidade ou encaixe ainda vale pelo que devolve no reciclador.
@@ -208,8 +211,10 @@ function unusedBlocks(
       : [];
   return [
     ...copy("weapon", within(unusedWeapons), []),
-    ...unusedDefences.flatMap((d) =>
-      copy(d, within(ARMOUR_CLASSES), [`${DEFENCE_KEYWORD[d]} > 0`]),
+    ...unusedDefences.flatMap((defence) =>
+      copy(defence, within(ARMOUR_CLASSES), [
+        `${DEFENCE_KEYWORD[defence]} > 0`,
+      ]),
     ),
   ];
 }
@@ -239,7 +244,7 @@ export function applyBuildGear(
       : [];
   const unusedDefences =
     hides && defences.length
-      ? BUILD_DEFENCES.filter((d) => !defences.includes(d))
+      ? BUILD_DEFENCES.filter((defence) => !defences.includes(defence))
       : [];
 
   if (!build.showRares && !unusedWeapons.length && !unusedDefences.length) {

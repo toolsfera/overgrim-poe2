@@ -27,11 +27,11 @@ export function saveGameSearch(
     return list;
   }
 
-  const at = list.findIndex((s) => s.name === name);
+  const index = list.findIndex((search) => search.name === name);
   const saved: SavedGameSearch = {
     name,
     text,
-    hotkey: at >= 0 ? list[at].hotkey : null,
+    hotkey: index >= 0 ? list[index].hotkey : null,
   };
 
   if (entry.terms?.length) {
@@ -44,8 +44,8 @@ export function saveGameSearch(
     saved.place = entry.place;
   }
 
-  if (at >= 0) {
-    return list.map((s, i) => (i === at ? saved : s));
+  if (index >= 0) {
+    return list.map((search, i) => (i === index ? saved : search));
   }
 
   if (list.length >= GAME_SEARCH_LIMITS.saved) {
@@ -59,7 +59,7 @@ export function removeGameSearch(
   list: SavedGameSearch[],
   name: string,
 ): SavedGameSearch[] {
-  return list.filter((s) => s.name !== name);
+  return list.filter((search) => search.name !== name);
 }
 
 /** Troca o atalho de uma busca; `null` tira. */
@@ -68,7 +68,9 @@ export function setGameSearchHotkey(
   name: string,
   hotkey: string | null,
 ): SavedGameSearch[] {
-  return list.map((s) => (s.name === name ? { ...s, hotkey } : s));
+  return list.map((search) =>
+    search.name === name ? { ...search, hotkey } : search,
+  );
 }
 
 /** Atalhos usados por mais de uma busca salva. */

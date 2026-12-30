@@ -9,7 +9,10 @@ import {
 
 beforeEach(() => vi.useFakeTimers());
 afterEach(() => {
-  for (const { id } of toasts.value) dismissToast(id);
+  for (const { id } of toasts.value) {
+    dismissToast(id);
+  }
+
   vi.useRealTimers();
 });
 

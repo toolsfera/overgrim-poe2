@@ -196,7 +196,7 @@ const { t, locale } = useExtI18n();
 const { say, name } = useNames();
 
 const steps = computed(() => {
-  const why = new Map(props.guide.route.map((r) => [r.target, r.why]));
+  const why = new Map(props.guide.route.map((step) => [step.target, step.why]));
   return atlasRoute(props.tree, props.guide.route).map((step) => ({
     ...step,
     why: why.get(step.target.name.en)!,
@@ -209,16 +209,18 @@ const now = computed(() => steps.value.find((step) => !isDone(step)));
 const taken = computed(
   () =>
     new Set(
-      steps.value.filter(isDone).flatMap((step) => step.path.map((n) => n.id)),
+      steps.value
+        .filter(isDone)
+        .flatMap((step) => step.path.map((node) => node.id)),
     ),
 );
 const spent = computed(() => taken.value.size);
-const nowIds = computed(() => new Set(now.value?.path.map((n) => n.id)));
+const nowIds = computed(() => new Set(now.value?.path.map((node) => node.id)));
 const stepAt = computed(
   () => new Map(steps.value.map((step, i) => [step.target.id, i + 1])),
 );
-const mark = (step: Step, on: boolean) =>
-  setEndgameDone(props.char, markOf(step), on);
+const mark = (step: Step, enabled: boolean) =>
+  setEndgameDone(props.char, markOf(step), enabled);
 
 const pickedId = ref<number>();
 const picked = computed(() => props.tree.nodes.get(pickedId.value ?? 0));
@@ -244,16 +246,18 @@ const optionCells = (node: AtlasNode): AppCard[] =>
 const choices = computed(() => {
   const nodes = [...props.tree.nodes.values()];
   return props.guide.choices.flatMap(({ node: id, first, later }) => {
-    const node = nodes.find((n) => n.name.en === id);
+    const node = nodes.find((node) => node.name.en === id);
     const option = (text?: string) =>
-      node?.options.find((o) => o.name.en === text);
+      node?.options.find((option) => option.name.en === text);
     const best = option(first);
     return node && best ? [{ node, first: best, later: option(later) }] : [];
   });
 });
 const trees = computed(() =>
   props.guide.trees.map(({ mechanic, place, points }): AppCard => {
-    const text = props.mechanics.find((m) => m.id === mechanic)?.name;
+    const text = props.mechanics.find(
+      (leagueMechanic) => leagueMechanic.id === mechanic,
+    )?.name;
     return {
       key: mechanic,
       title: text ? name(text) : mechanic,

@@ -24,7 +24,9 @@ export function loadTakenRewards(
 
     for (const [char, keys] of Object.entries(raw)) {
       if (Array.isArray(keys)) {
-        out[char] = keys.filter((k): k is string => typeof k === "string");
+        out[char] = keys.filter(
+          (key): key is string => typeof key === "string",
+        );
       }
     }
 

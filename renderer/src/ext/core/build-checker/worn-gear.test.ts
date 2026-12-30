@@ -21,11 +21,12 @@ const pob: SnapshotItem[] = [
   { slot: "weapon2", rarity: "normal", baseType: "Focus" },
 ];
 const RINGS = ["ring1", "ring2"] as const;
-let at = 0;
+let position = 0;
 const put = (worn: WornItem[], name: string) =>
-  placeWorn(worn, pob, RINGS, { item: ring(name), label: name, at: ++at }).worn;
+  placeWorn(worn, pob, RINGS, { item: ring(name), label: name, at: ++position })
+    .worn;
 const names = (worn: WornItem[]) =>
-  Object.fromEntries(worn.map((w) => [w.item.slot, w.label]));
+  Object.fromEntries(worn.map((item) => [item.item.slot, item.label]));
 
 describe("placeWorn", () => {
   it("dois anéis novos vão um para cada dedo", () => {

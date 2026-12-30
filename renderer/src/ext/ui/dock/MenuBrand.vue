@@ -125,8 +125,15 @@ const appVersion = computed(() =>
 const data = computed(() => gameData.value?.using.game);
 const versionTooltip = computed(() => {
   const parts: string[] = [];
-  if (appVersion.value) parts.push(`App v${appVersion.value}`);
-  if (data.value) parts.push(t("game_data.stale_short", [data.value]));
+
+  if (appVersion.value) {
+    parts.push(`App v${appVersion.value}`);
+  }
+
+  if (data.value) {
+    parts.push(t("game_data.stale_short", [data.value]));
+  }
+
   if (staleGameData.value) {
     parts.push(
       t("game_data.stale", [
@@ -135,6 +142,7 @@ const versionTooltip = computed(() => {
       ]),
     );
   }
+
   return parts.join(" · ") || t("game_data.changes");
 });
 /** Os dados trocaram desde a última vez: o link chama atenção até a pessoa abrir. */
@@ -143,7 +151,11 @@ const openWidget = useOpenWidget();
 const { guide } = useModGuide(() => undefined);
 const followed = computed(() => {
   const character = selectedBuild.value?.character;
-  if (!character) return guide.value;
+
+  if (!character) {
+    return guide.value;
+  }
+
   return {
     kind: "build",
     name: t("build_checker.summary", {

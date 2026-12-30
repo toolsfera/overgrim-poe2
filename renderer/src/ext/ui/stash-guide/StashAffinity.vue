@@ -64,7 +64,7 @@ const { say } = useNames();
 
 /** O baú que não custa nada já diz por onde começar. */
 const start = computed(() =>
-  (props.data.layouts.find((l) => l.id === "free")?.tabs ?? []).map(
+  (props.data.layouts.find((layout) => layout.id === "free")?.tabs ?? []).map(
     (tab, i) => ({
       label: tab.name ? say(tab.name) : String(i + 1),
       value: tab.affinity

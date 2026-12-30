@@ -116,8 +116,8 @@ const props = defineProps<{
   act: number;
 }>();
 const emit = defineEmits<{
-  (e: "find", area: string): void;
-  (e: "act", act: number): void;
+  (event: "find", area: string): void;
+  (event: "act", act: number): void;
 }>();
 const { t } = useExtI18n();
 const { areaText, questText, bonusText } = useCampaignNames();
@@ -127,19 +127,24 @@ const LIMIT = 6;
 const all = ref(false);
 
 const sourceBadge = computed(() => {
-  if (!logOn.value) return null;
+  if (!logOn.value) {
+    return null;
+  }
+
   if (campaignLive.source === "live") {
     return {
       tone: "good" as const,
       label: t("reference.campaign.now.source_live"),
     };
   }
+
   if (campaignLive.source === "historical" && campaignLive.areaId) {
     return {
       tone: "muted" as const,
       label: t("reference.campaign.now.source_historical"),
     };
   }
+
   return null;
 });
 
@@ -154,7 +159,7 @@ const herePlaces = computed(
 );
 const stats = computed(() => {
   const sum = (key: "done" | "total") =>
-    props.acts.reduce((n, act) => n + act[key], 0);
+    props.acts.reduce((total, act) => total + act[key], 0);
   const { rewards, points, spirit } = view.value;
   const all = {
     bonuses: rewards,

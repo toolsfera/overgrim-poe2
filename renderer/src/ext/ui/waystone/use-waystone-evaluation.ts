@@ -32,14 +32,17 @@ export function useWaystoneEvaluation(
         (error) => (loadError.value = error),
       ),
     )
-    .catch((e: unknown) => (loadError.value = String(e)))
+    .catch((error: unknown) => (loadError.value = String(error)))
     .finally(() => (pending.value = false));
 
   const isWaystone = computed(() => isEvaluableWaystone(item()));
   const settings = computed(() => getWaystoneSettings(config()));
 
   const evaluation = computed(() => {
-    if (!data.value || !isWaystone.value) return null;
+    if (!data.value || !isWaystone.value) {
+      return null;
+    }
+
     return evaluateWaystone(waystoneInputFromItem(item()), {
       presets: selectActivePresets(data.value.presets, settings.value),
       overrides: settings.value.overrides,

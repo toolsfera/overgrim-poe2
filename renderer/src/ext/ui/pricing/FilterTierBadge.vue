@@ -54,7 +54,8 @@ const ORDER = ["weak", "fair", "good", "top"];
 const best = computed(
   () =>
     [...props.rows].sort(
-      (a, b) => ORDER.indexOf(b.grade ?? "") - ORDER.indexOf(a.grade ?? ""),
+      (left, right) =>
+        ORDER.indexOf(right.grade ?? "") - ORDER.indexOf(left.grade ?? ""),
     )[0],
 );
 const tooltipTitle = computed(() => tierTooltipTitle(props.rows));

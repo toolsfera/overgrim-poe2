@@ -24,12 +24,19 @@ const wm = inject<WidgetManager | null>("wm", null);
 
 function openHotkeySettings() {
   const find = (type: string) =>
-    wm?.widgets.value.find((w) => w.wmType === type);
+    wm?.widgets.value.find((widget) => widget.wmType === type);
   const settings = find("settings");
   const owner = find(props.widgetType);
-  if (!wm || !settings) return;
+
+  if (!wm || !settings) {
+    return;
+  }
+
   // Com o id de um widget sem página própria, a janela abre em "Teclas de atalho".
-  if (owner) wm.setFlag(settings.wmId, `settings::widget=${owner.wmId}`, true);
+  if (owner) {
+    wm.setFlag(settings.wmId, `settings::widget=${owner.wmId}`, true);
+  }
+
   wm.show(settings.wmId);
   wm.bringToTop(settings.wmId);
 }

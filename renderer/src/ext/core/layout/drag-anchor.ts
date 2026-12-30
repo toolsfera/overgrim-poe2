@@ -49,13 +49,15 @@ export function anchorFor(
   screen: Size,
   allowed: readonly string[],
 ): Anchor {
-  const ratio = (at: number, free: number) =>
-    free > ROOM_PX ? clamp(at / free, 1) : 0;
-  const x = ratio(corner.x, screen.width - own.width);
-  const y = ratio(corner.y, screen.height - own.height);
+  const ratio = (position: number, free: number) =>
+    free > ROOM_PX ? clamp(position / free, 1) : 0;
+  const posX = ratio(corner.x, screen.width - own.width);
+  const posY = ratio(corner.y, screen.height - own.height);
   const distance = (pos: string) =>
-    Math.hypot(PART[pos[1]] - x, PART[pos[0]] - y);
-  const pos = [...allowed].sort((a, b) => distance(a) - distance(b))[0];
+    Math.hypot(PART[pos[1]] - posX, PART[pos[0]] - posY);
+  const pos = [...allowed].sort(
+    (left, right) => distance(left) - distance(right),
+  )[0];
   const point = anchorPoint(pos, corner, own);
   return {
     pos,

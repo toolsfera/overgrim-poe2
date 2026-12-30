@@ -38,7 +38,7 @@ export function upgradeMinMatches(stats: number): number {
 export function topUpgradeStats(stats: readonly UpgradeStat[]): UpgradeStat[] {
   const seen = new Set<string>();
   return [...stats]
-    .sort((a, b) => a.rank - b.rank)
+    .sort((left, right) => left.rank - right.rank)
     .filter((stat) => {
       if (seen.has(stat.id)) {
         return false;

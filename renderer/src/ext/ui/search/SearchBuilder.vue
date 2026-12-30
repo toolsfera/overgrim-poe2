@@ -138,8 +138,8 @@ import { findStats, resolveStatText } from "../../adapters/ee2-data/stat-index";
 import { useExtI18n } from "../i18n";
 import { AppButton, AppInput, AppSelect } from "../components";
 
-function fieldValue(e: Event): string {
-  const target = e.target as HTMLInputElement | HTMLSelectElement | null;
+function fieldValue(event: Event): string {
+  const target = event.target as HTMLInputElement | HTMLSelectElement | null;
   return target?.value ?? "";
 }
 
@@ -186,20 +186,29 @@ export default defineComponent({
       })),
     );
     const dragging = ref<number | null>(null);
+
     function drop(role: BuilderTerm["role"]) {
-      if (dragging.value !== null) patch(dragging.value, { role });
+      if (dragging.value !== null) {
+        patch(dragging.value, { role });
+      }
+
       dragging.value = null;
     }
 
     function change(next: BuilderTerm[]) {
       emit("update:terms", next);
     }
+
     function patch(i: number, update: Partial<BuilderTerm>) {
-      change(props.terms.map((t, j) => (j === i ? { ...t, ...update } : t)));
+      change(
+        props.terms.map((t, index) => (index === i ? { ...t, ...update } : t)),
+      );
     }
+
     function add(kind: BuilderTerm["kind"], value = "") {
       change([...props.terms, { kind, role: "all", value }]);
     }
+
     function addStat(ref: string) {
       add("stat", ref);
       query.value = "";
@@ -217,18 +226,25 @@ export default defineComponent({
       add,
       addStat,
       addFirst() {
-        if (found.value.length) addStat(found.value[0].ref);
+        if (found.value.length) {
+          addStat(found.value[0].ref);
+        }
       },
-      setRole(i: number, e: Event) {
-        const role = fieldValue(e) as BuilderTerm["role"];
-        if (ROLES.includes(role)) patch(i, { role });
+      setRole(i: number, event: Event) {
+        const role = fieldValue(event) as BuilderTerm["role"];
+
+        if (ROLES.includes(role)) {
+          patch(i, { role });
+        }
       },
-      setValue: (i: number, e: Event) => patch(i, { value: fieldValue(e) }),
-      setMin(i: number, e: Event) {
-        const n = Number.parseInt(fieldValue(e), 10);
-        patch(i, { min: Number.isFinite(n) && n >= 0 ? n : undefined });
+      setValue: (i: number, event: Event) =>
+        patch(i, { value: fieldValue(event) }),
+      setMin(i: number, event: Event) {
+        const int = Number.parseInt(fieldValue(event), 10);
+        patch(i, { min: Number.isFinite(int) && int >= 0 ? int : undefined });
       },
-      removeAt: (i: number) => change(props.terms.filter((_, j) => j !== i)),
+      removeAt: (i: number) =>
+        change(props.terms.filter((_, index) => index !== i)),
     };
   },
 });

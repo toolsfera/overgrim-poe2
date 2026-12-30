@@ -176,6 +176,7 @@ import {
 
 const props = defineProps<{ config: WidgetConfig & { anchor: Anchor } }>();
 const wm = inject<WidgetManager>("wm")!;
+
 if (props.config.wmFlags[0] === "uninitialized") {
   props.config.anchor = { pos: "tr", x: 98, y: 10 };
   props.config.wmFlags = [];

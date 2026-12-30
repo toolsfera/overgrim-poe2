@@ -54,6 +54,7 @@ export function useSessionView() {
       ? totals.value.net / (totals.value.duration / 3_600_000)
       : null,
   );
+
   /** Tempo do mapa, incluindo o trecho em andamento (atualiza a cada segundo). */
   function visitTime(map: MapVisit) {
     const seg = session.value?.segment;
@@ -62,6 +63,7 @@ export function useSessionView() {
       (seg && seg.mapId === map.id ? Math.max(0, now.value - seg.since) : 0)
     );
   }
+
   let timer: ReturnType<typeof setInterval> | undefined;
   onMounted(() => {
     timer = setInterval(() => {
@@ -90,7 +92,10 @@ export function useSessionView() {
   }
 
   function addValue(field: "loot" | "cost") {
-    if (!validAmount.value) return;
+    if (!validAmount.value) {
+      return;
+    }
+
     recordSessionValue(field, Number(amount.value));
     amount.value = "";
   }

@@ -28,7 +28,8 @@ const swap: DoneSwap = {
   at: 100,
   pob: supportsSignature(character.skills, "Wolf"),
 };
-const names = (c: CharacterSnapshot) => c.skills[0].gems.map((g) => g.name);
+const names = (snapshot: CharacterSnapshot) =>
+  snapshot.skills[0].gems.map((gem) => gem.name);
 
 describe("trocas marcadas como feitas", () => {
   it("a gema nova entra no lugar da antiga, sem mexer no original", () => {

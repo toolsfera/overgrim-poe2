@@ -17,7 +17,10 @@ export function useSpoilerGate() {
   const asking = ref<{ scope: SpoilerScope; open: () => void } | null>(null);
 
   function record(scope: SpoilerScope) {
-    if (consents.value.some((consent) => consent.scope === scope)) return;
+    if (consents.value.some((consent) => consent.scope === scope)) {
+      return;
+    }
+
     consents.value = [
       ...consents.value,
       { scope, at: new Date().toISOString(), app: Host.version.value },
@@ -30,6 +33,7 @@ export function useSpoilerGate() {
       asking.value = { scope, open };
       return;
     }
+
     record(scope);
     open();
   }
@@ -37,7 +41,11 @@ export function useSpoilerGate() {
   function confirm() {
     const wanted = asking.value;
     asking.value = null;
-    if (!wanted) return;
+
+    if (!wanted) {
+      return;
+    }
+
     record(wanted.scope);
     wanted.open();
   }

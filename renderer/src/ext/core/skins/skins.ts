@@ -321,7 +321,9 @@ export const SKINS: readonly SkinDefinition[] = [
   },
 ];
 
-const SKIN_BY_ID = new Map<SkinId, SkinDefinition>(SKINS.map((s) => [s.id, s]));
+const SKIN_BY_ID = new Map<SkinId, SkinDefinition>(
+  SKINS.map((definition) => [definition.id, definition]),
+);
 
 export function getSkin(id: SkinId): SkinDefinition {
   return SKIN_BY_ID.get(id) ?? SKIN_BY_ID.get(DEFAULT_SKIN_ID)!;
@@ -335,10 +337,10 @@ export function hexToRgbTriplet(hex: string): string {
     throw new Error(`Invalid hex color: ${hex}`);
   }
 
-  const r = parseInt(clean.slice(0, 2), 16);
-  const g = parseInt(clean.slice(2, 4), 16);
-  const b = parseInt(clean.slice(4, 6), 16);
-  return `${r} ${g} ${b}`;
+  const value = parseInt(clean.slice(0, 2), 16);
+  const amount = parseInt(clean.slice(2, 4), 16);
+  const right = parseInt(clean.slice(4, 6), 16);
+  return `${value} ${amount} ${right}`;
 }
 
 export function skinBannerUrl(id: SkinId, slug: SkinBannerSlug): string {

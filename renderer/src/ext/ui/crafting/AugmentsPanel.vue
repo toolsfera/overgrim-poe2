@@ -111,14 +111,15 @@ export default defineComponent({
     const augments = useAugments();
 
     const { current, open, rowAttrs } = useCatalog(
-      computed(() => augments.ordered.value.flatMap((s) => s.rows)),
+      computed(() => augments.ordered.value.flatMap((text) => text.rows)),
       (row) => row.id,
     );
     /** Os outros grupos de peças em que o item escolhido também entra. */
     const elsewhere = computed(() =>
       AUGMENT_GROUP_IDS.filter(
-        (g) =>
-          !augments.groups.value.includes(g) && current.value?.all[g].length,
+        (group) =>
+          !augments.groups.value.includes(group) &&
+          current.value?.all[group].length,
       ),
     );
 

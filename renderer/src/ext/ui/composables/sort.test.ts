@@ -8,20 +8,21 @@ const rows = [
   { id: "c", price: 1, name: "item 1" },
   { id: "d", price: 5, name: "" },
 ];
-const ids = (list: readonly { id: string }[]) => list.map((r) => r.id).join("");
+const ids = (list: readonly { id: string }[]) =>
+  list.map((result) => result.id).join("");
 
 describe("sortRows", () => {
   it("sem valor fica no fim nas duas direções e empate mantém a ordem", () => {
-    expect(ids(sortRows(rows, (r) => r.price, "asc"))).toBe("cadb");
-    expect(ids(sortRows(rows, (r) => r.price, "desc"))).toBe("adcb");
+    expect(ids(sortRows(rows, (result) => result.price, "asc"))).toBe("cadb");
+    expect(ids(sortRows(rows, (result) => result.price, "desc"))).toBe("adcb");
   });
 
   it("compara textos com número pelo valor do número", () => {
-    expect(ids(sortRows(rows, (r) => r.name, "asc"))).toBe("cbad");
+    expect(ids(sortRows(rows, (result) => result.name, "asc"))).toBe("cbad");
   });
 
   it("não mexe na lista original", () => {
-    sortRows(rows, (r) => r.price, "asc");
+    sortRows(rows, (result) => result.price, "asc");
     expect(ids(rows)).toBe("abcd");
   });
 });
@@ -42,7 +43,7 @@ describe("useSort", () => {
     const list = ref(rows);
     const { sorted, sortBy, ariaSort } = useSort(
       list,
-      { price: { value: (r) => r.price } },
+      { price: { value: (result) => result.price } },
       { key: "", direction: "asc" },
     );
     expect(ids(sorted.value)).toBe("abcd");

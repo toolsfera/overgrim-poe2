@@ -76,11 +76,14 @@ const editingInline = computed(() => sideEditingId.value === props.widget.wmId);
 
 function toggleEdit() {
   const { wmId } = props.widget;
+
   if (editMode.value === "inline") {
     sideEditingId.value = editingInline.value ? null : wmId;
     return;
   }
+
   const settings = wm.widgets.value.find((item) => item.wmType === "settings");
+
   if (editMode.value === "settings" && settings) {
     wm.setFlag(settings.wmId, `settings::widget=${wmId}`, true);
     wm.show(settings.wmId);
@@ -88,7 +91,10 @@ function toggleEdit() {
 }
 
 function undock() {
-  if (editingInline.value) sideEditingId.value = null;
+  if (editingInline.value) {
+    sideEditingId.value = null;
+  }
+
   wm.setFlag(props.widget.wmId, UNDOCKED_FLAG, true);
 }
 </script>

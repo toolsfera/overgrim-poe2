@@ -20,48 +20,58 @@ export function useUniqueMods() {
   // Mods de cada único (PoB); sem o arquivo, o ranking segue sem eles.
   const uniqueMods = ref<Map<string, UniqueMods>>(new Map());
   loadUniqueMods()
-    .then((r) => r.map((m) => (uniqueMods.value = m)))
+    .then((result) => result.map((entries) => (uniqueMods.value = entries)))
     .catch(() => undefined);
-  const modView = (l: ModLineData): UniqueModLineView => ({
-    ...tierModText(l.text),
-    variant: l.variant,
+  const modView = (line: ModLineData): UniqueModLineView => ({
+    ...tierModText(line.text),
+    variant: line.variant,
   });
   const modsCache = new Map<string, ReturnType<typeof viewMods>>();
-  function viewMods(u: UniqueMods) {
-    const implicits = u.implicits.map(modView);
+
+  function viewMods(uniqueMods: UniqueMods) {
+    const implicits = uniqueMods.implicits.map(modView);
     // Linhas que só valem numa das escolhas do item vão para um bloco à parte.
-    const mods = u.mods.filter((l) => !l.variant).map(modView);
-    const variants = u.mods
-      .filter((l) => l.variant)
-      .map((l) => {
-        const view = modView(l);
+    const mods = uniqueMods.mods.filter((mod) => !mod.variant).map(modView);
+    const variants = uniqueMods.mods
+      .filter((mod) => mod.variant)
+      .map((mod) => {
+        const view = modView(mod);
         // "Legacy of Ruby (Legacy of Ruby)": o nome da variante repete a linha.
-        return l.variant === l.text ? { ...view, variant: null } : view;
+        return mod.variant === mod.text ? { ...view, variant: null } : view;
       });
-    const all = [...u.implicits, ...u.mods].map((l) => l.text);
+    const all = [...uniqueMods.implicits, ...uniqueMods.mods].map(
+      (implicit) => implicit.text,
+    );
     return {
       implicits,
       mods,
       variants,
-      league: u.league,
-      source: u.source,
+      league: uniqueMods.league,
+      source: uniqueMods.source,
       haystack: fold(
         [
           ...all,
-          ...implicits.map((l) => l.text),
-          ...mods.map((l) => l.text),
+          ...implicits.map((implicit) => implicit.text),
+          ...mods.map((mod) => mod.text),
         ].join("\n"),
       ),
     };
   }
+
   function modsOf(name: string) {
-    const u = uniqueMods.value.get(name);
-    if (!u) return undefined;
+    const unit = uniqueMods.value.get(name);
+
+    if (!unit) {
+      return undefined;
+    }
+
     let view = modsCache.get(name);
+
     if (!view) {
-      view = viewMods(u);
+      view = viewMods(unit);
       modsCache.set(name, view);
     }
+
     return view;
   }
 

@@ -36,7 +36,11 @@ const shown = computed(() => {
   if (props.amount !== undefined && props.currency) {
     return { amount: props.amount, currency: props.currency };
   }
-  if (!props.divines) return undefined;
+
+  if (!props.divines) {
+    return undefined;
+  }
+
   const rate = ninja.xchgRate.value;
   return displayPrice(
     props.divines,

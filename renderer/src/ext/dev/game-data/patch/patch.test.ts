@@ -55,16 +55,18 @@ describe("textos escritos à mão", () => {
     );
   });
   it("o que o texto usa existe no jogo", () => {
-    const missing = Object.entries(basis).flatMap(([id, b]) => [
-      ...(b.glossary ?? []).filter((x) => !snapshot.glossary[x]),
-      ...(b.atlas ?? []).filter((x) => !snapshot.atlas[x]),
-      ...(b.words?.length ? [] : [`${id} sem palavra para achar nas notícias`]),
+    const missing = Object.entries(basis).flatMap(([id, value]) => [
+      ...(value.glossary ?? []).filter((entry) => !snapshot.glossary[entry]),
+      ...(value.atlas ?? []).filter((atla) => !snapshot.atlas[atla]),
+      ...(value.words?.length
+        ? []
+        : [`${id} sem palavra para achar nas notícias`]),
     ]);
     expect(missing).toEqual([]);
   });
   it("as passivas citadas têm o nome do jogo", () => {
     const names = new Set(
-      Object.values(snapshot.atlas).map((n) => `${n.en}|${n.pt}`),
+      Object.values(snapshot.atlas).map((atla) => `${atla.en}|${atla.pt}`),
     );
     const { mechanics } = JSON.parse(
       readFileSync("public/ext-data/endgame/mechanics.json", "utf8"),
@@ -72,8 +74,8 @@ describe("textos escritos à mão", () => {
       mechanics: { passives?: { name: { en: string; pt: string } }[] }[];
     };
     const wrong = mechanics
-      .flatMap((m) => m.passives ?? [])
-      .map((p) => `${p.name.en}|${p.name.pt}`)
+      .flatMap((mechanic) => mechanic.passives ?? [])
+      .map((part) => `${part.name.en}|${part.name.pt}`)
       .filter((name) => !names.has(name));
     expect(wrong).toEqual([]);
   });
@@ -155,6 +157,7 @@ describe("comparação dos dados", () => {
       reading: [],
       upstream: "Em dia.",
     });
+
     for (const part of [
       "# Patch 1.0.0d",
       "**icones**",
@@ -164,8 +167,9 @@ describe("comparação dos dados", () => {
       "**Troop** mudou",
       "## ⚠️ O app não sabe ler estes dados",
       "novo: Buckler",
-    ])
+    ]) {
       expect(report).toContain(part);
+    }
   });
   it("tira a marcação da Steam", () => {
     expect(
@@ -257,11 +261,14 @@ describe("fonte que mudou de formato", () => {
 describe("passos", () => {
   it("todo passo entrega o que o gerador dele exige", () => {
     const sources = { pob: "pob", repoe: "repoe", pages: "pages" };
+
     for (const step of STEPS) {
       const code = readFileSync(`src/ext/dev/game-data/${step.script}`, "utf8");
       const asked = [...code.matchAll(/"(?:falta|informe) (--[a-z]+)/g)];
-      for (const [, flag] of asked)
+
+      for (const [, flag] of asked) {
         expect(step.args?.(sources) ?? [], step.id).toContain(flag);
+      }
     }
   });
   it("o erro contado é a mensagem, não o fim da pilha", () => {
@@ -273,9 +280,14 @@ describe("passos", () => {
   it("cada passo tem gerador e só escreve em ext-data", () => {
     for (const step of STEPS) {
       expect(readFileSync(`src/ext/dev/game-data/${step.script}`)).toBeTruthy();
-      for (const file of step.outputs)
+
+      for (const file of step.outputs) {
         expect(readFileSync(`public/ext-data/${file}`)).toBeTruthy();
-      if (step.after) expect(STEPS.map((s) => s.id)).toContain(step.after);
+      }
+
+      if (step.after) {
+        expect(STEPS.map((text) => text.id)).toContain(step.after);
+      }
     }
   });
   it.each([

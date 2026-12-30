@@ -25,8 +25,8 @@ export function loadBuildPaths(): Promise<
       return parsed.isErr()
         ? err(describe("paths.json", parsed.error))
         : ok(parsed.value);
-    } catch (e) {
-      return err(`paths.json: ${(e as Error).message}`);
+    } catch (error) {
+      return err(`paths.json: ${(error as Error).message}`);
     }
   })();
   return cached;

@@ -116,11 +116,11 @@ const listKey = computed(() =>
 
 const travelOn = computed({
   get: () => travelEnabled.value,
-  set(on: boolean) {
+  set(enabled: boolean) {
     const settings = getAddonSettings(AppConfig());
     setAddonSettings(AppConfig(), {
       ...settings,
-      priceCheck: { ...settings.priceCheck, travelToHideout: on },
+      priceCheck: { ...settings.priceCheck, travelToHideout: enabled },
     });
     saveConfig();
     pushHostConfig();
@@ -130,13 +130,19 @@ const travelOn = computed({
 function close() {
   target.value = undefined;
 }
+
 useLeaveOverlay(close);
 useDialog(() => Boolean(target.value), close);
+
 function onKey(event: KeyboardEvent) {
-  if (event.key !== "Escape") return;
+  if (event.key !== "Escape") {
+    return;
+  }
+
   event.stopPropagation();
   close();
 }
+
 /** Quem tinha o foco antes: volta para ele ao fechar. */
 let before: Element | null = null;
 watch(
@@ -148,7 +154,10 @@ watch(
       nextTick(() => box.value?.focus()).catch(() => undefined);
     } else {
       window.removeEventListener("keydown", onKey, true);
-      if (before instanceof HTMLElement) before.focus({ preventScroll: true });
+
+      if (before instanceof HTMLElement) {
+        before.focus({ preventScroll: true });
+      }
     }
   },
   { immediate: true },

@@ -22,7 +22,7 @@ export async function downloadBuildCode(
     }
 
     return ok(text);
-  } catch (e) {
-    return err(e instanceof Error ? e.message : String(e));
+  } catch (error) {
+    return err(error instanceof Error ? error.message : String(error));
   }
 }

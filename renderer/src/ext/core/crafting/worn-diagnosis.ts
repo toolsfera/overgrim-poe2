@@ -48,12 +48,15 @@ function readMods(
   const mods: DiagnosisMod[] = [];
   // Os de duas linhas primeiro: sozinha, cada metade parece um mod comum.
   const ordered = [...groups].sort(
-    (a, b) => parts(b.tiers[0].text).length - parts(a.tiers[0].text).length,
+    (left, right) =>
+      parts(right.tiers[0].text).length - parts(left.tiers[0].text).length,
   );
 
   for (const group of ordered) {
     const wanted = parts(group.tiers[0].text).map(template);
-    const found = wanted.map((w) => left.find((line) => template(line) === w));
+    const found = wanted.map((text) =>
+      left.find((line) => template(line) === text),
+    );
 
     if (found.some((line) => line === undefined)) {
       continue;
@@ -105,13 +108,13 @@ function inRange(line: string, tier: string): boolean {
   const values = (line.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
   const ranges = [
     ...tier.matchAll(/\((\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)\)|(\d+(?:\.\d+)?)/g),
-  ].map((m) =>
-    m[3] === undefined
-      ? [Number(m[1]), Number(m[2])]
-      : [Number(m[3]), Number(m[3])],
+  ].map((match) =>
+    match[3] === undefined
+      ? [Number(match[1]), Number(match[2])]
+      : [Number(match[3]), Number(match[3])],
   );
   return (
     values.length === ranges.length &&
-    values.every((v, i) => v >= ranges[i][0] && v <= ranges[i][1])
+    values.every((value, i) => value >= ranges[i][0] && value <= ranges[i][1])
   );
 }

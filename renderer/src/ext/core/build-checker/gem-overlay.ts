@@ -287,8 +287,9 @@ export function uncutGemSuggestions(
     }
 
     return out.sort(
-      (a, b) =>
-        gainWorth(b.gain) - gainWorth(a.gain) || (b.tier ?? 0) - (a.tier ?? 0),
+      (left, right) =>
+        gainWorth(right.gain) - gainWorth(left.gain) ||
+        (right.tier ?? 0) - (left.tier ?? 0),
     );
   }
 
@@ -373,7 +374,7 @@ export function readyGemBuildHint(
       return { status: "needed", skillName: card.skillName, action: "add" };
     }
 
-    const step = card.steps.find((s) => s.putRef === gemName);
+    const step = card.steps.find((step) => step.putRef === gemName);
 
     if (step) {
       return {
@@ -391,13 +392,13 @@ export function readyGemBuildHint(
       continue;
     }
 
-    const active = group.gems.filter((g) => g.enabled);
+    const active = group.gems.filter((gem) => gem.enabled);
     const match = active.find(
-      (g) => g.name === gemName || g.name.split(": ")[0] === gemName,
+      (gem) => gem.name === gemName || gem.name.split(": ")[0] === gemName,
     );
 
     if (match) {
-      const skill = active.find((g) => !g.isSupport);
+      const skill = active.find((gem) => !gem.isSupport);
       return {
         status: "equipped",
         skillName: skill?.name ?? match.name,

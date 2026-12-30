@@ -119,8 +119,10 @@ export function effectsFor(
   slot: EssenceSlot,
 ): EssenceEffect[] {
   const classes: readonly string[] = ESSENCE_SLOTS[slot];
-  return essence.effects.filter((e) =>
-    e.classes.some((c) => c === "*" || classes.includes(c)),
+  return essence.effects.filter((effect) =>
+    effect.classes.some(
+      (itemClass) => itemClass === "*" || classes.includes(itemClass),
+    ),
   );
 }
 
@@ -162,7 +164,8 @@ export function essenceFamilies(essences: Essence[]): EssenceFamily[] {
     return i < 0 ? FAMILY_ORDER.length : i;
   };
   return [...byType.values()].sort(
-    (a, b) => rank(a.type) - rank(b.type) || a.type.localeCompare(b.type),
+    (left, right) =>
+      rank(left.type) - rank(right.type) || left.type.localeCompare(right.type),
   );
 }
 
@@ -204,7 +207,7 @@ export function guideCellForSlot(
   cell: GuideCell,
   slot: EssenceSlot,
 ): GuideCell {
-  const line = cell.lines.find((l) => l.slots.includes(slot));
+  const line = cell.lines.find((line) => line.slots.includes(slot));
   return {
     lines: line ? [{ slots: [slot], effects: line.effects }] : [],
     wholeGroup: true,
@@ -236,9 +239,9 @@ function guideCell(essence: Essence, group: EssenceGuideGroup): GuideCell {
       continue;
     }
 
-    const key = effects.map((e) => e.mod).join("|");
+    const key = effects.map((effect) => effect.mod).join("|");
     const line = lines.find(
-      (l) => l.effects.map((e) => e.mod).join("|") === key,
+      (line) => line.effects.map((effect) => effect.mod).join("|") === key,
     );
 
     if (line) {
@@ -261,7 +264,7 @@ function guideCell(essence: Essence, group: EssenceGuideGroup): GuideCell {
  */
 export function essenceGuide(families: EssenceFamily[]): GuideRow[] {
   return families.flatMap((family) => {
-    const grades = ESSENCE_GRADES.filter((g) => family.byGrade[g]);
+    const grades = ESSENCE_GRADES.filter((group) => family.byGrade[group]);
     return grades.map((grade, i) => {
       const essence = family.byGrade[grade]!;
       const cells = {} as Record<EssenceGuideGroup, GuideCell>;
@@ -290,7 +293,9 @@ export function parseEssences(json: string): Result<Essence[], JsonReadError> {
       throw new FieldError("$.essences", "array");
     }
 
-    return root.essences.map((e, i) => readEssence(e, `$.essences[${i}]`));
+    return root.essences.map((essence, i) =>
+      readEssence(essence, `$.essences[${i}]`),
+    );
   });
 }
 
@@ -307,7 +312,9 @@ function readEssence(raw: unknown, path: string): Essence {
     type: requiredString(obj, "type", path),
     grade: requiredOneOf(obj, "grade", path, ESSENCE_GRADES),
     level: optionalNumber(obj, "level", path) ?? 1,
-    effects: obj.effects.map((e, i) => readEffect(e, `${path}.effects[${i}]`)),
+    effects: obj.effects.map((effect, i) =>
+      readEffect(effect, `${path}.effects[${i}]`),
+    ),
   };
 }
 
@@ -315,7 +322,10 @@ function readEffect(raw: unknown, path: string): EssenceEffect {
   const obj = asObject(raw, path);
   const classes = obj.classes;
 
-  if (!Array.isArray(classes) || classes.some((c) => typeof c !== "string")) {
+  if (
+    !Array.isArray(classes) ||
+    classes.some((name) => typeof name !== "string")
+  ) {
     throw new FieldError(`${path}.classes`, "string[]");
   }
 
@@ -326,7 +336,7 @@ function readEffect(raw: unknown, path: string): EssenceEffect {
   const effect: EssenceEffect = {
     mod: requiredString(obj, "mod", path),
     classes: classes as string[],
-    stats: obj.stats.map((s, i) => readStat(s, `${path}.stats[${i}]`)),
+    stats: obj.stats.map((stat, i) => readStat(stat, `${path}.stats[${i}]`)),
     text: requiredString(obj, "text", path),
   };
 
@@ -344,10 +354,10 @@ function readStat(raw: unknown, path: string): EssenceStat {
   if (
     !Array.isArray(values) ||
     values.some(
-      (v) =>
-        !Array.isArray(v) ||
-        v.length !== 2 ||
-        v.some((n) => typeof n !== "number"),
+      (range) =>
+        !Array.isArray(range) ||
+        range.length !== 2 ||
+        range.some((count) => typeof count !== "number"),
     )
   ) {
     throw new FieldError(`${path}.values`, "[number, number][]");
@@ -361,8 +371,8 @@ function readStat(raw: unknown, path: string): EssenceStat {
 }
 
 /** "(4-6)" ou "4", como o jogo escreve a faixa. */
-export function formatRange([lo, hi]: [number, number]): string {
-  return lo === hi ? `${lo}` : `(${lo}-${hi})`;
+export function formatRange([low, high]: [number, number]): string {
+  return low === high ? `${low}` : `(${low}-${high})`;
 }
 
 /**

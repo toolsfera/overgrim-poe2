@@ -170,6 +170,7 @@ const sampleName = computed(() => {
 
 /** Item com o editor aberto; um por vez. */
 const styling = ref<string | null>(null);
+
 function toggleStyling(baseType: string) {
   styling.value = styling.value === baseType ? null : baseType;
 }

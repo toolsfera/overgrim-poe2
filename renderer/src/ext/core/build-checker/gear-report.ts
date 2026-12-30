@@ -132,7 +132,7 @@ export function gearReport(
           priority,
           have: lines.filter((line) => priorityFor(line, [priority])),
         }));
-      const matched = wanted.filter((w) => w.have.length > 0).length;
+      const matched = wanted.filter((wish) => wish.have.length > 0).length;
       const outdatedBy = outdated(row, character.level, levelingGap);
       return {
         ...row,
@@ -143,7 +143,11 @@ export function gearReport(
       };
     })
     .map((row, index) => ({ row, index }))
-    .sort((a, b) => ORDER[a.row.gear] - ORDER[b.row.gear] || a.index - b.index)
+    .sort(
+      (left, right) =>
+        ORDER[left.row.gear] - ORDER[right.row.gear] ||
+        left.index - right.index,
+    )
     .map(({ row }) => row);
 }
 
@@ -161,10 +165,10 @@ export function urgentSlots(rows: readonly GearRow[]): Set<GearRow["slot"]> {
     rows
       .filter(({ gear }) => gear === "empty" || gear === "replace")
       .sort(
-        (a, b) =>
-          ORDER[a.gear] - ORDER[b.gear] ||
-          share(a) - share(b) ||
-          (b.outdatedBy ?? 0) - (a.outdatedBy ?? 0),
+        (left, right) =>
+          ORDER[left.gear] - ORDER[right.gear] ||
+          share(left) - share(right) ||
+          (right.outdatedBy ?? 0) - (left.outdatedBy ?? 0),
       )
       .slice(0, URGENT)
       .map(({ slot }) => slot),

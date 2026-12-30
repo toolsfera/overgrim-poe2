@@ -71,7 +71,7 @@ const props = defineProps<{
   steps: ReadonlyMap<number, number>;
   picked?: number;
 }>();
-const emit = defineEmits<{ (e: "pick", id: number): void }>();
+const emit = defineEmits<{ (event: "pick", id: number): void }>();
 const { t } = useExtI18n();
 const { name } = useNames();
 
@@ -81,15 +81,15 @@ const lying = (node: AtlasNode) => ({ x: -node.y, y: node.x });
 
 const nodes = computed(() => [...props.tree.nodes.values()]);
 const view = computed(() => {
-  const at = nodes.value.map(lying);
-  const xs = at.map((p) => p.x);
-  const ys = at.map((p) => p.y);
-  const [left, top] = [Math.min(...xs) - MARGIN, Math.min(...ys) - MARGIN];
+  const points = nodes.value.map(lying);
+  const list = points.map((part) => part.x);
+  const point = points.map((entry) => entry.y);
+  const [left, top] = [Math.min(...list) - MARGIN, Math.min(...point) - MARGIN];
   return [
     left,
     top,
-    Math.max(...xs) + MARGIN - left,
-    Math.max(...ys) + MARGIN - top,
+    Math.max(...list) + MARGIN - left,
+    Math.max(...point) + MARGIN - top,
   ].join(" ");
 });
 

@@ -75,7 +75,9 @@ describe("mergePriorities", () => {
         ],
       },
     ]);
-    expect(merged.map((p) => [p.rank, p.template])).toEqual([
+    expect(
+      merged.map((priority) => [priority.rank, priority.template]),
+    ).toEqual([
       [1, "# to maximum Life"],
       [1, "#% total Resistance"],
       [3, "# to Spirit"],

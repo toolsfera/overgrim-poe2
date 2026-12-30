@@ -26,13 +26,13 @@ export function statTemplate(hash: number): string | undefined {
 
   for (const line of STATS_ITERATOR(id) as Generator<StatOrGroup>) {
     const stats: Stat[] = "stats" in line ? line.stats : [line];
-    const stat = stats.find((s) =>
-      Object.values(s.trade.ids).some((ids) =>
+    const stat = stats.find((stat) =>
+      Object.values(stat.trade.ids).some((ids) =>
         ids.some((t) => t.endsWith(`.stat_${hash}`)),
       ),
     );
     const matcher = stat?.matchers.find(
-      (m) => !m.negate && m.value === undefined,
+      (matcher) => !matcher.negate && matcher.value === undefined,
     );
 
     if (matcher) {
@@ -107,24 +107,24 @@ export function translateStatLine(line: string): string | undefined {
     }
 
     const stats: Stat[] = "stats" in entry ? entry.stats : [entry];
-    const stat = stats.find((s) => s.ref === variant.ref);
+    const stat = stats.find((stat) => stat.ref === variant.ref);
 
     if (!stat) {
       continue;
     }
 
-    for (const m of stat.matchers) {
-      if (Boolean(m.negate) !== variant.negate) {
+    for (const matcher of stat.matchers) {
+      if (Boolean(matcher.negate) !== variant.negate) {
         continue;
       }
 
-      if (m.value !== undefined) {
+      if (matcher.value !== undefined) {
         // Texto fixo para um valor ("custos convertidos" quando é 100%).
-        if (values.length === 1 && Number(values[0]) === m.value) {
-          found = m.string.includes("#") ? undefined : m.string;
+        if (values.length === 1 && Number(values[0]) === matcher.value) {
+          found = matcher.string.includes("#") ? undefined : matcher.string;
         }
       } else {
-        found = fillValues(m.string, values, plus);
+        found = fillValues(matcher.string, values, plus);
       }
 
       if (found) {
@@ -208,8 +208,8 @@ export function tierModText(text: string): {
 
   const lines = translateStatLines(text.split(/\n| \/ /));
   const result = {
-    text: lines.map((l) => l.text.trim()).join(" / "),
-    translated: lines.every((l) => l.translated),
+    text: lines.map((line) => line.text.trim()).join(" / "),
+    translated: lines.every((line) => line.translated),
   };
   tierCache.set(text, result);
   return result;

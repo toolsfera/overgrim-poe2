@@ -25,8 +25,8 @@ export function loadBuildCheckerRules(): Promise<
       return parsed.isErr()
         ? err(describe("rules.json", parsed.error))
         : ok(parsed.value);
-    } catch (e) {
-      return err(`rules.json: ${(e as Error).message}`);
+    } catch (error) {
+      return err(`rules.json: ${(error as Error).message}`);
     }
   })();
   return cached;

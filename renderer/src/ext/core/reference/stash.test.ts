@@ -5,16 +5,18 @@ import { layoutCost, parseStash, stashAdvice } from "./stash";
 const data = parseStash(
   readFileSync("public/ext-data/reference/stash.json", "utf8"),
 )._unsafeUnwrap();
-const style = (id: string) => data.styles.find((s) => s.id === id)!;
-const layout = (id: string) => data.layouts.find((l) => l.id === id)!;
+const style = (id: string) => data.styles.find((style) => style.id === id)!;
+const layout = (id: string) => data.layouts.find((layout) => layout.id === id)!;
 
 describe("guia do baú", () => {
   it("toda aba citada existe, e cada uma aparece uma vez", () => {
     const ids = data.tabs.map((tab) => tab.id);
     expect(new Set(ids).size).toBe(ids.length);
     const cited = [
-      ...data.styles.flatMap((s) => [...s.buy, ...s.skip]),
-      ...data.layouts.flatMap((l) => l.tabs.flatMap((tab) => tab.tab ?? [])),
+      ...data.styles.flatMap((style) => [...style.buy, ...style.skip]),
+      ...data.layouts.flatMap((layout) =>
+        layout.tabs.flatMap((tab) => tab.tab ?? []),
+      ),
     ];
     expect(cited.filter((id) => !ids.includes(id))).toEqual([]);
 

@@ -56,7 +56,9 @@ export function useGemPlan(source: Readonly<GemPlanSource>) {
     skill: genericGemIcon(false),
     support: genericGemIcon(true),
   }));
-  const byName = computed(() => new Map(source.gems.map((g) => [g.name, g])));
+  const byName = computed(
+    () => new Map(source.gems.map((gem) => [gem.name, gem])),
+  );
   const capacity = computed(() =>
     supportCapacity(source.character, byName.value),
   );
@@ -65,24 +67,25 @@ export function useGemPlan(source: Readonly<GemPlanSource>) {
   const LEVEL_GAP = 2;
   const low = computed(() =>
     source.findings.filter(
-      (f) =>
-        f.kind === "skill-gem-low" &&
-        Number(f.params.expected) - Number(f.params.level) >= LEVEL_GAP,
+      (finding) =>
+        finding.kind === "skill-gem-low" &&
+        Number(finding.params.expected) - Number(finding.params.level) >=
+          LEVEL_GAP,
     ),
   );
   const lowGems = computed(() =>
-    low.value.map((f) => {
-      const ref = String(f.params.gem).split(": ")[0];
+    low.value.map((finding) => {
+      const ref = String(finding.params.gem).split(": ")[0];
       return {
         ref,
         name: localGemName(ref),
         icon: gemIcon(ref) ?? uncut.value.skill,
-        now: Number(f.params.level),
+        now: Number(finding.params.level),
       };
     }),
   );
   const lowExpected = computed(() =>
-    Math.max(0, ...low.value.map((f) => Number(f.params.expected))),
+    Math.max(0, ...low.value.map((finding) => Number(finding.params.expected))),
   );
 
   /** Uma gema com o que se precisa para achar ou cortar: o nível da bruta e, na dica, o grupo. */
@@ -106,6 +109,7 @@ export function useGemPlan(source: Readonly<GemPlanSource>) {
         : undefined,
     };
   }
+
   function socketView(socket: number) {
     const orb = socketOrb(socket);
     return {
@@ -114,6 +118,7 @@ export function useGemPlan(source: Readonly<GemPlanSource>) {
       icon: orb ? itemIcon(orb) : undefined,
     };
   }
+
   function stepView(step: GemStep, skillRef?: string) {
     const putGem = step.put ? byName.value.get(step.put) : undefined;
     const takeGem = step.take ? byName.value.get(step.take) : undefined;
@@ -137,6 +142,7 @@ export function useGemPlan(source: Readonly<GemPlanSource>) {
       mark: undefined as SwapMark | undefined,
     };
   }
+
   const familyOf = (name: string) => byName.value.get(name)?.family;
 
   const owned = computed(() =>
@@ -235,22 +241,23 @@ export function useGemPlan(source: Readonly<GemPlanSource>) {
             gain: gainOf(swapOf(card, step)),
             mark: swapOf(card, step),
           }))
-          .sort((a, b) => worth(b.gain) - worth(a.gain));
+          .sort((left, right) => worth(right.gain) - worth(left.gain));
         const total = steps.reduce((sum, { gain }) => sum + worth(gain), 0);
         return { ...card, steps, total };
       })
       .sort(
-        (a, b) =>
-          (measured.value ? b.total - a.total : 0) || b.weight - a.weight,
+        (left, right) =>
+          (measured.value ? right.total - left.total : 0) ||
+          right.weight - left.weight,
       )
-      .map((card, at) => ({
+      .map((card, index) => ({
         ...card,
         // Sem o PoB não há como dizer qual pesa mais: nenhuma se destaca nem recua.
         urgency: !measured.value
           ? undefined
           : card.total < WORTH_SAYING
             ? ("calm" as const)
-            : at < URGENT
+            : index < URGENT
               ? ("urgent" as const)
               : undefined,
       })),

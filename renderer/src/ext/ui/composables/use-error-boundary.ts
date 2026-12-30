@@ -15,7 +15,10 @@ export function useErrorBoundary(where: () => string) {
   const attempt = ref(0);
 
   onErrorCaptured((caught, _instance, info) => {
-    if (!BREAKS_SCREEN.test(info)) return undefined;
+    if (!BREAKS_SCREEN.test(info)) {
+      return undefined;
+    }
+
     console.error(caught);
     reportClientError(caught, where());
     error.value = caught;

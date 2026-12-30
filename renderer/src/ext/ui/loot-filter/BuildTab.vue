@@ -168,10 +168,10 @@ const loaded = computed(
   () => selectedBuild.value && buildFilterOf(selectedBuild.value),
 );
 const inSync = computed(() => {
-  const key = (x?: Partial<NonNullable<typeof loaded.value>> | null) =>
+  const key = (partial?: Partial<NonNullable<typeof loaded.value>> | null) =>
     JSON.stringify(
-      [x?.weaponClasses, x?.defences, x?.uniqueNames].map((list) =>
-        [...(list ?? [])].sort(),
+      [partial?.weaponClasses, partial?.defences, partial?.uniqueNames].map(
+        (list) => [...(list ?? [])].sort(),
       ),
     );
   return (
@@ -182,15 +182,19 @@ const inSync = computed(() => {
 /** "Lich, nível 62: Cetros, Escudos de Brasão, Armadura". */
 const summary = computed(() => {
   const character = selectedBuild.value?.character;
-  if (!character || !loaded.value) return undefined;
+
+  if (!character || !loaded.value) {
+    return undefined;
+  }
+
   const who = [
     character.ascendancy ?? character.className,
     t("loot_filter_build.level", [character.level]),
   ].filter(Boolean);
   const gear = [
     ...(loaded.value.weaponClasses ?? []).map(className),
-    ...(loaded.value.defences ?? []).map((d) =>
-      t(`loot_filter_build.defence.${d}`),
+    ...(loaded.value.defences ?? []).map((defence) =>
+      t(`loot_filter_build.defence.${defence}`),
     ),
   ];
   return `${who.join(", ")}: ${gear.join(", ")}`;
@@ -203,6 +207,7 @@ function useBuild() {
     ...loaded.value,
   });
 }
+
 const DEFAULTS = {
   showRares: "best",
   showUniques: true,
@@ -216,7 +221,9 @@ const className = (name: string) =>
   t(`loot_filter_build.weapon_class.${name.replaceAll(" ", "_")}`);
 
 const sortedClasses = computed(() =>
-  [...classes.value].sort((a, b) => className(a).localeCompare(className(b))),
+  [...classes.value].sort((left, right) =>
+    className(left).localeCompare(className(right)),
+  ),
 );
 
 const HANDS = [
@@ -228,7 +235,9 @@ const HANDS = [
 const handOf = (name: string) => HANDS.find(([, test]) => test.test(name))![0];
 const wornPieces = useWornPieces();
 const weaponGroups = computed(() => {
-  const mine = new Set(wornPieces.value.map((p) => filterClassOfBase(p.base)));
+  const mine = new Set(
+    wornPieces.value.map((piece) => filterClassOfBase(piece.base)),
+  );
   const slots = sortedClasses.value.map((id) => ({
     id,
     label: className(id),
@@ -236,8 +245,8 @@ const weaponGroups = computed(() => {
     worn: mine.has(id),
   }));
   const ordered = [
-    ...slots.filter((s) => s.worn),
-    ...slots.filter((s) => !s.worn),
+    ...slots.filter((slot) => slot.worn),
+    ...slots.filter((slot) => !slot.worn),
   ];
   return HANDS.map(([hand]) => ({
     label: t(`item_picker.group.${hand}`),
@@ -252,7 +261,9 @@ const DEFENCE_ICONS: Record<BuildDefence, IconName> = {
 };
 
 const toggled = <T,>(list: readonly T[], item: T): T[] =>
-  list.includes(item) ? list.filter((x) => x !== item) : [...list, item];
+  list.includes(item)
+    ? list.filter((nullable) => nullable !== item)
+    : [...list, item];
 
 /** Marcar à mão começa com as opções desligadas, para nada sumir a cada clique. */
 const MANUAL = { hideUnused: false } as const;
@@ -272,7 +283,8 @@ const picked = computed(
 
 const showRares = computed({
   get: () => !!build.value?.showRares,
-  set: (on: boolean) => setBuildFilter({ showRares: on ? "best" : undefined }),
+  set: (enabled: boolean) =>
+    setBuildFilter({ showRares: enabled ? "best" : undefined }),
 });
 const raresMode = computed({
   get: () => build.value?.showRares ?? "best",
@@ -286,17 +298,20 @@ const raresOptions = computed(() =>
 );
 const showUniques = computed({
   get: () => !!build.value?.showUniques,
-  set: (on: boolean) => setBuildFilter({ showUniques: on }),
+  set: (enabled: boolean) => setBuildFilter({ showUniques: enabled }),
 });
 const hideUnused = computed({
   get: () => !!build.value && build.value.hideUnused !== false,
-  set: (on: boolean) => setBuildFilter({ hideUnused: on }),
+  set: (enabled: boolean) => setBuildFilter({ hideUnused: enabled }),
 });
 
 const JEWELLERY = new Set(["Amulets", "Belts", "Rings"]);
 /** As bases boas para a build que o rigor atual esconderia. */
 const back = computed(() => {
-  if (!sourceDoc.value || !baseline.value) return [];
+  if (!sourceDoc.value || !baseline.value) {
+    return [];
+  }
+
   const cut = bestRaresCut(baseline.value);
   return bestRareBases(sourceDoc.value)
     .filter((name) => {
@@ -316,11 +331,14 @@ const back = computed(() => {
     }));
 });
 const raresNote = computed(() => {
-  if (raresMode.value === "all") return t("loot_filter_build.rares_all");
+  if (raresMode.value === "all") {
+    return t("loot_filter_build.rares_all");
+  }
+
   const level = t(`loot_filter.level_${overrides.value.strictness}`);
-  const n = back.value.length;
-  return n
-    ? t("loot_filter_build.rares_back", { level, n }, n)
+  const length = back.value.length;
+  return length
+    ? t("loot_filter_build.rares_back", { level, n: length }, length)
     : t("loot_filter_build.rares_same", { level });
 });
 

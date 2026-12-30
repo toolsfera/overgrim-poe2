@@ -11,14 +11,20 @@ export const copiedGem = ref<string | null>(null);
  * Funciona mesmo com o overlay fechado (janelinha de botões sem foco).
  */
 export function copyGemName(localName: string): void {
-  if (!localName) return;
+  if (!localName) {
+    return;
+  }
+
   const mark = () => {
     copiedGem.value = localName;
     clearTimeout(timer);
     timer = setTimeout(() => {
-      if (copiedGem.value === localName) copiedGem.value = null;
+      if (copiedGem.value === localName) {
+        copiedGem.value = null;
+      }
     }, COPIED_MS);
   };
+
   if (navigator.clipboard?.writeText) {
     navigator.clipboard
       .writeText(localName)
@@ -34,7 +40,10 @@ export function copyGemName(localName: string): void {
 }
 
 function fallbackCopy(text: string): void {
-  if (typeof document === "undefined") return;
+  if (typeof document === "undefined") {
+    return;
+  }
+
   const el = document.createElement("textarea");
   el.value = text;
   el.setAttribute("readonly", "");
@@ -42,10 +51,12 @@ function fallbackCopy(text: string): void {
   el.style.opacity = "0";
   document.body.append(el);
   el.select();
+
   try {
     document.execCommand("copy");
   } catch {
     // Sem suporte ao fallback no ambiente atual.
   }
+
   el.remove();
 }

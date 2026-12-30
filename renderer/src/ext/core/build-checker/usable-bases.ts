@@ -53,7 +53,9 @@ export function usableBases(
     .map((base) => ({ base, score: baseScore(base) }))
     .filter(({ score }) => now === undefined || (score ?? 0) > now)
     .sort(
-      (a, b) => (b.score ?? 0) - (a.score ?? 0) || b.base.level - a.base.level,
+      (left, right) =>
+        (right.score ?? 0) - (left.score ?? 0) ||
+        right.base.level - left.base.level,
     )
     .slice(0, limit)
     .map(({ base, score }) => ({

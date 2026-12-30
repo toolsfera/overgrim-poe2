@@ -79,14 +79,14 @@ Item Level: 80
 35% reduced Attribute Requirements
 `;
     const input = rareInputFromItem(parseClipboard(boots)._unsafeUnwrap());
-    expect(input.mods.map((m) => m.label)).toEqual([
+    expect(input.mods.map((mod) => mod.label)).toEqual([
       "35% reduced Attribute Requirements",
     ]);
   });
 
   it("sem cópia avançada não há tiers", () => {
     const plain = RING.split("\n")
-      .filter((l) => !l.startsWith("{"))
+      .filter((line) => !line.startsWith("{"))
       .join("\n");
     expect(hasModTiers(parseClipboard(plain)._unsafeUnwrap())).toBe(false);
   });

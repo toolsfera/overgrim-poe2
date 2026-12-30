@@ -28,9 +28,9 @@ function json(characters: unknown[]) {
 
 describe("história", () => {
   it("lê atos e personagens, com rascunho como padrão", () => {
-    const r = parseLore(json([character()]));
-    expect(r.isOk()).toBe(true);
-    const data = r._unsafeUnwrap();
+    const result = parseLore(json([character()]));
+    expect(result.isOk()).toBe(true);
+    const data = result._unsafeUnwrap();
     expect(data.acts[0].status).toBe("draft");
     expect(data.characters[0]).toMatchObject({
       id: "geonor",
@@ -65,7 +65,7 @@ describe("história", () => {
       "../../../../public/ext-data/lore/lore.json",
     );
     const data = parseLore(readFileSync(file, "utf8"))._unsafeUnwrap();
-    expect(data.acts.map((a) => a.act)).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(data.acts.map((act) => act.act)).toEqual([1, 2, 3, 4, 5, 6]);
     const areasFile = resolve(
       __dirname,
       "../../../../public/ext-data/reference/areas.json",
@@ -75,22 +75,22 @@ describe("história", () => {
         JSON.parse(readFileSync(areasFile, "utf8")) as {
           areas: { id: string; act: number }[];
         }
-      ).areas.map((a) => [a.id, a.act]),
+      ).areas.map((area) => [area.id, area.act]),
     );
     const ids = new Set<string>();
 
-    for (const c of data.characters) {
-      expect(ids.has(c.id)).toBe(false);
-      ids.add(c.id);
-      expect(c.summary.pt).toBeTruthy();
-      expect(c.role.pt).toBeTruthy();
+    for (const character of data.characters) {
+      expect(ids.has(character.id)).toBe(false);
+      ids.add(character.id);
+      expect(character.summary.pt).toBeTruthy();
+      expect(character.role.pt).toBeTruthy();
 
       // A área precisa existir e ser do mesmo ato do cartão.
-      if (c.area) {
-        expect(areas.get(c.area), c.id).toBe(c.act);
+      if (character.area) {
+        expect(areas.get(character.area), character.id).toBe(character.act);
       }
 
-      expect(c.details?.pt, c.id).toBeTruthy();
+      expect(character.details?.pt, character.id).toBeTruthy();
     }
 
     const places = new Set<string>();
@@ -105,7 +105,7 @@ describe("história", () => {
 
     for (const act of data.acts) {
       expect(act.details?.pt).toBeTruthy();
-      expect(data.places.some((p) => p.act === act.act)).toBe(true);
+      expect(data.places.some((place) => place.act === act.act)).toBe(true);
     }
   });
 
@@ -118,8 +118,16 @@ describe("história", () => {
     const texts = [
       data.intro,
       ...data.essentials,
-      ...data.chapters.flatMap((c) => [c.title, c.summary, c.details]),
-      ...data.people.flatMap((p) => [p.role, p.summary, p.details]),
+      ...data.chapters.flatMap((chapter) => [
+        chapter.title,
+        chapter.summary,
+        chapter.details,
+      ]),
+      ...data.people.flatMap((person) => [
+        person.role,
+        person.summary,
+        person.details,
+      ]),
     ];
 
     for (const text of texts) {

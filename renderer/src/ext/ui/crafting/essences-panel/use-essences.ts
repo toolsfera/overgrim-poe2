@@ -56,27 +56,32 @@ export function useEssences() {
   const slot = ref<EssenceSlot | "">("");
   const prioritySlot = computed(() => {
     const analysis = selectedBuild.value;
-    if (!analysis?.slots) return null;
+
+    if (!analysis?.slots) {
+      return null;
+    }
+
     for (const [gearSlot, essenceSlot] of Object.entries(GEAR_TO_ESSENCE)) {
       if (analysis.slots[gearSlot as keyof typeof analysis.slots]) {
         return { gearSlot, essenceSlot: essenceSlot! };
       }
     }
+
     return null;
   });
   const groups = computed(() =>
     ESSENCE_GUIDE_GROUP_IDS.filter(
-      (g) =>
+      (group) =>
         !slot.value ||
-        (ESSENCE_GUIDE_GROUPS[g] as readonly EssenceSlot[]).includes(
+        (ESSENCE_GUIDE_GROUPS[group] as readonly EssenceSlot[]).includes(
           slot.value,
         ),
     ),
   );
   const slotGroups = computed(() =>
-    ESSENCE_GUIDE_GROUP_IDS.map((g) => ({
-      label: t(`crafting.essences.group.${g}`),
-      slots: ESSENCE_GUIDE_GROUPS[g].map((id) => ({
+    ESSENCE_GUIDE_GROUP_IDS.map((group) => ({
+      label: t(`crafting.essences.group.${group}`),
+      slots: ESSENCE_GUIDE_GROUPS[group].map((id) => ({
         id,
         label: t(`crafting.essences.slot.${id}`),
       })),
@@ -97,11 +102,13 @@ export function useEssences() {
         row.essence.name,
         row.family.special ? "" : t(`crafting.essences.grade.${row.grade}`),
       ];
-      for (const g of ESSENCE_GUIDE_GROUP_IDS) {
-        for (const line of row.cells[g].lines) {
+
+      for (const group of ESSENCE_GUIDE_GROUP_IDS) {
+        for (const line of row.cells[group].lines) {
           parts.push(slotList(line.slots), effectText(line.effects));
         }
       }
+
       return {
         ...row,
         special: row.family.special,
@@ -120,44 +127,54 @@ export function useEssences() {
   const rows = computed(() => {
     const terms = searchTerms(query.value);
     const kept = allRows.value
-      .filter((r) => matchesSearch(r.haystack, terms))
-      .flatMap((r) => {
+      .filter((row) => matchesSearch(row.haystack, terms))
+      .flatMap((row) => {
         const [group] = groups.value;
-        if (!slot.value) return [r];
-        const cell = guideCellForSlot(r.cells[group], slot.value);
+
+        if (!slot.value) {
+          return [row];
+        }
+
+        const cell = guideCellForSlot(row.cells[group], slot.value);
         return cell.lines.length
-          ? [{ ...r, cells: { ...r.cells, [group]: cell } }]
+          ? [{ ...row, cells: { ...row.cells, [group]: cell } }]
           : [];
       });
     return kept.map((row, i) => {
       const family = row.family.main.id;
       const first = i === 0 || kept[i - 1].family.main.id !== family;
       let span = 0;
+
       if (first) {
-        while (kept[i + span]?.family.main.id === family) span++;
+        while (kept[i + span]?.family.main.id === family) {
+          span++;
+        }
       }
+
       return { ...row, first, span };
     });
   });
 
   /** Comuns primeiro; as corrompidas numa seção com título. */
   const blocks = computed(() => [
-    { key: "regular", rows: rows.value.filter((r) => !r.special) },
+    { key: "regular", rows: rows.value.filter((row) => !row.special) },
     {
       key: "special",
       title: t("crafting.essences.specials"),
       hint: t("crafting.essences.specials_hint"),
-      rows: rows.value.filter((r) => r.special),
+      rows: rows.value.filter((row) => row.special),
     },
   ]);
 
   /** Com a peça escolhida, uma linha por essência e uma coluna por versão. */
   const families = computed(() => {
     const byId = new Map<string, typeof rows.value>();
+
     for (const row of rows.value) {
       const id = row.family.main.id;
       byId.set(id, [...(byId.get(id) ?? []), row]);
     }
+
     return [...byId].map(([id, list]) => {
       const [first] = list;
       return {
@@ -174,7 +191,7 @@ export function useEssences() {
   const familyBlocks = computed(() =>
     blocks.value.map((block, i) => ({
       ...block,
-      families: families.value.filter((f) => f.special === (i === 1)),
+      families: families.value.filter((family) => family.special === (i === 1)),
     })),
   );
   type Row = (typeof rows.value)[number];

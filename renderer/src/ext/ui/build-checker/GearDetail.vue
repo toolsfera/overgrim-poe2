@@ -154,16 +154,30 @@ const why = computed(() => {
   const { gear, item, guideUnique, outdatedBy, wanted, matched } = row.value;
   const text = (key: string, args = {}) =>
     t(`build_checker.gear.reason.${key}`, args);
-  if (gear === "empty") return text("empty");
-  if (guideUnique && guideUnique === item?.name) return text("same_unique");
-  if (guideUnique)
+
+  if (gear === "empty") {
+    return text("empty");
+  }
+
+  if (guideUnique && guideUnique === item?.name) {
+    return text("same_unique");
+  }
+
+  if (guideUnique) {
     return text("unique", { name: localUniqueName(guideUnique) });
-  if (outdatedBy !== undefined) return text("old", { n: outdatedBy });
-  if (wanted.length)
+  }
+
+  if (outdatedBy !== undefined) {
+    return text("old", { n: outdatedBy });
+  }
+
+  if (wanted.length) {
     return text(gear === "good" ? "mods_good" : "mods", {
       have: matched,
       total: wanted.length,
     });
+  }
+
   const level = props.hasGuide ? "" : "_level";
   return text(`${row.value.better.length ? "base" : "good"}${level}`);
 });
@@ -181,6 +195,7 @@ const OUTGROWN_LEVELS = 10;
 const goal = computed(() => {
   const { guideUnique, guideBase, item } = row.value;
   const level = selectedBuild.value?.character.level ?? 0;
+
   if (guideUnique) {
     const name = localUniqueName(guideUnique);
     return {
@@ -196,7 +211,11 @@ const goal = computed(() => {
       warn: "",
     };
   }
-  if (!guideBase) return undefined;
+
+  if (!guideBase) {
+    return undefined;
+  }
+
   const name = localBaseName(guideBase.name);
   const best = baseOptions.value[0];
   const outgrown = !!best && level - guideBase.level >= OUTGROWN_LEVELS;
@@ -259,14 +278,17 @@ function searchMarket() {
     title: props.piece.slotName,
   });
 }
+
 function openBases() {
   showBases(itemClass.value!);
   openWidget?.("ext-bases");
 }
+
 function openMods() {
   showBaseInModsByBase(modsBase.value!);
   openWidget?.("ext-mods-by-base");
 }
+
 function openWorkshop() {
   selectedCandidateId.value = worn.value!.id;
   openWidget?.("ext-upgrade");

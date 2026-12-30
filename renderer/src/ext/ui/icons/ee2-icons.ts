@@ -53,9 +53,12 @@ export const EE2_ICONS: Readonly<Record<string, IconName>> = {
 
 /** Folha de estilo que troca o desenho da fonte pelo glifo, na cor e no tamanho do texto. */
 export function ee2IconCss(style: PieceOption<"icons">): string {
-  if (style === "antigo") return "";
+  if (style === "antigo") {
+    return "";
+  }
+
   const icons = Object.entries(EE2_ICONS);
-  const all = icons.map(([fa]) => `i.fa-${fa}.fa-${fa}`);
+  const all = icons.map(([text]) => `i.fa-${text}.fa-${text}`);
   const base =
     `:is(${all.join(",")})::before{` +
     `content:"";display:inline-block;width:1.15em;height:1.15em;vertical-align:-.18em;` +

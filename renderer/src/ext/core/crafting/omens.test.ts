@@ -21,7 +21,7 @@ const omens = parseOmens(read("omens.json"))._unsafeUnwrap();
 const translations = parseOmenTranslations(
   read("omens.pt.json"),
 )._unsafeUnwrap();
-const byName = (name: string) => omens.find((o) => o.name === name)!;
+const byName = (name: string) => omens.find((omen) => omen.name === name)!;
 
 describe("presságios com os dados do RePoE", () => {
   it("marca o que diferencia presságios da mesma moeda, sem mudar o texto", () => {
@@ -58,14 +58,16 @@ describe("presságios com os dados do RePoE", () => {
   it("todo presságio cai em uma seção, na ordem da tela", () => {
     const sections = omenSections(omens);
     expect(sections[0].group.id).toBe("exalted");
-    expect(sections.flatMap((s) => s.omens)).toHaveLength(omens.length);
+    expect(sections.flatMap((section) => section.omens)).toHaveLength(
+      omens.length,
+    );
   });
 
   // Quebra depois de um patch que muda textos: rode o gerador, ele lista o que revisar.
   it("toda descrição tem tradução para o texto atual", () => {
     const stale = omens
-      .filter((o) => o.text && translations[o.id]?.en !== o.text)
-      .map((o) => o.name);
+      .filter((omen) => omen.text && translations[omen.id]?.en !== omen.text)
+      .map((omen) => omen.name);
     expect(stale).toEqual([]);
   });
 });

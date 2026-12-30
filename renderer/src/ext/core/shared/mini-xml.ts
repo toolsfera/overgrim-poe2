@@ -22,52 +22,52 @@ export function parseXml(source: string): Result<XmlElement, string> {
   const top = () => stack[stack.length - 1];
 
   while (i < source.length) {
-    const lt = source.indexOf("<", i);
-    const textEnd = lt === -1 ? source.length : lt;
+    const index = source.indexOf("<", i);
+    const textEnd = index === -1 ? source.length : index;
 
     if (textEnd > i) {
       top().text += decodeEntities(source.slice(i, textEnd));
     }
 
-    if (lt === -1) {
+    if (index === -1) {
       break;
     }
 
-    if (source.startsWith("<!--", lt)) {
-      const end = source.indexOf("-->", lt + 4);
+    if (source.startsWith("<!--", index)) {
+      const end = source.indexOf("-->", index + 4);
 
       if (end === -1) {
         return err("unclosed comment");
       }
 
       i = end + 3;
-    } else if (source.startsWith("<![CDATA[", lt)) {
-      const end = source.indexOf("]]>", lt + 9);
+    } else if (source.startsWith("<![CDATA[", index)) {
+      const end = source.indexOf("]]>", index + 9);
 
       if (end === -1) {
         return err("unclosed CDATA");
       }
 
-      top().text += source.slice(lt + 9, end);
+      top().text += source.slice(index + 9, end);
       i = end + 3;
-    } else if (source.startsWith("<?", lt)) {
-      const end = source.indexOf("?>", lt + 2);
+    } else if (source.startsWith("<?", index)) {
+      const end = source.indexOf("?>", index + 2);
 
       if (end === -1) {
         return err("unclosed declaration");
       }
 
       i = end + 2;
-    } else if (source.startsWith("<!", lt)) {
+    } else if (source.startsWith("<!", index)) {
       return err("DTD is not supported");
-    } else if (source.startsWith("</", lt)) {
-      const end = source.indexOf(">", lt);
+    } else if (source.startsWith("</", index)) {
+      const end = source.indexOf(">", index);
 
       if (end === -1) {
         return err("unclosed end tag");
       }
 
-      const name = source.slice(lt + 2, end).trim();
+      const name = source.slice(index + 2, end).trim();
 
       if (stack.length === 1 || top().name !== name) {
         return err(`unexpected </${name}>`);
@@ -76,7 +76,7 @@ export function parseXml(source: string): Result<XmlElement, string> {
       stack.pop();
       i = end + 1;
     } else {
-      const tag = readStartTag(source, lt);
+      const tag = readStartTag(source, index);
 
       if (tag.isErr()) {
         return err(tag.error);
@@ -111,12 +111,12 @@ export function childNamed(
   el: XmlElement,
   name: string,
 ): XmlElement | undefined {
-  return el.children.find((c) => c.name === name);
+  return el.children.find((child) => child.name === name);
 }
 
 /** Todos os filhos com o nome dado. */
 export function childrenNamed(el: XmlElement, name: string): XmlElement[] {
-  return el.children.filter((c) => c.name === name);
+  return el.children.filter((child) => child.name === name);
 }
 
 const NAME = /[A-Za-z_:][\w:.-]*/y;
@@ -124,13 +124,13 @@ const ATTR = /\s*([A-Za-z_:][\w:.-]*)\s*=\s*("([^"]*)"|'([^']*)')/y;
 
 function readStartTag(
   source: string,
-  lt: number,
+  value: number,
 ): Result<{ element: XmlElement; selfClosing: boolean; end: number }, string> {
-  NAME.lastIndex = lt + 1;
+  NAME.lastIndex = value + 1;
   const nameMatch = NAME.exec(source);
 
   if (!nameMatch) {
-    return err(`invalid tag at ${lt}`);
+    return err(`invalid tag at ${value}`);
   }
 
   const element: XmlElement = {
@@ -165,7 +165,7 @@ function readStartTag(
     return ok({ element, selfClosing: false, end: i + 1 });
   }
 
-  return err(`invalid tag <${element.name}> at ${lt}`);
+  return err(`invalid tag <${element.name}> at ${value}`);
 }
 
 const NAMED_ENTITIES: Record<string, string> = {

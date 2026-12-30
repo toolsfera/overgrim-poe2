@@ -25,7 +25,11 @@ export function startTour(): void {
 export function endTour(): void {
   tourStep.value = null;
   const settings = getAddonSettings(AppConfig());
-  if (settings.tourSeen) return;
+
+  if (settings.tourSeen) {
+    return;
+  }
+
   setAddonSettings(AppConfig(), { ...settings, tourSeen: true });
   saveConfig();
 }

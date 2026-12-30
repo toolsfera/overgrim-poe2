@@ -125,13 +125,15 @@ const favorites = useToolStorage<[string, string][] | null>(
   [],
 );
 type Pair = [from: string, to: string];
-const trendOf = ([a, b]: Pair) => pairTrend(hours.value, league.value, a, b);
+const trendOf = ([first, second]: Pair) =>
+  pairTrend(hours.value, league.value, first, second);
 const trend = computed(() => trendOf([from.value, to.value]));
 /** Campo vazio ou inválido conta como uma unidade, para a taxa não sumir. */
 const units = computed(() =>
   typeof amount.value === "number" && amount.value >= 0 ? amount.value : 1,
 );
-const samePair = (a: Pair, b: Pair) => a[0] === b[0] && a[1] === b[1];
+const samePair = (first: Pair, second: Pair) =>
+  first[0] === second[0] && first[1] === second[1];
 const rows = computed(() =>
   (favorites.value ?? []).map((pair) => {
     const pairNow = trendOf(pair);
@@ -144,10 +146,12 @@ const rows = computed(() =>
   }),
 );
 const layout = useTemplateRef("layout");
+
 function pick(pair: Pair) {
   [from.value, to.value] = pair;
   return layout.value?.reveal();
 }
+
 const favorited = computed(() => rows.value.some((row) => row.active));
 
 function swap() {
@@ -162,20 +166,28 @@ function toggleFavorite(pair: Pair) {
 }
 
 watch(currencies, (available) => {
-  if (available.includes(from.value) && available.includes(to.value)) return;
+  if (available.includes(from.value) && available.includes(to.value)) {
+    return;
+  }
+
   // Abre no primeiro favorito que tem negociação nesta liga.
   const favorite = rows.value.find((row) => row.trend)?.pair;
+
   if (favorite) {
     [from.value, to.value] = favorite;
     return;
   }
+
   const first =
-    markets.value.find((m) =>
-      m.market_pair.every((id) =>
+    markets.value.find((market) =>
+      market.market_pair.every((id) =>
         /\bCurrency(?:ModValues|AddModToRare)$/.test(id),
       ),
     ) ?? markets.value[0];
-  if (first) [from.value, to.value] = first.market_pair;
+
+  if (first) {
+    [from.value, to.value] = first.market_pair;
+  }
 });
 
 onMounted(refresh);

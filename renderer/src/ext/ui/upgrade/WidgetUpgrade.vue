@@ -177,6 +177,7 @@ export default defineComponent({
     const wm = inject<WidgetManager>("wm")!;
     const hasBuild = computed(() => selectedBuild.value !== null);
     const { t } = useExtI18n();
+
     if (props.config.wmFlags.includes("uninitialized")) {
       props.config.anchor = { pos: "tc", x: 50, y: 8 };
       props.config.wmFlags = ["invisible-on-blur"];
@@ -187,9 +188,15 @@ export default defineComponent({
     // primeira aparece no lugar.
     onMounted(() => {
       const first = wm.widgets.value.find(
-        (w) => w.wmType === props.config.wmType && w.wmId < props.config.wmId,
+        (widget) =>
+          widget.wmType === props.config.wmType &&
+          widget.wmId < props.config.wmId,
       );
-      if (!first) return;
+
+      if (!first) {
+        return;
+      }
+
       wm.remove(props.config.wmId);
       wm.show(first.wmId);
     });
@@ -205,7 +212,8 @@ export default defineComponent({
       const neediest = [...worn.value]
         .filter((piece) => piece.candidate)
         .sort(
-          (a, b) => URGENCY[a.gear ?? "good"] - URGENCY[b.gear ?? "good"],
+          (left, right) =>
+            URGENCY[left.gear ?? "good"] - URGENCY[right.gear ?? "good"],
         )[0]?.candidate;
       return (
         all.find(({ id }) => id === selectedCandidateId.value) ??
@@ -215,6 +223,7 @@ export default defineComponent({
     });
     const layout =
       useTemplateRef<InstanceType<typeof AppMasterDetail>>("layout");
+
     function choose(id: string) {
       selectedCandidateId.value = id;
       return layout.value?.reveal();
@@ -235,10 +244,12 @@ export default defineComponent({
         selectedPiece.value?.icon ??
         (selected.value ? iconOf(selected.value) : undefined),
     );
+
     function pieceHint(piece: WornCandidate): string {
       if (!piece.candidate) {
         return t("item_picker.empty_slot", { slot: piece.slotName });
       }
+
       return piece.gear
         ? `${piece.candidate.name}\n${t(`build_checker.gear.state.${piece.gear}`)}`
         : piece.candidate.name;

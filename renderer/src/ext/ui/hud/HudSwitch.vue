@@ -102,7 +102,7 @@ const visible = computed(
     overlayOpenedByHotkey.value &&
     !xpEditing.value &&
     !wm.widgets.value.some(
-      (w) => w.wmZorder === "exclusive" && w.wmWants === "show",
+      (widget) => widget.wmZorder === "exclusive" && widget.wmWants === "show",
     ),
 );
 const anyFixed = computed(() => wm.widgets.value.some(staysInGame));
@@ -113,31 +113,43 @@ const left = ref(0);
 const ROOM = "data-ext-hud-room";
 const rectOf = (el: Element) => el.getBoundingClientRect();
 let placeRaf = 0;
+
 function placeNow() {
   const own = root.value && rectOf(root.value);
+
   if (!own) {
     if (document.documentElement.hasAttribute(ROOM)) {
       document.documentElement.removeAttribute(ROOM);
     }
+
     return;
   }
+
   const widgets = [...document.querySelectorAll("[data-wm-widget]")]
     .filter((el) => getComputedStyle(el).visibility !== "hidden")
     .map(rectOf)
-    .filter((r) => r.width && r.height);
+    .filter((rect) => rect.width && rect.height);
+
   // No modo de mover ele não sai de baixo do mouse.
   if (!movingHud.value) {
     const nextLeft = hudLeft(own, wm.size.value, edgePadding(), widgets);
-    if (left.value !== nextLeft) left.value = nextLeft;
+
+    if (left.value !== nextLeft) {
+      left.value = nextLeft;
+    }
   }
+
   const dock = document.querySelector(".ext-dock:not(.ext-dock--free)");
   const box = dock && rectOf(dock);
   const needsRoom =
     !!box?.width && box.left < left.value + own.width && box.right > left.value;
+
   if (document.documentElement.hasAttribute(ROOM) !== needsRoom) {
     document.documentElement.toggleAttribute(ROOM, needsRoom);
   }
+
   const nextH = `${Math.ceil(own.height)}px`;
+
   if (
     document.documentElement.style.getPropertyValue("--ext-hud-height") !==
     nextH
@@ -145,8 +157,12 @@ function placeNow() {
     document.documentElement.style.setProperty("--ext-hud-height", nextH);
   }
 }
+
 function place() {
-  if (placeRaf) cancelAnimationFrame(placeRaf);
+  if (placeRaf) {
+    cancelAnimationFrame(placeRaf);
+  }
+
   placeRaf = requestAnimationFrame(() => {
     placeRaf = 0;
     placeNow();
@@ -154,16 +170,27 @@ function place() {
 }
 
 const observer = new ResizeObserver(place);
+
 function watchSizes() {
   observer.disconnect();
-  if (root.value) observer.observe(root.value);
-  for (const el of document.querySelectorAll("[data-wm-widget], .ext-dock"))
+
+  if (root.value) {
+    observer.observe(root.value);
+  }
+
+  for (const el of document.querySelectorAll("[data-wm-widget], .ext-dock")) {
     observer.observe(el);
+  }
+
   place();
 }
+
 onMounted(watchSizes);
 onBeforeUnmount(() => {
-  if (placeRaf) cancelAnimationFrame(placeRaf);
+  if (placeRaf) {
+    cancelAnimationFrame(placeRaf);
+  }
+
   observer.disconnect();
   document.documentElement.removeAttribute(ROOM);
 });
@@ -174,9 +201,11 @@ watch(
     movingHud.value,
     wm.size.value,
     edgePadding(),
-    wm.widgets.value.map((w) => [
-      w.wmWants,
-      Object.values((w as Widget & { anchor?: Anchor }).anchor ?? {}).join(),
+    wm.widgets.value.map((widget) => [
+      widget.wmWants,
+      Object.values(
+        (widget as Widget & { anchor?: Anchor }).anchor ?? {},
+      ).join(),
     ]),
   ],
   () => nextTick(watchSizes).catch(() => undefined),

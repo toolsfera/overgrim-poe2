@@ -145,10 +145,17 @@ const visible = computed(
 );
 const comparing = ref(false);
 const comparison = computed(() => {
-  if (!comparing.value) return [];
+  if (!comparing.value) {
+    return [];
+  }
+
   return STRICTNESS_NAMES.flatMap((_, index) => {
     const level = index as StrictnessLevel;
-    if (level === props.level) return [{ level, examples: examples.value }];
+
+    if (level === props.level) {
+      return [{ level, examples: examples.value }];
+    }
+
     const doc = props.documentAtLevel(level);
     return doc
       ? [{ level, examples: simulateStrictnessExamples(doc, areaLevel.value) }]
@@ -170,6 +177,7 @@ function exampleName(item: { baseType: string; uniqueName?: string }) {
   if (item.uniqueName) {
     return ITEM_BY_REF("UNIQUE", item.uniqueName)?.[0]?.name ?? item.uniqueName;
   }
+
   return localizedBaseName(item.baseType);
 }
 </script>

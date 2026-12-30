@@ -13,21 +13,33 @@ export function usePinnedGems() {
   const wm = inject<WidgetManager | null>("wm", null);
   const openWidget = useOpenWidget();
   const { t } = useExtI18n();
-  if (!wm || !openWidget) return null;
+
+  if (!wm || !openWidget) {
+    return null;
+  }
+
   const widget = computed(() =>
     wm.widgets.value.find(
-      (w) =>
-        w.wmType === GEM_STEPS_TYPE && w.wmWants === "show" && !isOffGame(w),
+      (widget) =>
+        widget.wmType === GEM_STEPS_TYPE &&
+        widget.wmWants === "show" &&
+        !isOffGame(widget),
     ),
   );
   return {
     shown: computed(() => !!widget.value),
     toggle() {
-      if (widget.value) wm.hide(widget.value.wmId);
-      else {
+      if (widget.value) {
+        wm.hide(widget.value.wmId);
+      } else {
         openWidget(GEM_STEPS_TYPE);
-        for (const { wmType, wmId } of wm.widgets.value)
-          if (wmType === GEM_STEPS_TYPE) wm.setFlag(wmId, OFF_GAME_FLAG, false);
+
+        for (const { wmType, wmId } of wm.widgets.value) {
+          if (wmType === GEM_STEPS_TYPE) {
+            wm.setFlag(wmId, OFF_GAME_FLAG, false);
+          }
+        }
+
         showToast({
           summary: t("build_checker.gems.pinned_name"),
           detail: t("build_checker.gems.pinned_behind"),

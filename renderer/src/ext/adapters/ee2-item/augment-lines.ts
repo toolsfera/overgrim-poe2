@@ -6,7 +6,7 @@ import { tradeStatRef } from "../ee2-data/trade-stat-ref";
 export function augmentLines(
   augment: Pick<EditorItem, "displayString" | "stats">,
 ): Array<{ text: string; refs: string[] }> {
-  const refs = augment.stats.map((s) => tradeStatRef(s.tradeId?.[0]));
+  const refs = augment.stats.map((stat) => tradeStatRef(stat.tradeId?.[0]));
   const texts = augment.displayString.split("\n").map(cleanEffect);
 
   if (texts.length !== refs.length) {

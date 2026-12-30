@@ -114,7 +114,7 @@ const props = defineProps<{
   multi?: boolean;
 }>();
 /** O id clicado; vazio é a opção `all`. */
-const emit = defineEmits<{ (e: "pick", id: string): void }>();
+const emit = defineEmits<{ (event: "pick", id: string): void }>();
 const { t } = useExtI18n();
 
 /** Só passar o mouse a caminho da tabela não abre; ao sair das peças, fecha na hora. */
@@ -123,14 +123,18 @@ const OPEN_MS = 120;
 const CLOSE_MS = 40;
 const open = ref(false);
 let timer: ReturnType<typeof setTimeout> | undefined;
-function hover(on: boolean) {
+
+function hover(enabled: boolean) {
   clearTimeout(timer);
   timer = setTimeout(
     () => {
-      if (on) measure();
-      open.value = on;
+      if (enabled) {
+        measure();
+      }
+
+      open.value = enabled;
     },
-    on ? OPEN_MS : CLOSE_MS,
+    enabled ? OPEN_MS : CLOSE_MS,
   );
 }
 
@@ -142,16 +146,22 @@ const root = ref<HTMLElement | null>(null);
 const widthRem = ref(0);
 /** As larguras de "Todas" e de cada cartão: o painel aberto usa as mesmas colunas. */
 const columns = ref("");
+
 function measure() {
   columns.value = [...(root.value?.children ?? [])]
     .filter((el) => !el.matches(".ext-slots__pop"))
     .map((el) => `${el.getBoundingClientRect().width}px`)
     .join(" ");
 }
+
 const observer = new ResizeObserver(([entry]) => {
   const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+
   // Janela escondida mede zero: vale a última largura.
-  if (!entry.contentRect.width) return;
+  if (!entry.contentRect.width) {
+    return;
+  }
+
   widthRem.value = entry.contentRect.width / rem;
   // As peças da fileira mudam com a largura: aberto, o painel ficaria fora do lugar.
   open.value = false;
@@ -161,18 +171,22 @@ onBeforeUnmount(() => {
   clearTimeout(timer);
   observer.disconnect();
 });
+
 function pick(id: string) {
   if (!props.multi) {
     clearTimeout(timer);
     open.value = false;
   }
+
   emit("pick", id);
 }
 
 /** A escolha que decide quem aparece na fileira: marcando várias, ela só muda ao fechar. */
 const settled = ref<readonly string[]>(props.selected);
 watch([open, () => props.selected], ([isOpen, selected]) => {
-  if (!isOpen) settled.value = selected;
+  if (!isOpen) {
+    settled.value = selected;
+  }
 });
 
 /** Quantas peças cabem numa fileira só. */
@@ -198,7 +212,9 @@ const over = computed(
 );
 /** Janela tão estreita que nem as vestidas cabem: aí os cartões descem, inteiros. */
 const wraps = computed(
-  () => cards.value.reduce((n, { face }) => n + face.length, 0) > room.value,
+  () =>
+    cards.value.reduce((total, { face }) => total + face.length, 0) >
+    room.value,
 );
 </script>
 

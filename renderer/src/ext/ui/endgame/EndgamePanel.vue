@@ -113,7 +113,7 @@ const ICONS: Record<EndgameTab, IconName> = {
 const open = computed(
   () =>
     data.value?.objectives.filter(
-      (o) => objectiveState(o, marks.value) !== "done",
+      (objective) => objectiveState(objective, marks.value) !== "done",
     ).length,
 );
 const tabs = computed(() =>
@@ -124,10 +124,12 @@ const tabs = computed(() =>
     count: value === "objectives" ? open.value : undefined,
   })),
 );
+
 function openBoss(id: string) {
   state.boss = id;
   state.tab = "bosses";
 }
+
 function openMechanic(id: string) {
   state.mechanic = id;
   openWidget?.("ext-league-mechanics");

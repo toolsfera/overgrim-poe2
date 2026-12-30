@@ -26,14 +26,17 @@ const facts = {
   git: { branch: "main", unpushed: 0, uncommitted: 0 },
   report: null,
 };
-const ids = (list: { id: string }[]) => list.map((n) => n.id);
+const ids = (list: { id: string }[]) => list.map((count) => count.id);
 
 describe("situação do projeto", () => {
   it("tudo em dia não avisa nada", () => {
     const status = buildStatus(facts);
     expect(status.notices).toEqual([]);
     expect(status.local?.notices).toEqual([]);
-    expect(status.versions.map((v) => v.state)).toEqual(["current", "current"]);
+    expect(status.versions.map((version) => version.state)).toEqual([
+      "current",
+      "current",
+    ]);
   });
 
   it("patch novo vem antes do Exiled Exchange 2 atrás", () => {
@@ -53,7 +56,10 @@ describe("situação do projeto", () => {
     });
     expect(ids(status.notices)).toEqual(["patch", "upstream"]);
     expect(status.notices[1].ask).toContain("1.0.5, 1.0.6");
-    expect(status.versions.map((v) => v.state)).toEqual(["behind", "behind"]);
+    expect(status.versions.map((version) => version.state)).toEqual([
+      "behind",
+      "behind",
+    ]);
   });
 
   it("fonte fora do ar nunca vira em dia", () => {
@@ -63,7 +69,10 @@ describe("situação do projeto", () => {
       online: { latest: error, upstream: error, published: error },
     });
     expect(ids(status.notices)).toEqual(["offline"]);
-    expect(status.versions.map((v) => v.state)).toEqual(["unknown", "unknown"]);
+    expect(status.versions.map((version) => version.state)).toEqual([
+      "unknown",
+      "unknown",
+    ]);
   });
 
   it("o que é deste computador fica na parte local", () => {
@@ -83,13 +92,13 @@ describe("situação do projeto", () => {
   it("internet vale por meia hora; pedir de novo ou falhar busca outra vez", async () => {
     const file = join(work, "cache.json");
     const ask = vi.fn(async () => online);
-    const at = (now: number, fresh = false) =>
+    const entry = (now: number, fresh = false) =>
       cachedOnline({ file, ask, now, fresh });
-    await at(1000);
-    expect((await at(CACHE_MS)).checkedAt).toBe(1000);
+    await entry(1000);
+    expect((await entry(CACHE_MS)).checkedAt).toBe(1000);
     expect(ask).toHaveBeenCalledTimes(1);
-    await at(2000, true);
-    await at(2000 + CACHE_MS);
+    await entry(2000, true);
+    await entry(2000 + CACHE_MS);
     expect(ask).toHaveBeenCalledTimes(3);
 
     const other = join(work, "failed.json");
@@ -109,7 +118,9 @@ describe("situação do projeto", () => {
   });
 
   it("toda spec aberta do projeto tem nome próprio", () => {
-    for (const spec of readSpecs()) expect(spec.title).not.toBe("Objetivo");
+    for (const spec of readSpecs()) {
+      expect(spec.title).not.toBe("Objetivo");
+    }
   });
 });
 
@@ -135,33 +146,35 @@ const runner = () =>
     ],
     work,
   );
-const ended = (r: CommandRunner) =>
-  vi.waitFor(() => expect(r.status()?.endedAt).not.toBeNull(), 15_000);
+const ended = (runner: CommandRunner) =>
+  vi.waitFor(() => expect(runner.status()?.endedAt).not.toBeNull(), 15_000);
 
 describe("comandos", () => {
   it("segue depois de um passo que falha e diz qual foi", async () => {
-    const r = runner();
-    expect(r.start("mix")).toBe(true);
-    await ended(r);
-    expect(r.status()).toMatchObject({ state: "failed" });
-    expect(r.status()!.failed).toHaveLength(1);
-    expect(r.status()!.output).toMatch(/\num\n[^]*\ndois\n/);
+    const commandRunner = runner();
+    expect(commandRunner.start("mix")).toBe(true);
+    await ended(commandRunner);
+    expect(commandRunner.status()).toMatchObject({ state: "failed" });
+    expect(commandRunner.status()!.failed).toHaveLength(1);
+    expect(commandRunner.status()!.output).toMatch(/\num\n[^]*\ndois\n/);
   });
 
   it("um por vez, só da lista, e parar encerra", async () => {
-    const r = runner();
-    expect(r.start("rm -rf")).toBe(false);
-    r.start("long");
-    expect(r.start("mix")).toBe(false);
-    r.stop();
-    await ended(r);
-    expect(r.status()!.state).toBe("stopped");
-    expect(r.start("mix")).toBe(true);
-    await ended(r);
+    const commandRunner = runner();
+    expect(commandRunner.start("rm -rf")).toBe(false);
+    commandRunner.start("long");
+    expect(commandRunner.start("mix")).toBe(false);
+    commandRunner.stop();
+    await ended(commandRunner);
+    expect(commandRunner.status()!.state).toBe("stopped");
+    expect(commandRunner.start("mix")).toBe(true);
+    await ended(commandRunner);
   });
 
   it("a lista não publica nem mexe no git", () => {
-    const all = COMMANDS.flatMap((c) => c.steps.flatMap((s) => s.args));
+    const all = COMMANDS.flatMap((entry) =>
+      entry.steps.flatMap((step) => step.args),
+    );
     expect(all.join(" ")).not.toMatch(/\b(git|push|publish|commit)\b/);
   });
 });
@@ -169,10 +182,10 @@ describe("comandos", () => {
 describe("rotas do servidor de desenvolvimento", () => {
   let server: Server;
   let base = "";
-  const r = runner();
+  const commandRunner = runner();
   beforeAll(async () => {
     const handle = devToolsHandler(
-      r,
+      commandRunner,
       () => new Set([base]),
       async (fresh) => JSON.stringify({ fresh }),
     );
@@ -196,14 +209,14 @@ describe("rotas do servidor de desenvolvimento", () => {
     const other = { origin: "https://exemplo.com" };
     const run = await call("run?id=mix", { method: "POST", headers: other });
     expect(run.status).toBe(403);
-    expect(r.status()).toBeNull();
+    expect(commandRunner.status()).toBeNull();
   });
 
   it("recusa id fora da lista, GET que roda e rota que não existe", async () => {
     expect((await call("run?id=x", { method: "POST" })).status).toBe(409);
     expect((await call("run?id=mix")).status).toBe(404);
     expect((await call("nada")).status).toBe(404);
-    expect(r.status()).toBeNull();
+    expect(commandRunner.status()).toBeNull();
   });
 
   it("entrega a situação e roda o que está na lista", async () => {
@@ -213,7 +226,7 @@ describe("rotas do servidor de desenvolvimento", () => {
     ).json();
     expect(commands[0]).toEqual({ id: "mix", label: "Mix", hint: "" });
     expect(job.state).toBe("running");
-    await ended(r);
+    await ended(commandRunner);
   });
 });
 

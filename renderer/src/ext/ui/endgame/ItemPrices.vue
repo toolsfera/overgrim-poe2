@@ -64,13 +64,16 @@ const groups = computed(() =>
         count: count > 1 ? count : 0,
       };
     });
+
     // Único: o mais caro primeiro. Item comum segue a ordem em que se usa.
-    if (uniqueNames)
+    if (uniqueNames) {
       rows.sort(
-        (a, b) =>
-          (priceByName("UNIQUE", b.ref) ?? -1) -
-          (priceByName("UNIQUE", a.ref) ?? -1),
+        (left, right) =>
+          (priceByName("UNIQUE", right.ref) ?? -1) -
+          (priceByName("UNIQUE", left.ref) ?? -1),
       );
+    }
+
     return { note, rows };
   }),
 );

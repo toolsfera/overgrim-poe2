@@ -75,15 +75,20 @@ const props = defineProps<{
   label: string;
   describe: (castle: Castle) => string;
 }>();
-defineEmits<{ (e: "select", index: number): void }>();
+defineEmits<{ (event: "select", index: number): void }>();
 
 const map = computed(() => castleMap(props.castles));
 
-function shape(faction: string, r: number): string {
-  if (faction === "Ezomyte") return `M${-r} ${-r}H${r}V${r}H${-r}Z`;
-  if (faction === "Karui")
-    return `M0 ${-r * 1.15}L${r * 1.15} ${r}H${-r * 1.15}Z`;
-  return `M${-r} 0A${r} ${r} 0 1 0 ${r} 0A${r} ${r} 0 1 0 ${-r} 0Z`;
+function shape(faction: string, value: number): string {
+  if (faction === "Ezomyte") {
+    return `M${-value} ${-value}H${value}V${value}H${-value}Z`;
+  }
+
+  if (faction === "Karui") {
+    return `M0 ${-value * 1.15}L${value * 1.15} ${value}H${-value * 1.15}Z`;
+  }
+
+  return `M${-value} 0A${value} ${value} 0 1 0 ${value} 0A${value} ${value} 0 1 0 ${-value} 0Z`;
 }
 </script>
 

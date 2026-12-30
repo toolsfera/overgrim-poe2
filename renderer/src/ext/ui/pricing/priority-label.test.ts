@@ -58,7 +58,7 @@ describe("priorityUnit", () => {
 });
 
 describe("formatCompareValue and formatCompareDelta", () => {
-  const num = (n: number) => String(n);
+  const num = (value: number) => String(value);
 
   it("formata valores com unidade, presente e vazio", () => {
     expect(formatCompareValue(15, true, "%", num, "Presente")).toBe("15%");

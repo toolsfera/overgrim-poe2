@@ -31,11 +31,13 @@ export default defineComponent({
   },
   setup(props) {
     const wm = inject<WidgetManager>("wm")!;
+
     if (props.config.wmFlags[0] === "uninitialized") {
       props.config.anchor = { pos: "tc", x: 50, y: 8 };
       props.config.wmFlags = ["invisible-on-blur"];
       wm.show(props.config.wmId);
     }
+
     return {};
   },
 });

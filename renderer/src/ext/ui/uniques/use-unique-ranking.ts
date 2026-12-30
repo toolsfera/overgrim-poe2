@@ -26,10 +26,12 @@ const usesLive = shallowRef(false);
 export function useUniqueRanking() {
   async function refresh() {
     const loaded = await loadUniqueMarket();
+
     if (loaded.isErr()) {
       error.value = loaded.error;
       return;
     }
+
     error.value = null;
     snapshot.value = loaded.value;
     catalog.value ??= uniqueCatalog();

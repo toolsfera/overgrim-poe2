@@ -89,25 +89,36 @@ export default defineComponent({
   setup(props, { emit }) {
     const { t } = useExtI18n();
     const item = ref("");
-    function onSearch(e: Event) {
-      emit("update:search", (e.target as HTMLInputElement | null)?.value ?? "");
+
+    function onSearch(event: Event) {
+      emit(
+        "update:search",
+        (event.target as HTMLInputElement | null)?.value ?? "",
+      );
     }
+
     const result = computed(() =>
       props.search.trim() && item.value.trim()
         ? testSearch(props.search, item.value)
         : null,
     );
+
     function reason(term: TestedTerm): string {
-      if (term.error) return t("game_search.builder.errors.invalid-regex");
+      if (term.error) {
+        return t("game_search.builder.errors.invalid-regex");
+      }
+
       if (term.negate) {
         return term.match
           ? t("game_search.tester.found_excluded", [term.match])
           : t("game_search.tester.not_found_ok");
       }
+
       return term.match
         ? t("game_search.tester.found", [term.match])
         : t("game_search.tester.not_found");
     }
+
     return { t, item, result, reason, onSearch };
   },
 });

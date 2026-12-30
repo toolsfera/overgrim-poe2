@@ -40,7 +40,10 @@ export function useMarketProtection() {
   );
 
   async function refresh() {
-    if (resting.value || ninja.isLoading.value) return;
+    if (resting.value || ninja.isLoading.value) {
+      return;
+    }
+
     resting.value = true;
     setTimeout(() => (resting.value = false), REFRESH_REST_MS);
     const before = prices.value?.at;
@@ -71,8 +74,14 @@ export function followMarketPrices() {
   watch(
     [ready, marketAlways, prices, protection, targets],
     () => {
-      if (!ready.value || !marketAlways.value || !prices.value) return;
-      if (sameTargets(protection.value, targets.value)) return;
+      if (!ready.value || !marketAlways.value || !prices.value) {
+        return;
+      }
+
+      if (sameTargets(protection.value, targets.value)) {
+        return;
+      }
+
       setMarketProtection({
         league: prices.value.league,
         ...targets.value,

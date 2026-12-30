@@ -12,6 +12,6 @@ it.each([["notepad", "notepad/WidgetNotepad.vue"]])(
       "utf8",
     );
     const saved = [...source.matchAll(/wmTitle(?::| =) "([^"]+)"/g)];
-    expect(saved.map((m) => m[1])).toEqual(DEFAULT_SAVED_TITLES[type]);
+    expect(saved.map((match) => match[1])).toEqual(DEFAULT_SAVED_TITLES[type]);
   },
 );

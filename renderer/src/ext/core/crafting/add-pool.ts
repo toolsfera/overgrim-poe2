@@ -59,7 +59,7 @@ export function addPool(
 
   const useful = [...groups].flatMap(([group, mods]) => {
     // Do melhor ao pior; empate de nível fica na ordem dos dados.
-    const sorted = [...mods].sort((a, b) => b.level - a.level);
+    const sorted = [...mods].sort((left, right) => right.level - left.level);
     const { text } = sorted[0];
 
     if (!helps(text)) {

@@ -60,9 +60,10 @@ const GEAR_BY_KIND: Record<
 /** Defesas abaixo do alvo, as ruins primeiro. */
 function failingDefencesOf(analysis: BuildAnalysis): DefenceRow[] {
   return [...analysis.defences]
-    .filter((d) => d.state !== "ok")
+    .filter((defence) => defence.state !== "ok")
     .sort(
-      (a, b) => (a.state === "bad" ? -1 : 1) - (b.state === "bad" ? -1 : 1),
+      (left, right) =>
+        (left.state === "bad" ? -1 : 1) - (right.state === "bad" ? -1 : 1),
     );
 }
 
@@ -79,13 +80,21 @@ export function useStepPriorities() {
   function gearRows(analysis: BuildAnalysis): UrgentGearRow[] {
     const rows: UrgentGearRow[] = [];
     const seenSlots = new Set<string>();
-    for (const f of analysis.findings) {
-      if (!f.slot || seenSlots.has(f.slot)) continue;
-      const spec = GEAR_BY_KIND[f.kind];
-      if (!spec) continue;
-      seenSlots.add(f.slot);
+
+    for (const finding of analysis.findings) {
+      if (!finding.slot || seenSlots.has(finding.slot)) {
+        continue;
+      }
+
+      const spec = GEAR_BY_KIND[finding.kind];
+
+      if (!spec) {
+        continue;
+      }
+
+      seenSlots.add(finding.slot);
       const equipped = analysis.character.items.find(
-        (item) => item.slot === f.slot,
+        (item) => item.slot === finding.slot,
       );
       const isUnique = equipped?.rarity === "unique";
       const ref = isUnique
@@ -97,15 +106,16 @@ export function useStepPriorities() {
           : itemIcon(ref)
         : undefined;
       rows.push({
-        id: `gear-${f.slot}-${f.kind}`,
-        slotName: t(`build_checker.slot.${f.slot}`),
+        id: `gear-${finding.slot}-${finding.kind}`,
+        slotName: t(`build_checker.slot.${finding.slot}`),
         itemName: equipped?.name || equipped?.baseType || "",
         tag: t(`build_step.gear_tag.${spec.key}`),
-        icon: SLOT_ICONS[f.slot],
+        icon: SLOT_ICONS[finding.slot],
         image: art,
         tone: spec.tone,
       });
     }
+
     return rows;
   }
 
@@ -117,27 +127,37 @@ export function useStepPriorities() {
   /** As quatro pílulas da faixa: até duas defesas e, no que sobrar, peças. */
   const buildPriorities = computed<PriorityPill[]>(() => {
     const analysis = selectedBuild.value;
-    if (!analysis) return [];
+
+    if (!analysis) {
+      return [];
+    }
+
     const items: PriorityPill[] = [];
 
-    for (const d of failingDefencesOf(analysis).slice(0, 2)) {
-      const name = t(`build_step.defence_short.${d.id}`);
+    for (const row of failingDefencesOf(analysis).slice(0, 2)) {
+      const name = t(`build_step.defence_short.${row.id}`);
       let value = "";
-      if (d.id === "spirit") {
-        value = t("build_step.spirit_free", { value: d.value });
-      } else if (d.id === "pool") {
+
+      if (row.id === "spirit") {
+        value = t("build_step.spirit_free", { value: row.value });
+      } else if (row.id === "pool") {
         value =
-          d.target !== undefined ? `${d.value}/${d.target}` : `${d.value}`;
+          row.target !== undefined
+            ? `${row.value}/${row.target}`
+            : `${row.value}`;
       } else {
         value =
-          d.target !== undefined ? `${d.value}%/${d.target}%` : `${d.value}%`;
+          row.target !== undefined
+            ? `${row.value}%/${row.target}%`
+            : `${row.value}%`;
       }
+
       items.push({
-        id: `def-${d.id}`,
+        id: `def-${row.id}`,
         name,
         value,
-        icon: DEFENCE_ICONS[d.id],
-        tone: d.state === "bad" ? "bad" : "low",
+        icon: DEFENCE_ICONS[row.id],
+        tone: row.state === "bad" ? "bad" : "low",
       });
     }
 
@@ -150,7 +170,10 @@ export function useStepPriorities() {
         image: gear.image,
         tone: gear.tone,
       });
-      if (items.length >= 4) break;
+
+      if (items.length >= 4) {
+        break;
+      }
     }
 
     return items.slice(0, 4);

@@ -129,14 +129,14 @@ export default defineComponent({
     const query = toRef(state, "query");
 
     Promise.all([loadCampaign(), loadSights()])
-      .then(([r]) => r)
-      .then((r) =>
-        r.match(
+      .then(([result]) => result)
+      .then((result) =>
+        result.match(
           (value) => (data.value = value),
-          (e) => (error.value = e),
+          (reason) => (error.value = reason),
         ),
       )
-      .catch((e: unknown) => (error.value = String(e)));
+      .catch((failure: unknown) => (error.value = String(failure)));
 
     /** Área em que o log do jogo diz que o personagem está (id dos dados, não do log). */
     const hereId = computed(() =>
@@ -149,6 +149,7 @@ export default defineComponent({
         ? findArea(data.value, hereId.value)?.act
         : undefined,
     );
+
     /** Uma área (ou batalha da liga) com tudo o que há nela. */
     function areaView(area: CampaignArea): AreaRow {
       const known = areaSights.value.get(area.id);
@@ -177,8 +178,8 @@ export default defineComponent({
             row.reward?.quest ?? "",
             ...(row.reward?.stats ?? []),
             ...(row.reward?.options.flat() ?? []),
-            ...(reward?.stats.map((s) => s.text) ?? []),
-            ...(reward?.options.map((o) => o.text) ?? []),
+            ...(reward?.stats.map((stat) => stat.text) ?? []),
+            ...(reward?.options.map((option) => option.text) ?? []),
           ]),
         ]),
       };
@@ -187,7 +188,10 @@ export default defineComponent({
     const terms = computed(() => searchTerms(query.value));
     /** Tudo de cada ato, sem os filtros da tela: é daqui que sai o resumo. */
     const allActs = computed(() => {
-      if (!data.value) return [];
+      if (!data.value) {
+        return [];
+      }
+
       return campaignByAct(data.value).map(({ act, levels, areas }) => {
         const battles = [...areaSights.value]
           .filter(([, sights]) => sights.act === act)
@@ -200,7 +204,7 @@ export default defineComponent({
             waypoint: false,
             alias: [],
           }))
-          .sort((a, b) => a.level - b.level);
+          .sort((left, right) => left.level - right.level);
         const all = [...areas.map(({ area }) => area), ...battles].map(
           areaView,
         );
@@ -209,7 +213,7 @@ export default defineComponent({
           act,
           levels,
           total: places.length,
-          done: places.filter((p) => p.row.state === "done").length,
+          done: places.filter((place) => place.row.state === "done").length,
           updateAreas: all
             .filter((row) => !row.area.town)
             .map(({ area }) => ({
@@ -226,8 +230,12 @@ export default defineComponent({
     watch(
       () => [hereId.value, data.value] as const,
       ([here, loaded]) => {
-        if (initializedAct.value || !loaded || !here) return;
+        if (initializedAct.value || !loaded || !here) {
+          return;
+        }
+
         const area = findArea(loaded, here);
+
         if (area) {
           selectedAct.value = area.act;
           initializedAct.value = true;
@@ -282,16 +290,21 @@ export default defineComponent({
         !state.onlyRewards &&
         !state.onlyMissing,
     );
+
     function goToAct(act: number) {
       query.value = "";
       selectedAct.value = act;
       state.focusAct = act;
     }
+
     const root = ref<InstanceType<typeof AppView> | null>(null);
     watch(
       () => [state.focusAct, allActs.value.length] as const,
       async ([act, loaded]) => {
-        if (!act || !loaded) return;
+        if (!act || !loaded) {
+          return;
+        }
+
         selectedAct.value = act;
         state.focusAct = 0;
         await nextTick();
@@ -302,16 +315,23 @@ export default defineComponent({
       { immediate: true },
     );
     const resultCount = computed(() =>
-      acts.value.reduce((n, a) => n + a.areas.length, 0),
+      acts.value.reduce((total, left) => total + left.areas.length, 0),
     );
     const aiContext = computed(() => {
-      if (!data.value) return null;
+      if (!data.value) {
+        return null;
+      }
+
       const current = findArea(data.value, campaignLive.areaId);
       const relevantActs =
         current && !query.value.trim()
           ? acts.value.filter((act) => act.act === current.act)
           : acts.value;
-      if (!relevantActs.length) return null;
+
+      if (!relevantActs.length) {
+        return null;
+      }
+
       return {
         currentArea: current?.name,
         characterLevel: campaignLive.charLevel || undefined,

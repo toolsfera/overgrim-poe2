@@ -24,23 +24,37 @@ export function useExchangeMarket(label: (id: string) => string) {
   const newestHour = computed(() => hours.value[0]?.hour);
 
   async function refresh() {
-    if (busy.value) return;
+    if (busy.value) {
+      return;
+    }
+
     busy.value = true;
     error.value = "";
     const currentHour = Math.floor(Date.now() / 3_600_000) * 3600;
     const loaded: ExchangeHour[] = [];
     let failure: unknown;
+
     for (let offset = 1; offset <= 6; offset++) {
       try {
         loaded.push(await loadExchangeHour(currentHour - offset * 3600));
         hours.value = [...loaded];
       } catch (cause) {
         failure = cause;
-        if (!loaded.length) break;
+
+        if (!loaded.length) {
+          break;
+        }
       }
     }
-    if (failure) error.value = String(failure);
-    if (loaded.length) updatedAt.value = Date.now();
+
+    if (failure) {
+      error.value = String(failure);
+    }
+
+    if (loaded.length) {
+      updatedAt.value = Date.now();
+    }
+
     busy.value = false;
   }
 

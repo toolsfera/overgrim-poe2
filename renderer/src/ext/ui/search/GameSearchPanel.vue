@@ -162,21 +162,23 @@ export default defineComponent({
     const { vendor, vendorGroups, vendorSearch } = useVendorSearch(blocks);
 
     loadSearchBlocks()
-      .then((r) =>
-        r.match(
+      .then((result) =>
+        result.match(
           (value) => {
-            for (const p of value.waystone.properties) {
-              way.props[p.id] = { on: false, min: p.min };
+            for (const property of value.waystone.properties) {
+              way.props[property.id] = { on: false, min: property.min };
             }
-            for (const v of value.vendor) {
-              vendor.rows[v.id] = { on: false, min: v.min };
+
+            for (const block of value.vendor) {
+              vendor.rows[block.id] = { on: false, min: block.min };
             }
+
             blocks.value = value;
           },
-          (e) => (error.value = e),
+          (reason) => (error.value = reason),
         ),
       )
-      .catch((e: unknown) => (error.value = String(e)));
+      .catch((failure: unknown) => (error.value = String(failure)));
     // Buscas salvas, montador e teste ---------------------------------------
 
     const { settings: gameSearch, update } = useGameSearches();
@@ -235,23 +237,26 @@ export default defineComponent({
           return undefined;
       }
     });
+
     function save(payload: { name: string; text: string }) {
       const place = tab.value as GameSearchPlace;
       const terms = place === "builder" ? builderTerms.value : undefined;
-      update((g) => ({
-        ...g,
-        saved: saveGameSearch(g.saved, { ...payload, place, terms }),
+      update((settings) => ({
+        ...settings,
+        saved: saveGameSearch(settings.saved, { ...payload, place, terms }),
       }));
       showToast({
         summary: t("toast.search_saved"),
         detail: payload.name.trim(),
       });
     }
+
     function edit(entry: SavedGameSearch) {
       builderTerms.value = (entry.terms ?? []).map((t) => ({ ...t }));
       editingName.value = entry.name;
       tab.value = "builder";
     }
+
     function test(text: string) {
       testerSearch.value = text;
       tab.value = "tester";
@@ -283,16 +288,24 @@ export default defineComponent({
       test,
       remove(name: string) {
         const { saved } = gameSearch.value;
-        update((g) => ({ ...g, saved: removeGameSearch(g.saved, name) }));
-        offerUndo("search", () => update((g) => ({ ...g, saved })));
+        update((settings) => ({
+          ...settings,
+          saved: removeGameSearch(settings.saved, name),
+        }));
+        offerUndo("search", () =>
+          update((settings) => ({ ...settings, saved })),
+        );
       },
       setHotkey: (name: string, hotkey: string | null) =>
-        update((g) => ({
-          ...g,
-          saved: setGameSearchHotkey(g.saved, name, hotkey),
+        update((settings) => ({
+          ...settings,
+          saved: setGameSearchHotkey(settings.saved, name, hotkey),
         })),
       toggleHotkeys: () =>
-        update((g) => ({ ...g, hotkeysEnabled: !g.hotkeysEnabled })),
+        update((settings) => ({
+          ...settings,
+          hotkeysEnabled: !settings.hotkeysEnabled,
+        })),
       paste: pasteInGameSearch,
       copy: (text: string) => {
         navigator.clipboard.writeText(text).catch(() => undefined);

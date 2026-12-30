@@ -18,10 +18,10 @@ describe("números na busca", () => {
   it("mínimo casa com todo número maior ou igual, seguido de %", () => {
     for (const min of [2, 5, 9, 10, 45, 70, 75, 99, 100, 150]) {
       // Na busca o trecho vem depois de ".*", que casa com o fim do número.
-      const re = new RegExp(`.*${numberAtLeast(min)}%`);
+      const exp = new RegExp(`.*${numberAtLeast(min)}%`);
 
-      for (let v = 0; v <= 400; v++) {
-        expect(re.test(`+${v}%`), `${min} vs ${v}`).toBe(v >= min);
+      for (let value = 0; value <= 400; value++) {
+        expect(exp.test(`+${value}%`), `${min} vs ${value}`).toBe(value >= min);
       }
     }
   });
@@ -32,10 +32,12 @@ describe("números na busca", () => {
   });
 
   it("faixa de níveis exata", () => {
-    const re = new RegExp(`^${numberInRange(7, 16)}$`);
+    const exp = new RegExp(`^${numberInRange(7, 16)}$`);
 
-    for (let v = 1; v <= 20; v++) {
-      expect(re.test(String(v)), String(v)).toBe(v >= 7 && v <= 16);
+    for (let value = 1; value <= 20; value++) {
+      expect(exp.test(String(value)), String(value)).toBe(
+        value >= 7 && value <= 16,
+      );
     }
 
     expect(numberInRange(7, 16)).toBe("([7-9]|1[0-6])");
@@ -66,20 +68,26 @@ describe("trechos de mods", () => {
   });
 
   it("valor mínimo depois do texto, com o % colado", () => {
-    const f = statFragment(speed, [slow, attack], 25);
-    expect(f).toBe("movimento aumentada.*([3-9]\\d|2[5-9]|\\d\\d\\d)%");
-    expect(matches(f, "Velocidade de movimento aumentada em 30%")).toBe(true);
-    expect(matches(f, "Velocidade de movimento aumentada em 20%")).toBe(false);
-    expect(matches(f, "Velocidade de movimento reduzida em 30%")).toBe(false);
+    const text = statFragment(speed, [slow, attack], 25);
+    expect(text).toBe("movimento aumentada.*([3-9]\\d|2[5-9]|\\d\\d\\d)%");
+    expect(matches(text, "Velocidade de movimento aumentada em 30%")).toBe(
+      true,
+    );
+    expect(matches(text, "Velocidade de movimento aumentada em 20%")).toBe(
+      false,
+    );
+    expect(matches(text, "Velocidade de movimento reduzida em 30%")).toBe(
+      false,
+    );
   });
 
   it("sem mínimo, o trecho é um pedaço do mod como o jogo escreve", () => {
-    const f = statFragment("Escudo de energia aumentado em #%", [
+    const text = statFragment("Escudo de energia aumentado em #%", [
       "Escudo de energia máximo aumentado em #%",
       "Dano aumentado em #%",
     ]);
-    expect(f).toBe("energia aumentado");
-    expect(matches(f, "Escudo de energia aumentado em 40%")).toBe(true);
+    expect(text).toBe("energia aumentado");
+    expect(matches(text, "Escudo de energia aumentado em 40%")).toBe(true);
   });
 
   it("valor antes do texto (resistências, vida)", () => {

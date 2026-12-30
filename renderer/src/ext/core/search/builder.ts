@@ -64,16 +64,18 @@ export function termFragment(
 export function buildFromTerms(
   parts: Array<{ role: BuilderTerm["role"]; fragment: string }>,
 ): string {
-  const of = (role: BuilderTerm["role"]) =>
-    parts.filter((p) => p.role === role && p.fragment).map((p) => p.fragment);
-  const terms = of("all").map((f) => `"${f}"`);
-  const any = of("any");
+  const termsOf = (role: BuilderTerm["role"]) =>
+    parts
+      .filter((part) => part.role === role && part.fragment)
+      .map((part) => part.fragment);
+  const terms = termsOf("all").map((text) => `"${text}"`);
+  const any = termsOf("any");
 
   if (any.length) {
     terms.push(`"${any.join("|")}"`);
   }
 
-  const none = of("none");
+  const none = termsOf("none");
 
   if (none.length) {
     terms.push(`"!${none.join("|")}"`);

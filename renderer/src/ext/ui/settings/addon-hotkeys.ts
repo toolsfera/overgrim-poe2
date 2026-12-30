@@ -23,7 +23,11 @@ function hotkeyModel(
     set value(hotkey: string | null) {
       const settings = getAddonSettings(config);
       const owner = pick(settings);
-      if (!owner) return;
+
+      if (!owner) {
+        return;
+      }
+
       owner.hotkey = hotkey;
       setAddonSettings(config, settings);
     },
@@ -43,26 +47,26 @@ export function addonHotkeys(config: Config) {
     {
       translationKey: "ext.hotkeys.hide_widgets",
       hint: "ext.hotkeys.hide_widgets_hint",
-      config: hotkeyModel(config, (s) => s.hideWidgets),
+      config: hotkeyModel(config, (settings) => settings.hideWidgets),
     },
     {
       translationKey: "ext.hotkeys.xp_edit",
       hint: "ext.hotkeys.xp_edit_hint",
-      config: hotkeyModel(config, (s) => s.xpEdit),
+      config: hotkeyModel(config, (settings) => settings.xpEdit),
     },
     {
       translationKey: "ext.lookup.name",
-      config: hotkeyModel(config, (s) => s.lookup),
+      config: hotkeyModel(config, (settings) => settings.lookup),
     },
     {
       translationKey: "ext.build_checker.worn.name",
       hint: "ext.build_checker.worn.hint",
-      config: hotkeyModel(config, (s) => s.wornItem),
+      config: hotkeyModel(config, (settings) => settings.wornItem),
     },
     {
       translationKey: "ext.build_search.name",
       hint: "ext.build_search.hint",
-      config: hotkeyModel(config, (s) => s.buildSearch),
+      config: hotkeyModel(config, (settings) => settings.buildSearch),
     },
   ];
 }
@@ -72,11 +76,11 @@ export function itemWindowHotkeys(config: Config) {
   return {
     price: {
       translationKey: "ext.hotkeys.price_only",
-      config: hotkeyModel(config, (s) => s.priceOnly),
+      config: hotkeyModel(config, (settings) => settings.priceOnly),
     },
     craft: {
       translationKey: "ext.hotkeys.craft_only",
-      config: hotkeyModel(config, (s) => s.craftLog),
+      config: hotkeyModel(config, (settings) => settings.craftLog),
     },
   };
 }
@@ -86,8 +90,8 @@ export function savedSearchHotkeys(config: Config) {
   return getAddonSettings(config).gameSearch.saved.map(({ name }) => ({
     translationKey: "",
     label: name,
-    config: hotkeyModel(config, (s) =>
-      s.gameSearch.saved.find((saved) => saved.name === name),
+    config: hotkeyModel(config, (settings) =>
+      settings.gameSearch.saved.find((saved) => saved.name === name),
     ),
   }));
 }

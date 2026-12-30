@@ -17,7 +17,10 @@ vi.mock("../../adapters/ee2-data/listing-value", () => ({
 }));
 
 const item = (rawText: string) => ({ rawText }) as ParsedItem;
-const ex = (priceAmount: number) => ({ priceAmount, priceCurrency: "exalted" });
+const exalted = (priceAmount: number) => ({
+  priceAmount,
+  priceCurrency: "exalted",
+});
 
 describe("preço visto no Ctrl+D", () => {
   it("usa o meio dos cinco mais baratos, sem cair na isca", () => {
@@ -26,7 +29,7 @@ describe("preço visto no Ctrl+D", () => {
   });
 
   it("guarda por item e ignora moeda sem cotação", () => {
-    rememberSeenPrice(item("a"), [ex(1), ex(2), ex(3)]);
+    rememberSeenPrice(item("a"), [exalted(1), exalted(2), exalted(3)]);
     rememberSeenPrice(item("b"), [{ priceAmount: 9, priceCurrency: "?" }]);
     expect(seenPrice(item("a"))).toMatchObject({ divines: 0.02, listings: 3 });
     expect(seenPrice(item("b"))).toBeUndefined();

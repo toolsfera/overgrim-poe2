@@ -64,14 +64,20 @@ export function publishTo<K extends "answer" | "orb" | "destination">(
   value: () => JointView[K]["value"],
 ): void {
   const joint = useJointView();
-  if (!joint) return;
+
+  if (!joint) {
+    return;
+  }
+
   const target = joint[key] as ShallowRef<JointView[K]["value"]>;
-  const me = Symbol(key);
+  const ownKey = Symbol(key);
   watchEffect(() => {
-    owners.set(target, me);
+    owners.set(target, ownKey);
     target.value = value();
   });
   onScopeDispose(() => {
-    if (owners.get(target) === me) target.value = undefined;
+    if (owners.get(target) === ownKey) {
+      target.value = undefined;
+    }
   });
 }

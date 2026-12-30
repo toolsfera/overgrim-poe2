@@ -128,7 +128,7 @@ export default defineComponent({
     const essences = useEssences();
     const { current, open, rowAttrs } = useCatalog(
       essences.families,
-      (f) => f.id,
+      (file) => file.id,
     );
 
     return { t, ...essences, current, open, rowAttrs };

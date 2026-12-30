@@ -105,9 +105,9 @@ defineProps<{
   favorited: boolean;
 }>();
 const emit = defineEmits<{
-  (e: "pick" | "toggle-favorite", pair: Pair): void;
-  (e: "swap"): void;
-  (e: "update:from" | "update:to", id: string): void;
+  (event: "pick" | "toggle-favorite", pair: Pair): void;
+  (event: "swap"): void;
+  (event: "update:from" | "update:to", id: string): void;
 }>();
 
 const { t } = useExtI18n();

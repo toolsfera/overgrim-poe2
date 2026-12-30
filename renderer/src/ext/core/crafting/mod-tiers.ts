@@ -54,13 +54,16 @@ export function spawnWeight(mod: TierMod, tags: ReadonlySet<string>): number {
   return 0;
 }
 
-function sameHashes(a: readonly number[], b: readonly number[]): boolean {
-  if (a.length !== b.length) {
+function sameHashes(
+  left: readonly number[],
+  right: readonly number[],
+): boolean {
+  if (left.length !== right.length) {
     return false;
   }
 
-  const set = new Set(a);
-  return b.every((h) => set.has(h));
+  const set = new Set(left);
+  return right.every((hash) => set.has(hash));
 }
 
 /**
@@ -74,17 +77,18 @@ export function tierLadder(
 ): TierMod[] {
   return data.mods
     .filter(
-      (m) =>
-        m.gen === mod.gen &&
+      (tierMod) =>
+        tierMod.gen === mod.gen &&
         sameHashes(
-          m.stats.map((s) => s.hash),
+          tierMod.stats.map((stat) => stat.hash),
           mod.hashes,
         ) &&
-        spawnWeight(m, tags) > 0,
+        spawnWeight(tierMod, tags) > 0,
     )
     .sort(
-      (a, b) =>
-        b.level - a.level || (b.stats[0]?.max ?? 0) - (a.stats[0]?.max ?? 0),
+      (left, right) =>
+        right.level - left.level ||
+        (right.stats[0]?.max ?? 0) - (left.stats[0]?.max ?? 0),
     );
 }
 
@@ -121,25 +125,25 @@ export interface TierReport {
 function statOf(tier: TierMod, rolled: RolledMod): TierStat | undefined {
   return (
     (rolled.hash !== undefined
-      ? tier.stats.find((s) => s.hash === rolled.hash)
+      ? tier.stats.find((stat) => stat.hash === rolled.hash)
       : undefined) ?? tier.stats[0]
   );
 }
 
-function approx(a: number, b: number): boolean {
-  return Math.abs(a - b) < 0.01 + Math.abs(b) * 0.001;
+function approx(left: number, right: number): boolean {
+  return Math.abs(left - right) < 0.01 + Math.abs(right) * 0.001;
 }
 
 /** Acha o tier do mod: pela faixa mostrada, pelo tier do jogo ou pelo valor. */
 function findRank(ladder: TierMod[], rolled: RolledMod): number | undefined {
   if (rolled.min !== undefined && rolled.max !== undefined) {
     const i = ladder.findIndex((t) => {
-      const s = statOf(t, rolled);
+      const stat = statOf(t, rolled);
       return (
-        s?.min !== undefined &&
-        s.max !== undefined &&
-        approx(Math.abs(s.min), Math.abs(rolled.min!)) &&
-        approx(Math.abs(s.max), Math.abs(rolled.max!))
+        stat?.min !== undefined &&
+        stat.max !== undefined &&
+        approx(Math.abs(stat.min), Math.abs(rolled.min!)) &&
+        approx(Math.abs(stat.max), Math.abs(rolled.max!))
       );
     });
 
@@ -157,17 +161,17 @@ function findRank(ladder: TierMod[], rolled: RolledMod): number | undefined {
   }
 
   if (rolled.value !== undefined) {
-    const v = Math.abs(rolled.value);
+    const value = Math.abs(rolled.value);
     const i = ladder.findIndex((t) => {
-      const s = statOf(t, rolled);
+      const stat = statOf(t, rolled);
 
-      if (s?.min === undefined || s.max === undefined) {
+      if (stat?.min === undefined || stat.max === undefined) {
         return false;
       }
 
-      const lo = Math.min(Math.abs(s.min), Math.abs(s.max));
-      const hi = Math.max(Math.abs(s.min), Math.abs(s.max));
-      return v >= lo && v <= hi;
+      const low = Math.min(Math.abs(stat.min), Math.abs(stat.max));
+      const high = Math.max(Math.abs(stat.min), Math.abs(stat.max));
+      return value >= low && value <= high;
     });
 
     if (i >= 0) {
@@ -201,19 +205,19 @@ export function tierReport(
   }
 
   let rollQuality: number | undefined;
-  const s = current ? statOf(current, rolled) : undefined;
+  const stat = current ? statOf(current, rolled) : undefined;
 
   if (
     rolled.value !== undefined &&
-    s?.min !== undefined &&
-    s.max !== undefined &&
-    s.max !== s.min
+    stat?.min !== undefined &&
+    stat.max !== undefined &&
+    stat.max !== stat.min
   ) {
-    const lo = Math.min(Math.abs(s.min), Math.abs(s.max));
-    const hi = Math.max(Math.abs(s.min), Math.abs(s.max));
+    const low = Math.min(Math.abs(stat.min), Math.abs(stat.max));
+    const high = Math.max(Math.abs(stat.min), Math.abs(stat.max));
     rollQuality = Math.min(
       1,
-      Math.max(0, (Math.abs(rolled.value) - lo) / (hi - lo)),
+      Math.max(0, (Math.abs(rolled.value) - low) / (high - low)),
     );
   }
 
@@ -249,13 +253,16 @@ export function parseModTierData(
       throw new FieldError("$.mods", "array");
     }
 
-    const mods = root.mods.map((m, i) => readMod(m, `$.mods[${i}]`));
+    const mods = root.mods.map((mod, i) => readMod(mod, `$.mods[${i}]`));
     return { bases, mods };
   });
 }
 
 function stringArray(value: unknown, path: string): string[] {
-  if (!Array.isArray(value) || value.some((v) => typeof v !== "string")) {
+  if (
+    !Array.isArray(value) ||
+    value.some((value) => typeof value !== "string")
+  ) {
     throw new FieldError(path, "string[]");
   }
 
@@ -263,7 +270,10 @@ function stringArray(value: unknown, path: string): string[] {
 }
 
 function numberArray(value: unknown, path: string): number[] {
-  if (!Array.isArray(value) || value.some((v) => typeof v !== "number")) {
+  if (
+    !Array.isArray(value) ||
+    value.some((value) => typeof value !== "number")
+  ) {
     throw new FieldError(path, "number[]");
   }
 
@@ -276,11 +286,11 @@ export function readTierStats(value: unknown, path: string): TierStat[] {
   }
 
   return value.map((raw, i) => {
-    const p = `${path}[${i}]`;
-    const obj = asObject(raw, p);
-    const stat: TierStat = { hash: requiredNumber(obj, "hash", p) };
-    const min = optionalNumber(obj, "min", p);
-    const max = optionalNumber(obj, "max", p);
+    const text = `${path}[${i}]`;
+    const obj = asObject(raw, text);
+    const stat: TierStat = { hash: requiredNumber(obj, "hash", text) };
+    const min = optionalNumber(obj, "min", text);
+    const max = optionalNumber(obj, "max", text);
 
     if (min !== undefined) {
       stat.min = min;

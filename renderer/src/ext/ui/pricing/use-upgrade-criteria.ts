@@ -79,7 +79,10 @@ export function useUpgradeCriteria(input: {
     const top = new Set(topUpgradeStats(all).map((stat) => stat.id));
     const seen = new Set<string>();
     return all.filter((stat) => {
-      if (!top.has(stat.id) || seen.has(stat.id)) return false;
+      if (!top.has(stat.id) || seen.has(stat.id)) {
+        return false;
+      }
+
       seen.add(stat.id);
       return true;
     });

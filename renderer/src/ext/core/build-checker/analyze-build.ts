@@ -72,9 +72,9 @@ export function analyzeBuild(
   }
 
   const pobItems = parsed.value.items;
-  const order = (w: WornItem) => EQUIPMENT_SLOTS.indexOf(w.item.slot);
+  const order = (item: WornItem) => EQUIPMENT_SLOTS.indexOf(item.item.slot);
   const worn = activeWorn(wornGear, pobItems).sort(
-    (a, b) => order(a) - order(b),
+    (left, right) => order(left) - order(right),
   );
   const pobSkills = parsed.value.skills;
   const swaps = activeSwaps(done.swaps, pobSkills, done.savedAt);
@@ -90,9 +90,11 @@ export function analyzeBuild(
     const plan = parseBuildPlan(planJson);
 
     if (plan.isErr()) {
-      const e = plan.error;
+      const error = plan.error;
       const detail =
-        e.kind === "invalid-json" ? e.message : `${e.path}: ${e.expected}`;
+        error.kind === "invalid-json"
+          ? error.message
+          : `${error.path}: ${error.expected}`;
       return err({ kind: "parse", source: "plan", detail });
     }
 

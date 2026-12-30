@@ -63,7 +63,7 @@ const props = withDefaults(
 const emit = defineEmits<{
   // O Vue 3.2 não tem componente genérico; o tipo certo é o do v-model de quem usa.
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  (e: "update:modelValue", value: any): void;
+  (event: "update:modelValue", value: any): void;
 }>();
 const { t } = useExtI18n();
 const attrs = useAttrs();
@@ -86,8 +86,9 @@ function shown(): string | number {
   return field?.composing ? field.value : (props.modelValue ?? "");
 }
 
-function onInput(e: Event) {
-  const raw = (e.target as HTMLInputElement).value;
+function onInput(event: Event) {
+  const raw = (event.target as HTMLInputElement).value;
+
   if (props.modelModifiers.number) {
     const value = Number.parseFloat(raw);
     emit("update:modelValue", Number.isNaN(value) ? raw : value);
@@ -95,6 +96,7 @@ function onInput(e: Event) {
     emit("update:modelValue", props.modelModifiers.trim ? raw.trim() : raw);
   }
 }
+
 function clear() {
   emit("update:modelValue", "");
   el.value?.focus();

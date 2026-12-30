@@ -8,7 +8,10 @@ type TextField = (HTMLInputElement | HTMLTextAreaElement) & {
 };
 
 function textField(target: EventTarget | null): TextField | undefined {
-  if (target instanceof HTMLTextAreaElement) return target;
+  if (target instanceof HTMLTextAreaElement) {
+    return target;
+  }
+
   return target instanceof HTMLInputElement && TYPED.has(target.type)
     ? target
     : undefined;
@@ -27,40 +30,66 @@ export function installInputDebounce(): () => void {
     clearTimeout(timer);
     const waiting = field;
     field = undefined;
-    if (!waiting) return;
+
+    if (!waiting) {
+      return;
+    }
+
     waiting.composing = false;
     // Este evento não é do usuário (`isTrusted` falso) e passa direto.
     waiting.dispatchEvent(new Event("input", { bubbles: true }));
   }
 
-  function hold(e: Event) {
-    const target = textField(e.target);
-    if (!e.isTrusted || !target) return;
+  function hold(event: Event) {
+    const target = textField(event.target);
+
+    if (!event.isTrusted || !target) {
+      return;
+    }
+
     // No meio de um acento ou IME o próprio Vue espera o caractere fechar.
-    if ((e as InputEvent).isComposing) return;
-    if (field && field !== target) release();
-    e.stopImmediatePropagation();
+    if ((event as InputEvent).isComposing) {
+      return;
+    }
+
+    if (field && field !== target) {
+      release();
+    }
+
+    event.stopImmediatePropagation();
     field = target;
     target.composing = true;
     clearTimeout(timer);
     timer = setTimeout(release, WAIT_MS);
   }
 
-  function releaseOnKey(e: KeyboardEvent) {
-    if (e.key === "Enter" || e.key === "Escape") release();
+  function releaseOnKey(event: KeyboardEvent) {
+    if (event.key === "Enter" || event.key === "Escape") {
+      release();
+    }
   }
 
   const capture = { capture: true };
   window.addEventListener("input", hold, capture);
   window.addEventListener("keydown", releaseOnKey, capture);
-  for (const type of ["pointerdown", "change", "focusout", "submit", "blur"])
+
+  for (const type of ["pointerdown", "change", "focusout", "submit", "blur"]) {
     window.addEventListener(type, release, capture);
+  }
 
   return () => {
     release();
     window.removeEventListener("input", hold, capture);
     window.removeEventListener("keydown", releaseOnKey, capture);
-    for (const type of ["pointerdown", "change", "focusout", "submit", "blur"])
+
+    for (const type of [
+      "pointerdown",
+      "change",
+      "focusout",
+      "submit",
+      "blur",
+    ]) {
       window.removeEventListener(type, release, capture);
+    }
   };
 }

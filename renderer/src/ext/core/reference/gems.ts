@@ -52,7 +52,7 @@ function strings(raw: unknown, path: string): string[] {
     return [];
   }
 
-  if (!Array.isArray(raw) || raw.some((v) => typeof v !== "string")) {
+  if (!Array.isArray(raw) || raw.some((value) => typeof value !== "string")) {
     throw new FieldError(path, "string[]");
   }
 
@@ -67,9 +67,9 @@ export function parseGems(json: string): Result<Gem[], JsonReadError> {
       throw new FieldError("$.gems", "array");
     }
 
-    return root.gems.map((g, i) => {
+    return root.gems.map((gem, i) => {
       const path = `$.gems[${i}]`;
-      const obj = asObject(g, path);
+      const obj = asObject(gem, path);
       return {
         name: requiredString(obj, "name", path),
         type: requiredString(obj, "type", path),
@@ -116,7 +116,7 @@ export function gemAttribute(gem: Gem): GemAttribute | null {
     ["dex", gem.dex],
     ["int", gem.int],
   ];
-  const [best] = parts.sort((a, b) => b[1] - a[1]);
+  const [best] = parts.sort((left, right) => right[1] - left[1]);
   return best[1] > 0 ? best[0] : null;
 }
 
@@ -130,9 +130,9 @@ export interface GemFilter {
 /** Filtra por habilidade ou suporte e pelo atributo principal. */
 export function filterGems(list: Gem[], filter: GemFilter): Gem[] {
   return list.filter(
-    (g) =>
-      (!filter.kind || (filter.kind === "support") === g.support) &&
-      (!filter.attribute || gemAttribute(g) === filter.attribute),
+    (gem) =>
+      (!filter.kind || (filter.kind === "support") === gem.support) &&
+      (!filter.attribute || gemAttribute(gem) === filter.attribute),
   );
 }
 
@@ -140,9 +140,11 @@ export function filterGems(list: Gem[], filter: GemFilter): Gem[] {
  * Ordem do guia: tier (o nível da gema bruta que a dá), depois o nome. Sem
  * tier (linhagem e afins, que não saem de gema bruta) vai para o fim.
  */
-export function sortGems(list: Gem[], label: (g: Gem) => string): Gem[] {
-  const rank = (g: Gem) => (g.tier > 0 ? g.tier : Number.MAX_SAFE_INTEGER);
+export function sortGems(list: Gem[], label: (gem: Gem) => string): Gem[] {
+  const rank = (gem: Gem) =>
+    gem.tier > 0 ? gem.tier : Number.MAX_SAFE_INTEGER;
   return [...list].sort(
-    (a, b) => rank(a) - rank(b) || label(a).localeCompare(label(b)),
+    (left, right) =>
+      rank(left) - rank(right) || label(left).localeCompare(label(right)),
   );
 }

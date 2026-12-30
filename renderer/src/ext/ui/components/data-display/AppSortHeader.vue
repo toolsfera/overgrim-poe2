@@ -2,14 +2,14 @@
   <button
     type="button"
     class="ext-sorthead"
-    :class="{ 'ext-sorthead--on': on }"
+    :class="{ 'ext-sorthead--on': active }"
     :title="hint ?? t('controls.sort_by', [label])"
     @click="emit('sort', k)"
   >
     <slot>{{ label }}</slot>
     <AppIcon
       :name="
-        !on ? 'sort' : sort.direction === 'asc' ? 'arrow-up' : 'arrow-down'
+        !active ? 'sort' : sort.direction === 'asc' ? 'arrow-up' : 'arrow-down'
       "
       class="ext-sort__dir"
     />
@@ -34,8 +34,8 @@ const props = withDefaults(
 const emit = defineEmits<{
   // O Vue 3.2 não tem componente genérico; o tipo certo é o do v-model de quem usa.
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  (e: "sort", key: any): void;
+  (event: "sort", key: any): void;
 }>();
 const { t } = useExtI18n();
-const on = computed(() => props.sort.key === props.k);
+const active = computed(() => props.sort.key === props.k);
 </script>

@@ -23,8 +23,8 @@ export function loadBuildTemplates(): Promise<Result<BuildTemplate[], string>> {
       return parsed.isErr()
         ? err(describe("templates.json", parsed.error))
         : ok(parsed.value);
-    } catch (e) {
-      return err(`templates.json: ${(e as Error).message}`);
+    } catch (error) {
+      return err(`templates.json: ${(error as Error).message}`);
     }
   })();
   return cached;

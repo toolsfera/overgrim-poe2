@@ -3,7 +3,7 @@ import { parseUniqueMods } from "./unique-mods";
 
 describe("parseUniqueMods", () => {
   it("lê implícitos, mods, variantes e origem", () => {
-    const r = parseUniqueMods(
+    const result = parseUniqueMods(
       JSON.stringify({
         uniques: [
           {
@@ -26,11 +26,11 @@ describe("parseUniqueMods", () => {
       }),
     );
 
-    if (r.isErr()) {
-      throw new Error(JSON.stringify(r.error));
+    if (result.isErr()) {
+      throw new Error(JSON.stringify(result.error));
     }
 
-    const belt = r.value.get("Darkness Enthroned");
+    const belt = result.value.get("Darkness Enthroned");
     expect(belt?.implicits).toEqual([
       { text: "Has (1-3) Charm Slot", variant: null },
     ]);
@@ -38,7 +38,7 @@ describe("parseUniqueMods", () => {
       text: "as though it was Boots",
       variant: "Boots",
     });
-    expect(r.value.get("Atziri's Step")).toMatchObject({
+    expect(result.value.get("Atziri's Step")).toMatchObject({
       implicits: [],
       source: "Drops from Atziri's Vault in Vaal Temple",
       league: null,
@@ -46,10 +46,10 @@ describe("parseUniqueMods", () => {
   });
 
   it("aponta a linha sem texto", () => {
-    const r = parseUniqueMods(
+    const result = parseUniqueMods(
       JSON.stringify({ uniques: [{ name: "X", base: "Y", mods: [{}] }] }),
     );
-    expect(r.isErr() && r.error).toMatchObject({
+    expect(result.isErr() && result.error).toMatchObject({
       path: "$.uniques[0].mods[0].text",
     });
   });

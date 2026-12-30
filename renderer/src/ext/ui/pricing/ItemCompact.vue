@@ -25,7 +25,7 @@ import { useOrbAdvice } from "./use-orb-advice";
 
 /** O alto do Ctrl+D compacto: o que fazer com a peça e os mods que contam. O preço vem embaixo. */
 const props = defineProps<{ item: ParsedItem }>();
-const emit = defineEmits<{ (e: "close"): void }>();
+const emit = defineEmits<{ (event: "close"): void }>();
 
 /** O mesmo critério da coluna da build na janela completa. */
 const gear = computed(() => !!snapshotOf(props.item, 0));

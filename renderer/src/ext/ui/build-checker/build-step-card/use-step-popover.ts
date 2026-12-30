@@ -13,17 +13,22 @@ export function useStepPopover(host: Ref<HTMLElement | null>) {
       openGroup.value = null;
       return;
     }
+
     openGroup.value = group;
+
     if (group === "all") {
       popLeft.value = null;
       return;
     }
+
     const hostRect = host.value?.getBoundingClientRect();
     const groupRect = anchor?.getBoundingClientRect();
+
     if (!hostRect || !groupRect) {
       popLeft.value = 0;
       return;
     }
+
     const popWidth = Math.min(720, window.innerWidth - 2 * edgePadding());
     const rawLeft = groupRect.left - hostRect.left;
     const maxLeft = Math.max(0, hostRect.width - popWidth);
@@ -34,6 +39,7 @@ export function useStepPopover(host: Ref<HTMLElement | null>) {
     if (openGroup.value === "all" || popLeft.value === null) {
       return { right: "0px", left: "auto" };
     }
+
     return { left: `${popLeft.value}px`, right: "auto" };
   });
 

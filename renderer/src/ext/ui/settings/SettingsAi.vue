@@ -167,10 +167,17 @@ const props = defineProps<{ config: Config; aiTarget?: AiSetting }>();
 watch(
   () => props.aiTarget,
   async (target) => {
-    if (!target) return;
+    if (!target) {
+      return;
+    }
+
     await nextTick();
     const field = document.getElementById("ext-ai-" + target);
-    if (!field) return;
+
+    if (!field) {
+      return;
+    }
+
     const control =
       field instanceof HTMLInputElement ? field : field.querySelector("input");
     field.scrollIntoView({ block: "nearest" });
@@ -204,7 +211,11 @@ const modelPreset = computed(
 function selectModelPreset(event: Event) {
   const { value } = event.target as HTMLSelectElement;
   const preset = AI_MODEL_PRESETS.find(({ id }) => id === value);
-  if (!preset) return;
+
+  if (!preset) {
+    return;
+  }
+
   Object.assign(ai, {
     command: preset.command,
     args: [...preset.args],
@@ -242,7 +253,10 @@ watch([aiConfigForTest, testPreset], () => (aiTestResult.value = null));
 const translationSample = ["<b>{Upgrade your weapon} before Act 2."];
 
 async function testAi() {
-  if (aiUnsaved.value || aiTesting.value) return;
+  if (aiUnsaved.value || aiTesting.value) {
+    return;
+  }
+
   const testedConfig = aiConfigForTest.value;
   const scenario = testPreset.value;
   aiTesting.value = true;
@@ -253,12 +267,17 @@ async function testAi() {
       : t("settings.ai.test_prompt"),
   );
   aiTesting.value = false;
-  if (aiUnsaved.value || testedConfig !== aiConfigForTest.value) return;
+
+  if (aiUnsaved.value || testedConfig !== aiConfigForTest.value) {
+    return;
+  }
+
   aiTestResult.value = result.match(
     (output) => {
       const answer = output.trim();
       const preview =
         aiAnswerText(answer, 200) || t("settings.ai.result.empty");
+
       if (scenario === "translation") {
         const parsed = parseTranslationOutput(answer, translationSample.length);
         const note = parsed.isOk() ? aiAnswerText(parsed.value[0], 200) : "";
@@ -269,6 +288,7 @@ async function testAi() {
               text: t("settings.ai.result.invalid_translation", [preview]),
             };
       }
+
       return answer.toUpperCase() === "OK"
         ? { ok: true, text: t("settings.ai.result.ok", [preview]) }
         : {
@@ -280,8 +300,11 @@ async function testAi() {
       const text = aiErrorMessage(error, t);
       // Comando não encontrado (CLI não instalado): abre a página oficial de instalação.
       const provider = aiProviderOf(ai.command);
-      if (error.kind !== "spawn-failed" || !provider)
+
+      if (error.kind !== "spawn-failed" || !provider) {
         return { ok: false, text };
+      }
+
       const { installUrl, name } = AI_PROVIDERS[provider];
       window.open(installUrl, "_blank", "noopener");
       return {

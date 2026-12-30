@@ -122,6 +122,7 @@ export function toggleSideWidget(
     sideCollapsed.value = true;
     return;
   }
+
   focusSideWidget(wm, wmId);
 }
 

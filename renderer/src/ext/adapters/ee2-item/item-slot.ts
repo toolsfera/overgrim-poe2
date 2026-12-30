@@ -167,8 +167,8 @@ export function categoryOfBase(name: string): string | undefined {
   const words = name.split(" ");
 
   for (let size = words.length; size > 0; size--) {
-    for (let at = 0; at + size <= words.length; at++) {
-      const base = words.slice(at, at + size).join(" ");
+    for (let index = 0; index + size <= words.length; index++) {
+      const base = words.slice(index, index + size).join(" ");
       const category = ITEM_BY_REF("ITEM", base)?.[0]?.craftable?.category;
 
       if (category) {
@@ -318,8 +318,10 @@ export function destinationInput(
     quality: item.quality ?? 0,
     sockets: sockets?.current ?? 0,
     socketed: (sockets?.augments ?? [])
-      .filter((a): a is NonNullable<typeof a> => a !== null)
-      .map((a) => a.name),
+      .filter(
+        (augment): augment is NonNullable<typeof augment> => augment !== null,
+      )
+      .map((augment) => augment.name),
     salvageClass: salvageClass(item.category),
   };
 }

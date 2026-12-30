@@ -130,7 +130,7 @@ export default defineComponent({
     const gems = useGems();
     const { current, open, rowAttrs } = useCatalog(
       gems.shown,
-      (v) => v.gem.name,
+      (value) => value.gem.name,
     );
 
     return { t, PAGE, state, ...gems, current, open, rowAttrs };

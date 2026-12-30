@@ -54,7 +54,7 @@
           :key="pick.id"
           :type="pick.openable ? 'button' : undefined"
           class="ext-advisor__pick"
-          @click="pick.openable && go(pick.id)"
+          @click="pick.openable && start(pick.id)"
         >
           <AppItemSlot size="2.25rem" :image="pick.image" :icon="pick.icon" />
           <span>
@@ -135,14 +135,19 @@ const entries = computed((): WindowEntry[] => [
       about: aboutOf(widget.type),
     })),
 ]);
+
 function aboutOf(id: string) {
   return t(`widget_menu.about.${id}`);
 }
 
 const picks = computed(() =>
   (result.value?.picks ?? []).flatMap((pick) => {
-    const entry = entries.value.find((e) => e.id === pick.id);
-    if (!entry) return [];
+    const entry = entries.value.find((entry) => entry.id === pick.id);
+
+    if (!entry) {
+      return [];
+    }
+
     return {
       id: pick.id,
       name: entry.name,
@@ -162,43 +167,60 @@ const priceKey = computed(() => {
 });
 
 async function ask(text: string) {
-  if (!text.trim()) return;
+  if (!text.trim()) {
+    return;
+  }
+
   const id = ++asked;
   question.value = text;
   result.value = null;
   note.value = "";
+
   if (!getAddonSettings(getSavedConfig()).ai.enabled) {
     answerLocally(text, t("advisor.ai_off"));
     return;
   }
+
   busy.value = true;
   const reply = await runAi(
     windowAdvicePrompt(text, entries.value, locale.value),
   );
-  if (id !== asked) return;
+
+  if (id !== asked) {
+    return;
+  }
+
   busy.value = false;
   reply.match(
     (output) => (result.value = parseWindowAdvice(output, entries.value)),
     (failure) => answerLocally(text, aiErrorMessage(failure, t)),
   );
 }
+
 function answerLocally(text: string, why: string) {
   result.value = { answer: "", picks: matchWindows(text, entries.value) };
   note.value = why;
 }
 
-function go(id: string) {
+function start(id: string) {
   open.value = false;
   openWidget?.(id);
 }
 
 function toggle() {
   open.value = !open.value;
-  if (open.value) nextTick(() => field.value?.focus()).catch(() => undefined);
+
+  if (open.value) {
+    nextTick(() => field.value?.focus()).catch(() => undefined);
+  }
 }
-function closeOutside(e: MouseEvent) {
-  if (open.value && !root.value?.contains(e.target as Node)) open.value = false;
+
+function closeOutside(event: MouseEvent) {
+  if (open.value && !root.value?.contains(event.target as Node)) {
+    open.value = false;
+  }
 }
+
 document.addEventListener("mousedown", closeOutside);
 onBeforeUnmount(() => {
   asked++;

@@ -34,7 +34,7 @@ function columnsWidth(windows: readonly Box[], height: number): number {
       width: box.right - box.left,
       height: box.bottom - box.top,
     }))
-    .sort((a, b) => b.width - a.width);
+    .sort((left, right) => right.width - left.width);
   let total = 0;
   let used = Infinity;
 
@@ -114,7 +114,7 @@ export function topRow(
   }));
   const order = windows
     .map((_, i) => i)
-    .sort((a, b) => windows[b].width - windows[a].width);
+    .sort((left, right) => windows[right].width - windows[left].width);
   let used = 0;
   let columnWidth = 0;
   let top = 0;

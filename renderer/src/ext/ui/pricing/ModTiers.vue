@@ -106,6 +106,7 @@ const { visible, rows, loadError } = useModTierRows(() => props.item, {
 });
 
 const openWidget = useOpenWidget();
+
 /** Abre "Mods por base" na base e no nível deste item, com os mods dele marcados. */
 function openBaseMods() {
   showItemInModsByBase(

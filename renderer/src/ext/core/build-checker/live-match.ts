@@ -27,8 +27,8 @@ export function compareWithLive(
   }
 
   const buildClasses = [build.className, build.ascendancy]
-    .filter((c): c is string => Boolean(c))
-    .map((c) => c.toLowerCase());
+    .filter((name): name is string => Boolean(name))
+    .map((name) => name.toLowerCase());
 
   // O log escreve a classe base ou, depois de ascender, a ascendência.
   if (

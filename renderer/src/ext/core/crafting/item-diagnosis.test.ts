@@ -130,7 +130,7 @@ const rare = (
 });
 const kinds = (item: DiagnosisItem, withBuild = true) =>
   diagnoseItem(item, withBuild ? build : null, catalog).advice.map(
-    (a) => a.kind,
+    (advice) => advice.kind,
   );
 
 describe("diagnoseItem", () => {
@@ -164,16 +164,20 @@ describe("diagnoseItem", () => {
     ]);
     const result = diagnoseItem(item, build, catalog);
     expect(result.suffixes).toEqual({ used: 1, max: 3 });
-    const exalt = result.advice.find((a) => a.kind === "exalt");
+    const exalt = result.advice.find((advice) => advice.kind === "exalt");
     expect(exalt).toMatchObject({ side: "suffix", steered: false });
 
     // Prefixos cheios: o Exaltado já só cai em sufixo, então nada de Dextral; com
     // dois sufixos livres, o Maior (dois mods de uma vez) ainda vale.
     if (exalt?.kind === "exalt") {
-      expect(exalt.omens.map((o) => o.name)).toEqual(["Greater Exaltation"]);
+      expect(exalt.omens.map((omen) => omen.name)).toEqual([
+        "Greater Exaltation",
+      ]);
     }
 
-    expect(result.advice.find((a) => a.kind === "desecrate")).toMatchObject({
+    expect(
+      result.advice.find((advice) => advice.kind === "desecrate"),
+    ).toMatchObject({
       instead: false,
     });
     expect(result.missing).toEqual([]);
@@ -188,7 +192,9 @@ describe("diagnoseItem", () => {
       mod("e", "suffix"),
     ]);
     const result = diagnoseItem(item, build, catalog);
-    expect(result.advice.find((a) => a.kind === "desecrate")).toMatchObject({
+    expect(
+      result.advice.find((advice) => advice.kind === "desecrate"),
+    ).toMatchObject({
       instead: true,
     });
   });
@@ -216,7 +222,7 @@ describe("diagnoseItem", () => {
       },
     );
     const exalt = diagnoseItem(item, build, { ...catalog, tiers }).advice.find(
-      (a) => a.kind === "exalt",
+      (advice) => advice.kind === "exalt",
     );
 
     if (exalt?.kind !== "exalt") {
@@ -225,7 +231,9 @@ describe("diagnoseItem", () => {
 
     expect(exalt.steered).toBe(true);
     expect(exalt.side).toBe("suffix");
-    expect(exalt.omens.map((o) => o.name)).toEqual(["Dextral Exaltation"]);
+    expect(exalt.omens.map((omen) => omen.name)).toEqual([
+      "Dextral Exaltation",
+    ]);
     // Mana já está no item: não volta a rolar; Armadura não ajuda.
     expect(exalt.pools).toEqual([
       { side: "prefix", total: 1, useful: [] },
@@ -246,23 +254,27 @@ describe("diagnoseItem", () => {
   it("dois lados livres sem lado a preferir: o Maior (dois mods), sem presságio de lado", () => {
     const item = rare([mod("a", "prefix"), mod("b", "suffix")]);
     const exalt = diagnoseItem(item, build, catalog).advice.find(
-      (a) => a.kind === "exalt",
+      (advice) => advice.kind === "exalt",
     );
 
     if (exalt?.kind !== "exalt") {
       throw new Error("sem exaltado");
     }
 
-    expect(exalt.omens.map((o) => o.name)).toEqual(["Greater Exaltation"]);
+    expect(exalt.omens.map((omen) => omen.name)).toEqual([
+      "Greater Exaltation",
+    ]);
   });
 
   it("anular com presságio de lado só quando protege um mod útil do outro lado", () => {
     const fire = { refs: ["+#% to Fire Resistance"] };
     const annul = (mods: DiagnosisMod[]) => {
       const advice = diagnoseItem(rare(mods), build, catalog).advice.find(
-        (a) => a.kind === "annul",
+        (advice) => advice.kind === "annul",
       );
-      return advice?.kind === "annul" ? advice.omens.map((o) => o.name) : [];
+      return advice?.kind === "annul"
+        ? advice.omens.map((omen) => omen.name)
+        : [];
     };
     // Inúteis só nos sufixos, prefixos úteis: o Dextral protege os prefixos.
     expect(
@@ -314,8 +326,10 @@ describe("diagnoseItem", () => {
       mod("e", "suffix"),
     ]);
     const result = diagnoseItem(item, build, catalog);
-    expect(result.advice.map((a) => a.kind)).not.toContain("fracture");
-    expect(result.advice.map((a) => a.kind)).toContain("annul");
+    expect(result.advice.map((advice) => advice.kind)).not.toContain(
+      "fracture",
+    );
+    expect(result.advice.map((advice) => advice.kind)).toContain("annul");
     expect(result.later).toMatchObject([
       { kind: "exalt", refill: true },
       { kind: "desecrate", refill: true },
@@ -349,7 +363,7 @@ describe("diagnoseItem", () => {
       mod("y", "suffix"),
     ]);
     const result = diagnoseItem(item, build, catalog);
-    expect(result.advice.map((a) => a.kind)).toEqual(["annul"]);
+    expect(result.advice.map((advice) => advice.kind)).toEqual(["annul"]);
   });
 
   it("mod de aliado que o guia pede não é anulado", () => {
@@ -367,11 +381,11 @@ describe("diagnoseItem", () => {
       { ...build, priorities: [parseStatPriority(5, allies)] },
       catalog,
     );
-    const judged = result.mods.find((m) => m.label === "Allies dmg");
+    const judged = result.mods.find((mod) => mod.label === "Allies dmg");
     expect(judged?.reasons).toEqual([
       { kind: "priority", rank: 5, text: allies },
     ]);
-    const annul = result.advice.find((a) => a.kind === "annul");
+    const annul = result.advice.find((advice) => advice.kind === "annul");
     expect(annul?.kind === "annul" && annul.mods).not.toContain("Allies dmg");
   });
 
@@ -401,9 +415,11 @@ describe("diagnoseItem", () => {
       ]);
     const annulOmens = (item: DiagnosisItem) => {
       const advice = diagnoseItem(item, build, catalog).advice.find(
-        (a) => a.kind === "annul",
+        (advice) => advice.kind === "annul",
       );
-      return advice?.kind === "annul" ? advice.omens.map((o) => o.name) : [];
+      return advice?.kind === "annul"
+        ? advice.omens.map((omen) => omen.name)
+        : [];
     };
     // Inúteis dos dois lados, nenhum profanado: nem Luz nem Maior.
     expect(annulOmens(full({}))).toEqual([]);
@@ -441,7 +457,7 @@ describe("diagnoseItem", () => {
 
   it("mostra o resto do caminho depois dos passos de agora", () => {
     const later = (item: DiagnosisItem) =>
-      diagnoseItem(item, build, catalog).later.map((a) => a.kind);
+      diagnoseItem(item, build, catalog).later.map((advice) => advice.kind);
     const magic = rare([mod("a", "prefix")], { rarity: "magic" });
     expect(later(magic)).toEqual([
       "fracture",
@@ -473,10 +489,10 @@ describe("diagnoseItem", () => {
 describe("omensFor", () => {
   it("separa adicionar de remover e filtra pelo lado", () => {
     expect(
-      omensFor(omens, "annulment", "suffix", "remove").map((o) => o.name),
+      omensFor(omens, "annulment", "suffix", "remove").map((omen) => omen.name),
     ).toEqual(["Dextral Annulment"]);
-    expect(omensFor(omens, "exalted", "any", "add").map((o) => o.name)).toEqual(
-      ["Greater Exaltation"],
-    );
+    expect(
+      omensFor(omens, "exalted", "any", "add").map((omen) => omen.name),
+    ).toEqual(["Greater Exaltation"]);
   });
 });

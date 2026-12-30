@@ -79,7 +79,7 @@ export function mergePriorities(
     }
   }
 
-  return [...best.values()].sort((a, b) => a.rank - b.rank);
+  return [...best.values()].sort((left, right) => left.rank - right.rank);
 }
 
 /**

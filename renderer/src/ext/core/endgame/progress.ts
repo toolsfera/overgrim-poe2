@@ -37,7 +37,9 @@ export function hasVisited(
   areas: readonly string[],
   marks: Pick<EndgameMarks, "visited">,
 ): boolean {
-  return areas.some((area) => marks.visited.some((v) => v.startsWith(area)));
+  return areas.some((area) =>
+    marks.visited.some((text) => text.startsWith(area)),
+  );
 }
 
 const ENDGAME_AREA = /^(map|conquerors_|abyss_|breachdomain|chayula|g_endgame)/;

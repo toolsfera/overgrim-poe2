@@ -9,17 +9,17 @@ const doc = applyStrictness(soft, 0);
 
 describe("simulateItem no filtro real", () => {
   it("Divine Orb cai no bloco S de currency, em vermelho com ícone no mapa", () => {
-    const r = simulateItem(doc, {
+    const result = simulateItem(doc, {
       itemClass: "Stackable Currency",
       baseType: "Divine Orb",
       rarity: "Normal",
       areaLevel: 70,
       stackSize: 1,
     });
-    expect(r.decidedBy?.key.startsWith("currency|s|")).toBe(true);
-    expect(r.action).toBe("Show");
-    expect(r.visuals.textColor).toEqual({ r: 255, g: 0, b: 0, a: 255 });
-    expect(r.visuals.minimapIcon).toEqual({
+    expect(result.decidedBy?.key.startsWith("currency|s|")).toBe(true);
+    expect(result.action).toBe("Show");
+    expect(result.visuals.textColor).toEqual({ r: 255, g: 0, b: 0, a: 255 });
+    expect(result.visuals.minimapIcon).toEqual({
       size: 0,
       color: "Red",
       shape: "Star",
@@ -27,7 +27,7 @@ describe("simulateItem no filtro real", () => {
   });
 
   it("arco raro da campanha é decidido por um bloco de leveling", () => {
-    const r = simulateItem(doc, {
+    const result = simulateItem(doc, {
       itemClass: "Bows",
       baseType: "Crude Bow",
       rarity: "Rare",
@@ -35,12 +35,12 @@ describe("simulateItem no filtro real", () => {
       itemLevel: 5,
       identified: false,
     });
-    expect(r.decidedBy?.key.startsWith("leveling->")).toBe(true);
-    expect(r.action).toBe("Show");
+    expect(result.decidedBy?.key.startsWith("leveling->")).toBe(true);
+    expect(result.action).toBe("Show");
   });
 
   it("anel raro de endgame é decidido por algum bloco", () => {
-    const r = simulateItem(doc, {
+    const result = simulateItem(doc, {
       itemClass: "Rings",
       baseType: "Gold Ring",
       rarity: "Rare",
@@ -50,34 +50,34 @@ describe("simulateItem no filtro real", () => {
       width: 1,
       height: 1,
     });
-    expect(r.decidedBy).not.toBeNull();
-    expect(["Show", "Hide", "Minimal"]).toContain(r.action);
+    expect(result.decidedBy).not.toBeNull();
+    expect(["Show", "Hide", "Minimal"]).toContain(result.action);
   });
 
   it("waystone tier 15 é decidido por um bloco de waystone", () => {
-    const r = simulateItem(doc, {
+    const result = simulateItem(doc, {
       itemClass: "Waystones",
       baseType: "Waystone (Tier 15)",
       waystoneTier: 15,
       rarity: "Rare",
       areaLevel: 79,
     });
-    expect(r.decidedBy?.type?.startsWith("waystone")).toBe(true);
+    expect(result.decidedBy?.type?.startsWith("waystone")).toBe(true);
   });
 
   it("decorador de waystone com Continue soma o visual ao do bloco que decide", () => {
-    const r = simulateItem(doc, {
+    const result = simulateItem(doc, {
       itemClass: "Waystones",
       baseType: "Waystone (Tier 15)",
       waystoneTier: 15,
       rarity: "Rare",
       areaLevel: 79,
     });
-    expect(r.continued.length).toBeGreaterThan(0);
-    expect(r.continued.map((b) => b.tier)).toContain("decomap1");
+    expect(result.continued.length).toBeGreaterThan(0);
+    expect(result.continued.map((block) => block.tier)).toContain("decomap1");
     // fonte 42 vem do decorador, a menos que o bloco final a sobrescreva
-    expect(r.visuals.fontSize).toBeDefined();
-    expect(r.visuals.borderColor).toBeDefined();
+    expect(result.visuals.fontSize).toBeDefined();
+    expect(result.visuals.borderColor).toBeDefined();
   });
 });
 
@@ -108,11 +108,11 @@ describe("simulateItem em filtros pequenos", () => {
         "",
       ].join("\n"),
     );
-    const r = simulateItem(small, item);
-    expect(r.continued.map((b) => b.tier)).toEqual(["deco"]);
-    expect(r.decidedBy?.tier).toBe("main");
-    expect(r.visuals.fontSize).toBe(40);
-    expect(r.visuals.borderColor).toEqual({ r: 1, g: 2, b: 3 });
+    const result = simulateItem(small, item);
+    expect(result.continued.map((block) => block.tier)).toEqual(["deco"]);
+    expect(result.decidedBy?.tier).toBe("main");
+    expect(result.visuals.fontSize).toBe(40);
+    expect(result.visuals.borderColor).toEqual({ r: 1, g: 2, b: 3 });
   });
 
   it("palavra de condição desconhecida casa e fica em unevaluated", () => {
@@ -121,9 +121,9 @@ describe("simulateItem em filtros pequenos", () => {
         "\n",
       ),
     );
-    const r = simulateItem(small, item);
-    expect(r.decidedBy).not.toBeNull();
-    expect(r.unevaluated).toEqual(["HasExplicitMod"]);
+    const result = simulateItem(small, item);
+    expect(result.decidedBy).not.toBeNull();
+    expect(result.unevaluated).toEqual(["HasExplicitMod"]);
   });
 
   it("palavra desconhecida de bloco que não casou não entra em unevaluated", () => {
@@ -135,19 +135,19 @@ describe("simulateItem em filtros pequenos", () => {
         "",
       ].join("\n"),
     );
-    const r = simulateItem(small, item);
-    expect(r.decidedBy).toBeNull();
-    expect(r.unevaluated).toEqual([]);
+    const result = simulateItem(small, item);
+    expect(result.decidedBy).toBeNull();
+    expect(result.unevaluated).toEqual([]);
   });
 
   it("sem bloco que case, mostra com o visual padrão", () => {
     const small = parseFilter(
       ["Hide # $type->a $tier->x", '\tClass == "Bows"', ""].join("\n"),
     );
-    const r = simulateItem(small, item);
-    expect(r.decidedBy).toBeNull();
-    expect(r.action).toBe("Show");
-    expect(r.visuals).toEqual({});
+    const result = simulateItem(small, item);
+    expect(result.decidedBy).toBeNull();
+    expect(result.action).toBe("Show");
+    expect(result.visuals).toEqual({});
   });
 
   it("ignora bloco e linha comentados", () => {

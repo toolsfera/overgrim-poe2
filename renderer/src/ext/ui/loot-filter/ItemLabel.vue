@@ -100,27 +100,46 @@ const PREVIEW_PX_PER_SIZE = 18 / 28;
 const PREVIEW_MAX_PX = 23;
 
 function previewFontPx(size: number | undefined): number {
-  if (!size) return 18;
+  if (!size) {
+    return 18;
+  }
+
   return Math.min(PREVIEW_MAX_PX, Math.round(size * PREVIEW_PX_PER_SIZE));
 }
 
 const boxStyle = computed(() => {
-  const v = props.visuals;
+  const visuals = props.visuals;
   const style: Record<string, string> = {
-    "--label-size": `${previewFontPx(v.fontSize)}px`,
+    "--label-size": `${previewFontPx(visuals.fontSize)}px`,
   };
-  const bg = rgbaCss(v.backgroundColor);
-  if (bg) style.background = bg;
-  const color = rgbaCss(v.textColor);
-  if (color) style.color = color;
-  const border = rgbaCss(v.borderColor);
-  if (border) style.border = `1px solid ${border}`;
+  const background = rgbaCss(visuals.backgroundColor);
+
+  if (background) {
+    style.background = background;
+  }
+
+  const color = rgbaCss(visuals.textColor);
+
+  if (color) {
+    style.color = color;
+  }
+
+  const border = rgbaCss(visuals.borderColor);
+
+  if (border) {
+    style.border = `1px solid ${border}`;
+  }
+
   return style;
 });
 
 const minimapTitle = computed(() => {
   const icon = props.visuals.minimapIcon;
-  if (!icon) return "";
+
+  if (!icon) {
+    return "";
+  }
+
   return t("loot_filter_tabs.label.minimap", {
     size: t(`loot_filter_tabs.sizes.s${icon.size}`),
     color: t(`loot_filter_tabs.colors.${icon.color}`),
@@ -129,7 +148,11 @@ const minimapTitle = computed(() => {
 });
 const beamTitle = computed(() => {
   const effect = props.visuals.effect;
-  if (!effect) return "";
+
+  if (!effect) {
+    return "";
+  }
+
   return t(
     effect.temp
       ? "loot_filter_tabs.label.beam_temp"

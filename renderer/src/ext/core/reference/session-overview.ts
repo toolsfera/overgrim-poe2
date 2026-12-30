@@ -41,11 +41,12 @@ export interface SessionOverview {
 export function sessionOverview(
   sessions: readonly MapSession[],
 ): SessionOverview {
-  const totals = sessions.map((s) => sessionTotals(s, 0));
-  const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
-  const duration = sum(totals.map((s) => s.duration));
-  const timeInMaps = sum(totals.map((s) => s.timeInMaps));
-  const visits = sessions.flatMap((s) => s.maps);
+  const totals = sessions.map((session) => sessionTotals(session, 0));
+  const sum = (values: number[]) =>
+    values.reduce((total, right) => total + right, 0);
+  const duration = sum(totals.map((total) => total.duration));
+  const timeInMaps = sum(totals.map((total) => total.timeInMaps));
+  const visits = sessions.flatMap((session) => session.maps);
 
   const byMap = new Map<string, { time: number; summary: MapSummary }>();
 
@@ -63,15 +64,16 @@ export function sessionOverview(
 
   const money = (["divine", "exalted"] as const).flatMap((currency) => {
     const counted = sessions.filter(
-      (s) => s.currency === currency && (s.loot > 0 || s.cost > 0),
+      (session) =>
+        session.currency === currency && (session.loot > 0 || session.cost > 0),
     );
 
     if (!counted.length) {
       return [];
     }
 
-    const net = sum(counted.map((s) => s.loot - s.cost));
-    const time = sum(counted.map((s) => s.duration));
+    const net = sum(counted.map((session) => session.loot - session.cost));
+    const time = sum(counted.map((session) => session.duration));
     return [{ currency, net, perHour: time > 0 ? (net * HOUR) / time : 0 }];
   });
 
@@ -79,14 +81,17 @@ export function sessionOverview(
     sessions: sessions.length,
     duration,
     maps: visits.length,
-    completed: sum(totals.map((s) => s.completed)),
-    deaths: sum(sessions.map((s) => s.deaths)),
+    completed: sum(totals.map((total) => total.completed)),
+    deaths: sum(sessions.map((session) => session.deaths)),
     averageMap: visits.length ? timeInMaps / visits.length : 0,
     mapsPerHour: duration > 0 ? (visits.length * HOUR) / duration : 0,
     inMaps: duration > 0 ? timeInMaps / duration : 0,
     money,
     byMap: [...byMap.values()]
       .map(({ summary }) => summary)
-      .sort((a, b) => b.visits - a.visits || b.average - a.average),
+      .sort(
+        (left, right) =>
+          right.visits - left.visits || right.average - left.average,
+      ),
   };
 }

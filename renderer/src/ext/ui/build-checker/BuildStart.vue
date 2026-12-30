@@ -166,9 +166,9 @@ const props = defineProps<{
   hasGuide: boolean;
 }>();
 const emit = defineEmits<{
-  (e: "update:modelValue", value: string): void;
-  (e: "choose", key: "pobFile" | "planFile", event: Event): void;
-  (e: "load"): void;
+  (event: "update:modelValue", value: string): void;
+  (eventName: "choose", key: "pobFile" | "planFile", event: Event): void;
+  (event: "load"): void;
 }>();
 const { t } = useExtI18n();
 

@@ -58,7 +58,9 @@ describe("perguntar qual janela usar", () => {
     ["qual essência usar", "ext-essences"],
     ["how do I change a hotkey", "settings"],
   ])("sem a IA, acha a janela de: %s", (question, id) => {
-    expect(matchWindows(question, entries).map((p) => p.id)).toContain(id);
+    expect(
+      matchWindows(question, entries).map((window) => window.id),
+    ).toContain(id);
   });
 
   it("pergunta vazia ou sem relação não sugere nada", () => {

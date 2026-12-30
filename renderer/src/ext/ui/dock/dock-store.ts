@@ -103,12 +103,14 @@ export function redockWidget(
 ): void {
   setFlag(wmId, UNDOCKED_FLAG, false);
   const settings = getAddonSettings(AppConfig());
+
   if (!settings.layout.dock) {
     setAddonSettings(AppConfig(), {
       ...settings,
       layout: { ...settings.layout, dock: true },
     });
   }
+
   activeDockId.value = wmId;
 }
 

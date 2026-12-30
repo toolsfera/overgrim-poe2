@@ -77,14 +77,14 @@ const { say, name } = useNames();
 const points = (total: number) =>
   total ? t("stash_guide.points", [total]) : t("stash_guide.zero");
 const layouts = computed(() =>
-  props.data.layouts.map((l) => ({
-    id: l.id,
-    name: say(l.name),
-    note: points(layoutCost(props.data.tabs, l, state.owned).total),
+  props.data.layouts.map((layout) => ({
+    id: layout.id,
+    name: say(layout.name),
+    note: points(layoutCost(props.data.tabs, layout, state.owned).total),
   })),
 );
 const layout = computed(() =>
-  props.data.layouts.find((l) => l.id === state.layout),
+  props.data.layouts.find((layout) => layout.id === state.layout),
 );
 const cost = computed(() =>
   layout.value
@@ -93,7 +93,11 @@ const cost = computed(() =>
 );
 const costText = computed(() => {
   const { total, missing } = cost.value;
-  if (!total) return t("stash_guide.free");
+
+  if (!total) {
+    return t("stash_guide.free");
+  }
+
   const rest =
     missing === 0
       ? t("stash_guide.have_all")
@@ -121,6 +125,7 @@ const rows = computed(() =>
 );
 
 const sheet = useTemplateRef("sheet");
+
 function pick(id: string) {
   state.layout = id;
   return sheet.value?.reveal();

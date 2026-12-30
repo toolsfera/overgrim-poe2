@@ -47,9 +47,19 @@ onMounted(() => refreshGameData());
 
 const result = computed(() => {
   const status = gameData.value;
-  if (!status || gameDataBusy.value || status.checkedAt === null) return "";
-  if (status.ready) return t("game_data.status.ready");
-  if (status.needsApp) return t("game_data.status.needs_app");
+
+  if (!status || gameDataBusy.value || status.checkedAt === null) {
+    return "";
+  }
+
+  if (status.ready) {
+    return t("game_data.status.ready");
+  }
+
+  if (status.needsApp) {
+    return t("game_data.status.needs_app");
+  }
+
   return t(`game_data.status.${status.error ? "failed" : "latest"}`);
 });
 </script>

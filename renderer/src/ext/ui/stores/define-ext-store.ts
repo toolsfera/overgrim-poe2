@@ -49,7 +49,10 @@ export function defineExtStore<S extends StoreState>(
     reset: () => {
       onReset?.();
       const initial = state();
-      for (const key of Object.keys(live)) restore(live[key], initial[key]);
+
+      for (const key of Object.keys(live)) {
+        restore(live[key], initial[key]);
+      }
     },
     snapshot: () =>
       Object.fromEntries(
@@ -66,7 +69,9 @@ export function defineExtStore<S extends StoreState>(
 /** Volta ao estado inicial sem trocar os objetos: quem já os usa continua ligado. */
 export function resetExtStores(scope: ExtStoreScope | "all"): void {
   for (const store of stores.values()) {
-    if (scope === "all" || store.scope === scope) store.reset();
+    if (scope === "all" || store.scope === scope) {
+      store.reset();
+    }
   }
 }
 
@@ -94,14 +99,19 @@ function restore(current: Ref | object, initial: Ref | object): void {
 
   if (current instanceof Map) {
     current.clear();
+
     for (const [key, value] of initial as Map<unknown, unknown>) {
       current.set(key, value);
     }
+
     return;
   }
 
   for (const key of Object.keys(current)) {
-    if (!(key in initial)) Reflect.deleteProperty(current, key);
+    if (!(key in initial)) {
+      Reflect.deleteProperty(current, key);
+    }
   }
+
   Object.assign(current, toRaw(initial));
 }

@@ -34,17 +34,17 @@ export function canShowModTiers(item: ParsedItem): boolean {
   return (
     (item.rarity === ItemRarity.Magic || item.rarity === ItemRarity.Rare) &&
     item.category !== ItemCategory.Map &&
-    item.newMods.some((m) => ROLLED.has(m.info.type))
+    item.newMods.some((mod) => ROLLED.has(mod.info.type))
   );
 }
 
 function tradeHashes(mod: ParsedModifier): number[][] {
-  return mod.stats.map((s) => {
-    const ids = s.stat.trade.ids;
+  return mod.stats.map((stat) => {
+    const ids = stat.stat.trade.ids;
     const list = ids.explicit ?? ids.fractured ?? [];
     return list
       .map((id) => Number(id.split(".stat_")[1]))
-      .filter((n) => Number.isFinite(n));
+      .filter((value) => Number.isFinite(value));
   });
 }
 
@@ -69,7 +69,7 @@ function combinations(options: number[][]): number[][] {
 
 function rolledOf(mod: ParsedModifier, hashes: number[]): RolledMod {
   const rolled: RolledMod = { gameTier: mod.info.tier };
-  const i = mod.stats.findIndex((s) => s.roll);
+  const i = mod.stats.findIndex((stat) => stat.roll);
   const roll = mod.stats[i]?.roll;
 
   if (roll) {
@@ -108,7 +108,7 @@ export function itemModTiers(
   const lines = itemLines(item);
 
   return item.newMods
-    .filter((m) => ROLLED.has(m.info.type))
+    .filter((mod) => ROLLED.has(mod.info.type))
     .map((mod) => {
       const gens: Array<"prefix" | "suffix"> =
         mod.info.generation === "prefix" || mod.info.generation === "suffix"
@@ -146,6 +146,6 @@ export function itemModTiers(
 /** Ids de trade de todos os mods rolados do item (para marcar no "Mods por base"). */
 export function itemModHashes(item: ParsedItem): number[] {
   return item.newMods
-    .filter((m) => ROLLED.has(m.info.type))
-    .flatMap((m) => tradeHashes(m).flat());
+    .filter((mod) => ROLLED.has(mod.info.type))
+    .flatMap((mod) => tradeHashes(mod).flat());
 }

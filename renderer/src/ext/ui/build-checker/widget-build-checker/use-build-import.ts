@@ -35,29 +35,41 @@ export function useBuildImport(
   function choose(key: "pobFile" | "planFile", event: Event) {
     const { value } = event.target as HTMLSelectElement;
     props.config[key] = value || null;
+
     if (key === "pobFile") {
       pastedXml.value = null;
       props.config.pobLink = null;
     } else {
       pastedPlan.value = null;
     }
+
     inBackground(analyze());
   }
 
   // Apagar pede confirmação na própria janela e manda para a lixeira (dá para restaurar).
   const trashAsk = ref<string | null>(null);
+
   async function trashPob() {
     const file = trashAsk.value;
     trashAsk.value = null;
-    if (!file) return;
+
+    if (!file) {
+      return;
+    }
+
     busy.value = true;
     const result = await trashBuildFile("pob", file);
     busy.value = false;
+
     if (result.isErr()) {
       errors.value = [fileError(result.error)];
       return;
     }
-    if (props.config.pobFile === file) props.config.pobFile = null;
+
+    if (props.config.pobFile === file) {
+      props.config.pobFile = null;
+    }
+
     await refreshLists();
   }
 
@@ -78,10 +90,12 @@ export function useBuildImport(
 
   async function usePobCode(text: string): Promise<boolean> {
     const decoded = await decodePobCode(text);
+
     if (decoded.isErr()) {
       errors.value = [t("build_checker.source.bad_code")];
       return false;
     }
+
     pastedXml.value = decoded.value;
     return true;
   }
@@ -90,6 +104,7 @@ export function useBuildImport(
     busy.value = true;
     const downloaded = await downloadBuildCode(url);
     busy.value = false;
+
     if (downloaded.isErr()) {
       errors.value = [
         /^HTTP 4(?:00|04|10)$/.test(downloaded.error)
@@ -100,6 +115,7 @@ export function useBuildImport(
       ];
       return false;
     }
+
     return await usePobCode(downloaded.value);
   }
 
@@ -120,6 +136,7 @@ export function useBuildImport(
     const source = detectBuildSource(code.value);
     errors.value = [];
     codeError.value = "";
+
     switch (source.kind) {
       case "guide-page":
         return;
@@ -138,6 +155,7 @@ export function useBuildImport(
           [codeError.value, errors.value] = [errors.value.join(" "), []];
           return;
         }
+
         props.config.pobLink = null;
         break;
       case "link":
@@ -145,22 +163,34 @@ export function useBuildImport(
           [codeError.value, errors.value] = [errors.value.join(" "), []];
           return;
         }
+
         props.config.pobLink = source.url;
         break;
     }
+
     saveConfig();
     code.value = "";
     await analyze();
   }
+
   /** O link colado volta sozinho ao abrir o app, já com a versão mais nova da build. */
   async function restoreLink() {
     const link = props.config.pobLink;
-    if (!link || pastedXml.value) return;
+
+    if (!link || pastedXml.value) {
+      return;
+    }
+
     const loaded = await loadLink(link);
     finishRestore();
-    if (loaded) await analyze();
-    else if (!busy.value) doneReading();
+
+    if (loaded) {
+      await analyze();
+    } else if (!busy.value) {
+      doneReading();
+    }
   }
+
   inBackground(restoreLink());
 
   return {

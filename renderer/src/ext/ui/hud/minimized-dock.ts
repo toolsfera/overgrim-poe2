@@ -32,7 +32,9 @@ export function computeMinimizedDock(
   entries: readonly MinimizedEntry[],
   screen: { width: number; height: number },
 ): MinimizedDockLayout | null {
-  if (!entries.length || screen.width <= 0 || screen.height <= 0) return null;
+  if (!entries.length || screen.width <= 0 || screen.height <= 0) {
+    return null;
+  }
 
   const innerW =
     entries.reduce((sum, entry) => sum + entry.width, 0) +
@@ -44,16 +46,17 @@ export function computeMinimizedDock(
   const trayTop = TRAY_TOP;
 
   const slots: Record<string, Rect> = {};
-  let x = trayLeft + TRAY_PAD_X;
-  const y = trayTop + TRAY_PAD_Y;
+  let posX = trayLeft + TRAY_PAD_X;
+  const posY = trayTop + TRAY_PAD_Y;
+
   for (const entry of entries) {
     slots[entry.id] = {
-      left: x,
-      top: y,
+      left: posX,
+      top: posY,
       width: entry.width,
       height: PILL_HEIGHT,
     };
-    x += entry.width + PILL_GAP;
+    posX += entry.width + PILL_GAP;
   }
 
   return {
@@ -75,9 +78,13 @@ export function setMinimizedWidget(
   width: number,
 ): void {
   const index = minimizedEntries.value.findIndex((entry) => entry.id === id);
+
   if (active) {
     if (index >= 0) {
-      if (minimizedEntries.value[index].width === width) return;
+      if (minimizedEntries.value[index].width === width) {
+        return;
+      }
+
       const next = [...minimizedEntries.value];
       next[index] = { id, width };
       minimizedEntries.value = next;

@@ -39,7 +39,11 @@ export function useCraftOptions(
   const { t } = useExtI18n();
   const options = computed(() => {
     const item = candidate().diagnosis;
-    if (!item) return [];
+
+    if (!item) {
+      return [];
+    }
+
     const planned = new Set(
       diagnosis().advice.flatMap((advice) => {
         const id = PLAN_OPTION[advice.kind];

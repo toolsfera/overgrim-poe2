@@ -62,8 +62,8 @@ export function campaignStatus(
     return undefined;
   }
 
-  const areaOf = new Map(data.areas.map((a) => [a.id, a]));
-  const order = new Map(data.areas.map((a, i) => [a.id, i]));
+  const areaOf = new Map(data.areas.map((area) => [area.id, area]));
+  const order = new Map(data.areas.map((left, i) => [left.id, i]));
   const inAct: PendingReward[] = [];
   let missedBefore = 0;
   let takenInAct = 0;
@@ -102,7 +102,8 @@ export function campaignStatus(
   }
 
   inAct.sort(
-    (a, b) => (order.get(a.area.id) ?? 0) - (order.get(b.area.id) ?? 0),
+    (left, right) =>
+      (order.get(left.area.id) ?? 0) - (order.get(right.area.id) ?? 0),
   );
   return {
     area,
@@ -145,13 +146,15 @@ export function matchReward(
   taken: ReadonlySet<string>,
 ): QuestReward | undefined {
   const lines = new Set(bonusLines(bonusText));
-  const candidates = data.rewards.filter((r) => {
-    if (taken.has(rewardKey(r))) {
+  const candidates = data.rewards.filter((reward) => {
+    if (taken.has(rewardKey(reward))) {
       return false;
     }
 
-    const rewardLines = [...r.stats, ...r.options.flat()].map(normalize);
-    return rewardLines.some((l) => lines.has(l));
+    const rewardLines = [...reward.stats, ...reward.options.flat()].map(
+      normalize,
+    );
+    return rewardLines.some((line) => lines.has(line));
   });
 
   if (candidates.length <= 1) {
@@ -164,14 +167,16 @@ export function matchReward(
     return undefined;
   }
 
-  const sameArea = candidates.find((r) => r.area === here.id);
+  const sameArea = candidates.find((candidate) => candidate.area === here.id);
 
   if (sameArea) {
     return sameArea;
   }
 
-  const areaOf = new Map(data.areas.map((a) => [a.id, a]));
-  return candidates.find((r) => areaOf.get(r.area)?.act === here.act);
+  const areaOf = new Map(data.areas.map((area) => [area.id, area]));
+  return candidates.find(
+    (candidate) => areaOf.get(candidate.area)?.act === here.act,
+  );
 }
 
 /** O texto de recompensa que um ganho de pontos de troca de arma corresponde. */

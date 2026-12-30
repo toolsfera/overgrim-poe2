@@ -12,19 +12,25 @@ function normalizeText(value: string | null | undefined): string {
 
 function isRedundant(anchor: Element, description: string): boolean {
   const text = normalizeText(anchor.textContent);
+
   if (
     !text ||
     text.toLowerCase() !== normalizeText(description).toLowerCase()
   ) {
     return false;
   }
+
   return anchor.scrollWidth <= anchor.clientWidth + 2;
 }
 
 const HEADING_MAX = 48;
+
 /** Com título à parte ou não: a primeira linha curta, seguida de outras, faz as vezes dele. */
 function splitHeading(text: string, title?: string): [string, string] {
-  if (title) return [title, text];
+  if (title) {
+    return [title, text];
+  }
+
   const [first, ...rest] = text.split("\n");
   const named = rest.length > 0 && first.length <= HEADING_MAX;
   return named && !/[.!?]$/.test(first)
@@ -35,20 +41,27 @@ function splitHeading(text: string, title?: string): [string, string] {
 function render(text: string, title?: string) {
   const content = document.createElement("div");
   const [name, description] = splitHeading(text, title);
+
   if (name) {
     const heading = document.createElement("div");
     heading.className = "ext-tooltip__heading";
     heading.textContent = name;
     content.append(heading);
   }
+
   const body = document.createElement("div");
   body.className = "ext-tooltip__description";
-  if (description.split("\n").length > LONG_LINES) body.dataset.long = "";
+
+  if (description.split("\n").length > LONG_LINES) {
+    body.dataset.long = "";
+  }
+
   for (const part of description.split(/\n\s*\n/)) {
     const paragraph = document.createElement("p");
     paragraph.textContent = part;
     body.append(paragraph);
   }
+
   content.append(body);
   return content;
 }
@@ -98,23 +111,26 @@ const LOOK: Partial<Props> = {
 export function createGameTooltip() {
   let popup: Instance | undefined;
   let timer = 0;
+
   function hide() {
     window.clearTimeout(timer);
     popup?.destroy();
     popup = undefined;
   }
-  function show(text: string, at: DOMRect, placement: Placement) {
+
+  function show(text: string, rect: DOMRect, placement: Placement) {
     hide();
     timer = window.setTimeout(() => {
       popup = tippy(document.createElement("span"), {
         ...LOOK,
         content: render(text),
         placement,
-        getReferenceClientRect: () => at,
+        getReferenceClientRect: () => rect,
       });
       popup.show();
     }, HOVER_DELAY_MS);
   }
+
   return { show, hide };
 }
 
@@ -131,6 +147,7 @@ export function installTooltips() {
       window.clearTimeout(hoverTimer);
       hoverTimer = undefined;
     }
+
     pendingAnchor = undefined;
   }
 
@@ -141,13 +158,21 @@ export function installTooltips() {
     );
 
   const observer = new MutationObserver(() => {
-    if (!active) return;
+    if (!active) {
+      return;
+    }
+
     const description = active.anchor.getAttribute("title");
-    if (description === "") return;
+
+    if (description === "") {
+      return;
+    }
+
     if (!description?.trim()) {
       close();
       return;
     }
+
     active.description = description;
     active.anchor.setAttribute("title", "");
     active.popup.setContent(contentOf(active.anchor, description.trim()));
@@ -155,11 +180,16 @@ export function installTooltips() {
 
   function close() {
     cancelPending();
-    if (!active) return;
+
+    if (!active) {
+      return;
+    }
+
     observer.disconnect();
     const { anchor, description, popup } = active;
     active = undefined;
     popup.destroy();
+
     if (anchor.getAttribute("title") === "") {
       anchor.setAttribute("title", description);
     }
@@ -167,8 +197,14 @@ export function installTooltips() {
 
   function showFor(anchor: Element) {
     const description = anchor.getAttribute("title");
-    if (!description?.trim()) return;
-    if (isRedundant(anchor, description)) return;
+
+    if (!description?.trim()) {
+      return;
+    }
+
+    if (isRedundant(anchor, description)) {
+      return;
+    }
 
     anchor.setAttribute("title", "");
     // Keep the positioning reference separate from any popover on the control.
@@ -190,23 +226,38 @@ export function installTooltips() {
 
   function pointTo(target: EventTarget | null, immediate = false) {
     const anchor = target instanceof Element ? target.closest("[title]") : null;
-    if (active?.anchor === anchor) return;
-    if (!immediate && pendingAnchor === anchor) return;
+
+    if (active?.anchor === anchor) {
+      return;
+    }
+
+    if (!immediate && pendingAnchor === anchor) {
+      return;
+    }
+
     close();
 
-    if (!anchor) return;
+    if (!anchor) {
+      return;
+    }
+
     const description = anchor.getAttribute("title");
-    if (!description?.trim() || isRedundant(anchor, description)) return;
+
+    if (!description?.trim() || isRedundant(anchor, description)) {
+      return;
+    }
 
     if (immediate) {
       showFor(anchor);
       return;
     }
+
     pendingAnchor = anchor;
     hoverTimer = window.setTimeout(() => {
       hoverTimer = undefined;
       const targetAnchor = pendingAnchor;
       pendingAnchor = undefined;
+
       if (targetAnchor && document.contains(targetAnchor)) {
         showFor(targetAnchor);
       }
@@ -217,14 +268,18 @@ export function installTooltips() {
   document.addEventListener(
     "pointerover",
     (event) => {
-      if (event.pointerType !== "touch") pointTo(event.target, false);
+      if (event.pointerType !== "touch") {
+        pointTo(event.target, false);
+      }
     },
     options,
   );
   document.addEventListener(
     "pointerout",
     (event) => {
-      if (event.pointerType !== "touch") pointTo(event.relatedTarget, false);
+      if (event.pointerType !== "touch") {
+        pointTo(event.relatedTarget, false);
+      }
     },
     options,
   );
@@ -238,7 +293,10 @@ export function installTooltips() {
     "keydown",
     (event) => {
       cancelPending();
-      if (event.key === "Escape") active?.popup.hide();
+
+      if (event.key === "Escape") {
+        active?.popup.hide();
+      }
     },
     options,
   );

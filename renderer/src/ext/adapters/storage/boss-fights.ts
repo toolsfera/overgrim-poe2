@@ -13,8 +13,8 @@ export type FightMarks = Record<string, Record<string, FightMark>>;
 
 const STORAGE_KEY = storageName("campaign-fights");
 
-const isRecord = (v: unknown): v is Record<string, unknown> =>
-  !!v && typeof v === "object" && !Array.isArray(v);
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  !!value && typeof value === "object" && !Array.isArray(value);
 
 export function loadFightMarks(
   storage: KeyStorage | undefined = profileStorage,

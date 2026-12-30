@@ -28,12 +28,12 @@
     </AppInsetGroup>
     <AppInsetGroup title="Marcar e ligar">
       <div class="gallery__row">
-        <AppSwitch v-model="on" label="Chave" />
+        <AppSwitch v-model="enabled" label="Chave" />
         <AppSwitch label="Desligada" />
-        <AppCheckbox v-model="on" label="Caixa" />
+        <AppCheckbox v-model="enabled" label="Caixa" />
         <AppCheckbox label="Vazia" />
-        <UiToggle v-model="on">Chave do EE2</UiToggle>
-        <UiCheckbox v-model="on">Caixa do EE2</UiCheckbox>
+        <UiToggle v-model="enabled">Chave do EE2</UiToggle>
+        <UiCheckbox v-model="enabled">Caixa do EE2</UiCheckbox>
         <UiRadio v-model="choice" value="a">Opção A</UiRadio>
         <UiRadio v-model="choice" value="b">Opção B</UiRadio>
       </div>
@@ -86,7 +86,7 @@ import { widgetImage } from "../../ui/dock/widget-icons";
 /** Cena "controls": galeria dos componentes, para conferir cada skin de uma vez. */
 const text = ref("");
 const num = ref(27);
-const on = ref(true);
+const enabled = ref(true);
 const choice = ref("a");
 const options = [
   { value: "a", label: "Primeira" },

@@ -41,7 +41,10 @@ const portrait = (name: string) =>
 /** Chefe novo no jogo, ainda sem retrato: fica o desenho do tipo. */
 export function useFallback(event: Event, src: string): void {
   const img = event.target as HTMLImageElement;
-  if (img.getAttribute("src") !== src) img.src = src;
+
+  if (img.getAttribute("src") !== src) {
+    img.src = src;
+  }
 }
 
 /** Um lugar da área pronto para a tela, com a dica completa. */

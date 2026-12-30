@@ -133,12 +133,17 @@ const guideUrl = computed(() => buildLinkUrl(stepGuideLink.value ?? ""));
 const respecLevel = computed(() => currentRespec.value?.atLevel ?? 0);
 const respecSource = computed(() => {
   const character = selectedBuild.value?.character;
-  if (!character?.passives?.length) return "no_build";
+
+  if (!character?.passives?.length) {
+    return "no_build";
+  }
+
   return character.level < respecLevel.value ? "stale" : "build";
 });
 
 const openingPob = ref(false);
 const pobFailed = ref(false);
+
 async function openPob() {
   openingPob.value = true;
   const result = await pobApp("open");

@@ -279,15 +279,16 @@ const nameOk = computed(() => isValidFilterName(filterName.value.trim()));
 const name = computed(() => filterName.value.trim());
 const orphans = computed(() => generated.value?.orphans ?? []);
 
-function styleLabel(s: FilterStyleId) {
-  return s === "default"
+function styleLabel(text: FilterStyleId) {
+  return text === "default"
     ? t("loot_filter.style_default")
-    : s.charAt(0).toUpperCase() + s.slice(1);
+    : text.charAt(0).toUpperCase() + text.slice(1);
 }
 
 const styleTabs = computed(() =>
   FILTER_STYLES.map((value) => ({ value, label: styleLabel(value) })),
 );
+
 function onStyle(value: string) {
   setStyle(value as FilterStyleId).catch(() => {});
 }
@@ -312,8 +313,10 @@ const copyMsg = ref("");
 async function openFolder() {
   folderError.value = "";
   const result = await openFilterFolder();
-  if (result.isErr())
+
+  if (result.isErr()) {
     folderError.value = t("loot_filter.open_folder_error", [result.error.code]);
+  }
 }
 
 async function copy() {
@@ -335,6 +338,7 @@ function reset() {
     timer = setTimeout(() => (confirming.value = false), 4000);
     return;
   }
+
   clearTimeout(timer);
   confirming.value = false;
   resetAll();

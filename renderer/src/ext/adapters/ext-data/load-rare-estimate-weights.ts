@@ -25,8 +25,8 @@ export function loadRareEstimateWeights(): Promise<
       return parsed.isErr()
         ? err(describe("rare-estimate.json", parsed.error))
         : ok(parsed.value);
-    } catch (e) {
-      return err(`rare-estimate.json: ${(e as Error).message}`);
+    } catch (error) {
+      return err(`rare-estimate.json: ${(error as Error).message}`);
     }
   })();
   return cached;

@@ -141,12 +141,18 @@ const localUnique = uniqueCatalog().localName;
 function setMin(event: Event) {
   const input = event.target as HTMLInputElement;
   const min = Number(input.value);
-  if (min > 0) marketMinDivine.value = min;
-  else input.value = String(marketMinDivine.value);
+
+  if (min > 0) {
+    marketMinDivine.value = min;
+  } else {
+    input.value = String(marketMinDivine.value);
+  }
 }
 
 const pricey = computed(() =>
-  (prices.value?.items ?? []).filter((x) => x.divine >= marketMinDivine.value),
+  (prices.value?.items ?? []).filter(
+    (item) => item.divine >= marketMinDivine.value,
+  ),
 );
 /** O que o filtro esconderia no rigor atual, sem a proteção. */
 const hidden = computed(() =>
@@ -174,15 +180,18 @@ const groups = computed(() => {
 });
 
 const effect = computed(() => {
-  const n = groups.value
+  const length = groups.value
     .flatMap((group) => group.rows)
     .filter((row) => row.hidden).length;
   return (
-    n &&
+    length &&
     t(
       `loot_filter.market.effect_${marketAlways.value ? "on" : "off"}`,
-      { level: t(`loot_filter.level_${overrides.value.strictness}`), n },
-      n,
+      {
+        level: t(`loot_filter.level_${overrides.value.strictness}`),
+        n: length,
+      },
+      length,
     )
   );
 });

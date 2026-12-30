@@ -56,8 +56,11 @@ export function useAddonFlag(
   return {
     value: computed({
       get: () => getAddonSettings(config)[key],
-      set: (on: boolean) =>
-        setAddonSettings(config, { ...getAddonSettings(config), [key]: on }),
+      set: (enabled: boolean) =>
+        setAddonSettings(config, {
+          ...getAddonSettings(config),
+          [key]: enabled,
+        }),
     }),
     changed: computed(() => {
       const before = beforeOf(config);

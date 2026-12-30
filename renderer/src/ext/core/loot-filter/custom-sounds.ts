@@ -73,9 +73,11 @@ export const CUSTOM_SOUND_FILES: string[] = [
   ...Array.from({ length: 16 }, (_, i) => i + 1)
     .filter((id) => id !== TOP_SOUND_ID)
     .map((id) => customSoundFile(id)),
-  ...(["currency", "unique", "gem", "key"] as const).map((k) => `top-${k}.mp3`),
+  ...(["currency", "unique", "gem", "key"] as const).map(
+    (key) => `top-${key}.mp3`,
+  ),
   ...(["gear", "unique", "exotic", "gem", "relic"] as const).map(
-    (k) => `cat-${k}.mp3`,
+    (key) => `cat-${key}.mp3`,
   ),
 ];
 
@@ -84,15 +86,15 @@ const SOUND_LINE = /^PlayAlertSound(?:Positional)?\s+(\d+)(?:\s+(\d+))?\s*$/;
 function convertBlock(block: FilterBlock): FilterBlock {
   let changed = false;
   const lines = block.lines.map((line) => {
-    const m = SOUND_LINE.exec(line.text.trim());
+    const match = SOUND_LINE.exec(line.text.trim());
 
-    if (!m) {
+    if (!match) {
       return line;
     }
 
     changed = true;
-    const file = `${SOUND_FOLDER}/${customSoundFile(Number(m[1]), block.type)}`;
-    const volume = m[2] ?? "100";
+    const file = `${SOUND_FOLDER}/${customSoundFile(Number(match[1]), block.type)}`;
+    const volume = match[2] ?? "100";
     return {
       ...line,
       keyword: "CustomAlertSound",

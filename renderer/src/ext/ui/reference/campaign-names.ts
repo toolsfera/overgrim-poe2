@@ -20,7 +20,7 @@ export function useCampaignNames() {
   const questText = (area: Pick<CampaignArea, "id">, reward: QuestReward) => {
     const sight = areaSights.value
       .get(area.id)
-      ?.sights.find((s) => s.reward === rewardKey(reward));
+      ?.sights.find((sight) => sight.reward === rewardKey(reward));
     return sight ? gameName(sight.name) : reward.quest;
   };
   const bonusText = (reward: QuestReward) =>

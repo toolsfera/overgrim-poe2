@@ -42,12 +42,15 @@ const { modText } = useWorkshopSteps();
 const lines = computed(() => props.potential.added.map(modText));
 const summary = computed(() => {
   const { beats } = props.potential;
-  if (beats === undefined)
+
+  if (beats === undefined) {
     return t(
       props.potential.level === "low"
         ? "quality.potential.few"
         : "quality.potential.enough",
     );
+  }
+
   const name = props.equipped || t("quality.potential.current");
   return t(beats ? "quality.potential.beats" : "quality.potential.short", {
     name,

@@ -50,8 +50,8 @@ async function fetchWaystoneData(): Promise<Result<WaystoneData, string>> {
     }
 
     return ok({ presets, weights: weights.value });
-  } catch (e) {
-    return err(`ext-data/waystone: ${(e as Error).message}`);
+  } catch (error) {
+    return err(`ext-data/waystone: ${(error as Error).message}`);
   }
 }
 

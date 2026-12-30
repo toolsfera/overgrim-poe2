@@ -53,7 +53,7 @@ export function itemAiContext(item: ParsedItem, build: BuildAnalysis | null) {
     guide: build?.planName,
     /** "Stat Priority" do guia para este lugar (1 = mais importante). */
     guidePriorities: guidePrioritiesFor(item.category, build?.slots).map(
-      (p) => `${p.rank}. ${p.text}`,
+      (priority) => `${priority.rank}. ${priority.text}`,
     ),
     guideBase: guideBaseFor(item.category, build?.slots),
     findings: build?.findings ?? [],

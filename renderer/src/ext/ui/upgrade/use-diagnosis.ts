@@ -26,7 +26,7 @@ export function useDiagnosis() {
   if (!started) {
     started = true;
     loadGems()
-      .then((r) => r.map((list) => (gems.value = list)))
+      .then((result) => result.map((list) => (gems.value = list)))
       .catch(() => undefined);
     Promise.all([loadEssences(), loadOmens(), loadModTiers()])
       .then(([essences, omens, tiers]) => {
@@ -38,8 +38,12 @@ export function useDiagnosis() {
       })
       .catch(() => undefined);
   }
+
   return (candidate?: UpgradeCandidate): Diagnosis | undefined => {
-    if (!candidate?.diagnosis) return undefined;
+    if (!candidate?.diagnosis) {
+      return undefined;
+    }
+
     const build = selectedBuild.value;
     return diagnoseItem(
       candidate.diagnosis,

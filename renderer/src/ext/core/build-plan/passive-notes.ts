@@ -24,14 +24,14 @@ export function parsePassiveNotes(
     (raw) =>
       new Map(
         Object.entries(asObject(raw, "$")).map(([id, value]) => {
-          const at = `$.${id}`;
-          const o = asObject(value, at);
+          const path = `$.${id}`;
+          const object = asObject(value, path);
           return [
             id,
             {
-              icon: requiredString(o, "icon", at),
-              en: strings(o, "en", at),
-              pt: strings(o, "pt", at),
+              icon: requiredString(object, "icon", path),
+              en: strings(object, "en", path),
+              pt: strings(object, "pt", path),
             },
           ];
         }),

@@ -22,7 +22,7 @@ export async function decodePobCode(
 
   try {
     const binary = atob(clean.padEnd(Math.ceil(clean.length / 4) * 4, "="));
-    bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+    bytes = Uint8Array.from(binary, (text) => text.charCodeAt(0));
   } catch {
     return err("not a build code");
   }

@@ -168,7 +168,7 @@ const props = defineProps<{
   canListMods: boolean;
 }>();
 const emit = defineEmits<{
-  (e: "openBases" | "openWorkshop" | "openMods"): void;
+  (event: "openBases" | "openWorkshop" | "openMods"): void;
 }>();
 const { t } = useExtI18n();
 const { skillLevels } = useGearBaseText();

@@ -7,13 +7,15 @@ import type {
 } from "./types";
 
 function readColor(args: string[]): Rgba | undefined {
-  const [r, g, b, a] = args.map(Number);
+  const [red, green, blue, alpha] = args.map(Number);
 
-  if ([r, g, b].some((n) => !Number.isFinite(n))) {
+  if ([red, green, blue].some((channel) => !Number.isFinite(channel))) {
     return undefined;
   }
 
-  return Number.isFinite(a) ? { r, g, b, a } : { r, g, b };
+  return Number.isFinite(alpha)
+    ? { r: red, g: green, b: blue, a: alpha }
+    : { r: red, g: green, b: blue };
 }
 
 /** Lê o visual de linhas de bloco (as comentadas são ignoradas). */
@@ -25,9 +27,9 @@ export function readVisuals(lines: BodyLine[]): FilterVisuals {
       continue;
     }
 
-    const [kw, ...args] = line.text.trim().split(/\s+/);
+    const [text, ...args] = line.text.trim().split(/\s+/);
 
-    switch (kw) {
+    switch (text) {
       case "SetFontSize":
         out.fontSize = Number(args[0]);
         break;
@@ -67,44 +69,51 @@ export function blockVisuals(block: FilterBlock): FilterVisuals {
   return readVisuals(block.lines);
 }
 
-function colorText(c: Rgba): string {
-  return [c.r, c.g, c.b, ...(c.a === undefined ? [] : [c.a])].join(" ");
+function colorText(rgba: Rgba): string {
+  return [
+    rgba.r,
+    rgba.g,
+    rgba.b,
+    ...(rgba.a === undefined ? [] : [rgba.a]),
+  ].join(" ");
 }
 
 /** Escreve o texto (sem tab) de cada linha visual, na ordem do NeverSink. */
-export function visualLineTexts(v: FilterVisuals): string[] {
+export function visualLineTexts(visuals: FilterVisuals): string[] {
   const out: string[] = [];
 
-  if (v.fontSize !== undefined) {
-    out.push(`SetFontSize ${v.fontSize}`);
+  if (visuals.fontSize !== undefined) {
+    out.push(`SetFontSize ${visuals.fontSize}`);
   }
 
-  if (v.textColor) {
-    out.push(`SetTextColor ${colorText(v.textColor)}`);
+  if (visuals.textColor) {
+    out.push(`SetTextColor ${colorText(visuals.textColor)}`);
   }
 
-  if (v.borderColor) {
-    out.push(`SetBorderColor ${colorText(v.borderColor)}`);
+  if (visuals.borderColor) {
+    out.push(`SetBorderColor ${colorText(visuals.borderColor)}`);
   }
 
-  if (v.backgroundColor) {
-    out.push(`SetBackgroundColor ${colorText(v.backgroundColor)}`);
+  if (visuals.backgroundColor) {
+    out.push(`SetBackgroundColor ${colorText(visuals.backgroundColor)}`);
   }
 
-  if (v.sound) {
-    out.push(`PlayAlertSound ${v.sound.id} ${v.sound.volume}`);
+  if (visuals.sound) {
+    out.push(`PlayAlertSound ${visuals.sound.id} ${visuals.sound.volume}`);
   }
 
-  if (v.disableDropSound) {
+  if (visuals.disableDropSound) {
     out.push("DisableDropSound");
   }
 
-  if (v.effect) {
-    out.push(`PlayEffect ${v.effect.color}${v.effect.temp ? " Temp" : ""}`);
+  if (visuals.effect) {
+    out.push(
+      `PlayEffect ${visuals.effect.color}${visuals.effect.temp ? " Temp" : ""}`,
+    );
   }
 
-  if (v.minimapIcon) {
-    const i = v.minimapIcon;
+  if (visuals.minimapIcon) {
+    const i = visuals.minimapIcon;
     out.push(`MinimapIcon ${i.size} ${i.color} ${i.shape}`);
   }
 
@@ -113,5 +122,5 @@ export function visualLineTexts(v: FilterVisuals): string[] {
 
 /** Valores entre aspas de uma linha de condição (`BaseType == "A" "B"`). */
 export function quotedValues(text: string): string[] {
-  return [...text.matchAll(/"([^"]*)"/g)].map((m) => m[1]);
+  return [...text.matchAll(/"([^"]*)"/g)].map((match) => match[1]);
 }

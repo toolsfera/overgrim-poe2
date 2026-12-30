@@ -34,25 +34,28 @@ export interface AtlasTree {
   links: ReadonlyMap<number, ReadonlySet<number>>;
 }
 
-function lines(raw: unknown, at: string): string[] {
-  if (Array.isArray(raw) && raw.every((x) => typeof x === "string")) {
+function lines(raw: unknown, path: string): string[] {
+  if (Array.isArray(raw) && raw.every((line) => typeof line === "string")) {
     return raw;
   }
 
-  throw new FieldError(at, "string[]");
+  throw new FieldError(path, "string[]");
 }
 
-function readOption(o: Record<string, unknown>, at: string): AtlasOption {
-  const name = asObject(o.name, `${at}.name`);
-  const text = asObject(o.text, `${at}.text`);
+function readOption(
+  record: Record<string, unknown>,
+  path: string,
+): AtlasOption {
+  const name = asObject(record.name, `${path}.name`);
+  const text = asObject(record.text, `${path}.text`);
   // O nó de partida não tem nome.
   const word = (lang: string) =>
     typeof name[lang] === "string" ? name[lang] : "";
   return {
     name: { en: word("en"), pt: word("pt") },
     text: {
-      en: lines(text.en, `${at}.text.en`),
-      pt: lines(text.pt, `${at}.text.pt`),
+      en: lines(text.en, `${path}.text.en`),
+      pt: lines(text.pt, `${path}.text.pt`),
     },
   };
 }
@@ -64,21 +67,23 @@ export function parseAtlasTree(json: string): Result<AtlasTree, JsonReadError> {
     const links = new Map<number, Set<number>>();
     const link = (from: number, to: number) =>
       links.set(from, (links.get(from) ?? new Set()).add(to));
-    const nodes = list(root, "nodes", "$", (o, at): AtlasNode => {
-      const id = requiredNumber(o, "id", at);
+    const nodes = list(root, "nodes", "$", (object, path): AtlasNode => {
+      const id = requiredNumber(object, "id", path);
 
-      for (const other of o.links as number[]) {
+      for (const other of object.links as number[]) {
         link(id, other);
         link(other, id);
       }
 
       return {
         id,
-        ...readOption(o, at),
-        icon: requiredString(o, "icon", at),
-        x: requiredNumber(o, "x", at),
-        y: requiredNumber(o, "y", at),
-        options: o.options ? list(o, "options", at, readOption) : [],
+        ...readOption(object, path),
+        icon: requiredString(object, "icon", path),
+        x: requiredNumber(object, "x", path),
+        y: requiredNumber(object, "y", path),
+        options: object.options
+          ? list(object, "options", path, readOption)
+          : [],
       };
     });
     return {

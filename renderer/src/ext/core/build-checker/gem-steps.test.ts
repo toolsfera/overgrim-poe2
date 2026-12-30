@@ -44,8 +44,8 @@ describe("passos dos reforços", () => {
 
   it("com os encaixes de nascença ocupados, diz qual encaixe falta abrir", () => {
     const steps = plan(["Rage III", "Loyalty"], [], [], 3);
-    expect(steps.map((s) => s.socket)).toEqual([4, 5]);
-    expect(steps.map((s) => socketOrb(s.socket!))).toEqual([
+    expect(steps.map((step) => step.socket)).toEqual([4, 5]);
+    expect(steps.map((step) => socketOrb(step.socket!))).toEqual([
       "Greater Jeweller's Orb",
       "Perfect Jeweller's Orb",
     ]);
@@ -54,7 +54,7 @@ describe("passos dos reforços", () => {
 
   it("abrir encaixe vem depois da troca", () => {
     const steps = plan(["Rage III", "Loyalty"], [], ["Efficiency I"], 3);
-    expect(steps.map((s) => s.kind)).toEqual(["swap", "add"]);
+    expect(steps.map((step) => step.kind)).toEqual(["swap", "add"]);
   });
 
   it("põe o que muda mais primeiro", () => {
@@ -64,7 +64,7 @@ describe("passos dos reforços", () => {
       ["Feeding Frenzy I", "Efficiency I"],
       0,
     );
-    expect(steps.map((s) => s.kind)).toEqual(["add", "swap", "upgrade"]);
+    expect(steps.map((step) => step.kind)).toEqual(["add", "swap", "upgrade"]);
     expect(stepsWeight(steps)).toBe(6);
   });
 });

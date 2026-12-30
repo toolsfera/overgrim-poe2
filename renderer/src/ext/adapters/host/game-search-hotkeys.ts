@@ -13,9 +13,14 @@ export function gameSearchShortcuts(config: Config): ShortcutAction[] {
     return [];
   }
 
-  return gameSearch.saved.flatMap((s) =>
-    s.hotkey
-      ? [{ shortcut: s.hotkey, action: { type: "stash-search", text: s.text } }]
+  return gameSearch.saved.flatMap((search) =>
+    search.hotkey
+      ? [
+          {
+            shortcut: search.hotkey,
+            action: { type: "stash-search", text: search.text },
+          },
+        ]
       : [],
   );
 }

@@ -26,8 +26,8 @@ export function loadUniqueMarket(): Promise<Result<MarketSnapshot, string>> {
       return parsed.isErr()
         ? err(describe("market-snapshot.json", parsed.error))
         : ok(parsed.value);
-    } catch (e) {
-      return err(`market-snapshot.json: ${(e as Error).message}`);
+    } catch (error) {
+      return err(`market-snapshot.json: ${(error as Error).message}`);
     }
   })();
   return cached;

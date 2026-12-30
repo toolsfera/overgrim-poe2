@@ -147,7 +147,7 @@ export function subjectMarks(doc: FilterDocument): Map<MapSubject, string> {
   return new Map(
     [...count].map(([subject, colors]) => [
       subject,
-      [...colors].sort((a, b) => b[1] - a[1])[0][0],
+      [...colors].sort((left, right) => right[1] - left[1])[0][0],
     ]),
   );
 }

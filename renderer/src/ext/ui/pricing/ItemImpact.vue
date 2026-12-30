@@ -51,7 +51,11 @@ const { active, worn, replacedSlot, equippedText } = useItemComparison(
 
 const query = computed(() => {
   const character = selectedBuild.value?.character;
-  if (!character || !active.value || !replacedSlot.value) return null;
+
+  if (!character || !active.value || !replacedSlot.value) {
+    return null;
+  }
+
   const piece = wornPiece(props.item, character);
   const text = piece && pobItemText(piece.item);
   return text
@@ -72,14 +76,18 @@ watch(
   () => [selectedBuildForEngine.value, JSON.stringify(query.value)] as const,
   ([build]) => {
     const id = ++last;
+
     if (!build || !query.value) {
       gain.value = false;
       return;
     }
+
     gain.value = null;
     askPobEngine(build, query.value)
       .then((answer) => {
-        if (id === last) gain.value = answer.unwrapOr(false);
+        if (id === last) {
+          gain.value = answer.unwrapOr(false);
+        }
       })
       // `askPobEngine` já devolve a falha como valor.
       .catch(() => undefined);
@@ -100,7 +108,11 @@ const rows = computed(() => {
 });
 const hint = computed(() => {
   const now = gain.value;
-  if (!now) return t("item_impact.measuring");
+
+  if (!now) {
+    return t("item_impact.measuring");
+  }
+
   return [
     t("item_impact.source"),
     now.skill &&

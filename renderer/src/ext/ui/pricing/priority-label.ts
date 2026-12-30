@@ -8,7 +8,11 @@ export function usePriorityLabel() {
   const { t } = useExtI18n();
   return (priority: StatPriority): string => {
     const pseudo = pseudoKind(priority);
-    if (pseudo) return t(`quality.pseudo.${pseudo}`);
+
+    if (pseudo) {
+      return t(`quality.pseudo.${pseudo}`);
+    }
+
     // Traduz com um número marcador e devolve o "#" no lugar dele.
     const local = translateStatLine(
       priority.text
@@ -27,14 +31,18 @@ const FLAT_DAMAGE_EN = /^Adds\s+#\s+to\s+#\s+(.+)$/i;
 export function plainPriority(label: string): string {
   const trimmed = label.trim();
   const flatPt = FLAT_DAMAGE_PT.exec(trimmed);
+
   if (flatPt) {
     const rest = flatPt[1].trim();
     return `${rest.charAt(0).toUpperCase()}${rest.slice(1)} (fixo)`;
   }
+
   const flatEn = FLAT_DAMAGE_EN.exec(trimmed);
+
   if (flatEn) {
     return `Flat ${flatEn[1].trim()}`;
   }
+
   const text = trimmed
     .replace(/\s+(?:de\s+)?#\s+(?:a|to)\s+#(?:\s+(?:de|to))?\s+/gi, " ")
     .replace(
@@ -47,7 +55,11 @@ export function plainPriority(label: string): string {
     .replace(/\s*#\s*/g, " ")
     .replace(/\s{2,}/g, " ")
     .trim();
-  if (!text) return "";
+
+  if (!text) {
+    return "";
+  }
+
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
@@ -57,10 +69,23 @@ export function priorityUnit(priority: StatPriority): CompareUnit {
   const tpl = priority.template;
   const pct = /#%/.test(tpl);
   const perSec = /per second/i.test(tpl);
-  if (pct && perSec) return "%/s";
-  if (pct) return "%";
-  if (perSec) return "/s";
-  if (/\blevel of\b/i.test(tpl)) return "level";
+
+  if (pct && perSec) {
+    return "%/s";
+  }
+
+  if (pct) {
+    return "%";
+  }
+
+  if (perSec) {
+    return "/s";
+  }
+
+  if (/\blevel of\b/i.test(tpl)) {
+    return "level";
+  }
+
   return "";
 }
 
@@ -68,21 +93,34 @@ export function formatCompareValue(
   value: number,
   hasStat: boolean,
   unit: CompareUnit,
-  num: (n: number) => string,
+  num: (value: number) => string,
   presentLabel: string,
 ): string {
-  if (!value) return hasStat ? presentLabel : "—";
-  if (unit === "level") return value > 0 ? `+${num(value)}` : num(value);
+  if (!value) {
+    return hasStat ? presentLabel : "—";
+  }
+
+  if (unit === "level") {
+    return value > 0 ? `+${num(value)}` : num(value);
+  }
+
   return `${num(value)}${unit}`;
 }
 
 export function formatCompareDelta(
   diff: number,
   unit: CompareUnit,
-  num: (n: number) => string,
+  num: (value: number) => string,
 ): string {
-  if (!diff) return "";
+  if (!diff) {
+    return "";
+  }
+
   const sign = diff > 0 ? "+" : "";
-  if (unit === "level") return `${sign}${num(diff)}`;
+
+  if (unit === "level") {
+    return `${sign}${num(diff)}`;
+  }
+
   return `${sign}${num(diff)}${unit}`;
 }

@@ -42,8 +42,12 @@ const { createApp } = createRenderer<Node, Node>({
     return siblings[siblings.indexOf(target) + 1] ?? null;
   },
   insert(child, parent, anchor) {
-    const at = anchor ? parent.children.indexOf(anchor) : -1;
-    parent.children.splice(at < 0 ? parent.children.length : at, 0, child);
+    const index = anchor ? parent.children.indexOf(anchor) : -1;
+    parent.children.splice(
+      index < 0 ? parent.children.length : index,
+      0,
+      child,
+    );
     child.parent = parent;
   },
   remove(child) {
@@ -55,19 +59,30 @@ const textOf = (target: Node): string =>
   target.tag === "#text"
     ? target.text
     : target.children.map((child) => textOf(child)).join("");
+
 function find(target: Node, tag: string): Node | undefined {
-  if (target.tag === tag) return target;
+  if (target.tag === tag) {
+    return target;
+  }
+
   for (const child of target.children) {
     const found = find(child, tag);
-    if (found) return found;
+
+    if (found) {
+      return found;
+    }
   }
+
   return undefined;
 }
 
 const broken = ref(false);
 const Panel = defineComponent({
   setup: () => () => {
-    if (broken.value) throw new Error("quebrou");
+    if (broken.value) {
+      throw new Error("quebrou");
+    }
+
     return h(
       "panel",
       {

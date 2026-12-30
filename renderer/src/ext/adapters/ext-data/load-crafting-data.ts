@@ -43,8 +43,8 @@ function loader<T>(
         return parsed.isErr()
           ? err(describe(file, parsed.error))
           : ok(parsed.value);
-      } catch (e) {
-        return err(`${file}: ${(e as Error).message}`);
+      } catch (error) {
+        return err(`${file}: ${(error as Error).message}`);
       }
     })();
     return cached;

@@ -19,9 +19,9 @@ export const ALL_PROGRESS: LoreProgress = {
 function indexOf(areas: CampaignArea[], id: string): number {
   const lower = id.toLowerCase();
   return areas.findIndex(
-    (a) =>
-      a.id.toLowerCase() === lower ||
-      a.alias.some((x) => x.toLowerCase() === lower),
+    (area) =>
+      area.id.toLowerCase() === lower ||
+      area.alias.some((alia) => alia.toLowerCase() === lower),
   );
 }
 
@@ -44,8 +44,8 @@ export function progressThroughAct(
   act: number,
 ): LoreProgress {
   let index = -1;
-  areas.forEach((a, i) => {
-    if (a.act <= act) {
+  areas.forEach((left, i) => {
+    if (left.act <= act) {
       index = i;
     }
   });
@@ -66,8 +66,8 @@ export function furtherArea(
 }
 
 /** Dos dois progressos, o mais adiantado. */
-export function furtherProgress(a: LoreProgress, b: LoreProgress) {
-  return b.index > a.index ? b : a;
+export function furtherProgress(left: LoreProgress, right: LoreProgress) {
+  return right.index > left.index ? right : left;
 }
 
 /** Progresso aproximado pelo nível do personagem quando o log ainda não leu nenhuma área. */
@@ -122,6 +122,7 @@ export function charactersAt(
   }
 
   return characters.filter(
-    (c) => c.area !== undefined && indexOf(areas, c.area) === index,
+    (character) =>
+      character.area !== undefined && indexOf(areas, character.area) === index,
   );
 }

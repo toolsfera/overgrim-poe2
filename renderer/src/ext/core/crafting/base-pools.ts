@@ -31,12 +31,14 @@ export function basePools(data: ModTierData, itemClass: string): BasePool[] {
   const out = [...pools.values()];
 
   for (const pool of out) {
-    pool.bases.sort((a, b) => a.localeCompare(b));
+    pool.bases.sort((left, right) => left.localeCompare(right));
   }
 
   // O tipo com mais bases primeiro; os especiais ficam no fim.
   return out.sort(
-    (a, b) => b.bases.length - a.bases.length || a.key.localeCompare(b.key),
+    (left, right) =>
+      right.bases.length - left.bases.length ||
+      left.key.localeCompare(right.key),
   );
 }
 
@@ -68,11 +70,11 @@ export type SpellElement = (typeof SPELL_ELEMENTS)[number];
 
 /** Varinhas e cajados de um elemento só não aceitam magia dos outros quatro. */
 export function poolElement(pool: BasePool): SpellElement | undefined {
-  const blocked = SPELL_ELEMENTS.filter((e) =>
-    pool.tags.includes(`no_${e}_spell_mods`),
+  const blocked = SPELL_ELEMENTS.filter((entry) =>
+    pool.tags.includes(`no_${entry}_spell_mods`),
   );
   return blocked.length === SPELL_ELEMENTS.length - 1
-    ? SPELL_ELEMENTS.find((e) => !blocked.includes(e))
+    ? SPELL_ELEMENTS.find((entry) => !blocked.includes(entry))
     : undefined;
 }
 

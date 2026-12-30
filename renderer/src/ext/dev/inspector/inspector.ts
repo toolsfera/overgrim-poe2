@@ -64,11 +64,16 @@ const nameOf = (el: Element) =>
     .filter(Boolean)
     .join("");
 const selectorOf = (el: Element) => nameOf(el).replace(/^<([\w-]+)>/, "$1");
+
 function fileOf(el: Element): string {
   for (let node: Element | null = el; node; node = node.parentElement) {
     const file = (node as VueElement).__vueParentComponent?.type.__file;
-    if (file) return file.replace(/\\/g, "/").replace(/^.*\/src\//, "src/");
+
+    if (file) {
+      return file.replace(/\\/g, "/").replace(/^.*\/src\//, "src/");
+    }
   }
+
   return "";
 }
 
@@ -80,15 +85,19 @@ function savedChanges(): Map<string, StyleChange> {
     return new Map();
   }
 }
+
 /** Os pais mais próximos, de fora para dentro. */
 function parentsOf(el: Element): Element[] {
   const path: Element[] = [];
+
   for (
     let node = el.parentElement;
     node && node !== document.body && path.length < PATH_LEVELS;
     node = node.parentElement
-  )
+  ) {
     path.unshift(node);
+  }
+
   return path;
 }
 
@@ -117,7 +126,7 @@ export function installInspector(): void {
   const sheet = make("style");
   document.head.append(sheet);
 
-  let on = false;
+  let enabled = false;
   let picked: Element | null = null;
   let everyone = "";
   const changes = savedChanges();
@@ -129,7 +138,11 @@ export function installInspector(): void {
 
   function outline(el: Element | null) {
     margin.hidden = padding.hidden = !el;
-    if (!el) return;
+
+    if (!el) {
+      return;
+    }
+
     const box = el.getBoundingClientRect();
     const style = getComputedStyle(el);
     const sides = ["Top", "Right", "Bottom", "Left"] as const;
@@ -137,24 +150,29 @@ export function installInspector(): void {
       sides.map((side) =>
         Math.max(0, parseFloat(style[`${kind}${side}`]) || 0),
       );
-    const [mt, mr, mb, ml] = px("margin");
+    const [marginTop, marginRight, marginBottom, marginLeft] = px("margin");
     const place = (
       node: HTMLElement,
-      [x, y, w, h]: number[],
+      [posX, posY, width, height]: number[],
       widths: number[],
     ) =>
       Object.assign(node.style, {
-        left: `${x}px`,
-        top: `${y}px`,
-        width: `${w}px`,
-        height: `${h}px`,
-        borderWidth: widths.map((n) => `${n}px`).join(" "),
+        left: `${posX}px`,
+        top: `${posY}px`,
+        width: `${width}px`,
+        height: `${height}px`,
+        borderWidth: widths.map((value) => `${value}px`).join(" "),
       });
     place(padding, [box.x, box.y, box.width, box.height], px("padding"));
     place(
       margin,
-      [box.x - ml, box.y - mt, box.width + ml + mr, box.height + mt + mb],
-      [mt, mr, mb, ml],
+      [
+        box.x - marginLeft,
+        box.y - marginTop,
+        box.width + marginLeft + marginRight,
+        box.height + marginTop + marginBottom,
+      ],
+      [marginTop, marginRight, marginBottom, marginLeft],
     );
   }
 
@@ -164,9 +182,9 @@ export function installInspector(): void {
     probe.style.cssText = "position:absolute;visibility:hidden";
     el.append(probe);
     const levels = new Map(
-      SPACE_LEVELS.map((n) => {
-        probe.style.width = `var(--ext-space-${n})`;
-        return [getComputedStyle(probe).width, n];
+      SPACE_LEVELS.map((value) => {
+        probe.style.width = `var(--ext-space-${value})`;
+        return [getComputedStyle(probe).width, value];
       }),
     );
     probe.remove();
@@ -175,7 +193,7 @@ export function installInspector(): void {
     );
   }
 
-  function showTip(el: Element, x: number, y: number) {
+  function showTip(el: Element, posX: number, posY: number) {
     const style = getComputedStyle(el);
     const box = el.getBoundingClientRect();
     tip.replaceChildren(
@@ -193,8 +211,8 @@ export function installInspector(): void {
     );
     tip.hidden = false;
     const { width, height } = tip.getBoundingClientRect();
-    tip.style.left = `${Math.max(4, Math.min(x + 14, innerWidth - width - 4))}px`;
-    tip.style.top = `${y + 18 + height > innerHeight ? Math.max(4, y - height - 12) : y + 18}px`;
+    tip.style.left = `${Math.max(4, Math.min(posX + 14, innerWidth - width - 4))}px`;
+    tip.style.top = `${posY + 18 + height > innerHeight ? Math.max(4, posY - height - 12) : posY + 18}px`;
   }
 
   /** Guarda tudo e refaz a folha com as mudanças que valem para uma classe inteira. */
@@ -218,12 +236,17 @@ export function installInspector(): void {
     before: string,
     value: string,
   ): string {
-    if (!ids.has(el)) ids.set(el, crypto.randomUUID());
+    if (!ids.has(el)) {
+      ids.set(el, crypto.randomUUID());
+    }
+
     const key = `${name || ids.get(el)}|${prop}`;
     const old = changes.get(key);
     const first = old?.before ?? before;
-    if (first === value) changes.delete(key);
-    else
+
+    if (first === value) {
+      changes.delete(key);
+    } else {
       changes.set(key, {
         // A troca de classes muda o nome do elemento: vale o de quando ele foi mexido.
         selector: old?.selector ?? selectorOf(el),
@@ -238,6 +261,8 @@ export function installInspector(): void {
         before: first,
         value,
       });
+    }
+
     return key;
   }
 
@@ -247,6 +272,7 @@ export function installInspector(): void {
       undo.delete(key);
       changes.delete(key);
     }
+
     save();
     outline(null);
     draw();
@@ -262,6 +288,7 @@ export function installInspector(): void {
       .then(() => (copy.textContent = `Copiado (${changes.size})`))
       .catch(() => (copy.textContent = "Não deu para copiar"));
   });
+
   function listChanges() {
     copy.textContent = `Copiar mudanças (${changes.size})`;
     copy.disabled = !changes.size;
@@ -286,11 +313,17 @@ export function installInspector(): void {
   function change(el: HTMLElement, prop: string, value: string) {
     const before = getComputedStyle(el).getPropertyValue(prop);
     const key = record(el, everyone, prop, before, value);
+
     if (!everyone) {
       const old = el.style.getPropertyValue(prop);
-      if (!undo.has(key)) undo.set(key, () => el.style.setProperty(prop, old));
+
+      if (!undo.has(key)) {
+        undo.set(key, () => el.style.setProperty(prop, old));
+      }
+
       el.style.setProperty(prop, value, "important");
     }
+
     save();
   }
 
@@ -306,7 +339,10 @@ export function installInspector(): void {
     input.addEventListener("input", apply);
     // Setas mudam o número sob o cursor; com Shift, de 10 em 10; com Alt, de 0,1.
     input.addEventListener("keydown", (event) => {
-      if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+      if (event.key !== "ArrowUp" && event.key !== "ArrowDown") {
+        return;
+      }
+
       event.preventDefault();
       const caret = input.selectionStart ?? 0;
       const step = event.shiftKey ? 10 : event.altKey ? 0.1 : 1;
@@ -323,7 +359,11 @@ export function installInspector(): void {
 
   function branch(el: Element, current = false) {
     const button = make("button", { textContent: nameOf(el) });
-    if (current) button.dataset.on = "";
+
+    if (current) {
+      button.dataset.on = "";
+    }
+
     button.addEventListener("mouseenter", () => outline(el));
     button.addEventListener("mouseleave", () => outline(null));
     button.addEventListener("click", () => {
@@ -335,8 +375,11 @@ export function installInspector(): void {
 
   function draw() {
     panel.hidden = !picked;
-    if (!(picked instanceof HTMLElement || picked instanceof SVGElement))
+
+    if (!(picked instanceof HTMLElement || picked instanceof SVGElement)) {
       return;
+    }
+
     const el = picked as HTMLElement;
     const classes = make("input", {
       value: classesOf(el).join(" "),
@@ -345,7 +388,11 @@ export function installInspector(): void {
     classes.addEventListener("change", () => {
       const old = el.getAttribute("class") ?? "";
       const key = record(el, "", "class", old, classes.value);
-      if (!undo.has(key)) undo.set(key, () => el.setAttribute("class", old));
+
+      if (!undo.has(key)) {
+        undo.set(key, () => el.setAttribute("class", old));
+      }
+
       el.setAttribute("class", classes.value);
       save();
       draw();
@@ -366,8 +413,9 @@ export function installInspector(): void {
     const newProp = make("input", { placeholder: "propriedade" });
     const newValue = make("input", { placeholder: "valor" });
     newValue.addEventListener("input", () => {
-      if (CSS.supports(newProp.value, newValue.value))
+      if (CSS.supports(newProp.value, newValue.value)) {
         change(el, newProp.value, newValue.value);
+      }
     });
 
     const button = (textContent: string, onclick: () => void) =>
@@ -429,53 +477,74 @@ export function installInspector(): void {
   }
 
   function turn(next: boolean) {
-    on = next;
-    toggle.setAttribute("aria-pressed", String(on));
-    toggle.textContent = on ? "Inspecionando (Esc sai)" : "Inspecionar";
-    if (!on) pick(null);
+    enabled = next;
+    toggle.setAttribute("aria-pressed", String(enabled));
+    toggle.textContent = enabled ? "Inspecionando (Esc sai)" : "Inspecionar";
+
+    if (!enabled) {
+      pick(null);
+    }
   }
 
-  toggle.addEventListener("click", () => turn(!on));
+  toggle.addEventListener("click", () => turn(!enabled));
   // No painel, a pintura cobriria o que se está ajustando.
   panel.addEventListener("pointerenter", () => outline(null));
   addEventListener(
     "pointermove",
     (event) => {
-      if (!on || isMine(event)) {
+      if (!enabled || isMine(event)) {
         tip.hidden = true;
         return;
       }
+
       const el = document.elementFromPoint(event.clientX, event.clientY);
-      if (!el || el === host) return;
+
+      if (!el || el === host) {
+        return;
+      }
+
       outline(el);
       showTip(el, event.clientX, event.clientY);
     },
     true,
   );
+
   // Ligado, o clique prende o elemento e não chega à tela.
-  for (const type of MOUSE_EVENTS)
+  for (const type of MOUSE_EVENTS) {
     addEventListener(
       type,
       (event) => {
-        if (!on || isMine(event)) return;
+        if (!enabled || isMine(event)) {
+          return;
+        }
+
         event.preventDefault();
         event.stopImmediatePropagation();
         const { clientX, clientY } = event as MouseEvent;
-        if (type === "click") pick(document.elementFromPoint(clientX, clientY));
+
+        if (type === "click") {
+          pick(document.elementFromPoint(clientX, clientY));
+        }
       },
       true,
     );
+  }
+
   addEventListener(
     "keydown",
     (event) => {
       if (event.ctrlKey && event.shiftKey && event.code === "KeyX") {
         event.preventDefault();
-        turn(!on);
-      } else if (on && event.key === "Escape") {
+        turn(!enabled);
+      } else if (enabled && event.key === "Escape") {
         event.preventDefault();
         event.stopImmediatePropagation();
-        if (picked) pick(null);
-        else turn(false);
+
+        if (picked) {
+          pick(null);
+        } else {
+          turn(false);
+        }
       }
     },
     true,
@@ -484,6 +553,9 @@ export function installInspector(): void {
   // Jogando, com o overlay fechado, o botão não fica na tela.
   Host.onEvent("MAIN->OVERLAY::focus-change", ({ overlay }) => {
     host.hidden = !overlay;
-    if (!overlay && on) turn(false);
+
+    if (!overlay && enabled) {
+      turn(false);
+    }
   });
 }

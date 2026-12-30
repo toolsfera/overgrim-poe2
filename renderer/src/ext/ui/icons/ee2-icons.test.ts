@@ -11,9 +11,15 @@ const sources = import.meta.glob("../../../web/**/*.{vue,ts}", {
 describe("ícones das telas do EE2", () => {
   it("todo ícone de fonte usado lá tem um glifo nosso", () => {
     const missing = new Set<string>();
-    for (const code of Object.values(sources))
-      for (const [, name] of code.matchAll(/\bfa-([a-z]+(?:-[a-z]+)*)\b/g))
-        if (!EE2_ICONS[name] && !MODIFIERS.has(name)) missing.add(name);
+
+    for (const code of Object.values(sources)) {
+      for (const [, name] of code.matchAll(/\bfa-([a-z]+(?:-[a-z]+)*)\b/g)) {
+        if (!EE2_ICONS[name] && !MODIFIERS.has(name)) {
+          missing.add(name);
+        }
+      }
+    }
+
     expect([...missing]).toEqual([]);
   });
 });

@@ -67,8 +67,8 @@ const WIKI_HOSTS = ["www.poe2wiki.net", "poe2wiki.net"];
 
 export function isWikiUrl(url: string): boolean {
   try {
-    const u = new URL(url);
-    return u.protocol === "https:" && WIKI_HOSTS.includes(u.hostname);
+    const unit = new URL(url);
+    return unit.protocol === "https:" && WIKI_HOSTS.includes(unit.hostname);
   } catch {
     return false;
   }
@@ -107,9 +107,9 @@ function list(root: JsonObject, key: string): unknown[] {
 export function parseLore(json: string): Result<LoreData, JsonReadError> {
   return readJson(json, (raw) => {
     const root = asObject(raw, "$");
-    const acts = list(root, "acts").map((a, i): LoreAct => {
+    const acts = list(root, "acts").map((left, i): LoreAct => {
       const path = `$.acts[${i}]`;
-      const obj = asObject(a, path);
+      const obj = asObject(left, path);
       return {
         act: requiredNumber(obj, "act", path),
         title: localizedField(obj, "title", path),
@@ -118,38 +118,40 @@ export function parseLore(json: string): Result<LoreData, JsonReadError> {
         status: status(obj, path),
       };
     });
-    const characters = list(root, "characters").map((c, i): LoreCharacter => {
-      const path = `$.characters[${i}]`;
-      const obj = asObject(c, path);
-      const wiki = requiredString(obj, "wiki", path);
+    const characters = list(root, "characters").map(
+      (entry, i): LoreCharacter => {
+        const path = `$.characters[${i}]`;
+        const obj = asObject(entry, path);
+        const wiki = requiredString(obj, "wiki", path);
 
-      if (!isWikiUrl(wiki)) {
-        throw new FieldError(`${path}.wiki`, "wiki url");
-      }
+        if (!isWikiUrl(wiki)) {
+          throw new FieldError(`${path}.wiki`, "wiki url");
+        }
 
-      const image = optionalString(obj, "image", path) ?? "";
-      const area = optionalString(obj, "area", path);
-      const namePt = optionalString(obj, "namePt", path);
-      return {
-        id: requiredString(obj, "id", path),
-        name: requiredString(obj, "name", path),
-        ...(namePt ? { namePt } : {}),
-        act: requiredNumber(obj, "act", path),
-        kind: requiredOneOf(obj, "kind", path, ["npc", "boss"] as const),
-        ...(area ? { area } : {}),
-        role: localizedField(obj, "role", path),
-        summary: localizedField(obj, "summary", path),
-        ...withDetails(obj, path),
-        wiki,
-        // Endereço fora da wiki fica sem retrato em vez de carregar de qualquer lugar.
-        image: isWikiUrl(image) ? image : "",
-        status: status(obj, path),
-      };
-    });
+        const image = optionalString(obj, "image", path) ?? "";
+        const area = optionalString(obj, "area", path);
+        const namePt = optionalString(obj, "namePt", path);
+        return {
+          id: requiredString(obj, "id", path),
+          name: requiredString(obj, "name", path),
+          ...(namePt ? { namePt } : {}),
+          act: requiredNumber(obj, "act", path),
+          kind: requiredOneOf(obj, "kind", path, ["npc", "boss"] as const),
+          ...(area ? { area } : {}),
+          role: localizedField(obj, "role", path),
+          summary: localizedField(obj, "summary", path),
+          ...withDetails(obj, path),
+          wiki,
+          // Endereço fora da wiki fica sem retrato em vez de carregar de qualquer lugar.
+          image: isWikiUrl(image) ? image : "",
+          status: status(obj, path),
+        };
+      },
+    );
     const places = (root.places === undefined ? [] : list(root, "places")).map(
-      (p, i): LorePlace => {
+      (part, i): LorePlace => {
         const path = `$.places[${i}]`;
-        const obj = asObject(p, path);
+        const obj = asObject(part, path);
         return {
           area: requiredString(obj, "area", path),
           act: requiredNumber(obj, "act", path),

@@ -84,7 +84,7 @@ const { t } = useExtI18n();
 const all = ref(false);
 
 const bonus = computed(() =>
-  props.act.areas.filter((row) => row.places.some((p) => p.reward)),
+  props.act.areas.filter((row) => row.places.some((place) => place.reward)),
 );
 const rest = computed(() => props.act.areas.length - bonus.value.length);
 const shown = computed(() =>
@@ -95,12 +95,17 @@ const NODE_ICON: Partial<Record<AreaState, IconName>> = {
   here: "pin",
   done: "check",
 };
+
 function stateOf({ area, places }: AreaRow): AreaState {
-  if (area.id === props.here) return "here";
+  if (area.id === props.here) {
+    return "here";
+  }
+
   return places.length && places.every(({ row }) => row.state === "done")
     ? "done"
     : "open";
 }
+
 const facts = ({ area }: AreaRow) =>
   [
     area.town && t("reference.campaign.town"),

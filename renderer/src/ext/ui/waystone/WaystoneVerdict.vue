@@ -116,7 +116,10 @@ const rewardHint = computed(() =>
 );
 
 const dangerHint = computed(() => {
-  if (!evaluation.value || !data.value) return "";
+  if (!evaluation.value || !data.value) {
+    return "";
+  }
+
   const { cautionAtDanger, skipAtDanger } = data.value.weights.verdict;
   return t("waystone.danger_hint", {
     score: num(evaluation.value.danger.score),
@@ -129,8 +132,10 @@ const dangerHint = computed(() => {
 const chosenPresets = computed(() => {
   const { damagePresetId, defensePresetId } = waystone.settings.value;
   const names = (data.value?.presets ?? [])
-    .filter((p) => p.id === damagePresetId || p.id === defensePresetId)
-    .map((p) => localize(p.name, locale.value));
+    .filter(
+      (preset) => preset.id === damagePresetId || preset.id === defensePresetId,
+    )
+    .map((preset) => localize(preset.name, locale.value));
   return names.length ? names.join(", ") : t("waystone.only_base");
 });
 </script>

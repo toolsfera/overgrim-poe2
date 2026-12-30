@@ -133,8 +133,8 @@ const props = defineProps<{
   all: ReadonlyArray<DockTabItem>;
 }>();
 const emit = defineEmits<{
-  (e: "move", event: MouseEvent): void;
-  (e: "close" | "open", wmId: number): void;
+  (eventName: "move", event: MouseEvent): void;
+  (event: "close" | "open", wmId: number): void;
 }>();
 const { t } = useExtI18n();
 
@@ -144,8 +144,14 @@ const menuOpen = ref(false);
 const widthPx = ref(1200);
 
 const maxVisible = computed(() => {
-  if (widthPx.value < 680) return 3;
-  if (widthPx.value < 960) return 4;
+  if (widthPx.value < 680) {
+    return 3;
+  }
+
+  if (widthPx.value < 960) {
+    return 4;
+  }
+
   return MAX_VISIBLE;
 });
 
@@ -170,14 +176,20 @@ const isClosed = ({ wmId }: DockTabItem) =>
   !props.tabs.some((tab) => tab.wmId === wmId);
 
 function pick(tab: DockTabItem) {
-  if (isClosed(tab)) emit("open", tab.wmId);
+  if (isClosed(tab)) {
+    emit("open", tab.wmId);
+  }
+
   activeDockId.value = tab.wmId;
   menuOpen.value = false;
 }
 
-function onDocClick(e: MouseEvent) {
-  if (!menuOpen.value) return;
-  if (root.value && !root.value.contains(e.target as Node)) {
+function onDocClick(event: MouseEvent) {
+  if (!menuOpen.value) {
+    return;
+  }
+
+  if (root.value && !root.value.contains(event.target as Node)) {
     menuOpen.value = false;
   }
 }
@@ -190,21 +202,36 @@ useDialog(
 
 let rafId = 0;
 const observer = new ResizeObserver(([entry]) => {
-  if (!entry?.contentRect.width) return;
-  if (rafId) cancelAnimationFrame(rafId);
-  const w = Math.round(entry.contentRect.width);
+  if (!entry?.contentRect.width) {
+    return;
+  }
+
+  if (rafId) {
+    cancelAnimationFrame(rafId);
+  }
+
+  const width = Math.round(entry.contentRect.width);
   rafId = requestAnimationFrame(() => {
     rafId = 0;
-    if (widthPx.value !== w) widthPx.value = w;
+
+    if (widthPx.value !== width) {
+      widthPx.value = width;
+    }
   });
 });
 
 onMounted(() => {
-  if (root.value) observer.observe(root.value);
+  if (root.value) {
+    observer.observe(root.value);
+  }
+
   document.addEventListener("click", onDocClick);
 });
 onBeforeUnmount(() => {
-  if (rafId) cancelAnimationFrame(rafId);
+  if (rafId) {
+    cancelAnimationFrame(rafId);
+  }
+
   observer.disconnect();
   document.removeEventListener("click", onDocClick);
 });

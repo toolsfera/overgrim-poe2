@@ -31,7 +31,7 @@ import type { ReplacePlace } from "./use-item-comparison";
 
 /** Os dois lugares em que a peça cabe (anéis, armas de uma mão): qual sai e qual fica. */
 defineProps<{ places: ReplacePlace[] }>();
-const emit = defineEmits<{ (e: "pick", slot: EquipmentSlot): void }>();
+const emit = defineEmits<{ (event: "pick", slot: EquipmentSlot): void }>();
 const { t } = useExtI18n();
 </script>
 

@@ -101,8 +101,8 @@ defineProps<{
   groups: readonly SkillChangeGroup[];
 }>();
 const emit = defineEmits<{
-  (e: "done" | "snooze" | "openPob"): void;
-  (e: "skip", id: string): void;
+  (event: "done" | "snooze" | "openPob"): void;
+  (event: "skip", id: string): void;
 }>();
 const { t } = useExtI18n();
 </script>

@@ -41,7 +41,7 @@ export function sightUpdatePrompt(
   const list = areas.map(({ id, name, sights }) => ({
     id,
     name,
-    places: sights.map((s) => ({ kind: s.kind, name: s.name.en })),
+    places: sights.map((sight) => ({ kind: sight.kind, name: sight.name.en })),
   }));
   return [
     `Search the web for the current live version of Path of Exile 2 and check the list below: everything the in-game world map marks in each campaign area of act ${act} (bosses, chests, permanent rewards, rare monsters, camps, runestones, league battles).`,
@@ -60,7 +60,7 @@ export type SightUpdateError = "no-web" | "unreadable";
 export function readSightUpdate(
   output: string,
   areas: readonly UpdateArea[],
-  at: string,
+  path: string,
 ): SightUpdate | SightUpdateError {
   const root = firstJsonObject(output) as Record<string, unknown> | undefined;
 
@@ -69,7 +69,9 @@ export function readSightUpdate(
   }
 
   const sources = (Array.isArray(root.sources) ? root.sources : [])
-    .filter((s): s is string => typeof s === "string" && isWebUrl(s))
+    .filter(
+      (text): text is string => typeof text === "string" && isWebUrl(text),
+    )
     .slice(0, MAX_SOURCES);
 
   // Sem fonte, a resposta veio de memória.
@@ -77,11 +79,11 @@ export function readSightUpdate(
     return "no-web";
   }
 
-  const byId = new Map(areas.map((a) => [a.id, a]));
+  const byId = new Map(areas.map((area) => [area.id, area]));
   const changes = root.changes
     .slice(0, MAX_CHANGES)
     .flatMap((raw) => readChange(raw, byId));
-  return { at, patch: line(root.patch, 40), sources, changes };
+  return { at: path, patch: line(root.patch, 40), sources, changes };
 }
 
 function readChange(
@@ -92,46 +94,46 @@ function readChange(
     return [];
   }
 
-  const c = raw as Record<string, unknown>;
-  const area = byId.get(line(c.area, MAX_NAME));
-  const en = line(c.en, MAX_NAME);
+  const record = raw as Record<string, unknown>;
+  const area = byId.get(line(record.area, MAX_NAME));
+  const en = line(record.en, MAX_NAME);
 
   if (!area || !en) {
     return [];
   }
 
-  const known = area.sights.find((s) => sameName(s.name.en, en));
+  const known = area.sights.find((sight) => sameName(sight.name.en, en));
 
-  if (c.op === "remove") {
+  if (record.op === "remove") {
     // Recompensa permanente vem dos arquivos do jogo: um palpite não a tira da lista.
     return known && !known.reward
       ? [{ op: "remove", area: area.id, name: known.name }]
       : [];
   }
 
-  const kind = SIGHT_KINDS.find((k): k is SightKind => k === c.kind);
+  const kind = SIGHT_KINDS.find((key): key is SightKind => key === record.kind);
 
-  if (c.op !== "add" || known || !kind) {
+  if (record.op !== "add" || known || !kind) {
     return [];
   }
 
-  const hintEn = line(c.hintEn, MAX_HINT);
-  const hintPt = line(c.hintPt, MAX_HINT) || hintEn;
+  const hintEn = line(record.hintEn, MAX_HINT);
+  const hintPt = line(record.hintPt, MAX_HINT) || hintEn;
   return [
     {
       op: "add",
       area: area.id,
       sight: {
         kind,
-        name: { en, pt: line(c.pt, MAX_NAME) || en },
+        name: { en, pt: line(record.pt, MAX_NAME) || en },
         ...(hintPt ? { hint: { en: hintEn || hintPt, pt: hintPt } } : {}),
       },
     },
   ];
 }
 
-const sameName = (a: string, b: string) =>
-  a.trim().toLowerCase() === b.trim().toLowerCase();
+const sameName = (left: string, right: string) =>
+  left.trim().toLowerCase() === right.trim().toLowerCase();
 
 function line(value: unknown, limit: number): string {
   return typeof value === "string"
@@ -154,7 +156,7 @@ export function applySightUpdates(
 ): SightsByArea {
   const out = new Map(base);
 
-  for (const change of updates.flatMap((u) => u.changes)) {
+  for (const change of updates.flatMap((update) => update.changes)) {
     const area = out.get(change.area);
 
     if (!area) {
@@ -162,7 +164,9 @@ export function applySightUpdates(
     }
 
     const name = change.op === "add" ? change.sight.name : change.name;
-    const others = area.sights.filter((s) => !sameName(s.name.en, name.en));
+    const others = area.sights.filter(
+      (sight) => !sameName(sight.name.en, name.en),
+    );
     out.set(change.area, {
       ...area,
       // Se um patch novo já trouxe o lugar, vale a versão do app.

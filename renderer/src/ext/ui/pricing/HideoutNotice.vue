@@ -44,7 +44,11 @@ const isError = computed(() =>
 );
 const message = computed(() => {
   const error = travelError.value;
-  if (!error || props.needsLogin) return t("next_upgrade.travel_login");
+
+  if (!error || props.needsLogin) {
+    return t("next_upgrade.travel_login");
+  }
+
   return t(`next_upgrade.travel_error.${error.kind}`, {
     detail: error.kind === "failed" ? error.detail : "",
   });

@@ -7,7 +7,9 @@ import type { FilterBlock } from "./types";
 const soft = parseFilter(readPublicFile("ext-data/loot-filter/default.filter"));
 
 function sizes(text: string): number[] {
-  return [...text.matchAll(/SetFontSize (\d+)/g)].map((m) => Number(m[1]));
+  return [...text.matchAll(/SetFontSize (\d+)/g)].map((match) =>
+    Number(match[1]),
+  );
 }
 
 describe("applyUniformFontSize", () => {
@@ -30,7 +32,7 @@ describe("applyUniformFontSize", () => {
 
   it("não muda nenhuma outra linha", () => {
     const strip = (t: string) =>
-      t.split("\n").filter((l) => !l.includes("SetFontSize"));
+      t.split("\n").filter((line) => !line.includes("SetFontSize"));
     expect(strip(out)).toEqual(strip(serializeFilter(soft)));
   });
 
@@ -39,8 +41,8 @@ describe("applyUniformFontSize", () => {
       (i): i is FilterBlock =>
         i.kind === "block" && i.type === "uniques" && i.tier === "t1",
     );
-    expect(block?.lines.find((l) => l.keyword === "SetFontSize")?.text).toBe(
-      "SetFontSize 36",
-    );
+    expect(
+      block?.lines.find((line) => line.keyword === "SetFontSize")?.text,
+    ).toBe("SetFontSize 36");
   });
 });

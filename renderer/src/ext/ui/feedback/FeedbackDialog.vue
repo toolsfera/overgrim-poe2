@@ -203,7 +203,7 @@ import { campaignLive } from "../reference/campaign-live";
 import { showToast } from "../toast/toast-store";
 
 /** Bug, sugestão ou elogio. Mostra tudo o que vai, e só envia no clique. */
-const emit = defineEmits<{ (e: "close"): void }>();
+const emit = defineEmits<{ (event: "close"): void }>();
 const { t, locale } = useExtI18n();
 const screen = () => ({
   character: campaignLive.charName,
@@ -235,7 +235,8 @@ watch(
 );
 
 const area =
-  AppConfig().widgets.find((w) => w.wmId === activeDockId.value)?.wmType ?? "";
+  AppConfig().widgets.find((widget) => widget.wmId === activeDockId.value)
+    ?.wmType ?? "";
 const preview = ref<FeedbackPreview | null>(null);
 const log = computed(() => (withLog.value ? (preview.value?.log ?? "") : ""));
 const everything = computed(() =>
@@ -256,36 +257,46 @@ const newVersion = computed(() => {
 
 const sending = ref(false);
 const code = ref("");
+
 async function send() {
-  if (sending.value) return;
+  if (sending.value) {
+    return;
+  }
+
   problem.value = "";
+
   if (draft.message.trim().length < FEEDBACK_LIMITS.messageMin) {
     tooShort.value = true;
     messageField.value?.focus();
     return;
   }
+
   if (!isContactOk(draft.contact)) {
     badContact.value = true;
     return;
   }
+
   sending.value = true;
   const result = await postFeedback(
     { ...draft, area, log: log.value },
     screen(),
   );
   sending.value = false;
+
   if (!result.ok) {
     problem.value = t(`feedback.errors.${result.error}`, [
       result.retryMinutes ?? "",
     ]);
     return;
   }
+
   code.value = result.code;
   copied.value = false;
   Object.assign(draft, newDraft(draft.contact), { kind: draft.kind });
 }
 
 const copied = ref(false);
+
 async function copyCode() {
   try {
     await navigator.clipboard.writeText(code.value);

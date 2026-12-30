@@ -57,44 +57,50 @@ const strings = (obj: JsonObject, key: string, path: string): string[] =>
   });
 const objects = (obj: JsonObject, key: string, path: string) =>
   optionalArray(obj, key, path).map((value, i) => {
-    const at = `${path}.${key}[${i}]`;
-    return { at, value: asObject(value, at) };
+    const text = `${path}.${key}[${i}]`;
+    return { at: text, value: asObject(value, text) };
   });
 
 function readPath(raw: unknown, path: string): BuildPath {
   const root = asObject(raw, path);
   const passives = asObject(root.passives, `${path}.passives`);
   return {
-    stages: objects(root, "stages", path).map(({ at, value }) => ({
-      from: requiredNumber(value, "from", at),
-      skills: objects(value, "skills", at).map(({ at, value }) => ({
-        name: requiredString(value, "name", at),
-        why: optionalString(value, "why", at),
-        supports: objects(value, "supports", at).map(({ at, value }) => ({
-          name: requiredString(value, "name", at),
-          gain: requiredNumber(value, "gain", at),
-        })),
+    stages: objects(root, "stages", path).map(({ at: text, value }) => ({
+      from: requiredNumber(value, "from", text),
+      skills: objects(value, "skills", text).map(({ at: entry, value }) => ({
+        name: requiredString(value, "name", entry),
+        why: optionalString(value, "why", entry),
+        supports: objects(value, "supports", entry).map(
+          ({ at: position, value }) => ({
+            name: requiredString(value, "name", position),
+            gain: requiredNumber(value, "gain", position),
+          }),
+        ),
       })),
     })),
-    ascendancies: objects(root, "ascendancies", path).map(({ at, value }) => {
-      const notable = asObject(value.notable, `${at}.notable`);
-      return {
-        name: requiredString(value, "name", at),
-        className: requiredString(value, "className", at),
-        notable: {
-          id: requiredString(notable, "id", `${at}.notable`),
-          stats: strings(notable, "stats", `${at}.notable`),
-        },
-      };
-    }),
+    ascendancies: objects(root, "ascendancies", path).map(
+      ({ at: text, value }) => {
+        const notable = asObject(value.notable, `${text}.notable`);
+        return {
+          name: requiredString(value, "name", text),
+          className: requiredString(value, "className", text),
+          notable: {
+            id: requiredString(notable, "id", `${text}.notable`),
+            stats: strings(notable, "stats", `${text}.notable`),
+          },
+        };
+      },
+    ),
     passives: Object.fromEntries(
       Object.keys(passives).map((name) => [
         name,
-        objects(passives, name, `${path}.passives`).map(({ at, value }) => ({
-          id: requiredString(value, "id", at),
-          points: requiredNumber(value, "points", at),
-          stats: strings(value, "stats", at),
-        })),
+        objects(passives, name, `${path}.passives`).map(
+          ({ at: text, value }) => ({
+            id: requiredString(value, "id", text),
+            points: requiredNumber(value, "points", text),
+            stats: strings(value, "stats", text),
+          }),
+        ),
       ]),
     ),
   };
@@ -125,13 +131,17 @@ export const stageIndexAt = (
 /** O que muda ao chegar na etapa: habilidades que entram e saem, e suportes novos da principal. */
 export function stageChanges(before: PathStage, after: PathStage) {
   const names = (stage: PathStage) => stage.skills.map((skill) => skill.name);
-  const had = new Set(before.skills[0]?.supports.map((s) => s.name));
+  const had = new Set(
+    before.skills[0]?.supports.map((support) => support.name),
+  );
   const sameMain = before.skills[0]?.name === after.skills[0]?.name;
   return {
     enter: names(after).filter((name) => !names(before).includes(name)),
     leave: names(before).filter((name) => !names(after).includes(name)),
     supports: sameMain
-      ? after.skills[0].supports.map((s) => s.name).filter((n) => !had.has(n))
+      ? after.skills[0].supports
+          .map((support) => support.name)
+          .filter((text) => !had.has(text))
       : [],
   };
 }

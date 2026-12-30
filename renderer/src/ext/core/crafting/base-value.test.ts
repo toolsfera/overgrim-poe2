@@ -20,10 +20,10 @@ const base: BaseValueInput = {
 
 describe("baseValue", () => {
   it("base do guia vale guardar para a build", () => {
-    const v = baseValue({ ...base, guideBase: true, grantsSkill: true });
-    expect(v.build).toBe("keep");
-    expect(v.keep).toBe(true);
-    expect(v.reasons.map((r) => r.key)).toContain("grants_skill");
+    const value = baseValue({ ...base, guideBase: true, grantsSkill: true });
+    expect(value.build).toBe("keep");
+    expect(value.keep).toBe(true);
+    expect(value.reasons.map((reason) => reason.key)).toContain("grants_skill");
   });
   it("base branca de nível alto vale conferir; com qualidade, guardar", () => {
     expect(baseValue({ ...base, itemLevel: 82 }).market).toBe("maybe");
@@ -35,46 +35,52 @@ describe("baseValue", () => {
     const rare = { ...base, rarity: "rare", rareVerdict: "vendor" } as const;
     const weak = baseValue({ ...rare, fractured: "weak" });
     expect(weak.market).toBe("low");
-    expect(weak.reasons.map((r) => r.key)).toContain("fractured_weak");
+    expect(weak.reasons.map((reason) => reason.key)).toContain(
+      "fractured_weak",
+    );
     expect(baseValue({ ...rare, fractured: "sought" }).market).toBe("maybe");
     expect(
       baseValue({ ...rare, rareVerdict: "check", fractured: "sought" }).market,
     ).toBe("keep");
   });
   it("o preço visto no trade manda na estimativa", () => {
-    const v = baseValue({
+    const value = baseValue({
       ...base,
       rarity: "rare",
       rareVerdict: "promising",
       seenPrice: "low",
     });
-    expect(v.market).toBe("low");
+    expect(value.market).toBe("low");
     expect(
-      v.reasons.filter((r) => r.side === "market").map((r) => r.key),
+      value.reasons
+        .filter((reason) => reason.side === "market")
+        .map((reason) => reason.key),
     ).toEqual(["seen_price"]);
   });
   it("base comum sem nada pode descartar", () => {
-    const v = baseValue({ ...base, openPrefixes: 0, openSuffixes: 0 });
-    expect(v.keep).toBe(false);
+    const value = baseValue({ ...base, openPrefixes: 0, openSuffixes: 0 });
+    expect(value.keep).toBe(false);
   });
   it("raro promissor vale no mercado mesmo sem servir na build", () => {
-    const v = baseValue({
+    const value = baseValue({
       ...base,
       rarity: "rare",
       openPrefixes: 0,
       openSuffixes: 0,
       rareVerdict: "promising",
     });
-    expect(v.market).toBe("keep");
-    expect(v.build).toBe("low");
+    expect(value.market).toBe("keep");
+    expect(value.build).toBe("low");
   });
   it("corrompido perde no mercado", () => {
-    const v = baseValue({ ...base, canCraft: false, itemLevel: 82 });
-    expect(v.market).toBe("low");
+    const value = baseValue({ ...base, canCraft: false, itemLevel: 82 });
+    expect(value.market).toBe("low");
   });
   it("defesa errada para o guia pesa contra", () => {
-    const v = baseValue({ ...base, defenceFits: false });
-    expect(v.reasons.find((r) => r.key === "defence_off")?.good).toBe(false);
+    const value = baseValue({ ...base, defenceFits: false });
+    expect(
+      value.reasons.find((reason) => reason.key === "defence_off")?.good,
+    ).toBe(false);
   });
 });
 

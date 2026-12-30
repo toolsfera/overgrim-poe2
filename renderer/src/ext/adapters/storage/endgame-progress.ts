@@ -10,10 +10,12 @@ export type EndgameProgress = Record<string, EndgameMarks>;
 
 const STORAGE_KEY = storageName("endgame");
 
-const isRecord = (v: unknown): v is Record<string, unknown> =>
-  !!v && typeof v === "object" && !Array.isArray(v);
-const strings = (v: unknown): string[] =>
-  Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [];
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  !!value && typeof value === "object" && !Array.isArray(value);
+const strings = (value: unknown): string[] =>
+  Array.isArray(value)
+    ? value.filter((entry): entry is string => typeof entry === "string")
+    : [];
 
 export function loadEndgameProgress(
   storage: KeyStorage | undefined = profileStorage,
@@ -27,7 +29,9 @@ export function loadEndgameProgress(
 
     return Object.fromEntries(
       Object.entries(raw)
-        .filter((e): e is [string, Record<string, unknown>] => isRecord(e[1]))
+        .filter((entry): entry is [string, Record<string, unknown>] =>
+          isRecord(entry[1]),
+        )
         .map(([char, marks]) => [
           char,
           { done: strings(marks.done), visited: strings(marks.visited) },

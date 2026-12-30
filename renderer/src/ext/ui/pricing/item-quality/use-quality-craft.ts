@@ -42,10 +42,18 @@ export function useQualityDiagnosis(input: {
   );
   const openSlots = computed(() => {
     const { prefixes, suffixes } = diagnosis.value;
-    if (!prefixes.max) return "";
+
+    if (!prefixes.max) {
+      return "";
+    }
+
     const prefix = prefixes.max - prefixes.used;
     const suffix = suffixes.max - suffixes.used;
-    if (!prefix && !suffix) return t("quality.slots_full");
+
+    if (!prefix && !suffix) {
+      return t("quality.slots_full");
+    }
+
     return t("quality.slots_open", { prefix, suffix });
   });
   return { diagnosis, openAffixes, moreSteps, openSlots };
@@ -69,8 +77,10 @@ export function useQualityNext(input: {
       input.item().isCorrupted ||
       input.item().isUnmodifiable ||
       !worthCrafting(input.answerInput.value)
-    )
+    ) {
       return undefined;
+    }
+
     const first = diagnosis.value.advice[0];
     return first ? stepOf(first, 0) : undefined;
   });

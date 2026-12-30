@@ -198,7 +198,7 @@ import { priceKey } from "../tour/price-key";
  * A primeira coisa que aparece numa instalação nova: idiomas, liga e log, e as duas teclas. O
  * idioma do addon muda na hora; o resto é gravado junto, no fim.
  */
-const emit = defineEmits<{ (e: "done", toHotkeys: boolean): void }>();
+const emit = defineEmits<{ (event: "done", toHotkeys: boolean): void }>();
 const { t } = useExtI18n();
 
 const MARK = `${import.meta.env.BASE_URL}images/ext/app-icon.webp`;
@@ -232,17 +232,28 @@ const body = ref<HTMLElement | null>(null);
 watch(step, () => body.value?.scrollTo(0, 0));
 
 onMounted(async () => {
-  if (!leagues.list.value.length) leagues.load().catch(() => undefined);
+  if (!leagues.list.value.length) {
+    leagues.load().catch(() => undefined);
+  }
+
   const found = await fetchGameFiles();
-  if (!found) return;
+
+  if (!found) {
+    return;
+  }
+
   files.value = found;
-  if (found.language) game.value = found.language;
+
+  if (found.language) {
+    game.value = found.language;
+  }
 });
 
 function change(patch: Partial<ReturnType<typeof getAddonSettings>>) {
   const config = AppConfig();
   setAddonSettings(config, { ...getAddonSettings(config), ...patch });
 }
+
 function setApp(language: AppLanguage) {
   change({ appLanguage: language });
 }
@@ -256,11 +267,19 @@ function finish(toHotkeys: boolean) {
     firstSteps: true,
   });
   config.readClientLog = readLog.value;
-  if (readLog.value && logPath.value) config.clientLog = logPath.value;
+
+  if (readLog.value && logPath.value) {
+    config.clientLog = logPath.value;
+  }
+
   if (config.language !== game.value) {
     config.language = game.value;
-    if (game.value !== "cmn-Hant") config.realm = "pc-ggg";
+
+    if (game.value !== "cmn-Hant") {
+      config.realm = "pc-ggg";
+    }
   }
+
   saveConfig({ fromSettings: true });
   pushHostConfig();
   emit("done", toHotkeys);

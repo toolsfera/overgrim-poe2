@@ -10,7 +10,7 @@ const gate = (block: number, taken: number): ListingMod[] => [
 describe("listingTable", () => {
   it("põe em colunas o que muda e mostra uma vez o que é igual", () => {
     const table = listingTable([gate(95, 32), gate(86, 27)]);
-    expect(table.columns.map((c) => c.label)).toEqual([
+    expect(table.columns.map((column) => column.label)).toEqual([
       "Chance de bloqueio aumentada em #%",
       "Você sofre #% do dano de ataques bloqueados",
     ]);
@@ -34,8 +34,8 @@ describe("listingTable", () => {
   });
 
   it("junta a faixa de dano numa célula", () => {
-    const mod = (a: number, b: number) => [
-      { text: `Adiciona ${a} a ${b} de dano físico` },
+    const mod = (left: number, right: number) => [
+      { text: `Adiciona ${left} a ${right} de dano físico` },
     ];
     const table = listingTable([mod(10, 20), mod(12, 24)]);
     expect(table.rows[0].cells).toEqual([{ text: "10–20", value: 15 }]);
@@ -43,14 +43,18 @@ describe("listingTable", () => {
   });
 
   it("deixa no anúncio o mod que poucos têm", () => {
-    const life = (n: number) => ({ text: `+${n} de vida máxima` });
+    const life = (value: number) => ({ text: `+${value} de vida máxima` });
     const table = listingTable([
       [life(10), { text: "+5 de força" }],
       [life(20)],
       [life(30)],
     ]);
     expect(table.columns).toHaveLength(1);
-    expect(table.rows.map((r) => r.rest)).toEqual([["+5 de força"], [], []]);
+    expect(table.rows.map((row) => row.rest)).toEqual([
+      ["+5 de força"],
+      [],
+      [],
+    ]);
     expect(table.rows[0].cells[0]?.text).toBe("+10");
   });
 
@@ -59,11 +63,11 @@ describe("listingTable", () => {
       [{ text: "Tem 1 espaço de patuá" }],
       [{ text: "Tem 2 espaços de patuá" }],
     ]);
-    expect(table.columns.map((c) => c.label)).toEqual([
+    expect(table.columns.map((column) => column.label)).toEqual([
       "Tem # espaço de patuá",
     ]);
-    expect(table.rows.map((r) => r.cells[0]?.text)).toEqual(["1", "2"]);
-    expect(table.rows.every((r) => !r.rest.length)).toBe(true);
+    expect(table.rows.map((row) => row.cells[0]?.text)).toEqual(["1", "2"]);
+    expect(table.rows.every((row) => !row.rest.length)).toBe(true);
   });
 
   it("com um anúncio só, mantém os mods nele", () => {

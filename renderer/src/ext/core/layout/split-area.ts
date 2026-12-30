@@ -13,10 +13,10 @@ const MIN_WIDTH_PX = 420;
 
 /** O maior retângulo da tela sem nada em cima. */
 export function largestHole(others: readonly Box[], screen: Size): Box | null {
-  const lefts = [0, ...others.map((o) => o.right + GAP_PX)];
-  const rights = [screen.width, ...others.map((o) => o.left - GAP_PX)];
-  const tops = [0, ...others.map((o) => o.bottom + GAP_PX)];
-  const bottoms = [screen.height, ...others.map((o) => o.top - GAP_PX)];
+  const lefts = [0, ...others.map((other) => other.right + GAP_PX)];
+  const rights = [screen.width, ...others.map((other) => other.left - GAP_PX)];
+  const tops = [0, ...others.map((other) => other.bottom + GAP_PX)];
+  const bottoms = [screen.height, ...others.map((other) => other.top - GAP_PX)];
   let best: Box | null = null;
   let bestArea = 0;
 
@@ -33,7 +33,7 @@ export function largestHole(others: readonly Box[], screen: Size): Box | null {
       const area = (right - left) * (bottom - top);
       const hole = { left, right, top, bottom };
 
-      if (area <= bestArea || others.some((o) => overlaps(hole, o))) {
+      if (area <= bestArea || others.some((other) => overlaps(hole, other))) {
         continue;
       }
 
@@ -66,7 +66,8 @@ export function splitArea(
     return windows.map(() => null);
   }
 
-  const widthOf = (w: WideWindow) => w.wanted.right - w.wanted.left;
+  const widthOf = (window: WideWindow) =>
+    window.wanted.right - window.wanted.left;
   const total = area.right - area.left;
 
   let count = windows.length;
@@ -75,13 +76,18 @@ export function splitArea(
   for (; count > 0; count--) {
     const wanted = windows.slice(0, count).map(widthOf);
     const room = total - GAP_PX * (count - 1);
-    const scale = room / wanted.reduce((sum, w) => sum + w, 0);
+    const scale =
+      room / wanted.reduce((sum, wantedWidth) => sum + wantedWidth, 0);
 
     if (
       scale >= MIN_WIDTH_SHARE &&
-      wanted.every((w) => Math.min(w, w * scale) >= Math.min(w, MIN_WIDTH_PX))
+      wanted.every(
+        (wantedWidth) =>
+          Math.min(wantedWidth, wantedWidth * scale) >=
+          Math.min(wantedWidth, MIN_WIDTH_PX),
+      )
     ) {
-      shares = wanted.map((w) => w * scale);
+      shares = wanted.map((wantedWidth) => wantedWidth * scale);
       break;
     }
   }
@@ -92,7 +98,10 @@ export function splitArea(
 
   const order = shares
     .map((_, i) => i)
-    .sort((a, b) => windows[a].wanted.left - windows[b].wanted.left || a - b);
+    .sort(
+      (left, right) =>
+        windows[left].wanted.left - windows[right].wanted.left || left - right,
+    );
   const cells: Spot[] = [];
   let left = area.left;
 

@@ -44,7 +44,9 @@ const OWN_LAYOUT = [
 ];
 
 const offenders = (test: (code: string) => boolean, allowed: string[] = []) =>
-  Object.keys(files).filter((f) => !allowed.includes(f) && test(files[f]));
+  Object.keys(files).filter(
+    (key) => !allowed.includes(key) && test(files[key]),
+  );
 
 describe("padrão visual", () => {
   it("tabela usa ext-table", () => {
@@ -116,7 +118,9 @@ describe("padrão visual", () => {
       "./components/feedback/AppLoader.vue",
       "./tools/EndgameCastles.vue",
     ];
-    expect(offenders(own).filter((f) => !allowed.includes(f))).toEqual([]);
+    expect(
+      offenders(own).filter((offender) => !allowed.includes(offender)),
+    ).toEqual([]);
   });
 
   it("caixa usa o respiro do padrão", () => {
@@ -130,7 +134,9 @@ describe("padrão visual", () => {
           /background: var\(--ext-well\)/.test(rule) &&
           /padding: var\(--ext-space-[234]\)/.test(rule),
       );
-    expect(offenders(own).filter((f) => !outside.test(f))).toEqual([]);
+    expect(
+      offenders(own).filter((offender) => !outside.test(offender)),
+    ).toEqual([]);
   });
 
   it("cada nível de controle é menor que o de cima", () => {
@@ -138,14 +144,21 @@ describe("padrão visual", () => {
     const rem = (name: string) =>
       Number(tokens.match(new RegExp(`--ext-${name}: ([\\d.]+)rem`))?.[1]);
     const levels = ["nav", "option", "control", "control-sm"];
+
     for (const part of ["", "-pad", "-text"]) {
       const sizes = levels.map((level) => rem(level + part));
+
       for (let i = 1; i < sizes.length; i++)
-        // A letra comum das opções já parece maior que o versalete dos botões.
-        if (part === "-text")
+      // A letra comum das opções já parece maior que o versalete dos botões.
+      {
+        if (part === "-text") {
           expect(sizes[i]).toBeLessThanOrEqual(sizes[i - 1]);
-        else expect(sizes[i]).toBeLessThan(sizes[i - 1]);
+        } else {
+          expect(sizes[i]).toBeLessThan(sizes[i - 1]);
+        }
+      }
     }
+
     expect(rem("text-box")).toBeGreaterThan(rem("nav-text"));
     expect(rem("text-title")).toBeGreaterThan(rem("text-box"));
   });
@@ -184,10 +197,14 @@ describe("padrão visual", () => {
       "classico",
     ];
     const pieces = readFileSync("src/ext/ui/theme/pieces.css", "utf8");
-    for (const id of PIECE_IDS.filter((p) => p !== "icons"))
-      for (const option of PIECES[id])
-        if (!base.includes(option))
+
+    for (const id of PIECE_IDS.filter((part) => part !== "icons")) {
+      for (const option of PIECES[id]) {
+        if (!base.includes(option)) {
           expect(pieces).toContain(`[data-ext-${id}="${option}"]`);
+        }
+      }
+    }
   });
 
   it("opção salva que não existe mais volta para a padrão", () => {
@@ -228,7 +245,11 @@ describe("padrão visual", () => {
     // A própria janela, ou o painel que ela mostra.
     const usesLayout = (path: string) => {
       const code = files[path];
-      if (/<AppView\b/.test(code)) return true;
+
+      if (/<AppView\b/.test(code)) {
+        return true;
+      }
+
       const folder = path.slice(0, path.lastIndexOf("/") + 1);
       return [...code.matchAll(/from "\.\/(\w+\.vue)"/g)].some(([, name]) =>
         /<AppView\b/.test(files[folder + name] ?? ""),

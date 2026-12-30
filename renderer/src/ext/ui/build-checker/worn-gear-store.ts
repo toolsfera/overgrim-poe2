@@ -17,11 +17,11 @@ defineExtStore("worn-gear", {
 });
 
 function isWorn(value: unknown): value is WornItem {
-  const w = value as Partial<WornItem> | null;
+  const partial = value as Partial<WornItem> | null;
   return (
-    typeof w?.item?.slot === "string" &&
-    typeof w.pob === "string" &&
-    typeof w.at === "number"
+    typeof partial?.item?.slot === "string" &&
+    typeof partial.pob === "string" &&
+    typeof partial.at === "number"
   );
 }
 
@@ -32,7 +32,11 @@ export function wornGearOf(key: string): WornItem[] {
 
 function save(key: string, worn: WornItem[]) {
   const next = { ...stored.value, [key]: worn };
-  if (!worn.length) Reflect.deleteProperty(next, key);
+
+  if (!worn.length) {
+    Reflect.deleteProperty(next, key);
+  }
+
   stored.value = next;
 }
 
@@ -40,7 +44,7 @@ export function undoWorn(key: string, slot: EquipmentSlot): void {
   const before = wornGearOf(key);
   save(
     key,
-    before.filter((w) => w.item.slot !== slot),
+    before.filter((item) => item.item.slot !== slot),
   );
   offerUndo("worn", () => save(key, before));
 }
@@ -59,15 +63,19 @@ export function wearItem(
   const key = selectedBuildKey.value;
   const warn = (message: string) =>
     showToast({ severity: "warn", summary: t(message), life: LIFE_MS });
+
   if (!build || !key) {
     warn("build_checker.worn.no_build");
     return;
   }
+
   const piece = wornPiece(item, build.character);
+
   if (!piece) {
     warn("build_checker.worn.not_gear");
     return;
   }
+
   const { worn, placed } = placeWorn(
     wornGearOf(key),
     build.pobItems,
@@ -98,7 +106,11 @@ export function captureWornItem(text: string, t: Translate): void {
   const item = isSimpleCopy(text)
     ? undefined
     : parseClipboard(text).unwrapOr(undefined);
-  if (item) return wearItem(item, t);
+
+  if (item) {
+    return wearItem(item, t);
+  }
+
   showToast({
     severity: "warn",
     summary: t(

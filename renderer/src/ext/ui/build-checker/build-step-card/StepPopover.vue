@@ -124,8 +124,8 @@ const props = defineProps<{
   gearRows: readonly UrgentGearRow[];
 }>();
 const emit = defineEmits<{
-  (e: "close" | "openChecker"): void;
-  (e: "skip", id: string): void;
+  (event: "close" | "openChecker"): void;
+  (event: "skip", id: string): void;
 }>();
 const { t } = useExtI18n();
 
@@ -135,9 +135,11 @@ const title = computed(() => {
       ? t("build_step.gems_pop_title", props.range)
       : t("build_step.respec.title", { level: props.respecLevel });
   }
+
   if (props.group === "priorities") {
     return t("build_step.priorities_pop_title");
   }
+
   return props.hasStep
     ? t("build_step.title", props.range)
     : t("build_step.respec.title", { level: props.respecLevel });

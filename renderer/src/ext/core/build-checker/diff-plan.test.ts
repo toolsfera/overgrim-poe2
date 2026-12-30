@@ -17,15 +17,17 @@ describe("diffAgainstPlan", () => {
     const findings = diffAgainstPlan(character, plan);
 
     // O personagem sintético usa Enfolding Dawn (pedido pelo guia) e não tem Bones of Ullr.
-    const uniques = findings.filter((f) => f.kind === "plan-unique-missing");
-    expect(uniques.map((f) => f.params)).toEqual([
+    const uniques = findings.filter(
+      (finding) => finding.kind === "plan-unique-missing",
+    );
+    expect(uniques.map((unique) => unique.params)).toEqual([
       { slot: "boots", unique: "Bones of Ullr" },
     ]);
 
     // Tudo o que é pedido como skill e não está no personagem aparece; o que está, não.
     const missingSkills = findings
-      .filter((f) => f.kind === "plan-skill-missing")
-      .map((f) => f.params.gem);
+      .filter((finding) => finding.kind === "plan-skill-missing")
+      .map((finding) => finding.params.gem);
     expect(missingSkills).not.toContain("Unearth");
     expect(missingSkills.length).toBeGreaterThan(0);
   });
@@ -52,8 +54,10 @@ describe("diffAgainstPlan", () => {
       ],
     };
     const findings = diffAgainstPlan(character, plan);
-    const supports = findings.filter((f) => f.kind === "plan-support-missing");
-    expect(supports.map((f) => f.params)).toContainEqual({
+    const supports = findings.filter(
+      (finding) => finding.kind === "plan-support-missing",
+    );
+    expect(supports.map((support) => support.params)).toContainEqual({
       gem: "Volcano",
       support: "Overabundance",
     });
@@ -81,8 +85,8 @@ describe("diffAgainstPlan", () => {
       ],
     };
     const missing = diffAgainstPlan(character, plan)
-      .filter((f) => f.kind === "plan-skill-missing")
-      .map((f) => f.params.gem);
+      .filter((finding) => finding.kind === "plan-skill-missing")
+      .map((finding) => finding.params.gem);
     expect(missing).toContain("Unearth");
   });
 });

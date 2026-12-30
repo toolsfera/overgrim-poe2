@@ -11,10 +11,12 @@ it("todo passo tem texto nos dois idiomas, e nenhum texto sobra", () => {
 });
 
 it("cada etapa tem um desenho na paginação e está junto das do mesmo assunto", () => {
-  for (const step of TOUR_STEPS)
+  for (const step of TOUR_STEPS) {
     expect(step.icon ?? step.art ?? step.opens, step.id).toBeTruthy();
+  }
+
   const order = TOUR_STEPS.map(({ chapter }) => TOUR_CHAPTERS.indexOf(chapter));
-  expect(order).toEqual([...order].sort((a, b) => a - b));
+  expect(order).toEqual([...order].sort((left, right) => left - right));
 });
 
 it("toda janela grande tem a sua etapa", () => {

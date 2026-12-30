@@ -61,9 +61,16 @@ const facts = computed(() => {
 });
 /** Sem build nem guia não há o que dizer. */
 const use = computed(() => {
-  if (!props.inUse.size) return [];
+  if (!props.inUse.size) {
+    return [];
+  }
+
   const found = props.inUse.get(props.gem.gem.name);
-  if (!found) return [t("reference.gems.use.none")];
+
+  if (!found) {
+    return [t("reference.gems.use.none")];
+  }
+
   return found.map(({ from, skill, level }) =>
     skill
       ? t(`reference.gems.use.${from}_support`, [localGemName(skill)])

@@ -62,10 +62,20 @@ function narrow(range: NumberRange, text: string): NumberRange {
     return range;
   }
 
-  const op = match[1] ?? "==";
-  const n = Number(match[2]);
-  const min = op === ">" ? n + 1 : op === "<" || op === "<=" ? undefined : n;
-  const max = op === "<" ? n - 1 : op === ">" || op === ">=" ? undefined : n;
+  const operation = match[1] ?? "==";
+  const value = Number(match[2]);
+  const min =
+    operation === ">"
+      ? value + 1
+      : operation === "<" || operation === "<="
+        ? undefined
+        : value;
+  const max =
+    operation === "<"
+      ? value - 1
+      : operation === ">" || operation === ">="
+        ? undefined
+        : value;
   return {
     min: min === undefined ? range.min : Math.max(min, range.min ?? min),
     max: max === undefined ? range.max : Math.min(max, range.max ?? max),
@@ -98,7 +108,7 @@ export function tierRule(block: FilterBlock): TierRule {
       rule.classes = quotedValues(text);
     } else if (keyword === "Rarity") {
       const all: string[] = text.match(/Normal|Magic|Rare|Unique/g) ?? [];
-      const any = NON_UNIQUE.every((r) => all.includes(r));
+      const any = NON_UNIQUE.every((text) => all.includes(text));
       rule.rarities = any ? [] : all;
     } else if (has(RANGES, keyword)) {
       const key = RANGES[keyword];

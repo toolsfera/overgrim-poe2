@@ -36,16 +36,19 @@ export function sortRows<T>(
   const text = new Intl.Collator(locale, { numeric: true });
   return rows
     .map((row, index) => ({ row, index, key: value(row) }))
-    .sort((a, b) => {
-      const emptyA = isEmpty(a.key);
-      const emptyB = isEmpty(b.key);
-      if (emptyA || emptyB)
-        return emptyA === emptyB ? a.index - b.index : emptyA ? 1 : -1;
+    .sort((left, right) => {
+      const emptyA = isEmpty(left.key);
+      const emptyB = isEmpty(right.key);
+
+      if (emptyA || emptyB) {
+        return emptyA === emptyB ? left.index - right.index : emptyA ? 1 : -1;
+      }
+
       const diff =
-        typeof a.key === "string" && typeof b.key === "string"
-          ? text.compare(a.key, b.key)
-          : Number(a.key) - Number(b.key);
-      return diff ? diff * sign : a.index - b.index;
+        typeof left.key === "string" && typeof right.key === "string"
+          ? text.compare(left.key, right.key)
+          : Number(left.key) - Number(right.key);
+      return diff ? diff * sign : left.index - right.index;
     })
     .map(({ row }) => row);
 }
@@ -60,9 +63,14 @@ export function nextSort<K extends string>(
   first: SortDirection = "asc",
   reset = false,
 ): SortState<K | ""> {
-  if (current.key !== key) return { key, direction: first };
-  if (reset && current.direction !== first)
+  if (current.key !== key) {
+    return { key, direction: first };
+  }
+
+  if (reset && current.direction !== first) {
     return { key: "", direction: "asc" };
+  }
+
   return { key, direction: current.direction === "asc" ? "desc" : "asc" };
 }
 
@@ -82,16 +90,22 @@ export function useSort<T, K extends string>(
       ? sortRows(rows.value, column.value, state.direction)
       : [...rows.value];
   });
+
   function sortBy(key: K) {
     Object.assign(
       state,
       nextSort(state, key, columns[key].first, initial.key === ""),
     );
   }
+
   /** Valor de `aria-sort` do `<th>` da coluna. */
   function ariaSort(key: K) {
-    if (state.key !== key) return undefined;
+    if (state.key !== key) {
+      return undefined;
+    }
+
     return state.direction === "asc" ? "ascending" : "descending";
   }
+
   return { sort: state, sorted, sortBy, ariaSort };
 }

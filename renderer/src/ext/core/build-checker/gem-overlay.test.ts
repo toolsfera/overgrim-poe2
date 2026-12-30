@@ -231,7 +231,9 @@ describe("uncutGemSuggestions e readyGemBuildHint", () => {
       { kind: "support", level: 4 },
       { cards, lowGems: [], gems: GEMS },
     );
-    expect(out.map((s) => s.gemRef)).toEqual(["Feeding Frenzy II"]);
+    expect(out.map((suggestion) => suggestion.gemRef)).toEqual([
+      "Feeding Frenzy II",
+    ]);
   });
 
   it("filtra skills de espírito faltando e skills de habilidade para subir nível", () => {
@@ -243,9 +245,9 @@ describe("uncutGemSuggestions e readyGemBuildHint", () => {
         gems: GEMS,
       },
     );
-    expect(spirit.map((s) => [s.kind, s.gemRef])).toEqual([
-      ["new-skill", "Ravenous Swarm"],
-    ]);
+    expect(
+      spirit.map((suggestion) => [suggestion.kind, suggestion.gemRef]),
+    ).toEqual([["new-skill", "Ravenous Swarm"]]);
 
     const skill = uncutGemSuggestions(
       { kind: "skill", level: 14 },
@@ -255,9 +257,9 @@ describe("uncutGemSuggestions e readyGemBuildHint", () => {
         gems: GEMS,
       },
     );
-    expect(skill.map((s) => [s.kind, s.gemRef])).toEqual([
-      ["level-up", "Frost Bomb"],
-    ]);
+    expect(
+      skill.map((suggestion) => [suggestion.kind, suggestion.gemRef]),
+    ).toEqual([["level-up", "Frost Bomb"]]);
   });
 
   it("indica se uma gema pronta entra na build, está equipada ou está fora", () => {

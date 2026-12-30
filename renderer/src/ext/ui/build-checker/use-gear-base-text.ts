@@ -11,10 +11,11 @@ export const joinNote = (...parts: string[]) =>
 export function useGearBaseText() {
   const { t, locale } = useExtI18n();
   const baseStats = (base: BaseItem) =>
-    STATS.filter((k) => base.stats[k]).map(
-      (k) =>
-        `${t(`reference.bases.stat.${k}`)} ${formatNumber(base.stats[k]!, locale.value)}`,
+    STATS.filter((key) => base.stats[key]).map(
+      (key) =>
+        `${t(`reference.bases.stat.${key}`)} ${formatNumber(base.stats[key]!, locale.value)}`,
     );
+
   /** "Escudo de energia 68", ou o implícito quando a base não tem número próprio. */
   function statsText(base: BaseItem): string {
     const parts = baseStats(base);
@@ -22,6 +23,7 @@ export function useGearBaseText() {
       ? parts.join(", ")
       : base.implicits.map((line) => tierModText(line).text).join(", ");
   }
+
   const levelText = (base: BaseItem) =>
     t("build_checker.hints.required", [base.level]);
   const skillLevels = (range: string) =>

@@ -68,16 +68,16 @@ export function gemSteps(
 
   for (const put of missing) {
     const family = familyOf(put);
-    const at = family
+    const index = family
       ? leaving.findIndex((name) => familyOf(name) === family)
       : -1;
 
-    if (at < 0) {
+    if (index < 0) {
       rest.push(put);
       continue;
     }
 
-    const [take] = leaving.splice(at, 1);
+    const [take] = leaving.splice(index, 1);
     steps.push({ kind: "upgrade", put, take, useless: useless.has(take) });
   }
 
@@ -106,6 +106,9 @@ export function gemSteps(
 
   return steps
     .map((step, index) => ({ step, index }))
-    .sort((a, b) => weightOf(b.step) - weightOf(a.step) || a.index - b.index)
+    .sort(
+      (left, right) =>
+        weightOf(right.step) - weightOf(left.step) || left.index - right.index,
+    )
     .map(({ step }) => step);
 }

@@ -22,7 +22,7 @@ const source: FilterDocument = {
     (i) =>
       i.kind !== "block" ||
       !i.lines.some(
-        (l) => !l.commented && l.keyword === "UnidentifiedItemTier",
+        (line) => !line.commented && line.keyword === "UnidentifiedItemTier",
       ),
   ),
 };
@@ -172,12 +172,14 @@ it("lê do filtro as classes e as melhores bases", () => {
 });
 
 it("a defesa principal ignora uma peça fora do padrão", () => {
-  const ev = { evasion: 100 };
-  expect(mainDefences([ev, ev, ev, { energyShield: 30 }])).toEqual(["evasion"]);
-  expect(mainDefences([{ evasion: 90, energyShield: 30 }, ev])).toEqual([
+  const event = { evasion: 100 };
+  expect(mainDefences([event, event, event, { energyShield: 30 }])).toEqual([
+    "evasion",
+  ]);
+  expect(mainDefences([{ evasion: 90, energyShield: 30 }, event])).toEqual([
     "evasion",
   ]);
   expect(mainDefences([])).toEqual([]);
-  expect(fitsDefences(ev, ["evasion", "armour"])).toBe(true);
+  expect(fitsDefences(event, ["evasion", "armour"])).toBe(true);
   expect(fitsDefences({ evasion: 9, armour: 9 }, ["evasion"])).toBe(false);
 });

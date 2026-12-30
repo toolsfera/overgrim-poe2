@@ -57,5 +57,5 @@ export function canSupport(support: Gem, skill: Gem): boolean {
 
 /** Suportes da lista que servem na habilidade, na ordem da lista. */
 export function supportsFor(skill: Gem, gems: readonly Gem[]): Gem[] {
-  return gems.filter((g) => canSupport(g, skill));
+  return gems.filter((gem) => canSupport(gem, skill));
 }

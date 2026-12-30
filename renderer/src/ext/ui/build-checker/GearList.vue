@@ -49,7 +49,7 @@ defineProps<{
   urgent: ReadonlySet<EquipmentSlot>;
   selected?: EquipmentSlot;
 }>();
-const emit = defineEmits<{ (e: "pick", slot: EquipmentSlot): void }>();
+const emit = defineEmits<{ (event: "pick", slot: EquipmentSlot): void }>();
 const { t } = useExtI18n();
 
 /** Numa única (ou onde o guia pede uma), a conta de mods não diz nada. */

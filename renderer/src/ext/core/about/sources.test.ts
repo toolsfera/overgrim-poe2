@@ -9,17 +9,17 @@ const FILE = new URL(
 
 describe("fontes do addon", () => {
   it("o JSON empacotado é lido inteiro, com textos em pt e en", () => {
-    const r = parseDataSources(readFileSync(FILE, "utf8"));
-    expect(r.isOk()).toBe(true);
-    const data = r._unsafeUnwrap();
+    const result = parseDataSources(readFileSync(FILE, "utf8"));
+    expect(result.isOk()).toBe(true);
+    const data = result._unsafeUnwrap();
     expect(data.sources.length).toBeGreaterThanOrEqual(5);
 
-    for (const s of data.sources) {
-      expect(s.feeds.pt).toBeTruthy();
-      expect(s.url.startsWith("https://")).toBe(true);
+    for (const source of data.sources) {
+      expect(source.feeds.pt).toBeTruthy();
+      expect(source.url.startsWith("https://")).toBe(true);
     }
 
-    expect(new Set(data.sources.map((s) => s.id)).size).toBe(
+    expect(new Set(data.sources.map((source) => source.id)).size).toBe(
       data.sources.length,
     );
   });

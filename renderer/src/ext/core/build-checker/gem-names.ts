@@ -23,5 +23,8 @@ export function gemDisplayName(gemId: string): string {
     .replace(/([A-Z])([A-Z][a-z])/g, "$1 $2")
     .trim();
   // Variantes de support têm o tier por extenso no id (`BrutalityTwo` = `Brutality II`).
-  return words.replace(/ (Two|Three|Four)$/, (_, n: string) => ` ${TIERS[n]}`);
+  return words.replace(
+    / (Two|Three|Four)$/,
+    (_, match: string) => ` ${TIERS[match]}`,
+  );
 }

@@ -23,21 +23,21 @@ export function useVendorSearch(blocks: Ref<SearchBlocks | null>) {
   });
 
   const vendorRows = computed(() => {
-    const list = (blocks.value?.vendor ?? []).map((v) => ({
-      id: v.id,
-      line: statLine(v.ref),
+    const list = (blocks.value?.vendor ?? []).map((block) => ({
+      id: block.id,
+      line: statLine(block.ref),
     }));
-    const texts = list.flatMap((r) =>
-      r.line ? [r.line.text, ...r.line.negatives] : [],
+    const texts = list.flatMap((result) =>
+      result.line ? [result.line.text, ...result.line.negatives] : [],
     );
-    return list.map((r) => {
-      const text = r.line?.text ?? "";
+    return list.map((result) => {
+      const text = result.line?.text ?? "";
       return {
-        id: r.id,
-        line: r.line,
+        id: result.id,
+        line: result.line,
         label: text.replace(/#/g, "X"),
         percent: text.includes("#%"),
-        others: texts.filter((x) => x !== text),
+        others: texts.filter((entry) => entry !== text),
       };
     });
   });
@@ -60,9 +60,13 @@ export function useVendorSearch(blocks: Ref<SearchBlocks | null>) {
     buildSearch({
       mode: vendor.mode,
       include: vendorRows.value
-        .filter((r) => r.line && vendor.rows[r.id]?.on)
-        .map((r) =>
-          statFragment(r.line!.text, r.others, vendor.rows[r.id].min || 0),
+        .filter((row) => row.line && vendor.rows[row.id]?.on)
+        .map((row) =>
+          statFragment(
+            row.line!.text,
+            row.others,
+            vendor.rows[row.id].min || 0,
+          ),
         ),
     }),
   );

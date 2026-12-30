@@ -86,15 +86,19 @@ export default defineComponent({
       async save() {
         // O texto vem de quem usa a busca, que só o devolve no próximo desenho.
         await nextTick();
-        if (!query.value) return;
+
+        if (!query.value) {
+          return;
+        }
+
         store.save(query.value);
         showToast({ summary: t("toast.search_saved"), detail: query.value });
       },
-      apply(q: string) {
-        emit("update:modelValue", q === query.value ? "" : q);
+      apply(text: string) {
+        emit("update:modelValue", text === query.value ? "" : text);
       },
-      remove(q: string) {
-        store.remove(q);
+      remove(text: string) {
+        store.remove(text);
       },
     };
   },

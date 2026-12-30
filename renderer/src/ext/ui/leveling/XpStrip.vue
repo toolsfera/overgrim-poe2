@@ -99,8 +99,8 @@ const props = withDefaults(
   { editable: true, resting: undefined },
 );
 const emit = defineEmits<{
-  (e: "level", value: number): void;
-  (e: "thin"): void;
+  (event: "level", value: number): void;
+  (event: "thin"): void;
 }>();
 const { t } = useExtI18n();
 

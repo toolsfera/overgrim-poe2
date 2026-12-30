@@ -13,20 +13,20 @@ export function escapeRegex(text: string): string {
   return text.replace(REGEX_SPECIAL, "\\$&");
 }
 
-function digitClass(lo: number, hi: number): string {
-  if (lo === 0 && hi === 9) {
+function digitClass(low: number, high: number): string {
+  if (low === 0 && high === 9) {
     return "\\d";
   }
 
-  if (lo === hi) {
-    return String(lo);
+  if (low === high) {
+    return String(low);
   }
 
-  if (hi - lo === 1) {
-    return `[${lo}${hi}]`;
+  if (high - low === 1) {
+    return `[${low}${high}]`;
   }
 
-  return `[${lo}-${hi}]`;
+  return `[${low}-${high}]`;
 }
 
 const group = (alts: string[]) =>
@@ -39,26 +39,26 @@ const group = (alts: string[]) =>
  * Sem mínimo útil (0 ou 1), qualquer número.
  */
 export function numberAtLeast(min: number): string {
-  const n = Math.min(999, Math.floor(min));
+  const minimum = Math.min(999, Math.floor(min));
 
-  if (!(n > 1)) {
+  if (!(minimum > 1)) {
     return "\\d+";
   }
 
-  const digits = String(n);
+  const digits = String(minimum);
   const len = digits.length;
   const alts: string[] = [];
 
   for (let i = 0; i < len; i++) {
-    const d = Number(digits[i]);
-    const lo = i === len - 1 ? d : d + 1;
+    const value = Number(digits[i]);
+    const low = i === len - 1 ? value : value + 1;
 
-    if (lo > 9) {
+    if (low > 9) {
       continue;
     }
 
     alts.push(
-      digits.slice(0, i) + digitClass(lo, 9) + "\\d".repeat(len - 1 - i),
+      digits.slice(0, i) + digitClass(low, 9) + "\\d".repeat(len - 1 - i),
     );
   }
 
@@ -70,11 +70,11 @@ export function numberAtLeast(min: number): string {
 export function numberInRange(min: number, max: number): string {
   const byPrefix = new Map<string, number[]>();
 
-  for (let v = Math.max(0, min); v <= max; v++) {
-    const s = String(v);
-    const prefix = s.slice(0, -1);
+  for (let value = Math.max(0, min); value <= max; value++) {
+    const text = String(value);
+    const prefix = text.slice(0, -1);
     const list = byPrefix.get(prefix) ?? [];
-    list.push(Number(s.at(-1)));
+    list.push(Number(text.at(-1)));
     byPrefix.set(prefix, list);
   }
 
@@ -97,7 +97,7 @@ export function numberInRange(min: number, max: number): string {
   return alts.length ? group(alts) : "";
 }
 
-const letters = (s: string) => s.replace(/[^\p{L}]/gu, "").length;
+const letters = (text: string) => text.replace(/[^\p{L}]/gu, "").length;
 
 /**
  * O trecho mais curto de `text` (palavras seguidas) que não aparece em nenhum
@@ -110,9 +110,9 @@ export function distinctiveChunk(text: string, others: string[]): string {
   const lines = text
     .toLowerCase()
     .split("\n")
-    .map((l) => l.trim().split(/\s+/).filter(Boolean));
-  const lowered = others.map((o) => o.toLowerCase());
-  const longest = Math.max(0, ...lines.map((w) => w.length));
+    .map((line) => line.trim().split(/\s+/).filter(Boolean));
+  const lowered = others.map((other) => other.toLowerCase());
+  const longest = Math.max(0, ...lines.map((line) => line.length));
 
   for (let size = 1; size <= longest; size++) {
     let best: string | undefined;
@@ -125,7 +125,7 @@ export function distinctiveChunk(text: string, others: string[]): string {
           continue;
         }
 
-        if (lowered.some((o) => o.includes(chunk))) {
+        if (lowered.some((text) => text.includes(chunk))) {
           continue;
         }
 
@@ -140,8 +140,8 @@ export function distinctiveChunk(text: string, others: string[]): string {
     }
   }
 
-  const first = lines.find((w) => w.length) ?? [];
-  return first.filter((w) => !w.includes("#")).join(" ");
+  const first = lines.find((line) => line.length) ?? [];
+  return first.filter((text) => !text.includes("#")).join(" ");
 }
 
 /**
@@ -228,13 +228,13 @@ export function buildSearch(opts: {
     if (opts.mode === "any") {
       terms.push(`"${include.join("|")}"`);
     } else {
-      terms.push(...include.map((f) => `"${f}"`));
+      terms.push(...include.map((text) => `"${text}"`));
     }
   }
 
-  for (const e of opts.extra ?? []) {
-    if (e) {
-      terms.push(e);
+  for (const text of opts.extra ?? []) {
+    if (text) {
+      terms.push(text);
     }
   }
 

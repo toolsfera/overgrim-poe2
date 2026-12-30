@@ -82,7 +82,11 @@ const { t } = useExtI18n();
 const groups = computed(() =>
   RESALE_GROUPS.flatMap((id) => {
     const bases = resaleBases.value.filter((base) => base.group === id);
-    if (!bases.length) return [];
+
+    if (!bases.length) {
+      return [];
+    }
+
     const { visuals, type } = bases[0];
     return [{ id, bases, sound: visuals.sound, type }];
   }),

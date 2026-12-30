@@ -121,19 +121,19 @@ function matchingBrace(source: string, start: number): number {
   let inString = false;
 
   for (let i = start; i < source.length; i++) {
-    const ch = source[i];
+    const text = source[i];
 
     if (inString) {
-      if (ch === "\\") {
+      if (text === "\\") {
         i++;
-      } else if (ch === '"') {
+      } else if (text === '"') {
         inString = false;
       }
-    } else if (ch === '"') {
+    } else if (text === '"') {
       inString = true;
-    } else if (ch === "{") {
+    } else if (text === "{") {
       depth++;
-    } else if (ch === "}" && --depth === 0) {
+    } else if (text === "}" && --depth === 0) {
       return i;
     }
   }

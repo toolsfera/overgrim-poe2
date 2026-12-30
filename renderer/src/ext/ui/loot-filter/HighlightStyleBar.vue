@@ -62,7 +62,7 @@ defineProps<{
   resetLabel: string;
   note: string;
 }>();
-const emit = defineEmits<{ (e: "edit", edit: VisualEdit): void }>();
+const emit = defineEmits<{ (event: "edit", edit: VisualEdit): void }>();
 const { t } = useExtI18n();
 const open = ref(false);
 </script>

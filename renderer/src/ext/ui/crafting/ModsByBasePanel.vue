@@ -139,32 +139,36 @@ export default defineComponent({
     const query = ref("");
 
     loadModTiers()
-      .then((r) =>
-        r.match(
+      .then((result) =>
+        result.match(
           (value) => {
             data.value = value;
+
             if (!value.bases[state.base]) {
               state.base =
                 Object.keys(value.bases).find(
-                  (b) => value.bases[b].type === "Boots",
+                  (key) => value.bases[key].type === "Boots",
                 ) ??
                 Object.keys(value.bases)[0] ??
                 "";
             }
           },
-          (e) => (error.value = e),
+          (reason) => (error.value = reason),
         ),
       )
-      .catch((e: unknown) => (error.value = String(e)));
+      .catch((failure: unknown) => (error.value = String(failure)));
 
     const pool = useModPool(data);
     const mods = useModColumns(data, query, pool.itemClass);
 
     const { current, open, pick } = useCatalog(
       computed(() =>
-        mods.columns.value.flatMap((c) => [...c.groups, ...c.locked]),
+        mods.columns.value.flatMap((column) => [
+          ...column.groups,
+          ...column.locked,
+        ]),
       ),
-      (g) => `${g.side}:${g.key}`,
+      (group) => `${group.side}:${group.key}`,
     );
 
     const headNote = computed(() =>
@@ -181,6 +185,7 @@ export default defineComponent({
     );
 
     const openWidget = useOpenWidget();
+
     function openBases() {
       showBases(pool.itemClass.value);
       openWidget?.("ext-bases");

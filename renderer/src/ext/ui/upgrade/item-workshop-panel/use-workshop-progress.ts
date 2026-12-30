@@ -12,6 +12,7 @@ export function useWorkshopProgress(
   const progress = useToolStorage<Progress>("workshop-progress", {});
   const progressOf = (key: string) =>
     progress.value?.[candidateId()]?.[key] ?? { done: false, cost: 0 };
+
   function update(
     key: string,
     patch: Partial<{ done: boolean; cost: number }>,
@@ -22,11 +23,14 @@ export function useWorkshopProgress(
     all[candidateId()] = entry;
     progress.value = all;
   }
+
   const setDone = (key: string, done: boolean) => update(key, { done });
+
   function setCost(key: string, raw: string) {
     const cost = Number(raw);
     update(key, { cost: Number.isFinite(cost) && cost > 0 ? cost : 0 });
   }
+
   const nextIndex = computed(() =>
     steps.value.findIndex(
       (step) => step.trackable && !progressOf(step.key).done,

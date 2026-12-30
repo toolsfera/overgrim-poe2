@@ -84,18 +84,23 @@ export function takenSet(char = campaignLive.charName): Set<string> {
   return new Set(campaignLive.taken[char] ?? []);
 }
 
-export function setRewardTaken(reward: QuestReward, on: boolean): void {
-  setMarked(rewardKey(reward), on);
+export function setRewardTaken(reward: QuestReward, enabled: boolean): void {
+  setMarked(rewardKey(reward), enabled);
 }
 
 /** Marca uma recompensa ou um chefe/baú da área (`SightRow.key`) como feito. */
-export function setMarked(key: string, on: boolean): void {
+export function setMarked(key: string, enabled: boolean): void {
   const char = campaignLive.charName;
   const current = new Set(campaignLive.taken[char] ?? []);
-  if (on) current.add(key);
-  else current.delete(key);
+
+  if (enabled) {
+    current.add(key);
+  } else {
+    current.delete(key);
+  }
+
   // Desmarcado à mão fica anotado: reler o log antigo não pode marcar de novo.
-  setFightMark(key, on ? undefined : "open");
+  setFightMark(key, enabled ? undefined : "open");
   campaignLive.taken = { ...campaignLive.taken, [char]: [...current] };
   saveTakenRewards(campaignLive.taken);
 }
@@ -103,8 +108,13 @@ export function setMarked(key: string, on: boolean): void {
 function setFightMark(key: string, mark: FightMark | undefined): void {
   const char = campaignLive.charName;
   const marks = { ...campaignLive.fights[char] };
-  if (mark) marks[key] = mark;
-  else Reflect.deleteProperty(marks, key);
+
+  if (mark) {
+    marks[key] = mark;
+  } else {
+    Reflect.deleteProperty(marks, key);
+  }
+
   campaignLive.fights = { ...campaignLive.fights, [char]: marks };
   saveFightMarks(campaignLive.fights);
 }
@@ -112,22 +122,31 @@ function setFightMark(key: string, mark: FightMark | undefined): void {
 /** O que se sabe de um lugar da área para o personagem de agora. */
 export function sightState(key: string): SightState {
   const char = campaignLive.charName;
-  if (campaignLive.taken[char]?.includes(key)) return "done";
+
+  if (campaignLive.taken[char]?.includes(key)) {
+    return "done";
+  }
+
   return campaignLive.fights[char]?.[key] === "likely" ? "likely" : "open";
 }
 
 /** O nome do personagem apareceu: o que foi marcado sem nome passa a ser dele. */
 function setCharacter(name: string) {
-  if (!name || name === campaignLive.charName) return;
+  if (!name || name === campaignLive.charName) {
+    return;
+  }
+
   const unnamed = campaignLive.taken[""];
   campaignLive.charName = name;
   const unnamedArea = campaignLive.furthest[""];
+
   if (unnamedArea && !campaignLive.furthest[name]) {
     const next = { ...campaignLive.furthest, [name]: unnamedArea };
     Reflect.deleteProperty(next, "");
     campaignLive.furthest = next;
     saveFurthestAreas(next);
   }
+
   if (unnamed?.length) {
     const known = campaignLive.taken[name] ?? [];
     const next = {
@@ -145,9 +164,16 @@ let tracker: FightTracker | undefined;
 let queue: Promise<void> = Promise.resolve();
 
 async function ensureData(): Promise<CampaignData | undefined> {
-  if (data) return data;
+  if (data) {
+    return data;
+  }
+
   const campaign = await loadCampaign();
-  if (campaign.isErr()) return undefined;
+
+  if (campaign.isErr()) {
+    return undefined;
+  }
+
   await Promise.all([loadSights(), toolStorageReady("sight-updates")]);
   data = campaign.value;
   tracker = createFightTracker(data, () => areaSights.value);
@@ -155,24 +181,31 @@ async function ensureData(): Promise<CampaignData | undefined> {
 }
 
 /** Processa na ordem do log, depois de carregar as áreas uma vez. */
-function withData(fn: (d: CampaignData) => void) {
+function withData(action: (data: CampaignData) => void) {
   queue = queue
     .then(async () => {
-      const d = await ensureData();
-      if (d) fn(d);
+      const data = await ensureData();
+
+      if (data) {
+        action(data);
+      }
     })
     .catch(() => undefined);
 }
 
 function autoMark(text: string) {
-  withData((d) => {
+  withData((data) => {
     const reward = matchReward(
-      d,
+      data,
       text,
       { areaId: campaignLive.areaId },
       takenSet(),
     );
-    if (!reward) return;
+
+    if (!reward) {
+      return;
+    }
+
     setRewardTaken(reward, true);
     campaignLive.lastAuto = rewardKey(reward);
   });
@@ -181,16 +214,23 @@ function autoMark(text: string) {
 /** Um chefe com recompensa nunca fica "feito" só pela luta: o item dele ainda precisa ser usado. */
 function markFight({ area, sight, sure }: FightResult): void {
   const key = sightKey(area, sight);
-  if (sightState(key) === "done") return;
-  if (sure && !sight.reward) setMarked(key, true);
-  else setFightMark(key, "likely");
+
+  if (sightState(key) === "done") {
+    return;
+  }
+
+  if (sure && !sight.reward) {
+    setMarked(key, true);
+  } else {
+    setFightMark(key, "likely");
+  }
 }
 
 /** A última linha do log que o histórico já contou. */
 let countedUntil = { ts: 0, ms: 0 };
-const isCounted = (e: ClientLogEvent) =>
-  e.ts < countedUntil.ts ||
-  (e.ts === countedUntil.ts && e.ms <= countedUntil.ms);
+const isCounted = (event: ClientLogEvent) =>
+  event.ts < countedUntil.ts ||
+  (event.ts === countedUntil.ts && event.ms <= countedUntil.ms);
 
 const LOG_LINE =
   /^(\d{4}\/\d{2}\/\d{2} \d{2}:\d{2}:\d{2}) (\d+) [a-f0-9]+ \[\S+ \S+ \S+\] (.*)$/;
@@ -204,26 +244,40 @@ let historyInFlight = false;
 const SAFE_ZONE = /town|hideout/i;
 
 export function loadCampaignHistory(): void {
-  if (historyInFlight || (historyLoaded && campaignLive.areaId)) return;
+  if (historyInFlight || (historyLoaded && campaignLive.areaId)) {
+    return;
+  }
+
   historyInFlight = true;
   queue = queue
     .then(async () => {
       const response = await fetchCampaignLog();
-      if (response.isErr() || !response.value.ok || !response.value.enabled)
+
+      if (response.isErr() || !response.value.ok || !response.value.enabled) {
         return;
+      }
+
       const log = response.value.lines.flatMap((line) => {
         const [, date, ms, text] = LOG_LINE.exec(line) ?? [];
-        if (!text) return [];
+
+        if (!text) {
+          return [];
+        }
+
         const event = parseClientLogText(text, date, Number(ms), 0);
         // O jogo pode ter mudado de idioma: o EE2 só lê a subida de nível no de agora.
         const level = event.type === "log" && levelUpOf(text.slice(2));
-        if (!level) return [{ text, event }];
-        const { ts } = event;
+
+        if (!level) {
+          return [{ text, event }];
+        }
+
+        const { ts: timestamp } = event;
         return [
           {
             text,
             event: {
-              ts,
+              ts: timestamp,
               ms: event.ms,
               type: "level-up" as const,
               level: level.level,
@@ -233,9 +287,10 @@ export function loadCampaignHistory(): void {
           },
         ];
       });
-      const d = await ensureData();
-      if (d) {
-        replay(d, log);
+      const data = await ensureData();
+
+      if (data) {
+        replay(data, log);
         historyLoaded = true;
       }
     })
@@ -249,30 +304,43 @@ export function loadCampaignHistory(): void {
 const replayed = new Set<string>();
 
 function replay(
-  d: CampaignData,
+  data: CampaignData,
   log: { text: string; event: ClientLogEvent }[],
 ): void {
   const last = log[log.length - 1]?.event;
-  if (!tracker || !last) return;
+
+  if (!tracker || !last) {
+    return;
+  }
+
   let currentZone = "";
   let lastAny: Extract<ClientLogEvent, { type: "level-up" }> | undefined;
   let lastCombat: Extract<ClientLogEvent, { type: "level-up" }> | undefined;
   const tagged = log.map((entry) => {
-    if (entry.event.type === "load-zone") currentZone = entry.event.zone;
+    if (entry.event.type === "load-zone") {
+      currentZone = entry.event.zone;
+    }
+
     if (entry.event.type === "level-up") {
       lastAny = entry.event;
+
       if (!currentZone || !SAFE_ZONE.test(currentZone)) {
         lastCombat = entry.event;
       }
     }
+
     return {
       entry,
       inSafeZone: Boolean(currentZone && SAFE_ZONE.test(currentZone)),
     };
   });
   const picked = lastCombat ?? lastAny;
+
   if (picked) {
-    if (!campaignLive.charName) setCharacter(picked.charName);
+    if (!campaignLive.charName) {
+      setCharacter(picked.charName);
+    }
+
     if (
       campaignLive.charLevel === 0 &&
       picked.charName === campaignLive.charName
@@ -281,6 +349,7 @@ function replay(
       campaignLive.charLevel = picked.level;
     }
   }
+
   const filteredLog = tagged
     .filter(({ entry, inSafeZone }) => {
       if (
@@ -291,6 +360,7 @@ function replay(
       ) {
         return false;
       }
+
       return true;
     })
     .map(({ entry }) => entry);
@@ -301,105 +371,154 @@ function replay(
   let areaId = "";
   let areaLevel = 0;
   let furthestArea = "";
+
   for (const { text, event } of ofCharacter(
     filteredLog,
     campaignLive.charName,
   )) {
     for (const result of tracker.feed(event, text)) {
-      if (!touched.has(sightKey(result.area, result.sight))) markFight(result);
+      if (!touched.has(sightKey(result.area, result.sight))) {
+        markFight(result);
+      }
     }
+
     if (event.type === "load-zone") {
       visitEndgameZone(campaignLive.charName, event.zone);
-      if (findArea(d, event.zone)) {
+
+      if (findArea(data, event.zone)) {
         areaId = event.zone;
         areaLevel = event.areaLevel;
         furthestArea = furtherArea(
-          d.areas,
+          data.areas,
           furthestArea || undefined,
           event.zone,
         );
       }
-      if (!campaignLive.seen) enterZone(event.zone, event.areaLevel);
+
+      if (!campaignLive.seen) {
+        enterZone(event.zone, event.areaLevel);
+      }
     }
+
     const bonus = bonusLine(event);
     // As já marcadas entram na conta, senão a mesma linha do log marcaria outra recompensa.
-    const reward = bonus && matchReward(d, bonus, { areaId }, replayed);
-    if (!reward) continue;
+    const reward = bonus && matchReward(data, bonus, { areaId }, replayed);
+
+    if (!reward) {
+      continue;
+    }
+
     replayed.add(rewardKey(reward));
-    if (!touched.has(rewardKey(reward))) setRewardTaken(reward, true);
+
+    if (!touched.has(rewardKey(reward))) {
+      setRewardTaken(reward, true);
+    }
   }
+
   if (!areaId) {
     // Generating level sempre vem do cliente local: serve de reserva se o nome não casou.
     for (const { event } of log) {
-      if (event.type !== "load-zone") continue;
-      if (!findArea(d, event.zone)) continue;
+      if (event.type !== "load-zone") {
+        continue;
+      }
+
+      if (!findArea(data, event.zone)) {
+        continue;
+      }
+
       areaId = event.zone;
       areaLevel = event.areaLevel;
       furthestArea = furtherArea(
-        d.areas,
+        data.areas,
         furthestArea || undefined,
         event.zone,
       );
     }
   }
-  if (furthestArea) reachArea(d, furthestArea);
+
+  if (furthestArea) {
+    reachArea(data, furthestArea);
+  }
+
   // Uma área nova que chegou enquanto o histórico era lido vale mais que ele.
   if (areaId && !campaignLive.areaId) {
     campaignLive.areaId = areaId;
     campaignLive.areaLevel = areaLevel;
+
     if (campaignLive.source === "unknown") {
       campaignLive.source = "historical";
     }
   }
+
   if (last.ts && !campaignLive.lastEventTs) {
     campaignLive.lastEventTs = last.ts;
   }
+
   countedUntil = { ts: last.ts, ms: last.ms };
 }
-function bonusLine(e: ClientLogEvent): string | undefined {
-  if (e.type === "permanent-bonus") return e.permanentBonus;
-  if (e.type === "skill-point" && e.pointType === "weapon-set")
-    return weaponSetPointsLine(e.points);
+
+function bonusLine(event: ClientLogEvent): string | undefined {
+  if (event.type === "permanent-bonus") {
+    return event.permanentBonus;
+  }
+
+  if (event.type === "skill-point" && event.pointType === "weapon-set") {
+    return weaponSetPointsLine(event.points);
+  }
+
   return undefined;
 }
 
-function reachArea(d: CampaignData, zone: string) {
+function reachArea(data: CampaignData, zone: string) {
   const char = campaignLive.charName;
   const current = campaignLive.furthest[char];
-  const next = furtherArea(d.areas, current, zone);
-  if (next === current) return;
+  const next = furtherArea(data.areas, current, zone);
+
+  if (next === current) {
+    return;
+  }
+
   campaignLive.furthest = { ...campaignLive.furthest, [char]: next };
   saveFurthestAreas(campaignLive.furthest);
 }
 
 function enterZone(zone: string, level: number): void {
   campaignLive.zone = zone;
-  if (!restingPlace(zone)) campaignLive.fightLevel = level;
+
+  if (!restingPlace(zone)) {
+    campaignLive.fightLevel = level;
+  }
 }
 
 /** Chamado pelo useClientLog do EE2 a cada evento lido do Client.txt. */
-export function handleCampaignLogEvent(e: ClientLogEvent, text = ""): void {
+export function handleCampaignLogEvent(event: ClientLogEvent, text = ""): void {
   withData(() => {
-    if (!isCounted(e)) tracker?.feed(e, text).forEach(markFight);
+    if (!isCounted(event)) {
+      tracker?.feed(event, text).forEach(markFight);
+    }
   });
-  switch (e.type) {
+
+  switch (event.type) {
     case "load-zone":
       campaignLive.seen = true;
       campaignLive.source = "live";
-      campaignLive.lastEventTs = e.ts || Date.now();
-      enterZone(e.zone, e.areaLevel);
-      visitEndgameZone(campaignLive.charName, e.zone);
-      withData((d) => {
-        if (findArea(d, e.zone)) {
-          campaignLive.areaId = e.zone;
-          campaignLive.areaLevel = e.areaLevel;
-          reachArea(d, e.zone);
+      campaignLive.lastEventTs = event.ts || Date.now();
+      enterZone(event.zone, event.areaLevel);
+      visitEndgameZone(campaignLive.charName, event.zone);
+      withData((data) => {
+        if (findArea(data, event.zone)) {
+          campaignLive.areaId = event.zone;
+          campaignLive.areaLevel = event.areaLevel;
+          reachArea(data, event.zone);
         }
       });
       break;
     case "player-death":
       // Mortes de outros no grupo também saem no log.
-      if (campaignLive.charName && e.charName !== campaignLive.charName) break;
+      if (campaignLive.charName && event.charName !== campaignLive.charName) {
+        break;
+      }
+
       campaignLive.deaths = {
         ...campaignLive.deaths,
         [campaignLive.zone]: (campaignLive.deaths[campaignLive.zone] ?? 0) + 1,
@@ -409,31 +528,38 @@ export function handleCampaignLogEvent(e: ClientLogEvent, text = ""): void {
       if (
         SAFE_ZONE.test(campaignLive.zone) &&
         campaignLive.charName &&
-        e.charName !== campaignLive.charName
-      )
+        event.charName !== campaignLive.charName
+      ) {
         break;
+      }
+
       campaignLive.seen = true;
       campaignLive.source = "live";
-      campaignLive.lastEventTs = e.ts || Date.now();
-      setCharacter(e.charName);
-      campaignLive.charClass = e.charClass;
-      campaignLive.charLevel = e.level;
+      campaignLive.lastEventTs = event.ts || Date.now();
+      setCharacter(event.charName);
+      campaignLive.charClass = event.charClass;
+      campaignLive.charLevel = event.level;
       break;
     case "permanent-bonus":
       campaignLive.seen = true;
       campaignLive.source = "live";
-      campaignLive.lastEventTs = e.ts || Date.now();
-      setCharacter(e.charName);
+      campaignLive.lastEventTs = event.ts || Date.now();
+      setCharacter(event.charName);
       withData(() => {
-        if (!isCounted(e)) autoMark(e.permanentBonus);
+        if (!isCounted(event)) {
+          autoMark(event.permanentBonus);
+        }
       });
       break;
     case "skill-point":
-      if (e.pointType === "weapon-set") {
+      if (event.pointType === "weapon-set") {
         withData(() => {
-          if (!isCounted(e)) autoMark(weaponSetPointsLine(e.points));
+          if (!isCounted(event)) {
+            autoMark(weaponSetPointsLine(event.points));
+          }
         });
       }
+
       break;
     default:
       break;

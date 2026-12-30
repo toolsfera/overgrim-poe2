@@ -46,7 +46,10 @@ export function useFilterDraft(
   );
   const classLabel = computed(() => className(state.itemClass));
   const filterContext = computed(() => {
-    if (!rows.value.length && !selectedBases.value.length) return null;
+    if (!rows.value.length && !selectedBases.value.length) {
+      return null;
+    }
+
     const analysis = selectedBuild.value;
     return {
       itemClass: classLabel.value,
@@ -61,12 +64,17 @@ export function useFilterDraft(
       },
       candidates: [...rows.value]
         .sort(
-          (a, b) =>
+          (left, right) =>
             Number(
-              Boolean(b.craftingPriority || selectedSet.value.has(b.base.name)),
+              Boolean(
+                right.craftingPriority ||
+                selectedSet.value.has(right.base.name),
+              ),
             ) -
             Number(
-              Boolean(a.craftingPriority || selectedSet.value.has(a.base.name)),
+              Boolean(
+                left.craftingPriority || selectedSet.value.has(left.base.name),
+              ),
             ),
         )
         .slice(0, 24)
@@ -79,12 +87,15 @@ export function useFilterDraft(
         })),
     };
   });
+
   function setFilterBases(names: string[]) {
     filterDraft.value = { ...filterDraft.value, names };
   }
+
   function setFilterLevel(level: number | "") {
     filterDraft.value = { names: selectedBases.value, level };
   }
+
   function toggleFilterBase(name: string) {
     setFilterBases(
       selectedSet.value.has(name)
@@ -92,6 +103,7 @@ export function useFilterDraft(
         : [...selectedBases.value, name],
     );
   }
+
   function addSuggested() {
     setFilterBases([...selectedBases.value, ...suggestedBases.value]);
   }

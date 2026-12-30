@@ -26,9 +26,10 @@ export function useFitBuild(category: () => ItemCategory | undefined): {
   if (!started) {
     started = true;
     loadGems()
-      .then((r) => r.map((list) => (gems.value = list)))
+      .then((result) => result.map((list) => (gems.value = list)))
       .catch(() => (started = false));
   }
+
   const fitBuild = computed<BuildForFit | null>(() => {
     const build = selectedBuild.value;
     return build

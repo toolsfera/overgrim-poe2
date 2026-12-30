@@ -23,15 +23,15 @@ interface Box {
   bottom: number;
 }
 
-export function boxesOverlap(a: Box, b: Box): boolean {
+export function boxesOverlap(left: Box, right: Box): boolean {
   return (
-    a.left < a.right &&
-    a.top < a.bottom &&
-    b.left < b.right &&
-    b.top < b.bottom &&
-    a.left < b.right &&
-    a.right > b.left &&
-    a.top < b.bottom &&
-    a.bottom > b.top
+    left.left < left.right &&
+    left.top < left.bottom &&
+    right.left < right.right &&
+    right.top < right.bottom &&
+    left.left < right.right &&
+    left.right > right.left &&
+    left.top < right.bottom &&
+    left.bottom > right.top
   );
 }

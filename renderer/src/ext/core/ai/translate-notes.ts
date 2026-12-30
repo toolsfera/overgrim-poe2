@@ -47,11 +47,14 @@ export function parseTranslationOutput(
 
   try {
     parsed = JSON.parse(output.slice(start, end + 1));
-  } catch (e) {
-    return err(`invalid JSON: ${(e as Error).message}`);
+  } catch (error) {
+    return err(`invalid JSON: ${(error as Error).message}`);
   }
 
-  if (!Array.isArray(parsed) || !parsed.every((s) => typeof s === "string")) {
+  if (
+    !Array.isArray(parsed) ||
+    !parsed.every((text) => typeof text === "string")
+  ) {
     return err("the answer is not an array of strings");
   }
 

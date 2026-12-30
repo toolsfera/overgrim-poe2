@@ -134,8 +134,15 @@ function fmt(value: number, locale: string, maxDecimals = 2): string {
 
 function fmtSigned(value: number, locale: string, maxDecimals = 2): string {
   const formatted = fmt(Math.abs(value), locale, maxDecimals);
-  if (value > 0) return `+${formatted}`;
-  if (value < 0) return `-${formatted}`;
+
+  if (value > 0) {
+    return `+${formatted}`;
+  }
+
+  if (value < 0) {
+    return `-${formatted}`;
+  }
+
   return "0";
 }
 
@@ -153,12 +160,15 @@ export function formatAnswerExplain(
         ? msg.wornBySlot(input.slotLabel ?? "")
         : msg.wornByMods(input.slotLabel ?? ""),
     ];
+
     if (rows.length) {
-      const covered = rows.filter((r) => r.hasCandidate);
+      const covered = rows.filter((row) => row.hasCandidate);
+
       if (covered.length) {
         const list = covered
           .map(
-            (r) => `${r.rank ? `#${r.rank} ` : ""}${r.label} (${r.candidate})`,
+            (row) =>
+              `${row.rank ? `#${row.rank} ` : ""}${row.label} (${row.candidate})`,
           )
           .join(", ");
         paragraphs.push(msg.wornPriorities(list, covered.length, rows.length));
@@ -166,6 +176,7 @@ export function formatAnswerExplain(
         paragraphs.push(msg.wornNoPriorities);
       }
     }
+
     paragraphs.push(msg.wornRule(marginPct));
     return { title: msg.wornTitle, body: paragraphs.join("\n\n") };
   }
@@ -189,8 +200,13 @@ export function formatAnswerExplain(
 
     const statLines: string[] = [];
     rows.forEach((row) => {
-      if (!row.hasCurrent && !row.hasCandidate) return;
-      const compRow = comp.rows.find((cr) => cr.priority.template === row.key);
+      if (!row.hasCurrent && !row.hasCandidate) {
+        return;
+      }
+
+      const compRow = comp.rows.find(
+        (compareRow) => compareRow.priority.template === row.key,
+      );
       const weight = row.weight ?? compRow?.weight ?? 1;
       const contrib = row.contribution ?? compRow?.contribution ?? 0;
       statLines.push(
@@ -204,6 +220,7 @@ export function formatAnswerExplain(
         ),
       );
     });
+
     if (statLines.length) {
       paragraphs.push(statLines.join("\n"));
     }
@@ -225,9 +242,11 @@ export function formatAnswerExplain(
         verdict,
       ),
     );
+
     if (input.potentialBeats) {
       paragraphs.push(msg.potentialBeats);
     }
+
     return { title: msg.compareTitle, body: paragraphs.join("\n\n") };
   }
 

@@ -11,7 +11,7 @@ type Entry = { hotkey?: string | null };
 export function configHotkeys(config: Config): string[] {
   const out: Array<string | null | undefined> = [
     config.overlayKey,
-    ...config.commands.map((c) => c.hotkey),
+    ...config.commands.map((command) => command.hotkey),
   ];
 
   for (const widget of config.widgets) {
@@ -33,7 +33,7 @@ export function configHotkeys(config: Config): string[] {
     };
 
     if (enableHotkeys && Array.isArray(entries)) {
-      out.push(...entries.map((e) => e.hotkey));
+      out.push(...entries.map((entry) => entry.hotkey));
     }
   }
 
@@ -58,7 +58,7 @@ export function configHotkeys(config: Config): string[] {
   );
 
   if (gameSearch.hotkeysEnabled) {
-    out.push(...gameSearch.saved.map((s) => s.hotkey));
+    out.push(...gameSearch.saved.map((search) => search.hotkey));
   }
 
   return out.filter((key): key is string => !!key);

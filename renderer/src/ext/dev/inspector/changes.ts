@@ -14,13 +14,18 @@ export interface StyleChange {
 }
 
 /** Aumenta ou diminui o número em que o cursor está: "8px 12px" na posição 6 vira "8px 13px". */
-export function nudge(text: string, caret: number, by: number): string {
+export function nudge(text: string, caret: number, value: number): string {
   for (const match of text.matchAll(/-?\d*\.?\d+/g)) {
     const end = match.index + match[0].length;
-    if (caret < match.index || caret > end) continue;
-    const next = Math.round((Number(match[0]) + by) * 100) / 100;
+
+    if (caret < match.index || caret > end) {
+      continue;
+    }
+
+    const next = Math.round((Number(match[0]) + value) * 100) / 100;
     return text.slice(0, match.index) + next + text.slice(end);
   }
+
   return text;
 }
 
@@ -30,6 +35,7 @@ export function changesAsJson(
   screen: string,
 ): string {
   const elements = new Map<string, Record<string, unknown>>();
+
   for (const change of changes) {
     const { file, selector, everyone, inside, text, prop } = change;
     const where = everyone
@@ -48,6 +54,7 @@ export function changesAsJson(
     });
     elements.set(key, entry);
   }
+
   return JSON.stringify(
     { tela: screen, elementos: [...elements.values()] },
     null,

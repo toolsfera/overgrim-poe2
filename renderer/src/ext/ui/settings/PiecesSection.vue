@@ -33,7 +33,9 @@ import SkinSample from "./SkinSample.vue";
 
 /** As opções de cada peça visual, cada uma com o seu exemplo: só ele muda até salvar. */
 const props = defineProps<{ modelValue: Pieces; saved: AppearanceSettings }>();
-const emit = defineEmits<{ (e: "update:modelValue", value: Pieces): void }>();
+const emit = defineEmits<{
+  (event: "update:modelValue", value: Pieces): void;
+}>();
 const { t } = useExtI18n();
 
 const tabs = (id: PieceId) =>

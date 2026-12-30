@@ -123,26 +123,26 @@ const props = defineProps<{
   char: string;
   canOpenMechanic?: boolean;
 }>();
-const emit = defineEmits<{ (e: "boss" | "mechanic", id: string): void }>();
+const emit = defineEmits<{ (event: "boss" | "mechanic", id: string): void }>();
 const { t } = useExtI18n();
 const { name } = useNames();
 
 const rows = computed(() =>
-  props.objectives.map((o) => ({
-    ...o,
-    state: objectiveState(o, props.marks),
+  props.objectives.map((objective) => ({
+    ...objective,
+    state: objectiveState(objective, props.marks),
   })),
 );
 const next = computed(() =>
-  rows.value.find((r) => r.group === "path" && r.state !== "done"),
+  rows.value.find((row) => row.group === "path" && row.state !== "done"),
 );
 const groups = computed(() =>
   OBJECTIVE_GROUPS.map((id) => {
-    const list = rows.value.filter((r) => r.group === id);
-    const done = list.filter((r) => r.state === "done").length;
+    const list = rows.value.filter((row) => row.group === id);
+    const done = list.filter((row) => row.state === "done").length;
     return {
       id,
-      rows: list.filter((r) => r.id !== next.value?.id),
+      rows: list.filter((row) => row.id !== next.value?.id),
       progress: done / list.length,
       count: t("endgame.progress", [done, list.length]),
       hint:

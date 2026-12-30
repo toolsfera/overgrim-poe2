@@ -19,14 +19,14 @@ export interface AreaRow {
 function joinLines(lines: string[]) {
   const views = lines.map(tierModText);
   return {
-    text: views.map((v) => v.text).join(", "),
-    translated: views.every((v) => v.translated),
+    text: views.map((view) => view.text).join(", "),
+    translated: views.every((view) => view.translated),
   };
 }
 
-export function rewardView(r: QuestReward) {
+export function rewardView(reward: QuestReward) {
   return {
-    stats: r.stats.map(tierModText),
-    options: r.options.map(joinLines),
+    stats: reward.stats.map(tierModText),
+    options: reward.options.map(joinLines),
   };
 }

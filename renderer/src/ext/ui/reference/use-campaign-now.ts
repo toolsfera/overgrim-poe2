@@ -39,18 +39,20 @@ export function useCampaignNow() {
   const openGuide = useOpenWidget();
 
   loadCampaign()
-    .then((r) =>
-      r.match(
+    .then((result) =>
+      result.match(
         (value) => (data.value = value),
-        (e) => (error.value = e),
+        (reason) => (error.value = reason),
       ),
     )
-    .catch((e: unknown) => (error.value = String(e)));
+    .catch((failure: unknown) => (error.value = String(failure)));
 
   const lore = ref<LoreData | null>(null);
   loadLore()
-    .then((r) => {
-      if (r.isOk()) lore.value = r.value;
+    .then((result) => {
+      if (result.isOk()) {
+        lore.value = result.value;
+      }
     })
     .catch(() => undefined);
   /** Quem tem história na área em que o personagem está (o chefe que ele vai enfrentar). */
@@ -61,11 +63,18 @@ export function useCampaignNow() {
   );
   const loreNames = computed(() =>
     loreHere.value
-      .map((c) => (gameLocale() === "pt" && c.namePt) || c.name)
+      .map(
+        (character) =>
+          (gameLocale() === "pt" && character.namePt) || character.name,
+      )
       .join(", "),
   );
+
   function openLore() {
-    if (!openGuide || !loreHere.value.length) return;
+    if (!openGuide || !loreHere.value.length) {
+      return;
+    }
+
     loreState.focus = loreHere.value[0].id;
     openGuide("ext-lore");
   }
@@ -81,6 +90,7 @@ export function useCampaignNow() {
         hint: t("missing.log_gain.campaign"),
       };
     }
+
     if (live.source === "live") {
       return {
         tone: "good" as const,
@@ -88,6 +98,7 @@ export function useCampaignNow() {
         hint: undefined,
       };
     }
+
     if (live.source === "historical" && live.areaId) {
       return {
         tone: "muted" as const,
@@ -95,6 +106,7 @@ export function useCampaignNow() {
         hint: t("reference.campaign.now.last_area"),
       };
     }
+
     return null;
   });
 
@@ -176,21 +188,27 @@ export function useCampaignNow() {
   ]);
 
   const pending = computed(() =>
-    (status.value?.pending ?? []).map((p, index) => ({
+    (status.value?.pending ?? []).map((reward, index) => ({
       index,
-      key: rewardKey(p.reward),
-      quest: questText(p.area, p.reward),
-      area: areaText(p.area),
-      here: p.area.id === status.value?.area.id,
-      behind: p.behind,
-      ...bonusText(p.reward),
+      key: rewardKey(reward.reward),
+      quest: questText(reward.area, reward.reward),
+      area: areaText(reward.area),
+      here: reward.area.id === status.value?.area.id,
+      behind: reward.behind,
+      ...bonusText(reward.reward),
     })),
   );
   const nextStop = computed(() => {
-    if (awayFromCampaign.value || !data.value || !status.value)
+    if (awayFromCampaign.value || !data.value || !status.value) {
       return undefined;
+    }
+
     const stop = nextCampaignStop(data.value, status.value);
-    if (!stop) return undefined;
+
+    if (!stop) {
+      return undefined;
+    }
+
     return {
       area: stop.area,
       areaName: areaText(stop.area),
@@ -210,22 +228,35 @@ export function useCampaignNow() {
       })),
     };
   });
+
   function openNextStop() {
-    if (!openGuide || !nextStop.value) return;
+    if (!openGuide || !nextStop.value) {
+      return;
+    }
+
     campaignState.onlyRewards = false;
     campaignState.query = nextStop.value.area.name;
     openGuide("ext-campaign");
   }
+
   function openMissing() {
-    if (!openGuide) return;
+    if (!openGuide) {
+      return;
+    }
+
     campaignState.query = "";
     campaignState.onlyRewards = true;
     campaignState.onlyMissing = true;
     openGuide("ext-campaign");
   }
+
   const aiContext = computed(() => {
     const current = status.value;
-    if (!current) return null;
+
+    if (!current) {
+      return null;
+    }
+
     return {
       area: current.area.name,
       act: current.area.act,
@@ -254,21 +285,31 @@ export function useCampaignNow() {
         : null,
     };
   });
+
   function mark(index: number) {
     const row = status.value?.pending[index];
-    if (row) setRewardTaken(row.reward, true);
+
+    if (row) {
+      setRewardTaken(row.reward, true);
+    }
   }
 
   const lastAuto = computed(() => {
-    if (!live.lastAuto || !data.value) return "";
+    if (!live.lastAuto || !data.value) {
+      return "";
+    }
+
     return (
-      data.value.rewards.find((r) => rewardKey(r) === live.lastAuto)?.quest ??
-      ""
+      data.value.rewards.find((reward) => rewardKey(reward) === live.lastAuto)
+        ?.quest ?? ""
     );
   });
 
   function open() {
-    if (!openGuide) return;
+    if (!openGuide) {
+      return;
+    }
+
     campaignState.query = "";
     openGuide("ext-campaign");
   }

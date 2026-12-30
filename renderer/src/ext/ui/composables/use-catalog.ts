@@ -13,26 +13,36 @@ export function useCatalog<T>(
   const current = computed(
     () => rows.value.find((row) => id(row) === picked.value) ?? rows.value[0],
   );
+
   function pick(row: T) {
     picked.value = id(row);
     open.value = true;
   }
+
   function rowAttrs(row: T) {
-    const on = current.value !== undefined && id(current.value) === id(row);
+    const enabled =
+      current.value !== undefined && id(current.value) === id(row);
     return {
       "class": "ext-table__pick",
       "tabindex": 0,
-      "data-on": on || undefined,
-      "aria-current": on || undefined,
+      "data-on": enabled || undefined,
+      "aria-current": enabled || undefined,
       "onClick": () => pick(row),
-      "onKeydown": (e: KeyboardEvent) => {
+      "onKeydown": (event: KeyboardEvent) => {
         // O carrinho dentro da linha tem o Enter dele.
-        if (e.target !== e.currentTarget) return;
-        if (e.key !== "Enter" && e.key !== " ") return;
-        e.preventDefault();
+        if (event.target !== event.currentTarget) {
+          return;
+        }
+
+        if (event.key !== "Enter" && event.key !== " ") {
+          return;
+        }
+
+        event.preventDefault();
         pick(row);
       },
     };
   }
+
   return { current, open, pick, rowAttrs };
 }

@@ -243,7 +243,11 @@ export default defineComponent({
     );
     const aiContext = computed(() => {
       const current = analysis.value;
-      if (!current || build.busy.value) return null;
+
+      if (!current || build.busy.value) {
+        return null;
+      }
+
       return {
         build: current.character,
         guide: current.planName,

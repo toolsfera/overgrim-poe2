@@ -59,7 +59,9 @@ export function useUpgradeTrade(
     used.value === undefined ? undefined : criteria.steps.value[used.value],
   );
   onMounted(() => {
-    if (auto()) search().catch(() => undefined);
+    if (auto()) {
+      search().catch(() => undefined);
+    }
   });
 
   function rowOf(result: PricingResult): ResultRow {

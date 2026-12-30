@@ -36,14 +36,17 @@ const props = defineProps<{
   percent?: boolean;
 }>();
 const emit = defineEmits<{
-  (e: "update:on", value: boolean): void;
-  (e: "update:min", value: number): void;
+  (event: "update:on", value: boolean): void;
+  (event: "update:min", value: number): void;
 }>();
 const { t } = useExtI18n();
 
 function setMin(value: number | string) {
   emit("update:min", typeof value === "number" ? value : 0);
-  if (!props.on) emit("update:on", true);
+
+  if (!props.on) {
+    emit("update:on", true);
+  }
 }
 </script>
 

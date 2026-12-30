@@ -35,8 +35,9 @@ export const firstSteps = computed(() =>
 
 /** Um passo que a pessoa acabou de fazer. */
 export function noteFirstStep(id: "price" | "filter"): void {
-  if (firstStepsOn.value && !stored.value?.[id])
+  if (firstStepsOn.value && !stored.value?.[id]) {
     stored.value = { ...stored.value, [id]: true };
+  }
 }
 
 export function hideFirstSteps(): void {

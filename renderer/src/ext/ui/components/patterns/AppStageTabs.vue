@@ -53,7 +53,9 @@ defineProps<{
   modelValue: number;
   label: string;
 }>();
-const emit = defineEmits<{ (e: "update:modelValue", value: number): void }>();
+const emit = defineEmits<{
+  (event: "update:modelValue", value: number): void;
+}>();
 </script>
 
 <style scoped>

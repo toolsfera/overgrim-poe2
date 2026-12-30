@@ -21,10 +21,15 @@ export function useFrameEdges(
 ): ShallowRef<FrameEdges> {
   const edges = shallowRef(NONE);
   let queued = false;
+
   function measure() {
     queued = false;
     const box = el.value?.getBoundingClientRect();
-    if (!box?.width) return;
+
+    if (!box?.width) {
+      return;
+    }
+
     const screen = { width: window.innerWidth, height: window.innerHeight };
     const raw = screenEdges(box, screen, edgePadding());
     const next: FrameEdges = {
@@ -34,30 +39,43 @@ export function useFrameEdges(
       right: raw.right && box.height >= 280,
     };
     const now = edges.value;
+
     if (
       next.top !== now.top ||
       next.right !== now.right ||
       next.bottom !== now.bottom ||
       next.left !== now.left
-    )
+    ) {
       edges.value = next;
+    }
   }
+
   function queue() {
-    if (queued) return;
+    if (queued) {
+      return;
+    }
+
     queued = true;
     requestAnimationFrame(measure);
   }
+
   const size = new ResizeObserver(queue);
   // Mudar de lugar não muda o tamanho: a posição vem no estilo de quem segura a moldura.
   const place = new MutationObserver(queue);
   onMounted(() => {
-    if (!el.value) return;
+    if (!el.value) {
+      return;
+    }
+
     size.observe(el.value);
-    if (el.value.parentElement)
+
+    if (el.value.parentElement) {
       place.observe(el.value.parentElement, {
         attributes: true,
         attributeFilter: ["style", "class"],
       });
+    }
+
     window.addEventListener("resize", queue);
     queue();
   });

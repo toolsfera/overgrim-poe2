@@ -212,12 +212,13 @@ function laterAdvice(
     return [];
   }
 
-  if (!now.length || now.some((a) => STAGE[a.kind] < 0)) {
+  if (!now.length || now.some((advice) => STAGE[advice.kind] < 0)) {
     return [];
   }
 
-  const current = Math.min(...now.map((a) => STAGE[a.kind]));
-  const has = (kind: Advice["kind"]) => now.some((a) => a.kind === kind);
+  const current = Math.min(...now.map((advice) => STAGE[advice.kind]));
+  const has = (kind: Advice["kind"]) =>
+    now.some((advice) => advice.kind === kind);
   const path: Advice[] = [];
 
   if (item.rarity === "normal" && !has("essence")) {
@@ -241,7 +242,9 @@ function laterAdvice(
   }
 
   path.push({ kind: "done" }, { kind: "vaal", omens: [] });
-  const rest = path.filter((a) => STAGE[a.kind] > current && !has(a.kind));
+  const rest = path.filter(
+    (advice) => STAGE[advice.kind] > current && !has(advice.kind),
+  );
 
   if (!has("annul")) {
     return rest;
@@ -263,7 +266,7 @@ function laterAdvice(
     refill.push({ kind: "fracture", mod: "", odds });
   }
 
-  return [...refill, ...rest.filter((a) => a.kind !== "exalt")];
+  return [...refill, ...rest.filter((advice) => advice.kind !== "exalt")];
 }
 
 /** Quantos mods ajudam, quando a fratura (aleatória) ainda não vale a pena. */
@@ -672,7 +675,8 @@ export function essencePicks(
   const seen = new Set<string>();
   return picks
     .sort(
-      (a, b) => order.indexOf(a.essence.grade) - order.indexOf(b.essence.grade),
+      (left, right) =>
+        order.indexOf(left.essence.grade) - order.indexOf(right.essence.grade),
     )
     .filter(({ essence }) => {
       if (seen.has(essence.type)) {

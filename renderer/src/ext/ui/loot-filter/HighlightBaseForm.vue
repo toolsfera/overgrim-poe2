@@ -79,8 +79,8 @@ const props = defineProps<{
   editing: PersonalHighlight | null;
 }>();
 const emit = defineEmits<{
-  (e: "save", entry: PersonalHighlight): void;
-  (e: "close"): void;
+  (event: "save", entry: PersonalHighlight): void;
+  (event: "close"): void;
 }>();
 const { t } = useExtI18n();
 
@@ -99,8 +99,12 @@ const searching = computed(
 function fold(text: string): string {
   return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
 }
+
 const matches = computed(() => {
-  if (!searching.value) return [];
+  if (!searching.value) {
+    return [];
+  }
+
   const term = fold(query.value);
   return props.catalog
     .filter(
@@ -121,6 +125,7 @@ function pick(option: BaseChoice) {
   );
   selected.value = option;
   query.value = option.name;
+
   if (saved) {
     purpose.value = saved.purpose;
     minItemLevel.value = saved.minItemLevel;
@@ -130,7 +135,10 @@ function pick(option: BaseChoice) {
 watch(
   () => props.editing,
   (entry) => {
-    if (entry) pick({ ...entry, name: localizedBaseName(entry.baseType) });
+    if (entry) {
+      pick({ ...entry, name: localizedBaseName(entry.baseType) });
+    }
+
     searchInput.value?.focus();
   },
   { immediate: true },
@@ -140,7 +148,11 @@ onMounted(() => searchInput.value?.focus());
 function save() {
   const choice = selected.value;
   const level = minItemLevel.value;
-  if (!choice || !isCraftingItemLevel(level)) return;
+
+  if (!choice || !isCraftingItemLevel(level)) {
+    return;
+  }
+
   emit("save", {
     baseType: choice.baseType,
     itemClass: choice.itemClass,

@@ -126,9 +126,16 @@ const { t } = useExtI18n();
 const pricingMsg = usePricingMessages();
 const openWidget = useOpenWidget();
 const socketItem = computed(() => {
-  if (!props.candidate.rawText) return null;
+  if (!props.candidate.rawText) {
+    return null;
+  }
+
   const parsed = parseClipboard(props.candidate.rawText);
-  if (!parsed.isOk()) return null;
+
+  if (!parsed.isOk()) {
+    return null;
+  }
+
   return (parsed.value.augmentSockets?.augments.length ?? 0) > 0
     ? parsed.value
     : null;
@@ -139,7 +146,10 @@ const useful = computed(
 );
 const total = computed(() => props.diagnosis.mods.length);
 const verdict = computed(() => {
-  if (!props.candidate.diagnosis) return "unknown";
+  if (!props.candidate.diagnosis) {
+    return "unknown";
+  }
+
   const own = workshopVerdict(
     props.candidate.diagnosis,
     props.diagnosis,
@@ -163,11 +173,20 @@ const STATES = {
 const state = computed(
   () => (STATES as Partial<Record<string, StateView>>)[verdict.value],
 );
+
 function openMods() {
   const base = props.candidate.diagnosis?.base;
-  if (!base) return;
+
+  if (!base) {
+    return;
+  }
+
   showBaseInModsByBase(base);
-  if (props.candidate.level) modsByBaseState.itemLevel = props.candidate.level;
+
+  if (props.candidate.level) {
+    modsByBaseState.itemLevel = props.candidate.level;
+  }
+
   openWidget?.("ext-mods-by-base");
 }
 
@@ -222,7 +241,7 @@ const aiContext = computed(() => ({
         guidePriorities: guidePrioritiesFor(
           props.candidate.category,
           props.build.slots,
-        ).map((p) => `${p.rank}. ${p.text}`),
+        ).map((priority) => `${priority.rank}. ${priority.text}`),
         findings: props.build.findings,
       }
     : null,

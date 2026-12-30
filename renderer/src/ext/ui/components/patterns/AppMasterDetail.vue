@@ -24,12 +24,20 @@ const sheet = useTemplateRef("sheet");
 /** Lado a lado, nada se mexe. */
 async function reveal() {
   await nextTick();
-  if (!list.value || !sheet.value) return;
+
+  if (!list.value || !sheet.value) {
+    return;
+  }
+
   const below =
     sheet.value.getBoundingClientRect().top >=
     list.value.getBoundingClientRect().bottom;
-  if (below) sheet.value.scrollIntoView({ block: "start" });
+
+  if (below) {
+    sheet.value.scrollIntoView({ block: "start" });
+  }
 }
+
 defineExpose({ reveal });
 </script>
 

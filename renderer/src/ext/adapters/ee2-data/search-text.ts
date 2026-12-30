@@ -17,8 +17,10 @@ export function statLine(
   }
 
   const stats: Stat[] = "stats" in entry ? entry.stats : [entry];
-  const stat = stats.find((s) => s.ref === ref);
-  const main = stat?.matchers.find((m) => !m.negate && m.value === undefined);
+  const stat = stats.find((stat) => stat.ref === ref);
+  const main = stat?.matchers.find(
+    (matcher) => !matcher.negate && matcher.value === undefined,
+  );
 
   if (!stat || !main) {
     return undefined;
@@ -27,8 +29,8 @@ export function statLine(
   return {
     text: main.string,
     negatives: stat.matchers
-      .filter((m) => m.negate || m.value !== undefined)
-      .map((m) => m.string),
+      .filter((matcher) => matcher.negate || matcher.value !== undefined)
+      .map((matcher) => matcher.string),
   };
 }
 

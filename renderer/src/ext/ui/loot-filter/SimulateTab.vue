@@ -230,7 +230,7 @@ const found = computed(() => {
   const terms = searchTerms(query.value);
   return drops.value
     .filter((drop) => terms.every((term) => drop.haystack.includes(term)))
-    .sort((a, b) => a.name.length - b.name.length)
+    .sort((left, right) => left.name.length - right.name.length)
     .slice(0, MAX_FOUND);
 });
 /** Drops que a pessoa conhece: os comuns e as bases que ela veste. */
@@ -258,6 +258,7 @@ const areaLevel = ref(
 );
 
 const layout = useTemplateRef("layout");
+
 function choose(drop: TestDrop) {
   picked.value = drop;
   pasted.value = undefined;
@@ -291,7 +292,10 @@ const areaTabs = computed(() => {
 });
 
 const item = computed((): FilterItem | undefined => {
-  if (pasted.value) return { ...pasted.value, areaLevel: areaLevel.value };
+  if (pasted.value) {
+    return { ...pasted.value, areaLevel: areaLevel.value };
+  }
+
   const drop = chosen.value;
   return (
     drop && {
@@ -326,7 +330,10 @@ const hasMarks = computed(() => {
 });
 /** No chão, o único só mostra a base; moeda empilhada mostra a quantidade. */
 const groundName = computed(() => {
-  if (!item.value) return "";
+  if (!item.value) {
+    return "";
+  }
+
   const name = localizedBaseName(item.value.baseType);
   const count = item.value.stackSize ?? 1;
   return count > 1 ? `${count}x ${name}` : name;
@@ -334,7 +341,11 @@ const groundName = computed(() => {
 
 const byLevel = computed(() => {
   const drop = item.value;
-  if (!drop) return [];
+
+  if (!drop) {
+    return [];
+  }
+
   return STRICTNESS_NAMES.flatMap((_, index) => {
     const level = index as StrictnessLevel;
     const doc =
@@ -350,44 +361,62 @@ const byLevel = computed(() => {
 const titles = computed(() =>
   generated.value ? sectionTitles(generated.value.doc) : new Map(),
 );
+
 function describe(block: FilterBlock): string {
   const section =
     (locale.value === "pt" ? filterSections[block.section] : undefined) ??
     titles.value.get(block.section) ??
     block.section;
-  if (!block.type) return section;
+
+  if (!block.type) {
+    return section;
+  }
+
   const { sample, text } = labelOf(catalogTier(block), item.value?.baseType);
   return `${section}: ${sample}, ${text}`;
 }
+
 const decided = computed(() => {
   const block = result.value?.decidedBy;
   return block ? describe(block) : "";
 });
 /** Só regra com nome próprio guarda ajuste; as soltas mudam de lugar entre versões. */
 const canChange = computed(() => Boolean(result.value?.decidedBy?.type));
+
 function toggleRule() {
   const key = result.value?.decidedBy?.key;
-  if (key) setTierOverride(key, { visible: hidden.value });
+
+  if (key) {
+    setTierOverride(key, { visible: hidden.value });
+  }
 }
 
 function onPaste(event: ClipboardEvent) {
   const text = event.clipboardData?.getData("text") ?? "";
+
   // Uma linha só é a pessoa colando um nome na busca.
-  if (!text.trim().includes("\n")) return;
+  if (!text.trim().includes("\n")) {
+    return;
+  }
+
   event.preventDefault();
   error.value = "";
   const parsed = parseClipboard(text);
+
   if (parsed.isErr()) {
     error.value = t("loot_filter_tabs.simulate.parse_error", {
       error: parsed.error,
     });
     return;
   }
+
   const converted = toFilterItem(parsed.value, areaLevel.value);
+
   if (!converted) {
     error.value = t("loot_filter_tabs.simulate.map_error");
     return;
   }
+
   picked.value = undefined;
   pasted.value = converted;
   query.value = "";

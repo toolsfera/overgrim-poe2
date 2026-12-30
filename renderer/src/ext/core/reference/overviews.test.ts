@@ -49,12 +49,14 @@ describe("campaignOverview", () => {
     expect(view.points).toEqual({ done: 2, total: 4 });
     expect(view.spirit).toEqual({ done: 0, total: 70 });
     expect(view.byAct.get(1)).toEqual({ done: 1, total: 2 });
-    expect(view.behind.map((b) => b.reward.quest)).toEqual(["Q", "S"]);
+    expect(view.behind.map((right) => right.reward.quest)).toEqual(["Q", "S"]);
   });
 
   it("na cidade só os atos anteriores contam, e sem área nada ficou para trás", () => {
     const quests = (zone: string) =>
-      campaignOverview(data, new Set(), zone).behind.map((b) => b.reward.quest);
+      campaignOverview(data, new Set(), zone).behind.map(
+        (right) => right.reward.quest,
+      );
     expect(quests("t2")).toEqual(["P", "Q"]);
     expect(quests("")).toEqual([]);
   });

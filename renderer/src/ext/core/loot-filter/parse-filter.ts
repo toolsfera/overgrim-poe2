@@ -52,16 +52,16 @@ export function parseFilter(text: string): FilterDocument {
     const lines: BodyLine[] = [];
 
     while (i + 1 < rawLines.length) {
-      const m = BODY.exec(rawLines[i + 1]);
+      const match = BODY.exec(rawLines[i + 1]);
 
-      if (!m) {
+      if (!match) {
         break;
       }
 
       lines.push({
-        commented: m[1] === "#",
-        keyword: m[2].split(/\s/, 1)[0],
-        text: m[2],
+        commented: match[1] === "#",
+        keyword: match[2].split(/\s/, 1)[0],
+        text: match[2],
       });
       i++;
     }
@@ -72,9 +72,9 @@ export function parseFilter(text: string): FilterDocument {
 
     if (meta.type) {
       const base = `${meta.type}|${meta.tier ?? ""}`;
-      const n = keyCount.get(base) ?? 0;
-      keyCount.set(base, n + 1);
-      key = `${base}|${n}`;
+      const count = keyCount.get(base) ?? 0;
+      keyCount.set(base, count + 1);
+      key = `${base}|${count}`;
     } else {
       key = `#${section}|${untyped++}`;
     }
@@ -131,5 +131,5 @@ function parseHeaderMeta(rest: string): {
 }
 
 export function blocksOf(doc: FilterDocument): FilterBlock[] {
-  return doc.items.filter((it): it is FilterBlock => it.kind === "block");
+  return doc.items.filter((item): item is FilterBlock => item.kind === "block");
 }

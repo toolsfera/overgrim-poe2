@@ -95,10 +95,15 @@ const followed = computed(
 );
 const namesChanged = computed(() => {
   const before = originalOf(props.config);
-  if (!before) return false;
+
+  if (!before) {
+    return false;
+  }
+
   const names = getAddonSettings(before).englishNames;
   return NAMES.some((key) => names[key] !== settings.value.englishNames[key]);
 });
+
 function setNames(names: Partial<EnglishNames>) {
   const { config } = props;
   setAddonSettings(config, {
@@ -113,23 +118,38 @@ function changed(key: "appLanguage" | "autoGameLanguage") {
 }
 
 const valueOf = (event: Event) => (event.target as HTMLSelectElement).value;
+
 function setApp(event: Event) {
   const language = valueOf(event) as AppLanguage;
-  for (const config of [props.config, AppConfig()])
+
+  for (const config of [props.config, AppConfig()]) {
     setAddonSettings(config, {
       ...getAddonSettings(config),
       appLanguage: language,
     });
+  }
 }
+
 function setGame(event: Event) {
   const { config } = props;
   const chosen = valueOf(event) as GameLanguage | "";
   setAddonSettings(config, { ...settings.value, autoGameLanguage: !chosen });
-  if (!chosen && files.value) setNames(files.value.englishNames);
+
+  if (!chosen && files.value) {
+    setNames(files.value.englishNames);
+  }
+
   const language = chosen || found.value;
-  if (!language) return;
+
+  if (!language) {
+    return;
+  }
+
   config.language = language;
-  if (language !== "cmn-Hant") config.realm = "pc-ggg";
+
+  if (language !== "cmn-Hant") {
+    config.realm = "pc-ggg";
+  }
 }
 </script>
 

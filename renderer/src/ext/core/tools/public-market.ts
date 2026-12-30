@@ -135,7 +135,7 @@ export function buildTrendChart(
   const padBottom = opts.padBottom ?? 28;
   const plotW = Math.max(1, opts.width - padLeft - padRight);
   const plotH = Math.max(1, opts.height - padTop - padBottom);
-  const ordered = [...quotes].sort((a, b) => a.hour - b.hour);
+  const ordered = [...quotes].sort((left, right) => left.hour - right.hour);
 
   if (!ordered.length) {
     return {
@@ -148,7 +148,7 @@ export function buildTrendChart(
     };
   }
 
-  const rates = ordered.map((q) => q.rate);
+  const rates = ordered.map((query) => query.rate);
   const minRate = Math.min(...rates);
   const maxRate = Math.max(...rates);
   const spanRate = maxRate - minRate;
@@ -165,13 +165,13 @@ export function buildTrendChart(
       ? padLeft + ((hour - minHour) / spanHour) * plotW
       : padLeft + plotW / 2;
 
-  const points: ChartPoint[] = ordered.map((q) => ({
-    x: xOf(q.hour),
-    y: yOf(q.rate),
-    hour: q.hour,
-    rate: q.rate,
-    fromVolume: q.fromVolume,
-    toVolume: q.toVolume,
+  const points: ChartPoint[] = ordered.map((query) => ({
+    x: xOf(query.hour),
+    y: yOf(query.rate),
+    hour: query.hour,
+    rate: query.rate,
+    fromVolume: query.fromVolume,
+    toVolume: query.toVolume,
   }));
 
   const segments: ChartPoint[][] = [];

@@ -28,7 +28,7 @@ defineProps<{
   /** O botão de abrir já está na caixa do personagem. */
   noOpen?: boolean;
 }>();
-const emit = defineEmits<{ (e: "refresh"): void }>();
+const emit = defineEmits<{ (event: "refresh"): void }>();
 const { t } = useExtI18n();
 const { update } = usePobUpdate();
 
@@ -37,9 +37,15 @@ const { update } = usePobUpdate();
  * Sem ele, ou sem atualização automática, só relê a build salva.
  */
 async function refresh() {
-  if (!pobStatus.value?.exe) return emit("refresh");
+  if (!pobStatus.value?.exe) {
+    return emit("refresh");
+  }
+
   const outcome = await update();
-  if (outcome === "plain") emit("refresh");
+
+  if (outcome === "plain") {
+    emit("refresh");
+  }
 }
 </script>
 

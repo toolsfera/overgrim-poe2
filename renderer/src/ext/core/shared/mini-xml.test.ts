@@ -16,10 +16,10 @@ describe("parseXml", () => {
     expect(root.name).toBe("A");
     expect(root.attrs).toEqual({ x: "1", y: "dois & três" });
     expect(childNamed(root, "B")?.children).toEqual([]);
-    const cs = childrenNamed(root, "C");
-    expect(cs[0].attrs.z).toBe("<AB>");
-    expect(cs[0].text).toBe('texto "c"');
-    expect(cs[1].text).toBe("<cru & sem decodificar>");
+    const list = childrenNamed(root, "C");
+    expect(list[0].attrs.z).toBe("<AB>");
+    expect(list[0].text).toBe('texto "c"');
+    expect(list[1].text).toBe("<cru & sem decodificar>");
   });
 
   it("preserva quebras de linha do texto", () => {
