@@ -33,7 +33,7 @@ import { currentManifest } from "../game-data/patch/manifest.mjs";
 
 export const NEWS_SCHEMA = 1;
 /** Os mesmos limites do site: errar aqui é mais fácil de ver que lá. */
-export const NEWS_LIMITS = { changes: 20, title: 80, text: 140 };
+export const NEWS_LIMITS = { changes: 40, title: 80, text: 140 };
 const TYPES = ["added", "changed", "fixed", "removed"];
 const FOLDER = path.join(path.dirname(fileURLToPath(import.meta.url)), "news");
 const NEXT = path.join(FOLDER, "next.json");

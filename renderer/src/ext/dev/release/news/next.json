@@ -6,8 +6,8 @@
   "changes": [
     {
       "type": "changed",
-      "pt": "Janelas redesenhadas: o próximo passo no alto, cada assunto na sua faixa, o mesmo respiro em todas e mais linhas por tabela.",
-      "en": "Redesigned windows: the next step on top, one band per subject, the same spacing everywhere and more rows per table."
+      "pt": "Janelas redesenhadas: o próximo passo no alto, cada assunto na sua faixa e mais respiro, também na janela solta.",
+      "en": "Redesigned windows: the next step on top, one band per subject and more breathing room, floating windows included."
     },
     {
       "type": "changed",
@@ -101,8 +101,33 @@
     },
     {
       "type": "fixed",
-      "pt": "Organizar janelas ignora os fixos do jogo, a coluna lateral fixa não se solta ao reiniciar e, se uma janela falhar, só ela para.",
-      "en": "Organize windows ignores pinned HUD widgets, the pinned side column survives a restart and, if a window fails, only that one stops."
+      "pt": "Organizar janelas agora ignora os widgets fixos do jogo, que ficam esmaecidos atrás do overlay sem quebrar o encaixe.",
+      "en": "Organize windows now ignores pinned in-game HUD widgets, which dim behind the overlay without breaking window layout."
+    },
+    {
+      "type": "changed",
+      "pt": "Melhorias de interface: respiro igual em todas as janelas e tabelas que mostram mais linhas de cada vez.",
+      "en": "UI improvements: even spacing in every window and tables that show more rows at once."
+    },
+    {
+      "type": "changed",
+      "pt": "Melhorias internas: se uma janela falhar, só ela mostra o aviso, com Tentar de novo. O resto do overlay continua.",
+      "en": "Backend improvements: if a window fails, only that one shows a message, with Try again. The rest of the overlay keeps going."
+    },
+    {
+      "type": "fixed",
+      "pt": "A coluna lateral fixa continua fixa depois de reiniciar o app.",
+      "en": "The pinned side column stays pinned after restarting the app."
+    },
+    {
+      "type": "fixed",
+      "pt": "Runas, Essências e Presságios: se os dados não carregarem, um botão tenta de novo sem reiniciar o app.",
+      "en": "Runes, Essences and Omens: if the data does not load, a button tries again without restarting the app."
+    },
+    {
+      "type": "fixed",
+      "pt": "Contornos finos e o encaixe livre da Oficina voltaram a aparecer dentro do overlay.",
+      "en": "Thin outlines and the free slot in the Item Workshop show again inside the overlay."
     }
   ]
 }
