@@ -1,0 +1,10 @@
+/* Fileiras que quebram: título, filtros e vizinhos do castelo. */
+.ext-castles__source,
+.ext-castles__filters,
+.ext-castles__factions,
+.ext-castles__neighbors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ext-space-2);
+}

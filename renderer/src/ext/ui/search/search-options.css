@@ -1,0 +1,8 @@
+/* Colunas de cima para baixo: as linhas do mesmo assunto ficam juntas. */
+.ext-gs__options {
+  columns: 2 20rem;
+  column-gap: var(--ext-space-4);
+}
+.ext-gs__options > * {
+  margin-bottom: var(--ext-space-2);
+}

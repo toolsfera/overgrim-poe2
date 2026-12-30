@@ -29,250 +29,33 @@
         </AppNextActionBanner>
 
         <div v-else-if="totals" class="map-session__live">
-          <section class="map-session__part">
-            <div class="map-session__hero">
-              <div class="map-session__clock">
-                <span class="map-session__label">{{
-                  t("map_session.elapsed")
-                }}</span>
-                <strong>{{ duration(totals.duration) }}</strong>
-              </div>
-              <dl class="map-session__stats">
-                <div :title="t('map_session.completed')">
-                  <AppIcon name="map" />
-                  <dt class="sr-only">{{ t("map_session.completed") }}</dt>
-                  <dd>{{ totals.completed }}</dd>
-                </div>
-                <div :title="t('map_session.per_hour')">
-                  <AppIcon name="gauge" />
-                  <dt class="sr-only">{{ t("map_session.per_hour") }}</dt>
-                  <dd>{{ number(totals.mapsPerHour) }}/h</dd>
-                </div>
-                <div :title="t('map_session.deaths')">
-                  <AppIcon name="chaos" />
-                  <dt class="sr-only">{{ t("map_session.deaths") }}</dt>
-                  <dd>{{ session.deaths }}</dd>
-                </div>
-              </dl>
-            </div>
-
-            <div class="map-session__split">
-              <div
-                class="map-session__bar"
-                role="img"
-                :aria-label="`${t('map_session.in_maps')} ${duration(totals.timeInMaps)}, ${t('map_session.outside')} ${duration(totals.timeOutside)}`"
-              >
-                <span :style="{ width: `${inMapsPct}%` }"></span>
-              </div>
-              <div class="map-session__legend">
-                <span>
-                  <i
-                    class="map-session__swatch"
-                    data-kind="maps"
-                    aria-hidden="true"
-                  ></i>
-                  {{ t("map_session.in_maps") }}
-                  <b>{{ duration(totals.timeInMaps) }}</b>
-                </span>
-                <span>
-                  <i class="map-session__swatch" aria-hidden="true"></i>
-                  {{ t("map_session.outside") }}
-                  <b>{{ duration(totals.timeOutside) }}</b>
-                </span>
-              </div>
-            </div>
-
-            <div class="map-session__stage">
-              <Transition name="map-card" mode="out-in">
-                <div
-                  v-if="currentMap"
-                  :key="currentMap.id"
-                  class="map-session__card"
-                >
-                  <div class="map-session__card-head">
-                    <span class="map-session__label">{{
-                      t("map_session.current")
-                    }}</span>
-                    <strong class="map-session__clock-small">{{
-                      duration(visitTime(currentMap))
-                    }}</strong>
-                  </div>
-                  <div class="map-session__card-name">
-                    <strong>{{ mapLabel(currentMap.area) }}</strong>
-                    <small v-if="currentMap.level">{{
-                      t("map_session.level", [currentMap.level])
-                    }}</small>
-                  </div>
-                  <div
-                    v-if="currentMap.outcome === 'pending'"
-                    class="map-session__actions"
-                  >
-                    <AppButton
-                      @click="markMapOutcome(currentMap.id, 'completed')"
-                      icon="check"
-                      :label="t('map_session.complete_map')"
-                    />
-                    <AppButton
-                      @click="markMapOutcome(currentMap.id, 'failed')"
-                      icon="close"
-                      :label="t('map_session.fail_map')"
-                    />
-                  </div>
-                </div>
-                <p
-                  v-else-if="session.segment"
-                  key="idle"
-                  class="map-session__idle"
-                >
-                  {{ t("map_session.waiting") }}
-                </p>
-              </Transition>
-              <template v-if="session.segment">
-                <AppButton
-                  v-if="!manualOpen"
-                  small
-                  icon-only
-                  variant="ghost"
-                  icon="plus"
-                  class="map-session__manual"
-                  :label="t('map_session.add_map')"
-                  @click="manualOpen = true"
-                />
-                <form
-                  v-else
-                  class="map-session__inline"
-                  @submit.prevent="startManual"
-                >
-                  <AppInput
-                    v-model.trim="manualMap"
-                    maxlength="100"
-                    :placeholder="t('map_session.map_name')"
-                    :aria-label="t('map_session.map_name')"
-                  />
-                  <AppButton
-                    :hint="t('map_session.add_map')"
-                    type="submit"
-                    icon="play"
-                    :label="t('map_session.go')"
-                  />
-                  <AppButton
-                    small
-                    icon-only
-                    variant="ghost"
-                    icon="close"
-                    :label="t('map_session.cancel')"
-                    @click="manualOpen = false"
-                  />
-                </form>
-              </template>
-            </div>
-          </section>
-          <section class="map-session__part">
-            <dl class="map-session__ledger">
-              <div>
-                <dt>{{ t("map_session.loot") }}</dt>
-                <dd>
-                  <ExtPriceTag
-                    :amount="session.loot"
-                    :currency="session.currency"
-                  />
-                </dd>
-              </div>
-              <div>
-                <dt>{{ t("map_session.cost") }}</dt>
-                <dd>
-                  <ExtPriceTag
-                    :amount="session.cost"
-                    :currency="session.currency"
-                  />
-                </dd>
-              </div>
-              <div class="map-session__net" :data-sign="Math.sign(totals.net)">
-                <dt>{{ t("map_session.net") }}</dt>
-                <dd>
-                  <ExtPriceTag
-                    :amount="totals.net"
-                    :currency="session.currency"
-                  />
-                </dd>
-                <small v-if="netPerHour !== null">{{
-                  t("map_session.net_per_hour", [number(netPerHour)])
-                }}</small>
-              </div>
-            </dl>
-            <form class="map-session__entry" @submit.prevent="addValue('loot')">
-              <AppInput
-                v-model.number="amount"
-                type="number"
-                min="0"
-                step="any"
-                :placeholder="
-                  t('map_session.amount', [
-                    t(`map_session.${session.currency}`),
-                  ])
-                "
-                :aria-label="
-                  t('map_session.amount', [
-                    t(`map_session.${session.currency}`),
-                  ])
-                "
-              />
-              <AppButton
-                :disabled="!validAmount"
-                type="submit"
-                icon="plus"
-                :label="t('map_session.loot')"
-              />
-              <AppButton
-                :disabled="!validAmount"
-                @click="addValue('cost')"
-                icon="minus"
-                :label="t('map_session.cost_one')"
-              />
-            </form>
-
-            <div v-if="visits.length" class="map-session__maps">
-              <span class="map-session__label">{{
-                t("map_session.visits", [visits.length])
-              }}</span>
-              <ul>
-                <li v-for="map in visits" :key="map.id">
-                  <AppIcon
-                    :name="outcomeIcon(map)"
-                    :data-outcome="map.outcome"
-                    :title="t(`map_session.${map.outcome}`)"
-                    :aria-label="t(`map_session.${map.outcome}`)"
-                    role="img"
-                  />
-                  <strong>{{ mapLabel(map.area) }}</strong>
-                  <span class="map-session__spacer"></span>
-                  <template
-                    v-if="
-                      map.outcome === 'pending' && map.id !== currentMap?.id
-                    "
-                  >
-                    <AppButton
-                      small
-                      icon-only
-                      variant="ghost"
-                      icon="check"
-                      :label="t('map_session.complete_map')"
-                      @click="markMapOutcome(map.id, 'completed')"
-                    />
-                    <AppButton
-                      small
-                      icon-only
-                      variant="ghost"
-                      icon="close"
-                      :label="t('map_session.fail_map')"
-                      @click="markMapOutcome(map.id, 'failed')"
-                    />
-                  </template>
-                  <small>{{ duration(visitTime(map)) }}</small>
-                </li>
-              </ul>
-            </div>
-          </section>
+          <SessionTimePanel
+            v-model:manual-map="manualMap"
+            v-model:manual-open="manualOpen"
+            :session="session"
+            :totals="totals"
+            :in-maps-pct="inMapsPct"
+            :current-map="currentMap"
+            :map-label="mapLabel"
+            :visit-time="visitTime"
+            :number="number"
+            @mark="markMapOutcome"
+            @start-manual="startManual"
+          />
+          <SessionLootPanel
+            v-model:amount="amount"
+            :session="session"
+            :totals="totals"
+            :net-per-hour="netPerHour"
+            :valid-amount="validAmount"
+            :visits="visits"
+            :current-map="currentMap"
+            :map-label="mapLabel"
+            :visit-time="visitTime"
+            :number="number"
+            @mark="markMapOutcome"
+            @add-value="addValue"
+          />
         </div>
 
         <!-- Durante a sessão, a janela solta fica sobre o jogo: o resumo espera um clique. -->
@@ -345,7 +128,6 @@
 </template>
 
 <script lang="ts">
-import type { IconName } from "../icons/icons";
 import type { WidgetSpec } from "../../adapters/ee2/overlay";
 import { extKey } from "../i18n";
 
@@ -359,42 +141,34 @@ export default {
 </script>
 
 <script setup lang="ts">
-import { computed, inject, onBeforeUnmount, onMounted, ref } from "vue";
+import { computed, inject } from "vue";
 import type {
   Anchor,
   Widget as WidgetConfig,
   WidgetManager,
 } from "../../adapters/ee2/overlay";
 import Widget from "../../adapters/ee2/WidgetFrame";
-import {
-  sessionTotals,
-  type MapVisit,
-  type SessionCurrency,
-} from "../../core/reference/map-session";
-import { intlLocale, useExtI18n } from "../i18n";
-import ExtPriceTag from "../pricing/PriceTag.vue";
+import { useExtI18n } from "../i18n";
 import { isWidgetDocked } from "../dock/dock-store";
 import { widgetImage } from "../dock/widget-icons";
 import LogOff from "../missing/LogOff.vue";
 import SessionIntro from "./SessionIntro.vue";
+import SessionLootPanel from "./widget-map-session/SessionLootPanel.vue";
 import SessionOverview from "./SessionOverview.vue";
+import SessionTimePanel from "./widget-map-session/SessionTimePanel.vue";
 import { useMapNames } from "./map-names";
 import {
   finishMapSession,
   mapSessions,
   markMapOutcome,
   pauseMapSession,
-  recordManualMap,
-  recordSessionValue,
   resumeMapSession,
-  startMapSession,
 } from "./map-session-store";
+import { useSessionView } from "./widget-map-session/use-session-view";
 import {
   AppButton,
   AppCollapsible,
   AppWindowFrame,
-  AppIcon,
-  AppInput,
   AppNextActionBanner,
   AppSelect,
   AppView,
@@ -409,115 +183,35 @@ if (props.config.wmFlags[0] === "uninitialized") {
 }
 
 const docked = computed(() => isWidgetDocked(props.config));
-const { t, locale } = useExtI18n();
+const { t } = useExtI18n();
 const mapLabel = useMapNames();
-const currency = ref<SessionCurrency>("exalted");
-const manualMap = ref("");
-const manualOpen = ref(false);
-const amount = ref<number | string>("");
-const validAmount = computed(
-  () =>
-    typeof amount.value === "number" &&
-    Number.isFinite(amount.value) &&
-    amount.value > 0,
-);
-const session = computed(() => mapSessions.value.active);
-const currentMap = computed(() =>
-  session.value?.maps.find((map) => map.id === session.value?.segment?.mapId),
-);
-const visits = computed(() => [...(session.value?.maps ?? [])].reverse());
-const now = ref(Date.now());
-const totals = computed(() =>
-  session.value ? sessionTotals(session.value, now.value) : null,
-);
-const inMapsPct = computed(() =>
-  totals.value && totals.value.duration > 0
-    ? Math.min(100, (totals.value.timeInMaps / totals.value.duration) * 100)
-    : 0,
-);
-const netPerHour = computed(() =>
-  totals.value && totals.value.duration >= 60_000
-    ? totals.value.net / (totals.value.duration / 3_600_000)
-    : null,
-);
-/** Tempo do mapa, incluindo o trecho em andamento (atualiza a cada segundo). */
-function visitTime(map: MapVisit) {
-  const seg = session.value?.segment;
-  return (
-    map.duration +
-    (seg && seg.mapId === map.id ? Math.max(0, now.value - seg.since) : 0)
-  );
-}
-function outcomeIcon(map: MapVisit): IconName {
-  return map.outcome === "completed"
-    ? "check"
-    : map.outcome === "failed"
-      ? "close"
-      : "dot";
-}
-let timer: ReturnType<typeof setInterval> | undefined;
-onMounted(() => {
-  timer = setInterval(() => {
-    now.value = Date.now();
-  }, 1000);
-});
-onBeforeUnmount(() => clearInterval(timer));
-
-function duration(ms: number) {
-  return [
-    Math.floor(ms / 3_600_000),
-    Math.floor(ms / 60_000) % 60,
-    Math.floor(ms / 1000) % 60,
-  ]
-    .map((part) => String(part).padStart(2, "0"))
-    .join(":");
-}
-
-const numericFormat = computed(
-  () =>
-    new Intl.NumberFormat(intlLocale(locale.value), {
-      maximumFractionDigits: 2,
-    }),
-);
-const number = (value: number) => numericFormat.value.format(value);
-
-function start() {
-  now.value = Date.now();
-  startMapSession(currency.value);
-}
-
-function startManual() {
-  recordManualMap(manualMap.value || t("map_session.untitled"));
-  manualMap.value = "";
-  manualOpen.value = false;
-}
-
-function addValue(field: "loot" | "cost") {
-  if (!validAmount.value) return;
-  recordSessionValue(field, Number(amount.value));
-  amount.value = "";
-}
+const {
+  session,
+  currentMap,
+  visits,
+  totals,
+  inMapsPct,
+  netPerHour,
+  visitTime,
+  number,
+  currency,
+  manualMap,
+  manualOpen,
+  amount,
+  validAmount,
+  start,
+  startManual,
+  addValue,
+} = useSessionView();
 </script>
 
+<style src="./widget-map-session/session-live.css" scoped></style>
 <style scoped>
 .map-session {
   width: min(29rem, 92vw);
   max-height: 82vh;
   overflow-y: auto;
   border: var(--ext-frame);
-}
-.map-session__status,
-.map-session__tools,
-.map-session__actions,
-.map-session__inline,
-.map-session__entry,
-.map-session__legend,
-.map-session__card-head,
-.map-session__maps li,
-.map-session__stats div {
-  display: flex;
-  align-items: center;
-  gap: var(--ext-space-2);
 }
 .map-session__status {
   color: var(--ext-muted);
@@ -534,229 +228,14 @@ function addValue(field: "loot" | "cost") {
 .map-session__dot[data-recording="true"] {
   background: var(--ext-verdict-run);
 }
-.map-session small,
-.map-session dt,
-.map-session__label,
-.map-session__idle {
-  color: var(--ext-muted);
-}
-.map-session .ext-icon {
-  margin-right: var(--ext-space-1);
-}
-.map-session__icon .ext-icon,
-.map-session__stats .ext-icon {
-  margin-right: 0;
-}
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-}
 /* No painel, o tempo de um lado e o dinheiro do outro; solta sobre o jogo, um embaixo do outro. */
 .map-session__live {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
   gap: var(--ext-space-3);
 }
-.map-session__part {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: start;
-  gap: var(--ext-space-4);
-  padding: var(--ext-pad-part);
-  border-radius: var(--ext-radius);
-  background: var(--ext-surface);
-}
-.map-session__hero {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ext-space-3);
-}
-.map-session__clock {
-  display: grid;
-}
-.map-session__clock strong {
-  color: var(--ext-gold);
-  font: 2.4rem/1.1 var(--ext-font-display);
-  font-variant-numeric: tabular-nums;
-}
-.map-session__stats {
-  display: grid;
-  gap: var(--ext-space-1);
-  margin: 0;
-}
-.map-session__stats .ext-icon {
-  width: 1.1rem;
-  color: var(--ext-bronze);
-  text-align: center;
-}
-.map-session dd {
-  margin: 0;
-  font-variant-numeric: tabular-nums;
-}
-.map-session__bar {
-  height: 0.5rem;
-  background: var(--ext-line);
-  border-radius: var(--ext-radius);
-  overflow: hidden;
-}
-.map-session__bar span {
-  display: block;
-  height: 100%;
-  background: var(--ext-gold);
-  transition: width 0.15s;
-}
-.map-session__split {
-  display: grid;
-  gap: var(--ext-space-1);
-}
-.map-session__legend {
-  justify-content: space-between;
-  color: var(--ext-muted);
-  font-variant-numeric: tabular-nums;
-}
-.map-session__legend b {
-  color: var(--ext-ink);
-  font-weight: normal;
-  margin-left: var(--ext-space-1);
-}
-.map-session__swatch {
-  display: inline-block;
-  width: 0.6rem;
-  height: 0.6rem;
-  margin-right: var(--ext-space-1);
-  background: var(--ext-line);
-  border-radius: 1px;
-}
-.map-session__swatch[data-kind="maps"] {
-  background: var(--ext-gold);
-}
-.map-session__stage {
-  display: grid;
-  gap: var(--ext-space-2);
-  justify-items: start;
-}
-.map-session__stage > * {
-  max-width: 100%;
-}
-.map-session__card {
-  display: grid;
-  gap: var(--ext-space-2);
-  width: 100%;
-  padding: var(--ext-space-3);
-  background: var(--ext-panel-raised);
-  border-radius: var(--ext-radius);
-}
-.map-session__card-head {
-  justify-content: space-between;
-}
-.map-session__clock-small {
-  color: var(--ext-gold);
-  font-variant-numeric: tabular-nums;
-}
-.map-session__card-name {
-  display: flex;
-  align-items: baseline;
-  gap: var(--ext-space-2);
-  flex-wrap: wrap;
-}
-.map-session__card-name strong {
-  font-size: 1.1rem;
-}
-.map-session__actions {
-  flex-wrap: wrap;
-}
-.map-session__idle {
-  margin: 0;
-}
-.map-session__inline {
-  width: 100%;
-}
-.map-session__ledger {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--ext-space-2);
-  margin: 0;
-}
-.map-session__ledger > div {
-  display: grid;
-  gap: var(--ext-space-1);
-  padding: var(--ext-space-2) var(--ext-space-3);
-  background: var(--ext-panel-raised);
-  border-radius: var(--ext-radius);
-}
-.map-session__ledger dd {
-  font-size: 1.15rem;
-}
-.map-session__net[data-sign="1"] dd {
-  color: var(--ext-verdict-run);
-}
-.map-session__net[data-sign="-1"] dd {
-  color: var(--ext-verdict-skip);
-}
-.map-session__maps {
-  display: grid;
-  gap: var(--ext-space-1);
-}
-.map-session__maps ul {
-  display: grid;
-  gap: var(--ext-space-1);
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.map-session__maps ul {
-  max-height: 11rem;
-  overflow-y: auto;
-}
-.map-session__maps li {
-  padding: var(--ext-space-1);
-}
-.map-session__maps li .ext-icon {
-  margin-right: 0;
-}
-.map-session__maps [data-outcome="completed"] {
-  color: var(--ext-verdict-run);
-}
-.map-session__maps [data-outcome="failed"] {
-  color: var(--ext-verdict-skip);
-}
-.map-session__maps [data-outcome="pending"] {
-  color: var(--ext-muted);
-}
-.map-session__spacer {
-  flex: 1;
-}
-.map-session__maps small {
-  font-variant-numeric: tabular-nums;
-}
 /* O título do resumo repetiria o da linha que abre. */
 .map-session__details :deep(h3) {
   display: none;
-}
-.map-session__inline .ext-inputbox {
-  flex: 1;
-  min-width: 0;
-}
-.map-card-enter-active,
-.map-card-leave-active {
-  transition:
-    opacity 0.12s,
-    transform 0.12s;
-}
-.map-card-enter-from,
-.map-card-leave-to {
-  opacity: 0;
-  transform: translateY(-4px);
-}
-@media (prefers-reduced-motion: reduce) {
-  .map-card-enter-active,
-  .map-card-leave-active,
-  .map-session__bar span {
-    transition: none;
-  }
 }
 </style>

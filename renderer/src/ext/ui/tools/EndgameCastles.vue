@@ -36,47 +36,14 @@
     <AppCallout v-else-if="!snapshot" :text="t('tools_new.loading')" />
 
     <template v-if="snapshot" #toolbar>
-      <div class="ext-castles__filters">
-        <div
-          class="ext-castles__factions"
-          role="group"
-          :aria-label="t('tools_new.castles.faction')"
-        >
-          <button
-            v-for="entry in factions"
-            :key="entry.faction"
-            type="button"
-            class="ext-chip ext-castles__faction"
-            :aria-pressed="faction === entry.faction"
-            :title="t('tools_new.castles.only', [entry.faction])"
-            @click="faction = faction === entry.faction ? '' : entry.faction"
-          >
-            <FactionMark :faction="entry.faction" />
-            <span>{{ entry.faction }}</span>
-            <strong>{{ entry.count }}</strong>
-          </button>
-          <template v-for="flag in FLAGS" :key="flag">
-            <button
-              v-if="flagCount[flag]"
-              type="button"
-              class="ext-chip ext-castles__faction ext-castles__faction--state"
-              :aria-pressed="status === flag"
-              @click="status = status === flag ? '' : flag"
-            >
-              <AppIcon :name="FLAG_ICONS[flag]" />
-              <span>{{ flagName(flag) }}</span>
-              <strong>{{ flagCount[flag] }}</strong>
-            </button>
-          </template>
-        </div>
-        <AppInput
-          v-model.trim="query"
-          class="ext-castles__search"
-          type="search"
-          :placeholder="t('tools_new.castles.find_owner')"
-          :aria-label="t('tools_new.castles.find_owner')"
-        />
-      </div>
+      <CastleFilters
+        v-model:faction="faction"
+        v-model:status="status"
+        v-model:query="query"
+        :factions="factions"
+        :flag-count="flagCount"
+        :flag-name="flagName"
+      />
     </template>
     <div v-if="snapshot" class="ext-castles">
       <div class="ext-castles__cols">
@@ -106,55 +73,15 @@
           </div>
         </div>
         <div class="ext-castles__side">
-          <template v-if="selected">
-            <AppDetailHeader
-              :title="
-                t('tools_new.castles.castle_of', [
-                  selected.faction,
-                  selected.index,
-                ])
-              "
-            >
-              <template #default>
-                <AppBadge
-                  v-for="flag in flagsOf(selected)"
-                  :key="flag"
-                  tone="bad"
-                  :icon="FLAG_ICONS[flag]"
-                  :label="flagName(flag)"
-                />
-              </template>
-            </AppDetailHeader>
-            <section class="ext-part">
-              <AppKeyValueList :facts="facts" />
-              <div v-if="neighbors.length" class="ext-castles__neighbors">
-                <span class="ext-tools-muted">{{
-                  t("tools_new.castles.neighbors")
-                }}</span>
-                <button
-                  v-for="near in neighbors"
-                  :key="near.index"
-                  type="button"
-                  class="ext-chip ext-castles__near"
-                  :title="describe(near)"
-                  @click="selectedId = near.index"
-                >
-                  <FactionMark :faction="near.faction" />#{{ near.index }}
-                </button>
-              </div>
-            </section>
-            <section
-              v-if="selected.flags?.UnderAttack"
-              class="ext-part"
-              data-tone="care"
-            >
-              <p>
-                <AppIcon name="warning" /><span>{{
-                  t("tools_new.castles.attack_note")
-                }}</span>
-              </p>
-            </section>
-          </template>
+          <CastleDetail
+            v-if="selected"
+            :castle="selected"
+            :facts="facts"
+            :neighbors="neighbors"
+            :flag-name="flagName"
+            :describe="describe"
+            @select="selectedId = $event"
+          />
           <section class="ext-part">
             <h4>{{ t("tools_new.castles.list") }}</h4>
             <table v-if="shown.length" class="ext-table">
@@ -249,176 +176,59 @@
 </template>
 
 <script setup lang="ts">
-import type { IconName } from "../icons/icons";
-import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { AppConfig } from "../../adapters/ee2/config";
-import { loadCastles } from "../../adapters/host/public-market";
-import { factionCounts } from "../../core/tools/castle-map";
-import type { Castle, CastleSnapshot } from "../../core/tools/public-market";
-import { formatNumber, intlLocale, useExtI18n } from "../i18n";
+import { formatNumber, useExtI18n } from "../i18n";
+import CastleDetail from "./CastleDetail.vue";
+import CastleFilters from "./CastleFilters.vue";
 import CastleMapView from "./CastleMapView.vue";
 import FactionMark from "./FactionMark.vue";
+import { FLAG_ICONS, flagsOf, useCastles } from "./use-castles";
 import AppView from "../layouts/AppView.vue";
 import {
-  AppBadge,
   AppButton,
   AppEmptyState,
-  AppKeyValueList,
   AppField,
   AppIcon,
   AppInput,
   AppCallout,
-  AppDetailHeader,
   AppSortHeader,
 } from "../components";
-import { useSort } from "../composables/sort";
-
-type Flag = "UnderAttack" | "BloodMoon";
-const FLAGS: readonly Flag[] = ["UnderAttack", "BloodMoon"];
-const FLAG_ICONS: Record<Flag, IconName> = {
-  UnderAttack: "fire",
-  BloodMoon: "moon",
-};
-const PAGE = 20;
-
-const { t, locale } = useExtI18n();
-const league = ref(AppConfig().leagueId ?? "");
-const faction = ref("");
-const status = ref<"" | Flag>("");
-const query = ref("");
-const busy = ref(false);
-const error = ref("");
-const limit = ref(PAGE);
-const selectedId = ref<number | null>(null);
-const snapshot = ref<CastleSnapshot | null>(null);
-let controller: AbortController | undefined;
-
-const all = computed(() => snapshot.value?.data ?? []);
-const byIndex = computed(() => new Map(all.value.map((c) => [c.index, c])));
-/** Sem escolha, o que está para mudar de dono; sem nenhum, o maior. */
-const selected = computed(
-  () =>
-    (selectedId.value === null
-      ? undefined
-      : byIndex.value.get(selectedId.value)) ??
-    all.value.find((c) => c.flags?.UnderAttack) ??
-    sorted.value[0],
-);
-const facts = computed(() => {
-  const castle = selected.value;
-  if (!castle) return [];
-  const label = (key: string) => t(`tools_new.castles.${key}`);
-  return [
-    { label: label("owner"), value: castle.account || label("unclaimed") },
-    { label: label("strength"), value: strength(castle) },
-    {
-      label: label("commanders"),
-      value: formatNumber(castle.commanders, locale.value),
-    },
-    {
-      label: label("captured"),
-      value: castle.captured ? ago(castle.captured) : undefined,
-    },
-  ];
-});
-const neighbors = computed(() =>
-  (selected.value?.adjacent_castle_indices ?? []).flatMap(
-    (id) => byIndex.value.get(id) ?? [],
-  ),
-);
-const factions = computed(() => factionCounts(all.value));
-const flagCount = computed(() => ({
-  UnderAttack: all.value.filter((c) => c.flags?.UnderAttack).length,
-  BloodMoon: all.value.filter((c) => c.flags?.BloodMoon).length,
-}));
-const shown = computed(() => {
-  const wanted = query.value.toLowerCase();
-  return all.value.filter(
-    (c) =>
-      (!faction.value || c.faction === faction.value) &&
-      (!status.value || c.flags?.[status.value]) &&
-      (!wanted || c.account?.toLowerCase().includes(wanted)),
-  );
-});
-const visible = computed(() => new Set(shown.value.map((c) => c.index)));
 
 const COLUMNS = ["faction", "owner", "strength", "commanders"] as const;
-const { sort, sorted, sortBy, ariaSort } = useSort(
+
+const { t, locale } = useExtI18n();
+const {
+  league,
+  faction,
+  status,
+  query,
+  busy,
+  error,
+  limit,
+  selectedId,
+  snapshot,
+  all,
+  selected,
+  facts,
+  neighbors,
+  factions,
+  flagCount,
   shown,
-  {
-    faction: { value: (c) => c.faction },
-    owner: { value: (c) => c.account?.toLowerCase() },
-    // O mais fraco primeiro: é o que dá para tomar.
-    strength: { value: (c) => c.relative_strength, first: "asc" },
-    commanders: { value: (c) => c.commanders, first: "desc" },
-  },
-  { key: "commanders", direction: "desc" },
-);
-
-const updated = computed(() => {
-  const date = new Date(snapshot.value?.updated ?? "");
-  return Number.isFinite(date.getTime())
-    ? new Intl.DateTimeFormat(intlLocale(locale.value), {
-        dateStyle: "short",
-        timeStyle: "short",
-      }).format(date)
-    : t("tools_new.castles.unknown_time");
-});
-
-/** "há 3 horas", na maior unidade que cabe. */
-function ago(iso: string | null | undefined): string {
-  const minutes = (Date.parse(iso ?? "") - Date.now()) / 60_000;
-  if (!Number.isFinite(minutes)) return t("tools_new.castles.unknown_time");
-  const format = new Intl.RelativeTimeFormat(intlLocale(locale.value), {
-    numeric: "auto",
-  });
-  if (minutes > -60) return format.format(Math.round(minutes), "minute");
-  if (minutes > -60 * 24)
-    return format.format(Math.round(minutes / 60), "hour");
-  return format.format(Math.round(minutes / 60 / 24), "day");
-}
-
-watch([faction, status, query], () => (limit.value = PAGE));
-function strength(castle: Castle) {
-  return `${formatNumber(Math.round(castle.relative_strength * 100), locale.value)}%`;
-}
-function flagsOf(castle: Castle): Flag[] {
-  return FLAGS.filter((flag) => castle.flags?.[flag]);
-}
-function flagName(flag: Flag) {
-  return t(`tools_new.castles.${flag === "UnderAttack" ? "attack" : "moon"}`);
-}
-function describe(castle: Castle): string {
-  return [
-    `#${castle.index} ${castle.faction}`,
-    castle.account || t("tools_new.castles.unclaimed"),
-    ...flagsOf(castle).map(flagName),
-  ].join("\n");
-}
-
-async function refresh() {
-  if (!league.value || busy.value) return;
-  const request = new AbortController();
-  controller = request;
-  busy.value = true;
-  error.value = "";
-  try {
-    snapshot.value = await loadCastles(league.value, request.signal);
-    if (!factions.value.some((f) => f.faction === faction.value))
-      faction.value = "";
-    if (status.value && !flagCount.value[status.value]) status.value = "";
-  } catch (e) {
-    if (!request.signal.aborted) error.value = String(e);
-  } finally {
-    busy.value = false;
-  }
-}
-
-onMounted(refresh);
-onBeforeUnmount(() => controller?.abort());
+  visible,
+  sort,
+  sorted,
+  sortBy,
+  ariaSort,
+  updated,
+  ago,
+  strength,
+  flagName,
+  describe,
+  refresh,
+} = useCastles();
 </script>
 
 <style src="./tools.css" scoped></style>
+<style src="./castles-shared.css" scoped></style>
 <style scoped>
 .ext-castles {
   container-type: inline-size;
@@ -470,15 +280,6 @@ onBeforeUnmount(() => controller?.abort());
 .ext-castles__legend-ring--moon::before {
   border-color: var(--ext-glow);
 }
-.ext-castles__source,
-.ext-castles__filters,
-.ext-castles__factions,
-.ext-castles__neighbors {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--ext-space-2);
-}
 /* Junto do título: à direita fica a pintura do cabeçalho. */
 .ext-castles__source {
   margin-right: auto;
@@ -489,38 +290,8 @@ onBeforeUnmount(() => controller?.abort());
   justify-items: start;
   gap: var(--ext-space-2);
 }
-.ext-castles__filters {
-  justify-content: space-between;
-}
-.ext-castles__faction:hover {
-  border-color: var(--ext-field-line);
-}
-.ext-castles__faction[aria-pressed="true"] {
-  border-color: var(--ext-gold);
-  background: var(--ext-selected);
-}
-.ext-castles__faction strong {
-  color: var(--ext-gold);
-  font-variant-numeric: tabular-nums;
-}
-.ext-castles__faction--state i,
 .ext-castles__flag {
   color: var(--ext-verdict-skip);
-}
-.ext-castles__search {
-  width: 14rem;
-}
-.ext-castles__near {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--ext-space-1);
-  padding: 0.125rem var(--ext-space-2);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-}
-.ext-castles__near:hover {
-  border-color: var(--ext-gold);
-  color: var(--ext-gold);
 }
 .ext-castles td {
   overflow-wrap: anywhere;
