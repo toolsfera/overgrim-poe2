@@ -163,25 +163,9 @@ export default { name: "ExtWelcomeScreen" };
 </script>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from "vue";
-import {
-  AppConfig,
-  pushHostConfig,
-  saveConfig,
-} from "../../adapters/ee2/config";
-import { useLeagues } from "../../adapters/ee2/leagues";
-import {
-  GAME_LANGUAGES,
-  type GameFilesResponse,
-  type GameLanguage,
-} from "@ipc/ext/game-language";
-import type { AppLanguage } from "../../core/settings/addon-settings";
-import {
-  getAddonSettings,
-  setAddonSettings,
-} from "../../adapters/ee2-config/addon-settings";
-import { appLanguage } from "../../adapters/ee2-config/app-language";
-import { fetchGameFiles } from "../../adapters/host/game-language";
+import { ref, watch } from "vue";
+import { AppConfig } from "../../adapters/ee2/config";
+import { GAME_LANGUAGES } from "@ipc/ext/game-language";
 import {
   AppTopicBand,
   AppButton,
@@ -193,6 +177,7 @@ import {
 import { widgetImage } from "../dock/widget-icons";
 import { useExtI18n } from "../i18n";
 import { priceKey } from "../tour/price-key";
+import { useWelcome } from "./use-welcome";
 
 /**
  * A primeira coisa que aparece numa instalação nova: idiomas, liga e log, e as duas teclas. O
@@ -213,75 +198,19 @@ const GAINS = [
 ] as const;
 
 const step = ref(1);
-const files = ref<Pick<GameFilesResponse, "language" | "logFound">>({
-  language: null,
-  logFound: false,
-});
-const app = computed(() => appLanguage(AppConfig()));
-const game = ref(AppConfig().language as GameLanguage);
-const readLog = ref(true);
-const logPath = ref(AppConfig().clientLog ?? "");
+const { files, app, game, readLog, logPath, leagues, setApp, save } =
+  useWelcome();
 const KEYS = [
   ["price", priceKey()],
   ["overlay", AppConfig().overlayKey],
 ] as const;
-const leagues = useLeagues();
 
 /** Cada etapa começa do alto, mesmo que a anterior tenha sido rolada. */
 const body = ref<HTMLElement | null>(null);
 watch(step, () => body.value?.scrollTo(0, 0));
 
-onMounted(async () => {
-  if (!leagues.list.value.length) {
-    leagues.load().catch(() => undefined);
-  }
-
-  const found = await fetchGameFiles();
-
-  if (!found) {
-    return;
-  }
-
-  files.value = found;
-
-  if (found.language) {
-    game.value = found.language;
-  }
-});
-
-function change(patch: Partial<ReturnType<typeof getAddonSettings>>) {
-  const config = AppConfig();
-  setAddonSettings(config, { ...getAddonSettings(config), ...patch });
-}
-
-function setApp(language: AppLanguage) {
-  change({ appLanguage: language });
-}
-
 function finish(toHotkeys: boolean) {
-  const config = AppConfig();
-  change({
-    appLanguage: app.value,
-    autoGameLanguage: game.value === files.value.language,
-    welcomeSeen: true,
-    firstSteps: true,
-  });
-  config.readClientLog = readLog.value;
-
-  if (readLog.value && logPath.value) {
-    config.clientLog = logPath.value;
-  }
-
-  if (config.language !== game.value) {
-    config.language = game.value;
-
-    if (game.value !== "cmn-Hant") {
-      config.realm = "pc-ggg";
-    }
-  }
-
-  saveConfig({ fromSettings: true });
-  pushHostConfig();
+  save();
   emit("done", toHotkeys);
 }
 </script>

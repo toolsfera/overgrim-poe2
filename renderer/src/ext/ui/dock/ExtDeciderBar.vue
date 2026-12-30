@@ -133,15 +133,7 @@
 </template>
 
 <script setup lang="ts">
-import {
-  computed,
-  inject,
-  nextTick,
-  onBeforeUnmount,
-  onMounted,
-  ref,
-  watch,
-} from "vue";
+import { computed, inject, ref } from "vue";
 import type { WidgetManager } from "../../adapters/ee2/overlay";
 import { edgePadding } from "../../adapters/ee2-config/addon-settings";
 import { skinIconUrl } from "../../core/skins/skins";
@@ -163,6 +155,7 @@ import {
   focusSideWidget,
   sideCollapsed,
 } from "./side-store";
+import { useDeciderHeight } from "./use-decider-height";
 import { useWidgetName } from "./use-widget-name";
 import { WIDGET_TYPE_ICONS, widgetImage } from "./widget-icons";
 
@@ -249,58 +242,16 @@ const barStyle = computed(() => {
   };
 });
 
-let publishRaf = 0;
-
-function publishHeightNow() {
-  const next =
-    !visible.value || atTop.value || !root.value
-      ? 0
-      : Math.ceil(root.value.getBoundingClientRect().height);
-
-  if (deciderHeight.value !== next) {
-    deciderHeight.value = next;
-  }
-}
-
-function publishHeight() {
-  if (publishRaf) {
-    cancelAnimationFrame(publishRaf);
-  }
-
-  publishRaf = requestAnimationFrame(() => {
-    publishRaf = 0;
-    publishHeightNow();
-  });
-}
-
-const observer = new ResizeObserver(publishHeight);
-onMounted(() => {
-  if (root.value) {
-    observer.observe(root.value);
-  }
-
-  nextTick(publishHeight).catch(() => undefined);
-});
-onBeforeUnmount(() => {
-  if (publishRaf) {
-    cancelAnimationFrame(publishRaf);
-  }
-
-  deciderHeight.value = 0;
-  observer.disconnect();
-});
-watch(
-  () => [
-    visible.value,
-    atTop.value,
+useDeciderHeight(root, {
+  visible: () => visible.value,
+  atTop: () => atTop.value,
+  redraw: () => [
     movingHud.value,
     layoutSpec.value.tier,
     pinWidgets.value.length,
     canReopenSide.value,
-    edgePadding(),
   ],
-  () => nextTick(publishHeight).catch(() => undefined),
-);
+});
 </script>
 
 <style scoped>

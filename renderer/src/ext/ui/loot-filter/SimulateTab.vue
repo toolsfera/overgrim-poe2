@@ -167,16 +167,8 @@
 import { computed, ref, useTemplateRef } from "vue";
 import { parseClipboard } from "@/parser";
 import { searchTerms } from "../../core/crafting/guide-search";
-import { catalogTier, sectionTitles } from "../../core/loot-filter/catalog";
-import { simulateItem } from "../../core/loot-filter/simulate";
 import { PREVIEW_AREA_LEVEL } from "../../core/loot-filter/strictness-examples";
-import {
-  STRICTNESS_NAMES,
-  type FilterBlock,
-  type FilterItem,
-  type StrictnessLevel,
-} from "../../core/loot-filter/types";
-import { localizedBaseName } from "../../adapters/ee2-data/weapon-class";
+import type { FilterItem } from "../../core/loot-filter/types";
 import { toFilterItem } from "../../adapters/ee2-item/loot-filter-item";
 import { itemIcon } from "../../adapters/ee2-data/crafting-text";
 import {
@@ -192,26 +184,17 @@ import {
 import { useExtI18n } from "../i18n";
 import { campaignLive } from "../reference/campaign-live";
 import { useWornPieces } from "../reference/use-worn-bases";
-import { filterSections } from "./filter-classes";
 import ItemLabel from "./ItemLabel.vue";
-import {
-  catalog,
-  documentAtStrictness,
-  generated,
-  overrides,
-  setStrictness,
-  setTierOverride,
-} from "./loot-filter-store";
+import { catalog, overrides, setStrictness } from "./loot-filter-store";
 import { strictnessImage } from "./loot-filter-options";
 import { testDrops, type TestDrop } from "./test-drops";
-import { useTierLabel } from "./tier-label";
+import { useFilterAnswer } from "./use-filter-answer";
 
 /**
  * "Testar": escolhe-se algo que cai e o filtro responde se aparece, como aparece, por que e em
  * que rigor some. Um item copiado do jogo também serve: é só colar em qualquer lugar da aba.
  */
-const { t, locale } = useExtI18n();
-const labelOf = useTierLabel();
+const { t } = useExtI18n();
 const worn = useWornPieces();
 
 const MAX_FOUND = 24;
@@ -291,105 +274,17 @@ const areaTabs = computed(() => {
     : tabs;
 });
 
-const item = computed((): FilterItem | undefined => {
-  if (pasted.value) {
-    return { ...pasted.value, areaLevel: areaLevel.value };
-  }
-
-  const drop = chosen.value;
-  return (
-    drop && {
-      baseType: drop.baseType,
-      itemClass: drop.itemClass,
-      rarity:
-        drop.kind === "unique"
-          ? "Unique"
-          : drop.kind === "gear"
-            ? rarity.value
-            : "Normal",
-      areaLevel: areaLevel.value,
-      itemLevel: areaLevel.value,
-      stackSize: Math.max(1, Math.round(Number(stack.value) || 1)),
-      quality: 0,
-      sockets: 0,
-      identified: false,
-      mirrored: false,
-      corrupted: false,
-    }
-  );
-});
-const result = computed(() =>
-  item.value && generated.value
-    ? simulateItem(generated.value.doc, item.value)
-    : undefined,
-);
-const hidden = computed(() => result.value?.action === "Hide");
-const hasMarks = computed(() => {
-  const visuals = result.value?.visuals;
-  return Boolean(visuals?.sound ?? visuals?.effect ?? visuals?.minimapIcon);
-});
-/** No chão, o único só mostra a base; moeda empilhada mostra a quantidade. */
-const groundName = computed(() => {
-  if (!item.value) {
-    return "";
-  }
-
-  const name = localizedBaseName(item.value.baseType);
-  const count = item.value.stackSize ?? 1;
-  return count > 1 ? `${count}x ${name}` : name;
-});
-
-const byLevel = computed(() => {
-  const drop = item.value;
-
-  if (!drop) {
-    return [];
-  }
-
-  return STRICTNESS_NAMES.flatMap((_, index) => {
-    const level = index as StrictnessLevel;
-    const doc =
-      level === overrides.value.strictness
-        ? generated.value?.doc
-        : documentAtStrictness(level);
-    return doc
-      ? [{ level, hidden: simulateItem(doc, drop).action === "Hide" }]
-      : [];
-  });
-});
-
-const titles = computed(() =>
-  generated.value ? sectionTitles(generated.value.doc) : new Map(),
-);
-
-function describe(block: FilterBlock): string {
-  const section =
-    (locale.value === "pt" ? filterSections[block.section] : undefined) ??
-    titles.value.get(block.section) ??
-    block.section;
-
-  if (!block.type) {
-    return section;
-  }
-
-  const { sample, text } = labelOf(catalogTier(block), item.value?.baseType);
-  return `${section}: ${sample}, ${text}`;
-}
-
-const decided = computed(() => {
-  const block = result.value?.decidedBy;
-  return block ? describe(block) : "";
-});
-/** Só regra com nome próprio guarda ajuste; as soltas mudam de lugar entre versões. */
-const canChange = computed(() => Boolean(result.value?.decidedBy?.type));
-
-function toggleRule() {
-  const key = result.value?.decidedBy?.key;
-
-  if (key) {
-    setTierOverride(key, { visible: hidden.value });
-  }
-}
+const {
+  item,
+  result,
+  hidden,
+  hasMarks,
+  groundName,
+  byLevel,
+  decided,
+  canChange,
+  toggleRule,
+} = useFilterAnswer({ chosen, pasted, rarity, stack, areaLevel });
 
 function onPaste(event: ClipboardEvent) {
   const text = event.clipboardData?.getData("text") ?? "";

@@ -191,15 +191,9 @@ import { computed, onMounted } from "vue";
 import { ITEM_BY_REF } from "@/assets/data";
 import type { PricingResult } from "../../adapters/ee2/trade";
 import { AppButton, AppLoader, AppCallout, AppSortHeader } from "../components";
-import { listingDivines } from "../../adapters/ee2-data/listing-value";
 import { priceByName } from "../../adapters/ee2-data/known-uniques";
 import { tradeLineBetter } from "../../adapters/ee2-data/trade-stat-ref";
-import {
-  bestValues,
-  listingTable,
-  type ListingMod,
-} from "../../core/trade/listing-columns";
-import { useSort, type SortColumn } from "../composables/sort";
+import { bestValues, listingTable } from "../../core/trade/listing-columns";
 import { useExtI18n } from "../i18n";
 import { travelEnabled } from "../pricing/hideout-travel";
 import HideoutNotice from "../pricing/HideoutNotice.vue";
@@ -208,6 +202,7 @@ import PriceTag from "../pricing/PriceTag.vue";
 import { plainPriority } from "../pricing/priority-label";
 import { describeTarget, type TradeTarget } from "./trade-store";
 import TradeExchange from "./TradeExchange.vue";
+import { useListingSort, type Listing } from "./use-listing-sort";
 import { useTradeSearch } from "./use-trade-search";
 
 /** Anúncios de uma coisa pelo nome, do mais barato. Busca uma vez ao abrir: o clique foi no carrinho. */
@@ -262,21 +257,6 @@ const reference = computed(() =>
       ),
 );
 
-interface Listing {
-  id: string;
-  stack: number;
-  level?: string;
-  icon?: string;
-  amount: number;
-  currency: string;
-  seller: string;
-  listed: string;
-  hideoutToken?: string;
-  mods: ListingMod[];
-  /** O site só com este vendedor, para comprar por lá. */
-  buyUrl?: string;
-}
-
 function rowOf(result: PricingResult): Listing {
   const display = result.displayItem;
   const showMods =
@@ -328,38 +308,7 @@ const width = computed(
     table.value.columns.length,
 );
 
-const view = computed(() =>
-  (rows.value ?? []).map((row, i) => ({ ...row, ...table.value.rows[i] })),
-);
-type Row = (typeof view.value)[number];
-const modKeys = ["mod0", "mod1", "mod2", "mod3", "mod4"] as const;
-const modColumn = (i: number): SortColumn<Row> => ({
-  value: (row) => row.cells[i]?.value,
-  first: table.value.columns[i]?.better === -1 ? "asc" : "desc",
-});
-/** Sem escolha, fica a ordem do trade: do mais barato. */
-const { sort, sorted, sortBy, ariaSort } = useSort(
-  view,
-  {
-    price: { value: (row: Row) => listingDivines(row.amount, row.currency) },
-    get mod0() {
-      return modColumn(0);
-    },
-    get mod1() {
-      return modColumn(1);
-    },
-    get mod2() {
-      return modColumn(2);
-    },
-    get mod3() {
-      return modColumn(3);
-    },
-    get mod4() {
-      return modColumn(4);
-    },
-  },
-  { key: "", direction: "asc" },
-);
+const { modKeys, sort, sorted, sortBy, ariaSort } = useListingSort(rows, table);
 
 /** A mesma busca, só com os anúncios deste vendedor. */
 function sellerQuery(account: string) {
