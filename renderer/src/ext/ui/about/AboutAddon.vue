@@ -44,18 +44,21 @@ export default defineComponent({
     const data = ref<DataSources | null>(null);
     const error = ref<string | null>(null);
     loadDataSources()
-      .then((r) =>
-        r.match(
+      .then((result) =>
+        result.match(
           (value) => (data.value = value),
-          (e) => (error.value = e),
+          (reason) => (error.value = reason),
         ),
       )
-      .catch((e: unknown) => (error.value = String(e)));
+      .catch((failure: unknown) => (error.value = String(failure)));
 
     const reviewedAt = computed(() => {
-      if (!data.value) return "";
-      const [y, m, d] = data.value.reviewedAt.split("-").map(Number);
-      return new Date(y, m - 1, d).toLocaleDateString(
+      if (!data.value) {
+        return "";
+      }
+
+      const [year, month, day] = data.value.reviewedAt.split("-").map(Number);
+      return new Date(year, month - 1, day).toLocaleDateString(
         locale.value === "pt" ? "pt-BR" : "en-US",
         { day: "numeric", month: "long", year: "numeric" },
       );

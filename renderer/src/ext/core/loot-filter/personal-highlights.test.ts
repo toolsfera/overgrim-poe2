@@ -56,6 +56,7 @@ describe("applyPersonalHighlights", () => {
       ]) {
         expect(simulateItem(custom, item)).toEqual(simulateItem(base, item));
       }
+
       const exported = parseFilter(serializeFilter(custom));
       expect(simulateItem(exported, sample).visuals).toEqual(result.visuals);
     },
@@ -81,6 +82,7 @@ describe("applyPersonalHighlights", () => {
       }),
     );
     const custom = applyPersonalHighlights(base, { enabled: true, entries });
+
     for (const item of priority) {
       expect(simulateItem(base, item).visuals.sound).toBeDefined();
       expect(simulateItem(custom, item)).toEqual(simulateItem(base, item));

@@ -14,32 +14,34 @@ export interface BuildSite {
   allowed: RegExp;
 }
 
-const ID = "[\\w-]+";
+const ID_PATTERN = "[\\w-]+";
 
 export const BUILD_SITES: readonly BuildSite[] = [
   {
     id: "maxroll",
     label: "Maxroll",
-    link: new RegExp(`^https?://maxroll\\.gg/poe2/pob/(${ID})`),
+    link: new RegExp(`^https?://maxroll\\.gg/poe2/pob/(${ID_PATTERN})`),
     host: "maxroll.gg",
     path: (id) => `/poe2/api/pob/${id}`,
-    allowed: new RegExp(`^/poe2/api/pob/${ID}$`),
+    allowed: new RegExp(`^/poe2/api/pob/${ID_PATTERN}$`),
   },
   {
     id: "poe-ninja",
     label: "poe.ninja",
-    link: new RegExp(`^https?://(?:poe2?\\.ninja)/(?:poe2/)?pob/(${ID})`),
+    link: new RegExp(
+      `^https?://(?:poe2?\\.ninja)/(?:poe2/)?pob/(${ID_PATTERN})`,
+    ),
     host: "poe.ninja",
     path: (id) => `/poe2/pob/raw/${id}`,
-    allowed: new RegExp(`^/poe2/pob/raw/${ID}$`),
+    allowed: new RegExp(`^/poe2/pob/raw/${ID_PATTERN}$`),
   },
   {
     id: "pobbin",
     label: "pobb.in",
-    link: new RegExp(`^https?://pobb\\.in/(?:pob/)?(${ID})`),
+    link: new RegExp(`^https?://pobb\\.in/(?:pob/)?(${ID_PATTERN})`),
     host: "pobb.in",
     path: (id) => `/pob/${id}`,
-    allowed: new RegExp(`^/pob/${ID}$`),
+    allowed: new RegExp(`^/pob/${ID_PATTERN}$`),
   },
 ];
 
@@ -48,6 +50,8 @@ export function isBuildDownload(proxyUrl: string): boolean {
   const match = /^\/proxy\/([^/]+)(\/[^?#]*)$/.exec(proxyUrl);
   return (
     !!match &&
-    BUILD_SITES.some((s) => s.host === match[1] && s.allowed.test(match[2]))
+    BUILD_SITES.some(
+      (site) => site.host === match[1] && site.allowed.test(match[2]),
+    )
   );
 }

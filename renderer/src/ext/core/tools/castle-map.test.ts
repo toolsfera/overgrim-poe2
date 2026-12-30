@@ -20,7 +20,7 @@ function castle(index: number, extra: Partial<Castle> = {}): Castle {
 describe("mapa dos castelos", () => {
   it("leva coordenadas negativas para dentro do quadro, com folga", () => {
     const map = castleMap([castle(0), castle(2)]);
-    expect(map.nodes.map((n) => [n.x, n.y])).toEqual([
+    expect(map.nodes.map((node) => [node.x, node.y])).toEqual([
       [1, 1],
       [5, 3],
     ]);
@@ -32,9 +32,9 @@ describe("mapa dos castelos", () => {
       castle(0, { adjacent_castle_indices: [1, 99, 0] }),
       castle(1, { adjacent_castle_indices: [0] }),
     ]);
-    expect(map.edges.map((e) => [e.a.castle.index, e.b.castle.index])).toEqual([
-      [0, 1],
-    ]);
+    expect(
+      map.edges.map((edge) => [edge.a.castle.index, edge.b.castle.index]),
+    ).toEqual([[0, 1]]);
   });
 
   it("o castelo com mais comandantes é o maior, sem sumir com os pequenos", () => {

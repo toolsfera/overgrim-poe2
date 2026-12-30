@@ -18,7 +18,7 @@
       class="charged-review__mods"
     >
       <li v-for="(mod, index) in review.mods" :key="index">
-        <ExtIcon
+        <AppIcon
           name="check"
           v-if="mod.useful"
           class="text-green-400"
@@ -112,7 +112,7 @@
       >
         <summary>
           {{ t("charged_item.reference_mods") }}
-          <ExtIcon name="chevron-down" class="ext-chevron" />
+          <AppIcon name="chevron-down" class="ext-chevron" />
         </summary>
         <ul>
           <li v-for="line in reference.properties" :key="line">{{ line }}</li>
@@ -127,7 +127,7 @@
 </template>
 
 <script setup lang="ts">
-import ExtIcon from "../components/ExtIcon.vue";
+import AppIcon from "../components/ui/AppIcon.vue";
 import { computed, ref } from "vue";
 import { useToolStorage } from "../../adapters/host/tool-storage";
 import { ItemRarity, type ParsedItem } from "@/parser";
@@ -153,10 +153,19 @@ const charmReferences = computed(() =>
 );
 const referenceKey = computed(() => {
   const key = review.value?.key;
-  if (!review.value?.charm) return key;
-  if (selectedCharm.value && references.value[selectedCharm.value])
+
+  if (!review.value?.charm) {
+    return key;
+  }
+
+  if (selectedCharm.value && references.value[selectedCharm.value]) {
     return selectedCharm.value;
-  if (key && references.value[key]) return key;
+  }
+
+  if (key && references.value[key]) {
+    return key;
+  }
+
   return charmReferences.value[0]?.key;
 });
 const reference = computed(() =>
@@ -173,22 +182,48 @@ const comparison = computed(() =>
     : undefined,
 );
 const verdict = computed(() => {
-  if (comparison.value) return comparison.value.verdict;
-  if (isReference.value) return "equipped";
-  if (review.value?.unique) return "unique";
+  if (comparison.value) {
+    return comparison.value.verdict;
+  }
+
+  if (isReference.value) {
+    return "equipped";
+  }
+
+  if (review.value?.unique) {
+    return "unique";
+  }
+
   return review.value?.mods.some((mod) => mod.useful) ? "useful" : "check";
 });
 
 const potential = computed(() => {
   const item = review.value;
-  if (!item) return "";
-  if (item.unique) return t("charged_item.potential.unique");
-  if (!item.craftable) return t("charged_item.potential.locked");
-  if (props.item.rarity === ItemRarity.Normal)
+
+  if (!item) {
+    return "";
+  }
+
+  if (item.unique) {
+    return t("charged_item.potential.unique");
+  }
+
+  if (!item.craftable) {
+    return t("charged_item.potential.locked");
+  }
+
+  if (props.item.rarity === ItemRarity.Normal) {
     return t("charged_item.potential.normal");
-  if (item.openAffixes === undefined)
+  }
+
+  if (item.openAffixes === undefined) {
     return t("charged_item.potential.unknown");
-  if (item.openAffixes === 0) return t("charged_item.potential.full");
+  }
+
+  if (item.openAffixes === 0) {
+    return t("charged_item.potential.full");
+  }
+
   return t("charged_item.potential.open");
 });
 
@@ -198,15 +233,23 @@ const formatter = computed(
       maximumFractionDigits: 2,
     }),
 );
+
 function number(value: number) {
   return formatter.value.format(value);
 }
 
 function saveReference() {
   const item = review.value;
-  if (!item?.key) return;
+
+  if (!item?.key) {
+    return;
+  }
+
   references.value = { ...references.value, [item.key]: item };
-  if (item.charm) selectedCharm.value = item.key;
+
+  if (item.charm) {
+    selectedCharm.value = item.key;
+  }
 }
 
 function chooseReference(event: Event) {
@@ -215,14 +258,17 @@ function chooseReference(event: Event) {
 
 function clearReference() {
   const key = referenceKey.value;
-  if (key) Reflect.deleteProperty(references.value, key);
+
+  if (key) {
+    Reflect.deleteProperty(references.value, key);
+  }
 }
 </script>
 
 <style scoped>
 .charged-review {
   display: grid;
-  gap: var(--ext-space-2);
+  gap: var(--ext-space-3);
   padding: var(--ext-pad-row);
   border: 1px solid var(--ext-line);
   border-radius: var(--ext-radius);
@@ -238,14 +284,8 @@ function clearReference() {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 0.25rem 0.9rem;
+  gap: var(--ext-space-1) var(--ext-space-3);
   color: var(--ext-gold);
-}
-.charged-review__mods,
-.charged-review__reference,
-.charged-review__comparison {
-  border-top: 1px solid var(--ext-line);
-  padding-top: var(--ext-space-2);
 }
 .charged-review__reference,
 .charged-review__actions {
@@ -280,7 +320,7 @@ function clearReference() {
 }
 .charged-review th:not(:first-child),
 .charged-review td {
-  padding-inline-start: 0.45rem;
+  padding-inline-start: var(--ext-space-2);
   text-align: right;
   font-variant-numeric: tabular-nums;
 }

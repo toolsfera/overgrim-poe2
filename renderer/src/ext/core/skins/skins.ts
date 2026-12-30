@@ -26,6 +26,8 @@ export interface SkinPalette {
 
 export interface SkinDefinition {
   id: SkinId;
+  /** A clara troca também sombras, vereditos e raridades (theme/light.css). */
+  mode?: "light";
   palette: SkinPalette;
 }
 
@@ -290,9 +292,38 @@ export const SKINS: readonly SkinDefinition[] = [
       },
     },
   },
+  {
+    id: "sem-marca",
+    mode: "light",
+    palette: {
+      bg: "#f7f8fa",
+      panel: "#ffffff",
+      raised: "#ffffff",
+      line: "#dde0e6",
+      fieldLine: "#858a94",
+      accent: "#a9b7d1",
+      gold: "#0c0d10",
+      ink: "#14151a",
+      muted: "#474b55",
+      glow: "#d5101d",
+      gray: {
+        100: "#0c0d10",
+        200: "#1b1d23",
+        300: "#2b2e36",
+        400: "#3e424c",
+        500: "#4d515c",
+        600: "#636874",
+        700: "#dde1e8",
+        800: "#eef0f4",
+        900: "#ffffff",
+      },
+    },
+  },
 ];
 
-const SKIN_BY_ID = new Map<SkinId, SkinDefinition>(SKINS.map((s) => [s.id, s]));
+const SKIN_BY_ID = new Map<SkinId, SkinDefinition>(
+  SKINS.map((definition) => [definition.id, definition]),
+);
 
 export function getSkin(id: SkinId): SkinDefinition {
   return SKIN_BY_ID.get(id) ?? SKIN_BY_ID.get(DEFAULT_SKIN_ID)!;
@@ -301,13 +332,15 @@ export function getSkin(id: SkinId): SkinDefinition {
 /** Converte `#rrggbb` em `"r g b"` para uso em `rgb(var(--ext-gray-*) / <alpha-value>)`. */
 export function hexToRgbTriplet(hex: string): string {
   const clean = hex.trim().replace(/^#/, "");
+
   if (!/^[0-9a-fA-F]{6}$/.test(clean)) {
     throw new Error(`Invalid hex color: ${hex}`);
   }
-  const r = parseInt(clean.slice(0, 2), 16);
-  const g = parseInt(clean.slice(2, 4), 16);
-  const b = parseInt(clean.slice(4, 6), 16);
-  return `${r} ${g} ${b}`;
+
+  const value = parseInt(clean.slice(0, 2), 16);
+  const amount = parseInt(clean.slice(2, 4), 16);
+  const right = parseInt(clean.slice(4, 6), 16);
+  return `${value} ${amount} ${right}`;
 }
 
 export function skinBannerUrl(id: SkinId, slug: SkinBannerSlug): string {
@@ -322,6 +355,7 @@ export function skinIconUrl(id: SkinId, slug: SkinIconSlug): string {
   return `/images/ext/skins/${id}/icons/${slug}.webp`;
 }
 
+/** O logo é o Encapuzado em toda skin: só a moldura em volta dele muda. */
 export function skinEmblemUrl(id: SkinId): string {
   return `/images/ext/skins/${id}/emblem.webp`;
 }
@@ -355,20 +389,22 @@ export function skinCssVars(skin: SkinDefinition): Record<string, string> {
     "--ext-ink": palette.ink,
     "--ext-muted": palette.muted,
     "--ext-glow": palette.glow,
-    "--ext-skin-emblem": `url("${skinEmblemUrl(id)}")`,
     "--ext-skin-texture": `url("${skinTextureUrl(id)}")`,
     "--ext-skin-frame-corner": `url("${frames.corner}")`,
     "--ext-skin-frame-crest": `url("${frames.crest}")`,
     "--ext-skin-frame-side": `url("${frames.side}")`,
     "--ext-skin-frame-foot": `url("${frames.foot}")`,
   };
+
   for (const [shade, hex] of Object.entries(palette.gray) as Array<
     [GrayShade, string]
   >) {
     vars[`--ext-gray-${shade}`] = hexToRgbTriplet(hex);
   }
+
   for (const slug of SKIN_BANNER_SLUGS) {
     vars[`--ext-banner-${slug}`] = `url("${skinBannerUrl(id, slug)}")`;
   }
+
   return vars;
 }

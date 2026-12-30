@@ -1,6 +1,10 @@
 <template>
-  <aside class="ext-theme ext-appear ext-scard" :style="place">
-    <img :src="chip.icon" alt="" />
+  <aside class="ext-theme ext-appear ext-hover-card ext-scard" :style="place">
+    <img
+      :src="chip.icon"
+      alt=""
+      @error="useFallback($event, chip.fallback ?? '')"
+    />
     <div>
       <small>{{ chip.kind }}</small>
       <strong>{{ chip.name }}</strong>
@@ -17,14 +21,16 @@ export default { name: "ExtSightCard" };
 
 <script setup lang="ts">
 import { computed } from "vue";
-import type { SightChip } from "./sight-chips";
+import "../theme/tooltip.css";
+import { useFallback, type SightChip } from "./sight-chips";
 
 /** O que está sob o mouse na faixa: um chefe, baú ou lugar da área, ou o ganho de experiência. */
 const props = defineProps<{
   chip: Pick<
     SightChip,
     "icon" | "kind" | "name" | "gain" | "hint" | "stateText"
-  >;
+  > &
+    Partial<Pick<SightChip, "fallback">>;
   at: DOMRect;
 }>();
 
@@ -45,11 +51,6 @@ const place = computed(() => ({
   box-sizing: border-box;
   gap: var(--ext-space-3);
   padding: var(--ext-pad-box);
-  border: var(--ext-frame);
-  border-radius: var(--ext-radius);
-  background: var(--ext-panel-surface);
-  box-shadow: var(--ext-shadow);
-  pointer-events: none;
 }
 .ext-scard > img {
   width: 4rem;

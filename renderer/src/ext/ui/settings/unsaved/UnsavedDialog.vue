@@ -1,10 +1,11 @@
 <template>
   <div
     v-if="unsavedDialogOpen"
-    class="unsaved-backdrop"
+    class="ext-theme unsaved-backdrop"
     @mousedown.self="answerUnsaved('back')"
   >
     <div
+      ref="dialogEl"
       class="unsaved-dialog"
       role="alertdialog"
       aria-modal="true"
@@ -20,22 +21,21 @@
         {{ t("unsaved.body") }}
       </p>
       <div class="unsaved-dialog__actions">
-        <button class="unsaved-btn" @click="answerUnsaved('back')">
-          {{ t("unsaved.back") }}
-        </button>
-        <button
-          class="unsaved-btn unsaved-btn--danger"
+        <AppButton
+          variant="ghost"
+          :label="t('unsaved.back')"
+          @click="answerUnsaved('back')"
+        />
+        <AppButton
+          variant="danger"
+          :label="t('unsaved.discard')"
           @click="answerUnsaved('discard')"
-        >
-          {{ t("unsaved.discard") }}
-        </button>
-        <button
-          ref="saveBtn"
-          class="unsaved-btn unsaved-btn--primary"
+        />
+        <AppButton
+          variant="cta"
+          :label="t('unsaved.save')"
           @click="answerUnsaved('save')"
-        >
-          {{ t("unsaved.save") }}
-        </button>
+        />
       </div>
     </div>
   </div>
@@ -44,6 +44,7 @@
 <script setup lang="ts">
 /** Diálogo "alterações não salvas": Salvar, Descartar ou continuar editando. */
 import { nextTick, ref, watch } from "vue";
+import { AppButton } from "../../components";
 import { useDialog } from "../../composables/use-dialog";
 import { useExtI18n } from "../../i18n";
 import { answerUnsaved, unsavedDialogOpen } from "./unsaved-store";
@@ -53,15 +54,21 @@ useDialog(
   () => unsavedDialogOpen.value,
   () => answerUnsaved("back"),
 );
-const saveBtn = ref<HTMLButtonElement | null>(null);
+const dialogEl = ref<HTMLElement | null>(null);
 
 // Foco no Salvar ao abrir: Enter salva, Esc volta a editar.
 watch(unsavedDialogOpen, (open) => {
-  if (open) nextTick(() => saveBtn.value?.focus());
+  if (open) {
+    nextTick(() => {
+      dialogEl.value
+        ?.querySelector<HTMLButtonElement>(".ext-button--cta")
+        ?.focus();
+    });
+  }
 });
 </script>
 
-<style lang="postcss" scoped>
+<style scoped>
 .unsaved-backdrop {
   position: absolute;
   inset: 0;
@@ -72,43 +79,37 @@ watch(unsavedDialogOpen, (open) => {
   background: rgb(0 0 0 / 0.55);
 }
 .unsaved-dialog {
-  @apply rounded border border-gray-600 bg-gray-900 p-4 text-gray-100;
   width: min(26rem, calc(100% - 2rem));
-  box-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
+  padding: var(--ext-space-4);
+  border: 1px solid var(--ext-edge);
+  border-radius: var(--ext-radius);
+  background: var(--ext-panel-surface);
+  color: var(--ext-ink);
+  box-shadow: var(--ext-shadow);
 }
 .unsaved-dialog__title {
-  @apply mb-2 flex items-center gap-2 text-lg;
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-2);
+  margin: 0 0 var(--ext-space-2);
+  color: var(--ext-gold);
+  font: var(--ext-text-box) var(--ext-font-display);
 }
 .unsaved-dialog__dot {
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 9999px;
-  background: #fb923c; /* orange-400, o mesmo do pontinho dos campos */
+  background: var(--ext-verdict-caution);
 }
 .unsaved-dialog__body {
-  @apply mb-4 text-gray-400;
+  margin: 0 0 var(--ext-space-4);
+  color: var(--ext-muted);
 }
 .unsaved-dialog__actions {
-  @apply flex justify-end gap-2;
-}
-.unsaved-btn {
-  @apply rounded px-3 py-1 text-gray-300;
-
-  &:hover {
-    @apply bg-gray-800 text-gray-100;
-  }
-}
-.unsaved-btn--danger:hover {
-  @apply bg-red-900 text-red-100;
-}
-.unsaved-btn--primary {
-  @apply bg-gray-700 text-gray-100;
-
-  &:hover {
-    @apply bg-gray-600;
-  }
-}
-.unsaved-btn:focus-visible {
-  @apply outline outline-2 outline-offset-2 outline-orange-400;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--ext-space-2);
 }
 </style>

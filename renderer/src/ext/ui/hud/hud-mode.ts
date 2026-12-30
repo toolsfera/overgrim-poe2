@@ -28,6 +28,30 @@ export function staysInGame(widget: HudWidget): boolean {
   );
 }
 
+/** Camada 1 (HUD fixo do jogo): não entra nas contas do ímã nem no Organizar janelas do overlay. */
+export function isHudLayer(widget: HudWidget & { wmType: string }): boolean {
+  return widget.wmType !== "menu" && staysInGame(widget);
+}
+
+/** Esmaece o HUD fixo quando o overlay está aberto para edição/uso das janelas de menu. */
+export function shouldDimHudWidget(opts: {
+  isHud: boolean;
+  overlayOpen: boolean;
+  onlyFixed: boolean;
+  movingHud: boolean;
+  dragging: boolean;
+  editing: boolean;
+}): boolean {
+  return (
+    opts.isHud &&
+    opts.overlayOpen &&
+    !opts.onlyFixed &&
+    !opts.movingHud &&
+    !opts.dragging &&
+    !opts.editing
+  );
+}
+
 /** Tem o olho também durante o jogo: escondido, só ele fica no lugar. */
 export const GAME_BUTTON_TYPES: ReadonlySet<string> = new Set([
   "ext-gem-steps",
@@ -63,10 +87,14 @@ export function hudLeft(
   const top = bottom - own.height;
   const inRow = others
     .filter((box) => box.bottom > top && box.top < bottom)
-    .sort((a, b) => a.left - b.left);
+    .sort((left, right) => left.left - right.left);
   let left = edge;
-  for (const box of inRow)
-    if (box.left < left + own.width + GAP && box.right + GAP > left)
+
+  for (const box of inRow) {
+    if (box.left < left + own.width + GAP && box.right + GAP > left) {
       left = box.right + GAP;
+    }
+  }
+
   return left + own.width > screen.width - edge ? edge : left;
 }

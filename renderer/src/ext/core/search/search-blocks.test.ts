@@ -15,7 +15,7 @@ describe("blocos da busca do jogo", () => {
     expect(parsed.maxLength).toBe(250);
     expect(parsed.waystone.baseName).toContain("#");
     expect(parsed.vendor.length).toBeGreaterThan(10);
-    expect(new Set(parsed.vendor.map((v) => v.id)).size).toBe(
+    expect(new Set(parsed.vendor.map((block) => block.id)).size).toBe(
       parsed.vendor.length,
     );
   });

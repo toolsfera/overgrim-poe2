@@ -1,90 +1,86 @@
 <template>
-  <section class="ext-over" :aria-label="t('reference.campaign.overview.name')">
-    <p class="ext-over__here">
-      <template v-if="view.here">
-        <ExtIcon name="pin" />
-        <strong>{{ areaText(view.here) }}</strong>
-        <span
-          >{{ t("reference.campaign.act", [view.here.act]) }},
-          {{
-            t("reference.campaign.overview.area_level", [view.here.level])
-          }}</span
-        >
-      </template>
-      <span v-else>{{ t("reference.campaign.overview.no_area") }}</span>
-    </p>
-
-    <ul class="ext-stats">
-      <ExtStat
-        v-for="stat in stats"
-        :key="stat.label"
-        :icon="stat.icon"
-        :label="stat.label"
-        :of="String(stat.total)"
-        :ratio="(stat.done / stat.total) * 100"
-        :tone="stat.done === stat.total ? 'ok' : undefined"
-        >{{ stat.done }}</ExtStat
-      >
-    </ul>
-
-    <div class="ext-stats">
-      <ExtStat
-        v-for="act in acts"
-        :key="act.act"
-        tag="button"
-        type="button"
-        icon="flag"
-        :label="t('reference.campaign.act', [act.act])"
-        :of="String(act.total)"
-        :ratio="(act.done / act.total) * 100"
-        :tone="act.done === act.total ? 'ok' : undefined"
-        :note="`${percent(act.done, act.total)}, ${bonusOf(act.act)}`"
-        :aria-current="act.act === view.here?.act ? 'true' : undefined"
-        :hint="t('reference.campaign.overview.go_act', [act.act])"
-        @click="emit('act', act.act)"
-        >{{ act.done }}</ExtStat
-      >
-    </div>
-
-    <div v-if="view.behind.length" class="ext-over__behind">
-      <h3>
-        {{ t("reference.campaign.overview.behind", [view.behind.length]) }}
-        <span>{{ t("reference.campaign.overview.behind_hint") }}</span>
-      </h3>
-      <ul>
-        <li v-for="row in behind" :key="row.key">
-          <ExtCheckbox
-            :aria-label="t('reference.campaign.now.mark', [row.quest])"
-            @update:model-value="setRewardTaken(row.reward, true)"
-          />
-          <button
-            type="button"
-            :title="t('reference.campaign.overview.find', [row.area])"
-            @click="emit('find', row.search)"
-          >
-            <span class="ext-over__stat">{{ row.text }}</span>
-            <span>{{ row.quest }}</span>
-            <small>{{ row.area }}</small>
-          </button>
-        </li>
-      </ul>
-      <ExtButton
-        v-if="view.behind.length > LIMIT"
-        small
-        variant="ghost"
-        :aria-expanded="all"
-        :label="
-          t(
-            all
-              ? 'reference.campaign.overview.less'
-              : 'reference.campaign.overview.more',
-            [view.behind.length - LIMIT],
-          )
-        "
-        @click="all = !all"
+  <AppNextActionBanner
+    :eyebrow="view.here && t('reference.campaign.overview.you_are_in')"
+    :title="
+      view.here ? areaText(view.here) : t('reference.campaign.overview.nowhere')
+    "
+    :note="
+      view.here
+        ? [
+            t('reference.campaign.act', [view.here.act]),
+            t('reference.campaign.overview.area_level', [view.here.level]),
+          ].join(', ')
+        : t('reference.campaign.overview.no_area')
+    "
+  >
+    <CampaignPlaces
+      v-if="herePlaces.length"
+      class="ext-over__places"
+      :places="herePlaces"
+    />
+    <template #side><AppKeyFigures :figures="stats" /></template>
+    <template
+      v-if="sourceBadge || (view.here && view.here.act !== act)"
+      #actions
+    >
+      <AppBadge
+        v-if="sourceBadge"
+        :tone="sourceBadge.tone"
+        :label="sourceBadge.label"
       />
-    </div>
-  </section>
+      <AppButton
+        v-if="view.here && view.here.act !== act"
+        :label="t('reference.campaign.overview.go_act', [view.here.act])"
+        @click="emit('act', view.here.act)"
+      />
+    </template>
+  </AppNextActionBanner>
+  <LogOff gain="campaign" />
+
+  <AppTopicBand
+    v-if="view.behind.length"
+    :title="t('reference.campaign.overview.behind', [view.behind.length])"
+    :note="t('reference.campaign.overview.behind_hint')"
+  >
+    <ul class="ext-over__behind">
+      <li v-for="row in behind" :key="row.key">
+        <AppCompletionCheck
+          :label="t('reference.campaign.now.mark', [row.quest])"
+          @click="setRewardTaken(row.reward, true)"
+        />
+        <div>
+          <strong>{{ row.text }}</strong>
+          <small>
+            {{ row.quest }},
+            <button
+              type="button"
+              class="ext-link"
+              :title="t('reference.campaign.overview.find', [row.area])"
+              @click="emit('find', row.search)"
+            >
+              {{ row.area }}
+            </button>
+          </small>
+        </div>
+      </li>
+    </ul>
+    <AppButton
+      v-if="view.behind.length > LIMIT"
+      class="ext-over__more"
+      small
+      variant="ghost"
+      :aria-expanded="all"
+      :label="
+        t(
+          all
+            ? 'reference.campaign.overview.less'
+            : 'reference.campaign.overview.more',
+          [view.behind.length - LIMIT],
+        )
+      "
+      @click="all = !all"
+    />
+  </AppTopicBand>
 </template>
 
 <script lang="ts">
@@ -96,52 +92,88 @@ import { computed, ref } from "vue";
 import { rewardKey, type CampaignData } from "../../core/reference/areas";
 import { campaignOverview } from "../../core/reference/campaign-overview";
 import { useExtI18n } from "../i18n";
-import { ExtButton, ExtCheckbox, ExtIcon, ExtStat } from "../components";
+import {
+  AppBadge,
+  AppTopicBand,
+  AppButton,
+  AppKeyFigures,
+  AppNextActionBanner,
+  AppCompletionCheck,
+} from "../components";
+import { logOn } from "../missing/game-log";
+import LogOff from "../missing/LogOff.vue";
 import { campaignLive, setRewardTaken, takenSet } from "./campaign-live";
+import type { AreaRow } from "./campaign-areas";
 import { useCampaignNames } from "./campaign-names";
+import CampaignPlaces from "./CampaignPlaces.vue";
 
 /** O resumo no topo do guia da campanha: quanto já foi feito e o que ficou para trás. */
 const props = defineProps<{
   data: CampaignData;
   /** Lugares de cada ato, sem os filtros da tela. */
-  acts: { act: number; done: number; total: number }[];
+  acts: { act: number; done: number; total: number; areas: AreaRow[] }[];
+  /** O ato aberto; 0 são todos. */
+  act: number;
 }>();
 const emit = defineEmits<{
-  (e: "act", act: number): void;
-  (e: "find", area: string): void;
+  (event: "find", area: string): void;
+  (event: "act", act: number): void;
 }>();
 const { t } = useExtI18n();
 const { areaText, questText, bonusText } = useCampaignNames();
 
-/** Quantos bônus esquecidos cabem sem empurrar o guia para fora da tela. */
-const LIMIT = 8;
+/** Mostra poucos bônus esquecidos por padrão para a tabela caber na primeira dobra. */
+const LIMIT = 6;
 const all = ref(false);
+
+const sourceBadge = computed(() => {
+  if (!logOn.value) {
+    return null;
+  }
+
+  if (campaignLive.source === "live") {
+    return {
+      tone: "good" as const,
+      label: t("reference.campaign.now.source_live"),
+    };
+  }
+
+  if (campaignLive.source === "historical" && campaignLive.areaId) {
+    return {
+      tone: "muted" as const,
+      label: t("reference.campaign.now.source_historical"),
+    };
+  }
+
+  return null;
+});
 
 const view = computed(() =>
   campaignOverview(props.data, takenSet(), campaignLive.areaId),
 );
+const herePlaces = computed(
+  () =>
+    props.acts
+      .flatMap((act) => act.areas)
+      .find((row) => row.area.id === view.value.here?.id)?.places ?? [],
+);
 const stats = computed(() => {
   const sum = (key: "done" | "total") =>
-    props.acts.reduce((n, act) => n + act[key], 0);
-  const label = (key: string) => t(`reference.campaign.overview.${key}`);
-  return [
-    { icon: "star" as const, label: label("bonuses"), ...view.value.rewards },
-    { icon: "links" as const, label: label("points"), ...view.value.points },
-    { icon: "spirit" as const, label: label("spirit"), ...view.value.spirit },
-    {
-      icon: "map" as const,
-      label: label("places"),
-      done: sum("done"),
-      total: sum("total"),
-    },
-  ];
+    props.acts.reduce((total, act) => total + act[key], 0);
+  const { rewards, points, spirit } = view.value;
+  const all = {
+    bonuses: rewards,
+    points,
+    spirit,
+    places: { done: sum("done"), total: sum("total") },
+  };
+  return Object.entries(all).map(([key, { done, total }]) => ({
+    label: t(`reference.campaign.overview.${key}`),
+    value: done,
+    total,
+    tone: total && done === total ? ("good" as const) : undefined,
+  }));
 });
-const percent = (done: number, total: number) =>
-  `${total ? Math.floor((done / total) * 100) : 0}%`;
-function bonusOf(act: number) {
-  const { done, total } = view.value.byAct.get(act) ?? { done: 0, total: 0 };
-  return t("reference.campaign.overview.act_bonus", [done, total]);
-}
 const behind = computed(() =>
   view.value.behind
     .slice(0, all.value ? undefined : LIMIT)
@@ -157,80 +189,46 @@ const behind = computed(() =>
 </script>
 
 <style scoped>
-.ext-over {
-  display: grid;
-  gap: var(--ext-space-3);
-  margin: var(--ext-space-2) 0 var(--ext-space-4);
-}
-.ext-over__here {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 var(--ext-space-2);
-  margin: 0;
-  color: var(--ext-muted);
-}
-.ext-over__here i {
-  color: var(--ext-gold);
-}
-.ext-over__here strong {
-  color: var(--ext-ink);
-  font-family: var(--ext-font-display);
-  font-size: 1.0625rem;
-  font-weight: normal;
+.ext-over__places {
+  margin-top: var(--ext-space-3);
 }
 .ext-over__behind {
-  padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
-}
-.ext-over__behind h3 {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 var(--ext-space-2);
-  margin: 0 0 var(--ext-space-2);
-  color: var(--ext-gold);
-  font: normal var(--ext-text-box) var(--ext-font-display);
-}
-.ext-over__behind h3 span {
-  color: var(--ext-muted);
-  font-family: var(--ext-font-body);
-  font-size: 0.8125rem;
-}
-.ext-over__behind ul {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
-  gap: var(--ext-space-2) var(--ext-space-4);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ext-space-2);
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.ext-over__behind li {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: start;
-  gap: var(--ext-space-2);
+.ext-over__behind > li {
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-3);
+  padding: var(--ext-space-3);
+  border-radius: var(--ext-radius);
+  background: color-mix(in srgb, var(--ext-ink) 4%, transparent);
 }
-.ext-over__behind li button {
-  display: grid;
-  padding: 0;
-  border: 0;
-  background: none;
+.ext-over__behind strong {
+  display: block;
   color: var(--ext-ink);
-  line-height: 1.4;
-  text-align: left;
-  cursor: pointer;
-}
-.ext-over__behind li button:hover span:not(.ext-over__stat) {
-  text-decoration: underline;
+  font-weight: 600;
+  line-height: 1.35;
 }
 .ext-over__behind small {
   color: var(--ext-muted);
-  font-size: 0.8125rem;
+  font-size: var(--ext-text-sm);
 }
-.ext-over__stat {
-  color: var(--ext-rarity-magic);
+@container (min-width: 38rem) {
+  .ext-over__behind {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (min-width: 64rem) {
+  .ext-over__behind {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.ext-over__more {
+  justify-self: start;
 }
 </style>

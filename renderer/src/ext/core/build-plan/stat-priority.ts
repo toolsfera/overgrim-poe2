@@ -69,9 +69,16 @@ export function extractSlotRecommendation(
 function parseBaseLine(
   line: string | undefined,
 ): Pick<SlotRecommendation, "baseType" | "attributeHint"> {
-  if (!line) return {};
+  if (!line) {
+    return {};
+  }
+
   const withHint = BASE_WITH_HINT.exec(line);
-  if (withHint) return { baseType: withHint[1], attributeHint: withHint[2] };
+
+  if (withHint) {
+    return { baseType: withHint[1], attributeHint: withHint[2] };
+  }
+
   return { baseType: line };
 }
 

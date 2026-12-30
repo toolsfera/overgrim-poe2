@@ -1,10 +1,15 @@
 /*
  * Páginas de Configurações, as do addon e as do EE2: `<div class="ext-theme ext-settings">` com um
- * ExtSection por assunto. Liga e desliga fica em `__switches`; escolha entre poucas opções, em
+ * AppSection por assunto. Liga e desliga fica em `__switches`; escolha entre poucas opções, em
  * `__choice`; atalho com o nome ao lado, em `__row`.
  */
 .ext-settings {
-  padding: var(--ext-space-2) var(--ext-space-4);
+  display: grid;
+  flex: 1 0 auto;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--ext-space-3);
+  padding: var(--ext-space-3) var(--ext-space-5) var(--ext-space-5);
 }
 .ext-settings__hint {
   margin: 0;
@@ -12,18 +17,22 @@
   font-size: 0.8125rem;
 }
 .ext-settings > .ext-note {
-  margin: 0 0 var(--ext-space-3);
+  margin: 0;
 }
 .ext-settings__switches {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-  gap: var(--ext-space-2);
+  gap: var(--ext-space-3) var(--ext-space-5);
 }
-.ext-settings__switches > * {
-  padding: var(--ext-pad-row);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
+.ext-settings__switches > .ext-check {
+  align-items: flex-start;
+}
+/* O porquê da opção, embaixo do nome dela. */
+.ext-settings .ext-check small {
+  display: block;
+  margin-top: var(--ext-space-1);
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
 }
 .ext-settings__choice {
   display: grid;
@@ -75,13 +84,12 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--ext-space-2) var(--ext-space-3);
-  padding: var(--ext-pad-row);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
 }
 .ext-settings__command > .ext-settings__unit {
-  flex: 1 1 12rem;
+  flex: 1 1 9rem;
+}
+.ext-settings__command .ext-hotkey {
+  width: 9rem;
 }
 .ext-settings__command .ext-inputbox {
   flex: 1;
@@ -94,11 +102,13 @@
 /* Páginas com uma lista longa: a caixa ocupa a altura e só a lista rola. */
 .ext-settings--fill {
   display: flex;
+  flex: 1 1 0;
   flex-direction: column;
-  height: 100%;
+  min-height: 24rem;
 }
 .ext-settings--fill > .ext-section,
-.ext-settings--fill > .ext-section > .ext-section__body {
+.ext-settings--fill .ext-section__row,
+.ext-settings--fill .ext-section__body {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -109,20 +119,13 @@
   min-height: 0;
   overflow: auto;
 }
-.ext-settings__card {
-  display: grid;
-  justify-items: center;
-  gap: var(--ext-space-2);
-  margin-bottom: var(--ext-space-3);
-  padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
-  text-align: center;
-}
-.ext-settings__disk {
-  width: auto;
-  margin: 0 0 var(--ext-space-3);
+.ext-settings__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ext-space-2) var(--ext-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 .ext-settings__tip {
   display: flex;

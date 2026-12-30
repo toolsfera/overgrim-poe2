@@ -2,7 +2,7 @@
  "schema": 1,
  "game": "1.0.1",
  "export": "1.0.1.2.2",
- "builtAt": "2026-12-27T22:33:59.848Z",
+ "builtAt": "2026-12-29T18:58:49.885Z",
  "changes": [
   {
    "pt": "Anéis e amuletos: novos tiers de dano",
@@ -23,8 +23,8 @@
  ],
  "files": {
   "about/sources.json": {
-   "sha256": "78e9de70ff064a1b464c3913dbcc35c9b09eb0191cc511ad6791216c37bee7be",
-   "size": 5184
+   "sha256": "28acd26a82ab1bd34778ac23e2885337283084deb9f31dfd1db2efd3a95bd43b",
+   "size": 6429
   },
   "build-checker/paths.json": {
    "sha256": "86fada50f05ce56adf5d15fcfe793da8cc49c96c33e60971d216ce07db060051",
@@ -58,25 +58,33 @@
    "sha256": "a03d891ee68be28b10b84607d1dc4d4b4af4ffc9dc00bdfd5102066f930e3893",
    "size": 12685
   },
+  "endgame/atlas-tree.json": {
+   "sha256": "054b490ebb4af9644a749f8dce8884c325823aefc9e11cfe49f2d27261a80d76",
+   "size": 69745
+  },
   "endgame/endgame.json": {
-   "sha256": "6725661acdd089c7876d2f192f959e531342263eccf9072a5c2d4fd46ac2186d",
-   "size": 32207
+   "sha256": "b57f1ce8eb65a362f46283e0df19b9613808d0f0dc37fca9b697b068bb86e95f",
+   "size": 38188
+  },
+  "endgame/guide.json": {
+   "sha256": "f17bef4fbb071aacbb74fcf789867f016fadb013a0bdcd4dc49aa4e767f0ead0",
+   "size": 19458
   },
   "endgame/mechanics.json": {
-   "sha256": "609d4b621de5d4fe9bc1eea26e2883b7f0dadd1fa18e5d43d6b40c508715a136",
-   "size": 28611
+   "sha256": "89327c87547b1343aca3b204a53cc0aeeae973fc4c21418bd753aabe85cfd29d",
+   "size": 49146
   },
   "lore/lore.json": {
-   "sha256": "a0c972a5a534022d457fd7b515bed7ce934ae44758ea24953bc3a53e6699b2ac",
-   "size": 72842
+   "sha256": "77183e083ff328f9d19b6751f8d417184d13c4c6605ffb504b94aa213f441fb3",
+   "size": 124493
   },
   "lore/poe1.json": {
    "sha256": "f22acc9a132ad04422d396f1da5ced6eb4aa63da46b28e0c280c80032fe1f7ff",
    "size": 21581
   },
   "pricing/rare-estimate.json": {
-   "sha256": "93ff93644b3b68b96806d93c62c31ce57bea96ff9e132c64e95da9b050b2ef27",
-   "size": 3676
+   "sha256": "7942068647461e2f53604523898d25e66377c76bed4f2f7de655f68571304f2f",
+   "size": 4127
   },
   "reference/area-sights.json": {
    "sha256": "7d6eea06e940c7f9aa1a1f4130bc0b9cb6d85fc446581e35b00c09d32b1f24d6",
@@ -118,13 +126,17 @@
    "sha256": "27401e303bae442db4de63c270c5236e8495f6401f9889858c1c52e3c799348e",
    "size": 13673
   },
+  "reference/passive-notes.json": {
+   "sha256": "2c4012d0ce56cc65a6dbd5713d707f523a4b1fcf8defbb2875ffb7377d4099fd",
+   "size": 87269
+  },
   "reference/passives.json": {
    "sha256": "e421b2dd2356617f3d8a15534e0fd3460dd3d3612676ac4af84b45bfa5babbcb",
    "size": 325240
   },
   "reference/stash.json": {
-   "sha256": "a116e280aade5cecac5602b81fe495862d2295bef4013e95fd7616db948505e9",
-   "size": 13524
+   "sha256": "d49bc3f4bde01ef24554c5601dd691385c8fc92e419e78da77b71a96b9d5eaf9",
+   "size": 13487
   },
   "reference/unique-mods.json": {
    "sha256": "1ec790de83a0a3df37a87ff4e19d9cb62cdbbf69c6444d47c06a3aafe7005e3c",

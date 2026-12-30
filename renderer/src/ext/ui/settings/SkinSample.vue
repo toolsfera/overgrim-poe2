@@ -28,11 +28,12 @@ const vars = computed(() => ({
   "--ext-texture-opacity": `${props.appearance.textureOpacity}%`,
   "--ext-fade": `${props.appearance.fadeMs}ms`,
 }));
-const attributes = computed(() =>
-  Object.fromEntries(
+const attributes = computed(() => ({
+  "data-ext-mode": getSkin(props.appearance.skin).mode ?? "dark",
+  ...Object.fromEntries(
     PIECE_IDS.map((id) => [`data-ext-${id}`, props.appearance.pieces[id]]),
   ),
-);
+}));
 provide(
   SAMPLE_KEY,
   computed(() => props.appearance),

@@ -38,7 +38,7 @@ import Showcase from "./Showcase.vue";
     "gems",
     "campaign",
     "lookup",
-  ].some((s) => scene.startsWith(s));
+  ].some((text) => scene.startsWith(text));
   await Data.init(localized ? lang : "en");
   const skin = SKIN_IDS.find((id) => id === params.get("skin"));
   // `&compact` mostra as janelas do item no modo compacto.

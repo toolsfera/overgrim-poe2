@@ -4,8 +4,8 @@
     <p>
       {{ t("language.wrong.text", { game: name(language), now: name(now) }) }}
     </p>
-    <ExtButton
-      variant="primary"
+    <AppButton
+      variant="cta"
       icon="refresh"
       :label="t('language.wrong.use', [name(language)])"
       @click="use"
@@ -18,13 +18,13 @@ export default { name: "ExtWrongLanguage" };
 </script>
 
 <script setup lang="ts">
-import { AppConfig, saveConfig } from "@/web/Config";
+import { AppConfig, saveConfig } from "../../adapters/ee2/config";
 import { GAME_LANGUAGES, type GameLanguage } from "@ipc/ext/game-language";
 import {
   getAddonSettings,
   setAddonSettings,
 } from "../../adapters/ee2-config/addon-settings";
-import { ExtButton } from "../components";
+import { AppButton } from "../components";
 import { useExtI18n } from "../i18n";
 
 /** O item copiado diz o idioma do jogo com certeza: um clique e o addon passa a ler nele. */
@@ -42,7 +42,11 @@ function use() {
     autoGameLanguage: false,
   });
   config.language = props.language;
-  if (props.language !== "cmn-Hant") config.realm = "pc-ggg";
+
+  if (props.language !== "cmn-Hant") {
+    config.realm = "pc-ggg";
+  }
+
   saveConfig({ fromSettings: true });
 }
 </script>

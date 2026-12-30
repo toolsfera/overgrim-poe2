@@ -1,5 +1,5 @@
 <template>
-  <ExtNote
+  <AppCallout
     v-if="staleGameData"
     class="ext-gdata-stale"
     tone="warn"
@@ -12,7 +12,7 @@ export default { name: "ExtGameDataStale" };
 </script>
 
 <script setup lang="ts">
-import { ExtNote } from "../components";
+import { AppCallout } from "../components";
 import { useExtI18n } from "../i18n";
 import { staleGameData } from "./game-data-store";
 

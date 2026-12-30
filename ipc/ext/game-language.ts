@@ -23,14 +23,38 @@ export const isGameLanguage = (value: unknown): value is GameLanguage =>
 export function gameLanguageFromConfig(ini: string): GameLanguage | null {
   const section = /^\[LANGUAGE\]\s*$([^]*?)(?=^\[|$(?![^]))/im.exec(ini)?.[1];
   const code = section && /^language\s*=\s*([a-z]+)/im.exec(section)?.[1];
-  if (!code) return null;
+
+  if (!code) {
+    return null;
+  }
+
   const short = code.toLowerCase();
-  if (short === "zh") return "cmn-Hant";
+
+  if (short === "zh") {
+    return "cmn-Hant";
+  }
+
   return isGameLanguage(short) ? short : null;
+}
+
+/** As opções "Mostrar nomes dos itens / das habilidades em inglês" do jogo. */
+export interface EnglishNames {
+  items: boolean;
+  skills: boolean;
+}
+
+export function englishNamesFromConfig(ini: string): EnglishNames {
+  const isOn = (key: string) =>
+    new RegExp(`^${key}\\s*=\\s*true\\s*$`, "im").test(ini);
+  return {
+    items: isOn("show_english_item_names"),
+    skills: isOn("show_english_skill_names"),
+  };
 }
 
 /** `language` é `null` quando o arquivo do jogo não foi achado. */
 export interface GameFilesResponse {
   language: GameLanguage | null;
+  englishNames: EnglishNames;
   logFound: boolean;
 }

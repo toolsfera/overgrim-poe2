@@ -1,11 +1,11 @@
 <template>
   <div class="ext-theme ext-dev">
-    <ExtSection
+    <AppSection
       title="Avisos"
       intro="Só aparece com o dev.cmd rodando. No app instalado esta aba não existe."
     >
-      <ExtNote v-if="error" tone="bad"
-        >Não deu para ler a situação: {{ error }}</ExtNote
+      <AppCallout v-if="error" tone="bad"
+        >Não deu para ler a situação: {{ error }}</AppCallout
       >
       <ul v-if="notices.length" class="ext-dev__notices">
         <li
@@ -13,12 +13,12 @@
           :key="notice.id"
           :data-level="notice.level"
         >
-          <ExtIcon :name="notice.level === 'info' ? 'info' : 'warning'" />
+          <AppIcon :name="notice.level === 'info' ? 'info' : 'warning'" />
           <div>
             <strong>{{ notice.title }}</strong>
             <span>{{ notice.text }}</span>
           </div>
-          <ExtButton
+          <AppButton
             v-if="notice.ask"
             icon="copy"
             label="Copiar pedido"
@@ -27,9 +27,9 @@
           />
         </li>
       </ul>
-      <ExtNote v-else-if="status" text="Nada pede ação agora." />
+      <AppCallout v-else-if="status" text="Nada pede ação agora." />
       <div class="ext-dev__foot">
-        <ExtButton
+        <AppButton
           icon="refresh"
           label="Conferir agora"
           :loading="loading"
@@ -37,9 +37,9 @@
         />
         <span v-if="status">Conferido {{ ago(status.checkedAt) }}</span>
       </div>
-    </ExtSection>
+    </AppSection>
 
-    <ExtSection v-if="status" title="Versões">
+    <AppSection v-if="status" title="Versões">
       <table class="ext-table ext-dev__versions">
         <thead>
           <tr>
@@ -55,7 +55,7 @@
             <td>{{ version.ours ?? "não sei" }}</td>
             <td>{{ version.latest ?? "não sei" }}</td>
             <td>
-              <ExtBadge
+              <AppBadge
                 v-if="version.state === 'behind'"
                 tone="warn"
                 :label="version.note ?? 'Atrás'"
@@ -67,22 +67,22 @@
           </tr>
         </tbody>
       </table>
-    </ExtSection>
+    </AppSection>
 
-    <ExtSection v-if="commands.length" title="Comandos">
+    <AppSection v-if="commands.length" title="Comandos">
       <ul class="ext-list">
         <li v-for="command in commands" :key="command.id" class="ext-dev__row">
           <div>
             <strong>{{ command.label }}</strong>
             <span>{{ command.hint }}</span>
           </div>
-          <ExtButton
+          <AppButton
             v-if="running && job?.id === command.id"
             icon="stop"
             label="Parar"
             @click="act(stopCommand)"
           />
-          <ExtButton
+          <AppButton
             v-else
             icon="play"
             label="Rodar"
@@ -98,17 +98,17 @@
               Claude Code.</span
             >
           </div>
-          <ExtButton icon="copy" label="Copiar" @click="copy(PATCH_SKILL)" />
+          <AppButton icon="copy" label="Copiar" @click="copy(PATCH_SKILL)" />
         </li>
       </ul>
       <div v-if="job" class="ext-dev__job">
         <div class="ext-dev__foot" role="status">
-          <ExtIcon v-if="running" name="spinner" spin />
+          <AppIcon v-if="running" name="spinner" spin />
           <strong :data-state="job.state"
             >{{ job.label }}: {{ outcome }}</strong
           >
           <span>{{ duration }}</span>
-          <ExtButton
+          <AppButton
             v-if="!running && job.output"
             class="ext-dev__end"
             icon="copy"
@@ -118,9 +118,9 @@
         </div>
         <pre v-if="job.output" ref="output">{{ job.output }}</pre>
       </div>
-    </ExtSection>
+    </AppSection>
 
-    <ExtSection v-if="status" title="Pendências">
+    <AppSection v-if="status" title="Pendências">
       <table class="ext-table ext-dev__specs">
         <thead>
           <tr>
@@ -139,14 +139,21 @@
           </tr>
         </tbody>
       </table>
-      <ExtFold
+      <AppCollapsible
         v-if="report"
         icon="note"
         :label="`Último relatório de patch (${ago(report.updatedAt)})`"
       >
         <pre>{{ report.text }}</pre>
-      </ExtFold>
-    </ExtSection>
+      </AppCollapsible>
+    </AppSection>
+
+    <AppSection
+      title="Estado das telas"
+      intro="Uma linha por store. Personagem, liga e build zeram sozinhos na troca; o que está no perfil fica."
+    >
+      <StoreList />
+    </AppSection>
   </div>
 </template>
 
@@ -165,12 +172,12 @@ import {
 } from "vue";
 import { DateTime } from "luxon";
 import {
-  ExtBadge,
-  ExtButton,
-  ExtFold,
-  ExtIcon,
-  ExtNote,
-  ExtSection,
+  AppBadge,
+  AppButton,
+  AppCollapsible,
+  AppIcon,
+  AppCallout,
+  AppSection,
 } from "@/ext/ui/components";
 import { gameData, refreshGameData } from "@/ext/ui/game-data/game-data-store";
 import { showToast } from "@/ext/ui/toast/toast-store";
@@ -182,6 +189,7 @@ import {
   type JobAnswer,
 } from "./dev-client";
 import type { CommandInfo, JobStatus } from "./job";
+import StoreList from "./StoreList.vue";
 import { byUrgency, type Status, type Version } from "./status-view.mjs";
 
 /** A situação do projeto e os comandos de quem desenvolve. Nada daqui vai no app instalado. */
@@ -209,7 +217,7 @@ const notices = computed(() =>
 /** O jogo instalado só o app sabe, pelo log; a mais nova é a mesma dos dados. */
 const versions = computed<Version[]>(() => {
   const list = status.value?.versions ?? [];
-  const latest = list.find((v) => v.id === "data")?.latest ?? null;
+  const latest = list.find((value) => value.id === "data")?.latest ?? null;
   const ours = gameData.value?.installed ?? null;
   const state =
     !ours || !latest ? "unknown" : ours === latest ? "current" : "behind";
@@ -217,8 +225,15 @@ const versions = computed<Version[]>(() => {
 });
 const outcome = computed(() => {
   const { state, step, failed } = job.value!;
-  if (state === "running") return step ?? "rodando";
-  if (state === "failed") return `falhou em ${failed.join(", ")}`;
+
+  if (state === "running") {
+    return step ?? "rodando";
+  }
+
+  if (state === "failed") {
+    return `falhou em ${failed.join(", ")}`;
+  }
+
   return state === "passed" ? "terminou sem erro" : "parado";
 });
 const duration = computed(() => {
@@ -237,11 +252,12 @@ const ago = (iso: string) =>
 
 async function load(fresh = false): Promise<void> {
   loading.value = true;
+
   try {
     status.value = await fetchStatus(fresh);
     error.value = "";
-  } catch (e) {
-    error.value = (e as Error).message;
+  } catch (failure) {
+    error.value = (failure as Error).message;
   } finally {
     loading.value = false;
   }
@@ -251,31 +267,42 @@ let timer: ReturnType<typeof setTimeout> | undefined;
 let gone = false;
 
 function show(answer: JobAnswer): void {
-  if (gone) return;
+  if (gone) {
+    return;
+  }
+
   const ended = running.value && answer.job?.state !== "running";
   commands.value = answer.commands;
   job.value = answer.job;
   now.value = Date.now();
   // Quem subiu para ler o meio da saída continua onde está.
   const box = output.value;
-  if (!box || box.scrollHeight - box.scrollTop - box.clientHeight < 40)
+
+  if (!box || box.scrollHeight - box.scrollTop - box.clientHeight < 40) {
     nextTick(() => {
       output.value?.scrollTo({ top: output.value.scrollHeight });
     });
+  }
+
   clearTimeout(timer);
-  if (running.value) timer = setTimeout(() => act(fetchJob), POLL_MS);
+
+  if (running.value) {
+    timer = setTimeout(() => act(fetchJob), POLL_MS);
+  }
   // O comando pode ter mudado os dados ou o relatório.
-  else if (ended) load();
+  else if (ended) {
+    load();
+  }
 }
 
 async function act(request: () => Promise<JobAnswer>): Promise<void> {
   try {
     show(await request());
-  } catch (e) {
+  } catch (error) {
     showToast({
       severity: "error",
       summary: "O servidor de desenvolvimento não respondeu.",
-      detail: (e as Error).message,
+      detail: (error as Error).message,
     });
   }
 }

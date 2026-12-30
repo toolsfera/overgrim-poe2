@@ -19,6 +19,8 @@ export interface CompareRow {
   priority: StatPriority;
   current: number;
   candidate: number;
+  weight: number;
+  contribution: number;
 }
 
 export type CompareVerdict = "better" | "even" | "worse";
@@ -30,6 +32,13 @@ export interface ItemComparison {
   /** Stats que sobem e que descem com a troca. */
   gains: number;
   losses: number;
+  /** Soma ponderada das contribuições relativas. */
+  score: number;
+  /** Soma dos pesos dos stats em que ao menos uma peça tem valor. */
+  maxWeight: number;
+  /** Margem de empate (`maxWeight * evenMargin`). */
+  margin: number;
+  evenMargin: number;
 }
 
 /** Sem "Stat Priority" do guia, o que toda build quer de uma peça. */
@@ -47,15 +56,21 @@ const EVEN_MARGIN = 0.15;
 export function lineValue(text: string): number {
   const plain = text.replace(
     /\((-?\d+(?:\.\d+)?)-(-?\d+(?:\.\d+)?)\)/g,
-    (_, a: string, b: string) => String((Number(a) + Number(b)) / 2),
+    (_, match: string, found: string) =>
+      String((Number(match) + Number(found)) / 2),
   );
-  const numbers = [...plain.matchAll(/-?\d+(?:\.\d+)?/g)].map((m) =>
-    Number(m[0]),
+  const numbers = [...plain.matchAll(/-?\d+(?:\.\d+)?/g)].map((match) =>
+    Number(match[0]),
   );
-  if (!numbers.length) return 0;
+
+  if (!numbers.length) {
+    return 0;
+  }
+
   if (/\d\s+to\s+-?\d/.test(plain) && numbers.length >= 2) {
     return (numbers[0] + numbers[1]) / 2;
   }
+
   return numbers[0];
 }
 
@@ -65,7 +80,10 @@ const TWO_STATS =
 
 /** Quanto uma linha soma num pseudo: "all Elemental Resistances" conta 3 vezes. */
 function pseudoWeight(text: string): number {
-  if (/\ball (?:Elemental Resistances|Attributes)\b/i.test(text)) return 3;
+  if (/\ball (?:Elemental Resistances|Attributes)\b/i.test(text)) {
+    return 3;
+  }
+
   return TWO_STATS.test(text) ? 2 : 1;
 }
 
@@ -75,11 +93,16 @@ export function statTotal(
   priority: StatPriority,
 ): number {
   let total = 0;
+
   for (const mod of mods) {
-    if (!priorityFor(mod.text, [priority])) continue;
+    if (!priorityFor(mod.text, [priority])) {
+      continue;
+    }
+
     const value = mod.value ?? lineValue(mod.text);
     total += pseudoKind(priority) ? value * pseudoWeight(mod.text) : value;
   }
+
   return Math.round(total * 10) / 10;
 }
 
@@ -89,10 +112,12 @@ export function compareItems(
   priorities: readonly StatPriority[],
 ): ItemComparison {
   const list = priorities.length ? priorities : DEFAULT_PRIORITIES;
-  const rows = list.map((priority) => ({
+  const rows: CompareRow[] = list.map((priority, index) => ({
     priority,
     current: statTotal(current, priority),
     candidate: statTotal(candidate, priority),
+    weight: list.length - index,
+    contribution: 0,
   }));
 
   // Peso pela posição na lista: o nº 1 do guia pesa mais.
@@ -100,22 +125,38 @@ export function compareItems(
   let weights = 0;
   let gains = 0;
   let losses = 0;
-  list.forEach((priority, index) => {
-    const weight = list.length - index;
-    const row = rows.find((r) => r.priority === priority);
+  rows.forEach((row) => {
     // Nenhuma das duas tem: não diz nada, e pode nem existir nesta base (bloqueio num foco).
-    if (!row || (!row.current && !row.candidate)) return;
-    weights += weight;
+    if (!row.current && !row.candidate) {
+      return;
+    }
+
+    weights += row.weight;
     const top = Math.max(Math.abs(row.current), Math.abs(row.candidate));
     const relative = (row.candidate - row.current) / top;
-    score += weight * relative;
-    if (relative > 0) gains++;
-    else if (relative < 0) losses++;
+    const contribution = row.weight * relative;
+    row.contribution = Math.round(contribution * 100) / 100;
+    score += contribution;
+
+    if (relative > 0) {
+      gains++;
+    } else if (relative < 0) {
+      losses++;
+    }
   });
   const margin = weights * EVEN_MARGIN;
   const verdict: CompareVerdict =
     score > margin ? "better" : score < -margin ? "worse" : "even";
-  return { rows, verdict, gains, losses };
+  return {
+    rows,
+    verdict,
+    gains,
+    losses,
+    score: Math.round(score * 100) / 100,
+    maxWeight: weights,
+    margin: Math.round(margin * 100) / 100,
+    evenMargin: EVEN_MARGIN,
+  };
 }
 
 /** Com dois lugares (anéis), a troca é pela peça em que esta mais ganha. */
@@ -130,8 +171,10 @@ export function bestReplacement<T>(
     worse: 0,
   };
   let best: { item: T; comparison: ItemComparison } | undefined;
+
   for (const slot of equipped) {
     const comparison = compareItems(candidate, slot.mods, priorities);
+
     if (
       !best ||
       order[comparison.verdict] > order[best.comparison.verdict] ||
@@ -142,6 +185,7 @@ export function bestReplacement<T>(
       best = { item: slot.item, comparison };
     }
   }
+
   return best;
 }
 
@@ -161,12 +205,12 @@ const modKey = ({ text, value }: CompareMod) =>
 
 /** As duas listas são da mesma peça? O PoB pode faltar com uma linha ou outra. */
 export function sameMods(
-  a: readonly CompareMod[],
-  b: readonly CompareMod[],
+  left: readonly CompareMod[],
+  right: readonly CompareMod[],
 ): boolean {
-  const known = new Set(b.map(modKey));
-  const hits = a.filter((mod) => known.has(modKey(mod))).length;
-  return hits >= 2 && hits >= 0.8 * Math.max(a.length, b.length);
+  const known = new Set(right.map(modKey));
+  const hits = left.filter((mod) => known.has(modKey(mod))).length;
+  return hits >= 2 && hits >= 0.8 * Math.max(left.length, right.length);
 }
 
 export interface Replacement {
@@ -190,8 +234,13 @@ export function chooseReplacement<T>(
   picked = -1,
   where?: Whereabouts,
 ): Replacement | undefined {
-  if (!slots.length) return undefined;
-  const match = slots.findIndex((s) => s.item && sameMods(candidate, s.mods));
+  if (!slots.length) {
+    return undefined;
+  }
+
+  const match = slots.findIndex(
+    (slot) => slot.item && sameMods(candidate, slot.mods),
+  );
   const outdated = where?.worn === false ? match : -1;
   const own = where?.worn
     ? (where.index ?? Math.max(match, 0))
@@ -199,17 +248,22 @@ export function chooseReplacement<T>(
       ? match
       : -1;
   let index = slots[picked] && picked !== outdated ? picked : own;
-  if (index < 0) index = slots.findIndex((s) => !s.item);
+
+  if (index < 0) {
+    index = slots.findIndex((slot) => !slot.item);
+  }
+
   if (index < 0) {
     const best = bestReplacement(
       candidate,
-      slots.flatMap((s, item) =>
-        item === outdated ? [] : { item, mods: s.mods },
+      slots.flatMap((slot, item) =>
+        item === outdated ? [] : { item, mods: slot.mods },
       ),
       priorities,
     );
     index = best?.item ?? outdated;
   }
+
   return {
     index,
     worn: own >= 0 && own === index,

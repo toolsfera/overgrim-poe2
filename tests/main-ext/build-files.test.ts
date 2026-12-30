@@ -25,6 +25,7 @@ beforeAll(() => {
   fs.writeFileSync(path.join(builds, "Liga", "b.xml"), "<PathOfBuilding2/>");
   fs.writeFileSync(path.join(builds, "notas.txt"), "x");
   fs.writeFileSync(path.join(tmp, "segredo.xml"), "fora da pasta");
+
   try {
     fs.symlinkSync(
       path.join(tmp, "segredo.xml"),
@@ -44,7 +45,10 @@ beforeAll(() => {
 afterAll(() => fs.rmSync(tmp, { recursive: true, force: true }));
 
 afterEach(async () => {
-  if (server) await new Promise((r) => server!.close(r));
+  if (server) {
+    await new Promise((resolve) => server!.close(resolve));
+  }
+
   server = undefined;
 });
 
@@ -61,7 +65,7 @@ async function start(ext: unknown = {}): Promise<string> {
       trashed.push(fullPath);
     },
   });
-  await new Promise<void>((r) => server!.listen(0, "127.0.0.1", r));
+  await new Promise<void>((resolve) => server!.listen(0, "127.0.0.1", resolve));
   return `http://127.0.0.1:${(server!.address() as AddressInfo).port}`;
 }
 
@@ -73,10 +77,9 @@ describe("rotas de arquivos de build", () => {
     const base = await start();
     const body = await get(`${base}${BUILD_FILES_ROUTE}?kind=pob`);
     expect(body.ok).toBe(true);
-    expect(body.files.map((f: { file: string }) => f.file).sort()).toEqual([
-      "Liga/b.xml",
-      "a.xml",
-    ]);
+    expect(
+      body.files.map((file: { file: string }) => file.file).sort(),
+    ).toEqual(["Liga/b.xml", "a.xml"]);
   });
 
   it("usa a pasta configurada para os .build.json", async () => {
@@ -84,7 +87,7 @@ describe("rotas de arquivos de build", () => {
       buildChecker: { gameBuildPlansFolder: path.join(tmp, "planos") },
     });
     const body = await get(`${base}${BUILD_FILES_ROUTE}?kind=plan`);
-    expect(body.files.map((f: { file: string }) => f.file)).toEqual([
+    expect(body.files.map((file: { file: string }) => file.file)).toEqual([
       "guia.build.json",
     ]);
   });

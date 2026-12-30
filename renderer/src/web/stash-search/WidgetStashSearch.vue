@@ -1,9 +1,9 @@
 <template>
-  <Widget :config="config" move-handles="corners" :inline-edit="false">
+  <Widget :config="config" move-handles="corners" edit-mode="settings">
     <!-- [ext] painel do addon: cria e apaga buscas sem abrir as configurações -->
-    <ExtFrame corners-only>
+    <AppWindowFrame corners-only>
       <StashSearchPanel :config="config" @search="stashSearch" />
-    </ExtFrame>
+    </AppWindowFrame>
   </Widget>
 </template>
 
@@ -27,7 +27,7 @@ import { MainProcess } from "@/web/background/IPC";
 import type { WidgetManager } from "../overlay/interfaces.js";
 
 import Widget from "../overlay/Widget.vue";
-import ExtFrame from "@/ext/ui/components/ExtFrame.vue"; // [ext]
+import AppWindowFrame from "@/ext/ui/layouts/AppWindowFrame.vue"; // [ext]
 import StashSearchPanel from "@/ext/ui/floating/StashSearchPanel.vue"; // [ext]
 
 const props = defineProps<{

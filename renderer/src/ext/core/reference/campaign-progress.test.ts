@@ -55,9 +55,13 @@ const JSON_DATA = JSON.stringify({
 });
 
 function data() {
-  const r = parseCampaign(JSON_DATA);
-  if (r.isErr()) throw new Error(JSON.stringify(r.error));
-  return r.value;
+  const result = parseCampaign(JSON_DATA);
+
+  if (result.isErr()) {
+    throw new Error(JSON.stringify(result.error));
+  }
+
+  return result.value;
 }
 
 describe("campanha ao vivo", () => {
@@ -78,17 +82,19 @@ describe("campanha ao vivo", () => {
   });
 
   it("mostra o que falta no ato e o que ficou para trás", () => {
-    const d = data();
-    const taken = new Set([rewardKey(d.rewards[0])]);
+    const campaignData = data();
+    const taken = new Set([rewardKey(campaignData.rewards[0])]);
     const status = campaignStatus(
-      d,
+      campaignData,
       { areaId: "g1_12", areaLevel: 9, charLevel: 7 },
       taken,
     );
     expect(status?.area.name).toBe("Freythorn");
     expect(status?.gap).toBe(2);
     expect(status?.exp).toBe(100);
-    expect(status?.pending.map((p) => [p.reward.quest, p.behind])).toEqual([
+    expect(
+      status?.pending.map((reward) => [reward.reward.quest, reward.behind]),
+    ).toEqual([
       ["Crowbell", true],
       ["King In The Mists", false],
     ]);
@@ -98,21 +104,21 @@ describe("campanha ao vivo", () => {
   });
 
   it("na cidade nada conta como para trás; atos anteriores somam o que falta", () => {
-    const d = data();
+    const campaignData = data();
     const town = campaignStatus(
-      d,
+      campaignData,
       { areaId: "g1_town", areaLevel: 15, charLevel: 8 },
       new Set(),
     );
-    expect(town?.pending.every((p) => !p.behind)).toBe(true);
+    expect(town?.pending.every((reward) => !reward.behind)).toBe(true);
     const act2 = campaignStatus(
-      d,
+      campaignData,
       { areaId: "g2_3a", areaLevel: 20, charLevel: 20 },
       new Set(),
     );
     expect(act2?.area.act).toBe(2);
     expect(act2?.missedBefore).toBe(3);
-    expect(act2?.pending.map((p) => p.reward.quest)).toEqual([
+    expect(act2?.pending.map((reward) => reward.reward.quest)).toEqual([
       "Medallion",
       "Kabala",
     ]);
@@ -129,32 +135,37 @@ describe("campanha ao vivo", () => {
   });
 
   it("liga o bônus do log à recompensa", () => {
-    const d = data();
+    const campaignData = data();
     expect(
-      matchReward(d, "+10% to Cold Resistance.", {}, new Set())?.quest,
+      matchReward(campaignData, "+10% to Cold Resistance.", {}, new Set())
+        ?.quest,
     ).toBe("Beira");
     // Uma opção da escolha também conta.
     expect(
-      matchReward(d, "30% increased Charm Effect Duration", {}, new Set())
-        ?.quest,
+      matchReward(
+        campaignData,
+        "30% increased Charm Effect Duration",
+        {},
+        new Set(),
+      )?.quest,
     ).toBe("Medallion");
-    expect(matchReward(d, "+1 to Level of all Skills", {}, new Set())).toBe(
-      undefined,
-    );
+    expect(
+      matchReward(campaignData, "+1 to Level of all Skills", {}, new Set()),
+    ).toBe(undefined);
   });
 
   it("pontos repetidos ficam com a área atual ou com o ato atual", () => {
-    const d = data();
+    const campaignData = data();
     const line = weaponSetPointsLine(2);
-    expect(matchReward(d, line, {}, new Set())).toBeUndefined();
-    expect(matchReward(d, line, { areaId: "g2_4_1" }, new Set())?.quest).toBe(
-      "Kabala",
-    );
-    expect(matchReward(d, line, { areaId: "g1_12" }, new Set())?.quest).toBe(
-      "Crowbell",
-    );
+    expect(matchReward(campaignData, line, {}, new Set())).toBeUndefined();
+    expect(
+      matchReward(campaignData, line, { areaId: "g2_4_1" }, new Set())?.quest,
+    ).toBe("Kabala");
+    expect(
+      matchReward(campaignData, line, { areaId: "g1_12" }, new Set())?.quest,
+    ).toBe("Crowbell");
     // Já pega, a outra sobra sozinha.
-    const taken = new Set([rewardKey(d.rewards[1])]);
-    expect(matchReward(d, line, {}, taken)?.quest).toBe("Kabala");
+    const taken = new Set([rewardKey(campaignData.rewards[1])]);
+    expect(matchReward(campaignData, line, {}, taken)?.quest).toBe("Kabala");
   });
 });

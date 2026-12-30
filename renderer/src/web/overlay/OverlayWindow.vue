@@ -2,7 +2,10 @@
   <div
     id="overlay-window"
     class="relative isolate h-full w-full overflow-hidden"
-    :style="{ '--game-panel': poePanelWidth.toFixed(4) + 'px' }"
+    :style="{
+      '--game-panel': poePanelWidth.toFixed(4) + 'px',
+      '--ext-screen-edge': `${edgePadding()}px`,
+    }"
   >
     <!-- <div style="border: 4px solid red; top: 0; left: 0; height: 100%; width: 100%; position: absolute;"></div> -->
     <!-- [ext] z-index: abaixo do que fica por trás das janelas (BEHIND) -->
@@ -13,20 +16,18 @@
         height: 100%;
         width: 100%;
         position: absolute;
-        z-index: -2;
+        z-index: -20;
       "
       :style="{ background: overlayBackground }"
       @click="handleBackgroundClick"
     ></div>
-    <!-- [ext] painel com abas das janelas grandes; antes dos widgets para já existir o destino -->
-    <!-- [ext] com as configurações abertas o painel some (v-show guarda o estado das abas) -->
-    <div v-show="!arranging">
-      <ext-dock v-if="!settingsWindow" />
-    </div>
+    <!-- [ext] painel, coluna lateral e barra inferior; antes dos widgets para já existir o destino -->
+    <app-overlay-shell v-if="!settingsWindow" :arranging="arranging" />
     <!-- [ext] avisos curtos no canto direito ("Configurações salvas") -->
     <ext-toaster />
     <template v-for="widget of shownWidgets" :key="widget.wmId">
       <component
+        v-if="shouldMount(widget)"
         v-show="isVisible(widget.wmId)"
         :config="widget"
         :id="`widget-${widget.wmId}`"
@@ -43,6 +44,8 @@
     <first-steps v-if="!settingsWindow" />
     <!-- [ext] troca entre as janelas e só o que fica fixo no jogo -->
     <hud-switch v-if="!settingsWindow" />
+    <!-- [ext] espaço reservado em linha para widgets fixos ocultos no jogo -->
+    <hud-minimized-tray v-if="!settingsWindow" />
     <!-- [ext] anúncios do trade por cima das janelas -->
     <trade-dialog v-if="!settingsWindow" />
     <!-- [ext] tour de apresentação, por cima de tudo -->
@@ -82,6 +85,7 @@
 import {
   defineComponent,
   provide,
+  reactive,
   shallowRef,
   watch,
   readonly,
@@ -102,7 +106,7 @@ import { useClientLog } from "@/web/client-log/client-log";
 import DevWidget from "./DevWidget.vue";
 // [ext] escuta o atalho da busca geral do addon
 import ExtOverlayHooks from "@/ext/ui/lookup/ExtOverlayHooks";
-import ExtDock from "@/ext/ui/dock/ExtDock.vue";
+import AppOverlayShell from "@/ext/ui/layouts/AppOverlayShell.vue"; // [ext]
 import { overlayOpenedByHotkey } from "@/ext/ui/dock/dock-store"; // [ext]
 import BuildStepCard from "@/ext/ui/build-checker/BuildStepCard.vue"; // [ext]
 import { stepPushed } from "@/ext/ui/build-checker/stage-step-store"; // [ext]
@@ -111,12 +115,14 @@ import TradeDialog from "@/ext/ui/trade/TradeDialog.vue"; // [ext]
 import { xpEditing } from "@/ext/ui/leveling/xp-edit-store"; // [ext]
 import ExtToaster from "@/ext/ui/toast/ExtToaster.vue";
 import { toasts } from "@/ext/ui/toast/toast-store"; // [ext]
+import { pobUpdating } from "@/ext/ui/build-checker/pob-update"; // [ext]
 import { isHiddenInGame } from "@/ext/ui/hud/game-widgets"; // [ext]
+import { edgePadding } from "@/ext/adapters/ee2-config/addon-settings"; // [ext]
 import HudSwitch from "@/ext/ui/hud/HudSwitch.vue"; // [ext]
+import HudMinimizedTray from "@/ext/ui/hud/HudMinimizedTray.vue"; // [ext]
 import FirstSteps from "@/ext/ui/welcome/FirstSteps.vue"; // [ext]
 import {
   BEHIND,
-  GAME_BUTTON_TYPES,
   isOffGame,
   movingHud,
   onlyFixed,
@@ -130,10 +136,11 @@ export default defineComponent({
     LoadingAnimation,
     DevWidget,
     ExtOverlayHooks,
-    ExtDock,
+    AppOverlayShell, // [ext]
     ExtToaster,
     BuildStepCard,
     HudSwitch,
+    HudMinimizedTray,
     FirstSteps, // [ext]
     TourOverlay,
     TradeDialog,
@@ -144,6 +151,7 @@ export default defineComponent({
     const { handleLine } = useClientLog();
 
     const active = shallowRef(!Host.isElectron);
+    if (!Host.isElectron) overlayOpenedByHotkey.value = true; // [ext] prévia no navegador mostra o overlay completo
     const gameFocused = shallowRef(false);
     const hideUI = shallowRef(false);
     const showEditingNotification = shallowRef(false);
@@ -374,7 +382,7 @@ export default defineComponent({
                   : w.wmWants === "show" && // [ext]
                     (!isOffGame(w) ||
                       movingHud.value ||
-                      (!active.value && GAME_BUTTON_TYPES.has(w.wmType))),
+                      (!active.value && staysInGame(w))),
       }));
     });
 
@@ -383,7 +391,7 @@ export default defineComponent({
       if (active.value) return true;
       if (showEditingNotification.value) return true;
       if (AppConfig().logKeys) return true;
-      if (toasts.value.length) return true; // [ext] resposta de um atalho
+      if (toasts.value.length || pobUpdating.value) return true; // [ext] resposta de um atalho
       // [ext] avisos da build e da área
       if (stepPushed.value) return true;
 
@@ -488,6 +496,31 @@ export default defineComponent({
       return visibilityState.value.find((_) => _.wmId === wmId)!.isVisible;
     }
 
+    // [ext] Lazy-mount: painéis pesados só montam na primeira abertura (mantendo cache/estado depois).
+    const ALWAYS_MOUNT_TYPES = new Set([
+      "menu",
+      "settings",
+      "price-check",
+      "item-check",
+      "ext-build-checker",
+      "experience-tracker",
+      "ext-gem-steps",
+    ]);
+    const mountedIds = reactive(new Set<WMID>());
+    function shouldMount(widget: Widget): boolean {
+      if (mountedIds.has(widget.wmId)) return true;
+      if (
+        settingsWindow ||
+        ALWAYS_MOUNT_TYPES.has(widget.wmType) ||
+        widget.wmFlags.includes("uninitialized") ||
+        widget.wmWants === "show"
+      ) {
+        mountedIds.add(widget.wmId);
+        return true;
+      }
+      return false;
+    }
+
     document.addEventListener("click", (e) => {
       if (e.target instanceof HTMLInputElement && e.target.type === "file") {
         showEditingNotification.value = true;
@@ -507,6 +540,7 @@ export default defineComponent({
 
     return {
       t,
+      edgePadding,
       poePanelWidth,
       overlayBackground,
       widgets: computed(() => AppConfig().widgets),
@@ -515,6 +549,7 @@ export default defineComponent({
       arranging, // [ext]
       handleBackgroundClick,
       isVisible,
+      shouldMount,
       overlayKey: computed(() => AppConfig().overlayKey),
       get showLogs() {
         return !active.value && AppConfig().logKeys;

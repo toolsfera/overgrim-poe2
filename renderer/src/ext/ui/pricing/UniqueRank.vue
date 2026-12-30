@@ -16,7 +16,7 @@
           <span class="ext-urank__price">{{
             t("uniques.rank_price", { price })
           }}</span>
-          <ExtIcon
+          <AppIcon
             name="warning"
             v-if="thin"
             class="ext-urank__thin"
@@ -36,11 +36,11 @@ export default { name: "ExtUniqueRank" };
 </script>
 
 <script setup lang="ts">
-import ExtIcon from "../components/ExtIcon.vue";
+import AppIcon from "../components/ui/AppIcon.vue";
 import { computed } from "vue";
 import type { ParsedItem } from "@/parser";
 import { ItemRarity } from "@/parser";
-import { AppConfig } from "@/web/Config";
+import { AppConfig } from "../../adapters/ee2/config";
 import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
 import {
   destinationInput,
@@ -69,13 +69,18 @@ const visible = computed(
     props.item.rarity === ItemRarity.Unique &&
     props.item.info.unique !== undefined,
 );
+
 if (visible.value && !ranking.value) {
-  refresh().catch((e: unknown) => (error.value = String(e)));
+  refresh().catch((failure: unknown) => (error.value = String(failure)));
 }
 
 const match = computed(() => {
   const base = props.item.info.unique?.base;
-  if (!ranking.value || !base) return undefined;
+
+  if (!ranking.value || !base) {
+    return undefined;
+  }
+
   return findInRanking(ranking.value, {
     name: props.item.info.refName,
     base,
@@ -84,7 +89,10 @@ const match = computed(() => {
 });
 
 const price = computed(() => {
-  if (!match.value) return "";
+  if (!match.value) {
+    return "";
+  }
+
   const divine = match.value.line?.divine ?? match.value.entry.divine;
   return formatUniquePrice(
     divine,
@@ -95,7 +103,10 @@ const price = computed(() => {
 });
 
 const thin = computed(() => {
-  if (!match.value) return false;
+  if (!match.value) {
+    return false;
+  }
+
   const listings = match.value.line?.listings ?? match.value.entry.listings;
   return listings < DEFAULT_RANKING_RULES.reliableListings;
 });

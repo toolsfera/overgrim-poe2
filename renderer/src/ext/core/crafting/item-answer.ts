@@ -41,32 +41,66 @@ export interface ItemAnswer {
 
 export function itemAnswer(input: ItemAnswerInput): ItemAnswer {
   const marketKeep = input.market === "keep";
-  if (input.swap === "empty") return { key: "equip", tone: "go" };
-  if (input.swap === "better") return { key: "swap", tone: "go" };
+
+  if (input.swap === "empty") {
+    return { key: "equip", tone: "go" };
+  }
+
+  if (input.swap === "better") {
+    return { key: "swap", tone: "go" };
+  }
+
   // Ainda não é melhor, mas mandar descartar esconderia o que ela pode virar.
-  if (input.potential && input.swap) return { key: "work", tone: "maybe" };
-  if (input.swap === "even") return { key: "even", tone: "maybe" };
+  if (input.potential && input.swap) {
+    return { key: "work", tone: "maybe" };
+  }
+
+  if (input.swap === "even") {
+    return { key: "even", tone: "maybe" };
+  }
+
   if (input.swap === "worse") {
-    if (!input.market) return { key: "no_swap", tone: "no" };
+    if (!input.market) {
+      return { key: "no_swap", tone: "no" };
+    }
+
     if (marketKeep || input.market === "maybe") {
       return { key: "sell", tone: "maybe" };
     }
+
     return { key: "discard", tone: "no" };
   }
+
   // Sem personagem para comparar: encaixe e valor.
-  if (input.fit === "good") return { key: "good_fit", tone: "go" };
-  if (marketKeep) return { key: "sell", tone: "maybe" };
-  if (input.build === "keep") return { key: "craft", tone: "maybe" };
+  if (input.fit === "good") {
+    return { key: "good_fit", tone: "go" };
+  }
+
+  if (marketKeep) {
+    return { key: "sell", tone: "maybe" };
+  }
+
+  if (input.build === "keep") {
+    return { key: "craft", tone: "maybe" };
+  }
+
   if (input.build === "maybe" || input.market === "maybe") {
     return { key: "keep", tone: "maybe" };
   }
-  if (!input.market) return { key: "unrated", tone: "maybe" };
+
+  if (!input.market) {
+    return { key: "unrated", tone: "maybe" };
+  }
+
   return { key: "discard", tone: "no" };
 }
 
 /** Vale gastar orbs nela: guardar por algum lado e não é pior que a atual. */
 export function worthCrafting(input: ItemAnswerInput): boolean {
-  if (input.potential) return true;
+  if (input.potential) {
+    return true;
+  }
+
   return (
     input.swap !== "worse" &&
     (input.build === "keep" ||

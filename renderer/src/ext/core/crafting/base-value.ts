@@ -80,14 +80,17 @@ export function baseValue(input: BaseValueInput): BaseValue {
 
   // Build: a base certa e o que ainda dá para pôr nela.
   let build = 0;
+
   if (input.guideBase) {
     build += 2;
     add("build", "guide_base", true);
   }
+
   if (input.grantsSkill && input.guideBase) {
     build += 1;
     add("build", "grants_skill", true);
   }
+
   if (input.defenceFits === true && !input.guideBase) {
     build += 1;
     add("build", "defence_fits", true);
@@ -95,11 +98,14 @@ export function baseValue(input: BaseValueInput): BaseValue {
     build -= 1;
     add("build", "defence_off", false);
   }
+
   if (input.usefulMods) {
     build += Math.min(input.usefulMods, 3);
     add("build", "useful_mods", true, { count: input.usefulMods });
   }
+
   const open = input.openPrefixes + input.openSuffixes;
+
   if (input.canCraft && open > 0) {
     build += open >= 2 ? 1 : 0;
     add("build", "room", true, {
@@ -112,16 +118,20 @@ export function baseValue(input: BaseValueInput): BaseValue {
 
   // Mercado: o que faz alguém pagar pela peça.
   let market = 0;
+
   if (!input.canCraft) {
     // O raro pronto ainda se vende como está; a base travada, não.
     market -= input.rarity === "rare" ? 1 : 2;
     add("market", "locked", false);
   }
+
   if (input.rarity === "rare" && input.rareVerdict) {
     market += { promising: 3, check: 1, vendor: 0 }[input.rareVerdict];
     add("market", `rare_${input.rareVerdict}`, input.rareVerdict !== "vendor");
   }
+
   const ilvl = input.itemLevel ?? 0;
+
   if (input.rarity !== "rare" && input.canCraft) {
     if (ilvl >= input.topItemLevel) {
       market += 1;
@@ -133,12 +143,14 @@ export function baseValue(input: BaseValueInput): BaseValue {
       });
     }
   }
+
   if (input.fractured === "sought") {
     market += 1;
     add("market", "fractured", true);
   } else if (input.fractured) {
     add("market", "fractured_weak", false);
   }
+
   if ((input.quality ?? 0) >= QUALITY_BONUS_AT && input.rarity !== "rare") {
     market += 1;
     add("market", "quality", true, { quality: input.quality ?? 0 });
@@ -149,12 +161,18 @@ export function baseValue(input: BaseValueInput): BaseValue {
   const estimated: ValueLevel =
     market >= 2 ? "keep" : market >= 1 ? "maybe" : "low";
   const marketLevel = input.seenPrice ?? estimated;
+
   if (input.seenPrice) {
     // Com um preço de verdade, os palpites só confundiriam.
-    const guesses = reasons.filter((r) => r.side === "market");
-    for (const guess of guesses) reasons.splice(reasons.indexOf(guess), 1);
+    const guesses = reasons.filter((reason) => reason.side === "market");
+
+    for (const guess of guesses) {
+      reasons.splice(reasons.indexOf(guess), 1);
+    }
+
     add("market", "seen_price", input.seenPrice !== "low");
   }
+
   return {
     build: buildLevel,
     market: marketLevel,
@@ -172,7 +190,10 @@ export function valueTrend(before: ValueLevel, after: ValueLevel): -1 | 0 | 1 {
 
 /** "Int", "Str/Int" → defesas esperadas: Str = armadura, Dex = evasão, Int = ES. */
 export function defencesFor(hint: string | undefined): Set<string> | undefined {
-  if (!hint) return undefined;
+  if (!hint) {
+    return undefined;
+  }
+
   const map: Record<string, string> = { str: "ar", dex: "ev", int: "es" };
   const out = new Set(
     hint

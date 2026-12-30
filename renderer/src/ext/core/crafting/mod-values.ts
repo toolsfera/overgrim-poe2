@@ -14,13 +14,21 @@ const VALUE = /[+-]?(?:\(\d+(?:[.,]\d+)?-\d+(?:[.,]\d+)?\)|\d+(?:[.,]\d+)?)%?/g;
 export function splitModValues(text: string): ModTextPart[] {
   const parts: ModTextPart[] = [];
   let last = 0;
+
   for (const match of text.matchAll(VALUE)) {
     const start = match.index;
-    if (start > last)
+
+    if (start > last) {
       parts.push({ text: text.slice(last, start), value: false });
+    }
+
     parts.push({ text: match[0], value: true });
     last = start + match[0].length;
   }
-  if (last < text.length) parts.push({ text: text.slice(last), value: false });
+
+  if (last < text.length) {
+    parts.push({ text: text.slice(last), value: false });
+  }
+
   return parts;
 }

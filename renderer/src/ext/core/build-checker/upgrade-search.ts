@@ -22,6 +22,7 @@ export function upgradeTargets(
   stats: CharacterStats,
 ): UpgradeTarget[] {
   const targets = new Map<UpgradeTargetId, UpgradeTarget>();
+
   for (const finding of findings) {
     if (finding.kind === "pool-low") {
       if ((stats.energyShield ?? 0) > (stats.life ?? 0)) {
@@ -38,6 +39,7 @@ export function upgradeTargets(
         });
       }
     }
+
     const element =
       finding.kind === "chaos-res-low"
         ? "chaos"
@@ -45,6 +47,7 @@ export function upgradeTargets(
           ? finding.params.element
           : undefined;
     const missing = Number(finding.params.missing);
+
     if (isResistance(element) && Number.isFinite(missing) && missing > 0) {
       targets.set(element, {
         id: element,
@@ -53,6 +56,7 @@ export function upgradeTargets(
       });
     }
   }
+
   return [...targets.values()];
 }
 

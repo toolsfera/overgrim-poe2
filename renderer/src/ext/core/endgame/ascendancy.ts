@@ -26,11 +26,15 @@ export function ascendancyReport(
     .map(([, node]) => node);
   const used = mine.filter((node) => !node.free).length;
   const wanted = new Map<number, PassiveNode>();
+
   for (const { nodeId } of plan?.passives ?? []) {
     const node = isAscendancy(nodeId) && tree.byId.get(nodeId);
-    if (node && node.notable && !has.has(node.hash))
+
+    if (node && node.notable && !has.has(node.hash)) {
       wanted.set(node.hash, node);
+    }
   }
+
   return {
     used,
     missing: Math.max(0, ASCENDANCY_POINTS - used),

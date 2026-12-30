@@ -47,7 +47,10 @@ const ELEMENT_WORD = {
 
 /** "+#% to Fire Resistance", "...Fire and Cold Resistances", "...all Elemental Resistances". */
 function coversElement(ref: string, element: keyof typeof ELEMENT_WORD) {
-  if (!/Resistances?\b/.test(ref) || /Chaos/.test(ref)) return false;
+  if (!/Resistances?\b/.test(ref) || /Chaos/.test(ref)) {
+    return false;
+  }
+
   return (
     /all Elemental Resistances/.test(ref) ||
     new RegExp(`\\b${ELEMENT_WORD[element]}\\b`).test(ref)
@@ -68,13 +71,21 @@ const GEM_LEVEL_REF = /to Level of all ([A-Za-z]+)(?: (Spell))? Skills/;
 export function buildFit(mods: ItemModForFit[], build: BuildForFit): FitLine[] {
   const gaps = buildGaps(build);
   const lines: FitLine[] = [];
+
   for (const mod of mods) {
     // "-15% de vida máxima" fala de vida, mas piora a build.
-    if (LOSS.test(mod.label)) continue;
+    if (LOSS.test(mod.label)) {
+      continue;
+    }
+
     const reasons = mod.refs.flatMap((ref) => reasonsFor(ref, gaps, build));
     const unique = dedupeReasons(reasons);
-    if (unique.length) lines.push({ label: mod.label, reasons: unique });
+
+    if (unique.length) {
+      lines.push({ label: mod.label, reasons: unique });
+    }
   }
+
   return lines;
 }
 
@@ -96,45 +107,65 @@ export function buildGemTags(
 ): Map<string, string[]> {
   const byName = new Map(gems.map((gem) => [gem.name, gem]));
   const out = new Map<string, string[]>();
+
   for (const group of character.skills) {
-    if (!group.enabled) continue;
+    if (!group.enabled) {
+      continue;
+    }
+
     for (const gem of group.gems) {
-      if (!gem.enabled || gem.isSupport) continue;
+      if (!gem.enabled || gem.isSupport) {
+        continue;
+      }
+
       const data = byName.get(gem.name);
-      if (data)
+
+      if (data) {
         out.set(gem.name, [data.type, ...data.tags, ...data.skillTypes]);
+      }
     }
   }
+
   return out;
 }
 
 export function buildGaps(build: BuildForFit): Gaps {
   const gaps: Gaps = { res: [] };
-  for (const f of build.findings) {
-    const p = f.params;
-    if (f.kind === "elemental-res-below-cap") {
-      const element = String(p.element) as keyof typeof ELEMENT_WORD;
+
+  for (const finding of build.findings) {
+    const params = finding.params;
+
+    if (finding.kind === "elemental-res-below-cap") {
+      const element = String(params.element) as keyof typeof ELEMENT_WORD;
+
       if (element in ELEMENT_WORD) {
-        gaps.res.push({ kind: "res", element, missing: Number(p.missing) });
+        gaps.res.push({
+          kind: "res",
+          element,
+          missing: Number(params.missing),
+        });
       }
-    } else if (f.kind === "chaos-res-low") {
+    } else if (finding.kind === "chaos-res-low") {
       gaps.chaos = {
         kind: "chaos",
-        value: Number(p.value),
-        target: Number(p.target),
+        value: Number(params.value),
+        target: Number(params.target),
       };
-    } else if (f.kind === "pool-low") {
+    } else if (finding.kind === "pool-low") {
       gaps.pool = {
         kind: "pool",
-        pool: Number(p.pool),
-        expected: Number(p.expected),
+        pool: Number(params.pool),
+        expected: Number(params.expected),
       };
     }
   }
+
   const unreserved = build.character.stats.spiritUnreserved;
+
   if (typeof unreserved === "number" && unreserved < 0) {
     gaps.spirit = { kind: "spirit", missing: -unreserved };
   }
+
   return gaps;
 }
 
@@ -154,14 +185,28 @@ export function reasonsFor(
   const fromGuide: FitReason[] = priority
     ? [{ kind: "priority", rank: priority.rank, text: priority.text }]
     : [];
-  if (OTHER_TARGET.test(ref)) return fromGuide;
+
+  if (OTHER_TARGET.test(ref)) {
+    return fromGuide;
+  }
+
   const out: FitReason[] = [...fromGuide];
-  out.push(...gaps.res.filter((r) => coversElement(ref, r.element)));
-  if (gaps.chaos && /Chaos Resistance/.test(ref)) out.push(gaps.chaos);
-  if (gaps.pool && POOL_REF.test(ref)) out.push(gaps.pool);
-  if (gaps.spirit && SPIRIT_REF.test(ref)) out.push(gaps.spirit);
+  out.push(...gaps.res.filter((result) => coversElement(ref, result.element)));
+
+  if (gaps.chaos && /Chaos Resistance/.test(ref)) {
+    out.push(gaps.chaos);
+  }
+
+  if (gaps.pool && POOL_REF.test(ref)) {
+    out.push(gaps.pool);
+  }
+
+  if (gaps.spirit && SPIRIT_REF.test(ref)) {
+    out.push(gaps.spirit);
+  }
 
   const level = GEM_LEVEL_REF.exec(ref);
+
   if (level) {
     const [, category, spell] = level;
     const gems = [...build.gemTags]
@@ -170,8 +215,12 @@ export function reasonsFor(
           tags.includes(category) && (!spell || tags.includes(spell)),
       )
       .map(([name]) => name);
-    if (gems.length) out.push({ kind: "gem-level", gems });
+
+    if (gems.length) {
+      out.push({ kind: "gem-level", gems });
+    }
   }
+
   return out;
 }
 
@@ -181,16 +230,21 @@ export function reasonsFor(
  */
 export function fitWeight(reasons: readonly FitReason[]): number {
   return reasons.reduce(
-    (sum, r) => sum + (r.kind === "priority" ? 1 / Math.max(1, r.rank) : 0.5),
+    (sum, reason) =>
+      sum + (reason.kind === "priority" ? 1 / Math.max(1, reason.rank) : 0.5),
     0,
   );
 }
 
 export function dedupeReasons(reasons: FitReason[]): FitReason[] {
   const seen = new Set<string>();
-  return reasons.filter((r) => {
-    const key = JSON.stringify(r);
-    if (seen.has(key)) return false;
+  return reasons.filter((reason) => {
+    const key = JSON.stringify(reason);
+
+    if (seen.has(key)) {
+      return false;
+    }
+
     seen.add(key);
     return true;
   });

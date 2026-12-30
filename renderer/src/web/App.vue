@@ -2,7 +2,7 @@
   <div id="app" class="font-poe-sc text-sm">
     <OverlayWindow />
     <!-- [ext] volta ao topo da tela que está rolando -->
-    <ExtScrollTop />
+    <AppScrollTop />
   </div>
 </template>
 
@@ -11,7 +11,7 @@ import { onMounted, onBeforeUnmount } from "vue";
 import "@/ext/ui/theme/index.css"; // [ext] tema: tokens e controles
 import { installInputDebounce } from "@/ext/ui/input-debounce"; // [ext]
 import { installTooltips } from "@/ext/ui/tooltip";
-import ExtScrollTop from "@/ext/ui/components/ExtScrollTop.vue"; // [ext]
+import AppScrollTop from "@/ext/ui/components/ui/AppScrollTop.vue"; // [ext]
 import OverlayWindow from "./overlay/OverlayWindow.vue";
 
 let removeTooltips: (() => void) | undefined;

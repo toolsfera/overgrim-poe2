@@ -1,6 +1,6 @@
 <template>
   <div class="ext-theme ext-settings">
-    <ExtSection :title="t('ext.settings.page.league')">
+    <AppSection :title="t('ext.settings.page.league')">
       <template v-if="!leagues.error.value">
         <p v-if="leagues.isLoading.value" class="ext-settings__hint">
           {{ t("app.leagues_loading") }}
@@ -19,12 +19,12 @@
             >
           </div>
         </div>
-        <ExtField
+        <AppField
           v-if="leagues.list.value.length"
           :label="t('settings.private_league')"
-          ><ExtInput v-model="customLeagueId" placeholder="My League (PL12345)"
-        /></ExtField>
-        <ExtButton
+          ><AppInput v-model="customLeagueId" placeholder="My League (PL12345)"
+        /></AppField>
+        <AppButton
           small
           class="ext-settings__action"
           icon="refresh"
@@ -42,14 +42,15 @@
           </button></template
         >
       </ui-error-box>
-      <ExtField
+      <AppField
         :label="t('settings.account_name')"
         :dirty="isFieldDirty(config, 'accountName')"
       >
-        <ExtInput v-model="accountName" />
-      </ExtField>
-    </ExtSection>
-    <ExtSection :title="t('ext.settings.page.search')">
+        <AppInput v-model="accountName" />
+      </AppField>
+    </AppSection>
+    <PriceViewSection :config="config" />
+    <AppSection :title="t('ext.settings.page.search')">
       <div class="ext-settings__choice">
         <span
           >{{ t(":fill_rolls")
@@ -58,7 +59,7 @@
         <div class="ext-settings__options">
           <span class="ext-settings__unit"
             >+-
-            <ExtInput
+            <AppInput
               v-model.number="searchStatRange"
               class="ext-settings__number"
               type="number"
@@ -107,41 +108,41 @@
         />
       </div>
       <div class="ext-settings__switches">
-        <ExtSwitch v-model="activateStockFilter"
+        <AppSwitch v-model="activateStockFilter"
           >{{ t(":select_stock")
           }}<unsaved-dot :obj="priceWidget" k="activateStockFilter"
-        /></ExtSwitch>
-        <ExtSwitch v-model="defaultAllSelected"
+        /></AppSwitch>
+        <AppSwitch v-model="defaultAllSelected"
           >{{ t(":default_all_selected")
           }}<unsaved-dot :obj="priceWidget" k="defaultAllSelected"
-        /></ExtSwitch>
-        <ExtSwitch v-model="alwaysShowTier"
+        /></AppSwitch>
+        <AppSwitch v-model="alwaysShowTier"
           >{{ t(":always_show_tier")
           }}<unsaved-dot :obj="priceWidget" k="alwaysShowTier"
-        /></ExtSwitch>
-        <ExtSwitch v-model="showItemCheck"
+        /></AppSwitch>
+        <AppSwitch v-model="showItemCheck"
           >{{ t(":show_item_check_links")
           }}<unsaved-dot :obj="priceWidget" k="showItemCheck"
-        /></ExtSwitch>
-        <ExtSwitch v-model="showCursor"
+        /></AppSwitch>
+        <AppSwitch v-model="showCursor"
           >{{ t(":cursor_pos") }}<unsaved-dot :obj="priceWidget" k="showCursor"
-        /></ExtSwitch>
-        <ExtSwitch v-model="requestPricePrediction"
+        /></AppSwitch>
+        <AppSwitch v-model="requestPricePrediction"
           ><span>{{ t(":show_prediction") }} www.poeprices.info</span
           ><unsaved-dot :obj="priceWidget" k="requestPricePrediction"
-        /></ExtSwitch>
-        <ExtSwitch v-model="builtinBrowser"
+        /></AppSwitch>
+        <AppSwitch v-model="builtinBrowser"
           >{{ t(":enable_browser")
           }}<unsaved-dot :obj="priceWidget" k="builtinBrowser"
-        /></ExtSwitch>
+        /></AppSwitch>
       </div>
-      <ExtNote
+      <AppCallout
         v-if="builtinBrowser"
         tone="warn"
         :text="t(':builtin_browser_warning')"
       />
-    </ExtSection>
-    <ExtSection :title="t('ext.settings.page.listings')">
+    </AppSection>
+    <AppSection :title="t('ext.settings.page.listings')">
       <div class="ext-settings__choice">
         <span
           >{{ t(":show_seller")
@@ -195,15 +196,18 @@
           }}</ui-radio>
         </div>
       </div>
-    </ExtSection>
-    <ExtSection :title="t(':warn_expensive')">
+    </AppSection>
+    <AppSection
+      :title="t('ext.settings.page.trade_load')"
+      :intro="t('ext.settings.page.trade_load_intro')"
+    >
       <div class="ext-settings__switches">
-        <ExtSwitch
+        <AppSwitch
           :model-value="collapseListings === 'app'"
           @update:model-value="collapseListings = $event ? 'app' : 'api'"
           >{{ t(":accurate_collapsed")
           }}<unsaved-dot :obj="priceWidget" k="collapseListings"
-        /></ExtSwitch>
+        /></AppSwitch>
       </div>
       <div v-if="hotkeyQuick || hotkeyLocked" class="ext-settings__choice">
         <span
@@ -215,45 +219,45 @@
             "
         /></span>
         <div class="ext-settings__options">
-          <ExtSwitch
+          <AppSwitch
             v-if="hotkeyQuick"
             v-model="smartInitialSearch"
             :label="hotkeyQuick"
-          /><ExtSwitch
+          /><AppSwitch
             v-if="hotkeyLocked"
             v-model="lockedInitialSearch"
             :label="hotkeyLocked"
           />
         </div>
       </div>
-      <ExtField
+      <AppField
         :label="t(':extra_delay')"
         :dirty="isFieldDirty(priceWidget, 'apiLatencySeconds')"
       >
         <span class="ext-settings__unit"
-          ><ExtInput
+          ><AppInput
             v-model.number="apiLatencySeconds"
             class="ext-settings__number"
             type="number"
           />
           {{ t("seconds") }}</span
         >
-      </ExtField>
-    </ExtSection>
-    <ExtFold :label="t(':warn_advanced')">
-      <ExtField
+      </AppField>
+    </AppSection>
+    <AppSection :title="t('ext.settings.page.fine')">
+      <AppField
         :label="t(':initial_delay')"
         :dirty="isFieldDirty(priceWidget, 'initialDelay')"
       >
         <span class="ext-settings__unit"
-          ><ExtInput
+          ><AppInput
             v-model.number="initialDelay"
             class="ext-settings__number"
             type="number"
           />
           {{ t("milliseconds") }}</span
         >
-      </ExtField>
+      </AppField>
       <!-- keep this at bottom -->
       <div class="ext-settings__choice">
         <span
@@ -262,7 +266,7 @@
         /></span>
         <template v-for="group in savedAugments" :key="group[0]"
           ><div v-if="group[1].length" class="ext-settings__options">
-            <ExtButton
+            <AppButton
               small
               icon-only
               variant="ghost"
@@ -280,7 +284,7 @@
             /></div
         ></template>
       </div>
-    </ExtFold>
+    </AppSection>
   </div>
 </template>
 
@@ -289,13 +293,12 @@ import { defineComponent, computed } from "vue";
 import { useI18nNs } from "@/web/i18n";
 import UiRadio from "@/web/ui/UiRadio.vue";
 import {
-  ExtButton,
-  ExtField,
-  ExtFold,
-  ExtInput,
-  ExtNote,
-  ExtSection,
-  ExtSwitch,
+  AppButton,
+  AppField,
+  AppInput,
+  AppCallout,
+  AppSection,
+  AppSwitch,
 } from "@/ext/ui/components"; // [ext]
 import UiErrorBox from "@/web/ui/UiErrorBox.vue";
 import { configModelValue, configProp, findWidget } from "../settings/utils.js";
@@ -308,6 +311,7 @@ import OnlineFilterCore from "./trade/OnlineFilterCore.vue";
 import { ItemFilters } from "./filters/interfaces.js";
 import { AUGMENT_DATA_BY_AUGMENT } from "@/assets/data/index.js";
 import { isFieldDirty } from "@/ext/ui/settings/unsaved/unsaved-store"; // [ext]
+import PriceViewSection from "@/ext/ui/settings/PriceViewSection.vue"; // [ext]
 
 export default defineComponent({
   name: "price_check.name",
@@ -316,13 +320,13 @@ export default defineComponent({
     UiErrorBox,
     UiItemImg,
     OnlineFilterCore,
-    ExtButton,
-    ExtField,
-    ExtFold,
-    ExtInput,
-    ExtNote,
-    ExtSection,
-    ExtSwitch,
+    PriceViewSection,
+    AppButton,
+    AppField,
+    AppInput,
+    AppCallout,
+    AppSection,
+    AppSwitch,
   },
   props: configProp(),
   setup(props) {

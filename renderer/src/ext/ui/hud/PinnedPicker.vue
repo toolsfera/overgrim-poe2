@@ -1,6 +1,6 @@
 <template>
   <section class="ext-pins">
-    <ExtBanner
+    <AppWindowBanner
       compact
       art="lookup"
       tag="h3"
@@ -9,12 +9,12 @@
     />
     <ul>
       <li v-for="row in rows" :key="row.key">
-        <ExtSlot
+        <AppItemSlot
           size="2.5rem"
           :image="widgetImage(row.type)"
           :icon="WIDGET_TYPE_ICONS[row.type] ?? 'windows'"
         />
-        <ExtSwitch
+        <AppSwitch
           :model-value="row.on"
           :aria-label="row.name"
           @update:model-value="set(row, $event)"
@@ -23,7 +23,7 @@
             <strong>{{ row.name }}</strong>
             <span>{{ t(`pins.about.${row.type}`) }}</span>
           </span>
-        </ExtSwitch>
+        </AppSwitch>
       </li>
     </ul>
     <p>{{ t("pins.place") }}</p>
@@ -32,8 +32,8 @@
 
 <script setup lang="ts">
 import { computed, inject, nextTick } from "vue";
-import type { Widget, WidgetManager } from "@/web/overlay/interfaces";
-import { ExtBanner, ExtSlot, ExtSwitch } from "../components";
+import type { Widget, WidgetManager } from "../../adapters/ee2/overlay";
+import { AppWindowBanner, AppItemSlot, AppSwitch } from "../components";
 import { WIDGET_TYPE_ICONS, widgetImage } from "../dock/widget-icons";
 import { useExtI18n } from "../i18n";
 import { isPinned, PIN_TYPES, pinWidget, unpinWidget } from "./pinned-widgets";
@@ -60,9 +60,12 @@ const nameFor = (type: string, widget?: Widget) =>
 
 const rows = computed<Row[]>(() =>
   PIN_TYPES.flatMap((type): Row[] => {
-    const made = wm.widgets.value.filter((w) => w.wmType === type);
-    if (!made.length)
+    const made = wm.widgets.value.filter((widget) => widget.wmType === type);
+
+    if (!made.length) {
       return [{ key: type, type, name: nameFor(type), on: false }];
+    }
+
     return made.map((widget) => ({
       key: String(widget.wmId),
       type,
@@ -73,41 +76,49 @@ const rows = computed<Row[]>(() =>
   }),
 );
 
-async function set({ type, widget }: Row, on: boolean) {
-  if (widget && !on) {
+async function set({ type, widget }: Row, enabled: boolean) {
+  if (widget && !enabled) {
     unpinWidget(wm, widget);
     return;
   }
+
   if (!widget) {
     wm.create(type);
     // A janela nova só recebe as marcas dela ao ser montada.
     await nextTick();
   }
-  const target = widget ?? wm.widgets.value.find((w) => w.wmType === type);
-  if (target) pinWidget(wm, target.wmId);
+
+  const target =
+    widget ?? wm.widgets.value.find((widget) => widget.wmType === type);
+
+  if (target) {
+    pinWidget(wm, target.wmId);
+  }
 }
 </script>
 
 <style scoped>
 .ext-pins {
-  padding: var(--ext-space-3);
+  display: grid;
+  gap: var(--ext-space-4);
+  padding: var(--ext-window-pad);
 }
 .ext-pins ul {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
-  gap: var(--ext-space-3);
-  margin: var(--ext-space-3) 0;
+  gap: var(--ext-space-4) var(--ext-space-5);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 .ext-pins li {
   display: flex;
   align-items: center;
-  gap: var(--ext-space-2);
+  gap: var(--ext-space-3);
 }
 .ext-pins__text {
   display: grid;
-  gap: 1px;
+  gap: 0;
   line-height: 1.3;
 }
 .ext-pins__text strong {

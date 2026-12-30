@@ -20,7 +20,10 @@ const IMPLICIT = new Set<ModifierType>([
 
 /** Ref em inglês com o valor no lugar do `#`: o mesmo formato das linhas do PoB. */
 function statLine(ref: string, value: number | undefined): string {
-  if (value === undefined) return ref;
+  if (value === undefined) {
+    return ref;
+  }
+
   return ref.replace(/\+?#/g, (hash) =>
     hash.startsWith("+") && value >= 0 ? `+${value}` : String(value),
   );
@@ -34,7 +37,7 @@ function linesOf(item: ParsedItem, implicit: boolean): string[] {
         IMPLICIT.has(info.type) === implicit,
     )
     .flatMap((mod) =>
-      mod.stats.map((s) => statLine(s.stat.ref, s.roll?.value)),
+      mod.stats.map((stat) => statLine(stat.stat.ref, stat.roll?.value)),
     );
 }
 
@@ -51,7 +54,11 @@ export function wornPiece(
   character: Pick<CharacterSnapshot, "items">,
 ): WornPiece | null {
   const rarity = RARITY[item.rarity!];
-  if (!rarity || item.isUnidentified || !itemSlot(item)) return null;
+
+  if (!rarity || item.isUnidentified || !itemSlot(item)) {
+    return null;
+  }
+
   const { info } = item;
   const label =
     "name" in item && typeof item.name === "string" ? item.name : info.name;

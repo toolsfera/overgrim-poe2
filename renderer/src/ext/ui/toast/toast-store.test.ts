@@ -3,7 +3,10 @@ import { dismissToast, pauseToast, showToast, toasts } from "./toast-store";
 
 describe("toast-store", () => {
   afterEach(() => {
-    for (const t of toasts.value) dismissToast(t.id);
+    for (const t of toasts.value) {
+      dismissToast(t.id);
+    }
+
     vi.useRealTimers();
   });
 
@@ -17,7 +20,10 @@ describe("toast-store", () => {
   });
 
   it("guarda no máximo 4 e descarta o mais antigo", () => {
-    for (let i = 0; i < 6; i++) showToast({ summary: `t${i}` });
+    for (let i = 0; i < 6; i++) {
+      showToast({ summary: `t${i}` });
+    }
+
     expect(toasts.value.map((t) => t.summary)).toEqual([
       "t2",
       "t3",

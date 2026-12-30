@@ -21,7 +21,11 @@ const PSEUDO_ID: Record<PseudoKind, string> = {
  */
 export function priorityTradeId(priority: StatPriority): string | undefined {
   const pseudo = pseudoKind(priority);
-  if (pseudo) return PSEUDO_ID[pseudo];
+
+  if (pseudo) {
+    return PSEUDO_ID[pseudo];
+  }
+
   return statTradeId(priority.template);
 }
 
@@ -29,15 +33,23 @@ export function priorityTradeId(priority: StatPriority): string | undefined {
 export function statTradeId(template: string): string | undefined {
   for (const ref of [template, `+${template}`]) {
     const entry = STAT_BY_REF_V2(ref);
-    if (!entry) continue;
+
+    if (!entry) {
+      continue;
+    }
+
     const stats = "stats" in entry ? entry.stats : [entry];
-    const stat = stats.find((s) => s.ref === ref) ?? stats[0];
+    const stat = stats.find((stat) => stat.ref === ref) ?? stats[0];
     const ids = stat?.trade.ids;
     const id =
       ids?.explicit?.[0] ??
       ids?.pseudo?.[0] ??
       Object.values(ids ?? {})[0]?.[0];
-    if (id) return id;
+
+    if (id) {
+      return id;
+    }
   }
+
   return undefined;
 }

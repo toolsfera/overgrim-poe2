@@ -1,13 +1,23 @@
 <template>
   <section class="ext-catalog">
-    <ExtBanner
+    <AppWindowBanner
       compact
       art="lookup"
       tag="h3"
       :title="t('widget_menu.add')"
       :intro="t('widget_menu.add_intro')"
     />
-    <div class="ext-catalog__groups">
+    <div class="ext-catalog__search">
+      <AppInput
+        ref="searchInput"
+        v-model="query"
+        type="search"
+        :placeholder="t('widget_menu.search_placeholder')"
+        :aria-label="t('widget_menu.search_placeholder')"
+        @keydown.enter.prevent="pickFirst"
+      />
+    </div>
+    <div v-if="groups.length" class="ext-catalog__groups">
       <section
         v-for="group in groups"
         :key="group.category"
@@ -23,7 +33,7 @@
           class="ext-catalog__entry"
           @click="emit('pick', entry.type)"
         >
-          <ExtSlot
+          <AppItemSlot
             size="2.5rem"
             :image="widgetImage(entry.type)"
             :icon="WIDGET_TYPE_ICONS[entry.type] ?? 'windows'"
@@ -31,7 +41,7 @@
           <span class="ext-catalog__text">
             <span class="ext-catalog__title">
               {{ entry.name }}
-              <ExtIcon
+              <AppIcon
                 name="check"
                 v-if="entry.present"
                 class="ext-catalog__present"
@@ -47,43 +57,113 @@
         </button>
       </section>
     </div>
+    <AppEmptyState
+      v-else
+      scene="search"
+      compact
+      :headline="t('empty_state.search_headline')"
+      :title="t('guides.no_results', [query.trim()])"
+    >
+      <AppButton
+        small
+        variant="ghost"
+        icon="close"
+        :label="t('empty_state.clear_search')"
+        @click="query = ''"
+      />
+    </AppEmptyState>
   </section>
 </template>
 
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, nextTick, onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
-import { ExtBanner, ExtIcon, ExtSlot } from "../components";
+import {
+  AppWindowBanner,
+  AppButton,
+  AppEmptyState,
+  AppIcon,
+  AppInput,
+  AppItemSlot,
+} from "../components";
 import { extKey, useExtI18n } from "../i18n";
 import { groupByCategory } from "./widget-categories";
 import { WIDGET_TYPE_ICONS, widgetImage } from "./widget-icons";
 
-/** Catálogo do menu: o que cada widget faz, por categoria, e quais já estão no menu. */
+/** Catálogo do menu com busca rápida: filtra por nome e descrição e Enter abre o primeiro. */
 const props = defineProps<{
   entries: ReadonlyArray<{ type: string; name: string; present: boolean }>;
+  autofocus?: boolean;
 }>();
-const emit = defineEmits<{ (e: "pick", type: string): void }>();
+const emit = defineEmits<{ (event: "pick", type: string): void }>();
 
 const { t } = useExtI18n();
-const { te } = useI18n({ useScope: "global" });
-const groups = computed(() => groupByCategory(props.entries, (e) => e.type));
+const { te: hasText } = useI18n({ useScope: "global" });
+const query = ref("");
+const searchInput = ref<{ $el?: HTMLElement } | null>(null);
+
+const fold = (text: string) =>
+  text
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase();
 
 /** Tipo novo do upstream ainda sem descrição: fica só o nome. */
 function about(type: string): string {
   const key = `widget_menu.about.${type}`;
-  return te(extKey(key)) ? t(key) : "";
+  return hasText(extKey(key)) ? t(key) : "";
 }
+
+const filtered = computed(() => {
+  const needle = fold(query.value.trim());
+
+  if (!needle) {
+    return props.entries;
+  }
+
+  return props.entries.filter((entry) =>
+    fold(`${entry.name} ${about(entry.type)}`).includes(needle),
+  );
+});
+
+const groups = computed(() =>
+  groupByCategory(filtered.value, (entry) => entry.type),
+);
+
+function pickFirst() {
+  const first = groups.value[0]?.items[0];
+
+  if (first) {
+    emit("pick", first.type);
+  }
+}
+
+onMounted(() => {
+  if (!props.autofocus) {
+    return;
+  }
+
+  nextTick(() => {
+    searchInput.value?.$el?.querySelector("input")?.focus();
+  }).catch(() => undefined);
+});
 </script>
 
 <style scoped>
 .ext-catalog {
-  padding: var(--ext-space-3);
+  padding: var(--ext-window-pad);
+}
+.ext-catalog__search {
+  margin-top: var(--ext-space-4);
+}
+.ext-catalog__search :deep(.ext-inputbox) {
+  width: 100%;
 }
 /* Colunas que se completam: categoria curta não deixa um buraco embaixo. */
 .ext-catalog__groups {
   columns: 13.5rem 3;
   column-gap: var(--ext-space-4);
-  margin-top: var(--ext-space-3);
+  margin-top: var(--ext-space-4);
 }
 .ext-catalog__group {
   break-inside: avoid;
@@ -91,8 +171,8 @@ function about(type: string): string {
 }
 .ext-catalog__name {
   margin: 0 0 var(--ext-space-1);
-  padding-bottom: 2px;
-  border-bottom: 1px solid var(--ext-bronze);
+  padding-bottom: var(--ext-space-1);
+  border-bottom: 1px solid var(--ext-edge);
   color: var(--ext-gold);
   font-family: var(--ext-font-display);
   font-size: var(--ext-text-md);
@@ -113,7 +193,7 @@ function about(type: string): string {
 .ext-catalog__text {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 0;
   min-width: 0;
   line-height: 1.2;
 }

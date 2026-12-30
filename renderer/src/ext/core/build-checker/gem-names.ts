@@ -12,7 +12,10 @@ export function setGemNames(names: Readonly<Record<string, string>>): void {
  * tabela carregada, monta o nome a partir do id, que acerta a maioria das habilidades.
  */
 export function gemDisplayName(gemId: string): string {
-  if (Object.hasOwn(known, gemId)) return known[gemId];
+  if (Object.hasOwn(known, gemId)) {
+    return known[gemId];
+  }
+
   const words = gemId
     .replace(/^(SkillGem|SupportGem)/, "")
     .replace(/WeaponSkill$/, "")
@@ -20,5 +23,8 @@ export function gemDisplayName(gemId: string): string {
     .replace(/([A-Z])([A-Z][a-z])/g, "$1 $2")
     .trim();
   // Variantes de support têm o tier por extenso no id (`BrutalityTwo` = `Brutality II`).
-  return words.replace(/ (Two|Three|Four)$/, (_, n: string) => ` ${TIERS[n]}`);
+  return words.replace(
+    / (Two|Three|Four)$/,
+    (_, match: string) => ` ${TIERS[match]}`,
+  );
 }

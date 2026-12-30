@@ -1,5 +1,9 @@
 <template>
-  <div v-if="visible" class="ext-theme ext-rare">
+  <div
+    v-if="visible"
+    class="ext-theme ext-rare"
+    :data-folded="folded || undefined"
+  >
     <p v-if="loadError" class="ext-rare__muted">
       {{ t("rare_estimate.load_error", [loadError]) }}
     </p>
@@ -11,17 +15,38 @@
     </p>
     <template v-else-if="estimate">
       <div class="ext-rare__head">
-        <span class="ext-rare__title" :title="t('rare_estimate.not_price')">{{
-          t("rare_estimate.title")
-        }}</span>
+        <span class="ext-rare__title">{{ t("rare_estimate.title") }}</span>
         <span
           :class="`ext-rare__verdict ext-rare__verdict--${estimate.verdict}`"
-          :title="scoreHint"
+          :data-tooltip-title="calcTooltip?.title"
+          :title="calcTooltip?.body"
         >
-          {{ t(`rare_estimate.verdict.${estimate.verdict}`) }}
+          {{ verdictLabel }}
         </span>
+        <span
+          v-if="calcTooltip"
+          class="ext-rare__info"
+          tabindex="0"
+          role="img"
+          :data-tooltip-title="calcTooltip.title"
+          :title="calcTooltip.body"
+          :aria-label="calcTooltip.title"
+        >
+          <AppIcon name="info" />
+        </span>
+        <AppButton
+          v-if="brief"
+          small
+          icon-only
+          variant="ghost"
+          icon="chevron-down"
+          class="ext-rare__open"
+          :label="t(folded ? 'rare_estimate.more' : 'rare_estimate.less')"
+          :aria-expanded="!folded"
+          @click="opened = !opened"
+        />
       </div>
-      <ul v-if="highlights.length && !compact" class="ext-rare__reasons">
+      <ul v-if="highlights.length && !short" class="ext-rare__reasons">
         <li
           v-for="reason in highlights"
           :key="reason.label"
@@ -30,12 +55,12 @@
           {{ reason.label }}
         </li>
       </ul>
-      <FunReaction v-if="reaction && !compact" :reaction="reaction" />
-      <p v-if="openAffixes && !compact" class="ext-rare__muted">
+      <FunReaction v-if="reaction && !short && !isWorn" :reaction="reaction" />
+      <p v-if="openAffixes && !short" class="ext-rare__muted">
         {{ openAffixes }}
       </p>
       <p
-        v-if="estimate.lowItemLevel && openAffixes && !compact"
+        v-if="estimate.lowItemLevel && openAffixes && !short"
         class="ext-rare__muted"
       >
         {{
@@ -45,18 +70,21 @@
           ])
         }}
       </p>
-      <p v-if="combosText && !compact" class="ext-rare__muted">
+      <p v-if="combosText && !short" class="ext-rare__muted">
         {{ combosText }}
       </p>
-      <ItemDestination v-if="destination" :destination="destination" />
+      <ItemDestination
+        v-if="destination && !isWorn && !folded"
+        :destination="destination"
+      />
     </template>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import type { ParsedItem } from "@/parser";
-import { AppConfig } from "@/web/Config";
+import { AppConfig } from "../../adapters/ee2/config";
 import {
   estimateRare,
   type RareEstimateWeights,
@@ -71,8 +99,14 @@ import { loadRareEstimateWeights } from "../../adapters/ext-data/load-rare-estim
 import { useSlowFlag } from "../composables/use-slow-flag";
 import { formatNumber, useExtI18n } from "../i18n";
 import { pickReaction } from "../../core/fun/reactions";
+import { AppButton, AppIcon } from "../components";
 import FunReaction from "../fun/FunReaction.vue";
 import ItemDestination from "./ItemDestination.vue";
+import { useJointView } from "./joint-view";
+import {
+  formatRareEstimateTooltip,
+  usePricingMessages,
+} from "./pricing-messages";
 import { itemDestination } from "../../core/pricing/item-destination";
 import { destinationInput } from "../../adapters/ee2-item/item-slot";
 
@@ -81,9 +115,21 @@ const props = defineProps<{
   item: ParsedItem;
   /** Só o veredito: os mods já estão em cima. */
   compact?: boolean;
+  /** Com os anúncios na tela, vira uma linha e deixa o espaço para eles. */
+  brief?: boolean;
 }>();
+const opened = ref(false);
+const folded = computed(() => Boolean(props.brief) && !opened.value);
+const short = computed(() => Boolean(props.compact) || folded.value);
+watch(
+  () => props.brief,
+  () => (opened.value = false),
+);
 
 const { t, locale } = useExtI18n();
+const msg = usePricingMessages();
+const joint = useJointView();
+const isWorn = computed(() => Boolean(joint?.answer.value?.worn));
 const num = (value: number) => formatNumber(value, locale.value);
 
 /** Quantos mods aparecem como destaque: os que mais pesam no veredito. */
@@ -99,7 +145,7 @@ loadRareEstimateWeights()
       (error) => (loadError.value = error),
     ),
   )
-  .catch((e: unknown) => (loadError.value = String(e)))
+  .catch((error: unknown) => (loadError.value = String(error)))
   .finally(() => (pending.value = false));
 const slow = useSlowFlag(pending);
 
@@ -117,20 +163,31 @@ const highlights = computed(
   () => estimate.value?.reasons.slice(0, MAX_HIGHLIGHTS) ?? [],
 );
 
-/** Número só na dica: o veredito em palavras é o que importa na hora. */
-const scoreHint = computed(() => {
-  if (!estimate.value || !weights.value) return "";
-  const { checkAt, promisingAt } = weights.value.verdict;
-  return t("rare_estimate.score_hint", {
-    score: num(estimate.value.score),
-    check: num(checkAt),
-    promising: num(promisingAt),
-  });
+const verdictLabel = computed(() =>
+  estimate.value ? t(`rare_estimate.verdict.${estimate.value.verdict}`) : "",
+);
+
+const calcTooltip = computed(() => {
+  if (!estimate.value || !weights.value) {
+    return null;
+  }
+
+  return formatRareEstimateTooltip(
+    estimate.value,
+    weights.value,
+    input.value,
+    locale.value,
+    (id) => msg.value.combo[id] ?? t(`rare_estimate.combo.${id}`),
+    verdictLabel.value,
+  );
 });
 
 /** "Afixos livres: 1 prefixo e 2 sufixos"; some quando não há nada livre ou o item não aceita craft. */
 const openAffixes = computed(() => {
-  if (!estimate.value || !input.value.canCraft) return "";
+  if (!estimate.value || !input.value.canCraft) {
+    return "";
+  }
+
   const { openPrefixes, openSuffixes } = estimate.value;
   const parts = [
     openPrefixes ? t("rare_estimate.prefixes", openPrefixes) : "",
@@ -146,7 +203,7 @@ const combosText = computed(() =>
   estimate.value?.combos.length
     ? t("rare_estimate.combos", [
         estimate.value.combos
-          .map((id) => t(`rare_estimate.combo.${id}`))
+          .map((id) => msg.value.combo[id] ?? t(`rare_estimate.combo.${id}`))
           .join(t("rare_estimate.and")),
       ])
     : "",
@@ -179,30 +236,78 @@ const reaction = computed(() =>
 
 <style scoped>
 .ext-rare {
-  margin-bottom: var(--ext-space-3);
-  padding: var(--ext-space-2) var(--ext-space-3);
-  background: var(--ext-panel-raised);
+  display: grid;
+  gap: var(--ext-space-3);
+  padding: var(--ext-pad-part);
+  border-radius: var(--ext-radius);
+  background: var(--ext-surface);
   font-size: 0.875rem;
+  line-height: 1.5;
 }
 .ext-rare__head {
-  display: flex;
-  align-items: baseline;
-  gap: var(--ext-space-3);
+  display: grid;
+  grid-template:
+    "title info" auto
+    "verdict verdict" auto / 1fr auto;
 }
 .ext-rare__title {
-  font-family: var(--ext-font-display);
   color: var(--ext-muted);
-  text-decoration: underline dotted;
-  text-underline-offset: 3px;
-  cursor: help;
+  font: normal var(--ext-text-md) var(--ext-font-display);
 }
 .ext-rare__verdict {
-  font-family: var(--ext-font-display);
-  font-size: 1.125rem;
+  grid-area: verdict;
+  justify-self: start;
+  font: normal var(--ext-text-hero) / 1.25 var(--ext-font-display);
   cursor: help;
 }
-.ext-rare__verdict--vendor {
+.ext-rare__info {
+  grid-area: info;
+  display: inline-flex;
+  align-items: center;
   color: var(--ext-muted);
+  font-size: 0.875rem;
+  cursor: help;
+}
+.ext-rare__info:hover,
+.ext-rare__info:focus-visible {
+  color: var(--ext-gold);
+}
+/* A flecha só gira: aberta ou fechada, tem o mesmo peso do "i" ao lado. */
+.ext-rare .ext-rare__open {
+  grid-area: open;
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+  color: var(--ext-muted);
+}
+.ext-rare .ext-rare__open:is(:hover, :focus-visible) {
+  color: var(--ext-gold);
+}
+.ext-rare__open :deep(.ext-icon) {
+  transition: rotate 120ms;
+}
+.ext-rare__open[aria-expanded="true"] :deep(.ext-icon) {
+  rotate: 180deg;
+}
+.ext-rare:has(.ext-rare__open) .ext-rare__head {
+  column-gap: var(--ext-space-2);
+  grid-template:
+    "title info open" auto
+    "verdict verdict verdict" auto / 1fr auto auto;
+}
+.ext-rare[data-folded] {
+  padding-block: var(--ext-space-2);
+}
+.ext-rare[data-folded] .ext-rare__head {
+  grid-template: "title verdict info open" auto / auto 1fr auto auto;
+  align-items: center;
+}
+.ext-rare[data-folded] .ext-rare__verdict {
+  margin-inline-start: var(--ext-space-1);
+  font-size: var(--ext-text-box);
+}
+.ext-rare__verdict--vendor {
+  color: var(--ext-ink);
 }
 .ext-rare__verdict--check {
   color: var(--ext-verdict-caution);
@@ -211,7 +316,7 @@ const reaction = computed(() =>
   color: var(--ext-verdict-run);
 }
 .ext-rare__reasons {
-  margin: var(--ext-space-1) 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -219,11 +324,8 @@ const reaction = computed(() =>
   line-height: 1.4;
 }
 .ext-rare__muted {
-  margin: var(--ext-space-1) 0 0;
+  margin: 0;
   color: var(--ext-muted);
   font-size: 0.8125rem;
-}
-.ext-rare > .ext-rare__muted:first-child {
-  margin-top: 0;
 }
 </style>

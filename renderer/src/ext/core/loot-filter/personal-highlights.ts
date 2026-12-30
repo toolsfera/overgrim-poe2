@@ -93,6 +93,7 @@ function personalBlock(
     (condition) =>
       condition.keyword === "Corrupted" || condition.keyword === "Mirrored",
   );
+
   if (
     bases.some(
       (condition) =>
@@ -109,10 +110,16 @@ function personalBlock(
         !quotedValues(condition.text).includes(entry.itemClass),
     ) ||
     flags.some((condition) => !/\s+False\s*$/.test(condition.text))
-  )
+  ) {
     return null;
+  }
 
-  const { r, g, b, a } = HIGHLIGHT_BORDERS[entry.purpose];
+  const {
+    r: result,
+    g: group,
+    b: right,
+    a: left,
+  } = HIGHLIGHT_BORDERS[entry.purpose];
   const replaces = new Set([
     "BaseType",
     "Class",
@@ -122,16 +129,22 @@ function personalBlock(
     "SetBorderColor",
   ]);
   const revealed = block.action !== "Show";
+
   if (revealed) {
     replaces.add("SetFontSize");
     replaces.add("SetBackgroundColor");
   }
+
   const lines = active.filter((condition) => !replaces.has(condition.keyword));
   // O maior mínimo deve valer quando a regra de origem já pede um ItemLevel mínimo.
   let minItemLevel = entry.minItemLevel;
   const preserved = lines.filter((condition) => {
     const match = /^ItemLevel\s+>=\s+(\d+)\s*$/.exec(condition.text);
-    if (!match) return true;
+
+    if (!match) {
+      return true;
+    }
+
     minItemLevel = Math.max(minItemLevel, Number(match[1]));
     return false;
   });
@@ -150,7 +163,7 @@ function personalBlock(
       line("Mirrored False"),
       line(`ItemLevel >= ${minItemLevel}`),
       ...preserved,
-      line(`SetBorderColor ${r} ${g} ${b} ${a}`),
+      line(`SetBorderColor ${result} ${group} ${right} ${left}`),
       ...(revealed
         ? [line("SetFontSize 28"), line("SetBackgroundColor 16 16 16 235")]
         : []),
@@ -175,13 +188,23 @@ export function applyPersonalHighlights(
   settings?: PersonalHighlights,
   styles: HighlightStyles = {},
 ): FilterDocument {
-  if (!settings?.enabled) return doc;
+  if (!settings?.enabled) {
+    return doc;
+  }
+
   const entries = settings.entries.filter(validEntry);
-  if (!entries.length) return doc;
+
+  if (!entries.length) {
+    return doc;
+  }
+
   return {
     ...doc,
     items: doc.items.flatMap((block): FilterDocument["items"] => {
-      if (block.kind !== "block" || !isOrdinaryEquipment(block)) return [block];
+      if (block.kind !== "block" || !isOrdinaryEquipment(block)) {
+        return [block];
+      }
+
       const highlights = entries.flatMap((entry, index) => {
         const highlight = personalBlock(
           block,

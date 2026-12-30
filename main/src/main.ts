@@ -21,18 +21,30 @@ import { GameConfig } from "./host-files/GameConfig";
 import { Shortcuts } from "./shortcuts/Shortcuts";
 import { AppUpdater } from "./AppUpdater";
 import { AppTray } from "./AppTray";
+import { syncStartWithWindows } from "./ext/startup/login-item"; // [ext]
 import { OverlayVisibility } from "./windowing/OverlayVisibility";
 import { GameLogWatcher } from "./host-files/GameLogWatcher";
 import { HttpProxy } from "./proxy";
 import { installExtension, VUEJS_DEVTOOLS } from "electron-devtools-installer";
 import { FileWriter } from "./host-files/FileWriter";
 
-if (!app.requestSingleInstanceLock()) {
+// [ext] O lançador dev pede a saída normal do app pela mesma trava de instância.
+const quitForDev = app.isPackaged && process.argv.includes("--quit-for-dev");
+if (!app.requestSingleInstanceLock({ quitForDev }) || quitForDev) {
   app.exit();
 }
-// [ext] abrir o app de novo (atalho, fim da instalação) mostra as configurações
-// em vez de não fazer nada.
-app.on("second-instance", () => {
+// [ext] Abrir de novo pelo atalho ou instalador mostra as configurações.
+app.on("second-instance", (_event, _argv, _cwd, data) => {
+  if (
+    app.isPackaged &&
+    data &&
+    typeof data === "object" &&
+    "quitForDev" in data &&
+    data.quitForDev === true
+  ) {
+    app.quit();
+    return;
+  }
   tray?.showSettings();
 });
 const isFirstRun = !existsSync(
@@ -121,6 +133,7 @@ let tray: AppTray;
     // [ext] definido mais abaixo, junto com o controle do hook
     let logCfgSink: (cfg: { path: string; enabled: boolean }) => void = () =>
       undefined;
+    let lastStartWithWindows: boolean | undefined; // [ext]
     setTimeout(
       async () => {
         const overlay = new OverlayWindow(eventPipe, logger, poeWindow);
@@ -155,7 +168,21 @@ let tray: AppTray;
               enabled: cfg.readClientLog,
             }); // [ext] o watcher segue o estado do jogo
             gameConfig.readConfig(cfg.gameConfig ?? "");
-            appUpdater.checkAtStartup();
+            appUpdater.setAutoUpdate(cfg.autoUpdate); // [ext]
+            if (cfg.startWithWindows !== lastStartWithWindows) {
+              lastStartWithWindows = cfg.startWithWindows;
+              try {
+                syncStartWithWindows(cfg.startWithWindows, {
+                  platform: process.platform,
+                  isPackaged: app.isPackaged,
+                  isPortable: Boolean(process.env.PORTABLE_EXECUTABLE_DIR),
+                  setLoginItemSettings: (settings) =>
+                    app.setLoginItemSettings(settings),
+                });
+              } catch (err) {
+                logger.write(`error [ext] setLoginItemSettings: ${err}`);
+              }
+            }
             tray.setHostConfig(cfg); // [ext]
             fileWriter.restart(cfg.libraryAlpha, cfg.libraryOutputPath);
           },

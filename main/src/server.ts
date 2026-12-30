@@ -13,6 +13,7 @@ import type { Logger } from "./RemoteLogger";
 // [ext] rotas HTTP do addon (/ext-api/)
 import { addExtRoutes } from "./ext/http/ext-routes";
 import { ToolStorage } from "./ext/http/tool-storage";
+import { devProfileDir } from "./ext/user-data";
 import originalFs from "original-fs"; // [ext]
 import { measureDiskUsage } from "./ext/disk-usage/disk-usage"; // [ext]
 import { APP_UPDATER_FOLDER } from "../../ipc/ext/brand"; // [ext]
@@ -23,10 +24,11 @@ import { openTradeLogin } from "./ext/trade-login/trade-login"; // [ext]
 import { GameDataStore } from "./ext/game-data/store"; // [ext]
 import { InstalledGame } from "./ext/game-data/installed-game"; // [ext]
 import { AppNoticeStore } from "./ext/app-notices/store"; // [ext]
-import { Feedback } from "./ext/feedback/routes"; // [ext]
+import { Feedback } from "./ext/feedback/feedback"; // [ext]
 import type { LogFiles } from "./ext/feedback/log-files"; // [ext]
 import { FEEDBACK_URL } from "../../ipc/ext/feedback"; // [ext]
 import { APP_NOTICES_URL, GAME_DATA_URL } from "../../ipc/ext/brand"; // [ext]
+import { localFunction } from "./ext/dev/local-function"; // [ext]
 
 export const server = createServer();
 const websocketServer = new WebSocketServer({ noServer: true });
@@ -185,7 +187,9 @@ export async function startServer(
     loadConfig: async () => await configStore.load(),
     documentsDir: () => app.getPath("documents"),
     devServerUrl: process.env.VITE_DEV_SERVER_URL,
+    localFunction: inDev ? localFunction : undefined,
     lootFilter: {
+      documentsDir: devProfileDir && path.join(devProfileDir, "Documents"),
       cacheDir: path.join(app.getPath("userData"), "apt-data", "loot-filter"),
       // Empacotado: o renderer fica ao lado do main (mesma raiz do servidor estático);
       // em dev, a pasta public do renderer no repositório.

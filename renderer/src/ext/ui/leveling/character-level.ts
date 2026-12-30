@@ -23,11 +23,22 @@ export function markLevelTyped(): void {
 export async function seedCharacterLevel(
   setLevel: (level: number) => void,
 ): Promise<void> {
-  if (levelKnown.value) return;
+  if (levelKnown.value) {
+    return;
+  }
+
   const result = await fetchCurrentCharacter();
-  if (levelKnown.value || result.isErr()) return;
+
+  if (levelKnown.value || result.isErr()) {
+    return;
+  }
+
   const live = result.value;
-  if (!live.ok || !live.enabled || !live.character) return;
+
+  if (!live.ok || !live.enabled || !live.character) {
+    return;
+  }
+
   fromLog.value = live.character.level;
   setLevel(live.character.level);
 }

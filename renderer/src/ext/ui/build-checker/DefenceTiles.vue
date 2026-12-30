@@ -1,6 +1,6 @@
 <template>
   <ul v-if="rows.length" class="ext-stats ext-defences">
-    <ExtStat
+    <AppStat
       v-for="row in shown"
       :key="row.id"
       :tone="row.state"
@@ -9,7 +9,7 @@
       :of="row.target"
       :ratio="row.target ? row.ratio : undefined"
       :hint="row.hint"
-      >{{ row.value }}</ExtStat
+      >{{ row.value }}</AppStat
     >
   </ul>
 </template>
@@ -23,10 +23,13 @@ import type { IconName } from "../icons/icons";
 import { computed } from "vue";
 import type { DefenceRow } from "../../core/build-checker/gear-report";
 import { formatNumber, useExtI18n } from "../i18n";
-import { ExtStat } from "../components";
+import { AppStat } from "../components";
 
-/** As defesas do personagem lado a lado, com o alvo do nível. A cor diz o que está em dia. */
-const props = defineProps<{ rows: DefenceRow[]; level: number }>();
+/** As defesas do personagem com o alvo do nível. Só o que está abaixo dele tem cor. */
+const props = defineProps<{
+  rows: DefenceRow[];
+  level: number;
+}>();
 const { t, locale } = useExtI18n();
 
 const ICONS: Record<DefenceRow["id"], IconName> = {
@@ -71,36 +74,42 @@ const shown = computed(() =>
 </script>
 
 <style scoped>
-/* O que está abaixo ganha fundo; o que está em dia recua. A cor já diz o que a barra dizia. */
+.ext-defences {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ext-space-2);
+}
+/* Nome e número na mesma linha, e embaixo a barra de quanto falta. */
 .ext-defences .ext-stat {
-  border-color: transparent;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--ext-space-2);
+  padding: var(--ext-space-3);
+  /* O contorno diz o estado de longe: claro em dia, amarelo quase lá, vermelho faltando. */
+  --edge: var(--tone);
+  border: 1px solid color-mix(in srgb, var(--edge) 10%, transparent);
+  background: var(--ext-surface);
 }
-.ext-defences .ext-stat :deep(.ext-stat__bar) {
-  display: none;
+.ext-defences .ext-stat:not([data-tone="low"], [data-tone="bad"]) {
+  --edge: var(--ext-gold);
 }
-.ext-defences .ext-stat[data-tone="ok"] {
-  opacity: var(--ext-dim);
+.ext-defences .ext-stat :deep(.ext-stat__value) {
+  grid-column: auto;
+  flex-wrap: nowrap;
 }
-.ext-defences .ext-stat[data-tone="low"] {
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--ext-verdict-caution) 27%, var(--ext-bg)),
-    color-mix(in srgb, var(--ext-verdict-caution) 8%, var(--ext-bg))
-  );
+.ext-defences .ext-stat :deep(strong) {
+  font-size: 1.0625rem;
 }
-.ext-defences .ext-stat[data-tone="bad"] {
-  border-color: color-mix(in srgb, var(--ext-verdict-skip) 65%, var(--ext-bg));
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--ext-verdict-skip) 34%, var(--ext-bg)),
-    color-mix(in srgb, var(--ext-verdict-skip) 12%, var(--ext-bg))
-  );
+.ext-defences .ext-stat[data-tone="ok"] :deep(.ext-stat__bar) {
+  opacity: 0.5;
 }
-.ext-defences .ext-stat:not([data-tone="ok"]) :deep(strong) {
-  color: color-mix(in srgb, var(--tone) 25%, #fff);
+/* As seis cabem numa fileira só, ou em duas iguais: nunca sobra uma sozinha. */
+@container widget-layout (min-width: 40rem) {
+  .ext-defences {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
-.ext-defences .ext-stat[data-tone="bad"] :deep(strong) {
-  font-size: 1.5rem;
-  line-height: 1.1;
+@container widget-layout (min-width: 78rem) {
+  .ext-defences {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
 }
 </style>

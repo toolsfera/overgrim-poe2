@@ -6,8 +6,13 @@ import {
   applySightUpdates,
   type SightUpdate,
 } from "../../core/reference/sight-updates";
+import { defineExtStore } from "../stores/define-ext-store";
 
-const base = shallowRef<SightsByArea>(new Map());
+const { base } = defineExtStore("sights", {
+  scope: "app",
+  state: () => ({ base: shallowRef<SightsByArea>(new Map()) }),
+  stored: ["sight-updates"],
+});
 
 /** Novidades que o jogador aceitou da IA, por ato. */
 export const sightUpdates = useToolStorage<Record<string, SightUpdate>>(

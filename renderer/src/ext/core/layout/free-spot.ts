@@ -30,12 +30,21 @@ export const MIN_SHARE = 0.55;
 /** A janela que não rola pode estreitar até isto; a altura dela tem de caber inteira. */
 export const NARROW = 0.85;
 
-export function overlaps(a: Box, b: Box): boolean {
+export function overlaps(left: Box, right: Box): boolean {
   return (
-    Math.min(a.right, b.right) - Math.max(a.left, b.left) > TOUCH_PX &&
-    Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > TOUCH_PX
+    Math.min(left.right, right.right) - Math.max(left.left, right.left) >
+      TOUCH_PX &&
+    Math.min(left.bottom, right.bottom) - Math.max(left.top, right.top) >
+      TOUCH_PX
   );
 }
+
+/** Todo começo com todo fim: as faixas que um vão pode ocupar numa direção. */
+export const pairs = (
+  starts: readonly number[],
+  ends: readonly number[],
+): [number, number][] =>
+  starts.flatMap((start) => ends.map((end): [number, number] => [start, end]));
 
 const clamp = (value: number, min: number, max: number) =>
   Math.max(min, Math.min(value, max));
@@ -60,61 +69,86 @@ export function freeSpot(
     wanted.top >= -TOUCH_PX &&
     wanted.right <= screen.width + TOUCH_PX &&
     wanted.bottom <= screen.height + TOUCH_PX;
-  if (onScreen && !others.some((o) => overlaps(wanted, o))) return null;
+
+  if (onScreen && !others.some((other) => overlaps(wanted, other))) {
+    return null;
+  }
 
   // Todo vão máximo começa numa borda (de janela ou da tela) e termina em outra.
   const lines = (from: number[], to: number[], end: number) => ({
-    starts: [...new Set([0, ...from])].filter((v) => v >= 0 && v < end),
-    ends: [...new Set([end, ...to])].filter((v) => v > 0 && v <= end),
+    starts: [...new Set([0, ...from])].filter(
+      (value) => value >= 0 && value < end,
+    ),
+    ends: [...new Set([end, ...to])].filter(
+      (value) => value > 0 && value <= end,
+    ),
   });
-  const x = lines(
-    others.map((o) => o.right + GAP_PX),
-    others.map((o) => o.left - GAP_PX),
+  const columns = lines(
+    others.map((other) => other.right + GAP_PX),
+    others.map((other) => other.left - GAP_PX),
     screen.width,
   );
-  const y = lines(
-    others.map((o) => o.bottom + GAP_PX),
-    others.map((o) => o.top - GAP_PX),
+  const rows = lines(
+    others.map((box) => box.bottom + GAP_PX),
+    others.map((box) => box.top - GAP_PX),
     screen.height,
   );
 
   let best: { spot: Spot; share: number; distance: number } | null = null;
-  for (const left of x.starts)
-    for (const right of x.ends) {
-      const shownWidth = Math.min(width, right - left);
-      if (shownWidth < width * minShare) continue;
-      for (const top of y.starts)
-        for (const bottom of y.ends) {
-          const shownHeight = Math.min(height, bottom - top);
-          const share = (shownWidth * shownHeight) / (width * height);
-          if (shownHeight <= 0 || share < minShare) continue;
-          if (!scrolls && shownHeight < height) continue;
-          if (best && share < best.share - 0.01) continue;
-          const hole = { left, right, top, bottom };
-          if (others.some((o) => overlaps(hole, o))) continue;
-          const spotLeft = clamp(wanted.left, left, right - shownWidth);
-          const spotTop = clamp(wanted.top, top, bottom - shownHeight);
-          const distance = Math.hypot(
-            spotLeft - wanted.left,
-            spotTop - wanted.top,
-          );
-          if (
-            best &&
-            share <= best.share + 0.01 &&
-            distance >= best.distance - 0.5
-          )
-            continue;
-          best = {
-            share,
-            distance,
-            spot: {
-              left: spotLeft,
-              top: spotTop,
-              maxWidth: right - spotLeft,
-              maxHeight: bottom - spotTop,
-            },
-          };
-        }
+
+  for (const [left, right] of pairs(columns.starts, columns.ends)) {
+    const shownWidth = Math.min(width, right - left);
+
+    if (shownWidth < width * minShare) {
+      continue;
     }
+
+    for (const [top, bottom] of pairs(rows.starts, rows.ends)) {
+      const shownHeight = Math.min(height, bottom - top);
+      const share = (shownWidth * shownHeight) / (width * height);
+
+      if (shownHeight <= 0 || share < minShare) {
+        continue;
+      }
+
+      if (!scrolls && shownHeight < height) {
+        continue;
+      }
+
+      if (best && share < best.share - 0.01) {
+        continue;
+      }
+
+      const hole = { left, right, top, bottom };
+
+      if (others.some((box) => overlaps(hole, box))) {
+        continue;
+      }
+
+      const spotLeft = clamp(wanted.left, left, right - shownWidth);
+      const spotTop = clamp(wanted.top, top, bottom - shownHeight);
+      const distance = Math.hypot(spotLeft - wanted.left, spotTop - wanted.top);
+
+      if (
+        best &&
+        share <= best.share + 0.01 &&
+        distance >= best.distance - 0.5
+      ) {
+        continue;
+      }
+
+      best = {
+        share,
+        distance,
+        spot: {
+          left: spotLeft,
+          top: spotTop,
+          maxWidth: right - spotLeft,
+          maxHeight: bottom - spotTop,
+        },
+      };
+    }
+  }
+
   return best?.spot ?? null;
 }

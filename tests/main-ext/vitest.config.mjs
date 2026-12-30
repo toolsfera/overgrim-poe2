@@ -6,6 +6,10 @@ export default {
     // O Electron de verdade não roda no Node dos testes.
     alias: {
       electron: fileURLToPath(new URL("./electron-stub.ts", import.meta.url)),
+      // Módulo nativo do main, que o CI dos testes não instala.
+      "electron-overlay-window": fileURLToPath(
+        new URL("./overlay-window-stub.ts", import.meta.url),
+      ),
     },
   },
 };

@@ -72,9 +72,10 @@ describe("peças que cabem à vista", () => {
   });
 
   it("toda peça está à vista ou no painel, uma vez só", () => {
-    for (const { face, rest } of fitPieces(groups, 7, ["a4", "a5"]))
+    for (const { face, rest } of fitPieces(groups, 7, ["a4", "a5"])) {
       expect(new Set(ids([...face, ...rest])).size).toBe(
         face.length + rest.length,
       );
+    }
   });
 });

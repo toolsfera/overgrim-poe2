@@ -35,6 +35,7 @@ async function readJson<T>(
       folder: body.folder,
     });
   }
+
   return ok((await response.json()) as T);
 }
 
@@ -48,8 +49,8 @@ export async function fetchFilterSource(
       { headers },
     );
     return await readJson<LootFilterSourceResponse>(response);
-  } catch (e) {
-    return err({ code: String(e) });
+  } catch (error) {
+    return err({ code: String(error) });
   }
 }
 
@@ -65,8 +66,8 @@ export async function writeFilter(
       body: JSON.stringify({ name, content }),
     });
     return await readJson<LootFilterWriteResponse>(response);
-  } catch (e) {
-    return err({ code: String(e) });
+  } catch (error) {
+    return err({ code: String(error) });
   }
 }
 
@@ -80,7 +81,7 @@ export async function openFilterFolder(): Promise<
       headers,
     });
     return await readJson<{ folder: string }>(response);
-  } catch (e) {
-    return err({ code: String(e) });
+  } catch (error) {
+    return err({ code: String(error) });
   }
 }

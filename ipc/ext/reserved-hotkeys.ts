@@ -1,5 +1,7 @@
-// [ext] atalhos que o próprio jogo usa (Ctrl+F é a busca do baú/inventário).
-// O main se recusa a registrá-los; o campo de atalho avisa antes de salvar.
+/**
+ * [ext] atalhos que o próprio jogo usa (Ctrl+F é a busca do baú/inventário). O
+ * main se recusa a registrá-los; o campo de atalho avisa antes de salvar.
+ */
 export const GAME_RESERVED_HOTKEYS: readonly string[] = [
   "Ctrl + C",
   "Ctrl + V",

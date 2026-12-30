@@ -25,17 +25,19 @@ describe("parseFilter", () => {
   it("lê marcador, tipo, tier, seção e chave", () => {
     const blocks = blocksOf(parseFilter(soft));
     expect(blocks).toHaveLength(547);
-    const divine = blocks.find((b) => b.type === "currency" && b.tier === "s");
+    const divine = blocks.find(
+      (block) => block.type === "currency" && block.tier === "s",
+    );
     expect(divine).toMatchObject({
       key: "currency|s|0",
       section: "2600",
       action: "Show",
       commented: false,
     });
-    expect(divine?.lines.some((l) => l.text.includes('"Divine Orb"'))).toBe(
-      true,
-    );
-    const gold = blocks.find((b) => b.key === "gold|stack3|0");
+    expect(
+      divine?.lines.some((line) => line.text.includes('"Divine Orb"')),
+    ).toBe(true);
+    const gold = blocks.find((block) => block.key === "gold|stack3|0");
     expect(gold?.marker).toEqual({ kind: "D", level: 7 });
     expect(gold?.lines[0]).toEqual({
       commented: false,
@@ -45,7 +47,7 @@ describe("parseFilter", () => {
   });
 
   it("dá chaves únicas", () => {
-    const keys = blocksOf(parseFilter(soft)).map((b) => b.key);
+    const keys = blocksOf(parseFilter(soft)).map((block) => block.key);
     expect(new Set(keys).size).toBe(keys.length);
   });
 });

@@ -16,13 +16,17 @@ export function loadBuildPaths(): Promise<
   cached ??= (async () => {
     try {
       const response = await fetch(URL);
-      if (!response.ok) return err(`paths.json: HTTP ${response.status}`);
+
+      if (!response.ok) {
+        return err(`paths.json: HTTP ${response.status}`);
+      }
+
       const parsed = parseBuildPaths(await response.text());
       return parsed.isErr()
         ? err(describe("paths.json", parsed.error))
         : ok(parsed.value);
-    } catch (e) {
-      return err(`paths.json: ${(e as Error).message}`);
+    } catch (error) {
+      return err(`paths.json: ${(error as Error).message}`);
     }
   })();
   return cached;

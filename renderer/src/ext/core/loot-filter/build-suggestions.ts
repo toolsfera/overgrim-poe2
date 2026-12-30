@@ -15,15 +15,20 @@ export function highlightVariants(
   const byName = new Map(bases.map((base) => [base.name, base]));
   const anchors = new Map<string, BaseItem>();
   const excluded = new Set(guide.map((base) => base.name));
+
   for (const item of character.items) {
     const base = baseOf(item, byName);
+
     if (base) {
       anchors.set(JSON.stringify([base.type, base.subType]), base);
       excluded.add(base.name);
     }
   }
-  for (const base of guide)
+
+  for (const base of guide) {
     anchors.set(JSON.stringify([base.type, base.subType]), base);
+  }
+
   return [...anchors.values()].flatMap((anchor) => {
     const { allowed } = basesForBuild(
       { ...character, items: [] },
@@ -37,7 +42,7 @@ export function highlightVariants(
           !excluded.has(base.name) &&
           base.subType === anchor.subType,
       )
-      .sort((a, b) => b.level - a.level)
+      .sort((left, right) => right.level - left.level)
       .slice(0, 3);
   });
 }
@@ -93,9 +98,12 @@ export function readHighlightSuggestions(
   allowed: ReadonlySet<string>,
 ) {
   const byBase = new Map<string, string>();
+
   for (const { item, detail } of parseStructuredAnswer(output).cards) {
-    if (item && detail && allowed.has(item) && !byBase.has(item))
+    if (item && detail && allowed.has(item) && !byBase.has(item)) {
       byBase.set(item, detail);
+    }
   }
+
   return byBase;
 }

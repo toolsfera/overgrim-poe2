@@ -30,9 +30,10 @@ export function useSlotUniques(limit = 3) {
   if (!started) {
     started = true;
     loadUniqueMods()
-      .then((r) => r.map((map) => (mods.value = map)))
+      .then((result) => result.map((map) => (mods.value = map)))
       .catch(() => undefined);
   }
+
   const { bases } = useBases();
   const byName = computed(
     () => new Map(bases.value.map((base) => [base.name, base])),
@@ -41,15 +42,27 @@ export function useSlotUniques(limit = 3) {
 
   return (itemClass: string, skip: readonly (string | undefined)[]) => {
     const character = selectedBuild.value?.character;
-    if (!character) return [];
+
+    if (!character) {
+      return [];
+    }
+
     const wearable = (base?: BaseItem): base is BaseItem =>
       base?.type === itemClass && canWear(base, character);
     return [...mods.value.values()]
       .flatMap((unique): SlotUnique[] => {
         const base = byName.value.get(unique.base);
-        if (!wearable(base) || skip.includes(unique.name)) return [];
+
+        if (!wearable(base) || skip.includes(unique.name)) {
+          return [];
+        }
+
         const fit = fitOf(unique.name, unique.base);
-        if (!fit.fits || fit.worn) return [];
+
+        if (!fit.fits || fit.worn) {
+          return [];
+        }
+
         return [
           {
             ref: unique.name,
@@ -62,9 +75,9 @@ export function useSlotUniques(limit = 3) {
         ];
       })
       .sort(
-        (a, b) =>
-          b.matches - a.matches ||
-          (a.divines ?? Infinity) - (b.divines ?? Infinity),
+        (left, right) =>
+          right.matches - left.matches ||
+          (left.divines ?? Infinity) - (right.divines ?? Infinity),
       )
       .slice(0, limit);
   };

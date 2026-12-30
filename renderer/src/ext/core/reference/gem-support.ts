@@ -13,6 +13,7 @@ export function typeExpressionMatches(
   minionTypes?: ReadonlySet<string>,
 ): boolean {
   const stack: boolean[] = [];
+
   for (const token of expression) {
     if (token === "OR" || token === "AND") {
       const other = stack.pop() ?? false;
@@ -24,6 +25,7 @@ export function typeExpressionMatches(
       stack.push(types.has(token) || (minionTypes?.has(token) ?? false));
     }
   }
+
   return stack.some(Boolean);
 }
 
@@ -36,11 +38,17 @@ export function canSupport(support: Gem, skill: Gem): boolean {
   if (!support.support || skill.support || skill.cannotBeSupported) {
     return false;
   }
+
   const types = new Set(skill.skillTypes);
+
   if (support.exclude.length && typeExpressionMatches(support.exclude, types)) {
     return false;
   }
-  if (!support.require.length) return true;
+
+  if (!support.require.length) {
+    return true;
+  }
+
   const minion = support.ignoreMinionTypes
     ? undefined
     : new Set(skill.minionTypes);
@@ -49,5 +57,5 @@ export function canSupport(support: Gem, skill: Gem): boolean {
 
 /** Suportes da lista que servem na habilidade, na ordem da lista. */
 export function supportsFor(skill: Gem, gems: readonly Gem[]): Gem[] {
-  return gems.filter((g) => canSupport(g, skill));
+  return gems.filter((gem) => canSupport(gem, skill));
 }

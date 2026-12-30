@@ -22,7 +22,7 @@ const source: FilterDocument = {
     (i) =>
       i.kind !== "block" ||
       !i.lines.some(
-        (l) => !l.commented && l.keyword === "UnidentifiedItemTier",
+        (line) => !line.commented && line.keyword === "UnidentifiedItemTier",
       ),
   ),
 };
@@ -70,6 +70,7 @@ it("mostra os raros bons da build em todo rigor, sem som", () => {
     expect(action(doc, vest)).toBe("Show");
     expect(action(doc, gear("Sapphire Ring", "Rings"))).toBe("Show");
   }
+
   const max = applyStrictness(source, 6);
   expect(action(max, bow)).toBe("Hide");
   const shown = simulateItem(applyBuildGear(max, source, build), bow);
@@ -90,10 +91,12 @@ it("esconde o equipamento comum que a build não usa em todo rigor", () => {
   for (const level of LEVELS) {
     const plain = applyStrictness(source, level);
     const doc = applyBuildGear(plain, source, build);
+
     for (const item of [wand, robe, hybrid]) {
       expect(action(doc, item)).toBe("Hide");
       expect(action(doc, { ...item, rarity: "Magic" })).toBe("Hide");
     }
+
     // Qualidade, encaixe e tudo que não é equipamento comum seguem iguais.
     for (const item of [
       { ...wand, quality: 12 },
@@ -101,8 +104,9 @@ it("esconde o equipamento comum que a build não usa em todo rigor", () => {
       { ...wand, rarity: "Unique" as const },
       gear("Divine Orb", "Stackable Currency", { rarity: "Normal" }),
       gear("Heavy Belt", "Belts", { rarity: "Magic" }),
-    ])
+    ]) {
       expect(action(doc, item)).toBe(action(plain, item));
+    }
   }
 });
 
@@ -168,12 +172,14 @@ it("lê do filtro as classes e as melhores bases", () => {
 });
 
 it("a defesa principal ignora uma peça fora do padrão", () => {
-  const ev = { evasion: 100 };
-  expect(mainDefences([ev, ev, ev, { energyShield: 30 }])).toEqual(["evasion"]);
-  expect(mainDefences([{ evasion: 90, energyShield: 30 }, ev])).toEqual([
+  const event = { evasion: 100 };
+  expect(mainDefences([event, event, event, { energyShield: 30 }])).toEqual([
+    "evasion",
+  ]);
+  expect(mainDefences([{ evasion: 90, energyShield: 30 }, event])).toEqual([
     "evasion",
   ]);
   expect(mainDefences([])).toEqual([]);
-  expect(fitsDefences(ev, ["evasion", "armour"])).toBe(true);
+  expect(fitsDefences(event, ["evasion", "armour"])).toBe(true);
   expect(fitsDefences({ evasion: 9, armour: 9 }, ["evasion"])).toBe(false);
 });

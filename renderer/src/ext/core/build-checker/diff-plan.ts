@@ -16,11 +16,12 @@ export function diffAgainstPlan(
   plan: BuildPlan,
 ): Finding[] {
   const stage = planStageForLevel(plan, character.level);
-  const groups = character.skills.filter((s) => s.enabled);
+  const groups = character.skills.filter((skill) => skill.enabled);
   const out: Finding[] = [];
 
   for (const planned of stage.gems) {
-    const group = groups.find((g) => hasGem(g, planned.gemId));
+    const group = groups.find((group) => hasGem(group, planned.gemId));
+
     if (!group) {
       out.push({
         kind: "plan-skill-missing",
@@ -30,8 +31,12 @@ export function diffAgainstPlan(
       });
       continue;
     }
+
     for (const support of planned.supports) {
-      if (hasGem(group, support.gemId)) continue;
+      if (hasGem(group, support.gemId)) {
+        continue;
+      }
+
       out.push({
         kind: "plan-support-missing",
         area: "plan",
@@ -45,10 +50,18 @@ export function diffAgainstPlan(
   }
 
   const items = new Map(character.items.map((i) => [i.slot, i]));
+
   for (const planned of stage.slots) {
     const slot = PLAN_SLOTS[planned.inventoryId];
-    if (!slot || !planned.uniqueName) continue;
-    if (items.get(slot)?.name === planned.uniqueName) continue;
+
+    if (!slot || !planned.uniqueName) {
+      continue;
+    }
+
+    if (items.get(slot)?.name === planned.uniqueName) {
+      continue;
+    }
+
     out.push({
       kind: "plan-unique-missing",
       area: "plan",
@@ -62,5 +75,5 @@ export function diffAgainstPlan(
 }
 
 function hasGem(group: SnapshotSkill, gemId: string): boolean {
-  return group.gems.some((g) => g.enabled && g.gemId === gemId);
+  return group.gems.some((gem) => gem.enabled && gem.gemId === gemId);
 }

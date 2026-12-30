@@ -43,7 +43,11 @@ export function parseStructuredAnswer(
 ): StructuredAnswer {
   const parsed = firstJsonObject(output);
   const answer = parsed ? readAnswer(parsed, maxCards) : undefined;
-  if (answer && (answer.summary || answer.cards.length)) return answer;
+
+  if (answer && (answer.summary || answer.cards.length)) {
+    return answer;
+  }
+
   return { summary: aiAnswerText(output), cards: [] };
 }
 
@@ -51,7 +55,10 @@ function readAnswer(
   value: unknown,
   maxCards: number,
 ): StructuredAnswer | undefined {
-  if (!value || typeof value !== "object") return undefined;
+  if (!value || typeof value !== "object") {
+    return undefined;
+  }
+
   const root = value as Record<string, unknown>;
   const summary = text(root.summary, MAX_DETAIL);
   const cards = Array.isArray(root.cards)
@@ -61,11 +68,18 @@ function readAnswer(
 }
 
 function readCard(value: unknown): AiCard[] {
-  if (!value || typeof value !== "object") return [];
+  if (!value || typeof value !== "object") {
+    return [];
+  }
+
   const card = value as Record<string, unknown>;
   const title = text(card.title, MAX_TITLE);
   const detail = text(card.detail, MAX_DETAIL);
-  if (!title && !detail) return [];
+
+  if (!title && !detail) {
+    return [];
+  }
+
   const kind = KINDS.includes(card.kind as AiCardKind)
     ? (card.kind as AiCardKind)
     : "tip";
@@ -80,33 +94,49 @@ function text(value: unknown, limit: number): string {
 /** O primeiro objeto JSON válido do texto (pula cerca de código e conversa em volta). */
 export function firstJsonObject(output: string): unknown {
   const source = output.slice(0, 200_000);
+
   for (
     let start = source.indexOf("{");
     start !== -1;
     start = source.indexOf("{", start + 1)
   ) {
     const end = matchingBrace(source, start);
-    if (end === -1) return undefined;
+
+    if (end === -1) {
+      return undefined;
+    }
+
     try {
       return JSON.parse(source.slice(start, end + 1));
     } catch {
       // Tenta a próxima chave.
     }
   }
+
   return undefined;
 }
 
 function matchingBrace(source: string, start: number): number {
   let depth = 0;
   let inString = false;
+
   for (let i = start; i < source.length; i++) {
-    const ch = source[i];
+    const text = source[i];
+
     if (inString) {
-      if (ch === "\\") i++;
-      else if (ch === '"') inString = false;
-    } else if (ch === '"') inString = true;
-    else if (ch === "{") depth++;
-    else if (ch === "}" && --depth === 0) return i;
+      if (text === "\\") {
+        i++;
+      } else if (text === '"') {
+        inString = false;
+      }
+    } else if (text === '"') {
+      inString = true;
+    } else if (text === "{") {
+      depth++;
+    } else if (text === "}" && --depth === 0) {
+      return i;
+    }
   }
+
   return -1;
 }

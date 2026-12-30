@@ -18,7 +18,7 @@
           @click="emit('go', at)"
         >
           <img v-if="image" :src="image" alt="" />
-          <ExtIcon v-else :name="step.icon ?? 'dot'" />
+          <AppIcon v-else :name="step.icon ?? 'dot'" />
         </button>
       </div>
     </section>
@@ -27,20 +27,20 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { ExtIcon } from "../components";
+import { AppIcon } from "../components";
 import { widgetImage } from "../dock/widget-icons";
 import { useExtI18n } from "../i18n";
 import { TOUR_CHAPTERS, type TourStep } from "./tour-steps";
 
 /** Todas as etapas do tour, por assunto: um clique vai direto para a que a pessoa quer rever. */
 const props = defineProps<{ steps: readonly TourStep[]; current: number }>();
-const emit = defineEmits<{ (e: "go", at: number): void }>();
+const emit = defineEmits<{ (event: "go", index: number): void }>();
 const { t } = useExtI18n();
 
 const chapters = computed(() => {
-  const pages = props.steps.map((step, at) => {
+  const pages = props.steps.map((step, index) => {
     const type = step.opens ?? step.art;
-    return { step, at, image: type && widgetImage(type) };
+    return { step, at: index, image: type && widgetImage(type) };
   });
   return TOUR_CHAPTERS.map((id) => ({
     id,
@@ -63,7 +63,7 @@ const chapters = computed(() => {
   /* Dos lados, o lugar dos botões do canto de baixo. */
   max-width: calc(100vw - 17rem);
   padding: var(--ext-pad-row);
-  border: 1px solid var(--ext-bronze);
+  border: 1px solid var(--ext-edge);
   border-radius: var(--ext-radius);
   background: var(--ext-panel-surface);
   transform: translateX(-50%);
@@ -78,7 +78,7 @@ const chapters = computed(() => {
 }
 .ext-tpages section > div {
   display: flex;
-  gap: 2px;
+  gap: var(--ext-space-1);
 }
 .ext-tpages button {
   display: grid;
@@ -99,7 +99,7 @@ const chapters = computed(() => {
   opacity: 0.5;
 }
 .ext-tpages button:hover {
-  border-color: var(--ext-bronze);
+  border-color: var(--ext-edge-on);
 }
 .ext-tpages [aria-current] {
   border-color: var(--ext-gold);

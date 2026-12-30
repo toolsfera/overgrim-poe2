@@ -106,93 +106,121 @@ async function build({
   });
 
   const catalog = uniqueCatalog();
-  for (const u of catalog.known) {
-    const label = catalog.localName.get(u.name) ?? u.name;
-    const mods = uniqueMods.get(u.name);
+
+  for (const unique of catalog.known) {
+    const label = catalog.localName.get(unique.name) ?? unique.name;
+    const mods = uniqueMods.get(unique.name);
     entries.push({
       kind: "unique",
-      id: u.name,
+      id: unique.name,
       label,
-      detail: localBaseName(u.bases[0] ?? ""),
-      names: [label, u.name],
-      text: mods ? [...mods.implicits, ...mods.mods].map((l) => l.text) : [],
-      icon: catalog.icon.get(u.name),
+      detail: localBaseName(unique.bases[0] ?? ""),
+      names: [label, unique.name],
+      text: mods
+        ? [...mods.implicits, ...mods.mods].map((implicit) => implicit.text)
+        : [],
+      icon: catalog.icon.get(unique.name),
       lines: () =>
-        mods ? local([...mods.implicits, ...mods.mods].map((l) => l.text)) : [],
+        mods
+          ? local(
+              [...mods.implicits, ...mods.mods].map(
+                (implicit) => implicit.text,
+              ),
+            )
+          : [],
     });
   }
-  for (const g of gems) {
-    if (!isKnownGem(g.name)) continue;
-    const label = localGemName(g.name);
+
+  for (const gem of gems) {
+    if (!isKnownGem(gem.name)) {
+      continue;
+    }
+
+    const label = localGemName(gem.name);
     entries.push({
       kind: "gem",
-      id: g.name,
+      id: gem.name,
       label,
-      detail: g.tags.map(tagName).join(", "),
-      names: [label, g.name, gemToCut(g.name), localGemName(gemToCut(g.name))],
-      text: [g.type, ...g.tags, ...g.weapons],
-      icon: gemIcon(g.name) ?? genericGemIcon(g.support),
-      genericIcon: !gemIcon(g.name),
+      detail: gem.tags.map(tagName).join(", "),
+      names: [
+        label,
+        gem.name,
+        gemToCut(gem.name),
+        localGemName(gemToCut(gem.name)),
+      ],
+      text: [gem.type, ...gem.tags, ...gem.weapons],
+      icon: gemIcon(gem.name) ?? genericGemIcon(gem.support),
+      genericIcon: !gemIcon(gem.name),
       lines: () => {
-        const text = localGemDescription(g.name) ?? g.description;
+        const text = localGemDescription(gem.name) ?? gem.description;
         return text ? [text] : [];
       },
     });
   }
-  for (const b of bases) {
-    if (isRunicVariant(b.name)) continue;
+
+  for (const base of bases) {
+    if (isRunicVariant(base.name)) {
+      continue;
+    }
+
     entries.push({
       kind: "base",
-      id: b.name,
-      ...item(b.name),
-      detail: className(b.type),
-      text: b.implicits,
-      group: b.type,
-      lines: () => local(b.implicits),
+      id: base.name,
+      ...item(base.name),
+      detail: className(base.type),
+      text: base.implicits,
+      group: base.type,
+      lines: () => local(base.implicits),
     });
   }
-  for (const e of essences) {
+
+  for (const essence of essences) {
     entries.push({
       kind: "essence",
-      id: e.name,
-      ...item(e.name),
+      id: essence.name,
+      ...item(essence.name),
       detail: "",
-      text: [...new Set(e.effects.map((effect) => effect.text))],
-      lines: () => [...new Set(e.effects.map(essenceEffectText))],
+      text: [...new Set(essence.effects.map((effect) => effect.text))],
+      lines: () => [...new Set(essence.effects.map(essenceEffectText))],
     });
   }
-  for (const o of omens) {
+
+  for (const omen of omens) {
     entries.push({
       kind: "omen",
-      id: o.name,
-      ...item(o.name),
+      id: omen.name,
+      ...item(omen.name),
       detail: "",
-      text: o.text ? [o.text] : [],
-      lines: () => [omenEffect(o, omenTexts, gameLocale()).text],
+      text: omen.text ? [omen.text] : [],
+      lines: () => [omenEffect(omen, omenTexts, gameLocale()).text],
     });
   }
-  for (const a of augments) {
+
+  for (const augment of augments) {
     entries.push({
       kind: "augment",
-      id: a.name,
-      ...item(a.name),
+      id: augment.name,
+      ...item(augment.name),
       detail: "",
-      text: a.slots.flatMap((s) => s.lines),
+      text: augment.slots.flatMap((slot) => slot.lines),
       lines: () =>
-        a.slots.map(
-          (s) => `${slotName(s.slot)}: ${local(s.lines).join(" / ")}`,
+        augment.slots.map(
+          (slot) => `${slotName(slot.slot)}: ${local(slot.lines).join(" / ")}`,
         ),
     });
   }
+
   const rewardText = new Map<string, string[]>();
-  for (const r of campaign.rewards) {
-    rewardText.set(r.area, [
-      ...(rewardText.get(r.area) ?? []),
-      r.quest,
-      ...r.stats,
-      ...r.options.flat(),
+
+  for (const reward of campaign.rewards) {
+    rewardText.set(reward.area, [
+      ...(rewardText.get(reward.area) ?? []),
+      reward.quest,
+      ...reward.stats,
+      ...reward.options.flat(),
     ]);
   }
+
   for (const area of campaign.areas) {
     entries.push({
       kind: "area",
@@ -206,16 +234,18 @@ async function build({
     });
   }
 
-  const icons = new Map(entries.map((e) => [`${e.kind}:${e.id}`, e]));
+  const icons = new Map(
+    entries.map((entry) => [`${entry.kind}:${entry.id}`, entry]),
+  );
   // Quem joga em português procura pelo texto que vê no jogo: ele entra junto com o inglês.
-  const searchable = entries.map((e) => ({
-    ...e,
-    text: [...e.text, ...e.lines()],
+  const searchable = entries.map((entry) => ({
+    ...entry,
+    text: [...entry.text, ...entry.lines()],
   }));
-  return indexEntries(searchable).map((e) => {
-    const source = icons.get(`${e.kind}:${e.id}`);
+  return indexEntries(searchable).map((entry) => {
+    const source = icons.get(`${entry.kind}:${entry.id}`);
     return {
-      ...e,
+      ...entry,
       icon: source?.icon,
       genericIcon: source?.genericIcon,
       lines: source?.lines ?? (() => []),

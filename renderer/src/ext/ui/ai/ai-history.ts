@@ -20,13 +20,19 @@ type History = Partial<Record<AiTopic, AiChat[]>>;
 const stored = useToolStorage<History>("ai-history", {});
 
 function isCard(value: unknown): value is AiCard {
-  if (!value || typeof value !== "object") return false;
+  if (!value || typeof value !== "object") {
+    return false;
+  }
+
   const card = value as Partial<AiCard>;
   return typeof card.title === "string" && typeof card.kind === "string";
 }
 
 function isChat(value: unknown): value is AiChat {
-  if (!value || typeof value !== "object") return false;
+  if (!value || typeof value !== "object") {
+    return false;
+  }
+
   const chat = value as Partial<AiChat>;
   return (
     typeof chat.question === "string" &&

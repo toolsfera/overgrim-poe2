@@ -1,6 +1,6 @@
 <template>
   <div class="ext-update">
-    <ExtButton
+    <AppButton
       small
       icon="globe"
       :label="t('sight_update.ask')"
@@ -35,7 +35,7 @@
               }}
             </template>
             <template v-else>
-              <ExtIcon name="minus" />
+              <AppIcon name="minus" />
               {{
                 t("sight_update.remove", [
                   gameName(change.name),
@@ -46,13 +46,13 @@
           </li>
         </ul>
         <div class="ext-update__row">
-          <ExtButton
+          <AppButton
             small
             icon="check"
             :label="t('sight_update.apply')"
             @click="apply"
           />
-          <ExtButton
+          <AppButton
             small
             variant="ghost"
             :label="t('sight_update.discard')"
@@ -75,7 +75,7 @@
 
     <p v-else-if="saved" class="ext-update__row">
       {{ t("sight_update.saved", [when(saved.at), saved.patch || "?"]) }}
-      <ExtButton
+      <AppButton
         small
         variant="ghost"
         icon="undo"
@@ -88,7 +88,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { getSavedConfig } from "@/web/Config";
+import { getSavedConfig } from "../../adapters/ee2/config";
 import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
 import { runAi } from "../../adapters/host/ai-client";
 import {
@@ -98,7 +98,7 @@ import {
   type UpdateArea,
 } from "../../core/reference/sight-updates";
 import { aiErrorMessage } from "../ai/ai-feedback";
-import { ExtButton, ExtIcon } from "../components";
+import { AppButton, AppIcon } from "../components";
 import { gameName } from "../game-names";
 import { intlLocale, useExtI18n } from "../i18n";
 import { sightIcon } from "./sight-chips";
@@ -115,33 +115,46 @@ const found = ref<SightUpdate>();
 const saved = computed(() => sightUpdates.value[String(props.act)]);
 
 async function ask() {
-  if (busy.value) return;
+  if (busy.value) {
+    return;
+  }
+
   busy.value = true;
   error.value = "";
   found.value = undefined;
+
   try {
     const areas = props.areas;
     const response = await runAi(sightUpdatePrompt(props.act, areas), {
       research: true,
     });
+
     if (response.isErr()) {
       error.value = aiErrorMessage(response.error, t);
       return;
     }
+
     const update = readSightUpdate(
       response.value,
       areas,
       new Date().toISOString(),
     );
-    if (typeof update === "string") error.value = t(`sight_update.${update}`);
-    else found.value = update;
+
+    if (typeof update === "string") {
+      error.value = t(`sight_update.${update}`);
+    } else {
+      found.value = update;
+    }
   } finally {
     busy.value = false;
   }
 }
 
 function apply() {
-  if (!found.value) return;
+  if (!found.value) {
+    return;
+  }
+
   // O que já tinha sido aceito continua: a IA conferiu a lista com ele dentro.
   const before = saved.value?.changes ?? [];
   saveSightUpdate(props.act, {
@@ -155,11 +168,12 @@ function areaName(id: string): string {
   const name = areaSights.value.get(id)?.name;
   return name ? gameName(name) : id;
 }
+
 const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, "");
-const when = (at: string) =>
+const when = (date: string) =>
   new Intl.DateTimeFormat(intlLocale(locale.value), {
     dateStyle: "short",
-  }).format(new Date(at));
+  }).format(new Date(date));
 </script>
 
 <style scoped>

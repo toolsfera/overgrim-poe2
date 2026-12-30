@@ -15,8 +15,8 @@ export function craftLogWindow(wmId = 0): Widget {
 
 /** Garante uma janela só, também em configs em que ela era um widget solto do menu. */
 export function withCraftLogWindow(widgets: Widget[]): Widget[] {
-  const others = widgets.filter((w) => w.wmType !== CRAFT_LOG_TARGET);
-  const saved = widgets.find((w) => w.wmType === CRAFT_LOG_TARGET);
-  const nextId = Math.max(0, ...widgets.map((w) => w.wmId)) + 1;
+  const others = widgets.filter((widget) => widget.wmType !== CRAFT_LOG_TARGET);
+  const saved = widgets.find((widget) => widget.wmType === CRAFT_LOG_TARGET);
+  const nextId = Math.max(0, ...widgets.map((widget) => widget.wmId)) + 1;
   return [...others, craftLogWindow(saved?.wmId ?? nextId)];
 }

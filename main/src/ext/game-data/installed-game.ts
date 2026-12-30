@@ -18,11 +18,19 @@ export class InstalledGame {
     null;
 
   async read(config: LogConfig): Promise<string | null> {
-    if (!config.readClientLog) return null;
+    if (!config.readClientLog) {
+      return null;
+    }
+
     const path =
       config.clientLog || (await guessFileLocation(POSSIBLE_PATH)) || null;
-    if (!path) return null;
+
+    if (!path) {
+      return null;
+    }
+
     let file: fs.FileHandle | undefined;
+
     try {
       file = await fs.open(path, "r");
       const { size } = await file.stat();
@@ -53,7 +61,11 @@ async function lastTag(
     await file.read(buffer, 0, buffer.length, start);
     const tags = [...buffer.toString("latin1").matchAll(TAG)];
     const last = tags[tags.length - 1];
-    if (last) return last[1];
+
+    if (last) {
+      return last[1];
+    }
   }
+
   return null;
 }

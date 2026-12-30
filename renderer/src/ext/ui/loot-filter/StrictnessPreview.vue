@@ -8,7 +8,7 @@
         }}
       </span>
     </figcaption>
-    <ExtTabs
+    <AppTabs
       v-model="where"
       :label="t('loot_filter.preview_where')"
       :tabs="[
@@ -46,7 +46,7 @@
         })
       }}
     </p>
-    <ExtFold
+    <AppCollapsible
       :label="t('loot_filter.preview_compare')"
       @toggle="comparing = ($event.target as HTMLDetailsElement).open"
     >
@@ -75,7 +75,7 @@
                 :class="{ 'lf-preview__selected': column.level === level }"
                 :title="actionText(column.examples[index].action)"
               >
-                <ExtIcon
+                <AppIcon
                   :name="icons[column.examples[index].action]"
                   :class="{
                     'lf-preview__shown':
@@ -90,7 +90,7 @@
           </tbody>
         </table>
       </div>
-    </ExtFold>
+    </AppCollapsible>
   </figure>
 </template>
 
@@ -111,7 +111,7 @@ import {
   type FilterDocument,
   type StrictnessLevel,
 } from "../../core/loot-filter/types";
-import { ExtFold, ExtIcon, ExtTabs } from "../components";
+import { AppCollapsible, AppIcon, AppTabs } from "../components";
 import { useExtI18n } from "../i18n";
 import { campaignLive } from "../reference/campaign-live";
 import ItemLabel from "./ItemLabel.vue";
@@ -145,10 +145,17 @@ const visible = computed(
 );
 const comparing = ref(false);
 const comparison = computed(() => {
-  if (!comparing.value) return [];
+  if (!comparing.value) {
+    return [];
+  }
+
   return STRICTNESS_NAMES.flatMap((_, index) => {
     const level = index as StrictnessLevel;
-    if (level === props.level) return [{ level, examples: examples.value }];
+
+    if (level === props.level) {
+      return [{ level, examples: examples.value }];
+    }
+
     const doc = props.documentAtLevel(level);
     return doc
       ? [{ level, examples: simulateStrictnessExamples(doc, areaLevel.value) }]
@@ -170,6 +177,7 @@ function exampleName(item: { baseType: string; uniqueName?: string }) {
   if (item.uniqueName) {
     return ITEM_BY_REF("UNIQUE", item.uniqueName)?.[0]?.name ?? item.uniqueName;
   }
+
   return localizedBaseName(item.baseType);
 }
 </script>
@@ -180,6 +188,7 @@ function exampleName(item: { baseType: string; uniqueName?: string }) {
   font-size: var(--ext-text-sm);
 }
 .lf-preview {
+  container-type: inline-size;
   display: grid;
   gap: var(--ext-space-2);
   margin: 0;
@@ -208,13 +217,20 @@ function exampleName(item: { baseType: string; uniqueName?: string }) {
   align-items: center;
   min-height: 12rem;
   margin: 0;
-  padding: var(--ext-space-3) clamp(0.5rem, 12%, 8rem);
+  padding: var(--ext-space-3) max(var(--ext-space-2), 12%);
   gap: var(--ext-space-1) var(--ext-space-3);
   border: 1px solid var(--ext-line);
   background: #251913 url("/images/ext/loot-filter/preview-scene.webp") center
     52% / cover;
   list-style: none;
   --ground-label-max: clamp(11px, 1.6vw, 16px);
+}
+/* Ao lado das opções o chão é estreito: o nome do item cabe inteiro. */
+@container (max-width: 32rem) {
+  .lf-preview__scene {
+    padding-inline: var(--ext-space-2);
+    --ground-label-max: 13px;
+  }
 }
 .lf-preview__scene li {
   min-width: 0;

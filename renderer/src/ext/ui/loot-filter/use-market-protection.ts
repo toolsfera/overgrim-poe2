@@ -1,6 +1,6 @@
 import { computed, ref, watch } from "vue";
-import { AppConfig } from "@/web/Config";
-import { usePoeninja } from "@/web/background/Prices";
+import { AppConfig } from "../../adapters/ee2/config";
+import { usePoeninja } from "../../adapters/ee2/prices";
 import { pricedItems } from "../../adapters/ee2-data/priced-items";
 import { toolStorageReady } from "../../adapters/host/tool-storage";
 import {
@@ -40,7 +40,10 @@ export function useMarketProtection() {
   );
 
   async function refresh() {
-    if (resting.value || ninja.isLoading.value) return;
+    if (resting.value || ninja.isLoading.value) {
+      return;
+    }
+
     resting.value = true;
     setTimeout(() => (resting.value = false), REFRESH_REST_MS);
     const before = prices.value?.at;
@@ -71,8 +74,14 @@ export function followMarketPrices() {
   watch(
     [ready, marketAlways, prices, protection, targets],
     () => {
-      if (!ready.value || !marketAlways.value || !prices.value) return;
-      if (sameTargets(protection.value, targets.value)) return;
+      if (!ready.value || !marketAlways.value || !prices.value) {
+        return;
+      }
+
+      if (sameTargets(protection.value, targets.value)) {
+        return;
+      }
+
       setMarketProtection({
         league: prices.value.league,
         ...targets.value,

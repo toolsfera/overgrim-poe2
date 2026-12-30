@@ -3,9 +3,10 @@
     class="ext-grade"
     :data-grade="row.grade"
     :data-compact="compact"
-    :title="compact ? undefined : row.tierHint"
+    :data-tooltip-title="compact ? undefined : row.label"
+    :title="compact ? undefined : tooltipBody"
   >
-    <ExtIcon
+    <AppIcon
       name="crown"
       v-if="row.grade === 'top'"
       class="ext-grade__crown"
@@ -21,21 +22,28 @@ export default { name: "ExtTierGrade" };
 </script>
 
 <script setup lang="ts">
-import ExtIcon from "../components/ExtIcon.vue";
+import { computed } from "vue";
+import AppIcon from "../components/ui/AppIcon.vue";
+import { useExtI18n } from "../i18n";
+import { formatTierTooltipBody } from "./pricing-messages";
 import type { ModTierRow } from "./mod-tier-rows";
 
 /**
  * O tier de um mod numa palavra com cor ("Fraco", "Médio", "Bom", "Ótimo"). O número
  * vem ao lado, menor: em PoE o T1 é o melhor, e "T8" sozinho parecia alto.
  */
-defineProps<{ row: ModTierRow; compact?: boolean }>();
+const props = defineProps<{ row: ModTierRow; compact?: boolean }>();
+const { locale } = useExtI18n();
+const tooltipBody = computed(() =>
+  formatTierTooltipBody(props.row, locale.value),
+);
 </script>
 
 <style scoped>
 .ext-grade {
   display: inline-flex;
   align-items: baseline;
-  gap: 0.375rem;
+  gap: var(--ext-space-2);
   line-height: 1.1;
   white-space: nowrap;
 }

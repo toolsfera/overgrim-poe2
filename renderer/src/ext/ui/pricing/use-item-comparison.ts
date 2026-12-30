@@ -29,7 +29,13 @@ import { placeOf } from "../build-checker/item-place-store";
 import { selectedBuild } from "../build-checker/selected-build";
 import { wearItem } from "../build-checker/worn-gear-store";
 import { formatNumber, useExtI18n } from "../i18n";
-import { usePriorityLabel } from "./priority-label";
+import {
+  formatCompareDelta,
+  formatCompareValue,
+  plainPriority,
+  priorityUnit,
+  usePriorityLabel,
+} from "./priority-label";
 
 /** Um dos lugares em que a peça cabe, para o jogador ver (e escolher) qual sai. */
 export interface ReplacePlace {
@@ -82,7 +88,11 @@ export function useItemComparison(item: () => ParsedItem) {
   /** Cada lugar em que ela cabe, com a peça de agora (ou nenhuma). */
   const slots = computed(() => {
     const character = build.value?.character;
-    if (!character) return [];
+
+    if (!character) {
+      return [];
+    }
+
     return equipSlots(item().category, character).map((slot) => {
       const current = character.items.find((i) => i.slot === slot);
       return { slot, item: current, mods: current ? modsOf(current) : [] };
@@ -108,8 +118,15 @@ export function useItemComparison(item: () => ParsedItem) {
   /** Em uso ou fora do corpo, pela posição do mouse; sem saber, vale o que a build diz. */
   const where = computed(() => {
     const place = placeOf(item().rawText);
-    if (!place) return undefined;
-    if (place.kind === "loose") return { worn: false } as const;
+
+    if (!place) {
+      return undefined;
+    }
+
+    if (place.kind === "loose") {
+      return { worn: false } as const;
+    }
+
     // Os dois lugares possíveis são sempre um de cada lado do corpo.
     const index =
       slots.value.length < 2
@@ -143,8 +160,14 @@ export function useItemComparison(item: () => ParsedItem) {
     choice.value ? slots.value[choice.value.index] : undefined,
   );
   const replacedSlot = computed(() => replaced.value?.slot);
+  const replacedSlotLabel = computed(() =>
+    replacedSlot.value ? t(`build_checker.slot.${replacedSlot.value}`) : "",
+  );
   /** É uma das peças que o personagem já usa. */
   const worn = computed(() => choice.value?.worn === true);
+  const wornBy = computed<"slot" | "mods" | undefined>(() =>
+    !worn.value ? undefined : where.value?.worn ? "slot" : "mods",
+  );
 
   const swap = computed<SwapLevel | undefined>(() =>
     choice.value?.comparison && !replaced.value?.item
@@ -153,36 +176,54 @@ export function useItemComparison(item: () => ParsedItem) {
   );
 
   const sync = computed<BuildSync | undefined>(() => {
-    if (!choice.value) return undefined;
+    if (!choice.value) {
+      return undefined;
+    }
+
     const { index, outdated, worn: own } = choice.value;
-    const of = (kind: BuildSync["kind"], at: number): BuildSync => ({
+    const termsOf = (kind: BuildSync["kind"], index: number): BuildSync => ({
       kind,
-      slot: slots.value[at].slot,
-      slotLabel: t(`build_checker.slot.${slots.value[at].slot}`),
+      slot: slots.value[index].slot,
+      slotLabel: t(`build_checker.slot.${slots.value[index].slot}`),
     });
-    if (outdated >= 0) return of("outdated", outdated);
+
+    if (outdated >= 0) {
+      return termsOf("outdated", outdated);
+    }
+
     return own &&
       where.value?.worn &&
       !sameMods(candidateMods.value, slots.value[index].mods)
-      ? of("new_piece", index)
+      ? termsOf("new_piece", index)
       : undefined;
   });
+
   /** Põe esta peça, que está em uso, no lugar dela na build carregada. */
   function updateBuild() {
-    if (sync.value?.kind === "new_piece") wearItem(item(), t, sync.value.slot);
+    if (sync.value?.kind === "new_piece") {
+      wearItem(item(), t, sync.value.slot);
+    }
   }
 
   function nameOf(snapshot: SnapshotItem | undefined): string {
-    if (!snapshot) return t("quality.replace.empty");
+    if (!snapshot) {
+      return t("quality.replace.empty");
+    }
+
     // Nome de raro é aleatório e o PoB o guarda em inglês: só o de única identifica a peça.
-    if (snapshot.rarity === "unique" && snapshot.name)
+    if (snapshot.rarity === "unique" && snapshot.name) {
       return uniqueForTrade(snapshot.name).name;
+    }
+
     return snapshot.baseType ? localizedBaseName(snapshot.baseType) : "";
   }
 
   const places = computed<ReplacePlace[]>(() => {
-    if (!choice.value || slots.value.length < 2) return [];
-    const names = slots.value.map((s) => nameOf(s.item));
+    if (!choice.value || slots.value.length < 2) {
+      return [];
+    }
+
+    const names = slots.value.map((slot) => nameOf(slot.item));
     const alike = new Set(names).size < names.length;
     return slots.value.map(({ slot, item: current, mods }, index) => {
       const chosen = index === choice.value!.index;
@@ -213,15 +254,23 @@ export function useItemComparison(item: () => ParsedItem) {
       };
     });
   });
+
   function pick(slot: EquipmentSlot) {
     picked.value = { item: item().rawText, slot };
   }
+
   /** "Sai: Anel direito, Anel de Safira", quando há mais de um lugar. */
   const replacesText = computed(() => {
-    const place = places.value.find((p) => p.chosen);
-    if (!place || worn.value || !comparison.value) return "";
-    if (swap.value === "empty")
+    const place = places.value.find((place) => place.chosen);
+
+    if (!place || worn.value || !comparison.value) {
+      return "";
+    }
+
+    if (swap.value === "empty") {
       return t("quality.replace.goes_to", [place.slotLabel]);
+    }
+
     return t(
       swap.value === "better"
         ? "quality.replace.goes_out"
@@ -237,12 +286,19 @@ export function useItemComparison(item: () => ParsedItem) {
       ? uniqueForTrade(snapshot.name).name
       : undefined;
   });
+  const equippedBaseLabel = computed(() => {
+    const base = replaced.value?.item?.baseType;
+    return equippedName.value ?? (base ? localizedBaseName(base) : "");
+  });
   const equippedText = computed(() => {
     const slot = replaced.value?.item?.slot;
-    if (!slot) return "";
+
+    if (!slot) {
+      return "";
+    }
+
     const label = t(`build_checker.slot.${slot}`);
-    const base = replaced.value?.item?.baseType;
-    const name = equippedName.value ?? (base && localizedBaseName(base));
+    const name = equippedBaseLabel.value;
     return name ? t("quality.compare.vs", { slot: label, name }) : label;
   });
 
@@ -257,17 +313,28 @@ export function useItemComparison(item: () => ParsedItem) {
         const hasCurrent = present(currentMods);
         const hasCandidate = present(candidateMods.value);
         const diff = Math.round((candidate - current) * 10) / 10;
-        const display = (value: number, hasStat: boolean) =>
-          value ? num(value) : hasStat ? t("quality.compare.present") : "—";
+        const unit = priorityUnit(priority);
         return {
           key: priority.template,
           rank: fromGuide.value ? priority.rank : undefined,
-          label: priorityLabel(priority),
+          label: plainPriority(priorityLabel(priority)),
           hasCurrent,
           hasCandidate,
-          current: display(current, hasCurrent),
-          candidate: display(candidate, hasCandidate),
-          delta: diff ? `${diff > 0 ? "+" : ""}${num(diff)}` : "",
+          current: formatCompareValue(
+            current,
+            hasCurrent,
+            unit,
+            num,
+            t("quality.compare.present"),
+          ),
+          candidate: formatCompareValue(
+            candidate,
+            hasCandidate,
+            unit,
+            num,
+            t("quality.compare.present"),
+          ),
+          delta: formatCompareDelta(diff, unit, num),
           direction: Math.sign(diff),
         };
       });
@@ -282,16 +349,20 @@ export function useItemComparison(item: () => ParsedItem) {
     active,
     candidateMods,
     currentMods,
+    comparison,
     fromGuide,
     priorities,
     swap,
     replacedSlot,
+    replacedSlotLabel,
     worn,
+    wornBy,
     sync,
     updateBuild,
     places,
     pick,
     replacesText,
+    equippedBaseLabel,
     equippedName,
     equippedText,
     rows,

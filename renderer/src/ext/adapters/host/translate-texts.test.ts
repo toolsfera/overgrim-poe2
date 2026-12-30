@@ -8,8 +8,8 @@ function memoryCache(): TranslationCache & { map: Map<string, string> } {
   const map = new Map<string, string>();
   return {
     map,
-    get: (k) => map.get(k),
-    set: (e) => e.forEach(([k, v]) => map.set(k, v)),
+    get: (key) => map.get(key),
+    set: (list) => list.forEach(([key, value]) => map.set(key, value)),
   };
 }
 
@@ -70,9 +70,9 @@ describe("localStorageTranslationCache", () => {
   function fakeStorage(): Storage {
     const data = new Map<string, string>();
     return {
-      getItem: (k: string) => data.get(k) ?? null,
-      setItem: (k: string, v: string) => {
-        data.set(k, v);
+      getItem: (key: string) => data.get(key) ?? null,
+      setItem: (key: string, text: string) => {
+        data.set(key, text);
       },
     } as Storage;
   }

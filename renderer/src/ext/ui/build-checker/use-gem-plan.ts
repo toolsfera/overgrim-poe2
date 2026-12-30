@@ -2,24 +2,33 @@ import { computed } from "vue";
 import type { Finding } from "../../core/build-checker/fundamentals";
 import {
   gemSteps,
+  socketOrb,
   stepsWeight,
   type GemStep,
 } from "../../core/build-checker/gem-steps";
+import {
+  attributeOverflow,
+  guideIncompatibility,
+  stepRole,
+  supportCapacity,
+} from "../../core/build-checker/gem-overlay";
 import {
   guideSkillsMissing,
   skillSupportHints,
 } from "../../core/build-checker/guide-hints";
 import type { CharacterSnapshot } from "../../core/build-checker/types";
 import type { PlannedGem } from "../../core/build-plan/types";
-import { gemToCut, type Gem } from "../../core/reference/gems";
+import { gemAttribute, gemToCut, type Gem } from "../../core/reference/gems";
 import {
-  englishGemName,
   gemIcon,
   genericGemIcon,
+  localGemDescription,
   localGemName,
 } from "../../adapters/ee2-data/gem-text";
+import { itemIcon, localItemName } from "../../adapters/ee2-data/crafting-text";
 import { useExtI18n } from "../i18n";
 import { useGemCut } from "../reference/gem-cut";
+import { isOutsideAccepted } from "./accepted-outside-store";
 import type { SwapMark } from "./gem-swaps-store";
 import { useSwapGains, type SwapGain } from "./use-swap-gains";
 
@@ -41,45 +50,57 @@ const WORTH_SAYING = 3;
  */
 export function useGemPlan(source: Readonly<GemPlanSource>) {
   const { t } = useExtI18n();
-  const { cutText } = useGemCut();
+  const { cutText, groups } = useGemCut();
 
   const uncut = computed(() => ({
     skill: genericGemIcon(false),
     support: genericGemIcon(true),
   }));
-  const byName = computed(() => new Map(source.gems.map((g) => [g.name, g])));
+  const byName = computed(
+    () => new Map(source.gems.map((gem) => [gem.name, gem])),
+  );
+  const capacity = computed(() =>
+    supportCapacity(source.character, byName.value),
+  );
 
   /** Um nível a menos some na próxima pedra: só avisa de dois para cima. */
   const LEVEL_GAP = 2;
   const low = computed(() =>
     source.findings.filter(
-      (f) =>
-        f.kind === "skill-gem-low" &&
-        Number(f.params.expected) - Number(f.params.level) >= LEVEL_GAP,
+      (finding) =>
+        finding.kind === "skill-gem-low" &&
+        Number(finding.params.expected) - Number(finding.params.level) >=
+          LEVEL_GAP,
     ),
   );
   const lowGems = computed(() =>
-    low.value.map((f) => {
-      const ref = String(f.params.gem).split(": ")[0];
+    low.value.map((finding) => {
+      const ref = String(finding.params.gem).split(": ")[0];
       return {
+        ref,
         name: localGemName(ref),
         icon: gemIcon(ref) ?? uncut.value.skill,
-        now: f.params.level,
+        now: Number(finding.params.level),
       };
     }),
   );
   const lowExpected = computed(() =>
-    Math.max(0, ...low.value.map((f) => Number(f.params.expected))),
+    Math.max(0, ...low.value.map((finding) => Number(finding.params.expected))),
   );
 
   /** Uma gema com o que se precisa para achar ou cortar: o nível da bruta e, na dica, o grupo. */
   function gemView(ref: string, support: boolean) {
     const gem = byName.value.get(ref);
+    const cutRef = gemToCut(ref);
     return {
       ref,
       name: localGemName(ref),
-      english: englishGemName(ref),
+      cutName: localGemName(cutRef),
       icon: gemIcon(ref) ?? genericGemIcon(support),
+      attribute: gem ? gemAttribute(gem) : null,
+      description: localGemDescription(ref) ?? gem?.description ?? undefined,
+      tier: gem?.tier ?? 0,
+      groups: gem ? groups(gem) : "",
       cut: gem?.tier
         ? {
             level: t("build_checker.gems.cut_level", [gem.tier]),
@@ -88,18 +109,32 @@ export function useGemPlan(source: Readonly<GemPlanSource>) {
         : undefined,
     };
   }
-  const REASONS: Record<GemStep["kind"], string> = {
-    add: "",
-    swap: "",
-    upgrade: "",
-    remove: "unused",
-  };
-  function stepView(step: GemStep) {
-    const reason = step.useless ? "useless" : REASONS[step.kind];
+
+  function socketView(socket: number) {
+    const orb = socketOrb(socket);
+    return {
+      number: socket,
+      name: orb ? localItemName(orb) : "",
+      icon: orb ? itemIcon(orb) : undefined,
+    };
+  }
+
+  function stepView(step: GemStep, skillRef?: string) {
+    const putGem = step.put ? byName.value.get(step.put) : undefined;
+    const takeGem = step.take ? byName.value.get(step.take) : undefined;
     return {
       kind: step.kind,
-      action: t(`build_checker.gems.action.${step.kind}`),
-      reason: reason && t(`build_checker.gems.reason.${reason}`),
+      useless: step.useless,
+      /** O encaixe que falta abrir e o orbe que abre. */
+      socket: step.socket ? socketView(step.socket) : undefined,
+      incompatibleGuide: guideIncompatibility(skillRef, step.put, byName.value),
+      role: stepRole(step, putGem, takeGem),
+      attrAlert: attributeOverflow(
+        step.take,
+        step.put,
+        capacity.value,
+        byName.value,
+      ),
       put: step.put ? gemView(step.put, true) : undefined,
       take: step.take ? gemView(step.take, true) : undefined,
       gain: undefined as SwapGain | undefined,
@@ -107,6 +142,7 @@ export function useGemPlan(source: Readonly<GemPlanSource>) {
       mark: undefined as SwapMark | undefined,
     };
   }
+
   const familyOf = (name: string) => byName.value.get(name)?.family;
 
   const owned = computed(() =>
@@ -118,6 +154,7 @@ export function useGemPlan(source: Readonly<GemPlanSource>) {
             missing: guide?.missing ?? [],
             misfits: hint.misfits,
             extra: guide?.inGuide ? guide.extra : [],
+            linked: hint.used.length,
           },
           familyOf,
         );
@@ -125,6 +162,7 @@ export function useGemPlan(source: Readonly<GemPlanSource>) {
         return {
           key: `${index}-${hint.skill.name}`,
           skillId: hint.gemId,
+          fromItem: Boolean(hint.fromItem),
           ...gemView(hint.skill.name, false),
           missing: false,
           becomes: "",
@@ -136,10 +174,10 @@ export function useGemPlan(source: Readonly<GemPlanSource>) {
                 total: guide.planned,
               })
             : "",
-          steps: steps.map(stepView),
+          steps: steps.map((step) => stepView(step, hint.skill.name)),
           keep: hint.used
             .filter((name) => !leaving.has(name))
-            .map((name) => localGemName(name)),
+            .map((name) => gemView(name, true)),
         };
       },
     ),
@@ -152,6 +190,8 @@ export function useGemPlan(source: Readonly<GemPlanSource>) {
       : []
     ).map((skill) => ({
       key: `missing-${skill.name}`,
+      skillId: "",
+      fromItem: false,
       // O guia diz "Espectro"; na lista do jogo quem procura isso não acha.
       ...gemView(gemToCut(skill.name), false),
       becomes:
@@ -164,10 +204,10 @@ export function useGemPlan(source: Readonly<GemPlanSource>) {
       urgency: "urgent" as const,
       count: "",
       steps: gemSteps(
-        { missing: skill.supports, misfits: [], extra: [] },
+        { missing: skill.supports, misfits: [], extra: [], linked: 0 },
         familyOf,
-      ).map(stepView),
-      keep: [] as string[],
+      ).map((step) => stepView(step, gemToCut(skill.name))),
+      keep: [] as ReturnType<typeof gemView>[],
     })),
   );
 
@@ -201,22 +241,23 @@ export function useGemPlan(source: Readonly<GemPlanSource>) {
             gain: gainOf(swapOf(card, step)),
             mark: swapOf(card, step),
           }))
-          .sort((a, b) => worth(b.gain) - worth(a.gain));
+          .sort((left, right) => worth(right.gain) - worth(left.gain));
         const total = steps.reduce((sum, { gain }) => sum + worth(gain), 0);
         return { ...card, steps, total };
       })
       .sort(
-        (a, b) =>
-          (measured.value ? b.total - a.total : 0) || b.weight - a.weight,
+        (left, right) =>
+          (measured.value ? right.total - left.total : 0) ||
+          right.weight - left.weight,
       )
-      .map((card, at) => ({
+      .map((card, index) => ({
         ...card,
         // Sem o PoB não há como dizer qual pesa mais: nenhuma se destaca nem recua.
         urgency: !measured.value
           ? undefined
           : card.total < WORTH_SAYING
             ? ("calm" as const)
-            : at < URGENT
+            : index < URGENT
               ? ("urgent" as const)
               : undefined,
       })),
@@ -236,5 +277,18 @@ export function useGemPlan(source: Readonly<GemPlanSource>) {
     ].filter((group) => group.cards.length),
   );
 
-  return { uncut, lowGems, lowExpected, todo, rest };
+  /** Fora do guia e ainda sem o "Aceitar e manter". */
+  const outsideCards = computed(() =>
+    owned.value.filter(
+      (card) =>
+        card.outside && card.skillId && !isOutsideAccepted(card.skillId),
+    ),
+  );
+
+  return { uncut, lowGems, lowExpected, capacity, todo, outsideCards, rest };
 }
+
+export type GemPlan = ReturnType<typeof useGemPlan>;
+export type GemCard =
+  | GemPlan["todo"]["value"][number]
+  | GemPlan["rest"]["value"][number]["cards"][number];

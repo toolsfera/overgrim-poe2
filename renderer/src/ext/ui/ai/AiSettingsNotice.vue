@@ -1,6 +1,10 @@
 <template>
-  <ExtNote v-if="current" :tone="error ? 'bad' : 'warn'" class="ext-ai-notice">
-    <ExtIcon name="warning" />
+  <AppCallout
+    v-if="current"
+    :tone="error ? 'bad' : 'warn'"
+    class="ext-ai-notice"
+  >
+    <AppIcon name="warning" />
     <span class="ext-ai-notice__body">
       <span>{{ aiErrorMessage(current, t) }}</span>
       <a
@@ -12,14 +16,14 @@
         {{ t("loot_filter.open_ai_setting", [t("settings.ai." + target)]) }}
       </a>
     </span>
-  </ExtNote>
+  </AppCallout>
 </template>
 
 <script setup lang="ts">
 import { computed, inject } from "vue";
-import type { WidgetManager } from "@/web/overlay/interfaces";
+import type { WidgetManager } from "../../adapters/ee2/overlay";
 import type { AiClientError } from "../../adapters/host/ai-client";
-import { ExtIcon, ExtNote } from "../components";
+import { AppIcon, AppCallout } from "../components";
 import { useExtI18n } from "../i18n";
 import { aiErrorMessage } from "./ai-feedback";
 import { AI_SETTINGS_FLAG, aiSettingForError } from "./ai-settings-target";
@@ -42,9 +46,17 @@ const target = computed(() =>
 
 function openSetting() {
   const widget = settings.value;
-  if (!wm || !widget || !target.value) return;
+
+  if (!wm || !widget || !target.value) {
+    return;
+  }
+
   wm.setFlag(widget.wmId, AI_SETTINGS_FLAG + target.value, true);
-  if (widget.wmWants !== "show") wm.show(widget.wmId);
+
+  if (widget.wmWants !== "show") {
+    wm.show(widget.wmId);
+  }
+
   wm.bringToTop(widget.wmId);
 }
 </script>
@@ -56,9 +68,9 @@ function openSetting() {
   align-items: baseline;
   gap: var(--ext-space-2);
   padding: var(--ext-pad-row);
-  border: 1px solid color-mix(in srgb, currentColor 45%, var(--ext-line));
+  border: 1px solid color-mix(in srgb, currentColor 50%, transparent);
   border-radius: var(--ext-radius);
-  background: var(--ext-well);
+  background: color-mix(in srgb, currentColor 8%, var(--ext-well));
   line-height: 1.4;
 }
 .ext-ai-notice__body {

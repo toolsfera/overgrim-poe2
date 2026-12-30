@@ -1,20 +1,22 @@
 <template>
   <widget
     :config="config"
+    edit-mode="inline"
     move-handles="corners"
     v-slot="{ isMoving, isEditing }"
   >
     <!-- [ext] no visual do addon -->
-    <ExtFrame corners-only>
+    <AppWindowFrame corners-only>
       <NotepadPanel
         :config="config"
+        edit-mode="inline"
         :editing="isEditing"
         :moving="isMoving"
         @title="config.wmTitle = $event"
         @body="config.notepadBody = $event"
         @size="config.notepadSize = $event"
       />
-    </ExtFrame>
+    </AppWindowFrame>
   </widget>
 </template>
 
@@ -26,7 +28,7 @@ import {
   WidgetSpec,
   NotepadWidget,
 } from "@/web/overlay/interfaces";
-import ExtFrame from "@/ext/ui/components/ExtFrame.vue"; // [ext]
+import AppWindowFrame from "@/ext/ui/layouts/AppWindowFrame.vue"; // [ext]
 import NotepadPanel from "@/ext/ui/floating/NotepadPanel.vue"; // [ext]
 
 enum WidgetWidth {
@@ -41,7 +43,7 @@ export default defineComponent({
     instances: "multi",
     trNameKey: "notepad.name",
   } satisfies WidgetSpec,
-  components: { Widget, ExtFrame, NotepadPanel },
+  components: { Widget, AppWindowFrame, NotepadPanel },
   props: {
     config: {
       type: Object as PropType<NotepadWidget>,

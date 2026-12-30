@@ -63,7 +63,7 @@ describe("topUpgradeStats", () => {
       rank,
     }));
     stats.push({ id: "dup", rank: 8 });
-    expect(topUpgradeStats(stats).map((s) => s.rank)).toEqual([
+    expect(topUpgradeStats(stats).map((stat) => stat.rank)).toEqual([
       1, 2, 3, 4, 5, 6,
     ]);
   });
@@ -71,24 +71,27 @@ describe("topUpgradeStats", () => {
 
 describe("guideUpgradeQuery base", () => {
   it("fixa a base quando ela concede habilidade", () => {
-    const q = guideUpgradeQuery({ baseType: "Rattling Sceptre", stats: [] });
-    expect(q.query).toMatchObject({ type: "Rattling Sceptre" });
+    const query = guideUpgradeQuery({
+      baseType: "Rattling Sceptre",
+      stats: [],
+    });
+    expect(query.query).toMatchObject({ type: "Rattling Sceptre" });
   });
   it("sem base, não manda type", () => {
-    const q = guideUpgradeQuery({ stats: [] });
-    expect("type" in q.query).toBe(false);
+    const query = guideUpgradeQuery({ stats: [] });
+    expect("type" in query.query).toBe(false);
   });
 });
 
 describe("guideUpgradeQuery única", () => {
   it("busca a única do guia pelo nome, sem stats nem nível", () => {
-    const q = guideUpgradeQuery({
+    const query = guideUpgradeQuery({
       uniqueName: "Enfolding Dawn",
       category: "armour.chest",
       level: 35,
       stats: [{ id: "explicit.stat_1", rank: 1 }],
     });
-    expect(q.query).toMatchObject({
+    expect(query.query).toMatchObject({
       name: "Enfolding Dawn",
       stats: [{ type: "and", filters: [] }],
       filters: {
@@ -100,15 +103,15 @@ describe("guideUpgradeQuery única", () => {
         },
       },
     });
-    expect(q.query.filters.req_filters).toBeUndefined();
+    expect(query.query.filters.req_filters).toBeUndefined();
   });
 });
 
 describe("guideUpgradeQuery exigência", () => {
   const stats = [1, 2, 3, 4, 5].map((rank) => ({ id: `s${rank}`, rank }));
   it("strict: o nº 1 obrigatório e mais 3 dos outros", () => {
-    const q = guideUpgradeQuery({ stats }, "strict");
-    expect(q.query.stats).toEqual([
+    const query = guideUpgradeQuery({ stats }, "strict");
+    expect(query.query.stats).toEqual([
       { type: "and", filters: [{ id: "s1" }] },
       {
         type: "count",
@@ -118,8 +121,8 @@ describe("guideUpgradeQuery exigência", () => {
     ]);
   });
   it("medium: o nº 1 e mais 2", () => {
-    const q = guideUpgradeQuery({ stats }, "medium");
-    expect(q.query.stats[1]).toMatchObject({ value: { min: 2 } });
+    const query = guideUpgradeQuery({ stats }, "medium");
+    expect(query.query.stats[1]).toMatchObject({ value: { min: 2 } });
   });
   it("poucos stats: só a busca solta", () => {
     expect(upgradeSteps(2)).toEqual(["loose"]);

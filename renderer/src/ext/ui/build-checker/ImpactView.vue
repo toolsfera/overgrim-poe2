@@ -4,88 +4,75 @@
       {{ t("build_checker.impact.no_build") }}
     </p>
     <div v-else-if="skills.error" class="ext-impact__fail" role="alert">
-      <ExtIcon name="warning" />
+      <AppIcon name="warning" />
       <p>
         {{ t(`build_checker.impact.errors.${skills.error.kind}`) }}
         <small v-if="skills.error.kind === 'failed' && skills.error.detail">{{
           skills.error.detail
         }}</small>
       </p>
-      <ExtButton
+      <AppButton
         v-if="skills.error.kind === 'not-found'"
         :href="POB_DOWNLOAD"
         icon="external"
         :label="t('build_checker.impact.get_pob')"
       />
-      <ExtButton
+      <AppButton
         icon="refresh"
         :label="t('build_checker.impact.retry')"
         @click="retry"
       />
     </div>
-    <p v-else-if="!skills.data" class="ext-impact__muted" role="status">
-      <ExtIcon name="spinner" spin /> {{ t("build_checker.impact.loading") }}
+    <AppLoader
+      v-else-if="!skills.data"
+      :label="t('build_checker.impact.loading')"
+    />
+
+    <p v-else-if="!skill" class="ext-impact__muted">
+      {{ t("build_checker.impact.no_skills") }}
     </p>
 
-    <template v-else>
-      <header class="ext-impact__source">
-        <p>
-          {{ t("build_checker.impact.source", { level: skills.data.level }) }}
-          <ExtIcon
-            name="info"
-            class="ext-impact__info"
-            role="img"
-            :title="t('build_checker.impact.source_hint')"
-            :aria-label="t('build_checker.impact.source_hint')"
-          />
-        </p>
-        <span
-          v-if="skills.data.effectiveLife"
-          :title="t('build_checker.impact.effective_life_hint')"
-        >
-          <ExtIcon name="life" /> {{ t("build_checker.impact.effective_life") }}
-          <strong>{{ number(skills.data.effectiveLife) }}</strong>
-        </span>
-      </header>
+    <AppMasterDetail v-else ref="layout">
+      <template #list>
+        <div class="ext-impact__list">
+          <h3>{{ t("build_checker.impact.skills") }}</h3>
+          <div role="listbox" :aria-label="t('build_checker.impact.skills')">
+            <AppSelectableRow
+              v-for="item in list"
+              :key="item.index"
+              :image="artOf(item.name)"
+              :name="localGemName(item.name)"
+              :note="stateOf(item)"
+              :selected="item === skill"
+              :quiet="!(item.damage > 0 || helps(item))"
+              :hint="
+                !stateOf(item) ? t('build_checker.impact.no_math') : undefined
+              "
+              @click="pick(item.name)"
+            />
+          </div>
+          <p v-if="skills.data.effectiveLife" class="ext-impact__life">
+            <AppIcon name="life" />
+            {{ t("build_checker.impact.effective_life") }}
+            <strong>{{ number(skills.data.effectiveLife) }}</strong>
+          </p>
+        </div>
+      </template>
 
-      <div
-        class="ext-pieces ext-impact__skills"
-        role="group"
-        :aria-label="t('build_checker.impact.skills')"
-      >
-        <button
-          v-for="item in list"
-          :key="item.index"
-          type="button"
-          class="ext-piece"
-          :aria-pressed="item === skill"
-          :title="englishGemName(item.name)"
-          @click="choose(item.name)"
-        >
-          <ExtSlot size="2.75rem" :image="artOf(item.name)" icon="gem" />
-          <span>{{ localGemName(item.name) }}</span>
-          <span
-            class="ext-piece__state"
-            :data-idle="!(item.damage > 0 || helps(item)) || undefined"
-          >
-            {{ stateOf(item) }}
-          </span>
-        </button>
-      </div>
-
-      <template v-if="skill">
+      <article class="ext-impact__sheet">
+        <!-- Fica preso no alto: rolando as listas, ainda se sabe de qual habilidade se fala. -->
         <header class="ext-impact__hero">
-          <ExtSlot size="3.5rem" :image="artOf(skill.name)" icon="gem" />
-          <h2>
-            {{ localGemName(skill.name) }}
-            <small>{{ englishGemName(skill.name) }}</small>
-          </h2>
+          <img :src="artOf(skill.name)" alt="" />
+          <h2>{{ localGemName(skill.name) }}</h2>
           <p v-if="skill.damage > 0" class="ext-impact__dps">
             <strong>{{ number(skill.damage) }}</strong>
             {{ t(`build_checker.impact.damage_of.${skill.owner}`) }}
           </p>
-          <template v-else-if="skill.helps">
-            <p class="ext-impact__muted">
+        </header>
+
+        <div v-if="skill.damage <= 0" class="ext-impact__note">
+          <template v-if="skill.helps">
+            <p>
               {{
                 t(
                   `build_checker.impact.${helps(skill) ? "support_skill" : "support_skill_zero"}`,
@@ -96,22 +83,28 @@
                 )
               }}
             </p>
-            <ExtButton
+            <AppButton
               :label="
                 t('build_checker.impact.see_main', {
                   skill: helpedName(skill),
                 })
               "
-              @click="choose(helped(skill)!.name)"
+              @click="pick(helped(skill)!.name)"
             />
           </template>
-        </header>
+          <p v-else>{{ t("build_checker.impact.no_math") }}</p>
+        </div>
 
-        <ExtNote
-          v-if="failure"
-          tone="bad"
-          :text="t(`build_checker.impact.errors.${failure.kind}`)"
-        />
+        <div v-if="failure" class="ext-impact__fail" role="alert">
+          <AppIcon name="warning" />
+          <p>{{ t(`build_checker.impact.errors.${failure.kind}`) }}</p>
+          <AppButton
+            variant="ghost"
+            icon="refresh"
+            :label="t('build_checker.impact.retry')"
+            @click="retry"
+          />
+        </div>
         <div v-if="skill.damage > 0" class="ext-impact__sides">
           <ImpactSupports
             :skill="skill"
@@ -119,6 +112,7 @@
             :slot="slot"
             :options="options.data"
             :loading="options.loading"
+            :failed="Boolean(options.error)"
             :gems="byName"
             :known="known"
             :guide="guideOf(skill.name)"
@@ -127,12 +121,13 @@
           <ImpactMods
             :report="report"
             :loading="mods.loading"
+            :failed="Boolean(mods.error)"
             :skill-name="localGemName(skill.name)"
             :priorities="priorities"
           />
         </div>
-      </template>
-    </template>
+      </article>
+    </AppMasterDetail>
   </section>
 </template>
 
@@ -142,7 +137,7 @@ export default { name: "ExtImpactView" };
 
 <script setup lang="ts">
 import { POB_DOWNLOAD } from "./pob-app-store";
-import { computed, shallowRef, toRef } from "vue";
+import { computed, shallowRef, toRef, useTemplateRef, watch } from "vue";
 import type { EngineSkill } from "@ipc/ext/pob-engine";
 import type { BuildAnalysis } from "../../core/build-checker/analyze-build";
 import { guideSkillsMissing } from "../../core/build-checker/guide-hints";
@@ -151,18 +146,24 @@ import { changes, modReport } from "../../core/build-checker/impact";
 import type { ModTierData } from "../../core/crafting/mod-tiers";
 import type { Gem } from "../../core/reference/gems";
 import {
-  englishGemName,
   gemIcon,
   genericGemIcon,
   localGemName,
 } from "../../adapters/ee2-data/gem-text";
 import { loadModTiers } from "../../adapters/ext-data/load-crafting-data";
-import { ExtButton, ExtIcon, ExtNote, ExtSlot } from "../components";
+import {
+  AppButton,
+  AppIcon,
+  AppLoader,
+  AppSelectableRow,
+  AppMasterDetail,
+} from "../components";
 import { formatNumber, useExtI18n } from "../i18n";
 import ImpactMods from "./ImpactMods.vue";
 import ImpactSupports from "./ImpactSupports.vue";
 import { useImpactQueries } from "./impact-queries";
 import { useGainText } from "./impact-text";
+import { openSkill } from "./open-skill";
 import { selectedBuildForEngine } from "./selected-build";
 
 /**
@@ -185,19 +186,58 @@ const number = (value: number) =>
 
 const tiers = shallowRef<ModTierData | null>(null);
 loadModTiers()
-  .then((r) => (tiers.value = r.unwrapOr(null)))
+  .then((result) => (tiers.value = result.unwrapOr(null)))
   .catch(() => undefined);
 
 const build = selectedBuildForEngine;
 const { skills, options, mods, list, skill, slot, retry, choose, leave } =
   useImpactQueries(build, toRef(props, "active"), tiers);
 
+/** A mesma habilidade aberta na aba Gemas; a que o PoB não mede deixa a escolha como estava. */
+watch(
+  [openSkill, list],
+  ([name]) => {
+    const open = list.value.find((item) => item.name.split(": ")[0] === name);
+
+    if (open) {
+      choose(open.name);
+    }
+  },
+  { immediate: true },
+);
+const layout = useTemplateRef("layout");
+
+function pick(name: string) {
+  openSkill.value = name.split(": ")[0];
+  choose(name);
+  return layout.value?.reveal();
+}
+
+const tips = computed(() => {
+  const { data, error } = skills.value;
+
+  if (!build.value || !data || error) {
+    return [];
+  }
+
+  return [
+    [
+      t("build_checker.impact.source", { level: data.level }),
+      t("build_checker.impact.source_hint"),
+    ].join(" "),
+    data.effectiveLife ? t("build_checker.impact.effective_life_hint") : "",
+  ].filter(Boolean);
+});
+defineExpose({ tips });
+
 const report = computed(() => {
   const { data } = mods.value;
   return data && modReport(data.probes, data.gains);
 });
 const failure = computed(() => options.value.error ?? mods.value.error);
-const byName = computed(() => new Map(props.gems.map((g) => [g.name, g])));
+const byName = computed(
+  () => new Map(props.gems.map((gem) => [gem.name, gem])),
+);
 const artOf = (name: string) => gemIcon(name) ?? genericGemIcon(false);
 const helps = (item: EngineSkill) => changes(item.helps?.gain ?? 0);
 /** A habilidade de maior dano, que esta reforça. */
@@ -226,19 +266,21 @@ const priorities = computed(() =>
 );
 const guideOf = (name: string) => guide.value.get(name) ?? new Set<string>();
 const known = computed(() => [
-  ...list.value.flatMap((item) => item.supports.map((s) => s.name)),
+  ...list.value.flatMap((item) => item.supports.map((support) => support.name)),
   ...[...guide.value.values()].flatMap((names) => [...names]),
 ]);
 
 function stateOf(item: EngineSkill): string {
-  if (item.damage > 0)
+  if (item.damage > 0) {
     return `${t("build_checker.impact.dps", { n: number(item.damage) })}, ${t(`build_checker.impact.by.${item.owner}`)}`;
+  }
+
   return item.helps && helps(item)
     ? t("build_checker.impact.helps", {
         gain: gainText(item.helps.gain),
         skill: helpedName(item),
       })
-    : t("build_checker.impact.no_math");
+    : "";
 }
 </script>
 

@@ -3,12 +3,19 @@ import { parseGems, type Gem } from "./gems";
 import { canSupport, supportsFor, typeExpressionMatches } from "./gem-support";
 
 function gems(list: object[]): Gem[] {
-  const r = parseGems(JSON.stringify({ gems: list }));
-  if (r.isErr()) throw new Error(JSON.stringify(r.error));
-  return r.value;
+  const result = parseGems(JSON.stringify({ gems: list }));
+
+  if (result.isErr()) {
+    throw new Error(JSON.stringify(result.error));
+  }
+
+  return result.value;
 }
 
-// Tipos copiados do PoB (src/Data/Skills): Fireball, Skeletal Warrior e alguns suportes.
+/**
+ * Tipos copiados do PoB (src/Data/Skills): Fireball, Skeletal Warrior e alguns
+ * suportes.
+ */
 const [fireball, skeletons, barrier, bowOnly, minionOnly, noMinion, anySkill] =
   gems([
     {
@@ -78,7 +85,7 @@ describe("suporte que serve na habilidade", () => {
 
   it("lista os que servem", () => {
     const all = [fireball, bowOnly, minionOnly, noMinion, anySkill];
-    expect(supportsFor(fireball, all).map((g) => g.name)).toEqual([
+    expect(supportsFor(fireball, all).map((gem) => gem.name)).toEqual([
       "Hit Support",
       "Any Support",
     ]);

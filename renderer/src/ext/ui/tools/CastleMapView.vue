@@ -17,7 +17,6 @@
         edge.a.castle.index === selected || edge.b.castle.index === selected
       "
     />
-    <!-- Sem foco por teclado aqui: a lista embaixo tem os mesmos castelos. -->
     <g
       v-for="node in map.nodes"
       :key="node.castle.index"
@@ -34,7 +33,13 @@
             ? 'moon'
             : undefined
       "
+      role="button"
+      tabindex="0"
+      :aria-label="describe(node.castle)"
+      :aria-pressed="node.castle.index === selected"
       @click="$emit('select', node.castle.index)"
+      @keydown.enter.prevent="$emit('select', node.castle.index)"
+      @keydown.space.prevent="$emit('select', node.castle.index)"
     >
       <title>{{ describe(node.castle) }}</title>
       <!-- Área de clique maior que o desenho. -->
@@ -70,15 +75,20 @@ const props = defineProps<{
   label: string;
   describe: (castle: Castle) => string;
 }>();
-defineEmits<{ (e: "select", index: number): void }>();
+defineEmits<{ (event: "select", index: number): void }>();
 
 const map = computed(() => castleMap(props.castles));
 
-function shape(faction: string, r: number): string {
-  if (faction === "Ezomyte") return `M${-r} ${-r}H${r}V${r}H${-r}Z`;
-  if (faction === "Karui")
-    return `M0 ${-r * 1.15}L${r * 1.15} ${r}H${-r * 1.15}Z`;
-  return `M${-r} 0A${r} ${r} 0 1 0 ${r} 0A${r} ${r} 0 1 0 ${-r} 0Z`;
+function shape(faction: string, value: number): string {
+  if (faction === "Ezomyte") {
+    return `M${-value} ${-value}H${value}V${value}H${-value}Z`;
+  }
+
+  if (faction === "Karui") {
+    return `M0 ${-value * 1.15}L${value * 1.15} ${value}H${-value * 1.15}Z`;
+  }
+
+  return `M${-value} 0A${value} ${value} 0 1 0 ${value} 0A${value} ${value} 0 1 0 ${-value} 0Z`;
 }
 </script>
 
@@ -86,10 +96,7 @@ function shape(faction: string, r: number): string {
 .ext-castles-map {
   display: block;
   width: 100%;
-  max-height: max(24rem, 48vh);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
+  max-height: max(24rem, 64vh);
 }
 .ext-castles-map line {
   stroke: var(--ext-line);
@@ -101,6 +108,11 @@ function shape(faction: string, r: number): string {
 }
 .ext-castles-map g {
   cursor: pointer;
+  outline: none;
+}
+.ext-castles-map g:focus-visible .ext-castles-map__mark {
+  stroke: var(--ext-gold);
+  stroke-width: 0.22;
 }
 .ext-castles-map__hit {
   fill: transparent;

@@ -16,8 +16,14 @@ export function isTrustedAppRequest(
   req: IncomingMessage,
   allowedOrigins: ReadonlySet<string>,
 ): boolean {
-  if (!LOOPBACK.has(req.socket.remoteAddress ?? "")) return false;
-  if (req.headers[EXT_CLIENT_HEADER] !== "1") return false;
+  if (!LOOPBACK.has(req.socket.remoteAddress ?? "")) {
+    return false;
+  }
+
+  if (req.headers[EXT_CLIENT_HEADER] !== "1") {
+    return false;
+  }
+
   const origin = req.headers.origin;
   return origin === undefined || allowedOrigins.has(origin);
 }
@@ -33,8 +39,15 @@ export function appOrigins(
     `http://127.0.0.1:${port}`,
     `http://localhost:${port}`,
   ]);
-  if (listenHost) origins.add(`http://${listenHost}:${port}`);
-  if (devServerUrl) origins.add(new URL(devServerUrl).origin);
+
+  if (listenHost) {
+    origins.add(`http://${listenHost}:${port}`);
+  }
+
+  if (devServerUrl) {
+    origins.add(new URL(devServerUrl).origin);
+  }
+
   return origins;
 }
 
@@ -52,10 +65,21 @@ export function isFromAppPage(
   { needsOrigin = false } = {},
 ): boolean {
   const hosts = [...allowedOrigins].map((origin) => new URL(origin).host);
-  if (!hosts.includes(req.headers.host ?? "")) return false;
+
+  if (!hosts.includes(req.headers.host ?? "")) {
+    return false;
+  }
+
   const { origin } = req.headers;
-  if (origin !== undefined) return allowedOrigins.has(origin);
-  if (needsOrigin) return false;
+
+  if (origin !== undefined) {
+    return allowedOrigins.has(origin);
+  }
+
+  if (needsOrigin) {
+    return false;
+  }
+
   const site = req.headers["sec-fetch-site"];
   return site === undefined || site === "same-origin" || site === "none";
 }

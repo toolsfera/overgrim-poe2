@@ -16,6 +16,22 @@ export const selectedPlan = shallowRef<BuildPlan | null>(null);
 export const selectedBuildKey = shallowRef("");
 /** Outra tela espera a build ser salva no PoB: os arquivos são conferidos mesmo com a janela fechada. */
 export const awaitingBuildFile = shallowRef(false);
-/** Sobe quando outra tela pede para ler a build salva de novo; `buildBusy` diz se está lendo. */
-export const buildRefreshTick = shallowRef(0);
+let refreshBuild: (() => Promise<void>) | undefined;
+
+/** O Verificador relê e publica a análise também quando outra janela pede. */
+export function registerBuildRefresh(refresh: () => Promise<void>): () => void {
+  refreshBuild = refresh;
+  return () => {
+    if (refreshBuild === refresh) {
+      refreshBuild = undefined;
+    }
+  };
+}
+
+export async function refreshSelectedBuild(): Promise<void> {
+  await refreshBuild?.();
+}
+
 export const buildBusy = shallowRef(false);
+/** Há uma build ou um guia escolhidos e a primeira leitura ainda não acabou: não dá para dizer que falta. */
+export const buildPending = shallowRef(false);

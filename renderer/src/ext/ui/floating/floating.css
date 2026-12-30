@@ -32,7 +32,7 @@
 }
 .ext-float__list {
   display: grid;
-  gap: 2px;
+  gap: var(--ext-space-1);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -55,7 +55,7 @@
   text-align: start;
 }
 button.ext-float__row:hover {
-  border-color: var(--ext-bronze);
+  border-color: var(--ext-edge-on);
   background: var(--ext-well);
 }
 .ext-float__name {

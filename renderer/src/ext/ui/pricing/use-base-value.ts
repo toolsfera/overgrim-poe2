@@ -47,7 +47,9 @@ export function useBaseValue(
   const weights = shallowRef<RareEstimateWeights>();
   loadRareEstimateWeights()
     .then((result) => {
-      if (result.isOk()) weights.value = result.value;
+      if (result.isOk()) {
+        weights.value = result.value;
+      }
     })
     .catch(() => undefined);
 
@@ -63,16 +65,26 @@ export function useBaseValue(
         current.armourES ? "es" : "",
       ].filter(Boolean),
     );
-    if (!wanted || !has.size) return undefined;
-    return wanted.size === has.size && [...wanted].every((d) => has.has(d));
+
+    if (!wanted || !has.size) {
+      return undefined;
+    }
+
+    return (
+      wanted.size === has.size && [...wanted].every((text) => has.has(text))
+    );
   }
 
   /** Uma base fraturada só vende se o mod preso nela for procurado. */
   function fracturedValue(current: ParsedItem): BaseValueInput["fractured"] {
     const fractured = current.newMods.filter(
-      (m) => m.info.type === ModifierType.Fractured,
+      (mod) => mod.info.type === ModifierType.Fractured,
     );
-    if (!fractured.length) return current.isFractured ? "weak" : undefined;
+
+    if (!fractured.length) {
+      return current.isFractured ? "weak" : undefined;
+    }
+
     const slot = itemSlot(current);
     const sought = fractured.some(
       ({ info }) =>
@@ -88,10 +100,17 @@ export function useBaseValue(
 
   const price = computed(() => seenPrice(item()));
   const value = computed(() => {
-    if (!enabled()) return undefined;
+    if (!enabled()) {
+      return undefined;
+    }
+
     const current = item();
     const rarity = current.rarity ? RARITY[current.rarity] : undefined;
-    if (!rarity) return undefined;
+
+    if (!rarity) {
+      return undefined;
+    }
+
     const guideBase = guideBaseFor(current.category, build.value?.slots);
     const open = openAffixes();
     return baseValue({
@@ -121,9 +140,9 @@ export function useBaseValue(
   const modCount = computed(
     () =>
       item().newMods.filter(
-        (m) =>
-          m.info.type !== ModifierType.Pseudo &&
-          m.info.type !== ModifierType.Implicit,
+        (mod) =>
+          mod.info.type !== ModifierType.Pseudo &&
+          mod.info.type !== ModifierType.Implicit,
       ).length,
   );
 
@@ -135,6 +154,7 @@ export function useBaseValue(
         change.value = undefined;
         return;
       }
+
       const current = item();
       const key = `${current.info.refName}|${current.itemLevel ?? 0}`;
       change.value = rememberValue(key, {

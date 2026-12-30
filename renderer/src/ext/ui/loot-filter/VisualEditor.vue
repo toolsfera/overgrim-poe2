@@ -2,7 +2,7 @@
   <div class="lf-visual__editor">
     <label class="lf-visual__field">
       <span>{{ t("loot_filter_tabs.editor.font_size") }}</span>
-      <ExtInput
+      <AppInput
         class="lf-visual__num"
         type="number"
         min="1"
@@ -35,34 +35,30 @@
         @input="onColor(c.field, $event)"
       />
     </label>
-    <ExtCheckbox
+    <AppCheckbox
       class="lf-visual__field"
       :title="t('loot_filter_tabs.editor.no_border_hint')"
       :model-value="noBorder"
       @update:model-value="onNoBorder"
-      ><span>{{ t("loot_filter_tabs.editor.no_border") }}</span></ExtCheckbox
+      ><span>{{ t("loot_filter_tabs.editor.no_border") }}</span></AppCheckbox
     >
 
     <div class="lf-visual__group">
       <span>{{ t("loot_filter_tabs.editor.sound") }}</span>
-      <ExtSelect :model-value="visuals.sound?.id ?? 0" @change="onSoundId">
+      <AppSelect :model-value="visuals.sound?.id ?? 0" @change="onSoundId">
         <option :value="0">{{ t("loot_filter_tabs.editor.none") }}</option>
         <option v-for="id in SOUND_IDS" :key="id" :value="id">
           {{ id }}
         </option>
-      </ExtSelect>
+      </AppSelect>
       <template v-if="visuals.sound">
-        <ExtButton
-          class="lf-visual__play"
-          @click="
-            playAlertPreview(visuals.sound.id, visuals.sound.volume, soundType)
-          "
-          icon="play"
-          icon-only
+        <SoundWave
+          :sound="visuals.sound"
+          :type="soundType"
           :label="t('loot_filter_tabs.editor.play')"
         />
         <span>{{ t("loot_filter_tabs.editor.volume") }}</span>
-        <ExtInput
+        <AppInput
           class="lf-visual__num"
           type="number"
           min="0"
@@ -75,7 +71,7 @@
 
     <div class="lf-visual__group">
       <span>{{ t("loot_filter_tabs.editor.effect") }}</span>
-      <ExtSelect
+      <AppSelect
         :model-value="visuals.effect?.color ?? ''"
         @change="onEffectColor"
       >
@@ -83,27 +79,27 @@
         <option v-for="c in FILTER_COLORS" :key="c" :value="c">
           {{ t(`loot_filter_tabs.colors.${c}`) }}
         </option>
-      </ExtSelect>
-      <ExtCheckbox
+      </AppSelect>
+      <AppCheckbox
         v-if="visuals.effect"
         :model-value="visuals.effect.temp"
         @update:model-value="onEffectTemp"
-        ><span>{{ t("loot_filter_tabs.editor.temp") }}</span></ExtCheckbox
+        ><span>{{ t("loot_filter_tabs.editor.temp") }}</span></AppCheckbox
       >
     </div>
 
     <div class="lf-visual__group">
       <span>{{ t("loot_filter_tabs.editor.minimap") }}</span>
-      <ExtSelect
+      <AppSelect
         :model-value="visuals.minimapIcon ? 'on' : ''"
         :aria-label="t('loot_filter_tabs.editor.minimap')"
         @change="onMinimapToggle"
       >
         <option value="">{{ t("loot_filter_tabs.editor.none") }}</option>
         <option value="on">{{ t("loot_filter_tabs.editor.minimap") }}</option>
-      </ExtSelect>
+      </AppSelect>
       <template v-if="visuals.minimapIcon">
-        <ExtSelect
+        <AppSelect
           :model-value="visuals.minimapIcon.size"
           :title="t('loot_filter_tabs.editor.size')"
           :aria-label="t('loot_filter_tabs.editor.size')"
@@ -112,8 +108,8 @@
           <option v-for="s in [0, 1, 2]" :key="s" :value="s">
             {{ t(`loot_filter_tabs.sizes.s${s}`) }}
           </option>
-        </ExtSelect>
-        <ExtSelect
+        </AppSelect>
+        <AppSelect
           :model-value="visuals.minimapIcon.color"
           :title="t('loot_filter_tabs.editor.color')"
           :aria-label="t('loot_filter_tabs.editor.color')"
@@ -122,8 +118,8 @@
           <option v-for="c in FILTER_COLORS" :key="c" :value="c">
             {{ t(`loot_filter_tabs.colors.${c}`) }}
           </option>
-        </ExtSelect>
-        <ExtSelect
+        </AppSelect>
+        <AppSelect
           :model-value="visuals.minimapIcon.shape"
           :title="t('loot_filter_tabs.editor.shape')"
           :aria-label="t('loot_filter_tabs.editor.shape')"
@@ -132,7 +128,7 @@
           <option v-for="s in MINIMAP_SHAPES" :key="s" :value="s">
             {{ t(`loot_filter_tabs.shapes.${s}`) }}
           </option>
-        </ExtSelect>
+        </AppSelect>
       </template>
     </div>
   </div>
@@ -144,7 +140,7 @@ import type {
   FilterVisuals,
   VisualOverride,
 } from "../../core/loot-filter/types";
-import { ExtButton, ExtCheckbox, ExtInput, ExtSelect } from "../components";
+import { AppCheckbox, AppInput, AppSelect } from "../components";
 import { useExtI18n } from "../i18n";
 import {
   FILTER_COLORS,
@@ -152,13 +148,13 @@ import {
   isNoBorder,
   LABEL_PRESETS,
   type LabelPreset,
-  MINIMAP_SHAPES,
   NO_BORDER,
   rgbaCss,
   rgbaToHex,
   SOUND_IDS,
 } from "./loot-filter-options";
-import { playAlertPreview } from "./sound-preview";
+import { MINIMAP_SHAPES } from "../../core/loot-filter/map-icons";
+import SoundWave from "./SoundWave.vue";
 
 /** Fonte, cores, som, feixe e ícone de um rótulo: o mesmo editor nos tiers e nos destaques. */
 const props = defineProps<{
@@ -168,9 +164,9 @@ const props = defineProps<{
   soundType?: string;
 }>();
 const emit = defineEmits<{
-  (e: "change", patch: VisualOverride): void;
+  (event: "change", patch: VisualOverride): void;
   /** Volta um campo para o que era sem o ajuste. */
-  (e: "clear", field: keyof VisualOverride): void;
+  (event: "clear", field: keyof VisualOverride): void;
 }>();
 
 const { t } = useExtI18n();
@@ -186,61 +182,71 @@ function visual(patch: VisualOverride) {
   emit("change", patch);
 }
 
-function onFontSize(e: Event) {
-  const n = Math.round(Number((e.target as HTMLInputElement).value));
-  if (Number.isFinite(n)) visual({ fontSize: Math.min(45, Math.max(1, n)) });
+function onFontSize(event: Event) {
+  const value = Math.round(Number((event.target as HTMLInputElement).value));
+
+  if (Number.isFinite(value)) {
+    visual({ fontSize: Math.min(45, Math.max(1, value)) });
+  }
 }
 
-function onColor(field: ColorField, e: Event) {
-  const hex = (e.target as HTMLInputElement).value;
+function onColor(field: ColorField, event: Event) {
+  const hex = (event.target as HTMLInputElement).value;
   visual({ [field]: hexToRgba(hex, props.visuals[field]) });
 }
 
 const noBorder = computed(() => isNoBorder(props.visuals.borderColor));
 
-function onNoBorder(on: boolean) {
-  if (on) {
+function onNoBorder(enabled: boolean) {
+  if (enabled) {
     visual({ borderColor: NO_BORDER });
   } else {
     emit("clear", "borderColor");
   }
 }
 
-function presetStyle(p: LabelPreset) {
+function presetStyle(preset: LabelPreset) {
   return {
-    color: rgbaCss(p.text),
-    background: rgbaCss(p.background),
-    border: `1px solid ${rgbaCss(p.border)}`,
+    color: rgbaCss(preset.text),
+    background: rgbaCss(preset.background),
+    border: `1px solid ${rgbaCss(preset.border)}`,
   };
 }
 
 /** Aplica texto, fundo e borda do preset; com "sem borda" marcado, a borda continua invisível. */
-function applyPreset(p: LabelPreset) {
+function applyPreset(preset: LabelPreset) {
   visual({
-    textColor: p.text,
-    backgroundColor: p.background,
-    borderColor: noBorder.value ? NO_BORDER : p.border,
+    textColor: preset.text,
+    backgroundColor: preset.background,
+    borderColor: noBorder.value ? NO_BORDER : preset.border,
   });
 }
 
-function onSoundId(e: Event) {
-  const id = Number((e.target as HTMLSelectElement).value);
+function onSoundId(event: Event) {
+  const id = Number((event.target as HTMLSelectElement).value);
   visual({
     sound: id ? { id, volume: props.visuals.sound?.volume ?? 300 } : null,
   });
 }
 
-function onVolume(e: Event) {
+function onVolume(event: Event) {
   const sound = props.visuals.sound;
-  if (!sound) return;
-  const n = Math.round(Number((e.target as HTMLInputElement).value));
-  if (Number.isFinite(n)) {
-    visual({ sound: { id: sound.id, volume: Math.min(300, Math.max(0, n)) } });
+
+  if (!sound) {
+    return;
+  }
+
+  const value = Math.round(Number((event.target as HTMLInputElement).value));
+
+  if (Number.isFinite(value)) {
+    visual({
+      sound: { id: sound.id, volume: Math.min(300, Math.max(0, value)) },
+    });
   }
 }
 
-function onEffectColor(e: Event) {
-  const color = (e.target as HTMLSelectElement).value;
+function onEffectColor(event: Event) {
+  const color = (event.target as HTMLSelectElement).value;
   visual({
     effect: color ? { color, temp: props.visuals.effect?.temp ?? false } : null,
   });
@@ -248,6 +254,7 @@ function onEffectColor(e: Event) {
 
 function onEffectTemp(temp: boolean) {
   const effect = props.visuals.effect;
+
   if (effect) {
     visual({
       effect: {
@@ -258,20 +265,29 @@ function onEffectTemp(temp: boolean) {
   }
 }
 
-function onMinimapToggle(e: Event) {
-  const on = (e.target as HTMLSelectElement).value === "on";
+function onMinimapToggle(event: Event) {
+  const enabled = (event.target as HTMLSelectElement).value === "on";
   visual({
-    minimapIcon: on ? { size: 1, color: "White", shape: "Circle" } : null,
+    minimapIcon: enabled ? { size: 1, color: "White", shape: "Circle" } : null,
   });
 }
 
-function onMinimap(field: "size" | "color" | "shape", e: Event) {
+function onMinimap(field: "size" | "color" | "shape", event: Event) {
   const icon = props.visuals.minimapIcon;
-  if (!icon) return;
-  const raw = (e.target as HTMLSelectElement).value;
+
+  if (!icon) {
+    return;
+  }
+
+  const raw = (event.target as HTMLSelectElement).value;
   const next: NonNullable<FilterVisuals["minimapIcon"]> = { ...icon };
-  if (field === "size") next.size = Number(raw) as 0 | 1 | 2;
-  else next[field] = raw;
+
+  if (field === "size") {
+    next.size = Number(raw) as 0 | 1 | 2;
+  } else {
+    next[field] = raw;
+  }
+
   visual({ minimapIcon: next });
 }
 </script>
@@ -308,7 +324,7 @@ function onMinimap(field: "size" | "color" | "shape", e: Event) {
 }
 .lf-visual__preset {
   min-width: 2.25rem;
-  padding: 2px var(--ext-space-2);
+  padding: 0 var(--ext-space-2);
   font: inherit;
   font-weight: 600;
   line-height: 1.4;
@@ -316,7 +332,7 @@ function onMinimap(field: "size" | "color" | "shape", e: Event) {
 }
 .lf-visual__preset:hover,
 .lf-visual__preset:focus-visible {
-  outline: 2px solid var(--ext-accent, #fff);
+  outline: 2px solid var(--ext-gold);
   outline-offset: 1px;
 }
 .lf-visual__color {

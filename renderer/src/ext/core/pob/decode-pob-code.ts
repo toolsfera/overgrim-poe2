@@ -13,12 +13,16 @@ export async function decodePobCode(
     .replace(/-/g, "+")
     .replace(/_/g, "/")
     .replace(/\s+/g, "");
-  if (!/^[A-Za-z0-9+/]+=*$/.test(clean)) return err("not a build code");
+
+  if (!/^[A-Za-z0-9+/]+=*$/.test(clean)) {
+    return err("not a build code");
+  }
 
   let bytes: Uint8Array;
+
   try {
     const binary = atob(clean.padEnd(Math.ceil(clean.length / 4) * 4, "="));
-    bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+    bytes = Uint8Array.from(binary, (text) => text.charCodeAt(0));
   } catch {
     return err("not a build code");
   }

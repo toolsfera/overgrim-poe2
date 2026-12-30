@@ -1,6 +1,6 @@
 <template>
   <!-- [ext] cada grupo numa caixa; atalhos sem grupo dividem uma só -->
-  <ExtSection
+  <AppSection
     v-for="group of groups"
     :key="group.title"
     :title="t(group.title)"
@@ -11,13 +11,13 @@
       :schema="item"
       :repeated="repeated"
     />
-  </ExtSection>
+  </AppSection>
 </template>
 
 <script setup lang="ts">
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
-import { ExtSection } from "@/ext/ui/components"; // [ext]
+import { AppSection } from "@/ext/ui/components"; // [ext]
 
 import SettingsHotkey, {
   HotkeySchema as SingleHotkey,

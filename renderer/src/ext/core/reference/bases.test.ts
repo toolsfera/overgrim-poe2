@@ -50,9 +50,13 @@ const JSON_DATA = JSON.stringify({
 });
 
 function data() {
-  const r = parseBaseData(JSON_DATA);
-  if (r.isErr()) throw new Error(JSON.stringify(r.error));
-  return r.value;
+  const result = parseBaseData(JSON_DATA);
+
+  if (result.isErr()) {
+    throw new Error(JSON.stringify(result.error));
+  }
+
+  return result.value;
 }
 
 describe("parseBaseData", () => {
@@ -68,7 +72,10 @@ describe("parseBaseData", () => {
       stats: { damage: 27, crit: 5, aps: 1.15, dps: 31.1 },
     });
     expect(crude.stats.damage).toBe(10.5);
-    expect(crude.damage.map((d) => d.kind)).toEqual(["physical", "fire"]);
+    expect(crude.damage.map((damage) => damage.kind)).toEqual([
+      "physical",
+      "fire",
+    ]);
     expect(boots.stats).toEqual({ energyShield: 27 });
     expect(boots.subType).toBe("Energy Shield");
     expect(charm).toMatchObject({
@@ -79,10 +86,12 @@ describe("parseBaseData", () => {
   });
 
   it("aponta o campo errado", () => {
-    const r = parseBaseData(
+    const result = parseBaseData(
       JSON.stringify({ bases: [{ name: "X", type: "Bow", level: "1" }] }),
     );
-    expect(r.isErr() && r.error).toMatchObject({ path: "$.bases[0].level" });
+    expect(result.isErr() && result.error).toMatchObject({
+      path: "$.bases[0].level",
+    });
   });
 });
 
@@ -90,7 +99,7 @@ describe("consulta", () => {
   it("conta classes e escolhe as colunas com valor", () => {
     const list = data();
     expect(baseClasses(list).get("Bow")).toBe(2);
-    expect(statColumns(list.filter((b) => b.type === "Bow"))).toEqual([
+    expect(statColumns(list.filter((item) => item.type === "Bow"))).toEqual([
       "damage",
       "crit",
       "aps",
@@ -100,13 +109,13 @@ describe("consulta", () => {
 
   it("ordena por coluna e deixa quem não tem valor no fim", () => {
     const list = data();
-    expect(sortBases(list, "dps", "desc").map((b) => b.name)).toEqual([
+    expect(sortBases(list, "dps", "desc").map((base) => base.name)).toEqual([
       "Dualstring Bow",
       "Crude Bow",
       "Lattice Sandals",
       "Staunching Charm",
     ]);
-    expect(sortBases(list, "name", "asc").map((b) => b.name)[0]).toBe(
+    expect(sortBases(list, "name", "asc").map((base) => base.name)[0]).toBe(
       "Crude Bow",
     );
   });

@@ -26,31 +26,33 @@ describe("parseBuildPlan", () => {
     });
 
     it("normaliza o id das gemas, que vem com prefixos Gem/ e Gems/", () => {
-      const all = plan.gems.flatMap((g) => [g, ...g.supports]);
+      const all = plan.gems.flatMap((gem) => [gem, ...gem.supports]);
       const prefixes = new Set(
-        all.map((g) => g.metadataPath.slice(0, -g.gemId.length)),
+        all.map((support) =>
+          support.metadataPath.slice(0, -support.gemId.length),
+        ),
       );
       expect(prefixes).toEqual(
         new Set(["Metadata/Items/Gem/", "Metadata/Items/Gems/"]),
       );
-      expect(all.every((g) => !g.gemId.includes("/"))).toBe(true);
+      expect(all.every((support) => !support.gemId.includes("/"))).toBe(true);
       expect(
-        plan.gems.filter((g) => g.gemId === "SkillGemUnearth"),
+        plan.gems.filter((gem) => gem.gemId === "SkillGemUnearth"),
       ).toHaveLength(3);
     });
 
     it("lê os supports de cada gema", () => {
       const volcano = plan.gems.find(
-        (g) => g.gemId === "SkillGemVolcano" && g.levels.min === 1,
+        (gem) => gem.gemId === "SkillGemVolcano" && gem.levels.min === 1,
       );
-      expect(volcano?.supports.map((s) => s.gemId)).toEqual([
+      expect(volcano?.supports.map((support) => support.gemId)).toEqual([
         "SupportGemOverabundance",
         "SupportGemFireInfusion",
       ]);
     });
 
     it("lê os slots, incluindo únicos, troca de arma, frascos e charms", () => {
-      const ids = plan.slots.map((s) => s.inventoryId);
+      const ids = plan.slots.map((slot) => slot.inventoryId);
       expect(ids).toEqual(
         expect.arrayContaining([
           "Helm1",
@@ -61,10 +63,12 @@ describe("parseBuildPlan", () => {
         ]),
       );
       expect(
-        plan.slots.find((s) => s.inventoryId === "Boots1")?.uniqueName,
+        plan.slots.find((slot) => slot.inventoryId === "Boots1")?.uniqueName,
       ).toBe("Bones of Ullr");
-      const charms = plan.slots.filter((s) => s.inventoryId === "Trinket1");
-      expect(charms.map((c) => c.x).sort()).toEqual([2, 3, 4]);
+      const charms = plan.slots.filter(
+        (slot) => slot.inventoryId === "Trinket1",
+      );
+      expect(charms.map((charm) => charm.x).sort()).toEqual([2, 3, 4]);
     });
   });
 

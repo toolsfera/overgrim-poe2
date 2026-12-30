@@ -6,14 +6,16 @@ import { STRICTNESS_NAMES, type StrictnessLevel } from "./types";
 
 const soft = parseFilter(readPublicFile("ext-data/loot-filter/default.filter"));
 
-function firstDiff(a: string, b: string): string | null {
-  const la = a.split("\n");
-  const lb = b.split("\n");
-  for (let i = 0; i < Math.max(la.length, lb.length); i++) {
-    if (la[i] !== lb[i]) {
-      return `linha ${i + 1}:\n  gerado:    ${la[i]}\n  publicado: ${lb[i]}`;
+function firstDiff(left: string, right: string): string | null {
+  const list = left.split("\n");
+  const lineList = right.split("\n");
+
+  for (let i = 0; i < Math.max(list.length, lineList.length); i++) {
+    if (list[i] !== lineList[i]) {
+      return `linha ${i + 1}:\n  gerado:    ${list[i]}\n  publicado: ${lineList[i]}`;
     }
   }
+
   return null;
 }
 

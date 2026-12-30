@@ -56,7 +56,7 @@ describe("waystoneInputFromItem", () => {
       monsterEffectiveness: 45,
       revives: 0,
     });
-    expect(input.mods.map((m) => m.statRef)).toEqual(
+    expect(input.mods.map((mod) => mod.statRef)).toEqual(
       expect.arrayContaining([
         "Monsters are Armoured",
         "Players are periodically Cursed with Temporal Chains",

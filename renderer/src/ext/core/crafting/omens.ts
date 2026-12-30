@@ -85,7 +85,7 @@ const RULES: Array<[OmenGroupId, RegExp]> = [
 ];
 
 export function omenGroup(omen: Omen): OmenGroupId {
-  return RULES.find(([, re]) => re.test(omen.text))?.[0] ?? "other";
+  return RULES.find(([, exp]) => exp.test(omen.text))?.[0] ?? "other";
 }
 
 export interface OmenSection {
@@ -96,11 +96,13 @@ export interface OmenSection {
 /** Presságios por grupo, na ordem da tela; grupos vazios somem. */
 export function omenSections(omens: Omen[]): OmenSection[] {
   const byGroup = new Map<OmenGroupId, Omen[]>();
+
   for (const omen of omens) {
     const id = omenGroup(omen);
     byGroup.set(id, [...(byGroup.get(id) ?? []), omen]);
   }
-  return OMEN_GROUPS.filter((g) => byGroup.has(g.id)).map((group) => ({
+
+  return OMEN_GROUPS.filter((spec) => byGroup.has(spec.id)).map((group) => ({
     group,
     omens: byGroup.get(group.id)!,
   }));
@@ -111,7 +113,11 @@ const PREAMBLE = /^While this item is active in your inventory,?\s*/i;
 /** A frase sem o "enquanto estiver ativo no inventário", que vale para todos. */
 export function omenEffectEn(text: string): string {
   const body = text.replace(PREAMBLE, "").trim();
-  if (!body) return "";
+
+  if (!body) {
+    return "";
+  }
+
   const sentence = body[0].toUpperCase() + body.slice(1);
   return /[.!?]$/.test(sentence) ? sentence : `${sentence}.`;
 }
@@ -126,9 +132,11 @@ export function omenEffect(
   locale: string,
 ): { text: string; translated: boolean } {
   const entry = translations[omen.id];
+
   if (locale === "pt" && entry && entry.en === omen.text) {
     return { text: entry.pt, translated: true };
   }
+
   return { text: omenEffectEn(omen.text), translated: locale !== "pt" };
 }
 
@@ -149,10 +157,14 @@ export function omenEffectParts(
 export function parseOmens(json: string): Result<Omen[], JsonReadError> {
   return readJson(json, (raw) => {
     const root = asObject(raw, "$");
-    if (!Array.isArray(root.omens)) throw new FieldError("$.omens", "array");
-    return root.omens.map((o, i) => {
+
+    if (!Array.isArray(root.omens)) {
+      throw new FieldError("$.omens", "array");
+    }
+
+    return root.omens.map((omen, i) => {
       const path = `$.omens[${i}]`;
-      const obj = asObject(o, path);
+      const obj = asObject(omen, path);
       return {
         id: requiredString(obj, "id", path),
         name: requiredString(obj, "name", path),
@@ -170,6 +182,7 @@ export function parseOmenTranslations(
     const root = asObject(raw, "$");
     const omens = asObject(root.omens, "$.omens");
     const out: OmenTranslations = {};
+
     for (const [id, value] of Object.entries(omens)) {
       const path = `$.omens.${id}`;
       const obj = asObject(value, path);
@@ -178,6 +191,32 @@ export function parseOmenTranslations(
         pt: requiredString(obj, "pt", path),
       };
     }
+
     return out;
   });
+}
+
+/** O que o presságio limita: pôr só um lado da peça, ou o que sai dela. */
+export const OMEN_AIMS = ["prefix", "suffix", "remove"] as const;
+export type OmenAim = (typeof OMEN_AIMS)[number];
+export type OmenAimDetail =
+  OmenAim | `remove_${"prefix" | "suffix"}` | `most_${"prefix" | "suffix"}`;
+
+/** Lido do texto em inglês do jogo, que é o que não muda com o idioma. */
+export function omenAim({
+  text,
+}: Pick<Omen, "text">): OmenAimDetail | undefined {
+  const side = /(?:only|maximum number of) (prefix|suffix)/i
+    .exec(text)?.[1]
+    .toLowerCase() as "prefix" | "suffix" | undefined;
+
+  if (side && /maximum number of/i.test(text)) {
+    return `most_${side}`;
+  }
+
+  if (/will remove/i.test(text)) {
+    return side ? `remove_${side}` : "remove";
+  }
+
+  return side;
 }

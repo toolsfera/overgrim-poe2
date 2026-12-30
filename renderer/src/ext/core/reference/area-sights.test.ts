@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { parseAreaSights, sightRows } from "./area-sights";
+import { fightsFirst, parseAreaSights, sightRows } from "./area-sights";
 import { parseCampaign, rewardKey, type QuestReward } from "./areas";
 
 const read = (file: string) =>
@@ -12,25 +12,33 @@ describe("o que há em cada área", () => {
   it("traz o chefe e o baú do Cofre Derretido, em português", () => {
     const vault = sights.get("G3_9");
     expect(vault?.name.pt).toBe("O Cofre Derretido");
-    expect(vault?.sights.map((s) => [s.kind, s.name.pt])).toEqual([
+    expect(vault?.sights.map((sight) => [sight.kind, sight.name.pt])).toEqual([
       ["boss", "Mektul, o Mestre da Forja"],
       ["chest", "Fluxo Derretido"],
     ]);
   });
 
   it("cobre toda área da campanha que não é cidade", () => {
-    const missing = campaign.areas.filter((a) => !a.town && !sights.has(a.id));
-    expect(missing.map((a) => a.id)).toEqual([]);
+    const missing = campaign.areas.filter(
+      (area) => !area.town && !sights.has(area.id),
+    );
+    expect(missing.map((area) => area.id)).toEqual([]);
   });
 
   it("não repete a chave de um lugar e só liga a recompensas que existem", () => {
     const known = new Set(campaign.rewards.map(rewardKey));
+
     for (const [id, { sights: list }] of sights) {
       const keys = sightRows(id, list, campaign.rewards, () => "open").map(
-        (r) => r.key,
+        (row) => row.key,
       );
       expect(new Set(keys).size, id).toBe(keys.length);
-      for (const s of list) if (s.reward) expect(known).toContain(s.reward);
+
+      for (const sight of list) {
+        if (sight.reward) {
+          expect(known).toContain(sight.reward);
+        }
+      }
     }
   });
 
@@ -48,7 +56,7 @@ describe("o que há em cada área", () => {
 });
 
 describe("linhas do cartão", () => {
-  const text = (v: string) => ({ en: v, pt: v });
+  const text = (text: string) => ({ en: text, pt: text });
   const reward = (quest: string): QuestReward => ({
     area: "A",
     quest,
@@ -69,11 +77,31 @@ describe("linhas do cartão", () => {
       (key) =>
         key === "A:King" ? "done" : key === "sight:A:Baú" ? "likely" : "open",
     );
-    expect(rows.map((r) => [r.key, r.state])).toEqual([
+    expect(rows.map((row) => [row.key, row.state])).toEqual([
       ["A:King", "done"],
       ["A:Sem ícone", "open"],
       ["sight:A:Chefe", "open"],
       ["sight:A:Baú", "likely"],
+    ]);
+  });
+
+  it("sobre o jogo, chefes e raros vêm antes do resto", () => {
+    const rows = sightRows(
+      "A",
+      [
+        { kind: "chest", name: text("Baú"), reward: "A:Baú" },
+        { kind: "rare", name: text("Raro") },
+        { kind: "camp", name: text("Acampamento") },
+        { kind: "boss", name: text("Chefe") },
+      ],
+      [reward("Baú")],
+      () => "open",
+    );
+    expect(fightsFirst(rows).map((row) => row.kind)).toEqual([
+      "boss",
+      "rare",
+      "chest",
+      "camp",
     ]);
   });
 });

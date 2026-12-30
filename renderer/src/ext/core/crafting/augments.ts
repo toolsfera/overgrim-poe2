@@ -89,12 +89,17 @@ export interface AugmentCellLine {
 }
 
 function groupOf(slot: string): AugmentGroupId | undefined {
-  return AUGMENT_GROUP_IDS.find((g) => AUGMENT_GROUP_SLOTS[g].includes(slot));
+  return AUGMENT_GROUP_IDS.find((group) =>
+    AUGMENT_GROUP_SLOTS[group].includes(slot),
+  );
 }
 
-const sameEffect = (a: AugmentSlotEffect | AugmentCellLine, b: typeof a) =>
-  a.lines.join("\n") === b.lines.join("\n") &&
-  a.bonded.join("\n") === b.bonded.join("\n");
+const sameEffect = (
+  left: AugmentSlotEffect | AugmentCellLine,
+  right: typeof left,
+) =>
+  left.lines.join("\n") === right.lines.join("\n") &&
+  left.bonded.join("\n") === right.bonded.join("\n");
 
 /**
  * O que o aumento faz em cada grupo de colunas. Peça específica sem linhas (ou
@@ -112,11 +117,13 @@ export function augmentCells(
   } as Record<AugmentGroupId, AugmentCellLine[]>;
 
   const generic = new Map<AugmentGroupId, AugmentSlotEffect>();
+
   for (const effect of augment.slots) {
     for (const group of GENERIC_SLOTS[effect.slot] ?? []) {
       generic.set(group, effect);
     }
   }
+
   for (const [group, effect] of generic) {
     cells[group].push({
       slots: [],
@@ -127,28 +134,44 @@ export function augmentCells(
 
   for (const effect of augment.slots) {
     const group = groupOf(effect.slot);
-    if (!group) continue;
+
+    if (!group) {
+      continue;
+    }
+
     const base = generic.get(group);
     const line: AugmentCellLine = {
       slots: [effect.slot],
       lines: effect.lines.length ? effect.lines : (base?.lines ?? []),
       bonded: effect.bonded.length ? effect.bonded : (base?.bonded ?? []),
     };
+
     // Igual ao genérico: nada a acrescentar.
-    if (base && sameEffect(line, base)) continue;
+    if (base && sameEffect(line, base)) {
+      continue;
+    }
+
     const same = cells[group].find(
-      (l) => l.slots.length && sameEffect(l, line),
+      (cell) => cell.slots.length && sameEffect(cell, line),
     );
-    if (same) same.slots.push(effect.slot);
-    else cells[group].push(line);
+
+    if (same) {
+      same.slots.push(effect.slot);
+    } else {
+      cells[group].push(line);
+    }
   }
 
   for (const group of AUGMENT_GROUP_IDS) {
     const order = AUGMENT_GROUP_SLOTS[group];
+
     for (const line of cells[group]) {
-      line.slots.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+      line.slots.sort(
+        (left, right) => order.indexOf(left) - order.indexOf(right),
+      );
     }
   }
+
   return cells;
 }
 
@@ -158,8 +181,8 @@ export function augmentCellForSlot(
   slot: string,
 ): AugmentCellLine[] {
   const line =
-    cell.find((l) => l.slots.includes(slot)) ??
-    cell.find((l) => !l.slots.length);
+    cell.find((line) => line.slots.includes(slot)) ??
+    cell.find((line) => !line.slots.length);
   return line ? [{ ...line, slots: [] }] : [];
 }
 
@@ -171,9 +194,12 @@ export function genericSlots(
   group: AugmentGroupId,
   cell: AugmentCellLine[],
 ): string[] | undefined {
-  if (group === "attack") return undefined;
-  const listed = new Set(cell.flatMap((l) => l.slots));
-  return AUGMENT_GROUP_SLOTS[group].filter((s) => !listed.has(s));
+  if (group === "attack") {
+    return undefined;
+  }
+
+  const listed = new Set(cell.flatMap((line) => line.slots));
+  return AUGMENT_GROUP_SLOTS[group].filter((text) => !listed.has(text));
 }
 
 export const AUGMENT_SECTION_IDS = [
@@ -189,17 +215,36 @@ export const AUGMENT_SECTION_IDS = [
 export type AugmentSectionId = (typeof AUGMENT_SECTION_IDS)[number];
 
 /** Seção do guia: runas comuns, runas únicas, núcleos, ídolos, ancestrais... */
-export function augmentSection(a: Augment): AugmentSectionId {
-  if (a.limitId === "AncientAugment") return "ancient";
-  if (a.limitId?.startsWith("AldursLegacy")) return "legacy";
-  if (a.type === "SoulCore") return "soulCore";
-  if (a.type === "Idol") return "idol";
-  if (a.type === "Rune") {
-    if (a.bound) return "bound";
-    if (a.limit) return "runeSpecial";
-    // Itens que criam ou melhoram runas (Legado de Aldur) não são runas comuns.
-    return a.name.endsWith(" Rune") ? "rune" : "other";
+export function augmentSection(augment: Augment): AugmentSectionId {
+  if (augment.limitId === "AncientAugment") {
+    return "ancient";
   }
+
+  if (augment.limitId?.startsWith("AldursLegacy")) {
+    return "legacy";
+  }
+
+  if (augment.type === "SoulCore") {
+    return "soulCore";
+  }
+
+  if (augment.type === "Idol") {
+    return "idol";
+  }
+
+  if (augment.type === "Rune") {
+    if (augment.bound) {
+      return "bound";
+    }
+
+    if (augment.limit) {
+      return "runeSpecial";
+    }
+
+    // Itens que criam ou melhoram runas (Legado de Aldur) não são runas comuns.
+    return augment.name.endsWith(" Rune") ? "rune" : "other";
+  }
+
   return "other";
 }
 
@@ -209,13 +254,16 @@ const TIERS = ["Lesser ", "", "Greater ", "Perfect "];
 export function runeTier(name: string): { family: string; tier: number } {
   for (let tier = TIERS.length - 1; tier > 0; tier--) {
     const prefix = TIERS[tier];
+
     if (prefix && name.startsWith(prefix)) {
       return { family: name.slice(prefix.length), tier };
     }
   }
+
   if (name.startsWith(TIERS[0])) {
     return { family: name.slice(TIERS[0].length), tier: 0 };
   }
+
   return { family: name, tier: 1 };
 }
 
@@ -227,18 +275,26 @@ export function augmentSections(
   augments: Augment[],
 ): Array<{ id: AugmentSectionId; augments: Augment[] }> {
   return AUGMENT_SECTION_IDS.map((id) => {
-    const list = augments.filter((a) => augmentSection(a) === id);
+    const list = augments.filter((augment) => augmentSection(augment) === id);
+
     if (id === "rune") {
-      list.sort((a, b) => {
-        const ta = runeTier(a.name);
-        const tb = runeTier(b.name);
-        return ta.family.localeCompare(tb.family) || ta.tier - tb.tier;
+      list.sort((left, right) => {
+        const leftTier = runeTier(left.name);
+        const rightTier = runeTier(right.name);
+        return (
+          leftTier.family.localeCompare(rightTier.family) ||
+          leftTier.tier - rightTier.tier
+        );
       });
     } else {
-      list.sort((a, b) => a.level - b.level || a.name.localeCompare(b.name));
+      list.sort(
+        (left, right) =>
+          left.level - right.level || left.name.localeCompare(right.name),
+      );
     }
+
     return { id, augments: list };
-  }).filter((s) => s.augments.length);
+  }).filter((text) => text.augments.length);
 }
 
 /**
@@ -258,12 +314,16 @@ export function englishStatRef(line: string): {
   // Faixa do PoB ("(5-8)") é um valor só, mostrado como está.
   const ref = body.replace(
     /\(\d+(?:\.\d+)?-\d+(?:\.\d+)?\)|\d+(?:\.\d+)?/g,
-    (n) => {
-      values.push(n);
+    (match) => {
+      values.push(match);
       return "#";
     },
   );
-  if (minus && values.length) values[0] = `-${values[0]}`;
+
+  if (minus && values.length) {
+    values[0] = `-${values[0]}`;
+  }
+
   return { ref, values, plus };
 }
 
@@ -275,12 +335,15 @@ export function statRefVariants(
   ref: string,
 ): Array<{ ref: string; negate: boolean }> {
   const out = [{ ref, negate: false }];
+
   if (/\breduced\b/.test(ref)) {
     out.push({ ref: ref.replace(/\breduced\b/, "increased"), negate: true });
   }
+
   if (/\bless\b/.test(ref)) {
     out.push({ ref: ref.replace(/\bless\b/, "more"), negate: true });
   }
+
   return out;
 }
 
@@ -290,7 +353,10 @@ export function fillValues(
   values: string[],
   plus: boolean,
 ): string | undefined {
-  if (template.split("#").length - 1 !== values.length) return undefined;
+  if (template.split("#").length - 1 !== values.length) {
+    return undefined;
+  }
+
   let i = 0;
   const text = template.replace(/#/g, () => values[i++]);
   return plus && !text.startsWith("+") ? `+${text}` : text;
@@ -299,14 +365,19 @@ export function fillValues(
 export function parseAugments(json: string): Result<Augment[], JsonReadError> {
   return readJson(json, (raw) => {
     const root = asObject(raw, "$");
+
     if (!Array.isArray(root.augments)) {
       throw new FieldError("$.augments", "array");
     }
-    return root.augments.map((a, i) => {
+
+    return root.augments.map((left, i) => {
       const path = `$.augments[${i}]`;
-      const obj = asObject(a, path);
-      if (!Array.isArray(obj.slots))
+      const obj = asObject(left, path);
+
+      if (!Array.isArray(obj.slots)) {
         throw new FieldError(`${path}.slots`, "array");
+      }
+
       return {
         name: requiredString(obj, "name", path),
         type: requiredString(obj, "type", path),
@@ -314,13 +385,13 @@ export function parseAugments(json: string): Result<Augment[], JsonReadError> {
         limit: optionalNumber(obj, "limit", path) ?? null,
         limitId: optionalString(obj, "limitId", path) ?? null,
         bound: obj.bound === true,
-        slots: obj.slots.map((s, j) => {
-          const sp = `${path}.slots[${j}]`;
-          const so = asObject(s, sp);
+        slots: obj.slots.map((slot, index) => {
+          const text = `${path}.slots[${index}]`;
+          const object = asObject(slot, text);
           return {
-            slot: requiredString(so, "slot", sp),
-            lines: stringList(so.lines, `${sp}.lines`),
-            bonded: stringList(so.bonded, `${sp}.bonded`),
+            slot: requiredString(object, "slot", text),
+            lines: stringList(object.lines, `${text}.lines`),
+            bonded: stringList(object.bonded, `${text}.bonded`),
           };
         }),
       };
@@ -329,8 +400,9 @@ export function parseAugments(json: string): Result<Augment[], JsonReadError> {
 }
 
 function stringList(raw: unknown, path: string): string[] {
-  if (!Array.isArray(raw) || raw.some((v) => typeof v !== "string")) {
+  if (!Array.isArray(raw) || raw.some((value) => typeof value !== "string")) {
     throw new FieldError(path, "string[]");
   }
+
   return raw as string[];
 }

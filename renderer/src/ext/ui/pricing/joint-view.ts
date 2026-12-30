@@ -29,6 +29,8 @@ export interface JointView {
         worn?: boolean;
         /** Qual peça sai, quando ela cabe em mais de um lugar. */
         replaces?: string;
+        /** Explicação detalhada do cálculo para o ícone de informação. */
+        explain?: { title: string; body: string };
       }
     | undefined
   >;
@@ -53,14 +55,29 @@ export function createJointView(
 
 export const useJointView = () => inject(JOINT_VIEW, null);
 
+/** Quem publicou por último em cada campo: ao mudar de coluna, a tela que sai não apaga a que entrou. */
+const owners = new WeakMap<object, symbol>();
+
 /** Publica a conclusão de uma tela enquanto ela existir. */
 export function publishTo<K extends "answer" | "orb" | "destination">(
   key: K,
   value: () => JointView[K]["value"],
 ): void {
   const joint = useJointView();
-  if (!joint) return;
+
+  if (!joint) {
+    return;
+  }
+
   const target = joint[key] as ShallowRef<JointView[K]["value"]>;
-  watchEffect(() => (target.value = value()));
-  onScopeDispose(() => (target.value = undefined));
+  const ownKey = Symbol(key);
+  watchEffect(() => {
+    owners.set(target, ownKey);
+    target.value = value();
+  });
+  onScopeDispose(() => {
+    if (owners.get(target) === ownKey) {
+      target.value = undefined;
+    }
+  });
 }

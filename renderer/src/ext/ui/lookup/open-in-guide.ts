@@ -29,6 +29,7 @@ export interface LookupTarget {
  */
 export function prepareGuide(target: LookupTarget): string {
   const query = target.label;
+
   switch (target.kind) {
     case "unique":
       guideQueries.ranking = query;
@@ -51,7 +52,10 @@ export function prepareGuide(target: LookupTarget): string {
       gemsState.query = query;
       break;
     case "base":
-      if (target.group) basesState.itemClass = target.group;
+      if (target.group) {
+        basesState.itemClass = target.group;
+      }
+
       basesState.runic = isRunicVariant(target.id);
       // A base procurada tem de aparecer, sirva ou não para a build.
       basesState.forBuild = false;
@@ -63,5 +67,6 @@ export function prepareGuide(target: LookupTarget): string {
       campaignState.query = query;
       break;
   }
+
   return GUIDE_WIDGET[target.kind];
 }

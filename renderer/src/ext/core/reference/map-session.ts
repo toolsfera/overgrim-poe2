@@ -44,10 +44,14 @@ export function newMapSession(
 }
 
 /** Acumula o segmento quando muda de área, pausa ou encerra a sessão. */
-export function settleSession(session: MapSession, at: number): MapSession {
+export function settleSession(session: MapSession, time: number): MapSession {
   const segment = session.segment;
-  if (!segment) return session;
-  const delta = Math.max(0, at - segment.since);
+
+  if (!segment) {
+    return session;
+  }
+
+  const delta = Math.max(0, time - segment.since);
   return {
     ...session,
     duration: session.duration + delta,
@@ -60,10 +64,10 @@ export function settleSession(session: MapSession, at: number): MapSession {
   };
 }
 
-export function resumeSession(session: MapSession, at: number): MapSession {
+export function resumeSession(session: MapSession, time: number): MapSession {
   return session.segment
     ? session
-    : { ...session, segment: { since: at, mapId: null } };
+    : { ...session, segment: { since: time, mapId: null } };
 }
 
 /** Os mapas do Atlas usam IDs Map... no log. Áreas desconhecidas admitem início manual. */
@@ -73,12 +77,15 @@ export function isAtlasZone(zone: string): boolean {
 
 function enterMap(
   session: MapSession,
-  at: number,
+  time: number,
   area: string,
   instance: string | null,
   level?: number,
 ): MapSession {
-  if (!session.segment) return session;
+  if (!session.segment) {
+    return session;
+  }
+
   const current = session.maps.find((map) => map.id === session.segment?.mapId);
   // Sem seed, só repetimos a área enquanto o jogador ainda está nela.
   const known = instance
@@ -86,9 +93,12 @@ function enterMap(
     : current?.instance === null && current.area === area
       ? current
       : undefined;
-  if (known && known.id === current?.id) return session;
 
-  const settled = settleSession(session, at);
+  if (known && known.id === current?.id) {
+    return session;
+  }
+
+  const settled = settleSession(session, time);
   const entry: MapVisit = known ?? {
     id: session.maps.length + 1,
     instance,
@@ -101,25 +111,30 @@ function enterMap(
   return {
     ...settled,
     maps: known ? settled.maps : [...settled.maps, entry],
-    segment: { since: at, mapId: entry.id },
+    segment: { since: time, mapId: entry.id },
   };
 }
 
 function enterZone(
   session: MapSession,
   event: LoadZoneEvent,
-  at: number,
+  time: number,
 ): MapSession {
   const zone = event.zone.toLowerCase();
+
   if (isAtlasZone(zone)) {
     const instance =
       Number.isInteger(event.seed) && event.seed > 1
         ? `${zone}:${event.seed}`
         : null;
-    return enterMap(session, at, zone, instance, event.areaLevel);
+    return enterMap(session, time, zone, instance, event.areaLevel);
   }
-  if (session.segment?.mapId == null) return session;
-  return resumeSession(settleSession(session, at), at);
+
+  if (session.segment?.mapId == null) {
+    return session;
+  }
+
+  return resumeSession(settleSession(session, time), time);
 }
 
 function logDeath(session: MapSession): MapSession {
@@ -142,31 +157,45 @@ export function trackMapEvent(
     !session.segment ||
     !Number.isFinite(event.ts) ||
     event.ts + 999 < session.segment.since
-  )
+  ) {
     return session;
-  const at = Math.max(session.segment.since, event.ts);
-  if (event.type === "load-zone") return enterZone(session, event, at);
-  if (event.type === "game-start" || event.type === "login") {
-    return resumeSession(settleSession(session, at), at);
   }
+
+  const time = Math.max(session.segment.since, event.ts);
+
+  if (event.type === "load-zone") {
+    return enterZone(session, event, time);
+  }
+
+  if (event.type === "game-start" || event.type === "login") {
+    return resumeSession(settleSession(session, time), time);
+  }
+
   if (event.type === "level-up") {
     return session.character === event.charName
       ? session
       : { ...session, character: event.charName };
   }
+
   if (event.type === "player-death" && session.character === event.charName) {
     return logDeath(session);
   }
+
   return session;
 }
 
 export function enterManualMap(
   session: MapSession,
-  at: number,
+  time: number,
   area: string,
 ): MapSession {
   return session.segment
-    ? enterMap(resumeSession(settleSession(session, at), at), at, area, null)
+    ? enterMap(
+        resumeSession(settleSession(session, time), time),
+        time,
+        area,
+        null,
+      )
     : session;
 }
 
@@ -174,11 +203,11 @@ export function setMapOutcome(
   session: MapSession,
   id: number,
   outcome: MapOutcome,
-  at: number,
+  time: number,
 ): MapSession {
   const current =
     id === session.segment?.mapId && outcome !== "pending"
-      ? resumeSession(settleSession(session, at), at)
+      ? resumeSession(settleSession(session, time), time)
       : session;
   return {
     ...current,

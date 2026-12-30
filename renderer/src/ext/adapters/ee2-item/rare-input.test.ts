@@ -79,15 +79,78 @@ Item Level: 80
 35% reduced Attribute Requirements
 `;
     const input = rareInputFromItem(parseClipboard(boots)._unsafeUnwrap());
-    expect(input.mods.map((m) => m.label)).toEqual([
+    expect(input.mods.map((mod) => mod.label)).toEqual([
       "35% reduced Attribute Requirements",
     ]);
   });
 
   it("sem cópia avançada não há tiers", () => {
     const plain = RING.split("\n")
-      .filter((l) => !l.startsWith("{"))
+      .filter((line) => !line.startsWith("{"))
       .join("\n");
     expect(hasModTiers(parseClipboard(plain)._unsafeUnwrap())).toBe(false);
+  });
+
+  it("normaliza tags em português para as chaves canônicas da estimativa", async () => {
+    const { normalizeRareTags } = await import("./rare-input");
+    expect(
+      normalizeRareTags(["Gema", "Lacaio"], [
+        {
+          stat: { ref: "+# to Level of all Minion Skills" },
+          translation: { string: "+# to Level of all Minion Skills" },
+        },
+      ] as never),
+    ).toEqual(["gem", "minion"]);
+    expect(
+      normalizeRareTags(["Velocidade", "Lacaio"], [
+        {
+          stat: {
+            ref: "Allies in your Presence have #% increased Attack Speed",
+          },
+          translation: {
+            string: "Allies in your Presence have #% increased Attack Speed",
+          },
+        },
+      ] as never),
+    ).toEqual(["speed", "minion"]);
+    expect(
+      normalizeRareTags(["Dano", "Lacaio"], [
+        {
+          stat: { ref: "Allies in your Presence deal #% increased Damage" },
+          translation: {
+            string: "Allies in your Presence deal #% increased Damage",
+          },
+        },
+      ] as never),
+    ).toEqual(["damage", "minion"]);
+    expect(
+      normalizeRareTags(
+        ["Vida", "Escudo de Energia", "Resistência"],
+        [] as never,
+      ),
+    ).toEqual(["life", "energy shield", "resistance"]);
+  });
+
+  it("lê o texto do mod só quando nenhuma tag foi entendida", async () => {
+    const { normalizeRareTags } = await import("./rare-input");
+    const penetration = [
+      {
+        stat: { ref: "Damage Penetrates #% Fire Resistance" },
+        translation: { string: "Damage Penetrates #% Fire Resistance" },
+      },
+    ] as never;
+    expect(normalizeRareTags(["Damage", "Elemental"], penetration)).toEqual([
+      "Damage",
+      "Elemental",
+    ]);
+    expect(normalizeRareTags([], penetration)).toEqual([]);
+    expect(
+      normalizeRareTags([], [
+        {
+          stat: { ref: "+#% to Fire Resistance" },
+          translation: { string: "+#% to Fire Resistance" },
+        },
+      ] as never),
+    ).toEqual(["resistance", "elemental"]);
   });
 });

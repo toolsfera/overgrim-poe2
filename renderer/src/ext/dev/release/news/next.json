@@ -1,0 +1,133 @@
+{
+  "title": {
+    "pt": "Ajustes no Overgrim e guia de mecânicas",
+    "en": "Overgrim fixes and League Mechanics guide"
+  },
+  "changes": [
+    {
+      "type": "changed",
+      "pt": "Janelas redesenhadas: o próximo passo no alto, cada assunto na sua faixa e mais respiro, também na janela solta.",
+      "en": "Redesigned windows: the next step on top, one band per subject and more breathing room, floating windows included."
+    },
+    {
+      "type": "changed",
+      "pt": "Gemas sobre o jogo: a lista fixa mostra a troca de agora e as próximas e, também no Modo Corte, cada habilidade tem o nome no alto.",
+      "en": "Gems over the game: the pinned list shows the current swap and the next ones and, in Cut mode too, each skill has its name on top."
+    },
+    {
+      "type": "changed",
+      "pt": "Ctrl+D: a resposta com a arte do item no alto, preço de um lado, build e craft do outro, e mais anúncios à vista depois da busca.",
+      "en": "Ctrl+D: the answer with the item art on top, price on one side, build and craft on the other, and more listings in view after a search."
+    },
+    {
+      "type": "changed",
+      "pt": "Verificador de build: sua peça ao lado da do guia. Gemas e O que ajuda mantêm a habilidade à vista. A releitura mostra o progresso.",
+      "en": "Build Checker: compare your item to the guide’s, keep the chosen skill visible in Gems and What helps, and see build refresh progress."
+    },
+    {
+      "type": "added",
+      "pt": "Faixa de experiência: chefes, raros e depois o resto, sem nome cortado. Na cidade ela encolhe, e o botão de esconder fica dentro.",
+      "en": "Experience strip: bosses, rares, then the rest, with no cut names. It shrinks in town, with the hide button inside."
+    },
+    {
+      "type": "added",
+      "pt": "Overlay V3 com menu no topo, coluna lateral e O Decisor com atalhos de HUD. Ao voltar ao jogo, o overlay reabre se estava aberto.",
+      "en": "V3 overlay with a top menu, side column and The Decider HUD shortcuts. The overlay reopens if it was open when you left the game."
+    },
+    {
+      "type": "changed",
+      "pt": "Primeiro contato: boas-vindas novas, tour de um minuto e, em cada janela, o que falta e o botão que resolve.",
+      "en": "First contact: new welcome, a one-minute tour and, in each window, what is missing and the button that solves it."
+    },
+    {
+      "type": "changed",
+      "pt": "Configurações por assunto, com busca que acha a opção dentro da página, e formulário de contato mais claro.",
+      "en": "Settings split by subject, with a search that finds the option inside the page, and a clearer contact form."
+    },
+    {
+      "type": "changed",
+      "pt": "Mecânicas da liga explicam todas as recompensas, como usar cada uma e formas rúnicas na Expedição, com ícones nos textos.",
+      "en": "League Mechanics explains all rewards, how to use each one and Expedition runeshapes, with inline item icons."
+    },
+    {
+      "type": "changed",
+      "pt": "Endgame ganhou Por onde começar e Passivas do Atlas: o que fazer em cada etapa e a árvore com a rota passo a passo.",
+      "en": "Endgame gained Where to start and Atlas passives: what to do at each stage and the tree with a step-by-step route."
+    },
+    {
+      "type": "added",
+      "pt": "História: 33 novos personagens e chefes nos Atos 2 a 6, resumo dos lugares e retratos para os 110 chefes e raros da campanha.",
+      "en": "Lore: 33 new characters and bosses across Acts 2-6, place summaries and portraits for the 110 campaign bosses and rares."
+    },
+    {
+      "type": "fixed",
+      "pt": "Antes e depois avisa quando nada mudou (ou só corrompeu) e exibe selo de corrompido ou travado sem pedir orbe.",
+      "en": "Before and after warns when nothing changed (including corrupted-only) and shows a locked badge without the orb prompt."
+    },
+    {
+      "type": "fixed",
+      "pt": "14 itens únicos que estavam sem nome nos dados (como Chifres de Brynden) agora são reconhecidos em todos os idiomas.",
+      "en": "14 previously nameless unique items (including Horns of Brynden) are now recognized in all languages."
+    },
+    {
+      "type": "fixed",
+      "pt": "História não trava os Atos 2 a 6 quando outro jogador upa na cidade, mantém a área mais adiantada e usa o nível como reserva.",
+      "en": "Lore no longer locks Acts 2-6 when another player levels in town, keeps the furthest area, and falls back to character level."
+    },
+    {
+      "type": "changed",
+      "pt": "Filtro de loot: ouça cada som e veja o que o dispara, e escolha uma forma no mapa para cada tipo de item.",
+      "en": "Loot filter: hear each sound and see what sets it off, and pick a map shape for each kind of item."
+    },
+    {
+      "type": "added",
+      "pt": "Skin nova, Sem-Marca: a primeira clara, em branco, preto e vermelho. O Encapuzado agora é o logo em todas as skins.",
+      "en": "New skin, The Unmarked: the first light one, in white, black and red. The hooded one is now the logo in every skin."
+    },
+    {
+      "type": "changed",
+      "pt": "Jogo em português com itens ou habilidades em inglês: o app segue as opções do jogo e mostra os nomes como você os vê lá.",
+      "en": "Game in Portuguese with English item or skill names: the app follows the game options and shows names as you see them there."
+    },
+    {
+      "type": "changed",
+      "pt": "Compra em tabela, com cada atributo na sua coluna e o melhor em destaque, e Preço rápido com moedas, variação e alfinete.",
+      "en": "Buying as a table, one column per mod with the best one highlighted, and Quick price with currencies, change and pins."
+    },
+    {
+      "type": "added",
+      "pt": "Opções para abrir com o Windows e ativar atualização automática nas configurações (ambas vêm desligadas).",
+      "en": "Added settings switches to start with Windows and enable automatic updates (both off by default)."
+    },
+    {
+      "type": "fixed",
+      "pt": "Organizar janelas agora ignora os widgets fixos do jogo, que ficam esmaecidos atrás do overlay sem quebrar o encaixe.",
+      "en": "Organize windows now ignores pinned in-game HUD widgets, which dim behind the overlay without breaking window layout."
+    },
+    {
+      "type": "changed",
+      "pt": "Melhorias de interface: respiro igual em todas as janelas e tabelas que mostram mais linhas de cada vez.",
+      "en": "UI improvements: even spacing in every window and tables that show more rows at once."
+    },
+    {
+      "type": "changed",
+      "pt": "Melhorias internas: se uma janela falhar, só ela mostra o aviso, com Tentar de novo. O resto do overlay continua.",
+      "en": "Backend improvements: if a window fails, only that one shows a message, with Try again. The rest of the overlay keeps going."
+    },
+    {
+      "type": "fixed",
+      "pt": "A coluna lateral fixa continua fixa depois de reiniciar o app.",
+      "en": "The pinned side column stays pinned after restarting the app."
+    },
+    {
+      "type": "fixed",
+      "pt": "Runas, Essências e Presságios: se os dados não carregarem, um botão tenta de novo sem reiniciar o app.",
+      "en": "Runes, Essences and Omens: if the data does not load, a button tries again without restarting the app."
+    },
+    {
+      "type": "fixed",
+      "pt": "Contornos finos e o encaixe livre da Oficina voltaram a aparecer dentro do overlay.",
+      "en": "Thin outlines and the free slot in the Item Workshop show again inside the overlay."
+    }
+  ]
+}

@@ -66,7 +66,12 @@ describe("buildFit", () => {
       ],
       build,
     );
-    expect(lines.map((l) => [l.label, l.reasons.map((r) => r.kind)])).toEqual([
+    expect(
+      lines.map((line) => [
+        line.label,
+        line.reasons.map((reason) => reason.kind),
+      ]),
+    ).toEqual([
       ["+30% to Lightning Resistance", ["res"]],
       ["+12% to all Elemental Resistances", ["res"]],
       ["+80 to maximum Life", ["pool"]],
@@ -104,9 +109,12 @@ describe("buildFit", () => {
       ],
       build,
     );
-    expect(lines.map((l) => [l.label, l.reasons.map((r) => r.kind)])).toEqual([
-      ["40% increased Armour and Energy Shield", ["pool"]],
-    ]);
+    expect(
+      lines.map((line) => [
+        line.label,
+        line.reasons.map((reason) => reason.kind),
+      ]),
+    ).toEqual([["40% increased Armour and Energy Shield", ["pool"]]]);
   });
 
   it("stat pedido pelo guia conta, até de aliado; prioridade vem antes", () => {
@@ -133,7 +141,7 @@ describe("buildFit", () => {
         ],
       },
     );
-    expect(lines.map((l) => [l.label, l.reasons])).toEqual([
+    expect(lines.map((line) => [line.label, line.reasons])).toEqual([
       [
         "Allies in your Presence deal 20% increased Damage",
         [

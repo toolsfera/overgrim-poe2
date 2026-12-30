@@ -18,7 +18,9 @@ const groupOf = (skills: readonly SnapshotSkill[], id: string) =>
   skills.find(
     (group) =>
       group.enabled &&
-      group.gems.some((g) => !g.isSupport && g.enabled && g.gemId === id),
+      group.gems.some(
+        (gem) => !gem.isSupport && gem.enabled && gem.gemId === id,
+      ),
   );
 
 /** Os reforços de uma habilidade, como o PoB os tem. */
@@ -27,8 +29,8 @@ export function supportsSignature(
   id: string,
 ): string {
   return (groupOf(skills, id)?.gems ?? [])
-    .filter((g) => g.isSupport && g.enabled)
-    .map((g) => g.gemId)
+    .filter((gem) => gem.isSupport && gem.enabled)
+    .map((gem) => gem.gemId)
     .sort()
     .join();
 }
@@ -51,14 +53,23 @@ export function applySwaps(
   swaps: readonly DoneSwap[],
 ): CharacterSnapshot {
   let { skills } = character;
+
   for (const { skill, put, take } of swaps) {
     const group = groupOf(skills, skill);
-    if (!group) continue;
+
+    if (!group) {
+      continue;
+    }
+
     const gems = [...group.gems];
-    const at = gems.findIndex((g) => g.isSupport && g.name === take);
-    if (at >= 0) gems.splice(at, 1);
-    if (put)
-      gems.splice(at >= 0 ? at : gems.length, 0, {
+    const index = gems.findIndex((gem) => gem.isSupport && gem.name === take);
+
+    if (index >= 0) {
+      gems.splice(index, 1);
+    }
+
+    if (put) {
+      gems.splice(index >= 0 ? index : gems.length, 0, {
         gemId: put.id,
         name: put.name,
         level: 1,
@@ -66,7 +77,12 @@ export function applySwaps(
         isSupport: true,
         enabled: true,
       });
-    skills = skills.map((s) => (s === group ? { ...group, gems } : s));
+    }
+
+    skills = skills.map((skill) =>
+      skill === group ? { ...group, gems } : skill,
+    );
   }
+
   return { ...character, skills };
 }

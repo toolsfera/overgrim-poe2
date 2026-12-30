@@ -3,16 +3,17 @@ import path from "path";
 import { POSSIBLE_PATH } from "../../host-files/client-log-paths";
 import { guessFileLocation } from "../../host-files/utils";
 import {
+  englishNamesFromConfig,
   gameLanguageFromConfig,
-  type GameLanguage,
+  type GameFilesResponse,
 } from "../../../../ipc/ext/game-language";
 
-/** Lido na hora: o jogo regrava o arquivo quando a pessoa troca o idioma. */
+/** Lido na hora: o jogo regrava o arquivo quando a pessoa troca o idioma ou as opções de nomes. */
 export async function readGameLanguage(
   /** O caminho escolhido em Configurações; vazio usa o padrão do jogo. */
   configured: unknown,
   documentsDir: string,
-): Promise<GameLanguage | null> {
+): Promise<Pick<GameFilesResponse, "language" | "englishNames">> {
   const file =
     typeof configured === "string" && configured
       ? configured
@@ -22,10 +23,15 @@ export async function readGameLanguage(
           "Path of Exile 2",
           "poe2_production_Config.ini",
         );
+
   try {
-    return gameLanguageFromConfig(await fs.readFile(file, "utf8"));
+    const ini = await fs.readFile(file, "utf8");
+    return {
+      language: gameLanguageFromConfig(ini),
+      englishNames: englishNamesFromConfig(ini),
+    };
   } catch {
-    return null;
+    return { language: null, englishNames: { items: false, skills: false } };
   }
 }
 

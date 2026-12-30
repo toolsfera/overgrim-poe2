@@ -1,4 +1,4 @@
-// Gerado a partir das folhas de ícones; não editar à mão.
+/** Gerado a partir das folhas de ícones; não editar à mão. */
 export const GLYPHS = {
   "lamina": {
     "abyss":

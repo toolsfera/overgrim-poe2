@@ -1,0 +1,136 @@
+/*
+ * Skin clara (`mode: "light"` em core/skins/skins.ts). A paleta vem da skin; aqui muda o que na escura
+ * sai de preto: contornos, superfícies, sombras e as cores de significado, mais fortes sobre branco.
+ * Vale para o `<html>` e para a amostra de Configurações → Skins, que tem o próprio modo.
+ */
+[data-ext-mode="light"] {
+  --ext-verdict-run: #0f7a26;
+  --ext-verdict-caution: #a65400;
+  --ext-verdict-skip: #d5101d;
+  --ext-verdict-info: #0a5fc4;
+  --ext-verdict-tip: #59606d;
+  --ext-alert-line: var(--ext-glow);
+  --ext-severity-1: #8a6500;
+  --ext-severity-2: #a65400;
+  --ext-severity-3: #d5101d;
+  --ext-attr-str: #d5101d;
+  --ext-attr-dex: #0f7a26;
+  --ext-attr-int: #2c4fe0;
+  --ext-damage-fire: #cc3a00;
+  --ext-damage-cold: #0a6bc9;
+  --ext-damage-lightning: #8a6500;
+  --ext-damage-chaos: #9025b3;
+  --ext-rarity-normal: #474b55;
+  --ext-rarity-magic: #3a3be0;
+  --ext-rarity-rare: #8a6900;
+  --ext-rarity-unique: #b84800;
+  --ext-rarity-currency: #7a5d12;
+  --ext-rarity-gem: #00786f;
+
+  --ext-edge: #c6cad2;
+  --ext-edge-on: #14151a;
+  --ext-button-line: #b4b9c3;
+  --ext-field: #fff;
+  --ext-well: #f7f8fa;
+  --ext-surface: #fff;
+  --ext-cell: #f7f8fa;
+  --ext-hover: rgb(20 24 40 / 0.035);
+  --ext-selected: rgb(20 24 40 / 0.05);
+  --ext-well-shadow: inset 0 0 0 1px rgb(20 24 40 / 0.05);
+  --ext-shade: 0.24;
+  --ext-shadow: 0 2px 10px rgb(20 24 40 / 0.16);
+  --ext-tint: 0.84 calc(c * 1.25) h;
+  --ext-halo: #fff;
+  --ext-over: rgb(255 255 255 / 0.96);
+}
+
+/* O que é regra, e não token, para na amostra de uma skin escura. */
+@scope ([data-ext-mode="light"]) to (:scope .ext-sample[data-ext-mode="dark"]) {
+  /* Moldura de porcelana: branca, com a dobra em cinza claro no lugar do aço. */
+  :scope .ext-frame {
+    --rail: #d3d7de;
+  }
+  :scope .ext-frame__rail {
+    border-color: #9ba1ad;
+    box-shadow: 0 1px 3px rgb(20 24 40 / 0.18);
+  }
+  :scope :is(.ext-frame__rail--top, .ext-frame__rail--bottom) {
+    background: linear-gradient(
+      #fff,
+      #f1f3f6 40%,
+      #c9ced7 58%,
+      #fff 78%,
+      #e4e7ec
+    );
+  }
+  :scope :is(.ext-frame__rail--left, .ext-frame__rail--right) {
+    background: linear-gradient(
+      90deg,
+      #fff,
+      #f1f3f6 40%,
+      #c9ced7 58%,
+      #fff 78%,
+      #e4e7ec
+    );
+  }
+
+  :scope .ext-theme .ext-banner > * {
+    text-shadow: none;
+  }
+
+  /* A arte do jogo já contrasta com o branco: sem o clareamento da skin escura. */
+  :scope :is(.ext-duel__piece, .ext-sheet-head) > img {
+    filter: drop-shadow(0 3px 6px rgb(20 24 40 / 0.25));
+  }
+
+  /* Botão principal: vermelho cheio com letra branca, em toda opção da peça "Botão principal". */
+  :scope .ext-button--cta:not(:disabled) {
+    border-color: #a30812 !important;
+    background: linear-gradient(#e51a27, #c20c18) !important;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3) !important;
+    color: #fff !important;
+  }
+  :scope .ext-button--cta:hover:not(:disabled) {
+    background: linear-gradient(#f2303c, #d5101d) !important;
+  }
+
+  /* A escolhida da barra de baixo e o brilho do logo: preto cheio e nada de rosa. */
+  :scope .ext-decider .ext-decider__view--active {
+    background: var(--ext-gold);
+    color: #fff;
+  }
+  :scope .ext-brand .ext-brand__emblem::before {
+    display: none;
+  }
+
+  /* Legenda do meme: preta, sem o contorno que pede fundo escuro. */
+  :scope .ext-fun__bottom {
+    color: var(--ext-ink);
+    text-shadow: none;
+  }
+
+  /* Telas do EE2: a dica do item continua preta como a do jogo, com a escala de cinza dela. */
+  :scope .text-white:not([class*="bg-"], .bg-black *) {
+    color: var(--ext-ink);
+  }
+  :scope .bg-black {
+    --ext-gray-100: 243 241 240;
+    --ext-gray-200: 226 223 222;
+    --ext-gray-300: 208 205 203;
+    --ext-gray-400: 189 185 184;
+    --ext-gray-500: 172 168 166;
+    --ext-gray-600: 149 144 143;
+    --ext-gray-700: 60 57 58;
+    --ext-gray-800: 32 31 32;
+    --ext-gray-900: 17 16 17;
+  }
+  :scope :is(.text-orange-300, .text-orange-400, .text-orange-500) {
+    color: var(--ext-verdict-caution);
+  }
+  :scope :is(.text-red-300, .text-red-400, .text-red-500) {
+    color: var(--ext-verdict-skip);
+  }
+  :scope :is(.text-blue-300, .text-blue-400) {
+    color: var(--ext-verdict-info);
+  }
+}

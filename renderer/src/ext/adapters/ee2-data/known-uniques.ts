@@ -16,16 +16,30 @@ export function uniqueCatalog(): UniqueCatalog {
   const bases = new Map<string, string[]>();
   const localName = new Map<string, string>();
   const icon = new Map<string, string>();
+
   for (const item of ITEMS_ITERATOR('": "UNIQUE"')) {
     // Os dados do EE2 têm algumas entradas de único sem nome: não há o que listar.
-    if (item.namespace !== "UNIQUE" || !item.unique || !item.refName) continue;
+    if (item.namespace !== "UNIQUE" || !item.unique || !item.refName) {
+      continue;
+    }
+
     const list = bases.get(item.refName);
-    if (list) list.push(item.unique.base);
-    else bases.set(item.refName, [item.unique.base]);
-    if (!localName.has(item.refName)) localName.set(item.refName, item.name);
-    if (!icon.has(item.refName) && item.icon?.startsWith("https://"))
+
+    if (list) {
+      list.push(item.unique.base);
+    } else {
+      bases.set(item.refName, [item.unique.base]);
+    }
+
+    if (!localName.has(item.refName)) {
+      localName.set(item.refName, item.name);
+    }
+
+    if (!icon.has(item.refName) && item.icon?.startsWith("https://")) {
       icon.set(item.refName, item.icon);
+    }
   }
+
   const known = [...bases].map(([name, list]) => ({ name, bases: list }));
   return { known, localName, icon };
 }
@@ -48,18 +62,28 @@ export const liveUniquePrice: LivePrice = (name, base) => {
  * vale a primeira que tiver preço.
  */
 export function priceByName(
-  ns: "ITEM" | "GEM" | "UNIQUE",
+  namespace: "ITEM" | "GEM" | "UNIQUE",
   name: string,
 ): number | undefined {
   const ninja = usePoeninja();
+
   // Ler a taxa refaz a conta quando os preços chegam.
-  if (!ninja.xchgRate.value) return undefined;
-  if (ns !== "UNIQUE")
-    return ninja.findPriceByQuery({ ns, name })?.primaryValue;
+  if (!ninja.xchgRate.value) {
+    return undefined;
+  }
+
+  if (namespace !== "UNIQUE") {
+    return ninja.findPriceByQuery({ ns: namespace, name })?.primaryValue;
+  }
+
   for (const item of ITEM_BY_REF("UNIQUE", name) ?? []) {
     const price = item.unique && liveUniquePrice(name, item.unique.base);
-    if (price) return price;
+
+    if (price) {
+      return price;
+    }
   }
+
   return undefined;
 }
 

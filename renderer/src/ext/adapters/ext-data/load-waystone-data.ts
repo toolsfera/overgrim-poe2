@@ -31,25 +31,37 @@ async function fetchWaystoneData(): Promise<Result<WaystoneData, string>> {
     };
 
     const presets: WaystonePreset[] = [];
+
     for (const id of index.presets) {
       const file = `presets/${id}.json`;
       const parsed = parseWaystonePreset(await fetchText(file));
-      if (parsed.isErr()) return err(describe(file, parsed.error));
+
+      if (parsed.isErr()) {
+        return err(describe(file, parsed.error));
+      }
+
       presets.push(parsed.value);
     }
 
     const weights = parseWaystoneWeights(await fetchText("weights.json"));
-    if (weights.isErr()) return err(describe("weights.json", weights.error));
+
+    if (weights.isErr()) {
+      return err(describe("weights.json", weights.error));
+    }
 
     return ok({ presets, weights: weights.value });
-  } catch (e) {
-    return err(`ext-data/waystone: ${(e as Error).message}`);
+  } catch (error) {
+    return err(`ext-data/waystone: ${(error as Error).message}`);
   }
 }
 
 async function fetchText(file: string): Promise<string> {
   const response = await fetch(`${BASE}/${file}`);
-  if (!response.ok) throw new Error(`${file}: HTTP ${response.status}`);
+
+  if (!response.ok) {
+    throw new Error(`${file}: HTTP ${response.status}`);
+  }
+
   return await response.text();
 }
 

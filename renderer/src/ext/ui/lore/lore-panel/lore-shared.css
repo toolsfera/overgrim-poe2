@@ -1,0 +1,15 @@
+/* Usado no resumo do ato e nos cartões. */
+.ext-lore small {
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
+}
+.ext-lore__portrait {
+  flex: none;
+  align-self: start;
+  width: 8rem;
+}
+@container (max-width: 34rem) {
+  .ext-lore__portrait {
+    width: 5.5rem;
+  }
+}

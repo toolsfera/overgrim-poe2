@@ -8,8 +8,10 @@ const names = shallowRef<MapNames>(new Map());
 /** Nome do mapa no idioma do jogo; sem a tabela, o id do log legível. */
 export function useMapNames() {
   loadMapNames()
-    .then((r) => {
-      if (r.isOk()) names.value = r.value;
+    .then((result) => {
+      if (result.isOk()) {
+        names.value = result.value;
+      }
     })
     .catch(() => undefined);
   return (area: string) => {

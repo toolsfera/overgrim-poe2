@@ -21,7 +21,7 @@
             playAlertPreview(group.sound.id, group.sound.volume, group.type)
           "
         >
-          <ExtIcon name="sound" />{{ t("loot_filter.resale.play") }}
+          <AppIcon name="sound" />{{ t("loot_filter.resale.play") }}
         </button>
         <p class="hl-note">
           {{ t(`loot_filter.resale.group_note.${group.id}`) }}
@@ -68,7 +68,7 @@
 </template>
 
 <script setup lang="ts">
-import ExtIcon from "../components/ExtIcon.vue";
+import AppIcon from "../components/ui/AppIcon.vue";
 import { computed } from "vue";
 import { itemIcon } from "../../adapters/ee2-data/crafting-text";
 import { localizedBaseName } from "../../adapters/ee2-data/weapon-class";
@@ -82,7 +82,11 @@ const { t } = useExtI18n();
 const groups = computed(() =>
   RESALE_GROUPS.flatMap((id) => {
     const bases = resaleBases.value.filter((base) => base.group === id);
-    if (!bases.length) return [];
+
+    if (!bases.length) {
+      return [];
+    }
+
     const { visuals, type } = bases[0];
     return [{ id, bases, sound: visuals.sound, type }];
   }),

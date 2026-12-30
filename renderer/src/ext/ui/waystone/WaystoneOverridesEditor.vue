@@ -1,7 +1,7 @@
 <template>
   <div class="ext-overrides">
     <div class="ext-overrides__toolbar">
-      <ExtInput
+      <AppInput
         v-model="search"
         class="ext-overrides__search"
         type="search"
@@ -48,7 +48,7 @@
             {{ t("settings.waystone.preset_label") }}:
             {{ ruleLabel(row.presetRule) }}
           </span>
-          <ExtSelect
+          <AppSelect
             :aria-label="t('settings.waystone.decision_label')"
             :model-value="row.override?.decision ?? 'preset'"
             @change="choose(row.mod.statRef, $event)"
@@ -56,8 +56,8 @@
             <option v-for="choice in CHOICES" :key="choice" :value="choice">
               {{ t(`settings.waystone.decision.${choice}`) }}
             </option>
-          </ExtSelect>
-          <ExtSelect
+          </AppSelect>
+          <AppSelect
             v-if="row.override?.decision === 'warning'"
             :aria-label="t('settings.waystone.severity')"
             :model-value="
@@ -68,7 +68,7 @@
             <option v-for="s in SEVERITIES" :key="s" :value="s">
               {{ t(`waystone.severity.${s}`) }}
             </option>
-          </ExtSelect>
+          </AppSelect>
           <span v-else />
         </li>
       </ul>
@@ -94,7 +94,7 @@ import type {
 import type { AreaMod } from "../../adapters/ee2-data/area-mods";
 import { useExtI18n } from "../i18n";
 import { overrideRows } from "./override-rows";
-import { ExtInput, ExtSelect } from "../components";
+import { AppInput, AppSelect } from "../components";
 
 /**
  * Ajuste fino por mod, por cima dos presets ativos. Sem busca, lista só o que
@@ -108,7 +108,7 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  (e: "update:overrides", overrides: UserModOverride[]): void;
+  (event: "update:overrides", overrides: UserModOverride[]): void;
 }>();
 
 const { t } = useExtI18n();
@@ -127,7 +127,10 @@ const rows = computed(() => result.value.rows);
 const total = computed(() => result.value.total);
 
 function ruleLabel(rule: DangerRule | undefined): string {
-  if (!rule) return t("settings.waystone.preset_none");
+  if (!rule) {
+    return t("settings.waystone.preset_none");
+  }
+
   return rule.decision === "deadly"
     ? t("waystone.deadly")
     : t(`waystone.severity.${rule.severity}`);
@@ -148,7 +151,10 @@ function resetAll() {
 }
 
 function restore() {
-  if (undo.value) emit("update:overrides", undo.value);
+  if (undo.value) {
+    emit("update:overrides", undo.value);
+  }
+
   undo.value = null;
 }
 

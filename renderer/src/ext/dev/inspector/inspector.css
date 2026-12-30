@@ -1,0 +1,162 @@
+:host {
+  all: initial;
+  font:
+    12px/1.4 Consolas,
+    monospace;
+  color: #eee;
+}
+/* Jogando, com o overlay fechado, some. */
+:host([hidden]) {
+  display: none;
+}
+* {
+  box-sizing: border-box;
+}
+button,
+input,
+select {
+  border: 1px solid #555;
+  border-radius: 3px;
+  background: #2a2a2e;
+  color: inherit;
+  font: inherit;
+}
+button {
+  padding: 3px 8px;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button:hover:enabled {
+  border-color: #b388ff;
+}
+input {
+  width: 100%;
+  min-width: 0;
+  padding: 2px 5px;
+}
+.toggle {
+  position: fixed;
+  bottom: 8px;
+  left: 8px;
+  z-index: 2147483647;
+  opacity: 0.75;
+}
+.toggle[aria-pressed="true"] {
+  border-color: #b388ff;
+  background: #5b3da8;
+  opacity: 1;
+}
+.margin,
+.padding {
+  position: fixed;
+  z-index: 2147483645;
+  border: 0 solid;
+  pointer-events: none;
+}
+.margin {
+  border-color: rgb(255 160 60 / 0.35);
+}
+.padding {
+  border-color: rgb(110 210 110 / 0.35);
+  background: rgb(100 160 255 / 0.22);
+  outline: 1px solid #b388ff;
+}
+.tip,
+.panel {
+  position: fixed;
+  z-index: 2147483646;
+  border: 1px solid #555;
+  border-radius: 6px;
+  background: rgb(24 24 28 / 0.97);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.6);
+}
+.tip {
+  max-width: 420px;
+  padding: 6px 10px;
+  pointer-events: none;
+}
+.name {
+  color: #ff8fc7;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+.file,
+.size,
+label,
+h4 {
+  color: #9aa;
+}
+.panel {
+  top: 8px;
+  right: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 360px;
+  max-height: calc(100vh - 16px);
+  padding: 10px;
+  overflow-y: auto;
+}
+.panel[data-side="left"] {
+  right: auto;
+  left: 8px;
+}
+h4 {
+  margin: 4px 0 2px;
+  font: inherit;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.tree {
+  display: grid;
+  gap: 2px;
+  max-height: 150px;
+  overflow-y: auto;
+}
+.tree button {
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tree button[data-on] {
+  border-color: #b388ff;
+}
+.changes {
+  display: grid;
+  gap: 2px;
+  flex: none;
+  max-height: 120px;
+  overflow-y: auto;
+  color: #ffb74d;
+}
+.changes > div {
+  display: flex;
+  align-items: start;
+  gap: 6px;
+}
+.changes span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.changes button {
+  padding: 0 6px;
+}
+.props {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  align-items: center;
+  gap: 3px 6px;
+}
+.props input[data-changed] {
+  border-color: #ffb74d;
+}
+[hidden] {
+  display: none !important;
+}

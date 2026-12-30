@@ -24,14 +24,21 @@ const MAX_SIZE = 0.62;
 /** Põe os castelos no plano pela posição que o jogo publica; sem posição, ficam só na lista. */
 export function castleMap(castles: readonly Castle[]): CastleMap {
   const placed = castles.filter(
-    (c) => Number.isFinite(c.block_x) && Number.isFinite(c.block_y),
+    (castle) =>
+      Number.isFinite(castle.block_x) && Number.isFinite(castle.block_y),
   );
-  if (!placed.length) return { width: 0, height: 0, nodes: [], edges: [] };
-  const xs = placed.map((c) => c.block_x);
-  const ys = placed.map((c) => c.block_y);
-  const left = Math.min(...xs) - MARGIN;
-  const top = Math.min(...ys) - MARGIN;
-  const most = Math.log1p(Math.max(...placed.map((c) => c.commanders || 0)));
+
+  if (!placed.length) {
+    return { width: 0, height: 0, nodes: [], edges: [] };
+  }
+
+  const list = placed.map((castle) => castle.block_x);
+  const rows = placed.map((entry) => entry.block_y);
+  const left = Math.min(...list) - MARGIN;
+  const top = Math.min(...rows) - MARGIN;
+  const most = Math.log1p(
+    Math.max(...placed.map((entry) => entry.commanders || 0)),
+  );
   const nodes = placed.map((castle) => ({
     castle,
     x: castle.block_x - left,
@@ -41,22 +48,34 @@ export function castleMap(castles: readonly Castle[]): CastleMap {
       (most ? Math.log1p(castle.commanders || 0) / most : 0) *
         (MAX_SIZE - MIN_SIZE),
   }));
-  const byIndex = new Map(nodes.map((n) => [n.castle.index, n]));
+  const byIndex = new Map(nodes.map((node) => [node.castle.index, node]));
   const seen = new Set<string>();
   const edges: CastleMap["edges"] = [];
-  for (const a of nodes) {
-    for (const id of a.castle.adjacent_castle_indices) {
-      const b = byIndex.get(id);
-      if (!b || b === a) continue;
-      const key = [a.castle.index, id].sort((m, n) => m - n).join("-");
-      if (seen.has(key)) continue;
+
+  for (const node of nodes) {
+    for (const id of node.castle.adjacent_castle_indices) {
+      const right = byIndex.get(id);
+
+      if (!right || right === node) {
+        continue;
+      }
+
+      const key = [node.castle.index, id]
+        .sort((left, second) => left - second)
+        .join("-");
+
+      if (seen.has(key)) {
+        continue;
+      }
+
       seen.add(key);
-      edges.push({ a, b });
+      edges.push({ a: node, b: right });
     }
   }
+
   return {
-    width: Math.max(...xs) - left + MARGIN,
-    height: Math.max(...ys) - top + MARGIN,
+    width: Math.max(...list) - left + MARGIN,
+    height: Math.max(...rows) - top + MARGIN,
     nodes,
     edges,
   };
@@ -67,9 +86,15 @@ export function factionCounts(
   castles: readonly Castle[],
 ): Array<{ faction: string; count: number }> {
   const counts = new Map<string, number>();
-  for (const { faction } of castles)
+
+  for (const { faction } of castles) {
     counts.set(faction, (counts.get(faction) ?? 0) + 1);
+  }
+
   return [...counts]
     .map(([faction, count]) => ({ faction, count }))
-    .sort((a, b) => b.count - a.count || a.faction.localeCompare(b.faction));
+    .sort(
+      (left, right) =>
+        right.count - left.count || left.faction.localeCompare(right.faction),
+    );
 }

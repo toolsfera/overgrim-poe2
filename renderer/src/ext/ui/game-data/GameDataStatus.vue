@@ -16,7 +16,7 @@
         </dd>
       </div>
     </dl>
-    <ExtButton
+    <AppButton
       icon="refresh"
       :loading="gameDataBusy"
       :label="t('game_data.search')"
@@ -32,7 +32,7 @@ export default { name: "ExtGameDataStatus" };
 
 <script setup lang="ts">
 import { computed, onMounted } from "vue";
-import { ExtButton } from "../components";
+import { AppButton } from "../components";
 import { useExtI18n } from "../i18n";
 import {
   gameData,
@@ -47,9 +47,19 @@ onMounted(() => refreshGameData());
 
 const result = computed(() => {
   const status = gameData.value;
-  if (!status || gameDataBusy.value || status.checkedAt === null) return "";
-  if (status.ready) return t("game_data.status.ready");
-  if (status.needsApp) return t("game_data.status.needs_app");
+
+  if (!status || gameDataBusy.value || status.checkedAt === null) {
+    return "";
+  }
+
+  if (status.ready) {
+    return t("game_data.status.ready");
+  }
+
+  if (status.needsApp) {
+    return t("game_data.status.needs_app");
+  }
+
   return t(`game_data.status.${status.error ? "failed" : "latest"}`);
 });
 </script>

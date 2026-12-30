@@ -27,12 +27,12 @@ export interface UniqueMods {
 }
 
 function lines(raw: unknown[], path: string): UniqueModLine[] {
-  return raw.map((l, i) => {
-    const p = `${path}[${i}]`;
-    const obj = asObject(l, p);
+  return raw.map((line, i) => {
+    const text = `${path}[${i}]`;
+    const obj = asObject(line, text);
     return {
-      text: requiredString(obj, "text", p),
-      variant: optionalString(obj, "variant", p) ?? null,
+      text: requiredString(obj, "text", text),
+      variant: optionalString(obj, "variant", text) ?? null,
     };
   });
 }
@@ -42,13 +42,15 @@ export function parseUniqueMods(
 ): Result<Map<string, UniqueMods>, JsonReadError> {
   return readJson(json, (raw) => {
     const root = asObject(raw, "$");
+
     if (!Array.isArray(root.uniques)) {
       throw new FieldError("$.uniques", "array");
     }
+
     const out = new Map<string, UniqueMods>();
-    root.uniques.forEach((u, i) => {
+    root.uniques.forEach((unique, i) => {
       const path = `$.uniques[${i}]`;
-      const obj = asObject(u, path);
+      const obj = asObject(unique, path);
       const item: UniqueMods = {
         name: requiredString(obj, "name", path),
         base: requiredString(obj, "base", path),

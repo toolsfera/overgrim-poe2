@@ -1,7 +1,7 @@
 <template>
   <section class="ext-theme ext-float" :style="{ width: WIDTHS[size] }">
     <header>
-      <ExtInput
+      <AppInput
         v-if="editing"
         :model-value="ownTitle"
         :placeholder="t('floating.stash.title')"
@@ -10,7 +10,7 @@
       />
       <h2 v-else>{{ title }}</h2>
       <template v-if="editing">
-        <ExtButton
+        <AppButton
           icon-only
           small
           variant="ghost"
@@ -19,7 +19,7 @@
           :label="t('tooltips.notepad_narrower')"
           @click="resize(-1)"
         />
-        <ExtButton
+        <AppButton
           icon-only
           small
           variant="ghost"
@@ -47,8 +47,8 @@ export default { name: "ExtNotepadPanel" };
 
 <script setup lang="ts">
 import { computed } from "vue";
-import type { NotepadWidget } from "@/web/overlay/interfaces";
-import { ExtButton, ExtInput } from "../components";
+import type { NotepadWidget } from "../../adapters/ee2/overlay";
+import { AppButton, AppInput } from "../components";
 import { isDefaultTitle } from "../dock/widget-icons";
 import { useExtI18n } from "../i18n";
 
@@ -59,8 +59,8 @@ const props = defineProps<{
   moving: boolean;
 }>();
 const emit = defineEmits<{
-  (e: "title" | "body", value: string): void;
-  (e: "size", value: NotepadWidget["notepadSize"]): void;
+  (event: "title" | "body", value: string): void;
+  (event: "size", value: NotepadWidget["notepadSize"]): void;
 }>();
 const { t } = useExtI18n();
 
@@ -68,8 +68,8 @@ const WIDTHS = ["18rem", "32rem", "48rem"];
 const size = computed(() =>
   Math.min(WIDTHS.length - 1, Math.max(0, props.config.notepadSize)),
 );
-const resize = (by: number) =>
-  emit("size", (size.value + by) as NotepadWidget["notepadSize"]);
+const resize = (value: number) =>
+  emit("size", (size.value + value) as NotepadWidget["notepadSize"]);
 const ownTitle = computed(() =>
   isDefaultTitle(props.config.wmType, props.config.wmTitle)
     ? ""

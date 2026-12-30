@@ -1,15 +1,16 @@
 <template>
   <Widget
     :config="config"
+    edit-mode="inline"
     v-slot="{ isEditing, isMoving }"
     move-handles="top-bottom"
   >
     <!-- [ext] no visual do addon -->
-    <ExtFrame corners-only>
+    <AppWindowFrame corners-only>
       <section class="ext-theme ext-float ext-images">
         <header>
           <h2 v-if="!isEditing">{{ title }}</h2>
-          <ExtInput
+          <AppInput
             v-else
             v-model="config.wmTitle"
             :placeholder="t('widget.title')"
@@ -36,7 +37,7 @@
                 :disabled="isEditing || isMoving"
                 class="overflow-hidden rounded"
               />
-              <ExtButton
+              <AppButton
                 v-if="isEditing"
                 icon-only
                 small
@@ -51,7 +52,7 @@
                 :class="$style.drag"
                 :title="t('ext.tooltips.drag_reorder')"
               >
-                <ExtIcon name="move" />
+                <AppIcon name="move" />
               </button>
             </div>
           </template>
@@ -65,13 +66,13 @@
                 @input="handleFile"
               />
               <label class="ext-button" for="file"
-                ><ExtIcon name="upload" />{{ t("choose_file") }}</label
+                ><AppIcon name="upload" />{{ t("choose_file") }}</label
               >
             </div>
           </template>
         </DndContainer>
       </section>
-    </ExtFrame>
+    </AppWindowFrame>
   </Widget>
 </template>
 
@@ -95,7 +96,7 @@ import { WidgetManager } from "./interfaces";
 
 import DndContainer from "vuedraggable";
 import Widget from "./Widget.vue";
-import { ExtButton, ExtFrame, ExtIcon, ExtInput } from "@/ext/ui/components"; // [ext]
+import { AppButton, AppWindowFrame, AppIcon, AppInput } from "@/ext/ui/components"; // [ext]
 import { isDefaultTitle } from "@/ext/ui/dock/widget-icons"; // [ext]
 import FullscreenImage from "@/web/ui/FullscreenImage.vue";
 
@@ -174,7 +175,7 @@ function remove(id: number) {
   width: 2rem;
   height: 2rem;
   margin: auto;
-  border: 1px solid var(--ext-bronze);
+  border: 1px solid var(--ext-edge);
   border-radius: var(--ext-radius);
   background: var(--ext-panel);
   color: var(--ext-ink);

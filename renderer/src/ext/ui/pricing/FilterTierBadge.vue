@@ -3,10 +3,11 @@
     v-if="best"
     class="ext-theme ext-ftier"
     :data-stacked="stacked"
-    :title="hint"
+    :data-tooltip-title="tooltipTitle"
+    :title="tooltipBody"
   >
     <span
-      v-if="showsRoll(best)"
+      v-if="!noRoll && showsRoll(best)"
       class="ext-ftier__roll"
       :data-level="best.rollLevel"
       >{{ t("crafting.tiers.roll_short") }} {{ best.rollPct }}%</span
@@ -27,7 +28,12 @@ export default { name: "ExtFilterTierBadge" };
 <script setup lang="ts">
 import { computed } from "vue";
 import { useExtI18n } from "../i18n";
-import { showsRoll, tierRowHint, type ModTierRow } from "./mod-tier-rows";
+import {
+  showsRoll,
+  tierTooltipBody,
+  tierTooltipTitle,
+  type ModTierRow,
+} from "./mod-tier-rows";
 import TierGrade from "./TierGrade.vue";
 
 /**
@@ -39,19 +45,21 @@ const props = defineProps<{
   rows: readonly ModTierRow[];
   /** O roll embaixo da nota, e não ao lado. */
   stacked?: boolean;
+  /** Só a nota: o roll fica na dica. */
+  noRoll?: boolean;
 }>();
 
-const { t } = useExtI18n();
+const { t, locale } = useExtI18n();
 const ORDER = ["weak", "fair", "good", "top"];
 const best = computed(
   () =>
     [...props.rows].sort(
-      (a, b) => ORDER.indexOf(b.grade ?? "") - ORDER.indexOf(a.grade ?? ""),
+      (left, right) =>
+        ORDER.indexOf(right.grade ?? "") - ORDER.indexOf(left.grade ?? ""),
     )[0],
 );
-const hint = computed(() =>
-  props.rows.map((row) => tierRowHint(row, t)).join("\n\n"),
-);
+const tooltipTitle = computed(() => tierTooltipTitle(props.rows));
+const tooltipBody = computed(() => tierTooltipBody(props.rows, locale.value));
 </script>
 
 <style scoped>
@@ -59,7 +67,7 @@ const hint = computed(() =>
   display: inline-flex;
   flex: none;
   align-items: baseline;
-  gap: 0.75rem;
+  gap: var(--ext-space-3);
   font-size: 0.875rem;
   line-height: 1;
   white-space: nowrap;
@@ -68,7 +76,7 @@ const hint = computed(() =>
 .ext-ftier__grade {
   display: inline-flex;
   align-items: baseline;
-  gap: 0.375rem;
+  gap: var(--ext-space-2);
   width: 5.5rem;
 }
 .ext-ftier__roll {
@@ -84,7 +92,7 @@ const hint = computed(() =>
 .ext-ftier[data-stacked="true"] {
   flex-direction: column-reverse;
   align-items: flex-end;
-  gap: 0.25rem;
+  gap: var(--ext-space-1);
 }
 .ext-ftier[data-stacked="true"] .ext-ftier__grade {
   justify-content: flex-end;

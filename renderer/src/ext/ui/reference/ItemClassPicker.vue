@@ -32,9 +32,9 @@ const props = defineProps<{
   classes?: readonly string[];
 }>();
 const emit = defineEmits<{
-  (e: "update:modelValue", itemClass: string): void;
+  (event: "update:modelValue", itemClass: string): void;
   /** Clicou numa peça vestida; `undefined` quando foi só a classe. */
-  (e: "piece", piece: WornPiece | undefined): void;
+  (event: "piece", piece: WornPiece | undefined): void;
 }>();
 
 const { t } = useExtI18n();
@@ -70,59 +70,84 @@ const GROUPS: Record<string, string[]> = {
   flasks: ["Flask", "Charm"],
 };
 const known = computed(
-  () => new Set(props.classes ?? bases.value.map((b) => b.type)),
+  () => new Set(props.classes ?? bases.value.map((base) => base.type)),
 );
 /** Dois anéis iguais são uma escolha só. */
 const worn = computed(() => {
   const seen = new Set<string>();
   return pieces.value.filter((piece) => {
     const key = `${piece.itemClass}:${piece.base}`;
-    if (seen.has(key) || !known.value.has(piece.itemClass)) return false;
+
+    if (seen.has(key) || !known.value.has(piece.itemClass)) {
+      return false;
+    }
+
     seen.add(key);
     return true;
   });
 });
 const activeSlot = computed(() => {
-  const same = worn.value.filter((p) => p.itemClass === props.modelValue);
-  return (same.find((p) => p.base === props.base) ?? same[0])?.slot;
+  const same = worn.value.filter(
+    (piece) => piece.itemClass === props.modelValue,
+  );
+  return (same.find((piece) => piece.base === props.base) ?? same[0])?.slot;
 });
 
 /** O ícone de uma base do meio da classe: a primeira é sempre a mais feia. */
 const icons = computed(() => {
   const byClass = new Map<string, string[]>();
+
   for (const base of bases.value) {
-    if (isRunicVariant(base.name)) continue;
+    if (isRunicVariant(base.name)) {
+      continue;
+    }
+
     const list = byClass.get(base.type) ?? [];
     list.push(base.name);
     byClass.set(base.type, list);
   }
+
   const out = new Map<string, string>();
+
   for (const [id, names] of byClass) {
     const middle = Math.floor(names.length / 2);
     const icon = [...names.slice(middle), ...names.slice(0, middle)]
       .map(itemIcon)
       .find(Boolean);
-    if (icon) out.set(id, icon);
+
+    if (icon) {
+      out.set(id, icon);
+    }
   }
+
   return out;
 });
 const iconOf = (id: string) => icons.value.get(id);
 
 function pieceHint(piece: WornPiece): string {
   const { item } = piece;
-  if (!item) return t("item_picker.empty_slot", { slot: piece.slotName });
+
+  if (!item) {
+    return t("item_picker.empty_slot", { slot: piece.slotName });
+  }
+
   return item.rarity === "unique" && item.name
     ? localUniqueName(item.name)
     : localBaseName(piece.base);
 }
+
 const WORN = "worn:";
 const selected = computed(() =>
   activeSlot.value ? WORN + activeSlot.value : props.modelValue,
 );
+
 function optionsOf(id: string): PieceOption[] {
   const mine = worn.value.filter((piece) => piece.itemClass === id);
-  if (!mine.length)
+
+  if (!mine.length) {
     return [{ id, label: className(id), art: iconOf(id), worn: false }];
+  }
+
   return mine.map((piece) => ({
     id: WORN + piece.slot,
     label: mine.length > 1 ? piece.slotName : className(id),
@@ -131,26 +156,28 @@ function optionsOf(id: string): PieceOption[] {
     hint: pieceHint(piece),
   }));
 }
+
 const groups = computed(() =>
   [
     ...Object.entries(GROUPS),
     // Classe que o app não conhece aparece assim mesmo: melhor em inglês que sumida.
-    ["other", [...known.value].filter((c) => !CLASS_IDS.has(c))] as const,
+    ["other", [...known.value].filter((text) => !CLASS_IDS.has(text))] as const,
   ]
     .map(([id, classes]) => {
       const slots = classes
-        .filter((c) => known.value.has(c))
+        .filter((text) => known.value.has(text))
         .flatMap(optionsOf);
       return {
         label: t(`item_picker.group.${id}`),
         slots: [
-          ...slots.filter((s) => s.worn),
-          ...slots.filter((s) => !s.worn),
+          ...slots.filter((slot) => slot.worn),
+          ...slots.filter((slot) => !slot.worn),
         ],
       };
     })
     .filter((group) => group.slots.length),
 );
+
 function pick(id: string) {
   const piece = worn.value.find(({ slot }) => WORN + slot === id);
   emit("update:modelValue", piece?.itemClass ?? id);

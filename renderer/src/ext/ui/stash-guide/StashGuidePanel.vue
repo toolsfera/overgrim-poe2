@@ -1,55 +1,48 @@
 <template>
-  <ToolPanel :title="t('stash_guide.title')" banner="game-search">
-    <template v-if="openWidget" #actions>
-      <ExtButton
-        icon="filter"
-        :label="t('stash_guide.open_search')"
-        @click="openWidget('ext-game-search')"
-      />
-    </template>
-    <ExtNote
-      v-if="error"
-      tone="bad"
-      :text="t('reference.load_error', [error])"
-    />
-    <template v-else-if="data">
-      <ExtTabs
+  <AppView :title="t('stash_guide.title')" art="game-search" sized>
+    <template v-if="data && !error" #toolbar>
+      <AppTabs
         v-model="state.tab"
         nav
         :tabs="tabs"
         :label="t('stash_guide.title')"
       />
+    </template>
+    <template v-if="openWidget" #actions>
+      <AppButton
+        icon="filter"
+        :label="t('stash_guide.open_search')"
+        @click="openWidget('ext-game-search')"
+      />
+    </template>
+    <AppCallout
+      v-if="error"
+      tone="bad"
+      :text="t('reference.load_error', [error])"
+    />
+    <template v-else-if="data">
       <StashBuy v-if="state.tab === 'buy'" :data="data" />
       <StashLayouts v-else-if="state.tab === 'layouts'" :data="data" />
-      <section v-else class="ext-stashg-affinity">
-        <p>{{ t("stash_guide.affinity_intro") }}</p>
-        <StepList :steps="data.affinity" />
-        <ul>
-          <li v-for="note in data.affinityNotes" :key="note.en">
-            <ExtIcon name="info" /><RichText :text="note" />
-          </li>
-        </ul>
-      </section>
-      <ExtNote
+      <StashAffinity v-else :data="data" />
+      <AppCallout
         v-if="state.tab !== 'affinity'"
         :text="t('stash_guide.reviewed', [reviewedAt])"
       />
     </template>
-    <ExtNote v-else :text="t('reference.loading')" />
-  </ToolPanel>
+    <AppCallout v-else :text="t('reference.loading')" />
+  </AppView>
 </template>
 
 <script setup lang="ts">
 import { computed } from "vue";
 import { loadStash } from "../../adapters/ext-data/load-crafting-data";
-import { ExtButton, ExtIcon, ExtNote, ExtTabs } from "../components";
+import { AppButton, AppCallout, AppTabs } from "../components";
 import { useOpenWidget } from "../composables/use-open-widget";
-import RichText from "../endgame/RichText.vue";
-import StepList from "../endgame/StepList.vue";
 import { useLoaded } from "../endgame/use-endgame-data";
 import { useExtI18n } from "../i18n";
-import ToolPanel from "../tools/ToolPanel.vue";
+import AppView from "../layouts/AppView.vue";
 import { STASH_GUIDE_TABS, stashGuide as state } from "./stash-guide-store";
+import StashAffinity from "./StashAffinity.vue";
 import StashBuy from "./StashBuy.vue";
 import StashLayouts from "./StashLayouts.vue";
 
@@ -70,31 +63,3 @@ const reviewedAt = computed(() =>
     : "",
 );
 </script>
-
-<style scoped>
-.ext-stashg-affinity {
-  display: grid;
-  gap: var(--ext-space-4);
-  max-width: 44rem;
-}
-.ext-stashg-affinity :is(p, ul) {
-  margin: 0;
-  padding: 0;
-  line-height: 1.5;
-  list-style: none;
-}
-.ext-stashg-affinity ul {
-  display: grid;
-  gap: var(--ext-space-2);
-}
-.ext-stashg-affinity li {
-  display: grid;
-  grid-template-columns: 1.5rem 1fr;
-  gap: var(--ext-space-3);
-}
-.ext-stashg-affinity li > .ext-icon {
-  justify-self: center;
-  margin-top: 0.25em;
-  color: var(--ext-muted);
-}
-</style>

@@ -1,89 +1,92 @@
 <template>
   <Widget :config="config" move-handles="corners">
-    <ExtFrame>
-      <section class="ext-theme ext-upgrade">
-        <ExtBanner
-          art="upgrade"
-          :title="t('upgrade.name')"
-          :intro="t('upgrade.workshop.intro')"
+    <AppWindowFrame>
+      <AppView
+        class="ext-upgrade"
+        art="upgrade"
+        :title="t('upgrade.name')"
+        :intro="t('upgrade.workshop.intro')"
+      >
+        <template v-if="!hasBuild">
+          <NeedsBuild gain="workshop" />
+          <AppTopicBand :title="t('missing.workshop_now')">
+            <p>{{ t("missing.workshop_key", [priceKey()]) }}</p>
+          </AppTopicBand>
+        </template>
+        <AppCallout
+          v-else-if="!worn.length"
+          :text="t('upgrade.workshop.no_worn')"
         />
 
-        <!-- O que a pessoa veste já está aqui; do jogo, qualquer peça entra pelo Ctrl+D. -->
-        <span v-if="worn.length" class="ext-upgrade__muted">{{
-          t("item_picker.worn")
-        }}</span>
-        <div v-if="worn.length" class="ext-pieces">
-          <button
-            v-for="piece in worn"
-            :key="piece.slot"
-            type="button"
-            class="ext-upgrade__pick ext-piece"
-            :aria-pressed="piece.candidate?.id === selected?.id"
-            :title="pieceHint(piece)"
-            :disabled="!piece.candidate"
-            @click="piece.candidate && choose(piece.candidate.id)"
-          >
-            <ExtSlot
-              size="2.75rem"
-              :image="piece.icon"
-              icon="armour"
-              :active="
-                piece.candidate !== undefined &&
-                piece.candidate.id === selected?.id
-              "
-            />
-            <span>{{ piece.slotName }}</span>
-            <span
-              class="ext-piece__state"
-              :data-tone="TONE[piece.gear ?? 'good']"
-              >{{
-                piece.gear ? t(`build_checker.gear.state.${piece.gear}`) : "–"
-              }}</span
-            >
-          </button>
-        </div>
-        <p v-else class="ext-upgrade__muted">
-          {{ t("upgrade.workshop.no_worn") }}
-          <button
-            v-if="openWidget"
-            type="button"
-            class="ext-link"
-            @click="openWidget('ext-build-checker')"
-          >
-            {{ t("upgrade.checker") }}
-          </button>
-        </p>
-
-        <div v-if="upgradeCandidates.length" class="ext-upgrade__pinned">
-          <span class="ext-upgrade__muted">{{
-            t("upgrade.workshop.pick")
-          }}</span>
-          <span
-            v-for="candidate in upgradeCandidates"
-            :key="candidate.id"
-            class="ext-upgrade__pin"
-            :data-active="candidate.id === selected?.id"
-          >
-            <button type="button" @click="choose(candidate.id)">
-              <img v-if="iconOf(candidate)" :src="iconOf(candidate)" alt="" />
-              {{ candidate.name }}
-              <small v-if="candidate.level !== null">{{
-                t("upgrade.inspected", [candidate.level])
-              }}</small>
-            </button>
-            <ExtButton
-              icon-only
-              small
-              variant="ghost"
-              icon="close"
-              :label="t('upgrade.workshop.remove_pick', [candidate.name])"
-              @click="removeUpgradeCandidate(candidate.id)"
-            />
-          </span>
-        </div>
-        <ExtNote v-else :text="t('upgrade.workshop.pin_hint')" />
-
-        <template v-if="selected">
+        <AppMasterDetail v-if="selected" ref="layout">
+          <template #list>
+            <div v-if="worn.length" class="ext-pick-group">
+              <h3>{{ t("item_picker.worn") }}</h3>
+              <div
+                class="ext-pick-group__rows"
+                role="listbox"
+                :aria-label="t('item_picker.worn')"
+              >
+                <AppSelectableRow
+                  v-for="piece in worn"
+                  :key="piece.slot"
+                  :image="piece.icon"
+                  :name="piece.slotName"
+                  :note="
+                    piece.gear
+                      ? t(`build_checker.gear.state.${piece.gear}`)
+                      : undefined
+                  "
+                  :tone="TONE[piece.gear ?? 'good']"
+                  :hint="pieceHint(piece)"
+                  :disabled="!piece.candidate"
+                  :selected="
+                    piece.candidate !== undefined &&
+                    piece.candidate.id === selected.id
+                  "
+                  @click="piece.candidate && choose(piece.candidate.id)"
+                />
+              </div>
+            </div>
+            <div v-if="upgradeCandidates.length" class="ext-pick-group">
+              <h3>{{ t("upgrade.workshop.pick") }}</h3>
+              <div class="ext-pick-group__rows">
+                <div
+                  v-for="candidate in upgradeCandidates"
+                  :key="candidate.id"
+                  class="ext-upgrade__pin"
+                >
+                  <AppSelectableRow
+                    :image="iconOf(candidate)"
+                    :name="candidate.name"
+                    :note="
+                      candidate.level === null
+                        ? undefined
+                        : t('upgrade.inspected', [candidate.level])
+                    "
+                    :selected="candidate.id === selected.id"
+                    @click="choose(candidate.id)"
+                  />
+                  <AppButton
+                    icon-only
+                    small
+                    variant="ghost"
+                    icon="close"
+                    :label="t('upgrade.workshop.remove_pick', [candidate.name])"
+                    @click="removeUpgradeCandidate(candidate.id)"
+                  />
+                </div>
+              </div>
+            </div>
+            <!-- Do jogo, qualquer peça entra pelo Ctrl+D. -->
+            <div class="ext-pick-group">
+              <p>
+                {{ t("upgrade.workshop.pin_hint_before") }}
+                <kbd>Ctrl+D</kbd>
+                {{ t("upgrade.workshop.pin_hint_after") }}
+              </p>
+            </div>
+          </template>
           <ItemWorkshopPanel
             v-if="diagnosis"
             :key="selected.id"
@@ -94,12 +97,12 @@
             :diagnosis="diagnosis"
             :build="build ?? null"
           />
-          <p v-else class="ext-upgrade__muted">
+          <p v-else class="ext-part">
             {{ t("upgrade.workshop.repin") }}
           </p>
-        </template>
-      </section>
-    </ExtFrame>
+        </AppMasterDetail>
+      </AppView>
+    </AppWindowFrame>
   </Widget>
 </template>
 
@@ -109,15 +112,17 @@ import {
   defineComponent,
   inject,
   onMounted,
+  useTemplateRef,
   type PropType,
 } from "vue";
-import Widget from "@/web/overlay/Widget.vue";
-import type { WidgetManager, WidgetSpec } from "@/web/overlay/interfaces";
+import Widget from "../../adapters/ee2/WidgetFrame";
+import type { WidgetManager, WidgetSpec } from "../../adapters/ee2/overlay";
 import { itemIcon, uniqueIcon } from "../../adapters/ee2-data/crafting-text";
 import { selectedBuild } from "../build-checker/selected-build";
 import type { EssencesWidget } from "../crafting/widget";
-import { useOpenWidget } from "../composables/use-open-widget";
 import { extKey, useExtI18n } from "../i18n";
+import NeedsBuild from "../missing/NeedsBuild.vue";
+import { priceKey } from "../tour/price-key";
 import ItemWorkshopPanel from "./ItemWorkshopPanel.vue";
 import {
   removeUpgradeCandidate,
@@ -128,11 +133,13 @@ import {
 import { useDiagnosis } from "./use-diagnosis";
 import { useWornCandidates, type WornCandidate } from "./worn-candidates";
 import {
-  ExtBanner,
-  ExtButton,
-  ExtFrame,
-  ExtNote,
-  ExtSlot,
+  AppButton,
+  AppTopicBand,
+  AppCallout,
+  AppWindowFrame,
+  AppSelectableRow,
+  AppMasterDetail,
+  AppView,
 } from "../components";
 
 /** Do que mais precisa de troca ao que já está bom. */
@@ -140,7 +147,7 @@ const TONE = {
   empty: "bad",
   replace: "bad",
   improve: "warn",
-  good: undefined,
+  good: "good",
 } as const;
 const URGENCY = { empty: 3, replace: 0, improve: 1, good: 2 } as const;
 
@@ -152,11 +159,14 @@ export default defineComponent({
     trNameKey: extKey("upgrade.name"),
   } satisfies WidgetSpec,
   components: {
-    ExtBanner,
-    ExtButton,
-    ExtFrame,
-    ExtNote,
-    ExtSlot,
+    NeedsBuild,
+    AppView,
+    AppButton,
+    AppTopicBand,
+    AppCallout,
+    AppWindowFrame,
+    AppSelectableRow,
+    AppMasterDetail,
     ItemWorkshopPanel,
     Widget,
   },
@@ -165,8 +175,9 @@ export default defineComponent({
   },
   setup(props) {
     const wm = inject<WidgetManager>("wm")!;
-    const openWidget = useOpenWidget();
+    const hasBuild = computed(() => selectedBuild.value !== null);
     const { t } = useExtI18n();
+
     if (props.config.wmFlags.includes("uninitialized")) {
       props.config.anchor = { pos: "tc", x: 50, y: 8 };
       props.config.wmFlags = ["invisible-on-blur"];
@@ -177,9 +188,15 @@ export default defineComponent({
     // primeira aparece no lugar.
     onMounted(() => {
       const first = wm.widgets.value.find(
-        (w) => w.wmType === props.config.wmType && w.wmId < props.config.wmId,
+        (widget) =>
+          widget.wmType === props.config.wmType &&
+          widget.wmId < props.config.wmId,
       );
-      if (!first) return;
+
+      if (!first) {
+        return;
+      }
+
       wm.remove(props.config.wmId);
       wm.show(first.wmId);
     });
@@ -195,7 +212,8 @@ export default defineComponent({
       const neediest = [...worn.value]
         .filter((piece) => piece.candidate)
         .sort(
-          (a, b) => URGENCY[a.gear ?? "good"] - URGENCY[b.gear ?? "good"],
+          (left, right) =>
+            URGENCY[left.gear ?? "good"] - URGENCY[right.gear ?? "good"],
         )[0]?.candidate;
       return (
         all.find(({ id }) => id === selectedCandidateId.value) ??
@@ -203,7 +221,13 @@ export default defineComponent({
         neediest
       );
     });
-    const choose = (id: string) => (selectedCandidateId.value = id);
+    const layout =
+      useTemplateRef<InstanceType<typeof AppMasterDetail>>("layout");
+
+    function choose(id: string) {
+      selectedCandidateId.value = id;
+      return layout.value?.reveal();
+    }
 
     const selectedPiece = computed(() =>
       worn.value.find(
@@ -220,10 +244,12 @@ export default defineComponent({
         selectedPiece.value?.icon ??
         (selected.value ? iconOf(selected.value) : undefined),
     );
+
     function pieceHint(piece: WornCandidate): string {
       if (!piece.candidate) {
         return t("item_picker.empty_slot", { slot: piece.slotName });
       }
+
       return piece.gear
         ? `${piece.candidate.name}\n${t(`build_checker.gear.state.${piece.gear}`)}`
         : piece.candidate.name;
@@ -235,7 +261,8 @@ export default defineComponent({
     return {
       t,
       TONE,
-      openWidget,
+      hasBuild,
+      priceKey,
       build,
       worn,
       choose,
@@ -254,52 +281,16 @@ export default defineComponent({
 
 <style scoped>
 .ext-upgrade {
-  display: grid;
-  gap: var(--ext-space-3);
-  align-content: start;
   width: min(60rem, 94vw);
   max-height: 84vh;
   overflow: auto;
-  padding: var(--ext-space-3);
-  background: var(--ext-panel-surface);
   color: var(--ext-ink);
   border: var(--ext-frame);
   border-radius: var(--ext-radius);
 }
-.ext-upgrade__pick:disabled {
-  opacity: var(--ext-dim);
-}
-.ext-upgrade__pinned {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--ext-space-2);
-}
 .ext-upgrade__pin {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-}
-.ext-upgrade__pin[data-active="true"] {
-  border-color: var(--ext-gold);
-  color: var(--ext-gold);
-}
-.ext-upgrade__pin > button:first-child {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--ext-space-2);
-  padding: var(--ext-space-1) var(--ext-space-2);
-}
-.ext-upgrade__pin img {
-  width: 1.75rem;
-  height: 1.75rem;
-  object-fit: contain;
-}
-.ext-upgrade__muted,
-.ext-upgrade small {
-  margin: 0;
-  color: var(--ext-muted);
-  font-size: 0.8125rem;
+  gap: var(--ext-space-1);
 }
 </style>

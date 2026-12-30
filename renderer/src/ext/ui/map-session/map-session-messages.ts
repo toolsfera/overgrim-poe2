@@ -1,8 +1,5 @@
 export const mapSessionEn = {
   name: "Map Session",
-  enable_log: "Enable game log",
-  log_off:
-    "Automatic tracking needs the game log. Manual entries are available.",
   currency: "Accounting currency",
   exalted: "Exalted Orb",
   divine: "Divine Orb",
@@ -37,6 +34,9 @@ export const mapSessionEn = {
   session_history: "Past sessions ({0})",
   level: "Area level {0}",
   empty: "Track time, maps, deaths and profit for your mapping run.",
+  start_now: "Start when you open your next map",
+  how: "How it works",
+  how_note: "{0} steps per session.",
   waiting: "Waiting for the next map (read from the game log)",
   go: "Start",
   cancel: "Cancel",
@@ -45,7 +45,7 @@ export const mapSessionEn = {
   overview: "Overview",
   total_time: "Time played",
   maps: "Maps",
-  maps_done: "{0} marked completed",
+  maps_done: "{0} marked completed | {0} marked completed",
   average: "Average per map",
   per_hour_short: "{0} maps/h",
   in_maps_hint: "How much of the session was spent inside maps.",
@@ -78,9 +78,6 @@ export const mapSessionEn = {
 
 export const mapSessionPt: typeof mapSessionEn = {
   name: "Sessão de Mapas",
-  enable_log: "Ativar log do jogo",
-  log_off:
-    "O registro automático precisa do log do jogo. O registro manual continua disponível.",
   currency: "Moeda dos lançamentos",
   exalted: "Orbe Exaltado",
   divine: "Orbe Divino",
@@ -115,6 +112,9 @@ export const mapSessionPt: typeof mapSessionEn = {
   session_history: "Sessões anteriores ({0})",
   level: "Nível da área {0}",
   empty: "Acompanhe tempo, mapas, mortes e lucro da sua sessão de mapas.",
+  start_now: "Comece quando abrir o próximo mapa",
+  how: "Como funciona",
+  how_note: "{0} passos por sessão.",
   waiting: "Aguardando o próximo mapa (lido do log do jogo)",
   go: "Iniciar",
   cancel: "Cancelar",
@@ -123,7 +123,7 @@ export const mapSessionPt: typeof mapSessionEn = {
   overview: "Visão geral",
   total_time: "Tempo jogado",
   maps: "Mapas",
-  maps_done: "{0} concluídos",
+  maps_done: "{0} concluído | {0} concluídos",
   average: "Média por mapa",
   per_hour_short: "{0} mapas/h",
   in_maps_hint: "Quanto da sessão você passou dentro dos mapas.",

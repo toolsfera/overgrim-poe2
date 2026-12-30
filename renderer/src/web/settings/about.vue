@@ -1,58 +1,37 @@
 <template>
+  <!-- [ext] uma faixa por assunto, como nas outras páginas -->
   <div class="ext-theme ext-settings">
-    <section class="ext-settings__card">
-      <!-- [ext] emblema do addon -->
-      <img class="h-16 w-16" src="/images/ext/app-icon.webp" alt="" />
-      <!-- [ext] nome, links e crédito do addon (ipc/ext/brand.ts) -->
-      <p class="text-base">{{ APP_TITLE }}</p>
-      <p class="">{{ t("app.version", [version]) }}</p>
-      <div class="flex gap-3">
-        <a class="ext-link" :href="APP_SITE_URL" target="_blank">{{
-          t("ext.about.site")
-        }}</a>
-        <a class="ext-link" :href="APP_RELEASES_URL" target="_blank">{{
-          t("app.release_notes")
-        }}</a>
-        <button
-          v-if="FEEDBACK_ON"
-          type="button"
-          class="ext-link"
-          @click="talking = true"
-        >
-          {{ t("ext.feedback.open") }}
-        </button>
-        <a v-else class="ext-link" :href="APP_ISSUES_URL" target="_blank">{{
-          t("app.report_bug")
-        }}</a>
-        <FeedbackDialog v-if="talking" @close="talking = false" />
-      </div>
-    </section>
-    <section class="ext-settings__card">
-      <p>{{ info.str1 }}</p>
-      <p>{{ info.str2 }}</p>
-      <button v-if="info.action" @click="info.action" class="ext-button">
-        {{ info.actionText }}
-      </button>
-    </section>
-    <!-- [ext] quanto o app ocupa no computador -->
-    <DiskUsage class="ext-settings__disk" />
-    <section class="ext-settings__card">
-      <!-- [ext] o contato do mantenedor do EE2 vira o crédito ao upstream -->
-      <p>
-        {{ t("ext.about.based_on") }}
-        <a class="ext-link" :href="UPSTREAM_URL" target="_blank">{{
-          UPSTREAM_NAME
-        }}</a>
-        (MIT)
-      </p>
-      <!-- [ext] aviso de que o addon não é da GGG; fontes na página do addon -->
-      <p class="ext-settings__hint">
-        {{ t("ext.about.disclaimer") }}
-      </p>
-      <!-- [ext] ícone e texto com espaço entre si e no mesmo tamanho -->
-      <ul class="flex items-center gap-6">
-        <li class="flex items-center gap-2">
-          <img class="h-6 w-6 rounded" src="/images/dc_reddit.png" alt="" />
+    <AppNextActionBanner
+      :image="APP_ICON"
+      :title="APP_TITLE"
+      :note="t('app.version', [version])"
+    >
+      <template v-if="info">
+        <p>{{ info.str1 }}</p>
+        <p>{{ info.str2 }}</p>
+      </template>
+      <template v-if="info?.action" #actions>
+        <AppButton
+          variant="primary"
+          icon="refresh"
+          :label="info.actionText"
+          @click="info.action"
+        />
+      </template>
+    </AppNextActionBanner>
+    <AppSection :title="t('ext.settings.page.contact')">
+      <ul class="ext-settings__links">
+        <li>
+          <a class="ext-link" :href="APP_SITE_URL" target="_blank">{{
+            t("ext.about.site")
+          }}</a>
+        </li>
+        <li>
+          <a class="ext-link" :href="APP_RELEASES_URL" target="_blank">{{
+            t("app.release_notes")
+          }}</a>
+        </li>
+        <li>
           <a
             class="ext-link"
             href="https://old.reddit.com/r/pathofexile2"
@@ -60,17 +39,43 @@
             >r/pathofexile2</a
           >
         </li>
-        <li class="flex items-center gap-2">
-          <img class="h-6 w-6 rounded-full" src="/images/discord.png" alt="" />
+        <li>
           <a
             class="ext-link"
             href="https://discord.gg/pathofexile"
             target="_blank"
-            >pathofexile</a
+            >Discord: pathofexile</a
           >
         </li>
       </ul>
-    </section>
+      <AppButton
+        v-if="FEEDBACK_ON"
+        class="ext-settings__action"
+        icon="chat"
+        :label="t('ext.feedback.open')"
+        @click="talking = true"
+      />
+      <a v-else class="ext-link" :href="APP_ISSUES_URL" target="_blank">{{
+        t("app.report_bug")
+      }}</a>
+      <FeedbackDialog v-if="talking" @close="talking = false" />
+    </AppSection>
+    <DiskUsage class="ext-part" />
+    <AppSection :title="t('ext.about.title')">
+      <AboutAddon />
+      <p>
+        {{ t("ext.about.based_on") }}
+        <a class="ext-link" :href="UPSTREAM_URL" target="_blank">{{
+          UPSTREAM_NAME
+        }}</a>
+        (MIT)
+      </p>
+      <AppCollapsible :label="t('ext.about.patrons')">
+        <p class="ext-settings__hint">
+          {{ patronNames }}
+        </p>
+      </AppCollapsible>
+    </AppSection>
   </div>
 </template>
 
@@ -89,8 +94,11 @@ import {
   UPSTREAM_URL,
 } from "@ipc/ext/brand";
 import DiskUsage from "@/ext/ui/about/DiskUsage.vue";
+import AboutAddon from "@/ext/ui/about/AboutAddon.vue";
+import { AppButton, AppCollapsible, AppNextActionBanner, AppSection } from "@/ext/ui/components";
 import FeedbackDialog from "@/ext/ui/feedback/FeedbackDialog.vue";
 import { FEEDBACK_ON } from "@/ext/ui/feedback/feedback-open";
+import { APP_PATRONS } from "@/assets/data";
 
 function checkForUpdates() {
   Host.sendEvent({
@@ -116,7 +124,15 @@ function fmtTime(millis: number) {
 
 export default defineComponent({
   name: "settings.about",
-  components: { DiskUsage, FeedbackDialog }, // [ext]
+  components: {
+    AboutAddon,
+    DiskUsage,
+    AppButton,
+    AppCollapsible,
+    AppNextActionBanner,
+    AppSection,
+    FeedbackDialog,
+  }, // [ext]
   inheritAttrs: false,
   setup() {
     const { t } = useI18n();
@@ -179,12 +195,14 @@ export default defineComponent({
       // [ext]
       FEEDBACK_ON,
       talking: ref(false),
+      APP_ICON: "/images/ext/app-icon.webp",
       APP_TITLE,
       APP_SITE_URL,
       APP_RELEASES_URL,
       APP_ISSUES_URL,
       UPSTREAM_NAME,
       UPSTREAM_URL,
+      patronNames: APP_PATRONS.map((p) => p.from).join(" · "),
     };
   },
 });

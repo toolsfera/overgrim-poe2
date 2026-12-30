@@ -26,6 +26,7 @@ export function loadDraft(
   storage: KeyStorage | undefined = profileStorage,
 ): SavedDraft {
   const fresh = newDraft();
+
   try {
     const raw = JSON.parse(storage?.getItem(STORAGE_KEY) ?? "{}") as Partial<
       Record<keyof SavedDraft, unknown>

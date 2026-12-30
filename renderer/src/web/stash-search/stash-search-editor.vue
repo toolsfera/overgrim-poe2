@@ -48,7 +48,7 @@
             <hotkey-input v-model="entry.hotkey" class="ext-stash-ed__key" />
             <unsaved-dot :obj="entry" k="hotkey" />
           </span>
-          <ExtButton
+          <AppButton
             icon-only
             variant="ghost"
             icon="trash"
@@ -59,7 +59,7 @@
       </template>
     </dnd-container>
     <div class="ext-stash-ed__foot">
-      <ExtButton
+      <AppButton
         icon="plus"
         :label="t('ext.stash_editor.add')"
         @click="addEntry"
@@ -81,7 +81,7 @@ import { defineComponent, computed } from "vue";
 import { useI18n } from "vue-i18n";
 import DndContainer from "vuedraggable";
 import HotkeyInput from "../settings/HotkeyInput.vue";
-import { ExtButton } from "@/ext/ui/components"; // [ext]
+import { AppButton } from "@/ext/ui/components"; // [ext]
 import { configProp, configModelValue } from "../settings/utils.js";
 import type { StashSearchWidget } from "./widget.js";
 import {
@@ -91,7 +91,7 @@ import {
 
 export default defineComponent({
   name: "stash_search.name",
-  components: { DndContainer, ExtButton, HotkeyInput },
+  components: { DndContainer, AppButton, HotkeyInput },
   props: configProp<StashSearchWidget>(),
   setup(props) {
     const { t } = useI18n();

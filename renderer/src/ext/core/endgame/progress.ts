@@ -16,14 +16,19 @@ export function objectiveState(
   objective: Pick<EndgameObjective, "id" | "seen" | "boss" | "group">,
   marks: EndgameMarks,
 ): ObjectiveState {
-  if (marks.done.includes(objective.id)) return "done";
+  if (marks.done.includes(objective.id)) {
+    return "done";
+  }
+
   // Vencer o chefe do caminho principal é o próprio objetivo.
   if (
     objective.group === "path" &&
     objective.boss &&
     marks.done.includes(bossMark(objective.boss))
-  )
+  ) {
     return "done";
+  }
+
   return hasVisited(objective.seen, marks) ? "seen" : "open";
 }
 
@@ -32,7 +37,9 @@ export function hasVisited(
   areas: readonly string[],
   marks: Pick<EndgameMarks, "visited">,
 ): boolean {
-  return areas.some((area) => marks.visited.some((v) => v.startsWith(area)));
+  return areas.some((area) =>
+    marks.visited.some((text) => text.startsWith(area)),
+  );
 }
 
 const ENDGAME_AREA = /^(map|conquerors_|abyss_|breachdomain|chayula|g_endgame)/;

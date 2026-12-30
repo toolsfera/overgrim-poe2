@@ -2,29 +2,34 @@
   <div
     ref="root"
     class="ext-portrait"
-    :tabindex="image && !broken ? 0 : undefined"
+    :class="{ 'ext-portrait--card': isSilhouette }"
+    :tabindex="loaded && shownSrc ? 0 : undefined"
     @mouseenter="show"
     @mouseleave="spot = null"
     @focus="show"
     @blur="spot = null"
   >
+    <!-- A figura sem rosto fica até o retrato chegar, ou no lugar dele quando não há. -->
+    <img v-if="!loaded" :src="UNKNOWN" alt="" class="ext-portrait__unknown" />
     <img
-      v-if="image && !broken"
-      :src="image"
+      v-if="shownSrc"
+      :src="shownSrc"
       :alt="name"
+      class="ext-portrait__img"
+      :data-ready="loaded || undefined"
       loading="lazy"
       referrerpolicy="no-referrer"
-      @error="broken = true"
+      @load="onImageLoad"
+      @error="onImageError"
     />
-    <LoreCrest v-else :name="name" :act="act" />
     <!-- Fora do painel, que rola e cortaria a imagem. -->
     <teleport to="body">
       <figure
-        v-if="spot"
-        class="ext-theme ext-portrait__large ext-appear"
+        v-if="spot && loaded && shownSrc"
+        class="ext-theme ext-hover-card ext-portrait__large ext-appear"
         :style="spot"
       >
-        <img :src="image" alt="" referrerpolicy="no-referrer" />
+        <img :src="shownSrc" alt="" referrerpolicy="no-referrer" />
         <figcaption>{{ name }}</figcaption>
       </figure>
     </teleport>
@@ -32,20 +37,67 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
-import LoreCrest from "./LoreCrest.vue";
+import { computed, ref } from "vue";
+import "../theme/tooltip.css";
+import { portraitLoad, setPortraitLoad } from "./portrait-loads";
+
+const LORE_ART = `${import.meta.env.BASE_URL}images/ext/lore/`;
+const UNKNOWN = `${LORE_ART}unknown.webp`;
+
+const LOCAL_SILHOUETTES = new Set([
+  "servi",
+  "oswald",
+  "rog",
+  "tujen",
+  "navali",
+  "matiki",
+  "yama",
+  "thrax",
+  "doryani-dream",
+]);
 
 /** Retrato do personagem. Com o mouse em cima, a mesma imagem no tamanho em que foi feita. */
-const props = defineProps<{ name: string; act: number; image: string }>();
+const props = defineProps<{
+  id?: string;
+  name: string;
+  image?: string;
+}>();
 
 const root = ref<HTMLElement | null>(null);
-const broken = ref(false);
 const spot = ref<Record<string, string> | null>(null);
+
+const localSrc = computed(() =>
+  props.id && LOCAL_SILHOUETTES.has(props.id)
+    ? `${LORE_ART}${props.id}.webp`
+    : "",
+);
+/** O retrato da wiki; sem ele, a silhueta daquele personagem. */
+const shownSrc = computed(
+  () =>
+    [props.image, localSrc.value].find(
+      (src) => src && portraitLoad(src) !== "broken",
+    ) ?? "",
+);
+const loaded = computed(() => portraitLoad(shownSrc.value) === "ready");
+const isSilhouette = computed(() =>
+  Boolean(shownSrc.value && shownSrc.value === localSrc.value),
+);
+
+function onImageLoad(event: Event) {
+  const { naturalWidth } = event.target as HTMLImageElement;
+  setPortraitLoad(shownSrc.value, naturalWidth > 0 ? "ready" : "broken");
+}
+
+const onImageError = () => setPortraitLoad(shownSrc.value, "broken");
+
 /** Espaço reservado para a imagem grande e a legenda; em rem, segue o tamanho da fonte. */
 const ROOM_REM = { width: 24, height: 34 };
 
 function show() {
-  if (!props.image || broken.value || !root.value) return;
+  if (!loaded.value || !shownSrc.value || !root.value) {
+    return;
+  }
+
   const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
   const width = ROOM_REM.width * rem;
   const height = Math.min(ROOM_REM.height * rem, window.innerHeight - 16);
@@ -62,14 +114,37 @@ function show() {
 </script>
 
 <style scoped>
-.ext-portrait > img {
-  display: block;
+.ext-portrait {
+  position: relative;
   width: 100%;
   aspect-ratio: 6 / 7;
+  overflow: hidden;
+  border-radius: var(--ext-radius);
+}
+.ext-portrait > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: top;
-  border: 1px solid var(--ext-bronze);
+  border: 1px solid var(--ext-edge);
   border-radius: var(--ext-radius);
+  background: var(--ext-well);
+}
+.ext-portrait > .ext-portrait__unknown {
+  border-color: var(--ext-line);
+}
+.ext-portrait__img:not([data-ready]) {
+  opacity: 0;
+}
+.ext-portrait--card {
+  aspect-ratio: 2 / 3;
+}
+.ext-portrait--card > img {
+  object-fit: contain;
+  border: 0;
 }
 .ext-portrait[tabindex] {
   cursor: zoom-in;
@@ -79,11 +154,6 @@ function show() {
   z-index: 1200;
   margin: 0;
   padding: var(--ext-space-2);
-  border: var(--ext-frame);
-  border-radius: var(--ext-radius);
-  background: var(--ext-panel);
-  box-shadow: var(--ext-shadow);
-  pointer-events: none;
 }
 .ext-portrait__large img {
   display: block;

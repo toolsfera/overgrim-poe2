@@ -1,28 +1,30 @@
 <template>
-  <ToolPanel :title="t('loot_filter.title')" banner="loot-filter">
-    <ExtTabs v-model="active" nav :tabs="tabItems" />
+  <AppView :title="t('loot_filter.title')" art="loot-filter" sized>
+    <template #toolbar>
+      <AppTabs v-model="active" nav :tabs="tabItems" />
+    </template>
     <p v-if="loading" class="lf-muted" role="status">
       {{ t("loot_filter.loading") }}
     </p>
     <div v-else-if="loadError" class="lf-error" role="alert">
       <p>{{ t("loot_filter.load_error", [loadError]) }}</p>
-      <ExtButton @click="loadSource()"
-        ><ExtIcon name="refresh" class="lf-icon" />{{
+      <AppButton @click="loadSource()"
+        ><AppIcon name="refresh" class="lf-icon" />{{
           t("loot_filter.retry")
-        }}</ExtButton
+        }}</AppButton
       >
     </div>
-    <template v-else-if="sourceDoc">
-      <component :is="current" />
-      <!-- Meu filtro tem o próprio botão de salvar; Testar não muda nada. -->
-      <HighlightSaveBar v-if="active !== 'home' && active !== 'simulate'" />
+    <component :is="current" v-else-if="sourceDoc" />
+
+    <template v-if="sourceDoc && !loading && !loadError" #footer>
+      <HighlightSaveBar />
     </template>
-  </ToolPanel>
+  </AppView>
 </template>
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
-import ToolPanel from "../tools/ToolPanel.vue";
+import AppView from "../layouts/AppView.vue";
 import { useExtI18n } from "../i18n";
 import BuildTab from "./BuildTab.vue";
 import CustomizeTab from "./CustomizeTab.vue";
@@ -32,7 +34,7 @@ import PersonalHighlightsTab from "./PersonalHighlightsTab.vue";
 import SimulateTab from "./SimulateTab.vue";
 import { loadError, loading, loadSource, sourceDoc } from "./loot-filter-store";
 import { followMarketPrices } from "./use-market-protection";
-import { ExtButton, ExtIcon, ExtTabs } from "../components";
+import { AppButton, AppIcon, AppTabs } from "../components";
 
 const { t } = useExtI18n();
 
@@ -73,11 +75,15 @@ const active = ref<(typeof tabs)[number]["id"]>("home");
 const tabItems = computed(() =>
   tabs.map(({ id, label, icon }) => ({ value: id, label: t(label), icon })),
 );
-const current = computed(() => tabs.find((x) => x.id === active.value)?.view);
+const current = computed(
+  () => tabs.find((tab) => tab.id === active.value)?.view,
+);
 
 followMarketPrices();
 onMounted(() => {
-  if (!sourceDoc.value) loadSource().catch(() => {});
+  if (!sourceDoc.value) {
+    loadSource().catch(() => {});
+  }
 });
 </script>
 

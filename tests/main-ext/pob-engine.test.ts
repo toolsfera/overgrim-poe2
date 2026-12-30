@@ -64,10 +64,13 @@ class FakeChild extends EventEmitter {
     const request = JSON.parse(text) as { op: string };
     this.asked.push(request);
     const reply = this.reply(request.op);
-    if (reply)
+
+    if (reply) {
       setImmediate(() =>
         this.emit("message", { id, text: JSON.stringify(reply) }),
       );
+    }
+
     return true;
   }
 
@@ -76,8 +79,12 @@ class FakeChild extends EventEmitter {
     return true;
   }
 }
+
 function fakeEngine(
-  reply: (op: string) => object | null = (op) => ({ ok: true, result: op }),
+  reply: (op: string) => object | null = (operation) => ({
+    ok: true,
+    result: operation,
+  }),
   options: Partial<PobEngineOptions> = {},
 ) {
   const children: FakeChild[] = [];
@@ -94,7 +101,9 @@ function fakeEngine(
   });
   return { engine, children };
 }
-const ops = (child: FakeChild) => child.asked.map(({ op }) => op);
+
+const ops = (child: FakeChild) =>
+  child.asked.map(({ op: operation }) => operation);
 
 describe("motor do PoB num processo à parte", () => {
   it("carrega a build uma vez e responde a repetida da memória", async () => {
@@ -125,7 +134,7 @@ describe("motor do PoB num processo à parte", () => {
   it("motor travado é encerrado, e o próximo pedido abre outro", async () => {
     let mute = true;
     const { engine, children } = fakeEngine(
-      (op) => (mute ? null : { ok: true, result: op }),
+      (operation) => (mute ? null : { ok: true, result: operation }),
       { timeoutMs: 20 },
     );
     expect(await engine.ask("pob", { xml: "<a/>" }, { op: "skills" })).toEqual({
@@ -155,16 +164,16 @@ describe("motor do PoB num processo à parte", () => {
   it("fecha depois de um tempo parado", async () => {
     const { engine, children } = fakeEngine(undefined, { idleMs: 10 });
     await engine.ask("pob", { xml: "<a/>" }, { op: "skills" });
-    await new Promise((r) => setTimeout(r, 40));
+    await new Promise((resolve) => setTimeout(resolve, 40));
     expect(children[0].killed).toBe(true);
   });
 
   it("falha do motor vira resposta, e não fica na memória", async () => {
     let broken = true;
-    const { engine } = fakeEngine((op) =>
-      broken && op === "skills"
+    const { engine } = fakeEngine((operation) =>
+      broken && operation === "skills"
         ? { ok: false, detail: "x" }
-        : { ok: true, result: op },
+        : { ok: true, result: operation },
     );
     expect(await engine.ask("pob", { xml: "<a/>" }, { op: "skills" })).toEqual({
       ok: false,
@@ -234,14 +243,23 @@ describe.skipIf(process.platform !== "win32")("importar sem salvar", () => {
       "HOME",
       "ProgramFiles",
       "ProgramFiles(x86)",
-    ])
+    ]) {
       vi.stubEnv(name, tmp);
+    }
+
     const pob = path.join(tmp, "Path of Building Community (PoE2)");
     const builds = path.join(tmp, "Path of Building (PoE2)", "Builds");
     fs.mkdirSync(pob, { recursive: true });
     fs.mkdirSync(builds, { recursive: true });
-    for (const file of ["lua51.dll", "Launch.lua", "Path of Building-PoE2.exe"])
+
+    for (const file of [
+      "lua51.dll",
+      "Launch.lua",
+      "Path of Building-PoE2.exe",
+    ]) {
       fs.writeFileSync(path.join(pob, file), "");
+    }
+
     const hash = createHash("sha1").update("Fulano").digest("hex");
     const build = path.join(builds, "a.xml");
     fs.writeFileSync(build, `<a><Import lastCharacterHash="${hash}"/></a>`);
@@ -252,9 +270,9 @@ describe.skipIf(process.platform !== "win32")("importar sem salvar", () => {
       skills: [],
       passives: {},
     };
-    const { engine, children } = fakeEngine((op) => ({
+    const { engine, children } = fakeEngine((operation) => ({
       ok: true,
-      result: `<${op}/>`,
+      result: `<${operation}/>`,
     }));
     const server: Server = createServer();
     addExtRoutes(server, {
@@ -263,13 +281,16 @@ describe.skipIf(process.platform !== "win32")("importar sem salvar", () => {
       pobEngine: engine,
       characterImports: new CharacterImports(path.join(tmp, "copy.json")),
     });
-    await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
+    await new Promise<void>((resolve) =>
+      server.listen(0, "127.0.0.1", resolve),
+    );
     const url = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
     const get = async (route: string) =>
       await (
         await fetch(url + route, { headers: { [EXT_CLIENT_HEADER]: "1" } })
       ).json();
     const read = `${BUILD_FILE_READ_ROUTE}?kind=pob&file=a.xml`;
+
     try {
       const list = `${BUILD_FILES_ROUTE}?kind=pob`;
       expect((await get(list)).files[0].modifiedMs).toBe(1_000_000);
@@ -284,7 +305,7 @@ describe.skipIf(process.platform !== "win32")("importar sem salvar", () => {
       expect(ops(children[0])).toEqual(["import"]);
     } finally {
       vi.unstubAllEnvs();
-      await new Promise((r) => server.close(r));
+      await new Promise((resolve) => server.close(resolve));
     }
   });
 });
@@ -344,15 +365,19 @@ describe("pergunta que vem da tela", () => {
       "HOME",
       "ProgramFiles",
       "ProgramFiles(x86)",
-    ])
+    ]) {
       vi.stubEnv(name, tmp);
+    }
+
     const server: Server = createServer();
     addExtRoutes(server, {
       loadConfig: async () => null,
       documentsDir: () => tmp,
       pobEngine: fakeEngine().engine,
     });
-    await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
+    await new Promise<void>((resolve) =>
+      server.listen(0, "127.0.0.1", resolve),
+    );
     const url = `http://127.0.0.1:${(server.address() as AddressInfo).port}${POB_ENGINE_ROUTE}`;
     const post = async (body: object) =>
       await fetch(url, {
@@ -360,6 +385,7 @@ describe("pergunta que vem da tela", () => {
         headers: { [EXT_CLIENT_HEADER]: "1" },
         body: JSON.stringify(body),
       });
+
     try {
       expect((await post({ query: { op: "skills" } })).status).toBe(400);
       const answer = await post({
@@ -372,7 +398,7 @@ describe("pergunta que vem da tela", () => {
       });
     } finally {
       vi.unstubAllEnvs();
-      await new Promise((r) => server.close(r));
+      await new Promise((resolve) => server.close(resolve));
     }
   });
 });
@@ -399,25 +425,31 @@ describe.skipIf(!pobDir)("motor de verdade", () => {
     });
     const before = fs.readdirSync(pobDir!).sort();
     const skills = await engine.ask(pobDir!, { xml }, { op: "skills" });
-    if (!skills.ok) throw new Error(skills.detail);
+
+    if (!skills.ok) {
+      throw new Error(skills.detail);
+    }
+
     const { skills: list, effectiveLife } = skills.result as EngineSkills;
     expect(list.length).toBeGreaterThan(0);
-    const main = [...list].sort((a, b) => b.damage - a.damage)[0];
+    const main = [...list].sort((left, right) => right.damage - left.damage)[0];
 
     const saved = (stat: string) =>
       Number(
         new RegExp(`Stat stat="${stat}" value="([\\d.]+)"`).exec(xml)?.[1],
       );
+
     if (process.env.POB_BUILD_XML) {
       expect(effectiveLife).toBeCloseTo(saved("TotalEHP"), 3);
       const minion = /MinionStat stat="CombinedDPS" value="([\d.]+)"/.exec(xml);
       const group = Number(/mainSocketGroup="(\d+)"/.exec(xml)?.[1]);
-      expect(list.find((s) => s.index === group)?.damage).toBeCloseTo(
+      expect(list.find((skill) => skill.index === group)?.damage).toBeCloseTo(
         Number(minion?.[1]),
         3,
       );
       console.info(JSON.stringify(skills.result, null, 1));
     }
+
     if (main.damage > 0) {
       const options = await engine.ask(
         pobDir!,
@@ -427,11 +459,16 @@ describe.skipIf(!pobDir)("motor de verdade", () => {
           index: main.index,
         },
       );
-      if (!options.ok) throw new Error(options.detail);
+
+      if (!options.ok) {
+        throw new Error(options.detail);
+      }
+
       expect((options.result as EngineOptions).options.length).toBeGreaterThan(
         20,
       );
     }
+
     const mods = await engine.ask(
       pobDir!,
       { xml },
@@ -441,7 +478,11 @@ describe.skipIf(!pobDir)("motor de verdade", () => {
         mods: [["+100 to maximum Life"], ["not a real modifier line"]],
       },
     );
-    if (!mods.ok) throw new Error(mods.detail);
+
+    if (!mods.ok) {
+      throw new Error(mods.detail);
+    }
+
     const [life, unknown] = mods.result as EngineModGain[];
     expect(life && life.life).toBeGreaterThan(0);
     expect(unknown).toBe(false);
@@ -457,7 +498,11 @@ describe.skipIf(!pobDir)("motor de verdade", () => {
     });
     const ask = async (query: EngineQuery, worn?: EngineBuild["worn"]) => {
       const answer = await engine!.ask(pobDir!, { xml, worn }, query);
-      if (!answer.ok) throw new Error(answer.detail);
+
+      if (!answer.ok) {
+        throw new Error(answer.detail);
+      }
+
       return answer.result as EngineItemGain;
     };
     // Medir outra peça não pode deixar rastro nas contas seguintes.
@@ -466,18 +511,31 @@ describe.skipIf(!pobDir)("motor de verdade", () => {
       slot: "Weapon 1",
       text: "Rarity: NORMAL\nWithered Wand\nQuality: 0\nImplicits: 0",
     });
+
     // A peça da build no próprio lugar não muda nada: o texto que montamos diz o que o PoB sabe.
     for (const item of parsePobXml(xml)._unsafeUnwrap().items) {
       const text = pobItemText(item);
-      if (!text) continue;
+
+      if (!text) {
+        continue;
+      }
+
       const slot = POB_SLOT[item.slot];
       const same = await ask({ op: "item", slot, text });
+
       // A build sintética tem bases inventadas, que o PoB não conhece.
-      if (!same && !process.env.POB_BUILD_XML) continue;
-      if (process.env.POB_BUILD_XML) console.info(slot, JSON.stringify(same));
+      if (!same && !process.env.POB_BUILD_XML) {
+        continue;
+      }
+
+      if (process.env.POB_BUILD_XML) {
+        console.info(slot, JSON.stringify(same));
+      }
+
       expect(same && Math.abs(same.damage), text).toBeLessThan(0.5);
       expect(same && Math.abs(same.life), text).toBeLessThan(0.5);
     }
+
     const belt = {
       slot: "Belt",
       text: "Rarity: RARE\nx\nRawhide Belt\nQuality: 0\nImplicits: 0\n+500 to maximum Life\nnot a real modifier line",
@@ -509,14 +567,20 @@ describe.skipIf(!pobDir)("motor de verdade", () => {
       });
       const ask = async (query: EngineQuery) => {
         const answer = await engine!.ask(pobDir!, { xml }, query);
-        if (!answer.ok) throw new Error(answer.detail);
+
+        if (!answer.ok) {
+          throw new Error(answer.detail);
+        }
+
         return answer.result;
       };
       const { skills } = (await ask({ op: "skills" })) as EngineSkills;
       const skill = skills
-        .filter((s) => s.supports.length && s.id)
-        .sort((a, b) => b.damage - a.damage)[0];
-      const take = [...skill.supports].sort((a, b) => b.gain - a.gain)[0];
+        .filter((skill) => skill.supports.length && skill.id)
+        .sort((left, right) => right.damage - left.damage)[0];
+      const take = [...skill.supports].sort(
+        (left, right) => right.gain - left.gain,
+      )[0];
       const [out, again, unknown] = (await ask({
         op: "swaps",
         swaps: [

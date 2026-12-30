@@ -2,6 +2,7 @@
 export const undoEn = {
   button: "Undo",
   swap_undone: "Gem swap removed",
+  outside_skill_accepted: "Off-guide skill kept",
   step: "Stage marked as done",
   skip: "Change dismissed",
   build: "Pasted build removed",
@@ -13,6 +14,7 @@ export const undoEn = {
   search: "Search deleted",
   highlight: "Highlight removed",
   tier: "Tier changes reset",
+  rules: "Group changed",
   filter: "Filter reset to default",
   item: "Item removed from the Workshop",
   chats: "Questions deleted",
@@ -25,6 +27,7 @@ export type UndoKind = Exclude<keyof typeof undoEn, "button">;
 export const undoPt: typeof undoEn = {
   button: "Desfazer",
   swap_undone: "Troca de gema tirada",
+  outside_skill_accepted: "Skill fora do guia mantida",
   step: "Etapa marcada como feita",
   skip: "Mudança dispensada",
   build: "Build colada removida",
@@ -36,6 +39,7 @@ export const undoPt: typeof undoEn = {
   search: "Busca apagada",
   highlight: "Destaque removido",
   tier: "Ajustes do tier desfeitos",
+  rules: "Grupo inteiro mudado",
   filter: "Filtro voltou ao padrão",
   item: "Item tirado da Oficina",
   chats: "Perguntas apagadas",

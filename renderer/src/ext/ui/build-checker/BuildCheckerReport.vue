@@ -1,27 +1,31 @@
 <template>
   <div class="ext-report">
-    <DefenceTiles :rows="analysis.defences" :level="analysis.character.level" />
     <ReportSwitch v-model="tab" :options="options" />
-    <GearView
-      v-show="tab === 'gear'"
-      :rows="gear"
-      :has-guide="Boolean(analysis.slots)"
-    />
-    <GemView
-      v-show="tab === 'gems'"
-      :character="analysis.character"
-      :findings="analysis.findings"
-      :gems="gems"
-      :guide-gems="analysis.guideGems"
-      @pending="gemsPending = $event"
-      @low="gemsLow = $event"
-    />
-    <ImpactView
-      v-show="tab === 'impact'"
-      :active="tab === 'impact'"
-      :analysis="analysis"
-      :gems="gems"
-    />
+    <div class="ext-report__body">
+      <GearView
+        v-show="tab === 'gear'"
+        :rows="gear"
+        :has-guide="Boolean(analysis.slots)"
+      />
+      <GemView
+        v-show="tab === 'gems'"
+        ref="gemView"
+        :character="analysis.character"
+        :findings="analysis.findings"
+        :gems="gems"
+        :guide-gems="analysis.guideGems"
+        @pending="gemsPending = $event"
+        @low="gemsLow = $event"
+        @impact="tab = 'impact'"
+      />
+      <ImpactView
+        v-show="tab === 'impact'"
+        ref="impactView"
+        :active="tab === 'impact'"
+        :analysis="analysis"
+        :gems="gems"
+      />
+    </div>
   </div>
 </template>
 
@@ -50,15 +54,14 @@ import {
   loadGems,
 } from "../../adapters/ext-data/load-crafting-data";
 import { useExtI18n } from "../i18n";
-import DefenceTiles from "./DefenceTiles.vue";
 import GearView from "./GearView.vue";
 import GemView from "./GemView.vue";
 import ImpactView from "./ImpactView.vue";
 import ReportSwitch from "./ReportSwitch.vue";
 
 /**
- * Como o personagem está: as defesas sempre à vista e, em três lados, o equipamento, as gemas e o
- * que mais ajuda cada habilidade. Cada assunto aparece uma vez só.
+ * O que melhorar, em três lados: o equipamento, as gemas e o que mais ajuda cada habilidade. As
+ * defesas ficam no alto da janela. Cada assunto aparece uma vez só.
  */
 const props = defineProps<{ analysis: BuildAnalysis }>();
 const { t } = useExtI18n();
@@ -66,13 +69,17 @@ const { t } = useExtI18n();
 const bases = ref<BaseItem[]>([]);
 const gems = ref<Gem[]>([]);
 loadBases()
-  .then((r) => {
-    if (r.isOk()) bases.value = r.value;
+  .then((result) => {
+    if (result.isOk()) {
+      bases.value = result.value;
+    }
   })
   .catch(() => undefined);
 loadGems()
-  .then((r) => {
-    if (r.isOk()) gems.value = r.value.filter((g) => isKnownGem(g.name));
+  .then((result) => {
+    if (result.isOk()) {
+      gems.value = result.value.filter((gem) => isKnownGem(gem.name));
+    }
   })
   .catch(() => undefined);
 
@@ -88,18 +95,33 @@ const gear = computed(() =>
 );
 const gemsPending = ref(0);
 const gemsLow = ref(0);
+const gemView = ref<InstanceType<typeof GemView> | null>(null);
+const impactView = ref<InstanceType<typeof ImpactView> | null>(null);
+const tips = computed(() => {
+  if (tab.value === "gems") {
+    return gemView.value?.tips ?? [];
+  }
+
+  if (tab.value === "impact") {
+    return impactView.value?.tips ?? [];
+  }
+
+  return [];
+});
+defineExpose({ tips });
+
 const options = computed(() => {
   const gearPending = gear.value.filter((row) => row.gear !== "good").length;
   const option = (
     id: "gear" | "gems",
     art: "bases" | "gems",
-    { key, n, count }: ReportNote,
+    { key, n: value, count }: ReportNote,
   ) => ({
     value: id,
     art,
     count,
     label: t(`build_checker.${id}.tab`),
-    note: t(`build_checker.${id}.${key}`, { n }, n),
+    note: t(`build_checker.${id}.${key}`, { n: value }, value),
   });
   return [
     option(
@@ -128,10 +150,15 @@ const options = computed(() => {
 
 <style scoped>
 .ext-report {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--ext-space-4) * 1.25);
-  /* Os lados se ajustam à largura do relatório, e não à da tela. */
-  container-type: inline-size;
+  min-width: 0;
+  container: build-report / inline-size;
+  --ext-report-surface: var(--ext-panel-raised);
+  --ext-report-hairline: 1px solid
+    color-mix(in srgb, var(--ext-line), transparent);
+}
+/* A cor da aba escolhida continua por cima do conteúdo: os dois são uma peça só. */
+.ext-report__body {
+  padding-top: var(--ext-space-3);
+  background: var(--ext-report-surface);
 }
 </style>

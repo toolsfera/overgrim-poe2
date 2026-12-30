@@ -58,8 +58,10 @@ describe("filterClassOfBase", () => {
 
 describe("artOfClass", () => {
   it("toda classe de equipamento do jogo tem arte, escudos também", () => {
-    for (const cls of ["Crest Shields", "Tower Shields", "Bows", "Rings"])
+    for (const cls of ["Crest Shields", "Tower Shields", "Bows", "Rings"]) {
       expect(artOfClass(cls), cls).toMatch(/^https:/);
+    }
+
     expect(artOfClass("Instance Local Items")).toBeUndefined();
   });
 });
@@ -76,6 +78,7 @@ describe("sampleBaseOfClass", () => {
       expect(base, cls).toBeTruthy();
       expect(filterClassOfBase(base!)).toBe(cls);
     }
+
     // Alguns itens de missão dividem o nome com fragmentos; basta ser um item real.
     expect(sampleBaseOfClass("Quest Items")).toBeTruthy();
   });

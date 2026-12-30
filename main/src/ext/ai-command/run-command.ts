@@ -28,23 +28,27 @@ export async function runCommand(
   return await new Promise((resolve) => {
     let settled = false;
     const finish = (result: RunCommandResult) => {
-      if (settled) return;
+      if (settled) {
+        return;
+      }
+
       settled = true;
       clearTimeout(timer);
       resolve(result);
     };
 
     let child: ReturnType<SpawnFn>;
+
     try {
       child = spawn(opts.command, opts.args, {
         shell: false,
         windowsHide: true,
         stdio: ["pipe", "pipe", "pipe"],
       });
-    } catch (e) {
+    } catch (error) {
       finish({
         ok: false,
-        error: { kind: "spawn-failed", detail: (e as Error).message },
+        error: { kind: "spawn-failed", detail: (error as Error).message },
       });
       return;
     }
@@ -63,20 +67,27 @@ export async function runCommand(
 
     child.stdout?.on("data", (chunk: Buffer) => {
       stdoutBytes += chunk.length;
+
       if (stdoutBytes > opts.maxOutputBytes) {
         child.kill();
         finish({ ok: false, error: { kind: "output-too-large" } });
         return;
       }
+
       stdout.push(chunk);
     });
     child.stderr?.on("data", (chunk: Buffer) => {
       // Só o começo: serve para mostrar o erro ao usuário.
-      if (stderr.length < 4000) stderr += chunk.toString("utf8");
+      if (stderr.length < 4000) {
+        stderr += chunk.toString("utf8");
+      }
     });
 
-    child.on("error", (e) => {
-      finish({ ok: false, error: { kind: "spawn-failed", detail: e.message } });
+    child.on("error", (error) => {
+      finish({
+        ok: false,
+        error: { kind: "spawn-failed", detail: error.message },
+      });
     });
     child.on("close", (code) => {
       if (code === 0) {

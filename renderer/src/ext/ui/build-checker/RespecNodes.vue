@@ -4,7 +4,7 @@
       <template v-if="titled">{{
         t("build_step.respec.title", { level: respec.atLevel })
       }}</template>
-      <ExtIcon
+      <AppIcon
         name="info"
         v-if="note"
         class="ext-respec__info"
@@ -22,7 +22,7 @@
             :key="node.name"
             :data-notable="node.notable || undefined"
           >
-            <ExtIcon
+            <AppIcon
               :name="side.kind === 'take' ? 'plus' : 'minus'"
               :data-kind="side.kind === 'take' ? 'add' : 'remove'"
             />
@@ -47,7 +47,7 @@
 </template>
 
 <script setup lang="ts">
-import ExtIcon from "../components/ExtIcon.vue";
+import AppIcon from "../components/ui/AppIcon.vue";
 import { computed } from "vue";
 import {
   groupNodes,

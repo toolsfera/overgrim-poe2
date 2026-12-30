@@ -28,11 +28,13 @@ export function rememberValue(
   snapshot: ValueSnapshot,
 ): ValueChange | undefined {
   const before = seen.get(key);
+
   // Mesmo item sem mudança (Ctrl+E de novo): mantém a última comparação.
   if (before && before.snapshot.mods === snapshot.mods) {
     seen.set(key, { snapshot, change: before.change });
     return before.change;
   }
+
   const change = before
     ? {
         build: valueTrend(before.snapshot.build, snapshot.build),
@@ -42,9 +44,14 @@ export function rememberValue(
     : undefined;
   seen.delete(key);
   seen.set(key, { snapshot, change });
+
   if (seen.size > MAX_REMEMBERED) {
     const oldest = seen.keys().next().value;
-    if (oldest !== undefined) seen.delete(oldest);
+
+    if (oldest !== undefined) {
+      seen.delete(oldest);
+    }
   }
+
   return change;
 }

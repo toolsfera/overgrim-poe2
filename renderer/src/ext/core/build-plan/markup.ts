@@ -55,7 +55,10 @@ function parseNodes(
   let i = start;
 
   const flushText = () => {
-    if (buffer) nodes.push({ type: "text", text: buffer });
+    if (buffer) {
+      nodes.push({ type: "text", text: buffer });
+    }
+
     buffer = "";
   };
 
@@ -69,6 +72,7 @@ function parseNodes(
 
     if (char === "<") {
       const match = TAG_PATTERN.exec(text.slice(i));
+
       if (match) {
         flushText();
         const inner = parseNodes(text, i + match[0].length, true);
@@ -93,10 +97,17 @@ function parseNodes(
 
 function styleFromTag(tag: string): MarkupStyle {
   const lower = tag.toLowerCase();
-  if (lower === "b") return { kind: "bold" };
-  if (lower === "i") return { kind: "italic" };
+
+  if (lower === "b") {
+    return { kind: "bold" };
+  }
+
+  if (lower === "i") {
+    return { kind: "italic" };
+  }
 
   const rgb = /^rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)$/.exec(lower);
+
   if (rgb) {
     return {
       kind: "color",

@@ -36,31 +36,67 @@ const LEVEL_UP: readonly RegExp[] = [
 
 /** Separador entre o cabeçalho da linha (data, `[INFO Client …]`) e a mensagem. */
 const MESSAGE_START = "] : ";
+const LOAD_ZONE = /\] Generating level \d+ area "([^"]+)"/;
+const SAFE_ZONE = /town|hideout/i;
 
 /** A subida de nível escrita numa mensagem do sistema (já sem o "] : "), em qualquer idioma. */
 export function levelUpOf(message: string): CurrentCharacter | null {
   for (const pattern of LEVEL_UP) {
     const groups = message.match(pattern)?.groups;
+
     // Mensagem de chat ("#Fulano: … is now level 5") não é subida de nível.
-    if (!groups || /[:@#$%&]/.test(groups.name)) continue;
+    if (!groups || /[:@#$%&]/.test(groups.name)) {
+      continue;
+    }
+
     return {
       name: groups.name,
       className: groups.cls,
       level: Number(groups.level),
     };
   }
+
   return null;
 }
 
-/** Último personagem que subiu de nível no trecho do log, ou `null`. */
+/**
+ * Último personagem que subiu de nível no trecho do log, ou `null`.
+ * Prefere subidas fora de cidades/esconderijos para não trocar de personagem quando
+ * outro jogador sobe de nível na cidade.
+ */
 export function lastLevelUp(logText: string): CurrentCharacter | null {
   const lines = logText.split("\n");
-  for (let i = lines.length - 1; i >= 0; i--) {
-    const line = lines[i].trim();
+  let zone = "";
+  let lastAny: CurrentCharacter | null = null;
+  let lastCombat: CurrentCharacter | null = null;
+
+  for (const raw of lines) {
+    const line = raw.trim();
+    const area = LOAD_ZONE.exec(line);
+
+    if (area) {
+      zone = area[1];
+      continue;
+    }
+
     const start = line.indexOf(MESSAGE_START);
-    if (start < 0) continue;
+
+    if (start < 0) {
+      continue;
+    }
+
     const found = levelUpOf(line.slice(start + MESSAGE_START.length));
-    if (found) return found;
+
+    if (!found) {
+      continue;
+    }
+
+    lastAny = found;
+
+    if (!zone || !SAFE_ZONE.test(zone)) {
+      lastCombat = found;
+    }
   }
-  return null;
+
+  return lastCombat ?? lastAny;
 }

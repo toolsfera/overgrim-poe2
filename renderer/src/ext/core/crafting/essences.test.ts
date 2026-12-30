@@ -19,7 +19,8 @@ const essences = parseEssences(
   ),
 )._unsafeUnwrap();
 const families = essenceFamilies(essences);
-const family = (type: string) => families.find((f) => f.type === type)!;
+const family = (type: string) =>
+  families.find((family) => family.type === type)!;
 
 describe("essências com os dados do PoB", () => {
   it("junta os quatro graus por família, com as especiais no fim", () => {
@@ -29,8 +30,10 @@ describe("essências com os dados do PoB", () => {
     );
     expect(life.main.name).toBe("Essence of the Body");
     expect(families[0].type).toBe("Life");
-    const firstSpecial = families.findIndex((f) => f.special);
-    expect(families.slice(firstSpecial).every((f) => f.special)).toBe(true);
+    const firstSpecial = families.findIndex((family) => family.special);
+    expect(families.slice(firstSpecial).every((family) => family.special)).toBe(
+      true,
+    );
     expect(family("Hysteria").special).toBe(true);
   });
 });
@@ -38,17 +41,17 @@ describe("essências com os dados do PoB", () => {
 describe("essenceGuide", () => {
   const guide = essenceGuide(families);
   const row = (type: string, grade: string) =>
-    guide.find((r) => r.family.type === type && r.grade === grade)!;
+    guide.find((row) => row.family.type === type && row.grade === grade)!;
 
   it("uma linha por versão, com o nome só na primeira", () => {
-    const life = guide.filter((r) => r.family.type === "Life");
-    expect(life.map((r) => r.grade)).toEqual([
+    const life = guide.filter((row) => row.family.type === "Life");
+    expect(life.map((row) => row.grade)).toEqual([
       "lesser",
       "normal",
       "greater",
       "perfect",
     ]);
-    expect(life.map((r) => r.first)).toEqual([true, false, false, false]);
+    expect(life.map((row) => row.first)).toEqual([true, false, false, false]);
     expect(life[0].span).toBe(4);
   });
 
@@ -66,7 +69,7 @@ describe("essenceGuide", () => {
     const armour = greater.cells.armour;
     expect(armour.wholeGroup).toBe(false);
     expect(armour.lines.length).toBe(2);
-    expect(armour.lines.flatMap((l) => l.slots).sort()).toEqual(
+    expect(armour.lines.flatMap((line) => line.slots).sort()).toEqual(
       [...ESSENCE_GUIDE_GROUPS.armour].sort(),
     );
     expect(greater.cells.attack.lines).toEqual([]);
@@ -78,7 +81,9 @@ describe("essenceGuide", () => {
     expect(normal.cells.armour.lines).toEqual([]);
     const attack = normal.cells.attack;
     expect(attack.lines.length).toBe(2);
-    const oneHand = attack.lines.find((l) => l.slots.includes("oneHand"))!;
+    const oneHand = attack.lines.find((line) =>
+      line.slots.includes("oneHand"),
+    )!;
     expect(oneHand.slots).toContain("bow");
     expect(oneHand.slots).not.toContain("twoHand");
   });
@@ -92,6 +97,7 @@ describe("essenceGuide", () => {
 
   it("a do Abismo vale para qualquer peça", () => {
     const abyss = row("Abyss", "normal");
+
     for (const cell of Object.values(abyss.cells)) {
       expect(cell.wholeGroup).toBe(true);
     }

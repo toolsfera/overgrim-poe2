@@ -9,9 +9,9 @@
       t("compact.price_from", { n: price.listings }, price.listings)
     }}</span>
   </p>
-  <ExtButton
+  <AppButton
     v-else-if="!searching"
-    variant="primary"
+    variant="cta"
     :label="t('compact.search')"
     @click="emit('search')"
   />
@@ -24,14 +24,14 @@ export default { name: "ExtCompactPrice" };
 <script setup lang="ts">
 import { computed } from "vue";
 import type { ParsedItem } from "@/parser";
-import { ExtButton } from "../components";
+import { AppButton } from "../components";
 import { useExtI18n } from "../i18n";
 import { seenPrice } from "./seen-price";
 import { usePriceText } from "./use-price-text";
 
 /** O preço que os anúncios dão, ou o botão que vai buscá-los. Nunca a estimativa. */
 const props = defineProps<{ item: ParsedItem; searching: boolean }>();
-const emit = defineEmits<{ (e: "search"): void }>();
+const emit = defineEmits<{ (event: "search"): void }>();
 const { t } = useExtI18n();
 const priceText = usePriceText();
 const price = computed(() => seenPrice(props.item));

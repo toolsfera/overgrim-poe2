@@ -23,8 +23,12 @@ export class CommandRunner {
 
   /** `false` quando o id não existe ou já há um rodando. */
   start(id: string): boolean {
-    const command = this.commands.find((c) => c.id === id);
-    if (!command || this.job?.state === "running") return false;
+    const command = this.commands.find((command) => command.id === id);
+
+    if (!command || this.job?.state === "running") {
+      return false;
+    }
+
     this.job = {
       id,
       label: command.label,
@@ -40,29 +44,48 @@ export class CommandRunner {
   }
 
   stop(): void {
-    if (this.job?.state !== "running") return;
+    if (this.job?.state !== "running") {
+      return;
+    }
+
     this.job.state = "stopped";
     const pid = this.child?.pid;
-    if (!pid) return;
+
+    if (!pid) {
+      return;
+    }
+
     // O vitest abre outros processos: no Windows, matar só o primeiro deixaria os demais.
-    if (process.platform === "win32")
+    if (process.platform === "win32") {
       spawnSync("taskkill", ["/pid", String(pid), "/T", "/F"]);
-    else this.child?.kill("SIGTERM");
+    } else {
+      this.child?.kill("SIGTERM");
+    }
   }
 
   /** Um passo que falha não esconde o resultado dos outros. */
   private async run(command: Command, job: JobStatus): Promise<void> {
     for (const step of command.steps) {
-      if (job.state !== "running") break;
+      if (job.state !== "running") {
+        break;
+      }
+
       if (command.steps.length > 1) {
         job.step = step.name;
         this.write(job, `${job.output ? "\n" : ""}--- ${step.name} ---\n`);
       }
+
       const code = await this.exec(step.args, job);
-      if (code !== 0 && job.state === "running") job.failed.push(step.name);
+
+      if (code !== 0 && job.state === "running") {
+        job.failed.push(step.name);
+      }
     }
-    if (job.state === "running")
+
+    if (job.state === "running") {
       job.state = job.failed.length ? "failed" : "passed";
+    }
+
     job.step = null;
     job.endedAt = Date.now();
   }
@@ -76,12 +99,15 @@ export class CommandRunner {
         windowsHide: true,
       });
       this.child = child;
-      for (const stream of [child.stdout, child.stderr])
+
+      for (const stream of [child.stdout, child.stderr]) {
         stream
           .setEncoding("utf8")
           .on("data", (text: string) => this.write(job, text));
-      child.once("error", (e) => {
-        this.write(job, `${e.message}\n`);
+      }
+
+      child.once("error", (error) => {
+        this.write(job, `${error.message}\n`);
         resolve(null);
       });
       child.once("close", resolve);

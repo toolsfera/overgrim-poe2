@@ -1,3 +1,4 @@
+import { siteName } from "./shown-names";
 import { ITEM_BY_REF, type BaseType } from "@/assets/data";
 import { AppConfig } from "@/web/Config";
 
@@ -21,7 +22,7 @@ function tradeName(info: BaseType): string {
   const useEn =
     (AppConfig().language === "cmn-Hant" && AppConfig().realm === "pc-ggg") ||
     AppConfig().preferredTradeSite === "www";
-  return useEn ? info.refName : info.name;
+  return useEn ? info.refName : siteName(info);
 }
 
 /** Uma única pelo nome em inglês do guia: nome no idioma do jogo e o do trade. */
@@ -42,7 +43,11 @@ export function skillBaseFor(
 ): SkillBase | undefined {
   const fromGuide = guideBase ? ITEM_BY_REF("ITEM", guideBase)?.[0] : undefined;
   const info = guideBase ? fromGuide : current;
-  if (!info || !grantsSkill(info)) return undefined;
+
+  if (!info || !grantsSkill(info)) {
+    return undefined;
+  }
+
   return { name: info.name, trade: tradeName(info) };
 }
 
@@ -52,7 +57,11 @@ export function itemForTrade(
   namespace: BaseType["namespace"] = "ITEM",
 ): SkillBase & { icon?: string } {
   const info = ITEM_BY_REF(namespace, ref)?.[0];
-  if (!info) return { name: ref, trade: ref };
+
+  if (!info) {
+    return { name: ref, trade: ref };
+  }
+
   return {
     name: info.name,
     trade: tradeName(info),

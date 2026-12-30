@@ -1,5 +1,23 @@
-import { clipboard, Clipboard } from "electron";
+import { clipboard, Clipboard, type ClipboardItem } from "electron";
 import type { Logger } from "../RemoteLogger";
+
+type SavedClipboard =
+  { kind: "items"; items: ClipboardItem[] } | { kind: "text"; text: string };
+
+/** Um formato que o sistema não deixa ler não pode impedir a cópia do item: vale o texto. */
+async function snapshotClipboard(): Promise<SavedClipboard> {
+  const items = await clipboard.read().catch(() => []);
+  if (items.length > 0) return { kind: "items", items };
+  return { kind: "text", text: await clipboard.readText() };
+}
+
+async function restoreSnapshot(saved: SavedClipboard): Promise<void> {
+  if (saved.kind === "items") {
+    await clipboard.write(saved.items);
+  } else {
+    await clipboard.writeText(saved.text);
+  }
+}
 
 const POLL_DELAY = 48;
 const POLL_LIMIT = 500;
@@ -46,9 +64,10 @@ export class HostClipboard {
   }
 
   private async copyAndPoll(copy: () => void): Promise<string> {
-    let textBefore = await clipboard.readText();
+    const textBefore = await clipboard.readText();
+    let before: SavedClipboard;
     if (isPoeItem(textBefore)) {
-      textBefore = "";
+      before = { kind: "text", text: "" };
       if (process.platform !== "linux") {
         await clipboard.writeText("");
       } else {
@@ -56,9 +75,12 @@ export class HostClipboard {
         // see https://github.com/SnosMe/awakened-poe-trade/issues/1790#issuecomment-4062830614 (please don't comment on, add issue in EE2 if discussion is requested)
         await clipboard.writeText(`__EE2_FORCE_EMPTY_${Date.now()}`);
       }
-    } else if (process.platform === "linux") {
-      // workaround bug in Proton 10+ https://github.com/SnosMe/awakened-poe-trade/issues/1846 (please don't comment on, add issue in EE2 if discussion is requested)
-      await clipboard.writeText(`__EE2_FORCE_EMPTY_${Date.now()}`);
+    } else {
+      before = await snapshotClipboard();
+      if (process.platform === "linux") {
+        // workaround bug in Proton 10+ https://github.com/SnosMe/awakened-poe-trade/issues/1846 (please don't comment on, add issue in EE2 if discussion is requested)
+        await clipboard.writeText(`__EE2_FORCE_EMPTY_${Date.now()}`);
+      }
     }
 
     copy();
@@ -66,12 +88,12 @@ export class HostClipboard {
     while (true) {
       const textAfter = await clipboard.readText();
       if (isPoeItem(textAfter)) {
-        if (this.shouldRestore) await clipboard.writeText(textBefore);
+        if (this.shouldRestore) await restoreSnapshot(before);
         return textAfter;
       }
       this.elapsed += POLL_DELAY;
       if (this.elapsed >= POLL_LIMIT) {
-        if (this.shouldRestore) await clipboard.writeText(textBefore);
+        if (this.shouldRestore) await restoreSnapshot(before);
         this.logger.write("warn [ClipboardPoller] No item text found.");
         throw new Error("Reading clipboard timed out");
       }
@@ -91,16 +113,16 @@ export class HostClipboard {
     }
 
     this.isRestored = false;
-    let saved: string | undefined;
+    let saved: SavedClipboard | undefined;
     try {
-      saved = await clipboard.readText();
+      saved = await snapshotClipboard();
       await cb(clipboard);
     } catch (e) {
       this.logger.write(`error [Clipboard] ${String(e)}`);
     } finally {
       setTimeout(() => {
         if (this.shouldRestore && saved !== undefined) {
-          clipboard.writeText(saved).catch(() => undefined);
+          restoreSnapshot(saved).catch(() => undefined);
         }
         this.isRestored = true;
       }, RESTORE_AFTER);

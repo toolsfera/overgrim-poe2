@@ -10,6 +10,8 @@ import type { GameWindow } from "./GameWindow";
 import { APP_NAME } from "../../../ipc/ext/brand"; // [ext]
 import { uIOhook, UiohookKey } from "uiohook-napi"; // [ext]
 import { hudButtonOptions, watchHudButton } from "../ext/windowing/hud-button"; // [ext]
+import { watchGemScreen } from "../ext/windowing/gem-screen"; // [ext]
+import { foregroundTitle } from "../ext/windowing/foreground-title"; // [ext]
 
 /** [ext] Quanto tempo a tela do overlay fica carregada sem o jogo aberto. */
 const UNLOAD_AFTER_MS = 3 * 60 * 1000;
@@ -32,6 +34,8 @@ export class OverlayWindow {
   private dialogOpen = false;
   private shouldShowOverlay = true;
   private hideOverlayOnBlur = false;
+  private gameWindowTitle = ""; // [ext]
+  private restoreOnGameFocus = false; // [ext]
   // [ext] Tela do overlay descarregada enquanto o jogo está fechado.
   private appUrl: string | undefined;
   private pageReady = false;
@@ -53,6 +57,8 @@ export class OverlayWindow {
     // [ext]
     this.server.onEventAnyClient("OVERLAY->MAIN::dialog-open", (e) => {
       this.dialogOpen = e.open;
+      // Um diálogo aberto com o overlay inativo (resposta que chega com o jogo em foco) não receberia cliques.
+      if (e.open && this.window) this.assertOverlayActive();
     });
     this.server.onEventAnyClient("CLIENT->MAIN::used-recently", (e) => {
       this.wasUsedRecently = e.isOverlay;
@@ -101,6 +107,17 @@ export class OverlayWindow {
       },
     });
 
+    // [ext] Suspende o foco do overlay quando a pessoa troca de aplicativo.
+    this.window.on("blur", () => {
+      if (!this.isInteractable || !this.poeWindow.isAttached) return;
+      const title = foregroundTitle();
+      this.restoreOnGameFocus =
+        title !== undefined && title !== this.gameWindowTitle;
+    });
+    this.window.on("focus", () => {
+      this.restoreOnGameFocus = false;
+    });
+
     this.window.setMenu(
       Menu.buildFromTemplate([
         { role: "editMenu" },
@@ -145,8 +162,22 @@ export class OverlayWindow {
       this.window,
       () => this.poeWindow.isActive && !this.isInteractable,
     );
-    this.syncHudButton = hudButton.sync;
+    const gemScreen = watchGemScreen(
+      this.poeWindow,
+      this.server,
+      () => this.poeWindow.isActive && !this.isInteractable,
+    );
+    this.syncHudButton = () => {
+      hudButton.sync();
+      gemScreen.sync();
+    };
     this.server.onEventAnyClient("OVERLAY->MAIN::hud-button", hudButton.place);
+    this.server.onEventAnyClient(
+      "OVERLAY->MAIN::gem-screen-watch",
+      ({ active }) => {
+        gemScreen.setWatching(active);
+      },
+    );
     this.window.webContents.setWindowOpenHandler((details) => {
       // [ext]
       const overrideBrowserWindowOptions = hudButtonOptions(details.frameName);
@@ -194,6 +225,12 @@ export class OverlayWindow {
         this.window.loadURL(this.appUrl).catch(() => undefined);
       }
     } else if (!this.unloadTimer) {
+      if (this.restoreOnGameFocus) {
+        this.restoreOnGameFocus = false;
+        this.isInteractable = false;
+        this.resumeGameOnFocus = false;
+        this.handlePoeWindowActiveChange(false);
+      }
       this.unloadTimer = setTimeout(() => {
         this.unloadTimer = undefined;
         if (!this.window || this.poeWindow.isAttached) return;
@@ -238,6 +275,7 @@ export class OverlayWindow {
   };
 
   assertGameActive = () => {
+    this.restoreOnGameFocus = false; // [ext]
     if (this.isInteractable) {
       this.isInteractable = false;
       OverlayController.focusTarget();
@@ -262,6 +300,7 @@ export class OverlayWindow {
     hideOverlayOnBlur: boolean,
   ) {
     this.overlayKey = overlayKey;
+    this.gameWindowTitle = windowTitle; // [ext]
     this.poeWindow.attach(this.window, windowTitle);
     this.hideOverlayOnBlur = hideOverlayOnBlur;
   }
@@ -348,6 +387,13 @@ export class OverlayWindow {
   };
 
   private handlePoeWindowActiveChange = (isActive: boolean) => {
+    if (isActive && this.isInteractable && this.restoreOnGameFocus) {
+      this.restoreOnGameFocus = false;
+      this.onOverlayActive();
+      OverlayController.activateOverlay();
+      this.poeWindow.isActive = false;
+      return;
+    }
     if (isActive && this.isInteractable) {
       this.isInteractable = false;
     }
@@ -377,8 +423,8 @@ export class OverlayWindow {
     if (!this.window || !this.hideOverlayOnBlur) return;
 
     if (
-      this.isInteractable ||
-      (this.shouldShowOverlay && this.poeWindow.isActive)
+      !this.restoreOnGameFocus &&
+      (this.isInteractable || (this.shouldShowOverlay && this.poeWindow.isActive))
     ) {
       this.showOverlay();
     } else if (this.window.isVisible()) {

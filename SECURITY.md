@@ -2,14 +2,11 @@
 
 ## Supported versions
 
-Only the latest release receives fixes. The app updates itself from the releases of this
-repository.
+Only the latest release receives fixes. The app updates itself from the releases of this repository.
 
 ## Reporting a vulnerability
 
-Please do not open a public issue. Use GitHub's private reporting instead: on this repository, go
-to **Security > Report a vulnerability**. Include the steps to reproduce and the version you used.
-You should get an answer within a week.
+Please do not open a public issue. Use GitHub's private reporting instead: on this repository, go to **Security > Report a vulnerability**. Include the steps to reproduce and the version you used. You should get an answer within a week.
 
 Things that are especially worth reporting:
 
@@ -20,5 +17,4 @@ Things that are especially worth reporting:
 
 ## Official downloads
 
-The only official downloads are the releases of this repository. Builds from anywhere else may be
-modified. How to check a download: [CODE_SIGNING.md](./CODE_SIGNING.md).
+The only official downloads are the releases of this repository. Builds from anywhere else may be modified. How to check a download: [CODE_SIGNING.md](./CODE_SIGNING.md).

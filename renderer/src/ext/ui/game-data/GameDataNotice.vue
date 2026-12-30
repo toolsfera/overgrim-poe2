@@ -5,12 +5,12 @@
     :data-kind="notice.kind"
     role="status"
   >
-    <ExtIcon :name="icon" />
+    <AppIcon :name="icon" />
     <div class="ext-gdata__text">
       <strong>{{ title }}</strong>
       <span>{{ t(`game_data.${notice.kind}.text`) }}</span>
     </div>
-    <ExtButton
+    <AppButton
       v-if="notice.kind === 'ready'"
       variant="primary"
       icon="refresh"
@@ -18,28 +18,28 @@
       @click="useNewGameData"
     />
     <template v-else-if="notice.kind === 'app'">
-      <ExtButton
+      <AppButton
         v-if="appReady"
         variant="primary"
         icon="refresh"
         :label="t('game_data.restart')"
         @click="restartApp"
       />
-      <ExtButton
+      <AppButton
         v-else
         variant="primary"
         :href="APP_RELEASES_URL"
         :label="t('game_data.download')"
       />
     </template>
-    <ExtButton
+    <AppButton
       v-else-if="notice.kind === 'behind'"
       icon="refresh"
       :loading="gameDataBusy"
       :label="t('game_data.search')"
       @click="searchGameData"
     />
-    <ExtButton
+    <AppButton
       variant="ghost"
       icon="close"
       icon-only
@@ -56,8 +56,8 @@ export default { name: "ExtGameDataNotice" };
 <script setup lang="ts">
 import { computed } from "vue";
 import { APP_RELEASES_URL } from "@ipc/ext/brand";
-import { Host } from "@/web/background/IPC";
-import { ExtButton, ExtIcon } from "../components";
+import { Host } from "../../adapters/ee2/ipc";
+import { AppButton, AppIcon } from "../components";
 import { useExtI18n } from "../i18n";
 import {
   currentNotice as notice,
@@ -84,6 +84,7 @@ const icon = computed(() => {
 const appReady = computed(
   () => Host.updateInfo.value.state === "update-downloaded",
 );
+
 function restartApp() {
   Host.sendEvent({
     name: "CLIENT->MAIN::user-action",
@@ -101,7 +102,11 @@ function restartApp() {
   margin: var(--ext-space-2) var(--ext-space-3) 0;
   padding: var(--ext-pad-row);
   border-radius: var(--ext-radius);
-  background: color-mix(in srgb, var(--tone) 14%, var(--ext-panel));
+  background: color-mix(
+    in srgb,
+    oklch(from var(--tone) var(--ext-tint)) 14%,
+    var(--ext-panel)
+  );
   color: var(--ext-ink);
 }
 .ext-gdata[data-kind="behind"],

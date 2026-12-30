@@ -18,7 +18,7 @@ describe("overrideRows", () => {
     const result = overrideRows(mods, "", new Map(), [
       { statRef: "c", decision: "ignore" },
     ]);
-    expect(result.rows.map((r) => r.mod.statRef)).toEqual(["c"]);
+    expect(result.rows.map((row) => row.mod.statRef)).toEqual(["c"]);
     expect(result.total).toBe(1);
   });
 
@@ -33,7 +33,7 @@ describe("overrideRows", () => {
       new Map([["b", rule]]),
       [{ statRef: "a", decision: "deadly" }],
     );
-    expect(result.rows.map((r) => r.mod.statRef)).toEqual(["a", "b"]);
+    expect(result.rows.map((row) => row.mod.statRef)).toEqual(["a", "b"]);
     expect(result.rows[1].presetRule).toBe(rule);
   });
 });

@@ -55,7 +55,7 @@
           <tr class="text-left">
             <th class="trade-table-heading">
               <div class="px-1">
-                <ExtSortHeader
+                <AppSortHeader
                   :sort="sort"
                   k="stock"
                   :label="t(':stock')"
@@ -65,7 +65,7 @@
             </th>
             <th class="trade-table-heading">
               <div class="px-1">
-                <ExtSortHeader
+                <AppSortHeader
                   :sort="sort"
                   k="fulfill"
                   :label="t(':fulfill')"
@@ -75,7 +75,7 @@
             </th>
             <th class="trade-table-heading" :class="{ 'w-full': !showSeller }">
               <div class="pl-4 pr-2">
-                <ExtSortHeader
+                <AppSortHeader
                   class="ml-1 pl-1.5"
                   :sort="sort"
                   k="listed"
@@ -86,7 +86,7 @@
             </th>
             <th v-if="showSeller" class="trade-table-heading w-full">
               <div class="px-2">
-                <ExtSortHeader
+                <AppSortHeader
                   :sort="sort"
                   k="seller"
                   :label="t(':seller')"
@@ -112,7 +112,7 @@
             <!-- [ext] preço sempre na última coluna -->
             <th class="trade-table-heading">
               <div class="px-2">
-                <ExtSortHeader
+                <AppSortHeader
                   :sort="sort"
                   k="price"
                   :label="t(':price')"
@@ -212,13 +212,13 @@ import OnlineFilter from "./OnlineFilter.vue";
 import TradeLinks from "./TradeLinks.vue";
 import { Host } from "@/web/background/IPC";
 import { useBulkApi } from "./bulk-api";
-import { ExtSortHeader } from "@/ext/ui/components"; // [ext]
+import { AppSortHeader } from "@/ext/ui/components"; // [ext]
 import { useSort } from "@/ext/ui/composables/sort"; // [ext]
 
 const slowdown = artificialSlowdown(900);
 
 export default defineComponent({
-  components: { ExtSortHeader, OnlineFilter, TradeLinks, UiErrorBox },
+  components: { AppSortHeader, OnlineFilter, TradeLinks, UiErrorBox },
   props: {
     filters: {
       type: Object as PropType<ItemFilters>,

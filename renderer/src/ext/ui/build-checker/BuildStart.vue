@@ -1,40 +1,66 @@
 <template>
   <div class="ext-bstart">
-    <ExtTabs v-model="tab" nav :tabs="tabs" />
-    <div v-if="tab === 'build'" class="ext-bstart__ways">
-      <section
+    <AppTabs v-if="hasBuild" v-model="tab" nav :tabs="tabs" />
+    <template v-if="tab === 'build'">
+      <AppNextActionBanner
+        v-if="!hasBuild"
+        :image="widgetImage('ext-build-checker')"
+        :eyebrow="t('build_checker.start.first')"
+        :title="t('build_checker.start.title')"
+      >
+        <p>{{ t("build_checker.start.gain") }}</p>
+        <small>{{ t("build_checker.start.without") }}</small>
+      </AppNextActionBanner>
+
+      <AppTopicBand
         v-for="way in ways"
         :key="way.key"
-        :data-pending="way.missing || undefined"
+        :title="t(`build_checker.start.${way.id}.title`)"
+        :note="t(`build_checker.start.${way.id}.text`)"
       >
-        <ExtIcon :name="way.icon" />
-        <div>
-          <h3>{{ t(`build_checker.start.${way.id}.title`) }}</h3>
-          <p>{{ t(`build_checker.start.${way.id}.text`) }}</p>
-          <p
-            v-if="way.missing && !(way.id === 'pob' && noPob)"
-            class="ext-bstart__error"
-          >
-            {{ t(`build_checker.start.pending.${way.id}`) }}
-          </p>
-          <PobInstallGuide v-if="way.id === 'pob' && noPob" />
-          <p v-else-if="!way.files.length" class="ext-bstart__none">
-            {{ t(`build_checker.start.${way.id}.none`, { folder: pobFolder }) }}
-          </p>
-          <ExtSelect
-            v-else
-            :model-value="way.file ?? ''"
-            :aria-label="t(`build_checker.start.${way.id}.title`)"
-            @change="emit('choose', way.key, $event)"
-          >
-            <option value="">{{ t("build_checker.start.pick") }}</option>
-            <option v-for="f in way.files" :key="f.file" :value="f.file">
-              {{ f.file }}
-            </option>
-          </ExtSelect>
-          <PobOpenButton v-if="way.id === 'pob'" />
-          <ExtFold
-            v-if="!(way.id === 'pob' && noPob)"
+        <template #note>
+          <AppBadge
+            :tone="way.missing ? 'muted' : 'good'"
+            :icon="way.missing ? undefined : 'check'"
+            :label="
+              t(
+                way.missing
+                  ? `build_checker.start.pending.${way.id}`
+                  : 'build_checker.start.chosen',
+              )
+            "
+          />
+        </template>
+        <PobInstallGuide v-if="way.id === 'pob' && noPob" />
+        <template v-else>
+          <div v-if="way.files.length" class="ext-bstart__pick">
+            <AppSelect
+              :model-value="way.file ?? ''"
+              :aria-label="t(`build_checker.start.${way.id}.title`)"
+              @change="emit('choose', way.key, $event)"
+            >
+              <option value="">{{ t("build_checker.start.pick") }}</option>
+              <option v-for="f in way.files" :key="f.file" :value="f.file">
+                {{ f.file }}
+              </option>
+            </AppSelect>
+            <PobOpenButton v-if="way.id === 'pob'" />
+          </div>
+          <template v-else>
+            <ol>
+              <li v-for="n in 3" :key="n">
+                {{ t(`build_checker.start.${way.id}.steps.${n}`) }}
+              </li>
+            </ol>
+            <p class="ext-bstart__none">
+              {{
+                t(`build_checker.start.${way.id}.none`, { folder: pobFolder })
+              }}
+            </p>
+            <PobOpenButton v-if="way.id === 'pob'" />
+          </template>
+          <AppCollapsible
+            v-if="way.files.length"
             :label="t('build_checker.start.how')"
           >
             <ol>
@@ -42,50 +68,55 @@
                 {{ t(`build_checker.start.${way.id}.steps.${n}`) }}
               </li>
             </ol>
-          </ExtFold>
-        </div>
-      </section>
-    </div>
-    <form
-      v-if="tab === 'build'"
-      class="ext-bstart__main"
-      @submit.prevent="emit('load')"
-    >
-      <h3>{{ t("build_checker.start.link.title") }}</h3>
-      <div>
-        <ExtInput
-          :model-value="modelValue"
-          :placeholder="t('build_checker.start.paste')"
-          :aria-label="t('build_checker.start.paste')"
-          @update:model-value="emit('update:modelValue', String($event).trim())"
-        />
-        <ExtButton
-          type="submit"
-          variant="primary"
-          :loading="busy"
-          :disabled="!modelValue || !!guideSite"
-          :label="t('build_checker.load_code')"
-        />
-      </div>
-      <GuidePageHelp v-if="guideSite" :site="guideSite" />
-      <p v-else-if="codeError" class="ext-bstart__error" role="alert">
-        {{ codeError }}
-      </p>
-      <p v-else>{{ t("build_checker.start.accepts") }}</p>
-      <slot name="pasted" />
-      <ExtFold :label="t('build_checker.start.how')">
-        <ol>
-          <li v-for="n in 3" :key="n">
-            {{ t(`build_checker.start.link.steps.${n}`) }}
-          </li>
-        </ol>
-      </ExtFold>
-    </form>
-    <template v-if="tab === 'build' && !hasBuild">
-      <BuildTemplateGuide v-if="!planFile" />
-      <p>{{ t("build_checker.start.without") }}</p>
+          </AppCollapsible>
+        </template>
+      </AppTopicBand>
+
+      <AppTopicBand
+        :title="t('build_checker.start.link.title')"
+        :note="t('build_checker.start.link.note')"
+      >
+        <form class="ext-bstart__pick" @submit.prevent="emit('load')">
+          <AppInput
+            :model-value="modelValue"
+            :placeholder="t('build_checker.start.paste')"
+            :aria-label="t('build_checker.start.paste')"
+            @update:model-value="
+              emit('update:modelValue', String($event).trim())
+            "
+          />
+          <AppButton
+            type="submit"
+            :variant="hasBuild ? 'primary' : 'cta'"
+            :loading="busy"
+            :disabled="!modelValue || !!guideSite"
+            :label="t('build_checker.load_code')"
+          />
+        </form>
+        <GuidePageHelp v-if="guideSite" :site="guideSite" />
+        <p v-else-if="codeError" class="ext-bstart__error" role="alert">
+          {{ codeError }}
+        </p>
+        <p v-else>{{ t("build_checker.start.accepts") }}</p>
+        <slot name="pasted" />
+        <AppCollapsible :label="t('build_checker.start.how')">
+          <ol>
+            <li v-for="n in 3" :key="n">
+              {{ t(`build_checker.start.link.steps.${n}`) }}
+            </li>
+          </ol>
+        </AppCollapsible>
+      </AppTopicBand>
+
+      <BuildTemplateGuide v-if="!hasBuild && !planFile" />
+      <AppCollapsible
+        v-if="!hasBuild"
+        :label="t('build_checker.start.tabs.extras')"
+      >
+        <slot name="extras" />
+      </AppCollapsible>
     </template>
-    <slot v-if="tab === 'extras'" name="extras" />
+    <slot v-else name="extras" />
   </div>
 </template>
 
@@ -97,13 +128,16 @@ export default { name: "ExtBuildStart" };
 import { computed, ref } from "vue";
 import type { BuildFileEntry } from "@ipc/ext/build-files";
 import {
-  ExtButton,
-  ExtFold,
-  ExtIcon,
-  ExtInput,
-  ExtSelect,
-  ExtTabs,
+  AppBadge,
+  AppTopicBand,
+  AppButton,
+  AppCollapsible,
+  AppInput,
+  AppNextActionBanner,
+  AppSelect,
+  AppTabs,
 } from "../components";
+import { widgetImage } from "../dock/widget-icons";
 import { useExtI18n } from "../i18n";
 import BuildTemplateGuide from "./BuildTemplateGuide.vue";
 import GuidePageHelp from "./GuidePageHelp.vue";
@@ -112,8 +146,8 @@ import PobInstallGuide from "./PobInstallGuide.vue";
 import PobOpenButton from "./PobOpenButton.vue";
 
 /**
- * De onde vem a build, tudo numa tela: primeiro o personagem e o guia; o link, embaixo, vale no lugar do arquivo. O que é
- * complementar (atalho, link do guia, apagar arquivo) fica na outra aba, sem repetir nada daqui.
+ * De onde vem a build, uma faixa por caminho: o personagem, o guia, o link no lugar do arquivo e, para quem ainda
+ * não tem build, um tipo para seguir. Com a build carregada, atalhos e extras viram a segunda aba.
  */
 const props = defineProps<{
   modelValue: string;
@@ -132,9 +166,9 @@ const props = defineProps<{
   hasGuide: boolean;
 }>();
 const emit = defineEmits<{
-  (e: "update:modelValue", value: string): void;
-  (e: "choose", key: "pobFile" | "planFile", event: Event): void;
-  (e: "load"): void;
+  (event: "update:modelValue", value: string): void;
+  (eventName: "choose", key: "pobFile" | "planFile", event: Event): void;
+  (event: "load"): void;
 }>();
 const { t } = useExtI18n();
 
@@ -157,7 +191,6 @@ const ways = computed(
       {
         id: "pob",
         key: "pobFile",
-        icon: "person",
         files: props.pobFiles,
         file: props.pobFile,
         missing: !props.hasBuild,
@@ -165,7 +198,6 @@ const ways = computed(
       {
         id: "plan",
         key: "planFile",
-        icon: "book",
         files: props.planFiles,
         file: props.planFile,
         missing: !props.hasGuide,
@@ -177,71 +209,31 @@ const ways = computed(
 <style scoped>
 .ext-bstart {
   display: grid;
-  gap: var(--ext-space-4);
-  margin: var(--ext-space-4) 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ext-space-3);
 }
 .ext-bstart p {
   margin: 0;
   color: var(--ext-muted);
 }
-.ext-bstart__main {
-  display: grid;
-  gap: var(--ext-space-3);
-  padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
-}
-.ext-bstart h3 {
-  margin: 0;
-  font: normal var(--ext-text-title) var(--ext-font-display);
-}
-.ext-bstart__main > div {
+.ext-bstart__pick {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--ext-space-2);
-}
-.ext-bstart__main > div > :first-child {
-  flex: 1;
-}
-.ext-bstart__ways {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
   gap: var(--ext-space-3);
 }
-.ext-bstart__ways section {
-  display: flex;
-  gap: var(--ext-space-3);
-  align-items: flex-start;
-  padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-bronze);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
-}
-.ext-bstart__ways section > .ext-icon {
-  color: var(--ext-gold);
-  font-size: 1.5rem;
-}
-.ext-bstart__ways section > div {
-  display: grid;
-  flex: 1;
-  gap: var(--ext-space-2);
-  align-content: start;
-  min-width: 0;
-}
-.ext-bstart__ways section > div > .ext-button {
-  justify-self: start;
+.ext-bstart__pick > :first-child {
+  flex: 1 1 14rem;
 }
 .ext-bstart ol,
 .ext-bstart :deep(ol) {
   display: grid;
-  gap: var(--ext-space-1);
+  gap: var(--ext-space-2);
   margin: 0;
-  padding-inline-start: 1.25rem;
+  padding-inline-start: var(--ext-space-5);
   list-style: decimal;
 }
 .ext-bstart .ext-bstart__none {
-  color: var(--ext-ink);
   overflow-wrap: anywhere;
 }
 .ext-bstart .ext-bstart__error {

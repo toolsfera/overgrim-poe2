@@ -3,13 +3,14 @@
     type="button"
     class="ext-theme ext-stats-toggle"
     :data-collapsed="collapsed"
+    :data-has-selected="selected > 0 || undefined"
     :aria-expanded="!collapsed"
     :title="t('stats_filter.hint')"
     @click="emit('toggle')"
   >
-    <ExtIcon name="tune" />
+    <AppIcon name="tune" />
     <span>{{ label }}</span>
-    <ExtIcon name="chevron-down" class="ext-chevron" />
+    <AppIcon name="chevron-down" class="ext-chevron" />
   </button>
 </template>
 
@@ -18,7 +19,7 @@ export default { name: "ExtStatsToggle" };
 </script>
 
 <script setup lang="ts">
-import ExtIcon from "../components/ExtIcon.vue";
+import AppIcon from "../components/ui/AppIcon.vue";
 import { computed } from "vue";
 import { useExtI18n } from "../i18n";
 
@@ -36,11 +37,13 @@ const emit = defineEmits<{ (event: "toggle"): void }>();
 const { t } = useExtI18n();
 const label = computed(() => {
   const counts = [props.selected, props.total];
+
   if (props.collapsed) {
     return props.selected
       ? t("stats_filter.closed", counts)
       : t("stats_filter.none_closed");
   }
+
   return props.selected
     ? t("stats_filter.open", counts)
     : t("stats_filter.none_open");
@@ -51,21 +54,37 @@ const label = computed(() => {
 .ext-stats-toggle {
   display: inline-flex;
   align-items: center;
-  gap: var(--ext-space-2);
-  padding: var(--ext-pad-chip);
-  border: 1px solid var(--ext-line);
+  gap: var(--ext-space-1);
+  min-height: var(--ext-control-sm);
+  padding: 0 var(--ext-space-2) 0 var(--ext-space-1);
+  border: 1px solid transparent;
   border-radius: var(--ext-radius);
   background: transparent;
-  color: var(--ext-ink);
+  color: var(--ext-muted);
+  font-size: var(--ext-control-sm-text);
   cursor: pointer;
+  transition:
+    background-color 120ms,
+    border-color 120ms,
+    color 120ms;
 }
-.ext-stats-toggle:hover,
+.ext-stats-toggle[data-has-selected="true"] {
+  color: var(--ext-ink);
+}
 .ext-stats-toggle[data-collapsed="true"] {
-  border-color: var(--ext-gold);
+  padding-inline: var(--ext-control-sm-pad);
+  border-color: var(--ext-line);
+  background: var(--ext-well);
+}
+.ext-stats-toggle:hover {
+  background: var(--ext-hover);
   color: var(--ext-gold);
 }
 .ext-stats-toggle > .ext-icon {
   color: var(--ext-muted);
   font-size: 0.8em;
+}
+.ext-stats-toggle[data-has-selected="true"] > .ext-icon:first-child {
+  color: var(--ext-gold);
 }
 </style>

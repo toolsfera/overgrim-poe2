@@ -10,9 +10,12 @@ const wm = {
   active: ref(true),
   show: () => (widget.wmWants = "show"),
   hide: () => (widget.wmWants = "hide"),
-  setFlag(_id: number, flag: string, on: boolean) {
-    widget.wmFlags = widget.wmFlags.filter((f) => f !== flag);
-    if (on) widget.wmFlags.push(flag);
+  setFlag(_id: number, flag: string, enabled: boolean) {
+    widget.wmFlags = widget.wmFlags.filter((wmFlag) => wmFlag !== flag);
+
+    if (enabled) {
+      widget.wmFlags.push(flag);
+    }
   },
 } as unknown as WidgetManager;
 

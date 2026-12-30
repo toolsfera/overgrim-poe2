@@ -8,20 +8,20 @@
       :aria-label="t('advisor.hint')"
       @click="toggle"
     >
-      <ExtIcon name="chat" />
+      <AppIcon name="chat" />
     </button>
 
     <section v-if="open" class="ext-advisor__panel" role="dialog">
       <h3>{{ t("advisor.title") }}</h3>
       <form @submit.prevent="ask(question)">
-        <ExtInput
+        <AppInput
           ref="field"
           v-model="question"
           :maxlength="AI_QUESTION_LIMIT"
           :placeholder="t('advisor.placeholder')"
           :aria-label="t('advisor.title')"
         />
-        <ExtButton
+        <AppButton
           type="submit"
           icon="send"
           icon-only
@@ -54,14 +54,14 @@
           :key="pick.id"
           :type="pick.openable ? 'button' : undefined"
           class="ext-advisor__pick"
-          @click="pick.openable && go(pick.id)"
+          @click="pick.openable && start(pick.id)"
         >
-          <ExtSlot size="2.25rem" :image="pick.image" :icon="pick.icon" />
+          <AppItemSlot size="2.25rem" :image="pick.image" :icon="pick.icon" />
           <span>
             <strong>{{ pick.name }}</strong>
             <span class="ext-advisor__muted">{{ pick.why }}</span>
           </span>
-          <ExtIcon name="arrow-right" v-if="pick.openable" />
+          <AppIcon name="arrow-right" v-if="pick.openable" />
           <kbd v-else>{{ priceKey }}</kbd>
         </component>
         <p v-if="note" class="ext-advisor__muted ext-advisor__note">
@@ -75,9 +75,9 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref } from "vue";
 import { useI18n } from "vue-i18n";
-import { AppConfig, getSavedConfig } from "@/web/Config";
-import { registry } from "@/web/overlay/widget-registry";
-import type { PriceCheckWidget } from "@/web/overlay/widgets";
+import { AppConfig, getSavedConfig } from "../../adapters/ee2/config";
+import { registry } from "../../adapters/ee2/widget-registry";
+import type { PriceCheckWidget } from "../../adapters/ee2/overlay";
 import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
 import { runAi } from "../../adapters/host/ai-client";
 import { AI_QUESTION_LIMIT } from "../../core/ai/contextual-answer";
@@ -89,7 +89,7 @@ import {
   type WindowEntry,
 } from "../../core/ai/window-advice";
 import { WINDOW_TOPICS } from "../../core/ai/window-topics";
-import { ExtButton, ExtIcon, ExtInput, ExtSlot } from "../components";
+import { AppButton, AppIcon, AppInput, AppItemSlot } from "../components";
 import { useDialog } from "../composables/use-dialog";
 import { useLeaveOverlay } from "../composables/use-leave-overlay";
 import { useOpenWidget } from "../composables/use-open-widget";
@@ -115,7 +115,7 @@ useDialog(
   () => (open.value = false),
 );
 const root = ref<HTMLElement | null>(null);
-const field = ref<InstanceType<typeof ExtInput> | null>(null);
+const field = ref<InstanceType<typeof AppInput> | null>(null);
 const question = ref("");
 const busy = ref(false);
 const result = ref<WindowAdvice | null>(null);
@@ -135,14 +135,19 @@ const entries = computed((): WindowEntry[] => [
       about: aboutOf(widget.type),
     })),
 ]);
+
 function aboutOf(id: string) {
   return t(`widget_menu.about.${id}`);
 }
 
 const picks = computed(() =>
   (result.value?.picks ?? []).flatMap((pick) => {
-    const entry = entries.value.find((e) => e.id === pick.id);
-    if (!entry) return [];
+    const entry = entries.value.find((entry) => entry.id === pick.id);
+
+    if (!entry) {
+      return [];
+    }
+
     return {
       id: pick.id,
       name: entry.name,
@@ -162,43 +167,60 @@ const priceKey = computed(() => {
 });
 
 async function ask(text: string) {
-  if (!text.trim()) return;
+  if (!text.trim()) {
+    return;
+  }
+
   const id = ++asked;
   question.value = text;
   result.value = null;
   note.value = "";
+
   if (!getAddonSettings(getSavedConfig()).ai.enabled) {
     answerLocally(text, t("advisor.ai_off"));
     return;
   }
+
   busy.value = true;
   const reply = await runAi(
     windowAdvicePrompt(text, entries.value, locale.value),
   );
-  if (id !== asked) return;
+
+  if (id !== asked) {
+    return;
+  }
+
   busy.value = false;
   reply.match(
     (output) => (result.value = parseWindowAdvice(output, entries.value)),
     (failure) => answerLocally(text, aiErrorMessage(failure, t)),
   );
 }
+
 function answerLocally(text: string, why: string) {
   result.value = { answer: "", picks: matchWindows(text, entries.value) };
   note.value = why;
 }
 
-function go(id: string) {
+function start(id: string) {
   open.value = false;
   openWidget?.(id);
 }
 
 function toggle() {
   open.value = !open.value;
-  if (open.value) nextTick(() => field.value?.focus()).catch(() => undefined);
+
+  if (open.value) {
+    nextTick(() => field.value?.focus()).catch(() => undefined);
+  }
 }
-function closeOutside(e: MouseEvent) {
-  if (open.value && !root.value?.contains(e.target as Node)) open.value = false;
+
+function closeOutside(event: MouseEvent) {
+  if (open.value && !root.value?.contains(event.target as Node)) {
+    open.value = false;
+  }
 }
+
 document.addEventListener("mousedown", closeOutside);
 onBeforeUnmount(() => {
   asked++;
@@ -210,23 +232,29 @@ onBeforeUnmount(() => {
 .ext-advisor {
   position: relative;
   flex: none;
-  align-self: flex-start;
+  align-self: flex-end;
 }
 .ext-advisor__toggle {
   display: grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: var(--ext-nav);
+  height: var(--ext-nav);
+  --tab-overlap: -1px;
+  margin-bottom: var(--tab-overlap);
   border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
+  border-bottom-color: transparent;
+  border-radius: var(--ext-radius) var(--ext-radius) 0 0;
   background: var(--ext-bg);
-  color: var(--ext-gold);
-  font-size: 1.375rem;
+  color: var(--ext-muted);
+  font-size: 1rem;
+  cursor: pointer;
 }
 .ext-advisor__toggle:hover,
 .ext-advisor__toggle[aria-expanded="true"] {
   border-color: var(--ext-gold);
+  border-bottom-color: transparent;
   background: var(--ext-selected);
+  color: var(--ext-gold);
 }
 .ext-advisor__panel {
   position: absolute;
@@ -265,7 +293,7 @@ onBeforeUnmount(() => {
 }
 .ext-advisor__examples {
   display: grid;
-  gap: 2px;
+  gap: var(--ext-space-1);
 }
 .ext-advisor__examples button {
   padding: var(--ext-space-1) var(--ext-space-2);

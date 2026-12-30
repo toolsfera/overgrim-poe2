@@ -15,10 +15,10 @@ export function useLoaded<T>(load: () => Promise<Result<T, string>>): {
     .then((result) =>
       result.match(
         (value) => (data.value = value),
-        (e) => (error.value = e),
+        (reason) => (error.value = reason),
       ),
     )
-    .catch((e: unknown) => (error.value = String(e)));
+    .catch((failure: unknown) => (error.value = String(failure)));
   return { data, error };
 }
 
@@ -26,9 +26,7 @@ export function useLoaded<T>(load: () => Promise<Result<T, string>>): {
 export function useNames() {
   const { locale } = useExtI18n();
   const say = (text: LocalizedText) => localize(text, locale.value);
-  const english = (text: LocalizedText) =>
-    gameName(text) === text.en ? "" : text.en;
-  return { say, name: gameName, english };
+  return { say, name: gameName };
 }
 
 export const endgameArt = (slug: string) =>

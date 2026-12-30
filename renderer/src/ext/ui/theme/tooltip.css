@@ -1,19 +1,29 @@
+/*
+ * Tudo o que abre com o mouse por cima e some sozinho: a dica e os cartões (`ext-hover-card`).
+ * Como as dicas do jogo: quase pretas, um filete fraco e claro, cantos retos. A textura
+ * do painel é só das janelas.
+ */
+.tippy-box[data-theme~="ext-tooltip"],
+.ext-hover-card {
+  border: 1px solid var(--ext-edge, #4e4d4c);
+  border-radius: 0;
+  background: var(--ext-over, rgb(4 4 3 / 94%));
+  box-shadow: 0 6px 18px rgb(0 0 0 / calc(0.6 * var(--ext-shade, 1)));
+  pointer-events: none;
+}
+
 .tippy-box[data-theme~="ext-tooltip"] {
-  border: none;
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--ext-bg, #0d0b08) 96%, transparent);
-  backdrop-filter: blur(6px);
-  box-shadow:
-    0 0 0 1px rgb(255 255 255 / 8%),
-    0 10px 26px rgb(0 0 0 / 72%),
-    0 2px 6px rgb(0 0 0 / 50%);
-  color: var(--ext-ink, #efe5d6);
+  color: color-mix(
+    in srgb,
+    var(--ext-ink, #efe5d6) 72%,
+    var(--ext-gold, #ebb964)
+  );
   font-family: var(--ext-font-body, Fontin, Georgia, serif);
   font-size: 0.8125rem;
   line-height: 1.45;
-  text-align: left;
+  text-align: center;
+  text-wrap: pretty;
   overflow-wrap: anywhere;
-  pointer-events: none;
 }
 
 .tippy-box[data-theme~="ext-tooltip"] > .tippy-content {
@@ -21,19 +31,25 @@
 }
 
 .ext-tooltip__heading {
-  padding: 0.4rem 0.7rem 0.3rem;
-  border-bottom: 1px solid rgb(255 255 255 / 8%);
-  color: var(--ext-gold, #ebb964);
+  padding: var(--ext-space-2) var(--ext-space-4) 0;
+  color: var(--ext-ink, #efe5d6);
   font-family: var(--ext-font-display, FontinSmallCaps, Georgia, serif);
-  font-size: 0.875rem;
+  font-size: 1rem;
   line-height: 1.25;
+  letter-spacing: 0.02em;
 }
 
 .ext-tooltip__description {
   display: grid;
-  gap: 0.4rem;
-  padding: 0.45rem 0.7rem;
+  gap: var(--ext-space-2);
+  padding: var(--ext-space-2) var(--ext-space-4) var(--ext-space-2);
   white-space: pre-line;
+}
+.ext-tooltip__heading + .ext-tooltip__description {
+  padding-top: var(--ext-space-1);
+}
+/* Lista ou conta com muitas linhas se lê melhor alinhada à esquerda. */
+.ext-tooltip__description[data-long] {
   text-align: left;
 }
 

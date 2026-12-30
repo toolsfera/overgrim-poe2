@@ -1,9 +1,10 @@
 import { ref, shallowRef, type InjectionKey, type Ref } from "vue";
-import { AppConfig } from "@/web/Config";
+import { AppConfig } from "../../adapters/ee2/config";
 import {
   getAddonSettings,
   setAddonSettings,
 } from "../../adapters/ee2-config/addon-settings";
+import { defineExtStore } from "../stores/define-ext-store";
 
 /**
  * Painel com abas: as janelas grandes do addon abrem nele em vez de soltas na tela.
@@ -102,35 +103,41 @@ export function redockWidget(
 ): void {
   setFlag(wmId, UNDOCKED_FLAG, false);
   const settings = getAddonSettings(AppConfig());
+
   if (!settings.layout.dock) {
     setAddonSettings(AppConfig(), {
       ...settings,
       layout: { ...settings.layout, dock: true },
     });
   }
+
   activeDockId.value = wmId;
 }
 
-/** Corpo do painel, onde o conteúdo das abas é montado. */
-export const dockPanel = shallowRef<HTMLElement | null>(null);
-/** Widget da aba visível. */
-export const activeDockId = ref<number | null>(null);
+export const { dockPanel, activeDockId, overlayOpenedByHotkey, stripBox } =
+  defineExtStore("dock", {
+    scope: "app",
+    state: () => ({
+      /** Corpo do painel, onde o conteúdo das abas é montado. */
+      dockPanel: shallowRef<HTMLElement | null>(null),
+      /** Widget da aba visível. */
+      activeDockId: ref<number | null>(null),
+      /**
+       * O overlay foi aberto pela tecla do overlay (Shift+Space), e não pelo Ctrl+D ou pelo
+       * mouse entrando na janela de preço. Decide o fundo escuro e se o painel fica aberto.
+       */
+      overlayOpenedByHotkey: ref(false),
+      /** Borda de baixo do aviso da build, ao lado do menu, para o painel não ficar por cima dele. */
+      stripBox: shallowRef<{
+        left: number;
+        right: number;
+        top: number;
+        bottom: number;
+      } | null>(null),
+    }),
+  });
 
-/**
- * O overlay foi aberto pela tecla do overlay (Shift+Space), e não pelo Ctrl+D ou pelo
- * mouse entrando na janela de preço. Decide o fundo escuro e se o painel fica aberto.
- */
-export const overlayOpenedByHotkey = ref(false);
-
-/** Borda de baixo do aviso da build, ao lado do menu, para o painel não ficar por cima dele. */
-export const stripBox = shallowRef<{
-  left: number;
-  right: number;
-  top: number;
-  bottom: number;
-} | null>(null);
-
-/** Dentro do painel: a moldura (ExtFrame) da janela não se desenha de novo. */
+/** Dentro do painel: a moldura (AppWindowFrame) da janela não se desenha de novo. */
 export const DOCKED_KEY: InjectionKey<Ref<boolean>> = Symbol("ext-docked");
 
 // Modo dev: trocar este módulo no hot reload zera `dockPanel` e as janelas voltam a

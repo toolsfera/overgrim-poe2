@@ -34,7 +34,10 @@ export function applyStrictness(
   return {
     ...soft,
     items: soft.items.map((item) => {
-      if (item.kind === "text") return withTypeLine(item, level);
+      if (item.kind === "text") {
+        return withTypeLine(item, level);
+      }
+
       return applyToBlock(item, level);
     }),
   };
@@ -43,20 +46,44 @@ export function applyStrictness(
 type Step = "keep" | "mute" | "apply";
 
 function stepFor(marker: StrictnessMarker, level: number): Step {
-  if (marker.kind === "R") return "keep";
+  if (marker.kind === "R") {
+    return "keep";
+  }
+
   const threshold = marker.level ?? BARE_THRESHOLD[marker.kind];
-  if (level <= threshold) return "keep";
-  if (marker.soft && level === threshold + 1) return "mute";
+
+  if (level <= threshold) {
+    return "keep";
+  }
+
+  if (marker.soft && level === threshold + 1) {
+    return "mute";
+  }
+
   return "apply";
 }
 
 function applyToBlock(block: FilterBlock, level: number): FilterBlock {
-  if (!block.marker || block.commented) return block;
+  if (!block.marker || block.commented) {
+    return block;
+  }
+
   const step = stepFor(block.marker, level);
-  if (step === "keep") return block;
+
+  if (step === "keep") {
+    return block;
+  }
+
   const muted = block.marker.soft ? muteBlock(block) : block;
-  if (step === "mute") return muted;
-  if (block.marker.kind === "D") return commentBlock(muted);
+
+  if (step === "mute") {
+    return muted;
+  }
+
+  if (block.marker.kind === "D") {
+    return commentBlock(muted);
+  }
+
   return hideBlock(muted);
 }
 
@@ -64,7 +91,7 @@ function commentBlock(block: FilterBlock): FilterBlock {
   return {
     ...block,
     commented: true,
-    lines: block.lines.map((l) => ({ ...l, commented: true })),
+    lines: block.lines.map((line) => ({ ...line, commented: true })),
   };
 }
 
@@ -72,13 +99,16 @@ function commentBlock(block: FilterBlock): FilterBlock {
 export function muteBlock(block: FilterBlock): FilterBlock {
   return {
     ...block,
-    lines: block.lines.filter((l) => !DROPPED_WHEN_HIDDEN.has(l.keyword)),
+    lines: block.lines.filter((line) => !DROPPED_WHEN_HIDDEN.has(line.keyword)),
   };
 }
 
 /** `Show` vira `Hide` e o bloco perde som, efeito e ícone. */
 export function hideBlock(block: FilterBlock): FilterBlock {
-  if (block.action === "Hide") return block;
+  if (block.action === "Hide") {
+    return block;
+  }
+
   return { ...muteBlock(block), action: "Hide" };
 }
 
@@ -86,13 +116,16 @@ function withTypeLine<T extends { lines: string[] }>(
   chunk: T,
   level: StrictnessLevel,
 ): T {
-  if (!chunk.lines.some((l) => l.startsWith("# TYPE:"))) return chunk;
+  if (!chunk.lines.some((line) => line.startsWith("# TYPE:"))) {
+    return chunk;
+  }
+
   return {
     ...chunk,
-    lines: chunk.lines.map((l) =>
-      l.startsWith("# TYPE:")
-        ? l.replace(/^(# TYPE:\s+)\S+/, `$1${STRICTNESS_NAMES[level]}`)
-        : l,
+    lines: chunk.lines.map((line) =>
+      line.startsWith("# TYPE:")
+        ? line.replace(/^(# TYPE:\s+)\S+/, `$1${STRICTNESS_NAMES[level]}`)
+        : line,
     ),
   };
 }

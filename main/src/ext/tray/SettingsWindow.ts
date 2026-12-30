@@ -18,7 +18,10 @@ export class SettingsWindow {
 
   open(port: number) {
     if (this.window && !this.window.isDestroyed()) {
-      if (this.window.isMinimized()) this.window.restore();
+      if (this.window.isMinimized()) {
+        this.window.restore();
+      }
+
       this.window.show();
       this.window.focus();
       return;
@@ -39,18 +42,24 @@ export class SettingsWindow {
       },
     });
     win.setMenu(null);
+
     // Com o id do app instalado, a barra de tarefas mostraria o ícone dele, que pode ser de outra versão.
-    if (process.env.VITE_DEV_SERVER_URL && process.platform === "win32")
+    if (process.env.VITE_DEV_SERVER_URL && process.platform === "win32") {
       win.setAppDetails({ appId: `${APP_ID}.dev` });
+    }
+
     // O título vem do app, não da página.
-    win.on("page-title-updated", (e) => {
-      e.preventDefault();
+    win.on("page-title-updated", (event) => {
+      event.preventDefault();
     });
     // Aparece na hora com o fundo escuro; não depende do "ready-to-show", que pode não vir.
     win.webContents.on(
       "did-fail-load",
-      (_e, code, description, url, isMainFrame) => {
-        if (!isMainFrame || code === -3 /* ERR_ABORTED */) return;
+      (_event, code, description, url, isMainFrame) => {
+        if (!isMainFrame || code === -3 /* ERR_ABORTED */) {
+          return;
+        }
+
         dialog.showErrorBox(
           APP_NAME,
           `Não foi possível abrir as configurações.\n${description} (${code})\n${url}`,
@@ -67,12 +76,13 @@ export class SettingsWindow {
     win.on("close", () => {
       closing = true;
     });
-    win.webContents.on("will-prevent-unload", (e) => {
+    win.webContents.on("will-prevent-unload", (event) => {
       if (closing && !quitting) {
         closing = false; // fica aberta; o diálogo decide
         return;
       }
-      e.preventDefault(); // deixa descarregar
+
+      event.preventDefault(); // deixa descarregar
     });
     win.webContents.setWindowOpenHandler((details) => {
       shell.openExternal(details.url);

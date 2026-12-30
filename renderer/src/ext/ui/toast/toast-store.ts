@@ -1,5 +1,6 @@
 import { shallowRef } from "vue";
 import type { UndoKind } from "./undo-messages";
+import { defineExtStore } from "../stores/define-ext-store";
 
 /** Avisos curtos no canto superior direito ("Configurações salvas" etc.). */
 export type ToastSeverity = "success" | "info" | "warn" | "error";
@@ -16,9 +17,19 @@ export interface Toast {
 const DEFAULT_LIFE_MS = 3000;
 const MAX_TOASTS = 4;
 
-export const toasts = shallowRef<Toast[]>([]);
 let nextId = 0;
 const timers = new Map<number, ReturnType<typeof setTimeout>>();
+export const { toasts } = defineExtStore("toast", {
+  scope: "session",
+  state: () => ({ toasts: shallowRef<Toast[]>([]) }),
+  onReset: () => {
+    for (const timer of timers.values()) {
+      clearTimeout(timer);
+    }
+
+    timers.clear();
+  },
+});
 
 export function showToast(
   toast: Omit<Toast, "id" | "severity"> & {
@@ -29,9 +40,12 @@ export function showToast(
   const { life = DEFAULT_LIFE_MS, severity = "success", ...rest } = toast;
   const id = ++nextId;
   const list = [...toasts.value, { id, severity, ...rest }];
+
   // Muitos de uma vez: some o mais antigo.
-  for (const old of list.splice(0, Math.max(0, list.length - MAX_TOASTS)))
+  for (const old of list.splice(0, Math.max(0, list.length - MAX_TOASTS))) {
     clearTimer(old.id);
+  }
+
   toasts.value = list;
   timers.set(
     id,
@@ -48,7 +62,12 @@ export const UNDO_MS = 5000;
  * devolve o estado de antes, e um mais velho passaria por cima do que veio depois.
  */
 export function offerUndo(what: UndoKind, restore: () => void): void {
-  for (const { id, undo } of toasts.value) if (undo) dismissToast(id);
+  for (const { id, undo } of toasts.value) {
+    if (undo) {
+      dismissToast(id);
+    }
+  }
+
   showToast({
     severity: "info",
     summary: `ext.undo.${what}`,
@@ -67,7 +86,10 @@ export function pauseToast(id: number): void {
   clearTimer(id);
 }
 export function resumeToast(id: number, life = DEFAULT_LIFE_MS): void {
-  if (!toasts.value.some((t) => t.id === id)) return;
+  if (!toasts.value.some((t) => t.id === id)) {
+    return;
+  }
+
   clearTimer(id);
   timers.set(
     id,
@@ -77,6 +99,10 @@ export function resumeToast(id: number, life = DEFAULT_LIFE_MS): void {
 
 function clearTimer(id: number) {
   const timer = timers.get(id);
-  if (timer !== undefined) clearTimeout(timer);
+
+  if (timer !== undefined) {
+    clearTimeout(timer);
+  }
+
   timers.delete(id);
 }

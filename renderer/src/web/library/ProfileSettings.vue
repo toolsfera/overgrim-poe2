@@ -1,32 +1,32 @@
 <template>
-  <ExtSection :title="t('Recording settings')">
+  <AppSection :title="t('Recording settings')">
     <div class="ext-settings__switches">
-      <ExtSwitch v-model="keepExplicit"
+      <AppSwitch v-model="keepExplicit"
         >{{ t("keep explicit mods") }}<unsaved-dot :obj="keep" k="explicit"
-      /></ExtSwitch>
-      <ExtSwitch v-model="keepImplicit"
+      /></AppSwitch>
+      <AppSwitch v-model="keepImplicit"
         >{{ t("keep implicit mods") }}<unsaved-dot :obj="keep" k="implicit"
-      /></ExtSwitch>
-      <ExtSwitch v-model="keepEnchant"
+      /></AppSwitch>
+      <AppSwitch v-model="keepEnchant"
         >{{ t("keep enchant mods") }}<unsaved-dot :obj="keep" k="enchant"
-      /></ExtSwitch>
-      <ExtSwitch v-model="keepAugment"
+      /></AppSwitch>
+      <AppSwitch v-model="keepAugment"
         >{{ t("keep augment mods") }}<unsaved-dot :obj="keep" k="augment"
-      /></ExtSwitch>
+      /></AppSwitch>
     </div>
-  </ExtSection>
+  </AppSection>
 </template>
 
 <script lang="ts">
 import { defineComponent, computed, PropType } from "vue";
 import { useI18n } from "vue-i18n";
-import { ExtSection, ExtSwitch } from "@/ext/ui/components"; // [ext]
+import { AppSection, AppSwitch } from "@/ext/ui/components"; // [ext]
 import { ColumnOpts } from "./widget";
 import { configModelValue } from "../settings/utils";
 
 export default defineComponent({
   emits: [],
-  components: { ExtSection, ExtSwitch },
+  components: { AppSection, AppSwitch },
   props: {
     selectedProfile: {
       type: String,

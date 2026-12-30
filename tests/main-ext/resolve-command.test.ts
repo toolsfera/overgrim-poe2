@@ -16,8 +16,8 @@ function sys(files: Record<string, string>): ResolveEnv {
       PATH: `${NPM};C:\\Program Files\\nodejs`,
       PATHEXT: ".COM;.EXE;.BAT;.CMD",
     },
-    exists: (f) => f in files,
-    readText: (f) => files[f] ?? "",
+    exists: (file) => file in files,
+    readText: (file) => files[file] ?? "",
   };
 }
 

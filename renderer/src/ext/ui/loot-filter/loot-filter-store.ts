@@ -1,7 +1,7 @@
 import { offerUndo } from "../toast/toast-store";
 import { noteFirstStep } from "../welcome/first-steps-store";
 import { computed, shallowRef, watch } from "vue";
-import { AppConfig } from "@/web/Config";
+import { AppConfig } from "../../adapters/ee2/config";
 import {
   isValidFilterName,
   type LootFilterSourceResponse,
@@ -20,6 +20,12 @@ import {
   listCuratableDrops,
 } from "../../core/loot-filter/curated-drops";
 import { applyOverrides, withBaseMove } from "../../core/loot-filter/customize";
+import {
+  applyMapIcons,
+  SUBJECT_SHAPES,
+  type MapSubject,
+  type MinimapShape,
+} from "../../core/loot-filter/map-icons";
 import { applyUniformFontSize } from "../../core/loot-filter/font-size";
 import {
   DEFAULT_MIN_DIVINE,
@@ -46,6 +52,7 @@ import type {
   TierOverride,
   VisualOverride,
 } from "../../core/loot-filter/types";
+import { defineExtStore } from "../stores/define-ext-store";
 
 export const DEFAULT_FILTER_NAME = "Overgrim";
 
@@ -73,9 +80,21 @@ export const filterName = computed({
   set: (name: string) => update({ name }),
 });
 
-const source = shallowRef<LoadedSource | null>(null);
-export const loading = shallowRef(false);
-export const loadError = shallowRef<string | null>(null);
+let autoSaveTimer: ReturnType<typeof setTimeout> | undefined;
+const store = defineExtStore("loot-filter", {
+  scope: "app",
+  state: () => ({
+    source: shallowRef<LoadedSource | null>(null),
+    loading: shallowRef(false),
+    loadError: shallowRef<string | null>(null),
+    /** Resultado da última gravação, manual ou automática, para a tela mostrar. */
+    saveState: shallowRef<SaveState>({ kind: "idle" }),
+  }),
+  onReset: () => clearTimeout(autoSaveTimer),
+  stored: ["loot-filter"],
+});
+const { source } = store;
+export const { loading, loadError, saveState } = store;
 
 /** Filtro SOFT do estilo, como veio (sem rigor nem ajustes). */
 export const sourceDoc = computed(() => source.value?.doc ?? null);
@@ -85,13 +104,26 @@ export const sourceMeta = computed(() => source.value?.meta ?? null);
 
 function baselineAtStrictness(level: StrictnessLevel): FilterDocument | null {
   const loaded = source.value;
-  if (!loaded) return null;
-  const o = overrides.value;
+
+  if (!loaded) {
+    return null;
+  }
+
+  const currentOverrides = overrides.value;
   const strict = applyStrictness(loaded.doc, level);
   const classes =
-    o.build?.hideUnused === false ? [] : (o.build?.weaponClasses ?? []);
+    currentOverrides.build?.hideUnused === false
+      ? []
+      : (currentOverrides.build?.weaponClasses ?? []);
   const built = classes.length ? applyBuildAdjust(strict, classes) : strict;
-  return o.uniformFont === false ? built : applyUniformFontSize(built);
+  const sized =
+    currentOverrides.uniformFont === false
+      ? built
+      : applyUniformFontSize(built);
+  // Antes dos ajustes à mão: a forma escolhida num tier vale mais que a do assunto.
+  return currentOverrides.mapIcons
+    ? applyMapIcons(sized, currentOverrides.mapShapes)
+    : sized;
 }
 
 /** Filtro com rigor e build aplicados, antes dos ajustes manuais (referência da aba Personalizar). */
@@ -104,7 +136,11 @@ export function documentAtStrictness(
   level: StrictnessLevel,
 ): FilterDocument | null {
   const base = baselineAtStrictness(level);
-  if (!base) return null;
+
+  if (!base) {
+    return null;
+  }
+
   const settings = overrides.value;
   return applyHighlights(applyOverrides(base, settings).doc);
 }
@@ -126,7 +162,11 @@ function applyHighlights(doc: FilterDocument): FilterDocument {
     settings.highlightStyles,
   );
   const original = sourceDoc.value;
-  if (!original) return personal;
+
+  if (!original) {
+    return personal;
+  }
+
   const { build, tiers } = settings;
   const geared = applyBuildGear(personal, original, build, tiers);
   // Um tier que o usuário escondeu em Personalizar vale mais que a build.
@@ -146,7 +186,11 @@ function applyHighlights(doc: FilterDocument): FilterDocument {
 
 const customized = computed(() => {
   const base = baseline.value;
-  if (!base) return null;
+
+  if (!base) {
+    return null;
+  }
+
   return applyOverrides(base, overrides.value);
 });
 
@@ -178,7 +222,11 @@ export const catalog = computed(() =>
 export const generatedText = computed(() => {
   const result = generated.value;
   const meta = source.value?.meta;
-  if (!result || !meta) return "";
+
+  if (!result || !meta) {
+    return "";
+  }
+
   const doc =
     overrides.value.customSounds === false
       ? result.doc
@@ -202,10 +250,12 @@ export async function loadSource(style = overrides.value.style) {
   loadError.value = null;
   const result = await fetchFilterSource(style);
   loading.value = false;
+
   if (result.isErr()) {
     loadError.value = result.error.code;
     return;
   }
+
   const { text, ...meta } = result.value;
   source.value = { doc: parseFilter(text), meta };
 }
@@ -236,12 +286,29 @@ export function setTierOverride(key: string, patch: TierOverride) {
   update({ tiers: { ...overrides.value.tiers, [key]: next } });
 }
 
+/** Mostra ou esconde várias regras de uma vez; devolve os ajustes de antes, para desfazer. */
+export function setTiersVisible(keys: readonly string[], visible: boolean) {
+  const before = overrides.value.tiers;
+  update({
+    tiers: {
+      ...before,
+      ...Object.fromEntries(
+        keys.map((key) => [key, { ...before[key], visible }]),
+      ),
+    },
+  });
+  return before;
+}
+export function setTiersOverrides(tiers: Record<string, TierOverride>) {
+  update({ tiers });
+}
+
 /** O visual sem um campo; vazio vira `undefined`, para não guardar um ajuste que não muda nada. */
 function withoutField(
   visuals: VisualOverride | undefined,
   field: keyof VisualOverride,
 ): VisualOverride | undefined {
-  const rest = Object.entries(visuals ?? {}).filter(([k]) => k !== field);
+  const rest = Object.entries(visuals ?? {}).filter(([key]) => key !== field);
   return rest.length ? (Object.fromEntries(rest) as VisualOverride) : undefined;
 }
 
@@ -253,7 +320,10 @@ function editVisuals(
   current: VisualOverride | undefined,
   edit: VisualEdit,
 ): VisualOverride | undefined {
-  if (edit === "reset") return undefined;
+  if (edit === "reset") {
+    return undefined;
+  }
+
   return "set" in edit
     ? { ...current, ...edit.set }
     : withoutField(current, edit.clear);
@@ -281,7 +351,11 @@ export function editDropVisuals(baseType: string, edit: VisualEdit) {
 /** Visual de uma base destacada só. */
 export function editHighlightVisuals(baseType: string, edit: VisualEdit) {
   const settings = overrides.value.personalHighlights;
-  if (!settings) return;
+
+  if (!settings) {
+    return;
+  }
+
   setPersonalHighlights({
     ...settings,
     entries: settings.entries.map((entry) =>
@@ -295,7 +369,11 @@ export function editHighlightVisuals(baseType: string, edit: VisualEdit) {
 /** Tira um campo de visual do ajuste do tier (volta ao do filtro). */
 export function clearTierVisual(key: string, field: keyof VisualOverride) {
   const current = overrides.value.tiers[key];
-  if (!current?.visuals || !(field in current.visuals)) return;
+
+  if (!current?.visuals || !(field in current.visuals)) {
+    return;
+  }
+
   const visuals = withoutField(current.visuals, field) ?? {};
   update({
     tiers: { ...overrides.value.tiers, [key]: { ...current, visuals } },
@@ -306,11 +384,11 @@ export function clearTierVisual(key: string, field: keyof VisualOverride) {
 export function resetTier(key: string) {
   const { tiers: oldTiers, moves } = overrides.value;
   const tiers = Object.fromEntries(
-    Object.entries(overrides.value.tiers).filter(([k]) => k !== key),
+    Object.entries(overrides.value.tiers).filter(([name]) => name !== key),
   );
   update({
     tiers,
-    moves: moves.filter((m) => m.to !== key && m.from !== key),
+    moves: moves.filter((move) => move.to !== key && move.from !== key),
   });
   offerUndo("tier", () => update({ tiers: oldTiers, moves }));
 }
@@ -351,7 +429,8 @@ export function setMarketProtection(marketProtection: MarketProtection) {
 /** Itens caros nunca somem. Ligado por padrão. */
 export const marketAlways = computed({
   get: () => !overrides.value.marketOff,
-  set: (on: boolean) => update({ marketOff: !on, marketProtection: undefined }),
+  set: (enabled: boolean) =>
+    update({ marketOff: !enabled, marketProtection: undefined }),
 });
 
 export const marketMinDivine = computed({
@@ -363,7 +442,15 @@ export const marketMinDivine = computed({
 
 export function resetAll() {
   const before = overrides.value;
-  const { style, name, autoSave, uniformFont, customSounds } = overrides.value;
+  const {
+    style,
+    name,
+    autoSave,
+    uniformFont,
+    customSounds,
+    mapIcons,
+    mapShapes,
+  } = overrides.value;
   overrides.value = {
     ...DEFAULT_OVERRIDES,
     style,
@@ -371,11 +458,12 @@ export function resetAll() {
     autoSave,
     uniformFont,
     customSounds,
+    mapIcons,
+    mapShapes,
   };
   offerUndo("filter", () => (overrides.value = before));
 }
 
-/** Resultado da última gravação, manual ou automática, para a tela mostrar. */
 export type SaveState =
   | { kind: "idle" }
   | { kind: "saving"; auto: boolean }
@@ -383,15 +471,18 @@ export type SaveState =
   | { kind: "blocked"; folder: string; appPath: string }
   | { kind: "error"; code: string };
 
-export const saveState = shallowRef<SaveState>({ kind: "idle" });
-
 /** Grava no jogo e atualiza `saveState`. */
 export async function saveToGame(auto = false): Promise<void> {
   const name = filterName.value.trim();
   const text = generatedText.value;
-  if (!text || !isValidFilterName(name)) return;
+
+  if (!text || !isValidFilterName(name)) {
+    return;
+  }
+
   saveState.value = { kind: "saving", auto };
   const result = await writeFilter(name, text);
+
   if (result.isOk()) {
     noteFirstStep("filter");
     saveState.value = {
@@ -415,31 +506,51 @@ export async function saveToGame(auto = false): Promise<void> {
 /** Sons próprios do app no lugar dos do jogo (gravados ao lado do `.filter`). */
 export const customSounds = computed({
   get: () => overrides.value.customSounds !== false,
-  set: (on: boolean) => update({ customSounds: on }),
+  set: (enabled: boolean) => update({ customSounds: enabled }),
 });
 
 /** Fonte uniforme no jogo: 28, e 36 nos itens mais raros. */
+export const mapIcons = computed({
+  get: () => overrides.value.mapIcons === true,
+  set: (enabled: boolean) => update({ mapIcons: enabled }),
+});
+export const mapShapeOf = (subject: MapSubject): MinimapShape =>
+  overrides.value.mapShapes?.[subject] ?? SUBJECT_SHAPES[subject];
+/** Escolher a forma que já é a do conjunto apaga o ajuste. */
+export function setMapShape(subject: MapSubject, shape: MinimapShape) {
+  const shapes = { ...overrides.value.mapShapes, [subject]: shape };
+
+  if (shape === SUBJECT_SHAPES[subject]) {
+    Reflect.deleteProperty(shapes, subject);
+  }
+
+  update({ mapShapes: Object.keys(shapes).length ? shapes : undefined });
+}
 export const uniformFont = computed({
   get: () => overrides.value.uniformFont !== false,
-  set: (on: boolean) => update({ uniformFont: on }),
+  set: (enabled: boolean) => update({ uniformFont: enabled }),
 });
 
 export const autoSave = computed({
   get: () => overrides.value.autoSave === true,
-  set: (on: boolean) => {
-    update({ autoSave: on });
-    if (on) saveToGame(true).catch(() => undefined);
+  set: (enabled: boolean) => {
+    update({ autoSave: enabled });
+
+    if (enabled) {
+      saveToGame(true).catch(() => undefined);
+    }
   },
 });
 
 export const AUTO_SAVE_DELAY_MS = 1000;
-let autoSaveTimer: ReturnType<typeof setTimeout> | undefined;
 
 // Grava 1 s depois da última mudança. Ignora a primeira carga da base (texto vazio
 // antes), para abrir o widget não regravar o arquivo do jogo.
 watch(generatedText, (text, previous) => {
-  if (!overrides.value.autoSave || !text || !previous || text === previous)
+  if (!overrides.value.autoSave || !text || !previous || text === previous) {
     return;
+  }
+
   clearTimeout(autoSaveTimer);
   autoSaveTimer = setTimeout(() => {
     saveToGame(true).catch(() => undefined);

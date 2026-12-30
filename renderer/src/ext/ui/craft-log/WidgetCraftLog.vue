@@ -3,16 +3,15 @@
     :config="{ ...config, anchor }"
     move-handles="none"
     :removable="false"
-    :inline-edit="false"
   >
-    <ExtFrame>
+    <AppWindowFrame>
       <CraftLogPanel />
-    </ExtFrame>
+    </AppWindowFrame>
   </Widget>
 </template>
 
 <script lang="ts">
-import type { WidgetSpec } from "@/web/overlay/interfaces";
+import type { WidgetSpec } from "../../adapters/ee2/overlay";
 import { craftLogWindow } from "../../adapters/ee2-config/craft-log-window";
 import { CRAFT_LOG_TARGET } from "../../adapters/host/craft-log-hotkey";
 import { extKey } from "../i18n";
@@ -29,11 +28,13 @@ export default {
 
 <script setup lang="ts">
 import { computed, inject, onUnmounted, ref } from "vue";
-import { MainProcess } from "@/web/background/IPC";
-import Widget from "@/web/overlay/Widget.vue";
-import type { WidgetManager } from "@/web/overlay/interfaces";
-import type { Widget as WidgetConfig } from "@/web/overlay/widgets";
-import ExtFrame from "../components/ExtFrame.vue";
+import { MainProcess } from "../../adapters/ee2/ipc";
+import Widget from "../../adapters/ee2/WidgetFrame";
+import type {
+  WidgetManager,
+  Widget as WidgetConfig,
+} from "../../adapters/ee2/overlay";
+import AppWindowFrame from "../layouts/AppWindowFrame.vue";
 import { useExtI18n } from "../i18n";
 import { showToast } from "../toast/toast-store";
 import { captureCraftItem } from "./craft-log-store";
@@ -51,11 +52,18 @@ const { t } = useExtI18n();
 wm.hide(props.config.wmId);
 
 const pressedAt = ref({ x: 1, y: 1 });
-const events = MainProcess.onEvent("MAIN->CLIENT::item-text", (e) => {
-  if (e.target !== CRAFT_LOG_TARGET) return;
-  pressedAt.value = e.position;
-  if (captureCraftItem(e.clipboard)) wm.show(props.config.wmId);
-  else showToast({ severity: "info", summary: t("craft_log.not_craftable") });
+const events = MainProcess.onEvent("MAIN->CLIENT::item-text", (event) => {
+  if (event.target !== CRAFT_LOG_TARGET) {
+    return;
+  }
+
+  pressedAt.value = event.position;
+
+  if (captureCraftItem(event.clipboard)) {
+    wm.show(props.config.wmId);
+  } else {
+    showToast({ severity: "info", summary: t("craft_log.not_craftable") });
+  }
 });
 onUnmounted(() => events.abort());
 

@@ -54,7 +54,10 @@ export function itemDestination(
   input: DestinationInput,
   rules: DestinationRules = DESTINATION_RULES,
 ): Destination {
-  if (input.value === "high") return { kind: "trade", yields: [], lost: [] };
+  if (input.value === "high") {
+    return { kind: "trade", yields: [], lost: [] };
+  }
+
   if (input.value === "medium") {
     return { kind: "check-price", yields: [], lost: [] };
   }
@@ -64,12 +67,17 @@ export function itemDestination(
     input.sockets > 0 ||
     (input.salvageClass !== undefined &&
       input.quality >= rules.salvageMinQuality);
+
   if (worthSalvage && salvage.length) {
     return { kind: "salvage", yields: salvage, lost: input.socketed };
   }
 
   const shard = disenchantYield(input.rarity);
-  if (shard) return { kind: "disenchant", yields: [shard], lost: [] };
+
+  if (shard) {
+    return { kind: "disenchant", yields: [shard], lost: [] };
+  }
+
   return { kind: "gold", yields: [{ kind: "gold" }], lost: [] };
 }
 
@@ -78,10 +86,13 @@ function salvageYields(
   rules: DestinationRules,
 ): Yield[] {
   const yields: Yield[] = [];
+
   if (input.sockets > 0) {
     yields.push({ kind: "artificer-shard", count: input.sockets });
   }
+
   const quality = Math.floor(input.quality / rules.qualityPerCurrency);
+
   if (input.salvageClass && quality > 0) {
     yields.push({
       kind: "quality-currency",
@@ -89,6 +100,7 @@ function salvageYields(
       count: quality,
     });
   }
+
   return yields;
 }
 

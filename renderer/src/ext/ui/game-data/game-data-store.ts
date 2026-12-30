@@ -14,13 +14,25 @@ import {
   loadGameDataSeen,
   saveGameDataSeen,
 } from "../../adapters/storage/game-data-seen";
+import { defineExtStore } from "../stores/define-ext-store";
 
 /** Reler a versão instalada custa pouco, mas não precisa ser a cada abertura do overlay. */
 const REFRESH_MS = 10 * 60 * 1000;
 
-export const gameData = shallowRef<GameDataStatus | null>(null);
-export const gameDataBusy = ref(false);
-const seen = reactive(loadGameDataSeen());
+let askedAt = 0;
+const store = defineExtStore("game-data", {
+  scope: "app",
+  state: () => ({
+    gameData: shallowRef<GameDataStatus | null>(null),
+    gameDataBusy: ref(false),
+    seen: reactive(loadGameDataSeen()),
+  }),
+  onReset: () => {
+    askedAt = 0;
+  },
+});
+const { seen } = store;
+export const { gameData, gameDataBusy } = store;
 
 export const currentNotice = computed(() =>
   gameData.value ? gameDataNotice(gameData.value, seen) : null,
@@ -35,18 +47,26 @@ export const staleGameData = computed(() => {
   return game ? { game, data: gameData.value!.using.game } : null;
 });
 
-let askedAt = 0;
 export async function refreshGameData(force = false): Promise<void> {
-  if (!force && Date.now() - askedAt < REFRESH_MS) return;
+  if (!force && Date.now() - askedAt < REFRESH_MS) {
+    return;
+  }
+
   askedAt = Date.now();
   setStatus(await fetchGameData());
 }
 
 function setStatus(status: GameDataStatus | null) {
-  if (!status) return;
+  if (!status) {
+    return;
+  }
+
   gameData.value = status;
+
   // Na primeira vez não há "antes" para comparar.
-  if (!seen.builtAt && status.using.builtAt) remember(status.using.builtAt);
+  if (!seen.builtAt && status.using.builtAt) {
+    remember(status.using.builtAt);
+  }
 }
 
 function remember(builtAt: string) {
@@ -55,8 +75,12 @@ function remember(builtAt: string) {
 }
 
 export async function searchGameData(): Promise<void> {
-  if (gameDataBusy.value) return;
+  if (gameDataBusy.value) {
+    return;
+  }
+
   gameDataBusy.value = true;
+
   try {
     setStatus(await checkGameData());
   } finally {
@@ -67,15 +91,26 @@ export async function searchGameData(): Promise<void> {
 /** As telas guardam os dados que já leram: só recarregando todas passam a ver os novos. */
 export async function useNewGameData(): Promise<void> {
   const status = await applyGameData();
-  if (status && !status.ready) location.reload();
+
+  if (status && !status.ready) {
+    location.reload();
+  }
 }
 
 export function dismissNotice(): void {
   const notice = currentNotice.value;
-  if (!notice) return;
+
+  if (!notice) {
+    return;
+  }
+
   seen.dismissed = [...seen.dismissed, notice.key];
-  if (notice.kind === "updated") remember(notice.data.builtAt);
-  else saveGameDataSeen(seen);
+
+  if (notice.kind === "updated") {
+    remember(notice.data.builtAt);
+  } else {
+    saveGameDataSeen(seen);
+  }
 }
 
 /** O texto principal do aviso, igual na faixa e no canto da tela. */
@@ -98,13 +133,18 @@ export function watchGameData(
 ): void {
   let told = "";
   watch([isOpen, currentNotice], ([open, notice]) => {
-    if (!open || !notice || notice.key === told) return;
+    if (!open || !notice || notice.key === told) {
+      return;
+    }
+
     told = notice.key;
     announce(notice);
   });
   refreshGameData(true).catch(() => undefined);
   watch(isOpen, (open) => {
-    if (open) refreshGameData().catch(() => undefined);
+    if (open) {
+      refreshGameData().catch(() => undefined);
+    }
   });
 }
 

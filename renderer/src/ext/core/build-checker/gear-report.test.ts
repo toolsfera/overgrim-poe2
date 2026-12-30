@@ -24,7 +24,7 @@ const rules = {
   slots: { levelingItemGap: 20 },
 } as unknown as FundamentalsRules;
 
-const base = (name: string, level: number, es: number): BaseItem =>
+const base = (name: string, level: number, value: number): BaseItem =>
   ({
     name,
     type: "Helmet",
@@ -33,7 +33,7 @@ const base = (name: string, level: number, es: number): BaseItem =>
     str: 0,
     dex: 0,
     int: 0,
-    stats: { energyShield: es },
+    stats: { energyShield: value },
     implicits: [],
   }) as unknown as BaseItem;
 
@@ -78,7 +78,7 @@ describe("defenceReport", () => {
       },
       rules,
     );
-    expect(rows.map((r) => [r.id, r.state])).toEqual([
+    expect(rows.map((row) => [row.id, row.state])).toEqual([
       ["pool", "bad"],
       ["fire", "ok"],
       ["cold", "low"],
@@ -110,7 +110,7 @@ describe("gearReport", () => {
 
   it("marks which guide mods the piece has", () => {
     const row = helmetRow([helmet({ mods: ["+30% to Fire Resistance"] })]);
-    expect(row.wanted.map((w) => w.have)).toEqual([
+    expect(row.wanted.map((mod) => mod.have)).toEqual([
       [],
       ["+30% to Fire Resistance"],
       [],

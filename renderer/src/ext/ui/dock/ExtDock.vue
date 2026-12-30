@@ -25,432 +25,143 @@
       />
     </template>
     <span v-else class="ext-dock__cover" @mousedown="startMove" />
-    <ExtFrame class="ext-dock__frame">
+    <AppWindowFrame class="ext-dock__frame">
       <div class="ext-dock__inner">
         <div class="ext-dock__bar" @mousedown="startMove">
           <WindowAdvisor />
-          <DockTabs :tabs="tabs" @move="startMove" @close="wm.hide" />
-          <button
-            type="button"
-            class="ext-dock__action"
-            :title="t('dock.side')"
-            :aria-label="t('dock.side')"
-            @click="switchSide"
-          >
-            <ExtIcon name="swap" />
-          </button>
-          <button
-            type="button"
-            class="ext-dock__action"
-            :title="t('dock.undock')"
-            :aria-label="t('dock.undock')"
-            :disabled="activeDockId == null"
-            @click="undock"
-          >
-            <ExtIcon name="external" />
-          </button>
+          <DockTabs
+            :tabs="tabs"
+            :all="windows"
+            @move="startMove"
+            @close="wm.hide"
+            @open="wm.show"
+          />
+          <DockActions
+            :can-close-others="tabs.length > 3"
+            @close-others="closeOthers"
+            @switch-side="switchSide"
+            @undock="undock"
+          />
         </div>
         <AppNoticeBar />
         <GameDataNotice />
         <div ref="body" class="ext-dock__body" role="tabpanel" />
       </div>
-    </ExtFrame>
+    </AppWindowFrame>
   </div>
 </template>
 
 <script setup lang="ts">
-import ExtIcon from "../components/ExtIcon.vue";
-import {
-  computed,
-  inject,
-  nextTick,
-  onBeforeUnmount,
-  onMounted,
-  ref,
-  watch,
-} from "vue";
+import { computed, inject, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
-import { AppConfig } from "@/web/Config";
-import type { WidgetManager } from "@/web/overlay/interfaces";
-import type { WidgetMenu } from "@/web/overlay/widgets";
-import { registry } from "@/web/overlay/widget-registry";
-import { DOCK_WIDTH_LIMITS } from "../../core/settings/addon-settings";
-import {
-  edgePadding,
-  getAddonSettings,
-  setAddonSettings,
-} from "../../adapters/ee2-config/addon-settings";
-import { dockSpace } from "../../core/layout/dock-space";
-import { xpEditing } from "../leveling/xp-edit-store";
-import { movingHud } from "../hud/hud-mode";
-import { looseLayout } from "../layout/window-magnet";
+import type { WidgetManager } from "../../adapters/ee2/overlay";
+import { registry } from "../../adapters/ee2/widget-registry";
 import WindowAdvisor from "../ai/WindowAdvisor.vue";
-import ExtFrame from "../components/ExtFrame.vue";
 import AppNoticeBar from "../app-notices/AppNoticeBar.vue";
-import { watchAppNotices } from "../app-notices/app-notices-store";
 import GameDataNotice from "../game-data/GameDataNotice.vue";
-import { noticeTitle, watchGameData } from "../game-data/game-data-store";
-import { showToast } from "../toast/toast-store";
-import { localize, useExtI18n } from "../i18n";
+import { movingHud } from "../hud/hud-mode";
+import { useExtI18n } from "../i18n";
+import AppWindowFrame from "../layouts/AppWindowFrame.vue";
+import { useOverlayZones } from "../layouts/overlay-zones-context";
+import DockActions from "./DockActions.vue";
+import DockTabs from "./DockTabs.vue";
 import {
   activeDockId,
   dockPanel,
   dockTabWidth,
   isWidgetDocked,
-  overlayOpenedByHotkey,
   UNDOCKED_FLAG,
-  stripBox,
 } from "./dock-store";
-import { MENU_SELECTOR, XP_SELECTOR } from "./beside-menu";
-import DockTabs from "./DockTabs.vue";
+import { updateLayout, useDockDrag } from "./use-dock-drag";
+import { useDockNotices } from "./use-dock-notices";
+import { useDockPlace } from "./use-dock-place";
 import { WIDGET_TYPE_ICONS, widgetImage } from "./widget-icons";
 
 /** Painel lateral com uma aba por janela grande aberta; só a aba ativa aparece. */
 const wm = inject<WidgetManager>("wm")!;
-const { t, locale } = useExtI18n();
+const { t } = useExtI18n();
 const { t: tGlobal } = useI18n();
+const { layout, dockAllowed } = useOverlayZones();
 
-const layout = computed(() => getAddonSettings(AppConfig()).layout);
+/** As janelas do painel, abertas ou não. */
+const windows = computed(() => {
+  if (!layout.value.dock) {
+    return [];
+  }
 
-const tabs = computed(() => {
-  if (!layout.value.dock) return [];
-  return wm.widgets.value
-    .filter((w) => w.wmWants === "show" && isWidgetDocked(w))
-    .map((w) => {
-      const key = registry.widgets.find(
-        ({ widget }) => widget.type === w.wmType,
-      )?.widget.trNameKey;
-      return {
-        wmId: w.wmId,
-        type: w.wmType,
-        name: key ? tGlobal(key) : w.wmType,
-        icon: WIDGET_TYPE_ICONS[w.wmType],
-        image: widgetImage(w.wmType),
-      };
-    });
+  return wm.widgets.value.filter(isWidgetDocked).map((window) => {
+    const key = registry.widgets.find(
+      ({ widget }) => widget.type === window.wmType,
+    )?.widget.trNameKey;
+    return {
+      wmId: window.wmId,
+      type: window.wmType,
+      open: window.wmWants === "show",
+      name: key ? tGlobal(key) : window.wmType,
+      icon: WIDGET_TYPE_ICONS[window.wmType],
+      image: widgetImage(window.wmType),
+    };
+  });
 });
+const tabs = computed(() => windows.value.filter((window) => window.open));
 
-watchAppNotices(
-  () => overlayOpenedByHotkey.value,
-  (notice) => {
-    if (tabs.value.length) return;
-    showToast({
-      severity: notice.level === "info" ? "info" : "warn",
-      summary: localize(notice.title, locale.value),
-      detail: localize(notice.text, locale.value),
-      life: 8000,
-    });
-  },
-);
+useDockNotices(tabs);
 
-watchGameData(
-  () => overlayOpenedByHotkey.value,
-  (notice) => {
-    // Com o painel na tela, a faixa dele já diz. O que só informa não interrompe ninguém.
-    if (tabs.value.length || notice.kind === "updated") return;
-    showToast({
-      severity:
-        notice.kind === "behind" || notice.kind === "app" ? "warn" : "info",
-      summary: noticeTitle(notice, t),
-      detail: t(`game_data.${notice.kind}.text`),
-      life: 8000,
-    });
-  },
-);
-
-/**
- * Uma janela exclusiva aberta esconde o resto do overlay. Vinda do Ctrl+D, o painel some
- * junto; aberta de dentro do overlay do Shift+Space (a busca de item colado), o painel
- * fica onde estava.
- */
-const exclusiveOpen = computed(() =>
-  wm.widgets.value.some(
-    (w) => w.wmZorder === "exclusive" && w.wmWants === "show",
-  ),
-);
-/** Configurações abertas no overlay escondem o painel (um `v-show` de fora brigaria com o daqui). */
-const settingsOpen = computed(() =>
-  wm.widgets.value.some((w) => w.wmType === "settings" && w.wmWants === "show"),
-);
-const visible = computed(
-  () =>
-    tabs.value.length > 0 &&
-    wm.active.value &&
-    !xpEditing.value &&
-    !settingsOpen.value &&
-    (!exclusiveOpen.value || overlayOpenedByHotkey.value),
-);
+const visible = computed(() => tabs.value.length > 0 && dockAllowed.value);
 
 // Janela recém-aberta vira a aba ativa; fechando a ativa, vai para a última que sobrou.
 watch(
   () => tabs.value.map((tab) => tab.wmId),
   (ids, previous = []) => {
     const opened = ids.find((id) => !previous.includes(id));
-    if (opened != null) activeDockId.value = opened;
-    else if (activeDockId.value == null || !ids.includes(activeDockId.value))
+
+    if (opened != null) {
+      activeDockId.value = opened;
+    } else if (
+      activeDockId.value == null ||
+      !ids.includes(activeDockId.value)
+    ) {
       activeDockId.value = ids.length ? ids[ids.length - 1] : null;
+    }
   },
   { immediate: true },
 );
 
 const body = ref<HTMLElement | null>(null);
 const root = ref<HTMLElement | null>(null);
-onMounted(() => {
-  dockPanel.value = body.value;
-  window.addEventListener("resize", readScreen);
-  window.addEventListener("resize", measureMenu);
-  nextTick(measureMenu).catch(() => undefined);
-});
-onBeforeUnmount(() => {
-  dockPanel.value = null;
-  window.removeEventListener("resize", readScreen);
-  window.removeEventListener("resize", measureMenu);
-  menuObserver.disconnect();
-  coversXp.value = false;
-  document.documentElement.removeAttribute("data-ext-covers-xp");
-});
+onMounted(() => (dockPanel.value = body.value));
+onBeforeUnmount(() => (dockPanel.value = null));
 
-/**
- * O menu do overlay fica fixo no canto; preso no mesmo lado, o painel começa logo abaixo
- * dele em vez de ficar por baixo dos botões. Guarda a borda de baixo do menu em px (0 = livre).
- */
-const menuBottom = ref(0);
-/**
- * O painel vai até a borda de baixo, por cima da faixa de experiência: ela some enquanto ele está
- * aberto e volta ao fechar o overlay.
- */
-const coversXp = ref(false);
-watch(coversXp, (covers) =>
-  document.documentElement.toggleAttribute("data-ext-covers-xp", covers),
+const tabWidth = computed(() =>
+  Math.max(0, ...tabs.value.map((tab) => dockTabWidth(tab.type))),
 );
-const menuObserver = new ResizeObserver(() => measureMenu());
-let observed: Array<Element | null> = [];
-function measureMenu() {
-  const menu = document.querySelector(MENU_SELECTOR);
-  const xp = document.querySelector(XP_SELECTOR);
-  if (menu !== observed[0] || xp !== observed[1]) {
-    menuObserver.disconnect();
-    observed = [menu, xp];
-    for (const el of observed) if (el) menuObserver.observe(el);
-  }
-  const dock = root.value;
-  if (!dock || !visible.value) {
-    menuBottom.value = 0;
-    coversXp.value = false;
-    return;
-  }
-  const d = dock.getBoundingClientRect();
-  const x = xp?.getBoundingClientRect();
-  coversXp.value =
-    !!x?.width &&
-    x.left < d.right &&
-    x.right > d.left &&
-    x.bottom > d.top &&
-    x.top > window.innerHeight * XP_ZONE;
-  if (!menu) {
-    menuBottom.value = 0;
-    return;
-  }
-  const m = menu.getBoundingClientRect();
-  menuBottom.value = Math.max(
-    0,
-    ...[m, stripBox.value]
-      .filter(
-        (box) =>
-          box &&
-          box.left < d.right &&
-          box.right > d.left &&
-          // Menu na metade de baixo da tela não empurra o painel.
-          box.top < window.innerHeight / 2,
-      )
-      .map((box) => box!.bottom),
-  );
-}
-
-function updateLayout(patch: Partial<typeof layout.value>) {
-  const settings = getAddonSettings(AppConfig());
-  setAddonSettings(AppConfig(), {
-    ...settings,
-    layout: { ...settings.layout, ...patch },
-  });
-}
+const drag = useDockDrag(root, tabWidth);
+const { pos, startMove, startResize } = drag;
+const dockStyle = useDockPlace(root, visible, tabWidth, drag);
 
 /** Tira só a aba ativa do painel; ela volta pelo botão na própria janela. */
 function undock() {
-  if (activeDockId.value != null)
+  if (activeDockId.value != null) {
     wm.setFlag(activeDockId.value, UNDOCKED_FLAG, true);
+  }
 }
+
+function closeOthers() {
+  const keep = activeDockId.value;
+
+  for (const tab of tabs.value) {
+    if (tab.wmId !== keep) {
+      wm.hide(tab.wmId);
+    }
+  }
+}
+
 function switchSide() {
   updateLayout({
     dockSide: layout.value.dockSide === "right" ? "left" : "right",
     dockPos: null,
   });
 }
-
-/** Altura do painel solto, em % da tela. */
-const DOCK_HEIGHT = 88;
-/** Só a faixa de experiência abaixo desta parte da tela fica atrás do painel. */
-const XP_ZONE = 0.8;
-/** Soltar a menos disto da borda da tela prende o painel de novo na lateral. */
-const SNAP_PERCENT = 5;
-/** Quanto o mouse precisa andar para virar arrasto: um clique tremido não solta o painel. */
-const DRAG_START_PX = 12;
-
-/** Posição enquanto arrasta; ao soltar vai para as configurações. */
-const dragPos = ref<{ x: number; y: number } | null>(null);
-const pos = computed(() => dragPos.value ?? layout.value.dockPos);
-
-const screen = ref({ width: window.innerWidth, height: window.innerHeight });
-const readScreen = () =>
-  (screen.value = { width: window.innerWidth, height: window.innerHeight });
-/** Preso e sem largura escolhida: toda a largura que as janelas soltas deixam. */
-const space = computed(() =>
-  layout.value.dockFill && !pos.value && dragWidth.value == null
-    ? dockSpace({
-        side: layout.value.dockSide,
-        screen: {
-          width: screen.value.width - 2 * edgePadding(),
-          height: screen.value.height - 2 * edgePadding(),
-        },
-        minWidth: (tabWidth.value / 100) * screen.value.width,
-        menuBottom: Math.max(0, menuBottom.value - edgePadding()),
-        ...looseLayout.value,
-      })
-    : null,
-);
-
-const dockStyle = computed(() => {
-  const style: Record<string, string> = { width: `${width.value}vw` };
-  const edge = edgePadding();
-  if (space.value) {
-    style.width = `${space.value.width}px`;
-    style.left = `${space.value.left + edge}px`;
-  } else if (!pos.value) style[layout.value.dockSide] = `${edge}px`;
-  if (pos.value) {
-    // Mesmo com a largura mudando ao abrir uma aba, o painel não sai da tela.
-    style.left = `min(${pos.value.x}vw, ${100 - width.value}vw)`;
-    // Nem fica por baixo do menu, onde a barra de arrastar sumiria.
-    const top = `max(min(${pos.value.y}vh, ${100 - DOCK_HEIGHT}vh), ${menuBottom.value ? Math.ceil(menuBottom.value) + 6 : 0}px)`;
-    style.top = top;
-    style.height = `min(${DOCK_HEIGHT}vh, calc(100vh - ${top} - 0.5rem))`;
-  } else {
-    const top = space.value
-      ? space.value.top + edge
-      : menuBottom.value
-        ? menuBottom.value + 6
-        : edge;
-    style.top = `${Math.ceil(top)}px`;
-    style.bottom = `${edge}px`;
-  }
-  return style;
-});
-
-/**
- * Arrasta o painel pelo espaço vazio da barra das abas. Solto encostado numa borda
- * lateral, ele volta a ficar preso naquele lado.
- */
-function startMove(e: MouseEvent) {
-  if (e.button !== 0 || e.target !== e.currentTarget) return;
-  e.preventDefault();
-  const panel = (e.currentTarget as HTMLElement).closest(".ext-dock");
-  if (!panel) return;
-  const rect = panel.getBoundingClientRect();
-  const vw = window.innerWidth / 100;
-  const vh = window.innerHeight / 100;
-  const offsetX = e.clientX - rect.left;
-  const offsetY = e.clientY - rect.top;
-  function move(ev: MouseEvent) {
-    const walked = Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY);
-    if (!dragPos.value && walked < DRAG_START_PX) return;
-    const x = (ev.clientX - offsetX) / vw;
-    const y = (ev.clientY - offsetY) / vh;
-    dragPos.value = {
-      x: Math.round(Math.min(100 - width.value, Math.max(0, x)) * 10) / 10,
-      y: Math.round(Math.min(100 - DOCK_HEIGHT, Math.max(0, y)) * 10) / 10,
-    };
-  }
-  function end() {
-    document.removeEventListener("mousemove", move);
-    document.removeEventListener("mouseup", end);
-    const dropped = dragPos.value;
-    dragPos.value = null;
-    if (!dropped) return;
-    if (dropped.x <= SNAP_PERCENT) {
-      updateLayout({ dockSide: "left", dockPos: null });
-    } else if (dropped.x + width.value >= 100 - SNAP_PERCENT) {
-      updateLayout({ dockSide: "right", dockPos: null });
-    } else {
-      updateLayout({ dockPos: dropped });
-    }
-  }
-  document.addEventListener("mousemove", move);
-  document.addEventListener("mouseup", end);
-}
-
-/** A maior largura entre as abas abertas, em % da tela: trocar de aba não mexe no painel. */
-const tabWidth = computed(() =>
-  Math.max(0, ...tabs.value.map((tab) => dockTabWidth(tab.type))),
-);
-
-/**
- * Largura em % da tela, quando não ocupa tudo: a maior entre a das abas abertas e a mínima do usuário. Enquanto
- * arrasta a borda vale o arrasto; ao soltar ele vira a nova mínima.
- */
-const dragWidth = ref<number | null>(null);
-const width = computed(
-  () => dragWidth.value ?? Math.max(layout.value.dockWidth, tabWidth.value),
-);
-
-function startResize(e: MouseEvent) {
-  const onePercent = window.innerWidth / 100;
-  const startX = e.clientX;
-  const startWidth =
-    (root.value?.getBoundingClientRect().width ?? 0) / onePercent;
-  // Preso à direita a borda de arrasto fica à esquerda; solto ou à esquerda, à direita.
-  const direction = !pos.value && layout.value.dockSide === "right" ? -1 : 1;
-  function move(ev: MouseEvent) {
-    const next = startWidth + (direction * (ev.clientX - startX)) / onePercent;
-    dragWidth.value = Math.round(
-      Math.min(DOCK_WIDTH_LIMITS.max, Math.max(DOCK_WIDTH_LIMITS.min, next)),
-    );
-  }
-  function end() {
-    document.removeEventListener("mousemove", move);
-    document.removeEventListener("mouseup", end);
-    if (dragWidth.value != null)
-      updateLayout(
-        // Puxada até o fim da tela, volta a ocupar tudo.
-        dragWidth.value >= DOCK_WIDTH_LIMITS.max
-          ? { dockFill: true }
-          : { dockFill: false, dockWidth: dragWidth.value },
-      );
-    dragWidth.value = null;
-  }
-  document.addEventListener("mousemove", move);
-  document.addEventListener("mouseup", end);
-}
-
-// Mudou de lado, de largura, de aba ou o menu foi movido: mede de novo.
-watch(
-  () => [
-    layout.value.dockSide,
-    layout.value.dockPos,
-    width.value,
-    space.value,
-    edgePadding(),
-    visible.value,
-    stripBox.value,
-    (
-      wm.widgets.value.find((w) => w.wmType === "menu") as
-        WidgetMenu | undefined
-    )?.anchor,
-    wm.widgets.value
-      .filter((w) => w.wmType === "experience-tracker")
-      .map((w) => [w.wmWants, (w as WidgetMenu).anchor]),
-  ],
-  () => nextTick(measureMenu).catch(() => undefined),
-  { deep: true },
-);
 </script>
 
 <style scoped>
@@ -536,26 +247,9 @@ watch(
   display: flex;
   align-items: flex-end;
   gap: var(--ext-space-1);
-  padding: var(--ext-space-2) var(--ext-space-2) 0;
+  padding: var(--ext-frame-pad) var(--ext-window-pad) 0;
   border-bottom: 1px solid var(--ext-line);
 }
-.ext-dock__action {
-  display: grid;
-  place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: var(--ext-radius);
-  color: var(--ext-muted);
-  font-size: 0.75rem;
-}
-.ext-dock__action {
-  margin-bottom: 0.25rem;
-}
-.ext-dock__action:hover {
-  background: var(--ext-panel-raised);
-  color: var(--ext-gold);
-}
-
 .ext-dock__body {
   display: flex;
   flex: 1;

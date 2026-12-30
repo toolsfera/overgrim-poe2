@@ -57,12 +57,15 @@ describe("applyCustomSounds", () => {
       );
       expect(out).not.toMatch(/PlayAlertSound/);
       const files = [...out.matchAll(/CustomAlertSound "([^"]+)" (\d+)/g)].map(
-        (m) => m[1],
+        (match) => match[1],
       );
       expect(files.length).toBeGreaterThan(0);
-      for (const f of files) {
-        expect(f.startsWith(`${SOUND_FOLDER}/`)).toBe(true);
-        expect(CUSTOM_SOUND_FILES).toContain(f.slice(SOUND_FOLDER.length + 1));
+
+      for (const file of files) {
+        expect(file.startsWith(`${SOUND_FOLDER}/`)).toBe(true);
+        expect(CUSTOM_SOUND_FILES).toContain(
+          file.slice(SOUND_FOLDER.length + 1),
+        );
       }
     },
   );
@@ -72,9 +75,13 @@ describe("applyCustomSounds", () => {
     const after = serializeFilter(applyCustomSounds(soft)).split("\n");
     expect(after).toHaveLength(before.length);
     before.forEach((line, i) => {
-      const m = /PlayAlertSound (\d+) (\d+)/.exec(line);
-      if (m) expect(after[i]).toMatch(new RegExp(`" ${m[2]}$`));
-      else expect(after[i]).toBe(line);
+      const match = /PlayAlertSound (\d+) (\d+)/.exec(line);
+
+      if (match) {
+        expect(after[i]).toMatch(new RegExp(`" ${match[2]}$`));
+      } else {
+        expect(after[i]).toBe(line);
+      }
     });
   });
 
@@ -82,7 +89,7 @@ describe("applyCustomSounds", () => {
     const out = serializeFilter(applyCustomSounds(soft));
     const block = out
       .split(/\n(?=Show|Hide|#Show|#Hide)/)
-      .find((b) => /\$type->uniques \$tier->t1\b/.test(b));
+      .find((line) => /\$type->uniques \$tier->t1\b/.test(line));
     expect(block).toContain(`"${SOUND_FOLDER}/top-unique.mp3"`);
   });
 });

@@ -68,6 +68,33 @@
       }
     },
     {
+      "id": "raiddex",
+      "name": "RaidDex",
+      "url": "https://raiddex.com/en/path-of-exile-2/guides/atlas-passive-tree",
+      "feeds": {
+        "en": "Order of the first Atlas passives and points of each mechanic's tree, checked against the game's own tree.",
+        "pt": "Ordem das primeiras passivas do Atlas e pontos da árvore de cada mecânica, conferidos na árvore do próprio jogo."
+      }
+    },
+    {
+      "id": "outputlag",
+      "name": "Output Lag",
+      "url": "https://outputlag.com/guides/path-of-exile-2-1-0-endgame-atlas-guide-waystones/",
+      "feeds": {
+        "en": "Endgame route, where Atlas points come from and what each waystone tier is for, retold in our own words.",
+        "pt": "Rota do fim de jogo, de onde vêm os pontos do Atlas e para que serve cada nível de pedra-guia, contados com as nossas palavras."
+      }
+    },
+    {
+      "id": "mmogah",
+      "name": "MMOGAH",
+      "url": "https://www.mmogah.com/news/path-of-exile-2/poe-2-10-endgame-guide-what-to-do-after-the-campaign",
+      "feeds": {
+        "en": "Revives and tablets for each number of waystone modifiers.",
+        "pt": "Renascimentos e tábuas para cada quantidade de modificadores da pedra-guia."
+      }
+    },
+    {
       "id": "mythras",
       "name": "Gamertag Mythras",
       "url": "https://gamertagmythras.com/blog/path-of-exile-2/path-of-exile-2-pinnacle-bosses",

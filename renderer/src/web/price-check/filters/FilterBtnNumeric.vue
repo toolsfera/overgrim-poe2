@@ -1,10 +1,19 @@
 <template>
-  <div :class="[$style.btn, { [$style.active]: !filter.disabled }]">
-    <button @click="filter.disabled = !filter.disabled" class="pl-2">
-      {{ name }}
+  <div
+    class="ext-fchip"
+    :data-active="isActive || undefined"
+    :title="isActive ? msg.search.active_hint : msg.search.inactive_hint"
+  >
+    <button
+      type="button"
+      class="ext-fchip__label"
+      @click="filter.disabled = !filter.disabled"
+    >
+      <span class="ext-fchip__dot" aria-hidden="true" />
+      <span>{{ name }}</span>
     </button>
     <input
-      :class="$style.input"
+      class="ext-fchip__input select-all"
       step="any"
       type="number"
       v-model.number="inputMin"
@@ -17,7 +26,7 @@
     <template v-if="'max' in filter">
       <span>–</span>
       <input
-        :class="$style.input"
+        class="ext-fchip__input select-all"
         step="any"
         type="number"
         v-model.number="inputMax"
@@ -34,6 +43,7 @@
 <script lang="ts">
 import { defineComponent, PropType, computed, ref, watch } from "vue";
 import { FilterNumeric } from "./interfaces";
+import { usePricingMessages } from "@/ext/ui/pricing/pricing-messages"; // [ext]
 
 export default defineComponent({
   emits: [], // mutates filter
@@ -48,6 +58,8 @@ export default defineComponent({
     },
   },
   setup(props) {
+    const msg = usePricingMessages(); // [ext]
+    const isActive = computed(() => !props.filter.disabled); // [ext]
     const _inputMin = ref<number | "">("");
     watch(
       () => props.filter,
@@ -95,6 +107,8 @@ export default defineComponent({
     });
 
     return {
+      msg, // [ext]
+      isActive, // [ext]
       inputMin,
       inputMax,
       inputFocus(e: FocusEvent) {
@@ -124,36 +138,35 @@ export default defineComponent({
 });
 </script>
 
-<style lang="postcss" module>
-.btn {
-  @apply rounded bg-gray-900;
-  @apply border border-transparent;
-  @apply pr-1;
-  line-height: 1.25rem;
-
-  &.active {
-    @apply border-gray-500;
-  }
+<style scoped src="./filter-chip.css"></style>
+<style scoped>
+.ext-fchip__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0 0.25rem 0 0.5rem;
+  cursor: pointer;
 }
-
-.input {
-  @apply text-center;
-  @apply bg-transparent;
-  @apply text-gray-300;
-  @apply select-all;
-
-  &:hover,
-  &:focus {
-    @apply bg-gray-700;
-    @apply -my-px border-b border-t border-gray-500;
-  }
-
-  &::placeholder {
-    @apply text-gray-400;
-  }
-
-  &:focus {
-    cursor: none;
-  }
+.ext-fchip__input {
+  padding-right: 0.25rem;
+  background: transparent;
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.ext-fchip[data-active="true"] .ext-fchip__input {
+  color: var(--ext-gold);
+  font-weight: 600;
+}
+.ext-fchip__input:hover,
+.ext-fchip__input:focus {
+  border-radius: 2px;
+  background: var(--ext-hover);
+}
+.ext-fchip__input::placeholder {
+  color: var(--ext-muted);
+}
+.ext-fchip__input:focus {
+  cursor: none;
 }
 </style>

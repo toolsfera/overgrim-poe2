@@ -23,8 +23,10 @@ export function usePathStageNotice(): void {
         // Outro modelo ou personagem: a etapa mudou sem ninguém subir de nível.
         now.path !== before.path ||
         now.character !== before.character
-      )
+      ) {
         return;
+      }
+
       showToast({
         summary: t("build_path.notice", {
           level: campaignLive.charLevel,

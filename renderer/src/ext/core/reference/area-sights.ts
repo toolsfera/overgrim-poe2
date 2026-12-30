@@ -71,17 +71,27 @@ function strings(
   key: string,
   path: string,
 ): string[] | undefined {
-  if (obj[key] === undefined) return undefined;
+  if (obj[key] === undefined) {
+    return undefined;
+  }
+
   return optionalArray(obj, key, path).map((line, i) => {
-    if (typeof line === "string") return line;
+    if (typeof line === "string") {
+      return line;
+    }
+
     throw new FieldError(`${path}.${key}[${i}]`, "string");
   });
 }
 
 function readSight(raw: unknown, path: string): AreaSight {
   const obj = asObject(raw, path);
-  const kind = SIGHT_KINDS.find((k) => k === obj.kind);
-  if (!kind) throw new FieldError(`${path}.kind`, SIGHT_KINDS.join(" | "));
+  const kind = SIGHT_KINDS.find((key) => key === obj.kind);
+
+  if (!kind) {
+    throw new FieldError(`${path}.kind`, SIGHT_KINDS.join(" | "));
+  }
+
   return {
     kind,
     name: localized(obj.name, `${path}.name`),
@@ -112,8 +122,8 @@ export function parseAreaSights(
             act: optionalNumber(obj, "act", path),
             level: optionalNumber(obj, "level", path),
             alias: strings(obj, "alias", path),
-            sights: optionalArray(obj, "sights", path).map((s, i) =>
-              readSight(s, `${path}.sights[${i}]`),
+            sights: optionalArray(obj, "sights", path).map((text, i) =>
+              readSight(text, `${path}.sights[${i}]`),
             ),
           },
         ];
@@ -129,12 +139,23 @@ export function sightAreaId(
   zone: string,
 ): string | undefined {
   const area = findArea(data, zone);
-  if (area) return area.town ? undefined : area.id;
-  const id = zone.toLowerCase();
-  if (!id.startsWith("conquerors_")) return undefined;
-  for (const [key, { alias }] of sights) {
-    if ([key, ...(alias ?? [])].some((x) => x.toLowerCase() === id)) return key;
+
+  if (area) {
+    return area.town ? undefined : area.id;
   }
+
+  const id = zone.toLowerCase();
+
+  if (!id.startsWith("conquerors_")) {
+    return undefined;
+  }
+
+  for (const [key, { alias }] of sights) {
+    if ([key, ...(alias ?? [])].some((text) => text.toLowerCase() === id)) {
+      return key;
+    }
+  }
+
   return undefined;
 }
 
@@ -163,23 +184,45 @@ export function sightRows(
   rewards: readonly QuestReward[],
   stateOf: (key: string) => SightState,
 ): SightRow[] {
-  const here = rewards.filter((r) => r.area === areaId);
+  const here = rewards.filter((reward) => reward.area === areaId);
   const rows = sights.map((sight): SightRow => {
     const key = sightKey(areaId, sight);
     return {
       key,
       kind: sight.kind,
       sight,
-      reward: here.find((r) => rewardKey(r) === key),
+      reward: here.find((reward) => rewardKey(reward) === key),
       state: stateOf(key),
     };
   });
+
   for (const reward of here) {
     const key = rewardKey(reward);
-    if (rows.some((r) => r.key === key)) continue;
+
+    if (rows.some((row) => row.key === key)) {
+      continue;
+    }
+
     rows.push({ key, kind: "gift", reward, state: stateOf(key) });
   }
-  // O que dá algo permanente vale mais que o chefe comum.
-  const rank = (r: SightRow) => (r.reward ? -1 : SIGHT_KINDS.indexOf(r.kind));
-  return rows.sort((a, b) => rank(a) - rank(b));
+
+  // Na campanha, o que dá algo permanente vale mais que o chefe comum.
+  const rank = (row: SightRow) =>
+    row.reward ? -1 : SIGHT_KINDS.indexOf(row.kind);
+  return rows.sort((left, right) => rank(left) - rank(right));
 }
+
+/** Sobre o jogo, o que se enfrenta vem antes: chefes, raros e depois o resto. */
+export function fightsFirst(rows: readonly SightRow[]): SightRow[] {
+  const rank = ({ kind }: SightRow) =>
+    kind === "boss" ? 0 : kind === "rare" ? 1 : 2;
+  return [...rows].sort((left, right) => rank(left) - rank(right));
+}
+
+/** Nome do arquivo do retrato: "Beira of the Rotten Pack" vira "beira-of-the-rotten-pack". */
+export const portraitSlug = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/'/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");

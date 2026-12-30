@@ -10,16 +10,16 @@
         "src/ext/ui/pricing",
         "src/web/price-check"
       ],
-      "takenAt": "2026-12-27",
-      "print": "8bd5f81d35c3a1b7"
+      "takenAt": "2026-12-28",
+      "print": "5d368ada7738a3a7"
     },
     "telas/build": {
       "sources": [
         "src/ext/ui/build-checker",
         "src/ext/ui/dock"
       ],
-      "takenAt": "2026-12-27",
-      "print": "25864cf7b10d23da"
+      "takenAt": "2026-12-28",
+      "print": "f1f9772469525e07"
     },
     "telas/craft": {
       "sources": [
@@ -45,16 +45,16 @@
         "public/ext-data/reference/areas.json",
         "public/ext-data/reference/area-sights.json"
       ],
-      "takenAt": "2026-12-27",
-      "print": "f6944bab77dc13d5"
+      "takenAt": "2026-12-28",
+      "print": "c32b12ed8572ab97"
     },
     "telas/loot": {
       "sources": [
         "src/ext/ui/loot-filter",
         "src/ext/ui/dock"
       ],
-      "takenAt": "2026-12-27",
-      "print": "3066c2207494ec84"
+      "takenAt": "2026-12-28",
+      "print": "e12e149ea165f6bf"
     },
     "telas/endgame": {
       "sources": [
@@ -62,16 +62,16 @@
         "src/ext/ui/dock",
         "public/ext-data/endgame/endgame.json"
       ],
-      "takenAt": "2026-12-27",
-      "print": "627c51dc65c10635"
+      "takenAt": "2026-12-28",
+      "print": "5e967abed4d41cc5"
     },
     "mods": {
       "sources": [
         "src/ext/ui/crafting",
         "public/ext-data/crafting/mod-tiers.json"
       ],
-      "takenAt": "2026-12-27",
-      "print": "b133fc7c004c4609"
+      "takenAt": "2026-12-28",
+      "print": "500bfc3247c3cce0"
     },
     "game-search": {
       "sources": [
@@ -94,8 +94,8 @@
         "src/web/price-check",
         "public/ext-data/crafting/mod-tiers.json"
       ],
-      "takenAt": "2026-12-27",
-      "print": "5129bcef5b73d3f0"
+      "takenAt": "2026-12-28",
+      "print": "95a3cd177605df10"
     }
   }
 }

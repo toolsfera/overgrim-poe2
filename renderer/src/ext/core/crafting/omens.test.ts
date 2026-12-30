@@ -9,6 +9,7 @@ import {
   parseOmenTranslations,
   parseOmens,
   type Omen,
+  omenAim,
 } from "./omens";
 
 const read = (file: string) =>
@@ -20,7 +21,7 @@ const omens = parseOmens(read("omens.json"))._unsafeUnwrap();
 const translations = parseOmenTranslations(
   read("omens.pt.json"),
 )._unsafeUnwrap();
-const byName = (name: string) => omens.find((o) => o.name === name)!;
+const byName = (name: string) => omens.find((omen) => omen.name === name)!;
 
 describe("presságios com os dados do RePoE", () => {
   it("marca o que diferencia presságios da mesma moeda, sem mudar o texto", () => {
@@ -36,6 +37,7 @@ describe("presságios com os dados do RePoE", () => {
       "modificador de menor nível",
     ]);
     expect(keys("Omen of Answered Prayers", "pt")).toEqual([]);
+
     for (const omen of omens) {
       const { text } = omenEffect(omen, translations, "pt");
       const parts = omenEffectParts(text);
@@ -56,14 +58,16 @@ describe("presságios com os dados do RePoE", () => {
   it("todo presságio cai em uma seção, na ordem da tela", () => {
     const sections = omenSections(omens);
     expect(sections[0].group.id).toBe("exalted");
-    expect(sections.flatMap((s) => s.omens)).toHaveLength(omens.length);
+    expect(sections.flatMap((section) => section.omens)).toHaveLength(
+      omens.length,
+    );
   });
 
   // Quebra depois de um patch que muda textos: rode o gerador, ele lista o que revisar.
   it("toda descrição tem tradução para o texto atual", () => {
     const stale = omens
-      .filter((o) => o.text && translations[o.id]?.en !== o.text)
-      .map((o) => o.name);
+      .filter((omen) => omen.text && translations[omen.id]?.en !== omen.text)
+      .map((omen) => omen.name);
     expect(stale).toEqual([]);
   });
 });
@@ -95,5 +99,24 @@ describe("omenEffect", () => {
       translated: false,
     });
     expect(omenEffect(omen, pt, "en").translated).toBe(true);
+  });
+});
+
+describe("omenAim", () => {
+  it("lê do texto o lado e se põe ou tira", () => {
+    const aim = (text: string) => omenAim({ text });
+    expect(aim("your next Exalted Orb will add only suffix modifiers")).toBe(
+      "suffix",
+    );
+    expect(aim("your next Chaos Orb will remove only prefix modifiers")).toBe(
+      "remove_prefix",
+    );
+    expect(
+      aim("your next Chaos Orb will remove the lowest level modifier"),
+    ).toBe("remove");
+    expect(aim("result in the maximum number of prefix modifiers")).toBe(
+      "most_prefix",
+    );
+    expect(aim("add two random modifiers")).toBeUndefined();
   });
 });

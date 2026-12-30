@@ -26,11 +26,17 @@ export function splitSearchTerms(
   search: string,
 ): Array<{ raw: string; body: string }> {
   const out: Array<{ raw: string; body: string }> = [];
-  for (const m of search.matchAll(/"([^"]*)("?)|(\S+)/g)) {
-    const body = m[3] ?? m[1];
-    if (!body) continue;
-    out.push({ raw: m[0], body });
+
+  for (const match of search.matchAll(/"([^"]*)("?)|(\S+)/g)) {
+    const body = match[3] ?? match[1];
+
+    if (!body) {
+      continue;
+    }
+
+    out.push({ raw: match[0], body });
   }
+
   return out;
 }
 
@@ -38,15 +44,21 @@ export function testSearch(search: string, itemText: string): TestResult {
   const terms = splitSearchTerms(search).map(({ raw, body }): TestedTerm => {
     const negate = body.startsWith("!");
     const pattern = negate ? body.slice(1) : body;
-    let re: RegExp;
+    let exp: RegExp;
+
     try {
-      re = new RegExp(pattern, "i");
+      exp = new RegExp(pattern, "i");
     } catch {
       return { raw, negate, ok: false, error: "invalid-regex" };
     }
-    const found = re.exec(itemText);
+
+    const found = exp.exec(itemText);
     const tested: TestedTerm = { raw, negate, ok: negate ? !found : !!found };
-    if (found?.[0]) tested.match = found[0];
+
+    if (found?.[0]) {
+      tested.match = found[0];
+    }
+
     return tested;
   });
   return { ok: terms.length > 0 && terms.every((t) => t.ok), terms };

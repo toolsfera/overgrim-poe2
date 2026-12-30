@@ -5,7 +5,7 @@
         <h3 class="hl-title">{{ t("loot_filter.curation.title") }}</h3>
         <p class="hl-note">{{ t("loot_filter.curation.intro") }}</p>
       </div>
-      <ExtButton
+      <AppButton
         :disabled="busy || !!aiUnavailable || !eligible.length"
         @click="generate"
         :label="
@@ -30,7 +30,7 @@
     <p v-if="status" class="hl-note" role="status">{{ status }}</p>
 
     <div v-if="pending.length" class="hl-review">
-      <ExtCheckbox
+      <AppCheckbox
         :model-value="selectedChoices.length === pending.length"
         :indeterminate="
           selectedChoices.length > 0 && selectedChoices.length < pending.length
@@ -40,7 +40,7 @@
           selectedNames = $event ? pending.map(({ drop }) => drop.baseType) : []
         "
       />
-      <ExtButton
+      <AppButton
         :disabled="!selectedChoices.length"
         @click="apply"
         :label="
@@ -50,7 +50,7 @@
     </div>
     <ul v-if="pending.length" class="hl-grid loot-curation__grid">
       <li v-for="{ drop, choice, reason } in pending" :key="drop.baseType">
-        <ExtCheckbox
+        <AppCheckbox
           class="hl-item loot-curation__card"
           v-model="selectedNames"
           :value="drop.baseType"
@@ -68,7 +68,7 @@
                 ground
               />
               <span class="loot-curation__after">
-                <ExtIcon
+                <AppIcon
                   name="arrow-right"
                   :title="
                     t(
@@ -93,12 +93,12 @@
             </span>
             <span class="loot-curation__reason">{{ reason }}</span>
             <span v-if="drop.hidden" class="hl-detail">
-              <ExtIcon name="eye" />{{ t("loot_filter.curation.will_show") }}
+              <AppIcon name="eye" />{{ t("loot_filter.curation.will_show") }}
             </span>
             <span v-if="choice.style === 'marker'" class="hl-detail">
-              <ExtIcon name="map" />{{ t("loot_filter.curation.on_minimap") }}
+              <AppIcon name="map" />{{ t("loot_filter.curation.on_minimap") }}
             </span>
-          </span></ExtCheckbox
+          </span></AppCheckbox
         >
       </li>
     </ul>
@@ -107,9 +107,9 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from "vue";
-import { getSavedConfig } from "@/web/Config";
-import { useLeagues } from "@/web/background/Leagues";
-import { usePoeninja } from "@/web/background/Prices";
+import { getSavedConfig } from "../../adapters/ee2/config";
+import { useLeagues } from "../../adapters/ee2/leagues";
+import { usePoeninja } from "../../adapters/ee2/prices";
 import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
 import { localizedBaseName } from "../../adapters/ee2-data/weapon-class";
 import { runAi, type AiClientError } from "../../adapters/host/ai-client";
@@ -129,15 +129,20 @@ import {
   overrides,
   setCuratedDrops,
 } from "./loot-filter-store";
-import { ExtButton, ExtCheckbox, ExtIcon } from "../components";
+import { AppButton, AppCheckbox, AppIcon } from "../components";
 
 const { t, locale } = useExtI18n();
 const prices = usePoeninja();
 const league = useLeagues().selectedId;
 const ai = computed(() => getAddonSettings(getSavedConfig()).ai);
 const aiUnavailable = computed(() => {
-  if (!ai.value.enabled) return "disabled";
-  if (!ai.value.command.trim()) return "not-configured";
+  if (!ai.value.enabled) {
+    return "disabled";
+  }
+
+  if (!ai.value.command.trim()) {
+    return "not-configured";
+  }
 });
 const saved = computed(() => overrides.value.curatedDrops ?? []);
 const savedNames = computed(
@@ -205,7 +210,11 @@ onBeforeUnmount(() => {
 
 function apply() {
   const batch = selectedChoices.value;
-  if (!batch.length) return;
+
+  if (!batch.length) {
+    return;
+  }
+
   setCuratedDrops([...saved.value, ...batch]);
   const applied = new Set(batch.map((entry) => entry.baseType));
   suggestions.value = suggestions.value.filter(
@@ -220,7 +229,10 @@ function apply() {
 }
 
 async function generate() {
-  if (aiUnavailable.value || busy.value || !eligible.value.length) return;
+  if (aiUnavailable.value || busy.value || !eligible.value.length) {
+    return;
+  }
+
   const token = ++revision;
   busy.value = true;
   status.value = "";
@@ -235,9 +247,9 @@ async function generate() {
         : undefined,
     }))
     .sort(
-      (a, b) =>
-        (b.marketDivine ?? 0) - (a.marketDivine ?? 0) ||
-        a.drop.tier.localeCompare(b.drop.tier),
+      (left, right) =>
+        (right.marketDivine ?? 0) - (left.marketDivine ?? 0) ||
+        left.drop.tier.localeCompare(right.drop.tier),
     );
   const perGroup = new Map<string, number>();
   const shortlist = ranked.filter(({ drop }) => {
@@ -245,6 +257,7 @@ async function generate() {
     perGroup.set(drop.group, count + 1);
     return count < CURATION_BATCH_SIZE;
   });
+
   try {
     const response = await runAi(
       curateDropsPrompt(
@@ -278,19 +291,29 @@ async function generate() {
         locale.value,
       ),
     );
-    if (token !== revision) return;
+
+    if (token !== revision) {
+      return;
+    }
+
     if (response.isErr()) {
       aiError.value = response.error;
       return;
     }
+
     const next = readDropCuration(
       response.value,
       shortlist.map(({ drop }) => drop),
     );
     suggestions.value = [...suggestions.value, ...next];
-    if (!next.length) status.value = t("loot_filter.suggestions.ai_no_matches");
+
+    if (!next.length) {
+      status.value = t("loot_filter.suggestions.ai_no_matches");
+    }
   } finally {
-    if (token === revision) busy.value = false;
+    if (token === revision) {
+      busy.value = false;
+    }
   }
 }
 </script>

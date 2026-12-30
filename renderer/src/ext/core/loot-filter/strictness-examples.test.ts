@@ -24,6 +24,7 @@ it("na campanha o pergaminho e a luva comum só somem a partir do Muito rigoroso
   const source = parseFilter(
     readPublicFile("ext-data/loot-filter/default.filter"),
   );
+
   for (const level of [0, 1, 2, 3, 4, 5, 6] as StrictnessLevel[]) {
     const [gloves, scroll] = simulateStrictnessExamples(
       applyStrictness(source, level),

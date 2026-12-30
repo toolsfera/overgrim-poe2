@@ -1,21 +1,22 @@
 <template>
   <div class="hl lf-list">
-    <div v-if="!entries.length && !curatedCount" class="lf-list__empty">
-      <img src="/images/ext/loot-filter/strictness-1.webp" alt="" />
-      <p>{{ t("loot_filter.highlights.empty") }}</p>
-      <div>
-        <ExtButton
-          icon="person"
-          :label="t('loot_filter.highlights.empty_build')"
-          @click="emit('go', 'build')"
-        />
-        <ExtButton
-          icon="coins"
-          :label="t('loot_filter.highlights.empty_market')"
-          @click="emit('go', 'market')"
-        />
-      </div>
-    </div>
+    <AppEmptyState
+      v-if="!entries.length && !curatedCount"
+      scene="highlights"
+      :headline="t('empty_state.highlights_headline')"
+      :title="t('loot_filter.highlights.empty')"
+    >
+      <AppButton
+        icon="person"
+        :label="t('loot_filter.highlights.empty_build')"
+        @click="emit('go', 'build')"
+      />
+      <AppButton
+        icon="coins"
+        :label="t('loot_filter.highlights.empty_market')"
+        @click="emit('go', 'market')"
+      />
+    </AppEmptyState>
 
     <SavedCuratedDrops />
 
@@ -28,10 +29,10 @@
           </h3>
           <p class="hl-note">{{ t("loot_filter.highlights.saved_note") }}</p>
         </div>
-        <ExtButton v-if="!formOpen" @click="openForm(null)"
-          ><ExtIcon name="plus" class="lf-list__plus" />{{
+        <AppButton v-if="!formOpen" @click="openForm(null)"
+          ><AppIcon name="plus" class="lf-list__plus" />{{
             t("loot_filter.highlights.manual")
-          }}</ExtButton
+          }}</AppButton
         >
       </header>
 
@@ -44,11 +45,11 @@
         @close="formOpen = false"
       />
 
-      <ExtSwitch
+      <AppSwitch
         v-if="entries.length"
         v-model="enabled"
         :disabled="!supported && !enabled"
-        >{{ t("loot_filter.highlights.enable") }}</ExtSwitch
+        >{{ t("loot_filter.highlights.enable") }}</AppSwitch
       >
       <p v-if="!supported" class="hl-note" role="status">
         {{ t("loot_filter.highlights.unavailable") }}
@@ -76,8 +77,10 @@
           <template v-for="entry in group.entries" :key="entry.baseType">
             <li>
               <div
-                class="hl-item hl-item--quiet"
+                class="hl-item hl-item--pick"
                 :class="{ 'hl-item--plain': !itemIcon(entry.baseType) }"
+                :data-on="styling === entry.baseType || undefined"
+                @click="toggleStyling(entry.baseType)"
               >
                 <img
                   v-if="itemIcon(entry.baseType)"
@@ -109,7 +112,7 @@
                     {{ t("loot_filter.highlights.outside_build") }}
                   </span>
                 </div>
-                <div class="hl-actions">
+                <div class="hl-actions" @click.stop>
                   <button
                     type="button"
                     class="hl-action"
@@ -119,7 +122,7 @@
                     :aria-pressed="styling === entry.baseType"
                     @click="toggleStyling(entry.baseType)"
                   >
-                    <ExtIcon name="palette" />
+                    <AppIcon name="palette" />
                   </button>
                   <button
                     type="button"
@@ -128,7 +131,7 @@
                     :aria-label="t('loot_filter.highlights.edit')"
                     @click="openForm(entry)"
                   >
-                    <ExtIcon name="edit" />
+                    <AppIcon name="edit" />
                   </button>
                   <button
                     type="button"
@@ -141,7 +144,7 @@
                     "
                     @click="remove(entry.baseType)"
                   >
-                    <ExtIcon name="close" />
+                    <AppIcon name="close" />
                   </button>
                 </div>
               </div>
@@ -200,12 +203,12 @@ import {
   setPersonalHighlights,
   sourceDoc,
 } from "./loot-filter-store";
-import { ExtButton, ExtIcon, ExtSwitch } from "../components";
+import { AppButton, AppEmptyState, AppIcon, AppSwitch } from "../components";
 
 defineProps<{ catalog: BaseChoice[] }>();
 const emit = defineEmits<{
-  (e: "open-resale"): void;
-  (e: "go", view: "build" | "market"): void;
+  (event: "open-resale"): void;
+  (event: "go", view: "build" | "market"): void;
 }>();
 const { t } = useExtI18n();
 
@@ -219,8 +222,8 @@ const supported = computed(
 );
 const enabled = computed({
   get: () => settings.value.enabled,
-  set: (on: boolean) =>
-    setPersonalHighlights({ ...settings.value, enabled: on }),
+  set: (enabled: boolean) =>
+    setPersonalHighlights({ ...settings.value, enabled: enabled }),
 });
 
 const PURPOSES: HighlightPurpose[] = ["build", "craft", "market"];
@@ -243,30 +246,39 @@ const visualsOf = (entry: PersonalHighlight) =>
   );
 /** Item com o editor de visual aberto; um por vez. */
 const styling = ref<string | null>(null);
+
 function toggleStyling(baseType: string) {
   styling.value = styling.value === baseType ? null : baseType;
 }
 
 const formOpen = ref(false);
 const editing = ref<PersonalHighlight | null>(null);
+
 function openForm(entry: PersonalHighlight | null) {
   editing.value = entry;
   formOpen.value = true;
 }
 
 function save(entry: PersonalHighlight) {
-  const known = entries.value.some((e) => e.baseType === entry.baseType);
+  const known = entries.value.some(
+    (highlight) => highlight.baseType === entry.baseType,
+  );
   setPersonalHighlights({
     // O primeiro destaque já liga o recurso; depois vale a escolha do jogador.
     enabled: enabled.value || (!entries.value.length && supported.value),
     entries: known
-      ? entries.value.map((e) =>
-          e.baseType === entry.baseType ? { ...entry, visuals: e.visuals } : e,
+      ? entries.value.map((highlight) =>
+          highlight.baseType === entry.baseType
+            ? { ...entry, visuals: highlight.visuals }
+            : highlight,
         )
       : [...entries.value, entry],
   });
   editing.value = null;
-  if (known) formOpen.value = false;
+
+  if (known) {
+    formOpen.value = false;
+  }
 }
 
 function remove(baseType: string) {
@@ -275,7 +287,11 @@ function remove(baseType: string) {
     ...settings.value,
     entries: entries.value.filter((entry) => entry.baseType !== baseType),
   });
-  if (editing.value?.baseType === baseType) formOpen.value = false;
+
+  if (editing.value?.baseType === baseType) {
+    formOpen.value = false;
+  }
+
   offerUndo("highlight", () => setPersonalHighlights(before));
 }
 
@@ -284,7 +300,11 @@ const weaponFilterClasses = new Set(
 );
 const buildWeaponClasses = computed(() => {
   const build = selectedBuild.value;
-  if (!build) return [];
+
+  if (!build) {
+    return [];
+  }
+
   const guide = Object.entries(build.slots ?? {}).map(([slot, gear]) => ({
     slot,
     baseType: gear?.baseType,
@@ -301,6 +321,7 @@ const resaleLevels = computed(
       ]),
     ),
 );
+
 /** A regra de valor do filtro vem antes e já cobre tudo o que este destaque pegaria. */
 function alreadyInFilter(entry: PersonalHighlight): boolean {
   const from = resaleLevels.value.get(entry.baseType);

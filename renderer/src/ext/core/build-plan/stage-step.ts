@@ -12,12 +12,18 @@ export interface StageRange {
 /** O trecho de níveis em que o guia pede as mesmas gemas. */
 export function stageRange(plan: BuildPlan, level: number): StageRange {
   const starts = new Set([1]);
-  for (const gem of plan.gems)
+
+  for (const gem of plan.gems) {
     for (const { levels } of [gem, ...gem.supports]) {
       starts.add(levels.min);
-      if (levels.max < MAX_CHARACTER_LEVEL) starts.add(levels.max + 1);
+
+      if (levels.max < MAX_CHARACTER_LEVEL) {
+        starts.add(levels.max + 1);
+      }
     }
-  const sorted = [...starts].sort((a, b) => a - b);
+  }
+
+  const sorted = [...starts].sort((left, right) => left - right);
   const next = sorted.find((start) => start > level);
   return {
     min: sorted.filter((start) => start <= level).pop() ?? 1,
@@ -62,19 +68,23 @@ export function stageStep(
 
   for (const planned of gems) {
     const skill = gemDisplayName(planned.gemId);
-    const group = groups.find((g) => has(g, planned.gemId));
+    const group = groups.find((group) => has(group, planned.gemId));
+
     if (!group) {
       changes.push({ id: planned.gemId, kind: "add", gem: skill });
       continue;
     }
-    for (const support of planned.supports)
-      if (!has(group, support.gemId))
+
+    for (const support of planned.supports) {
+      if (!has(group, support.gemId)) {
         changes.push({
           id: `${planned.gemId}+${support.gemId}`,
           kind: "support",
           gem: gemDisplayName(support.gemId),
           skill,
         });
+      }
+    }
   }
 
   const left = new Set(
@@ -83,20 +93,23 @@ export function stageStep(
       .map((gem) => gem.gemId)
       .filter((id) => !gems.some((gem) => gem.gemId === id)),
   );
-  for (const gemId of left)
-    if (groups.some((group) => has(group, gemId)))
+
+  for (const gemId of left) {
+    if (groups.some((group) => has(group, gemId))) {
       changes.push({
         id: `-${gemId}`,
         kind: "remove",
         gem: gemDisplayName(gemId),
       });
+    }
+  }
 
   const order = { add: 0, remove: 1, support: 2 };
   return {
     ...range,
     changes: changes
       .filter((change) => !skipped.includes(change.id))
-      .sort((a, b) => order[a.kind] - order[b.kind]),
+      .sort((left, right) => order[left.kind] - order[right.kind]),
     stale: !isLevelInRange(character.level, range),
   };
 }

@@ -16,8 +16,6 @@ export interface TestDrop {
   id: string;
   kind: "gear" | "unique" | "other";
   name: string;
-  /** Nome em inglês, quando a tela está em outro idioma. */
-  english: string;
   baseType: string;
   itemClass: string;
   icon?: string;
@@ -25,12 +23,11 @@ export interface TestDrop {
 }
 
 const drop = (
-  base: Omit<TestDrop, "id" | "haystack" | "english">,
+  base: Omit<TestDrop, "id" | "haystack">,
   ref: string,
 ): TestDrop => ({
   ...base,
   id: `${base.kind}:${ref}`,
-  english: ref === base.name ? "" : ref,
   haystack: normalizeSearchText(`${base.name} ${ref}`),
 });
 
@@ -41,8 +38,11 @@ const drop = (
 export function testDrops(sections: readonly CatalogSection[]): TestDrop[] {
   const out = new Map<string, TestDrop>();
   const add = (entry: TestDrop) => {
-    if (!out.has(entry.id)) out.set(entry.id, entry);
+    if (!out.has(entry.id)) {
+      out.set(entry.id, entry);
+    }
   };
+
   for (const base of equipmentBases()) {
     add(
       drop(
@@ -57,10 +57,15 @@ export function testDrops(sections: readonly CatalogSection[]): TestDrop[] {
       ),
     );
   }
+
   for (const unique of uniqueCatalog().known) {
     const baseType = unique.bases[0];
     const itemClass = baseType && filterClassOfBase(baseType);
-    if (!itemClass) continue;
+
+    if (!itemClass) {
+      continue;
+    }
+
     add(
       drop(
         {
@@ -74,32 +79,41 @@ export function testDrops(sections: readonly CatalogSection[]): TestDrop[] {
       ),
     );
   }
-  for (const section of sections) {
-    for (const { tiers } of section.types) {
-      for (const { bases, classes } of tiers) {
-        // Com várias classes, só dá para ter certeza da de moeda: o resto é equipamento.
-        const itemClass =
-          classes.length === 1
-            ? classes[0]
-            : classes.find((name) => name === "Stackable Currency");
-        if (!itemClass) continue;
-        for (const baseType of bases) {
-          if (out.has(`gear:${baseType}`)) continue;
-          add(
-            drop(
-              {
-                kind: "other",
-                name: localizedBaseName(baseType),
-                baseType,
-                itemClass,
-                icon: itemIcon(baseType),
-              },
-              baseType,
-            ),
-          );
-        }
+
+  const allTiers = sections.flatMap(({ types }) =>
+    types.flatMap(({ tiers }) => tiers),
+  );
+
+  for (const { bases, classes } of allTiers) {
+    // Com várias classes, só dá para ter certeza da de moeda: o resto é equipamento.
+    const itemClass =
+      classes.length === 1
+        ? classes[0]
+        : classes.find((name) => name === "Stackable Currency");
+
+    if (!itemClass) {
+      continue;
+    }
+
+    for (const baseType of bases) {
+      if (out.has(`gear:${baseType}`)) {
+        continue;
       }
+
+      add(
+        drop(
+          {
+            kind: "other",
+            name: localizedBaseName(baseType),
+            baseType,
+            itemClass,
+            icon: itemIcon(baseType),
+          },
+          baseType,
+        ),
+      );
     }
   }
+
   return [...out.values()];
 }

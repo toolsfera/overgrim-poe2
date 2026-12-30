@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-row justify-between border-b border-gray-700">
+  <div class="flex flex-row justify-between py-1">
     <div class="flex min-w-0 flex-1 flex-col py-2">
       <div class="flex items-baseline pb-1">
         <i class="fas fa-exclamation-triangle w-5 shrink-0 text-orange-400"></i>

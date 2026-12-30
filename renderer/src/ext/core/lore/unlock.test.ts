@@ -9,6 +9,7 @@ import {
   isCharacterOpen,
   NO_PROGRESS,
   progressAt,
+  progressForLevel,
   progressThroughAct,
 } from "./unlock";
 
@@ -30,12 +31,12 @@ const AREAS = [
   area("G2_3", 2, ["G2_3a", "G2_3s"]),
 ];
 
-const person = (id: string, act: number, at?: string): LoreCharacter => ({
+const person = (id: string, act: number, text?: string): LoreCharacter => ({
   id,
   name: id,
   act,
   kind: "boss",
-  ...(at ? { area: at } : {}),
+  ...(text ? { area: text } : {}),
   role: { en: "" },
   summary: { en: "" },
   wiki: "https://www.poe2wiki.net/wiki/X",
@@ -83,7 +84,23 @@ describe("história sem spoiler", () => {
 
   it("lista quem tem história na área atual", () => {
     const list = [person("j", 2, "G2_3"), person("g", 1, "G1_15")];
-    expect(charactersAt(AREAS, list, "g2_3s").map((c) => c.id)).toEqual(["j"]);
+    expect(
+      charactersAt(AREAS, list, "g2_3s").map((character) => character.id),
+    ).toEqual(["j"]);
     expect(charactersAt(AREAS, list, "nowhere")).toEqual([]);
+  });
+
+  it("estima o progresso pelo nível do personagem quando o log não tem área", () => {
+    const leveled: CampaignArea[] = [
+      { ...area("G1_1", 1), level: 1 },
+      { ...area("G1_15", 1), level: 15 },
+      { ...area("G4_14", 4), level: 53 },
+      { ...area("G5_1", 5), level: 54 },
+      { ...area("G6_town", 6), level: 65 },
+    ];
+    expect(progressForLevel(leveled, 0)).toEqual(NO_PROGRESS);
+    expect(progressForLevel(leveled, 1)).toEqual({ act: 1, index: 0 });
+    expect(progressForLevel(leveled, 57)).toEqual({ act: 5, index: 3 });
+    expect(progressForLevel(leveled, 70)).toEqual({ act: 6, index: 4 });
   });
 });

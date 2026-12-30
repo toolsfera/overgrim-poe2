@@ -8,11 +8,11 @@ import {
   statTotal,
 } from "./item-compare";
 
-const p = (rank: number, text: string) => parseStatPriority(rank, text);
+const part = (rank: number, text: string) => parseStatPriority(rank, text);
 const guide = [
-  p(1, "Pseudo +#% total Resistance"),
-  p(2, "# to maximum Life"),
-  p(3, "#% to Chaos Resistance"),
+  part(1, "Pseudo +#% total Resistance"),
+  part(2, "# to maximum Life"),
+  part(3, "#% to Chaos Resistance"),
 ];
 
 describe("lineValue", () => {
@@ -34,7 +34,7 @@ describe("statTotal", () => {
     expect(statTotal(mods, guide[1])).toBe(40);
   });
   it("mod de dois atributos ou duas resistências conta duas vezes", () => {
-    const attributes = p(1, "Pseudo +# total Attributes");
+    const attributes = part(1, "Pseudo +# total Attributes");
     expect(
       statTotal([{ text: "+20 to Strength and Dexterity" }], attributes),
     ).toBe(40);
@@ -52,7 +52,7 @@ describe("statTotal", () => {
 
 describe("compareItems", () => {
   it("mais resistência e vida vale trocar", () => {
-    const c = compareItems(
+    const comparison = compareItems(
       [
         { text: "+#% to Fire Resistance", value: 35 },
         { text: "+# to maximum Life", value: 60 },
@@ -60,24 +60,24 @@ describe("compareItems", () => {
       [{ text: "+20% to Fire Resistance" }, { text: "+30 to maximum Life" }],
       guide,
     );
-    expect(c.verdict).toBe("better");
-    expect(c.gains).toBe(2);
+    expect(comparison.verdict).toBe("better");
+    expect(comparison.gains).toBe(2);
   });
   it("perder o nº 1 do guia é pior", () => {
-    const c = compareItems(
+    const comparison = compareItems(
       [{ text: "+# to maximum Life", value: 50 }],
       [{ text: "+40% to Fire Resistance" }, { text: "+45 to maximum Life" }],
       guide,
     );
-    expect(c.verdict).toBe("worse");
+    expect(comparison.verdict).toBe("worse");
   });
   it("sem guia, compara o básico", () => {
-    const c = compareItems(
+    const comparison = compareItems(
       [{ text: "+# to maximum Life", value: 80 }],
       [{ text: "+20 to maximum Life" }],
       [],
     );
-    expect(c.verdict).toBe("better");
+    expect(comparison.verdict).toBe("better");
   });
 });
 
@@ -97,8 +97,8 @@ describe("bestReplacement", () => {
 });
 
 describe("chooseReplacement", () => {
-  const life = (n: number) => ({ text: `+${n} to maximum Life` });
-  const fire = (n: number) => ({ text: `+${n}% to Fire Resistance` });
+  const life = (value: number) => ({ text: `+${value} to maximum Life` });
+  const fire = (value: number) => ({ text: `+${value}% to Fire Resistance` });
   const ring = [
     { text: "+# to maximum Life", value: 50 },
     { text: "+#% to Fire Resistance", value: 20 },

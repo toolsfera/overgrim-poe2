@@ -1,8 +1,8 @@
 import { computed, inject, ref } from "vue";
 import { ItemCategory, ItemRarity, type ParsedItem } from "@/parser";
-import { AppConfig } from "@/web/Config";
+import { AppConfig } from "../../adapters/ee2/config";
 import { rootFontPx } from "../layout/screen-scale";
-import type { WidgetManager } from "@/web/overlay/interfaces";
+import type { WidgetManager } from "../../adapters/ee2/overlay";
 import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
 import { snapshotOf } from "../../adapters/ee2-item/snapshot-input";
 import { halfWidth } from "../../core/pricing/item-columns";

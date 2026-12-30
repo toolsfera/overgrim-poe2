@@ -8,50 +8,11 @@
       >{{ text }}</span
     >
     <span v-if="hasMarks && !ground" class="ext-lf-label__marks">
-      <svg
+      <MapGlyph
         v-if="visuals.minimapIcon"
-        class="ext-lf-label__icon"
-        :style="{ '--mark': iconColor }"
-        :width="iconSize"
-        :height="iconSize"
-        viewBox="-1 -1 14 14"
-        role="img"
-        :aria-label="minimapTitle"
-        :title="minimapTitle"
-      >
-        <defs>
-          <radialGradient :id="`${uid}-hl`" cx="35%" cy="28%" r="70%">
-            <stop offset="0" stop-color="#fff" stop-opacity="0.75" />
-            <stop offset="0.45" stop-color="#fff" stop-opacity="0.12" />
-            <stop offset="1" stop-color="#000" stop-opacity="0.35" />
-          </radialGradient>
-        </defs>
-        <g
-          v-for="layer in iconLayers"
-          :key="layer"
-          :fill="layer === 'base' ? iconColor : `url(#${uid}-hl)`"
-          :stroke="layer === 'base' ? 'rgba(0,0,0,0.85)' : 'none'"
-          stroke-width="0.9"
-          stroke-linejoin="round"
-        >
-          <circle
-            v-if="visuals.minimapIcon.shape === 'Circle'"
-            cx="6"
-            cy="6"
-            r="5.5"
-          />
-          <path
-            v-else-if="SHAPE_PATHS[visuals.minimapIcon.shape]"
-            :d="SHAPE_PATHS[visuals.minimapIcon.shape]"
-          />
-          <polygon
-            v-else
-            :points="
-              SHAPE_POINTS[visuals.minimapIcon.shape] ?? SHAPE_POINTS.Square
-            "
-          />
-        </g>
-      </svg>
+        :icon="visuals.minimapIcon"
+        :label="minimapTitle"
+      />
       <svg
         v-if="visuals.effect"
         class="ext-lf-label__beam"
@@ -91,7 +52,7 @@
           playAlertPreview(visuals.sound.id, visuals.sound.volume, soundType)
         "
       >
-        <ExtIcon name="sound" />
+        <AppIcon name="sound" />
         {{ visuals.sound.id }}
       </button>
     </span>
@@ -103,16 +64,12 @@ let instances = 0;
 </script>
 
 <script setup lang="ts">
-import ExtIcon from "../components/ExtIcon.vue";
+import AppIcon from "../components/ui/AppIcon.vue";
 import { computed } from "vue";
 import type { FilterVisuals } from "../../core/loot-filter/types";
 import { useExtI18n } from "../i18n";
-import {
-  cssColorOf,
-  rgbaCss,
-  SHAPE_PATHS,
-  SHAPE_POINTS,
-} from "./loot-filter-options";
+import { cssColorOf, rgbaCss } from "./loot-filter-options";
+import MapGlyph from "./MapGlyph.vue";
 import { playAlertPreview } from "./sound-preview";
 
 const props = defineProps<{
@@ -126,9 +83,10 @@ const props = defineProps<{
 
 const { t } = useExtI18n();
 
-// Ids de gradiente únicos por instância (o SVG inline compartilha o documento).
+/**
+ * Ids de gradiente únicos por instância (o SVG inline compartilha o documento).
+ */
 const uid = `lf-mark-${++instances}`;
-const iconLayers = ["base", "shine"] as const;
 const hasMarks = computed(
   () =>
     !!(
@@ -139,40 +97,54 @@ const hasMarks = computed(
 );
 const beamColor = computed(() => cssColorOf(props.visuals.effect?.color ?? ""));
 
-// Prévia em escala: tamanho 28 do jogo = 18px, 36 = 23px (teto), sem tamanho = 18px.
+/**
+ * Prévia em escala: tamanho 28 do jogo = 18px, 36 = 23px (teto), sem tamanho =
+ * 18px.
+ */
 const PREVIEW_PX_PER_SIZE = 18 / 28;
 const PREVIEW_MAX_PX = 23;
 
 function previewFontPx(size: number | undefined): number {
-  if (!size) return 18;
+  if (!size) {
+    return 18;
+  }
+
   return Math.min(PREVIEW_MAX_PX, Math.round(size * PREVIEW_PX_PER_SIZE));
 }
 
 const boxStyle = computed(() => {
-  const v = props.visuals;
+  const visuals = props.visuals;
   const style: Record<string, string> = {
-    "--label-size": `${previewFontPx(v.fontSize)}px`,
+    "--label-size": `${previewFontPx(visuals.fontSize)}px`,
   };
-  const bg = rgbaCss(v.backgroundColor);
-  if (bg) style.background = bg;
-  const color = rgbaCss(v.textColor);
-  if (color) style.color = color;
-  const border = rgbaCss(v.borderColor);
-  if (border) style.border = `1px solid ${border}`;
+  const background = rgbaCss(visuals.backgroundColor);
+
+  if (background) {
+    style.background = background;
+  }
+
+  const color = rgbaCss(visuals.textColor);
+
+  if (color) {
+    style.color = color;
+  }
+
+  const border = rgbaCss(visuals.borderColor);
+
+  if (border) {
+    style.border = `1px solid ${border}`;
+  }
+
   return style;
 });
 
-const iconSize = computed(() => {
-  const size = props.visuals.minimapIcon?.size ?? 1;
-  return size === 0 ? 18 : size === 1 ? 15 : 12;
-});
-const iconColor = computed(() =>
-  cssColorOf(props.visuals.minimapIcon?.color ?? ""),
-);
-
 const minimapTitle = computed(() => {
   const icon = props.visuals.minimapIcon;
-  if (!icon) return "";
+
+  if (!icon) {
+    return "";
+  }
+
   return t("loot_filter_tabs.label.minimap", {
     size: t(`loot_filter_tabs.sizes.s${icon.size}`),
     color: t(`loot_filter_tabs.colors.${icon.color}`),
@@ -181,7 +153,11 @@ const minimapTitle = computed(() => {
 });
 const beamTitle = computed(() => {
   const effect = props.visuals.effect;
-  if (!effect) return "";
+
+  if (!effect) {
+    return "";
+  }
+
   return t(
     effect.temp
       ? "loot_filter_tabs.label.beam_temp"
@@ -204,7 +180,7 @@ const soundTitle = computed(() => {
 }
 .ext-lf-label__box {
   display: inline-block;
-  padding: 1px 6px;
+  padding: 0 var(--ext-space-2);
   background: rgba(0, 0, 0, 0.75);
   color: #c8c8c8;
   white-space: nowrap;
@@ -215,6 +191,7 @@ const soundTitle = computed(() => {
   box-sizing: border-box;
 }
 .ext-lf-label--ground .ext-lf-label__box {
+  padding-inline: var(--ext-space-1);
   font-size: min(var(--label-size), var(--ground-label-max, 16px));
   max-width: 100%;
   box-shadow: 0 1px 4px #000;
@@ -229,12 +206,11 @@ const soundTitle = computed(() => {
   gap: var(--ext-space-2);
   flex: none;
   min-height: 24px;
-  padding: 2px var(--ext-space-2);
+  padding: var(--ext-space-1) var(--ext-space-2);
   border: 1px solid var(--ext-line);
   border-radius: 2px;
   background: rgb(0 0 0 / 45%);
 }
-.ext-lf-label__icon,
 .ext-lf-label__beam {
   display: block;
   overflow: visible;

@@ -74,7 +74,10 @@ describe("runCommand", () => {
       maxOutputBytes: 1000,
     });
     expect(result.ok).toBe(false);
-    if (!result.ok) expect(result.error.kind).toBe("spawn-failed");
+
+    if (!result.ok) {
+      expect(result.error.kind).toBe("spawn-failed");
+    }
   });
 
   it("programa que sai sem ler o stdin não derruba nada", async () => {

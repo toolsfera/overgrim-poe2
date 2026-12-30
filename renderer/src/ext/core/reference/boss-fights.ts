@@ -30,7 +30,8 @@ export function plainSpeech(words: string): string {
     .trim();
 }
 
-const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
+const same = (left: string, right: string) =>
+  left.toLowerCase() === right.toLowerCase();
 
 export interface FightTracker {
   /** Recebe o log na ordem; devolve o que ficou decidido com esta linha. */
@@ -52,43 +53,55 @@ export function createFightTracker(
   return {
     feed(event, text) {
       const sights = sightsNow();
+
       if (event.type === "load-zone") {
         const won = [...fights.values()]
-          .filter((f) => f.lines >= MIN_LINES && !f.sight.lastWords)
+          .filter((fight) => fight.lines >= MIN_LINES && !fight.sight.lastWords)
           .map(({ sight }) => ({ area, sight, sure: false }));
         // A batalha é a área inteira: sair dela vivo, depois de um tempo, é ter vencido.
         const battle = sights
           .get(area)
-          ?.sights.find((s) => s.kind === "battle");
-        if (battle && !died && event.ts - enteredAt >= MIN_BATTLE_MS)
+          ?.sights.find((sight) => sight.kind === "battle");
+
+        if (battle && !died && event.ts - enteredAt >= MIN_BATTLE_MS) {
           won.push({ area, sight: battle, sure: false });
+        }
+
         enteredAt = event.ts;
         died = false;
         fights = new Map();
         area = sightAreaId(data, sights, event.zone) ?? "";
         return won;
       }
+
       if (event.type === "player-death") {
         fights.clear();
         died = true;
         return [];
       }
+
       const speech = SPEECH.exec(text)?.groups;
       const sight =
         speech &&
         sights
           .get(area)
-          ?.sights.find((s) =>
-            [...Object.values(s.name), ...(s.speakers ?? [])].some((n) =>
-              same(n, speech.name),
+          ?.sights.find((sight) =>
+            [...Object.values(sight.name), ...(sight.speakers ?? [])].some(
+              (count) => same(count, speech.name),
             ),
           );
-      if (!sight) return [];
+
+      if (!sight) {
+        return [];
+      }
+
       const words = plainSpeech(speech.words);
+
       if (sight.lastWords?.some((line) => same(line, words))) {
         fights.delete(sight.name.en);
         return [{ area, sight, sure: true }];
       }
+
       const lines = (fights.get(sight.name.en)?.lines ?? 0) + 1;
       fights.set(sight.name.en, { sight, lines });
       return [];
@@ -107,17 +120,27 @@ export function ofCharacter<T extends { event: ClientLogEvent }>(
   const mine: T[] = [];
   let owner: string | undefined;
   let waiting: T[] = [];
+
   for (const entry of log) {
     const { event } = entry;
+
     if (event.type === "level-up") {
-      if (owner === undefined && event.charName === name) mine.push(...waiting);
+      if (owner === undefined && event.charName === name) {
+        mine.push(...waiting);
+      }
+
       waiting = [];
       owner = event.charName;
     } else if (event.type === "load-zone" && event.zone === "g1_1") {
       owner = undefined;
     }
-    if (owner === undefined) waiting.push(entry);
-    else if (owner === name) mine.push(entry);
+
+    if (owner === undefined) {
+      waiting.push(entry);
+    } else if (owner === name) {
+      mine.push(entry);
+    }
   }
+
   return owner === undefined ? [...mine, ...waiting] : mine;
 }

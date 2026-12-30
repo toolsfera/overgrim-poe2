@@ -2,6 +2,16 @@
   <div class="ext-theme ext-toaster" role="status" aria-live="polite">
     <TransitionGroup name="ext-toast">
       <div
+        v-if="pobUpdating"
+        key="pob-update"
+        class="ext-toast ext-toast--info ext-toast--progress"
+      >
+        <AppIcon name="spinner" spin class="ext-toast__icon" />
+        <p class="ext-toast__summary">
+          {{ t("build_checker.pob_app.updating") }}
+        </p>
+      </div>
+      <div
         v-for="toast in toasts"
         :key="toast.id"
         class="ext-toast"
@@ -9,7 +19,7 @@
         @mouseenter="pauseToast(toast.id)"
         @mouseleave="resumeToast(toast.id)"
       >
-        <ExtIcon :name="ICONS[toast.severity]" class="ext-toast__icon" />
+        <AppIcon :name="ICONS[toast.severity]" class="ext-toast__icon" />
         <div class="ext-toast__text">
           <p class="ext-toast__summary">
             {{ toast.undo ? tGlobal(toast.summary) : toast.summary }}
@@ -18,20 +28,20 @@
             {{ toast.detail }}
           </p>
         </div>
-        <ExtButton
+        <AppButton
           v-if="toast.undo"
           icon="undo"
           :label="t('undo.button')"
           @click="undo(toast)"
         />
-        <button
-          type="button"
-          class="ext-toast__close"
-          :aria-label="t('toast.close')"
+        <AppButton
+          small
+          icon-only
+          variant="ghost"
+          icon="close"
+          :label="t('toast.close')"
           @click="dismissToast(toast.id)"
-        >
-          <ExtIcon name="close" />
-        </button>
+        />
         <span
           v-if="toast.undo"
           class="ext-toast__time"
@@ -40,14 +50,17 @@
         />
       </div>
     </TransitionGroup>
+    <PobForceDialog />
   </div>
 </template>
 
 <script setup lang="ts">
 import type { IconName } from "../icons/icons";
 import { useI18n } from "vue-i18n";
-import { ExtButton, ExtIcon } from "../components";
+import { AppButton, AppIcon } from "../components";
 import { useExtI18n } from "../i18n";
+import PobForceDialog from "../build-checker/PobForceDialog.vue";
+import { pobUpdating } from "../build-checker/pob-update";
 import {
   dismissToast,
   pauseToast,
@@ -117,14 +130,21 @@ const ICONS: Record<ToastSeverity, IconName> = {
   border: 1px solid var(--ext-line);
   border-left: 4px solid var(--tone);
   border-radius: var(--ext-radius);
-  background: color-mix(in srgb, var(--tone) 8%, var(--ext-panel));
-  box-shadow: 0 6px 20px rgb(0 0 0 / 55%);
+  background: color-mix(
+    in srgb,
+    oklch(from var(--tone) var(--ext-tint)) 8%,
+    var(--ext-panel)
+  );
+  box-shadow: 0 6px 20px rgb(0 0 0 / calc(0.55 * var(--ext-shade)));
   color: var(--ext-ink);
   font-family: var(--ext-font-body);
   pointer-events: auto;
 }
 .ext-toast--info {
   --tone: var(--ext-gold);
+}
+.ext-toast--progress {
+  pointer-events: none;
 }
 .ext-toast--warn {
   --tone: var(--ext-verdict-caution);
@@ -133,7 +153,7 @@ const ICONS: Record<ToastSeverity, IconName> = {
   --tone: var(--ext-verdict-skip);
 }
 .ext-toast__icon {
-  margin-top: 0.125rem;
+  margin-top: var(--ext-space-1);
   color: var(--tone);
   font-size: 1rem;
 }
@@ -147,23 +167,10 @@ const ICONS: Record<ToastSeverity, IconName> = {
   line-height: 1.25rem;
 }
 .ext-toast__detail {
-  margin-top: 0.125rem;
+  margin-top: var(--ext-space-1);
   color: var(--ext-muted);
   font-size: 0.8125rem;
   line-height: 1.125rem;
-}
-.ext-toast__close {
-  display: grid;
-  place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: var(--ext-radius);
-  color: var(--ext-muted);
-  font-size: 0.75rem;
-}
-.ext-toast__close:hover {
-  background: var(--ext-panel-raised);
-  color: var(--ext-ink);
 }
 
 /* Entra deslizando da direita, sai sumindo. */

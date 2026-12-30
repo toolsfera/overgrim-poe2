@@ -28,17 +28,30 @@ export function termFragment(
 ): TermResult {
   if (term.kind === "stat") {
     const stat = resolveStat(term.value);
-    if (!stat) return { ok: false, error: "missing-stat" };
+
+    if (!stat) {
+      return { ok: false, error: "missing-stat" };
+    }
+
     const fragment = statFragment(stat.text, stat.others, term.min);
     return fragment ? { ok: true, fragment } : { ok: false, error: "empty" };
   }
+
   let value = clean(term.value);
+
   // O "!" é do papel "não pode ter", não do termo.
-  if (term.role === "none") value = value.replace(/^!+/, "").trim();
-  if (!value) return { ok: false, error: "empty" };
+  if (term.role === "none") {
+    value = value.replace(/^!+/, "").trim();
+  }
+
+  if (!value) {
+    return { ok: false, error: "empty" };
+  }
+
   if (term.kind === "text") {
     return { ok: true, fragment: escapeRegex(value.toLowerCase()) };
   }
+
   return isValidRegex(value)
     ? { ok: true, fragment: value }
     : { ok: false, error: "invalid-regex" };
@@ -51,13 +64,23 @@ export function termFragment(
 export function buildFromTerms(
   parts: Array<{ role: BuilderTerm["role"]; fragment: string }>,
 ): string {
-  const of = (role: BuilderTerm["role"]) =>
-    parts.filter((p) => p.role === role && p.fragment).map((p) => p.fragment);
-  const terms = of("all").map((f) => `"${f}"`);
-  const any = of("any");
-  if (any.length) terms.push(`"${any.join("|")}"`);
-  const none = of("none");
-  if (none.length) terms.push(`"!${none.join("|")}"`);
+  const termsOf = (role: BuilderTerm["role"]) =>
+    parts
+      .filter((part) => part.role === role && part.fragment)
+      .map((part) => part.fragment);
+  const terms = termsOf("all").map((text) => `"${text}"`);
+  const any = termsOf("any");
+
+  if (any.length) {
+    terms.push(`"${any.join("|")}"`);
+  }
+
+  const none = termsOf("none");
+
+  if (none.length) {
+    terms.push(`"!${none.join("|")}"`);
+  }
+
   return terms.join(" ");
 }
 

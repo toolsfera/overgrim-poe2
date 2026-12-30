@@ -126,8 +126,8 @@ describe("runas e afins", () => {
       rune({ name: "Iron Rune" }),
       rune({ name: "Fox Idol", type: "Idol" }),
     ]);
-    expect(sections.map((s) => s.id)).toEqual(["rune", "idol"]);
-    expect(sections[0].augments.map((a) => a.name)).toEqual([
+    expect(sections.map((section) => section.id)).toEqual(["rune", "idol"]);
+    expect(sections[0].augments.map((augment) => augment.name)).toEqual([
       "Body Rune",
       "Lesser Iron Rune",
       "Iron Rune",
@@ -174,10 +174,11 @@ describe("runas e afins", () => {
     expect(parsed.isOk()).toBe(true);
     const list = parsed._unsafeUnwrap();
     expect(list.length).toBeGreaterThan(200);
+
     // Toda linha de efeito cai em algum grupo de colunas.
-    for (const a of list) {
-      const cells = augmentCells(a);
-      expect(Object.values(cells).some((c) => c.length)).toBe(true);
+    for (const augment of list) {
+      const cells = augmentCells(augment);
+      expect(Object.values(cells).some((cell) => cell.length)).toBe(true);
     }
   });
 });

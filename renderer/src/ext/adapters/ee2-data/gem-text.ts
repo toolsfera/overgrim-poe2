@@ -1,4 +1,5 @@
 import { ITEM_BY_REF } from "@/assets/data";
+import { showsEnglish } from "./shown-names";
 
 /** Nomes do jogo que faltam ou estão diferentes nos dados do EE2 (inglês -> idioma). */
 let fromGame: Readonly<Record<string, string>> = {};
@@ -23,18 +24,24 @@ const MOULDS = new Set(["Spectre", "Companion"]);
 
 /** Nome da gema como o jogo escreve no idioma dos dados; sem tradução, o inglês. */
 export function localGemName(name: string): string {
-  if (Object.hasOwn(fromGame, name)) return fromGame[name];
+  if (showsEnglish("GEM")) {
+    return name;
+  }
+
+  if (Object.hasOwn(fromGame, name)) {
+    return fromGame[name];
+  }
+
   const local = ITEM_BY_REF("GEM", name)?.[0]?.name;
-  if (local) return local;
+
+  if (local) {
+    return local;
+  }
+
   const [mould, monster] = name.split(": ", 2);
   return monster && MOULDS.has(mould)
     ? `${localGemName(mould)}: ${monster}`
     : name;
-}
-
-/** O nome em inglês, para achar a gema num guia, quando a tela mostra outro. */
-export function englishGemName(name: string): string | undefined {
-  return localGemName(name) === name ? undefined : name;
 }
 
 /** Ícone da gema no CDN do jogo, como o EE2 já usa; só endereços https. */

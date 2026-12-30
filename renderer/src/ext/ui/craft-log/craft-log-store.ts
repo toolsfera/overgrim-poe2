@@ -10,16 +10,19 @@ import {
   recordSnapshot,
   type CraftHistory,
 } from "../../core/crafting/item-diff";
+import { defineExtStore } from "../stores/define-ext-store";
 
 const stored = useToolStorage<CraftHistory[]>("craft-log", []);
 
 function isHistory(value: unknown): value is CraftHistory {
-  const h = value as Partial<CraftHistory> | null;
+  const partial = value as Partial<CraftHistory> | null;
   return (
-    typeof h?.id === "number" &&
-    Array.isArray(h.steps) &&
-    h.steps.length > 0 &&
-    h.steps.every((s) => typeof s?.base === "string" && Array.isArray(s.stats))
+    typeof partial?.id === "number" &&
+    Array.isArray(partial.steps) &&
+    partial.steps.length > 0 &&
+    partial.steps.every(
+      (step) => typeof step?.base === "string" && Array.isArray(step.stats),
+    )
   );
 }
 
@@ -27,17 +30,21 @@ function isHistory(value: unknown): value is CraftHistory {
 export const craftHistory = computed(() =>
   Array.isArray(stored.value) ? stored.value.filter(isHistory) : [],
 );
-/** Peça aberta no painel; copiar outra troca para ela. */
-export const openCraftId = ref<number | null>(null);
-
-/** O item inteiro da última captura; só na memória, para o conselho do próximo orbe. */
-export const lastCaptured = shallowRef<{
-  id: number;
-  item: ParsedItem;
-} | null>(null);
-
-/** O último item veio do Ctrl+C simples, que não traz os mods. */
-export const simpleCopy = ref(false);
+export const { openCraftId, lastCaptured, simpleCopy } = defineExtStore(
+  "craft-log",
+  {
+    scope: "session",
+    state: () => ({
+      /** Peça aberta no painel; copiar outra troca para ela. */
+      openCraftId: ref<number | null>(null),
+      /** O item inteiro da última captura; só na memória, para o conselho do próximo orbe. */
+      lastCaptured: shallowRef<{ id: number; item: ParsedItem } | null>(null),
+      /** O último item veio do Ctrl+C simples, que não traz os mods. */
+      simpleCopy: ref(false),
+    }),
+    stored: ["craft-log"],
+  },
+);
 
 /**
  * Guarda o item copiado como um passo (ou abre o histórico dele). Só recebe o que veio de um
@@ -46,9 +53,17 @@ export const simpleCopy = ref(false);
  */
 export function captureCraftItem(text: string): boolean {
   simpleCopy.value = isSimpleCopy(text);
-  if (simpleCopy.value) return true;
+
+  if (simpleCopy.value) {
+    return true;
+  }
+
   const snapshot = snapshotFromText(text, Date.now());
-  if (!snapshot) return false;
+
+  if (!snapshot) {
+    return false;
+  }
+
   const next = recordSnapshot(craftHistory.value, snapshot);
   stored.value = next;
   openCraftId.value = next[0].id;
@@ -59,7 +74,7 @@ export function captureCraftItem(text: string): boolean {
 
 export function forgetCraft(id: number): void {
   const before = stored.value;
-  stored.value = craftHistory.value.filter((h) => h.id !== id);
+  stored.value = craftHistory.value.filter((history) => history.id !== id);
   openCraftId.value = stored.value[0]?.id ?? null;
   offerUndo("craft", () => {
     stored.value = before;

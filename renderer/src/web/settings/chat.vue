@@ -1,13 +1,13 @@
 <template>
   <div class="ext-theme ext-settings">
-    <ExtSection :title="t('settings.chat')">
+    <AppSection :title="t('ext.settings.page.commands')">
       <div
         v-for="(command, idx) in commands"
         :key="idx"
         class="ext-settings__command"
       >
         <span class="ext-settings__unit"
-          ><ExtInput v-model.trim="command.text" /><unsaved-dot
+          ><AppInput v-model.trim="command.text" /><unsaved-dot
             :obj="command"
             k="text"
         /></span>
@@ -16,11 +16,11 @@
           k="hotkey"
           class="!ml-0"
         />
-        <ExtSwitch v-model="command.send"
+        <AppSwitch v-model="command.send"
           >{{ t("settings.chat_cmd_send")
           }}<unsaved-dot :obj="command" k="send"
-        /></ExtSwitch>
-        <ExtButton
+        /></AppSwitch>
+        <AppButton
           small
           icon-only
           variant="ghost"
@@ -30,7 +30,7 @@
         />
       </div>
       <div class="ext-settings__unit">
-        <ExtButton
+        <AppButton
           icon="plus"
           :label="t('settings.chat_cmd_add')"
           @click="addComand"
@@ -38,7 +38,7 @@
         <!-- [ext] comando removido também é alteração -->
         <unsaved-dot :dirty="commandsChanged" />
       </div>
-    </ExtSection>
+    </AppSection>
   </div>
 </template>
 
@@ -46,10 +46,10 @@
 import { defineComponent, computed } from "vue";
 import { useI18n } from "vue-i18n";
 import {
-  ExtButton,
-  ExtInput,
-  ExtSection,
-  ExtSwitch,
+  AppButton,
+  AppInput,
+  AppSection,
+  AppSwitch,
 } from "@/ext/ui/components"; // [ext]
 import { configProp } from "./utils";
 import { isListChanged } from "@/ext/ui/settings/unsaved/unsaved-store"; // [ext]
@@ -57,7 +57,7 @@ import HotkeyInput from "./HotkeyInput.vue";
 
 export default defineComponent({
   name: "settings.chat",
-  components: { HotkeyInput, ExtButton, ExtInput, ExtSection, ExtSwitch },
+  components: { HotkeyInput, AppButton, AppInput, AppSection, AppSwitch },
   props: configProp(),
   setup(props) {
     const { t } = useI18n();

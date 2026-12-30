@@ -16,7 +16,10 @@ export function useSlowFlag(
     (value) => {
       clearTimeout(timer);
       slow.value = false;
-      if (value) timer = setTimeout(() => (slow.value = true), delayMs);
+
+      if (value) {
+        timer = setTimeout(() => (slow.value = true), delayMs);
+      }
     },
     { immediate: true },
   );

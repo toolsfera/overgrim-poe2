@@ -40,11 +40,18 @@ export function matchesSearch(haystack: string, terms: string[]): boolean {
 /** Busca salva nova vai para o fim; repetida ou vazia não muda nada. */
 export function addSavedSearch(list: string[], query: string): string[] {
   const clean = query.trim().slice(0, SAVED_SEARCH_LIMITS.length);
-  if (!clean || list.includes(clean)) return list;
-  if (list.length >= SAVED_SEARCH_LIMITS.perGuide) return list;
+
+  if (!clean || list.includes(clean)) {
+    return list;
+  }
+
+  if (list.length >= SAVED_SEARCH_LIMITS.perGuide) {
+    return list;
+  }
+
   return [...list, clean];
 }
 
 export function removeSavedSearch(list: string[], query: string): string[] {
-  return list.filter((q) => q !== query);
+  return list.filter((text) => text !== query);
 }

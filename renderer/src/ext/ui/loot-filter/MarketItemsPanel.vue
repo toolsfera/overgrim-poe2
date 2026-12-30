@@ -6,12 +6,12 @@
     </header>
 
     <div class="lf-market__bar">
-      <ExtSwitch v-model="marketAlways">{{
+      <AppSwitch v-model="marketAlways">{{
         t("loot_filter.market.toggle")
-      }}</ExtSwitch>
+      }}</AppSwitch>
       <label class="lf-market__min">
         {{ t("loot_filter.market.from") }}
-        <ExtInput
+        <AppInput
           type="number"
           min="1"
           step="1"
@@ -29,7 +29,7 @@
             date: updatedAt,
           })
         }}</span>
-        <ExtButton
+        <AppButton
           :disabled="refreshing || resting"
           :title="
             resting && !refreshing
@@ -38,14 +38,14 @@
           "
           @click="refresh"
         >
-          <ExtIcon
+          <AppIcon
             name="refresh"
             class="lf-market__rotate"
             :spin="refreshing"
           />{{
             t(`loot_filter.market.${refreshing ? "refreshing" : "refresh"}`)
           }}
-        </ExtButton>
+        </AppButton>
       </span>
     </div>
 
@@ -91,7 +91,7 @@
                 v-if="row.hidden"
                 class="hl-detail"
                 :class="{ 'lf-market__hidden': !marketAlways }"
-                ><ExtIcon :name="marketAlways ? 'eye' : 'eye-off'" />{{
+                ><AppIcon :name="marketAlways ? 'eye' : 'eye-off'" />{{
                   t(
                     `loot_filter.market.state.${marketAlways ? "protected" : "hidden"}`,
                   )
@@ -115,7 +115,7 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { usePoeninja } from "@/web/background/Prices";
+import { usePoeninja } from "../../adapters/ee2/prices";
 import { itemIcon, uniqueIcon } from "../../adapters/ee2-data/crafting-text";
 import { gemIcon } from "../../adapters/ee2-data/gem-text";
 import { uniqueCatalog } from "../../adapters/ee2-data/known-uniques";
@@ -129,7 +129,7 @@ import {
   overrides,
 } from "./loot-filter-store";
 import { useMarketProtection } from "./use-market-protection";
-import { ExtButton, ExtIcon, ExtInput, ExtSwitch } from "../components";
+import { AppButton, AppIcon, AppInput, AppSwitch } from "../components";
 
 const { t, locale } = useExtI18n();
 const { prices, refresh, refreshing, resting, refreshFailed } =
@@ -141,12 +141,18 @@ const localUnique = uniqueCatalog().localName;
 function setMin(event: Event) {
   const input = event.target as HTMLInputElement;
   const min = Number(input.value);
-  if (min > 0) marketMinDivine.value = min;
-  else input.value = String(marketMinDivine.value);
+
+  if (min > 0) {
+    marketMinDivine.value = min;
+  } else {
+    input.value = String(marketMinDivine.value);
+  }
 }
 
 const pricey = computed(() =>
-  (prices.value?.items ?? []).filter((x) => x.divine >= marketMinDivine.value),
+  (prices.value?.items ?? []).filter(
+    (item) => item.divine >= marketMinDivine.value,
+  ),
 );
 /** O que o filtro esconderia no rigor atual, sem a proteção. */
 const hidden = computed(() =>
@@ -174,15 +180,18 @@ const groups = computed(() => {
 });
 
 const effect = computed(() => {
-  const n = groups.value
+  const length = groups.value
     .flatMap((group) => group.rows)
     .filter((row) => row.hidden).length;
   return (
-    n &&
+    length &&
     t(
       `loot_filter.market.effect_${marketAlways.value ? "on" : "off"}`,
-      { level: t(`loot_filter.level_${overrides.value.strictness}`), n },
-      n,
+      {
+        level: t(`loot_filter.level_${overrides.value.strictness}`),
+        n: length,
+      },
+      length,
     )
   );
 });

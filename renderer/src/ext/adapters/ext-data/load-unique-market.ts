@@ -17,14 +17,17 @@ export function loadUniqueMarket(): Promise<Result<MarketSnapshot, string>> {
   cached ??= (async () => {
     try {
       const response = await fetch(URL);
-      if (!response.ok)
+
+      if (!response.ok) {
         return err(`market-snapshot.json: HTTP ${response.status}`);
+      }
+
       const parsed = parseMarketSnapshot(await response.text());
       return parsed.isErr()
         ? err(describe("market-snapshot.json", parsed.error))
         : ok(parsed.value);
-    } catch (e) {
-      return err(`market-snapshot.json: ${(e as Error).message}`);
+    } catch (error) {
+      return err(`market-snapshot.json: ${(error as Error).message}`);
     }
   })();
   return cached;

@@ -17,7 +17,8 @@ export function useOrbAdvice(item: () => ParsedItem) {
     .then((result) => (tiers.value = result.unwrapOr(undefined)))
     .catch(() => undefined);
 
-  const { active, candidateMods, currentMods, swap } = useItemComparison(item);
+  const { active, candidateMods, currentMods, swap, worn } =
+    useItemComparison(item);
   const { fitBuild } = useFitBuild(
     () => item().category as ItemCategory | undefined,
   );
@@ -35,9 +36,18 @@ export function useOrbAdvice(item: () => ParsedItem) {
         })
       : undefined,
   );
+  const locked = computed(() => {
+    const current = item();
+    return Boolean(
+      current.isCorrupted ||
+      current.isMirrored ||
+      current.isSanctified ||
+      current.isUnmodifiable,
+    );
+  });
   const advice = computed<OrbAdvice | undefined>(() =>
-    active.value && fitBuild.value && tiers.value
-      ? orbAdvice(swap.value, potential.value, !!otherPiece.value)
+    active.value && fitBuild.value && tiers.value && !locked.value
+      ? orbAdvice(swap.value, potential.value, !!otherPiece.value, worn.value)
       : undefined,
   );
   publishTo("orb", () => advice.value);

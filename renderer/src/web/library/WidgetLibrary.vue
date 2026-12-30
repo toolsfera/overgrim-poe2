@@ -2,11 +2,11 @@
   <Widget
     :config="config"
     :removable="false"
-    :inline-edit="false"
+    edit-mode="settings"
     move-handles="corners"
   >
     <!-- [ext] painel do addon; quem lê o item e grava continua sendo o SingleItemSession -->
-    <ExtFrame corners-only>
+    <AppWindowFrame corners-only>
       <single-item-session
         v-slot="{ rolls, seen, last, error }"
         :in-session="inSession"
@@ -26,7 +26,7 @@
           @stop="endSession"
         />
       </single-item-session>
-    </ExtFrame>
+    </AppWindowFrame>
   </Widget>
 </template>
 
@@ -45,7 +45,7 @@ import { WidgetSpec } from "@/web/overlay/interfaces";
 import { ColumnOpts, getHeader, LibraryWidget } from "./widget";
 import { Host } from "@/web/background/IPC";
 import { AppConfig, pushHostConfig, saveConfig } from "@/web/Config";
-import ExtFrame from "@/ext/ui/components/ExtFrame.vue"; // [ext]
+import AppWindowFrame from "@/ext/ui/layouts/AppWindowFrame.vue"; // [ext]
 import RollLogPanel from "@/ext/ui/floating/RollLogPanel.vue"; // [ext]
 import SingleItemSession from "./SingleItemSession.vue";
 
@@ -119,7 +119,7 @@ export default defineComponent({
       };
     },
   } satisfies WidgetSpec,
-  components: { ExtFrame, RollLogPanel, Widget, SingleItemSession },
+  components: { AppWindowFrame, RollLogPanel, Widget, SingleItemSession },
   props: {
     config: {
       type: Object as PropType<LibraryWidget>,

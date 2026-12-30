@@ -1,8 +1,8 @@
 <template>
   <section v-if="enabled" class="ext-context-ai" :data-open="open">
-    <ExtButton icon="chat" :aria-expanded="open" @click="open = !open">
+    <AppButton icon="chat" :aria-expanded="open" @click="open = !open">
       <span>{{ t("context_ai.title") }}</span>
-    </ExtButton>
+    </AppButton>
 
     <div v-if="open" class="ext-context-ai__panel">
       <p v-if="!contextText" class="ext-context-ai__hint">
@@ -27,14 +27,14 @@
           class="ext-context-ai__custom"
           @submit.prevent="ask(customQuestion)"
         >
-          <ExtInput
+          <AppInput
             v-model="customQuestion"
             :maxlength="AI_QUESTION_LIMIT"
             :placeholder="t('context_ai.question')"
             :aria-label="t('context_ai.question')"
             :disabled="busy"
           />
-          <ExtButton
+          <AppButton
             class="ext-context-ai__send"
             :disabled="busy || !customQuestion.trim()"
             type="submit"
@@ -46,7 +46,7 @@
       </template>
 
       <p v-if="busy" class="ext-context-ai__hint" role="status">
-        <ExtIcon name="spinner" spin />
+        <AppIcon name="spinner" spin />
         {{ t("context_ai.asking") }}
       </p>
       <p v-else-if="error" class="ext-context-ai__error" role="status">
@@ -58,15 +58,14 @@
       <div v-if="chats.length" class="ext-context-ai__history">
         <div class="ext-context-ai__history-head">
           <span>{{ t("context_ai.history") }}</span>
-          <button
-            type="button"
-            class="ext-context-ai__clear"
-            :title="t('context_ai.history_clear')"
-            :aria-label="t('context_ai.history_clear')"
+          <AppButton
+            small
+            icon-only
+            variant="ghost"
+            icon="trash"
+            :label="t('context_ai.history_clear')"
             @click="clear"
-          >
-            <ExtIcon name="trash" />
-          </button>
+          />
         </div>
         <ul>
           <li v-for="chat in chats" :key="chat.at">
@@ -94,7 +93,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
 import { toolStorageReady } from "../../adapters/host/tool-storage";
-import { getSavedConfig } from "@/web/Config";
+import { getSavedConfig } from "../../adapters/ee2/config";
 import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
 import { runAi } from "../../adapters/host/ai-client";
 import {
@@ -110,7 +109,7 @@ import { useExtI18n } from "../i18n";
 import AiAnswerCards from "./AiAnswerCards.vue";
 import { aiErrorMessage } from "./ai-feedback";
 import { useAiHistory, type AiChat } from "./ai-history";
-import { ExtButton, ExtIcon, ExtInput } from "../components";
+import { AppButton, AppIcon, AppInput } from "../components";
 
 const presets: Record<AiTopic, string[]> = {
   build: ["priorities", "defenses", "guide"],
@@ -147,6 +146,7 @@ function show(chat: AiChat) {
   answer.value = chat.answer;
   error.value = "";
 }
+
 /** Volta à última conversa sobre o mesmo assunto (ex.: o mesmo item). */
 function restore() {
   answer.value = null;
@@ -155,26 +155,34 @@ function restore() {
   const last = props.subject
     ? chats.value.find((chat) => chat.subject === props.subject)
     : undefined;
-  if (last) show(last);
+
+  if (last) {
+    show(last);
+  }
 }
+
 watch([contextText, enabled, () => props.subject], restore);
 toolStorageReady("ai-history")
   .then(() => {
-    if (!busy.value && !answer.value) restore();
+    if (!busy.value && !answer.value) {
+      restore();
+    }
   })
   .catch(() => undefined);
 
-const when = (at: number) =>
+const when = (time: number) =>
   new Intl.DateTimeFormat(locale.value, {
     day: "2-digit",
     month: "2-digit",
     hour: "2-digit",
     minute: "2-digit",
-  }).format(at);
+  }).format(time);
 
 async function ask(question: string) {
-  if (busy.value || !enabled.value || !contextText.value || !question.trim())
+  if (busy.value || !enabled.value || !contextText.value || !question.trim()) {
     return;
+  }
+
   const prompt = contextualPrompt(
     question,
     contextText.value,
@@ -189,10 +197,15 @@ async function ask(question: string) {
   busy.value = true;
   const result = await runAi(prompt);
   busy.value = false;
-  if (!enabled.value || contextAtRequest !== contextText.value) return;
+
+  if (!enabled.value || contextAtRequest !== contextText.value) {
+    return;
+  }
+
   result.match(
     (output) => {
       const parsed = parseStructuredAnswer(output);
+
       if (parsed.summary || parsed.cards.length) {
         answer.value = parsed;
         save({
@@ -201,7 +214,9 @@ async function ask(question: string) {
           subject: props.subject,
           at: Date.now(),
         });
-      } else error.value = t("context_ai.empty");
+      } else {
+        error.value = t("context_ai.empty");
+      }
     },
     (failure) => (error.value = aiErrorMessage(failure, t)),
   );
@@ -257,8 +272,7 @@ async function ask(question: string) {
 .ext-context-ai__history {
   display: grid;
   gap: var(--ext-space-1);
-  padding-top: var(--ext-space-2);
-  border-top: 1px solid var(--ext-line);
+  margin-top: var(--ext-space-2);
 }
 .ext-context-ai__history-head {
   display: flex;
@@ -267,18 +281,9 @@ async function ask(question: string) {
   color: var(--ext-muted);
   font-size: 0.8125rem;
 }
-.ext-context-ai__clear {
-  padding: var(--ext-space-1);
-  background: transparent;
-  color: var(--ext-muted);
-  cursor: pointer;
-}
-.ext-context-ai__clear:hover {
-  color: var(--ext-verdict-skip);
-}
 .ext-context-ai__history ul {
   display: grid;
-  gap: 2px;
+  gap: var(--ext-space-1);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -298,7 +303,7 @@ async function ask(question: string) {
 }
 .ext-context-ai__history li button:hover:not(:disabled),
 .ext-context-ai__history li button[data-active="true"] {
-  background: rgb(255 255 255 / 0.04);
+  background: var(--ext-hover);
   color: var(--ext-gold);
 }
 .ext-context-ai__history-question {

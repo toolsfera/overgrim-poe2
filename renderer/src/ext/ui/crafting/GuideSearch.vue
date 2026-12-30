@@ -1,7 +1,7 @@
 <template>
   <div class="ext-gsearch">
     <div class="ext-gsearch__bar">
-      <ExtInput
+      <AppInput
         :model-value="modelValue"
         class="ext-gsearch__input"
         type="search"
@@ -10,7 +10,7 @@
         @input="onInput"
         @keydown.enter="save"
       />
-      <ExtButton
+      <AppButton
         :disabled="!canSave"
         :hint="isSaved ? t('guides.search.already_saved') : undefined"
         @click="save"
@@ -51,7 +51,7 @@ import { computed, defineComponent, nextTick } from "vue";
 import { useExtI18n } from "../i18n";
 import { showToast } from "../toast/toast-store";
 import { useSavedSearches } from "../composables/use-saved-searches";
-import { ExtButton, ExtInput } from "../components";
+import { AppButton, AppInput } from "../components";
 
 /**
  * Campo de busca dos guias com buscas salvas. Enter ou "Salvar busca" guarda o
@@ -59,7 +59,7 @@ import { ExtButton, ExtInput } from "../components";
  */
 export default defineComponent({
   name: "GuideSearch",
-  components: { ExtButton, ExtInput },
+  components: { AppButton, AppInput },
   props: {
     /** Id do guia, chave das buscas salvas (`essences`, `omens`...). */
     guide: { type: String, required: true },
@@ -86,15 +86,19 @@ export default defineComponent({
       async save() {
         // O texto vem de quem usa a busca, que só o devolve no próximo desenho.
         await nextTick();
-        if (!query.value) return;
+
+        if (!query.value) {
+          return;
+        }
+
         store.save(query.value);
         showToast({ summary: t("toast.search_saved"), detail: query.value });
       },
-      apply(q: string) {
-        emit("update:modelValue", q === query.value ? "" : q);
+      apply(text: string) {
+        emit("update:modelValue", text === query.value ? "" : text);
       },
-      remove(q: string) {
-        store.remove(q);
+      remove(text: string) {
+        store.remove(text);
       },
     };
   },
@@ -145,7 +149,7 @@ export default defineComponent({
 }
 .ext-gsearch__apply--on {
   color: var(--ext-gold);
-  box-shadow: inset 0 -2px 0 var(--ext-bronze);
+  box-shadow: inset 0 -2px 0 var(--ext-gold);
 }
 .ext-gsearch__remove {
   border-left: 1px solid var(--ext-line);

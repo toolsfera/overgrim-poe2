@@ -11,7 +11,7 @@ const build = (gemTags: Record<string, string[]>) =>
 
 const minions = build({ "Skeletal Warrior": ["Minion", "Physical", "Attack"] });
 const spark = build({ Spark: ["Spell", "Lightning", "Projectile"] });
-const kind = (ref: string, of = minions) => modInterest(ref, ref, of)?.kind;
+const kind = (ref: string, fit = minions) => modInterest(ref, ref, fit)?.kind;
 
 describe("modInterest", () => {
   it("bônus de aliados na presença vale para quem usa lacaios", () => {

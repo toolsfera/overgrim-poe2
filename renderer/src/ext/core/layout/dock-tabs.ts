@@ -32,10 +32,21 @@ export function fitTabs<T extends { wmId: number }>(
     groups: groups.map((group) => ({ face: [...group], rest: [] })),
     wraps: false,
   });
-  if (total <= MAX_NAMED && total * NAMED_REM <= free) return whole("all");
-  if (NAMED_REM + (total - 1) * ICON_REM <= free) return whole("active");
+
+  if (total <= MAX_NAMED && total * NAMED_REM <= free) {
+    return whole("all");
+  }
+
+  if (NAMED_REM + (total - 1) * ICON_REM <= free) {
+    return whole("active");
+  }
+
   const room = Math.floor(free / ICON_REM);
-  if (total <= room) return whole("none");
+
+  if (total <= room) {
+    return whole("none");
+  }
+
   const fitted = fitPieces(
     groups.map((group) =>
       group.map((tab) => ({ id: String(tab.wmId), worn: false, tab })),

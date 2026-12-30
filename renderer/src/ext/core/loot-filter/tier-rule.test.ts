@@ -6,7 +6,7 @@ import { applyStrictness } from "./strictness";
 const soft = parseFilter(readPublicFile("ext-data/loot-filter/default.filter"));
 const ruleOf = (doc: typeof soft, type: string, tier: string) =>
   buildCatalog(doc)
-    .flatMap((s) => s.types)
+    .flatMap((section) => section.types)
     .filter((t) => t.type === type)
     .flatMap((t) => t.tiers)
     .find((t) => t.tier === tier)?.rule;

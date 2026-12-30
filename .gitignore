@@ -33,6 +33,9 @@ yarn-error.log*
 # [ext] arquivos locais de trabalho (opções de sons, referências): fora do git e do build
 /local-assets/
 
+# [ext] ferramentas estritamente locais de dev (ex: pob-auto-import): fora do git e do build
+/local-features/
+
 # Python
 __pycache__/
 

@@ -38,6 +38,8 @@ export interface CharacterStats {
 export interface SnapshotSkill {
   label?: string;
   enabled: boolean;
+  /** Habilidade concedida nativamente por um item equipado (não ocupa slot de gema). */
+  fromItem?: boolean;
   gems: SnapshotGem[];
 }
 

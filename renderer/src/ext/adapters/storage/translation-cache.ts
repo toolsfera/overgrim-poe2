@@ -18,22 +18,26 @@ export function localStorageTranslationCache(
   let entries: Map<string, string> | undefined;
 
   const load = (): Map<string, string> => {
-    if (entries) return entries;
+    if (entries) {
+      return entries;
+    }
+
     try {
       const raw = JSON.parse(storage.getItem(STORAGE_KEY) ?? "[]") as unknown;
       entries = new Map(
         Array.isArray(raw)
           ? raw.filter(
-              (e): e is [string, string] =>
-                Array.isArray(e) &&
-                typeof e[0] === "string" &&
-                typeof e[1] === "string",
+              (entry): entry is [string, string] =>
+                Array.isArray(entry) &&
+                typeof entry[0] === "string" &&
+                typeof entry[1] === "string",
             )
           : [],
       );
     } catch {
       entries = new Map();
     }
+
     return entries;
   };
 
@@ -41,11 +45,16 @@ export function localStorageTranslationCache(
     get: (key) => load().get(key),
     set(newEntries) {
       const map = load();
-      for (const [k, v] of newEntries) {
-        map.delete(k);
-        map.set(k, v);
+
+      for (const [key, value] of newEntries) {
+        map.delete(key);
+        map.set(key, value);
       }
-      while (map.size > MAX_ENTRIES) map.delete(map.keys().next().value!);
+
+      while (map.size > MAX_ENTRIES) {
+        map.delete(map.keys().next().value!);
+      }
+
       try {
         storage.setItem(STORAGE_KEY, JSON.stringify([...map]));
       } catch {

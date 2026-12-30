@@ -21,7 +21,7 @@
     <p v-else>{{ buildError }}</p>
   </div>
   <div v-else-if="view === 'settings'" class="bench__settings">
-    <SettingsAddon :config="appConfig" />
+    <SettingsLayout :config="appConfig" />
     <pre>{{
       JSON.stringify(
         {
@@ -57,7 +57,7 @@ import type { MapCheckConfig } from "@/web/map-check/common";
 import { defaultConfig } from "@/web/Config";
 import WaystoneVerdict from "../ui/waystone/WaystoneVerdict.vue";
 import RareEstimate from "../ui/pricing/RareEstimate.vue";
-import SettingsAddon from "../ui/settings/SettingsAddon.vue";
+import SettingsLayout from "../ui/settings/SettingsLayout.vue";
 import BuildCheckerReport from "../ui/build-checker/BuildCheckerReport.vue";
 import {
   analyzeBuild,
@@ -75,12 +75,13 @@ loadBuildCheckerRules()
       buildError.value = rules.error;
       return;
     }
+
     analyzeBuild(pobXml, planJson, rules.value).match(
       (value) => (buildAnalysis.value = value),
-      (e) => (buildError.value = e.detail),
+      (error) => (buildError.value = error.detail),
     );
   })
-  .catch((e: unknown) => (buildError.value = String(e)));
+  .catch((error: unknown) => (buildError.value = String(error)));
 
 const TABS = ["waystone", "settings", "build"] as const;
 const view = ref<(typeof TABS)[number]>("waystone");

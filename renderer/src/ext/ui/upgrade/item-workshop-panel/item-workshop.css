@@ -1,0 +1,5 @@
+/* Texto apagado, igual na Oficina e nas partes dela. */
+.ext-workshop__muted {
+  color: var(--ext-muted);
+  font-size: 0.8125rem;
+}

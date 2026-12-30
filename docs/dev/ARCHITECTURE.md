@@ -20,14 +20,14 @@ deste projeto; o código herdado do EE2 segue as convenções do próprio upstre
 
 ## 2. Como o EE2 está organizado
 
-| Pasta | O que é |
-|-------|---------|
-| `main/` | Processo principal do Electron: hotkeys, clipboard, janelas de overlay, bandeja, leitura do `Client.txt`, servidor local que faz proxy das chamadas HTTP do renderer. |
-| `renderer/` | UI em Vue 3 + Tailwind. Parser de itens (`src/parser`), widgets (`src/web/*`), price check e trade (`src/web/price-check`), map-check e item-check (`src/web/map-check`, `src/web/item-check`). |
-| `ipc/` | Tipos dos eventos trocados entre main e renderer (via WebSocket local). |
-| `renderer/public/data/<idioma>/` | Dados do jogo por idioma (`stats.ndjson`, `items.ndjson`, `client_strings.js`). Inclui `pt`. |
-| `dataParser/` | Pipeline em Python que gera os dados a cada patch. |
-| `docs/` | Site de documentação do EE2 (VitePress). |
+| Pasta                            | O que é                                                                                                                                                                                         |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `main/`                          | Processo principal do Electron: hotkeys, clipboard, janelas de overlay, bandeja, leitura do `Client.txt`, servidor local que faz proxy das chamadas HTTP do renderer.                           |
+| `renderer/`                      | UI em Vue 3 + Tailwind. Parser de itens (`src/parser`), widgets (`src/web/*`), price check e trade (`src/web/price-check`), map-check e item-check (`src/web/map-check`, `src/web/item-check`). |
+| `ipc/`                           | Tipos dos eventos trocados entre main e renderer (via WebSocket local).                                                                                                                         |
+| `renderer/public/data/<idioma>/` | Dados do jogo por idioma (`stats.ndjson`, `items.ndjson`, `client_strings.js`). Inclui `pt`.                                                                                                    |
+| `dataParser/`                    | Pipeline em Python que gera os dados a cada patch.                                                                                                                                              |
+| `docs/`                          | Site de documentação do EE2 (VitePress).                                                                                                                                                        |
 
 No EE2, a lógica de negócio (parser, price check, chamadas à trade API) roda no **renderer**; o main
 cuida do sistema operacional e faz proxy das requisições. O nosso código segue o mesmo desenho.
@@ -40,7 +40,7 @@ e os testes do upstream já enxergam o código, sem precisar mudar nenhuma confi
 ```
 overgrim-poe2/
 ├── main/src/ext/                     # Código novo do processo principal (arquivos, processos)
-│   ├── http/                         #   rotas /ext-api/ no servidor do EE2 + guarda de origem
+│   ├── http/                         #   roteador de /ext-api/ no servidor do EE2 + guarda de origem
 │   ├── ai-command/                   #   executa o comando de IA configurado (stdin/stdout, timeout, sem shell)
 │   └── build-files/                  #   lista e observa as pastas de builds (PoB e do jogo)
 │
@@ -54,6 +54,7 @@ overgrim-poe2/
 │   │   ├── ai/                       #   pedido e leitura da tradução de notas
 │   │   └── settings/                 #   reexporta ipc/ext/addon-settings.ts
 │   ├── adapters/                     # Ligação com o EE2 e com serviços externos
+│   │   ├── ee2/                      #   fachada: tudo o que a interface usa das telas do EE2
 │   │   ├── ee2-item/                 #   ParsedItem do EE2 → entradas do core (ex.: WaystoneInput)
 │   │   ├── ee2-config/               #   onde as configurações do addon ficam na config do EE2
 │   │   ├── ee2-data/                 #   consultas aos dados do EE2 (ex.: mods de waystone)
@@ -63,7 +64,11 @@ overgrim-poe2/
 │   │   └── host/                     #   chamadas às rotas /ext-api/ do main (IA, arquivos)
 │   ├── ui/                           # Componentes Vue das features novas
 │   │   ├── theme/                    #   design tokens, molduras SVG, fontes livres (+ LICENSES.md)
-│   │   ├── components/               #   componentes temáticos reutilizáveis
+│   │   ├── components/               #   peças `App*`: ui, feedback, data-display e patterns
+│   │   ├── layouts/                  #   AppOverlayShell (o overlay), AppView (a janela) e a moldura
+│   │   ├── composables/              #   o que várias telas usam: ordenação, espera, busca salva
+│   │   ├── stores/                   #   defineExtStore e o que zera ao trocar de personagem, liga ou build
+│   │   ├── i18n/{pt,en}/             #   textos, um arquivo por assunto
 │   │   ├── settings/                 #   seções novas da janela de configurações
 │   │   ├── build-checker/
 │   │   └── waystone/
@@ -91,39 +96,39 @@ overgrim-poe2/
 
 Lista completa do que tocamos fora de `ext/`. Cada um é marcado com `// [ext]` no código.
 
-| Arquivo | Para quê |
-|---------|----------|
-| `renderer/src/web/map-check/MapCheck.vue` | Renderiza `ext/ui/waystone/WaystoneVerdict.vue` dentro do map-check e passa o aviso de cada linha (`use-waystone-evaluation.ts`) |
-| `renderer/src/web/map-check/MapStatButton.vue` | Prop `extMark`: etiqueta de perigo do addon (`WaystoneMark.vue`) na linha do mod |
-| `renderer/src/web/settings/SettingsWindow.vue` | Página "Addon" (`ext/ui/settings/SettingsAddon.vue`) no menu geral e no do item-check; título com o nome do addon; com o servidor de desenvolvimento, a página "Desenvolvedor" (`ext/ui/settings/dev-page.ts`) |
-| `renderer/src/web/i18n.ts` | `installExtMessages` no `loadLang`: textos do addon (`ext.*`) existem antes de qualquer componente montar |
-| `renderer/src/web/price-check/CheckedItem.vue` | Renderiza `ext/ui/pricing/RareEstimate.vue`, `ext/ui/pricing/ModTiers.vue`, `ext/ui/pricing/UniqueRank.vue` e `ext/ui/pricing/GemGuide.vue` abaixo da tendência de preço; `v-if` da tendência pela opção do poe.ninja |
-| `renderer/src/web/price-check/trade/TradeItem.vue` | Nome da moeda do anúncio no idioma da interface (`currencyName` de `ext/ui/i18n.ts`); vendedor com reticências quando não cabe; botão de viajar ao refúgio na última coluna (opção `travelToHideout`) |
-| `renderer/src/web/price-check/trade/TradeListing.vue` | Aviso de login do trade ou erro da viagem acima da tabela (`HideoutNotice`), coluna do botão de viagem e nova busca depois do login |
-| `renderer/src/web/price-check/trade/Cache.ts`, `pathofexile-trade.ts` | `forgetTradeResults`: descarta os anúncios guardados antes do login, que vieram sem o código da viagem |
-| `renderer/src/web/price-check/PriceCheckWindow.vue` | Janela de 42rem (era 28.75rem) para caber a coluna do vendedor; a constante `WINDOW_WIDTH_REM` vale também para a área que segue o mouse |
-| `renderer/src/web/background/Prices.ts` | Arquivos de preço via `fetchPriceData` (backend próprio, se houver, e fallback no proxy do EE2) |
-| `main/src/proxy.ts` | Inclui o host de `ipc/ext/price-backend.ts` na lista do proxy quando ele for definido |
-| `renderer/src/web/Config.ts` | Junta os atalhos das buscas do jogo salvas (`gameSearchShortcuts`) e o da busca geral (`lookupShortcuts`) aos atalhos do EE2; fundo do overlay preto (`rgba(0, 0, 0, 0.5)`), com migração única de quem estava no cinza padrão; `defaultConfig` pula widgets "single" sem `initInstance` (tipos que só existem por configs antigas) |
-| `ipc/types.ts` | Campo opcional `focusOverlay` na ação `trigger-event` (atalho da busca geral) |
-| `main/src/shortcuts/Shortcuts.ts` | `trigger-event` com `focusOverlay` foca o overlay antes de avisar a janela |
-| `renderer/src/web/client-log/client-log.ts` | Passa cada evento lido do Client.txt para `ext/ui/reference/campaign-live.ts` (campanha ao vivo e progresso da história) |
-| `renderer/src/main.ts`, `web/settings/general.vue`, `web/price-check/PriceCheckWindow.vue`, `main/src/AppTray.ts` | Idioma do addon separado do idioma do jogo (ver Dois idiomas) |
-| `renderer/src/web/background/Leagues.ts` | Liga padrão escolhida pelo nome (`ext/core/league/current-league.ts`), não pela posição na lista |
-| `renderer/src/web/overlay/OverlayWindow.vue` | Monta `ext/ui/lookup/ExtOverlayHooks.ts` (sem tela), que abre a "Procurar tudo" no atalho |
-| `renderer/src/web/overlay/widget-registry.ts` | Registra os widgets do build checker (`ext-build-checker`), do ranking de únicos (`ext-unique-ranking`), de essências (`ext-essences`), de presságios (`ext-omens`) de runas, núcleos e ídolos (`ext-augments`) o gerador de busca do jogo (`ext-game-search`) mods por base (`ext-mods-by-base`), bases (`ext-bases`), gemas (`ext-gems`), campanha (`ext-campaign`), campanha ao vivo (`ext-campaign-now`), história (`ext-lore`), a busca geral (`ext-lookup`) e o filtro de loot (`ext-loot-filter`); todos aparecem no menu de widgets |
-| `main/src/server.ts` | `addExtRoutes` (rotas `/ext-api/`) com a janela de login do trade (`openTradeLogin`), o motor do PoB (`PobEngine`) e exclusão desse prefixo do servidor de arquivos estáticos; cache do filtro de loot em `userData/apt-data/loot-filter`; pastas dos sons próprios do filtro (`ext-data/loot-filter/sounds`), copiados para `Overgrim/` ao gravar |
-| `main/src/server.ts`, `renderer/src/ext/ui/dock/ExtDock.vue` | Avisos do projeto (`AppNoticeStore`): escritos no painel do site, publicados na branch `status` por `project-status.yml` e lidos do GitHub, como os dados do jogo |
-| `main/src/RemoteLogger.ts`, `main/src/main.ts`, `renderer/src/main.ts`, `web/settings/about.vue` | Log em arquivo por dia, erro de tela no log e "Fale com a gente" (`main/src/ext/feedback`, `ui/feedback`). O endereço do site é `FEEDBACK_URL`, em `ipc/ext/feedback.ts`; com `null` o botão some. Para testar em dev: `FEEDBACK_DEV_URL` |
-| `renderer/vite.config.mts` | Proxy de `/ext-api` para o main no modo dev; plugins da aba Desenvolvedor (`ext/dev/devtools/vite-plugin.ts`) |
-| `renderer/ext-dev.html` (arquivo novo) | Entrada só de desenvolvimento para a bancada `ext/dev/`; não entra no build |
-| `main/electron-builder.yml` | Identidade própria (appId, productName, nome do pacote → pasta de userData separada da do EE2), `publish` neste repo e arte do instalador NSIS |
-| `main/build/icons/*`, `renderer/public/icon.{png,ico}` (binários) | Ícones do addon, gerados por `main/build/ext-brand/generate.mjs` (arte original, sem assets da GGG). Em merge do upstream, ficar com os nossos |
-| `main/src/RemoteLogger.ts` | Em dev, repete cada linha do log no terminal |
-| `main/src/AppTray.ts`, `main/src/windowing/OverlayWindow.ts`, `renderer/index.html`, `web/overlay/LoadingAnimation.vue`, `web/price-check/PriceCheckWindow.vue`, `web/library/settings-library.vue` | Nome exibido do app (`ipc/ext/brand.ts`) |
-| `LICENSE`, `.github/ISSUE_TEMPLATE/*`, `.github/FUNDING.yml` (removido) | Créditos do fork na licença; formulários de issue deste repo no lugar dos do EE2. Em merge do upstream, ficar com os nossos. Os arquivos de comunidade (`.github/README*.md`, `NOTICE.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `CHANGELOG.md`, `.github/pull_request_template.md`) são novos |
-| `renderer/tailwind.config.js`, `renderer/src/web/App.vue`, `web/price-check/trends/PriceTrend.vue` | Paleta `gray` quente (bronze escuro) no lugar do cinza azulado do EE2, para todas as janelas combinarem com o jogo e com o tema do addon |
-| `renderer/src/web/settings/about.vue` | Nome, links de releases/issues deste repo e crédito ao EE2 (MIT) no lugar do contato do mantenedor do EE2 |
+| Arquivo                                                                                                                                                                                             | Para quê                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `renderer/src/web/map-check/MapCheck.vue`                                                                                                                                                           | Renderiza `ext/ui/waystone/WaystoneVerdict.vue` dentro do map-check e passa o aviso de cada linha (`use-waystone-evaluation.ts`)                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `renderer/src/web/map-check/MapStatButton.vue`                                                                                                                                                      | Prop `extMark`: etiqueta de perigo do addon (`WaystoneMark.vue`) na linha do mod                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `renderer/src/web/settings/SettingsWindow.vue`                                                                                                                                                      | Página "Addon" (`ext/ui/settings/settings-pages.ts`) no menu geral e no do item-check; título com o nome do addon; com o servidor de desenvolvimento, a página "Desenvolvedor" (`ext/ui/settings/dev-page.ts`)                                                                                                                                                                                                                                                                                                                              |
+| `renderer/src/web/i18n.ts`                                                                                                                                                                          | `installExtMessages` no `loadLang`: textos do addon (`ext.*`) existem antes de qualquer componente montar                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `renderer/src/web/price-check/CheckedItem.vue`                                                                                                                                                      | Renderiza `ext/ui/pricing/RareEstimate.vue`, `ext/ui/pricing/ModTiers.vue`, `ext/ui/pricing/UniqueRank.vue` e `ext/ui/pricing/GemGuide.vue` abaixo da tendência de preço; `v-if` da tendência pela opção do poe.ninja                                                                                                                                                                                                                                                                                                                       |
+| `renderer/src/web/price-check/trade/TradeItem.vue`                                                                                                                                                  | Nome da moeda do anúncio no idioma da interface (`currencyName` de `ext/ui/i18n.ts`); vendedor com reticências quando não cabe; botão de viajar ao refúgio na última coluna (opção `travelToHideout`)                                                                                                                                                                                                                                                                                                                                       |
+| `renderer/src/web/price-check/trade/TradeListing.vue`                                                                                                                                               | Aviso de login do trade ou erro da viagem acima da tabela (`HideoutNotice`), coluna do botão de viagem e nova busca depois do login                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `renderer/src/web/price-check/trade/Cache.ts`, `pathofexile-trade.ts`                                                                                                                               | `forgetTradeResults`: descarta os anúncios guardados antes do login, que vieram sem o código da viagem                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `renderer/src/web/price-check/PriceCheckWindow.vue`                                                                                                                                                 | Janela de 42rem (era 28.75rem) para caber a coluna do vendedor; a constante `WINDOW_WIDTH_REM` vale também para a área que segue o mouse                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `renderer/src/web/background/Prices.ts`                                                                                                                                                             | Arquivos de preço via `fetchPriceData` (backend próprio, se houver, e fallback no proxy do EE2)                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `main/src/proxy.ts`                                                                                                                                                                                 | Inclui o host de `ipc/ext/price-backend.ts` na lista do proxy quando ele for definido                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `renderer/src/web/Config.ts`                                                                                                                                                                        | Junta os atalhos das buscas do jogo salvas (`gameSearchShortcuts`) e o da busca geral (`lookupShortcuts`) aos atalhos do EE2; fundo do overlay preto (`rgba(0, 0, 0, 0.5)`), com migração única de quem estava no cinza padrão; `defaultConfig` pula widgets "single" sem `initInstance` (tipos que só existem por configs antigas)                                                                                                                                                                                                         |
+| `ipc/types.ts`                                                                                                                                                                                      | Campo opcional `focusOverlay` na ação `trigger-event` (atalho da busca geral)                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `main/src/shortcuts/Shortcuts.ts`                                                                                                                                                                   | `trigger-event` com `focusOverlay` foca o overlay antes de avisar a janela                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `renderer/src/web/client-log/client-log.ts`                                                                                                                                                         | Passa cada evento lido do Client.txt para `ext/ui/reference/campaign-live.ts` (campanha ao vivo e progresso da história)                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `renderer/src/main.ts`, `web/settings/general.vue`, `web/price-check/PriceCheckWindow.vue`, `main/src/AppTray.ts`                                                                                   | Idioma do addon separado do idioma do jogo (ver Dois idiomas)                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `renderer/src/web/background/Leagues.ts`                                                                                                                                                            | Liga padrão escolhida pelo nome (`ext/core/league/current-league.ts`), não pela posição na lista                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `renderer/src/web/overlay/OverlayWindow.vue`                                                                                                                                                        | Monta `ext/ui/lookup/ExtOverlayHooks.ts` (sem tela), que abre a "Procurar tudo" no atalho                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `renderer/src/web/overlay/widget-registry.ts`                                                                                                                                                       | Registra os widgets do build checker (`ext-build-checker`), do ranking de únicos (`ext-unique-ranking`), de essências (`ext-essences`), de presságios (`ext-omens`) de runas, núcleos e ídolos (`ext-augments`) o gerador de busca do jogo (`ext-game-search`) mods por base (`ext-mods-by-base`), bases (`ext-bases`), gemas (`ext-gems`), campanha (`ext-campaign`), campanha ao vivo (`ext-campaign-now`), história (`ext-lore`), a busca geral (`ext-lookup`) e o filtro de loot (`ext-loot-filter`); todos aparecem no menu de widgets |
+| `main/src/server.ts`                                                                                                                                                                                | `addExtRoutes` (rotas `/ext-api/`) com a janela de login do trade (`openTradeLogin`), o motor do PoB (`PobEngine`) e exclusão desse prefixo do servidor de arquivos estáticos; cache do filtro de loot em `userData/apt-data/loot-filter`; pastas dos sons próprios do filtro (`ext-data/loot-filter/sounds`), copiados para `Overgrim/` ao gravar                                                                                                                                                                                          |
+| `main/src/server.ts`, `renderer/src/ext/ui/dock/ExtDock.vue`                                                                                                                                        | Avisos do projeto (`AppNoticeStore`): escritos no painel do site, publicados na branch `status` por `project-status.yml` e lidos do GitHub, como os dados do jogo                                                                                                                                                                                                                                                                                                                                                                           |
+| `main/src/RemoteLogger.ts`, `main/src/main.ts`, `renderer/src/main.ts`, `web/settings/about.vue`                                                                                                    | Log em arquivo por dia, erro de tela no log e "Fale com a gente" (`main/src/ext/feedback`, `ui/feedback`). O endereço do site é `FEEDBACK_URL`, em `ipc/ext/feedback.ts`; com `null` o botão some. Para testar em dev: `FEEDBACK_DEV_URL`                                                                                                                                                                                                                                                                                                   |
+| `renderer/vite.config.mts`                                                                                                                                                                          | Proxy de `/ext-api` para o main no modo dev; plugins da aba Desenvolvedor (`ext/dev/devtools/vite-plugin.ts`)                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `renderer/ext-dev.html` (arquivo novo)                                                                                                                                                              | Entrada só de desenvolvimento para a bancada `ext/dev/`; não entra no build                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `main/electron-builder.yml`                                                                                                                                                                         | Identidade própria (appId, productName, nome do pacote → pasta de userData separada da do EE2), `publish` neste repo e arte do instalador NSIS                                                                                                                                                                                                                                                                                                                                                                                              |
+| `main/build/icons/*`, `renderer/public/icon.{png,ico}` (binários)                                                                                                                                   | Ícones do addon, gerados por `main/build/ext-brand/generate.mjs` (arte original, sem assets da GGG). Em merge do upstream, ficar com os nossos                                                                                                                                                                                                                                                                                                                                                                                              |
+| `main/src/RemoteLogger.ts`                                                                                                                                                                          | Em dev, repete cada linha do log no terminal                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `main/src/AppTray.ts`, `main/src/windowing/OverlayWindow.ts`, `renderer/index.html`, `web/overlay/LoadingAnimation.vue`, `web/price-check/PriceCheckWindow.vue`, `web/library/settings-library.vue` | Nome exibido do app (`ipc/ext/brand.ts`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `LICENSE`, `.github/ISSUE_TEMPLATE/*`, `.github/FUNDING.yml` (removido)                                                                                                                             | Créditos do fork na licença; formulários de issue deste repo no lugar dos do EE2. Em merge do upstream, ficar com os nossos. Os arquivos de comunidade (`.github/README*.md`, `NOTICE.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `CHANGELOG.md`, `.github/pull_request_template.md`) são novos                                                                                                                                                                                                                            |
+| `renderer/tailwind.config.js`, `renderer/src/web/App.vue`, `web/price-check/trends/PriceTrend.vue`                                                                                                  | Paleta `gray` quente (bronze escuro) no lugar do cinza azulado do EE2, para todas as janelas combinarem com o jogo e com o tema do addon                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `renderer/src/web/settings/about.vue`                                                                                                                                                               | Nome, links de releases/issues deste repo e crédito ao EE2 (MIT) no lugar do contato do mantenedor do EE2                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 
 Onde as configurações ficam na config do EE2 (salva inteira como JSON; o `upgradeConfig` dele
 preserva chaves desconhecidas):
@@ -149,19 +154,20 @@ quando o `tips.ts` roda.
 
 O padrão visual e as peças que o usuário troca estão em [DESIGN.md](DESIGN.md).
 
-- **Tela nova monta com `ext/ui/components`** (`ExtButton`, `ExtInput`, `ExtSelect`, `ExtSwitch`,
-  `ExtCheckbox`, `ExtTabs`, `ExtBadge`, `ExtNote`, `ExtBanner`, `ExtWell`, `ExtSlot`, `ExtSort`). O que
-  muda entre usos é prop, não CSS. `ExtSwitch` liga uma opção na hora; `ExtCheckbox` marca itens.
+- **Tela nova monta com `ext/ui/components`** (`AppButton`, `AppInput`, `AppSelect`, `AppSwitch`,
+  `AppCheckbox`, `AppTabs`, `AppBadge`, `AppCallout`, `AppWindowBanner`, `AppInsetGroup`, `AppItemSlot`, `AppSort`). O que
+  muda entre usos é prop, não CSS. `AppSwitch` liga uma opção na hora; `AppCheckbox` marca itens.
 - **O tema carrega uma vez** (`theme/index.css`, em `App.vue`). Componente não importa `tokens.css` nem
   cria token de cor, espaço ou fonte. Os `Ui*` do EE2 usam as mesmas classes de `theme/controls.css`.
-- **Listas do mercado são ordenáveis:** `composables/sort.ts` (`useSort`) com `ExtSortHeader` em tabela ou
-  `ExtSort` em cartões. Preços em moedas diferentes comparam por `listingDivines`. Item sem valor fica
+- **Listas do mercado são ordenáveis:** `composables/sort.ts` (`useSort`) com `AppSortHeader` em tabela ou
+  `AppSort` em cartões. Preços em moedas diferentes comparam por `listingDivines`. Item sem valor fica
   no fim nas duas direções.
 - A cena `controls` da vitrine mostra todos os componentes; confira nela ao mexer no tema.
 
 ### Limites da GGG para o que o app lê e aperta
 
 Regras em `pathofexile.com/developer/docs` (Third-Party Policy):
+
 - tela e área de transferência: **uma leitura por tecla apertada**. Nada de ficar olhando o que foi
   copiado; use um atalho com a ação `copy-item`, como o "Antes e depois" (`craft-log-hotkey.ts`);
 - macro parte do jogador (nunca de timer, arquivo ou tela) e faz uma ação só no jogo.
@@ -192,11 +198,34 @@ ui  ──►  adapters  ──►  core
 - `adapters` é a única camada que conhece os tipos do EE2 (`ParsedItem`, config) e o IPC.
 - `ui` não chama a rede nem o disco diretamente.
 - Componentes Vue não contêm regra de negócio.
-- A meta é verificar essas regras no lint (`no-restricted-imports` restrito a `src/ext/**`).
+- `ui` fala com o EE2 só por `adapters/ee2/`: nada de `@/web/` numa tela.
+- O ESLint barra quem foge disso (`renderer/eslint.config.mjs`), e `src/ext/architecture.test.ts` confere o resto.
+
+### Estado compartilhado
+
+Estado que mais de um componente usa mora num `*-store.ts` ao lado da tela, com `defineExtStore(id, { scope, state })`.
+
+- `scope` diz quando ele zera sozinho: `character`, `league` ou `build` na troca de cada um. `session` e `app` só zeram
+  quando alguém pede (`resetExtStores`).
+- O reset volta ao estado inicial na memória. **Nunca** apaga o que está salvo no perfil; liste esses arquivos em `stored`.
+- `state` roda de novo a cada reset, então não pode ter efeito. Relógio e variável de módulo vão em `onReset`.
+- Nos testes, `resetExtStores("all")` no `beforeEach`. Com o app em dev, a aba Desenvolvedor lista todas.
+
+### Espera, falha e erro
+
+- Dado que vem de fora usa `useAsyncState` e se desenha com `AppAsyncState`: espera, falha com "Tentar de novo" e vazio.
+- Erro ao desenhar fica dentro da janela dele: o `AppErrorBoundary`, em `Widget.vue`, mostra o aviso e o resto do overlay segue.
+
+### Rotas do processo principal
+
+Cada assunto tem o seu `routes.ts` em `main/src/ext/<assunto>/`, uma lista de `{ method, path, handle }`. O que `handle`
+devolve vira JSON; `undefined` vira 204; para recusar, lance `HttpError(status, código)`. A guarda de origem e o limite do
+corpo ficam em `http/router.ts`, iguais para todas.
 
 ## 4. Fluxos principais
 
 ### Waystone
+
 ```
 hotkey de item-check (EE2) → ParsedItem
   → adapters/ee2-item: propriedades (pack size, raridade…) + mods (ref do stat, roll)
@@ -205,6 +234,7 @@ hotkey de item-check (EE2) → ParsedItem
 ```
 
 ### Build checker
+
 ```
 Referência: .build.json (pasta do jogo) → core/build-plan → etapa do guia para o nível
 Build atual: PoB (colar | pasta) / poe.ninja → core/build-checker
@@ -241,10 +271,12 @@ suportes que faltam, sobram ou não servem (`core/reference/gem-support.ts`).
 (`core/crafting/worn-diagnosis.ts`) e responde se vale mexer (`workshop-verdict.ts`).
 
 ### Destino do item
+
 ```
 price check (raro ou único) → valor: veredito da estimativa (raro) ou faixa de mercado (único)
   → core/pricing/item-destination: trade | conferir o preço | bancada | desencantar | ouro
 ```
+
 Regras do PoE 2 usadas (`DESTINATION_RULES`): a bancada de recuperação rende 1 Lasca do Artífice
 por encaixe e destrói as runas encaixadas; com 10% de qualidade ou mais rende 1 moeda de qualidade a
 cada 5% (Sucata do Armeiro em armadura, Lima do Ferreiro em arma marcial, Gravador do Arcanista em
@@ -258,12 +290,14 @@ resistências, velocidade em botas…) e desconta afixos livres em item de níve
 os tiers altos. Os pesos são iniciais e precisam de calibração com preços reais.
 
 ### Ranking de únicos
+
 ```
 dev ou CI: src/ext/dev/market/fetch-unique-market.mjs → poe.ninja (API de economia, 8 tipos de único)
   → public/ext-data/uniques/market-snapshot.json (embutido no app)
 app: retrato + preço ao vivo do proxy do EE2 (só na mesma liga) + únicos dos dados do jogo
   → core/uniques/ranking: rankUniques → widget "Ranking de únicos" e linha no price check
 ```
+
 A documentação da API do poe.ninja pede que apps desktop não chamem os endpoints direto das
 máquinas dos usuários, que o User-Agent identifique o app e que ninguém faça polling rápido. Por
 isso o app só lê o arquivo embutido e o preço que o EE2 já busca pelo proxy dele. O script faz
@@ -277,6 +311,7 @@ C ≥ 0,1, D abaixo. A partir de 0,1 div o destino sugerido é o trade (`DEFAULT
 O workflow de release atualiza o retrato antes do build; se o pedido falhar, sai o que está no repo.
 
 ### Essências, presságios, runas e tiers de mods
+
 ```
 dev: src/ext/dev/game-data/patch.mjs update       (baixa as fontes e chama os geradores; ver ATUALIZAR.md)
      src/ext/dev/game-data/build-crafting-data.mjs --pob <PathOfBuilding-PoE2> --repoe <repoe-fork/poe2>
@@ -290,6 +325,7 @@ app: core/crafting/essences    → widget "Essências" (guia numa tabela só, se
      core/crafting/augments    → widget "Runas, núcleos e ídolos" (tabela só, com preço)
      core/crafting/mod-tiers   → ModTiers no price check de mágicos e raros
 ```
+
 Fontes: tabelas do Path of Building Community para PoE 2 (licença MIT; dados do jogo © Grinding
 Gear Games), lidas por um leitor mínimo de tabelas Lua (`lua-table.mjs`), e o `base_items.json` do
 RePoE para PoE 2 (exportação dos arquivos do jogo; dados © Grinding Gear Games) para os presságios.
@@ -328,6 +364,7 @@ nunca uma tradução que não bate mais com o efeito.
   EE2; o preço, do cache do poe.ninja que o EE2 já carrega.
 
 ### Gerador de busca do jogo
+
 ```
 public/ext-data/search/blocks.json   (limite de caracteres, propriedades de pedra-guia, mods de vendedor)
 core/search/game-search.ts           (faixas numéricas em regex, trecho que distingue cada linha, montagem)
@@ -337,6 +374,7 @@ adapters/host/game-search.ts         (cola na caixa de busca do jogo pela ação
 ui/search/GameSearchPanel.vue        (uma aba por tipo de busca; o resultado fica preso no pé)
 ui/search/WidgetGameSearch.vue       (widget "ext-game-search")
 ```
+
 A caixa de busca do PoE 2 separa termos por espaço (todos precisam casar), aceita regex dentro de
 aspas, `|` como "ou" e `!` no começo para excluir, sem diferença de caixa, no idioma do cliente. O
 limite (250) fica no `blocks.json`. Cada linha vira o menor trecho de palavras inteiras (5 letras ou
@@ -359,6 +397,7 @@ que o `getConfigForHost` do EE2 junta às dele (ponto [ext] em `web/Config.ts`);
 montador ficam na busca salva para o "Editar".
 
 ### Mods por base
+
 ```
 core/crafting/mods-by-base.ts         (classes e bases, grupos de mods por base e nível, contagens)
 adapters/ee2-data/crafting-text.ts    (tierModText: linha do tier no idioma do EE2, marca o que ficou em inglês)
@@ -367,6 +406,7 @@ ui/crafting/mods-by-base-store.ts     (estado compartilhado: base, nível e mods
 ui/crafting/WidgetModsByBase.vue      (widget "ext-mods-by-base")
 ui/composables/use-open-widget.ts     (abre ou traz para frente um widget pelo tipo)
 ```
+
 Usa os mesmos dados de tiers do price check (`mod-tiers.json`, gerado do PoB). Um grupo é o
 conjunto de mods com a mesma geração e os mesmos stats; os tiers vêm do maior nível para o menor e
 os que pedem nível acima do escolhido ficam apagados. A contagem diz quantos mods (e grupos) podem
@@ -376,6 +416,7 @@ No price check, "Ver mods da base" (`ui/pricing/ModTiers.vue`) grava base, níve
 mods do item (`itemModHashes`) no store e abre o widget; os grupos que o item tem ficam marcados.
 
 ### Guias de consulta (bases, gemas, áreas)
+
 ```
 dev/game-data/build-reference-data.mjs  (gera public/ext-data/reference/*.json do PoB e do RePoE)
 core/reference/bases.ts                 (leitura, colunas por classe, ordenação, variantes rúnicas)
@@ -392,9 +433,15 @@ core/reference/areas.ts                 (áreas por ato, recompensas por área, 
 ui/reference/CampaignPanel.vue          (atos com nível, teleporte e recompensa permanente)
 ui/reference/WidgetCampaign.vue         (widget "ext-campaign")
 ```
+
 O chefe, os baús e os outros ícones de cada área vêm de `reference/area-sights.json`, gerado por
 `dev/game-data/build-area-sights.mjs` a partir das páginas de área do poe2db, com nomes em inglês e
-português. `ui/area/AreaSights.vue` mostra a lista numa linha do painel de experiência.
+português. `ui/area/AreaSights.vue` mostra a lista numa linha do painel de experiência. Chefes e raros têm retrato em
+`images/ext/sights/heads/<nome em inglês>.webp`; sem ele, aparece o desenho do tipo.
+
+O guia de fim de jogo (`endgame/guide.json`) é escrito à mão: etapas, que mapa abrir e a rota das passivas do Atlas, que cita os nós pelo nome em
+inglês. A árvore vem do jogo (`build-atlas-tree.mjs`), e `core/endgame/atlas-tree.ts` calcula o caminho e os pontos de cada passo. O
+`guide.test.ts` falha se um patch mudar o custo da rota. Figura e texto das notáveis de ascendência: `build-passive-notes.mjs`.
 
 O jogo não escreve no log que um chefe morreu, mas escreve as falas dele. `core/reference/boss-fights.ts`
 usa isso: a fala de morte (`lastWords`, do RePoE) dá certeza; sem ela, quem ouviu duas falas e saiu da
@@ -408,7 +455,7 @@ bônus permanentes e lista os que ficaram em áreas já passadas. O da sessão d
 (`ui/map-session/SessionOverview.vue`, `core/reference/session-overview.ts`) junta as sessões encerradas; o
 lucro fica separado por moeda e só conta as sessões com lançamento. Os nomes dos mapas vêm de
 `reference/map-names.json` (`dev/game-data/build-map-names.mjs`), pelo id do log. Número com título usa
-`ExtStat` dentro de `<ul class="ext-stats">`.
+`AppStat` dentro de `<ul class="ext-stats">`.
 
 As batalhas da liga (ids `Conquerors_…`) entram no mesmo arquivo, com ato e nível próprios. Sair vivo de
 uma delas depois de 45 s conta como provavelmente vencida.
@@ -443,6 +490,7 @@ liga (Runeforged, Runemastered) ficam escondidas por padrão. O `patch.mjs updat
 geradores.
 
 ### Campanha ao vivo
+
 ```
 core/reference/campaign-progress.ts   (status no ato, conta de XP do EE2, bônus do log para recompensa)
 adapters/storage/campaign-progress.ts (recompensas pegas por personagem, em arquivo do perfil)
@@ -450,6 +498,7 @@ ui/reference/campaign-live.ts         (estado vindo do log: área, nível da ár
 ui/reference/CampaignNowPanel.vue     (janela compacta: onde está, XP e o que falta no ato)
 ui/reference/WidgetCampaignNow.vue    (widget "ext-campaign-now")
 ```
+
 O `useClientLog` do EE2 chama `handleCampaignLogEvent` a cada linha. `load-zone` traz o id da área
 (em minúsculas; as variantes juntadas pelo gerador ficam em `alias`), `level-up` e
 `permanent-bonus` trazem o nome do personagem. O nível do personagem é o do próprio `useClientLog`,
@@ -460,6 +509,7 @@ na janela ou no guia da campanha, que também destaca a área atual. A leitura d
 EE2 (`readClientLog`); a janela explica e tem um botão para ligar.
 
 ### História
+
 ```
 core/lore/lore.ts                       (parser do lore.json: atos, personagens, links e retratos da wiki)
 core/lore/unlock.ts                     (o que abre: ato e área mais adiantada na ordem da campanha)
@@ -467,6 +517,7 @@ adapters/storage/campaign-furthest.ts   (área mais adiantada por personagem, em
 ui/lore/LorePanel.vue                   (janela: um ato por aba, personagens e chefes já encontrados)
 ui/lore/WidgetLore.vue                  (widget "ext-lore")
 ```
+
 Os textos ficam em `public/ext-data/lore/lore.json`, escritos à mão com nossas palavras e marcados
 como rascunho até alguém conferir na wiki. Retratos são URLs da wiki carregadas na hora; o parser
 recusa qualquer outro host. A cada `load-zone`, `campaign-live.ts` guarda a área mais adiantada do
@@ -477,6 +528,7 @@ quem tem história na área atual. `namePt` é o nome no jogo em português; as 
 que abre quando o personagem chega nela). O PoE 1 fica em `poe1.json` (`core/lore/poe1.ts`).
 
 ### Busca geral ("Procurar tudo")
+
 ```
 core/lookup/lookup.ts                 (índice e ordem: nome exato, começo do nome, palavra do nome, texto)
 ui/lookup/use-lookup-index.ts         (monta o índice uma vez com os dados de todos os guias)
@@ -487,6 +539,7 @@ ui/lookup/WidgetLookup.vue            (widget "ext-lookup")
 adapters/host/lookup-hotkey.ts        (atalho salvo em AddonSettings.lookup.hotkey)
 ui/crafting/guide-query-store.ts      (busca de essências, presságios, runas e ranking fora do componente)
 ```
+
 O atalho vira uma ação `trigger-event` com `focusOverlay`: o processo main foca o overlay e avisa a
 janela, que abre (ou cria) a "Procurar tudo" e foca a caixa. Enter grava o nome no estado do guia
 (`guideQueries`, `basesState`, `gemsState`, `campaignState`), tira filtros que esconderiam a linha
@@ -494,6 +547,7 @@ e abre o widget do guia. Um guia que não carregou só fica fora do índice. A l
 que a coisa faz (`LookupRow.lines`), o preço e o carrinho; o texto em português também entra no índice.
 
 ### Comprar no trade sem sair da janela
+
 ```
 core/trade/buy-query.ts        (busca por nome: item, gema, único ou base; só compra imediata)
 ui/trade/trade-store.ts        (o que o diálogo mostra: `openTradeDialog`)
@@ -503,14 +557,17 @@ ui/trade/BuyButton.vue         (o carrinho)
 ui/trade/PriceCell.vue         (última coluna de toda tabela: preço e carrinho)
 ui/pricing/PriceTag.vue        (preço com o ícone da orb)
 ```
+
 Um clique faz uma busca; nada repete nem viaja sozinho.
 
 ### Janelinhas flutuantes
+
 Os widgets do EE2 `item-search`, `library` e `stash-search` guardam a própria lógica e desenham os
-painéis de `ui/floating/` (Preço rápido, Contador de craft e Buscas do baú), com `ExtFrame corners-only`.
+painéis de `ui/floating/` (Preço rápido, Contador de craft e Buscas do baú), com `AppWindowFrame corners-only`.
 
 ### Moldura, aviso e fontes
-- `ui/components/ExtFrame.vue` envolve o painel de cada widget do addon com enfeites em SVG
+
+- `ui/layouts/AppWindowFrame.vue` envolve o painel de cada widget do addon com enfeites em SVG
   desenhados para o projeto (sem arte do jogo). O painel guarda a própria borda e rolagem; a
   moldura ocupa 14px em cima e embaixo e 10px dos lados, e os enfeites não pegam o mouse.
 - `ui/about/AboutAddon.vue` (seção "Sobre e fontes" da página do addon) mostra o aviso de que o
@@ -527,26 +584,32 @@ painéis de `ui/floating/` (Preço rápido, Contador de craft e Buscas do baú),
 - **Erros esperados** (arquivo inválido, API fora do ar) são `Result` do `neverthrow`, que o EE2 já usa.
   Exceções ficam para bugs.
 - **Nomes:** arquivos em `kebab-case`, tipos em `PascalCase`, funções em `camelCase` com verbo
-  (`parseBuildPlan`, `evaluateWaystone`). Termos do jogo em inglês, iguais aos dos dados.
+  (`parseBuildPlan`, `evaluateWaystone`). Termos do jogo em inglês, iguais aos dos dados. Componente e layout
+  compartilhado começa com `App`. Nome diz o que guarda: nada de `a`, `x` ou `v`.
+- **Tela com até 450 linhas.** Passou disso, divida por assunto: contas num `use-*.ts`, uma seção num componente. O estilo vai
+  junto do elemento; `:is()` num `<style scoped>` do pai ainda alcança o filho.
 - **Textos de UI** sempre via i18n (EN e PT-BR), nunca hardcoded.
-- **Formatação e lint:** Prettier e ESLint do upstream, sem regras a menos.
-- **Comentários e testes em português**; identificadores em inglês. Comentários explicam o porquê.
+- **Formatação e lint:** Prettier e ESLint do upstream, sem regras a menos. As de leitura do addon estão em
+  `renderer/eslint.reading.mjs`: chaves sempre, respiro entre blocos, saída cedo no lugar de `else` e até 4 níveis.
+- **Comentários e testes em português**; identificadores em inglês. Comentário explica o porquê, curto: `/** */` em cima de
+  declaração, `//` na linha de uma armadilha dentro da função.
 - **Dependências novas** só com justificativa: cada uma muda o `package-lock.json` do upstream e gera
   conflito em toda sincronização.
 
 ## 6. Testes
 
-| Camada | Tipo | Ferramenta |
-|--------|------|------------|
-| `core` | Unitário com fixtures reais (EN e PT-BR) | Vitest do renderer |
-| JSONs padrão | Validação estrutural + todo stat citado existe nos dados do EE2 | Vitest |
-| `adapters` | Contrato contra respostas gravadas e itens reais | Vitest |
+| Camada         | Tipo                                                            | Ferramenta                              |
+| -------------- | --------------------------------------------------------------- | --------------------------------------- |
+| `core`         | Unitário com fixtures reais (EN e PT-BR)                        | Vitest do renderer                      |
+| JSONs padrão   | Validação estrutural + todo stat citado existe nos dados do EE2 | Vitest                                  |
+| `adapters`     | Contrato contra respostas gravadas e itens reais                | Vitest                                  |
 | `main/src/ext` | Rotas HTTP reais e processos reais (Node como "programa de IA") | Vitest do renderer em `tests/main-ext/` |
-| `ui` | Componentes críticos | Vitest + Vue Test Utils |
+| `ui`           | Componentes críticos                                            | Vitest + Vue Test Utils                 |
 
 - Testes ficam ao lado do código (`*.test.ts`); fixtures compartilhados em `fixtures/`.
 - Todo bug de parsing ganha um fixture novo antes da correção.
-- CI (`.github/workflows/addon-ci.yml`): testes, typecheck e build em todo push na `main`.
+- CI (`.github/workflows/addon-ci.yml`): testes, tipos, lint, formato e build em todo push na `main`. Lint e formato cobrem
+  `renderer/src/ext`, `main/src/ext`, `ipc/ext` e `tests/main-ext`.
 
 ## 7. Configurações e tema
 
@@ -638,8 +701,8 @@ Duas peças globais, ligadas em `web/App.vue`, valem para todas as telas, as do 
 - `ui/input-debounce.ts` segura o evento `input` dos campos de texto por 200 ms e o solta uma vez. Enter,
   Esc, sair do campo ou clicar solta na hora. Não crie outro debounce por tela. Enquanto espera, o campo fica
   com `composing`, que o `v-model` do Vue respeita; um campo com `:value` próprio precisa fazer como o
-  `ExtInput`, senão um redesenho apaga o que foi digitado.
-- `ui/components/ExtScrollTop.vue` acha a área rolada e mostra a setinha no canto dela.
+  `AppInput`, senão um redesenho apaga o que foi digitado.
+- `ui/components/ui/AppScrollTop.vue` acha a área rolada e mostra a setinha no canto dela.
 
 ## Aviso de etapa e respec do guia
 
@@ -708,8 +771,8 @@ guarda parte de cada grupo, que abre com o mouse em cima. Dentro da aba a janela
 (`innerScreen`, `innerBox`) e só `give` volta às medidas da tela inteira. O que fica sobre o jogo com o
 overlay fechado (faixa de experiência) não usa o respiro.
 
-`ExtFrame` desenha os cantos em toda janela e os ornamentos do meio só no lado que encosta na borda do
-monitor (`core/layout/frame-edges.ts`, medido em `ui/components/use-frame-edges.ts`).
+`AppWindowFrame` desenha os cantos em toda janela e os ornamentos do meio só no lado que encosta na borda do
+monitor (`core/layout/frame-edges.ts`, medido em `ui/layouts/use-frame-edges.ts`).
 
 ## Qual janela usar
 
@@ -750,6 +813,13 @@ Sem o log, vale a versão que o
 (`snapshot.json`) e a ligação de cada texto com o que ele usa (`basis.json`). `vocabulary.json` guarda os nomes fixos que
 o código espera nos dados: nome novo ou sumido falha o teste e barra a publicação. `pob-names.mjs` traduz os que só
 mudaram na fonte.
+
+## Inspetor da tela
+
+Botão "Inspecionar" no canto de baixo (ou Ctrl+Shift+X), só com o `dev.cmd` rodando. O mouse mostra classes, medidas, o nível de espaço do
+tema e o arquivo do componente; o clique prende o elemento para mudar classes e valores, nele ou em todos da mesma classe. Nada vai para o
+código: cada mudança fica guardada neste computador, mesmo se a tela recarregar, e "Copiar mudanças" leva todas num JSON com o
+arquivo, o elemento, o antes e o depois. As de uma classe inteira voltam a valer ao recarregar; as de um elemento só ficam na lista. Fica em `renderer/src/ext/dev/inspector`, fora do build.
 
 ## Aba Desenvolvedor
 

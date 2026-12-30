@@ -1,5 +1,5 @@
 import { shallowRef } from "vue";
-import { useLeagues } from "@/web/background/Leagues";
+import { useLeagues } from "../../adapters/ee2/leagues";
 import {
   rankUniques,
   type MarketSnapshot,
@@ -26,10 +26,12 @@ const usesLive = shallowRef(false);
 export function useUniqueRanking() {
   async function refresh() {
     const loaded = await loadUniqueMarket();
+
     if (loaded.isErr()) {
       error.value = loaded.error;
       return;
     }
+
     error.value = null;
     snapshot.value = loaded.value;
     catalog.value ??= uniqueCatalog();

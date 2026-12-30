@@ -1,13 +1,37 @@
+import { shallowRef } from "vue";
 import {
   itemIcon,
   localItemName,
   tierModText,
 } from "../../adapters/ee2-data/crafting-text";
+import { loadOmenTranslations } from "../../adapters/ext-data/load-crafting-data";
 import type { FitReason } from "../../core/build-checker/build-fit";
 import type { CraftOptionId } from "../../core/crafting/craft-options";
 import type { Advice } from "../../core/crafting/item-diagnosis";
-import type { Omen } from "../../core/crafting/omens";
+import {
+  omenEffect,
+  type Omen,
+  type OmenTranslations,
+} from "../../core/crafting/omens";
 import { useExtI18n } from "../i18n";
+
+const omenTranslations = shallowRef<OmenTranslations>({});
+let omenTranslationsLoaded = false;
+
+function ensureOmenTranslations() {
+  if (omenTranslationsLoaded) {
+    return;
+  }
+
+  omenTranslationsLoaded = true;
+  loadOmenTranslations()
+    .then((result) => {
+      if (result.isOk()) {
+        omenTranslations.value = result.value;
+      }
+    })
+    .catch(() => undefined);
+}
 
 /**
  * Texto, ícone e chips de cada passo do diagnóstico de crafting. A Oficina mostra o
@@ -113,7 +137,8 @@ const COMMON = new Set<string>([
 ]);
 
 export function useWorkshopSteps() {
-  const { t } = useExtI18n();
+  const { t, locale } = useExtI18n();
+  ensureOmenTranslations();
   const currencyName = (id: keyof typeof CURRENCY) =>
     localItemName(CURRENCY[id]);
 
@@ -144,6 +169,7 @@ export function useWorkshopSteps() {
         return t("upgrade.workshop.reasons.priority", [reason.rank]);
     }
   }
+
   const reasonsText = (reasons: FitReason[]) =>
     reasons.map(reasonText).join("; ");
 
@@ -152,7 +178,7 @@ export function useWorkshopSteps() {
       name: localItemName(omen.name),
       ref: omen.name,
       icon: itemIcon(omen.name),
-      detail: omen.text,
+      detail: omenEffect(omen, omenTranslations.value, locale.value).text,
     }));
   const side = (value: "prefix" | "suffix" | "any") =>
     t(`upgrade.workshop.side.${value}`);
@@ -178,27 +204,31 @@ export function useWorkshopSteps() {
       trackable: !later,
       later,
     };
-    const w = (key: string, args: unknown[] = []) =>
+    const entry = (key: string, args: unknown[] = []) =>
       t(`upgrade.workshop.advice.${key}`, args);
+
     switch (advice.kind) {
       case "locked":
         return {
           ...base,
-          text: w(`locked.${advice.reason}`),
+          text: entry(`locked.${advice.reason}`),
           trackable: false,
         };
       case "unique":
         return {
           ...base,
-          text: w("unique", [currencyName("vaal")]),
+          text: entry("unique", [currencyName("vaal")]),
           trackable: false,
         };
       case "make-magic":
-        return { ...base, text: w("make-magic", [currencyName("transmute")]) };
+        return {
+          ...base,
+          text: entry("make-magic", [currencyName("transmute")]),
+        };
       case "essence":
         return {
           ...base,
-          text: w(advice.perfect ? "essence-perfect" : "essence"),
+          text: entry(advice.perfect ? "essence-perfect" : "essence"),
           picks: advice.essences.map((pick) => ({
             name: localItemName(pick.essence.name),
             ref: pick.essence.name,
@@ -211,33 +241,36 @@ export function useWorkshopSteps() {
           omens: omenChips(advice.omens),
         };
       case "regal":
-        return { ...base, text: w("regal", [currencyName("regal")]) };
+        return { ...base, text: entry("regal", [currencyName("regal")]) };
       case "fracture":
         return {
           ...base,
           text: advice.odds
-            ? w("fracture-odds", [
+            ? entry("fracture-odds", [
                 currencyName("fracture"),
                 advice.odds.useful,
                 advice.odds.total,
               ])
             : advice.mod
-              ? w("fracture", [currencyName("fracture"), advice.mod])
-              : w("fracture-later", [currencyName("fracture")]),
+              ? entry("fracture", [currencyName("fracture"), advice.mod])
+              : entry("fracture-later", [currencyName("fracture")]),
         };
       case "exalt":
         return {
           ...base,
           text: advice.refill
-            ? w("exalt-refill", [currencyName("exalted")])
+            ? entry("exalt-refill", [currencyName("exalted")])
             : advice.steered
-              ? w("exalt-steer", [currencyName("exalted"), side(advice.side)])
-              : w("exalt", [currencyName("exalted"), side(advice.side)]),
+              ? entry("exalt-steer", [
+                  currencyName("exalted"),
+                  side(advice.side),
+                ])
+              : entry("exalt", [currencyName("exalted"), side(advice.side)]),
           pools: (advice.pools ?? []).map((pool) => ({
             side: pool.side,
             summary: pool.useful.length
-              ? w("pool", [side(pool.side), pool.useful.length, pool.total])
-              : w("pool-none", [side(pool.side), pool.total]),
+              ? entry("pool", [side(pool.side), pool.useful.length, pool.total])
+              : entry("pool-none", [side(pool.side), pool.total]),
             useful: pool.useful.map((mod) => tierModText(mod.text).text),
           })),
           omens: omenChips(advice.omens),
@@ -246,16 +279,16 @@ export function useWorkshopSteps() {
         return {
           ...base,
           text: advice.refill
-            ? w("desecrate-refill")
+            ? entry("desecrate-refill")
             : advice.instead
-              ? w("desecrate-instead", [currencyName("exalted")])
-              : w("desecrate", [side(advice.side)]),
+              ? entry("desecrate-instead", [currencyName("exalted")])
+              : entry("desecrate", [side(advice.side)]),
           omens: omenChips(advice.omens),
         };
       case "annul":
         return {
           ...base,
-          text: w(advice.mods.length ? "annul" : "annul-later", [
+          text: entry(advice.mods.length ? "annul" : "annul-later", [
             currencyName("annul"),
           ]),
           list: advice.mods,
@@ -264,23 +297,26 @@ export function useWorkshopSteps() {
       case "quality":
         return {
           ...base,
-          text: w("quality", [currencyName(advice.currency), advice.quality]),
+          text: entry("quality", [
+            currencyName(advice.currency),
+            advice.quality,
+          ]),
         };
       case "socket":
         return {
           ...base,
-          text: w("socket", [
+          text: entry("socket", [
             currencyName("socket"),
             advice.current,
             advice.max,
           ]),
         };
       case "done":
-        return { ...base, text: w("done"), trackable: false };
+        return { ...base, text: entry("done"), trackable: false };
       case "vaal":
         return {
           ...base,
-          text: w("vaal", [currencyName("vaal")]),
+          text: entry("vaal", [currencyName("vaal")]),
           omens: omenChips(advice.omens),
         };
     }

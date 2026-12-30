@@ -38,29 +38,41 @@ export function parseTranslationOutput(
 ): Result<string[], string> {
   const start = output.indexOf("[");
   const end = output.lastIndexOf("]");
-  if (start === -1 || end < start) return err("no JSON array in the answer");
+
+  if (start === -1 || end < start) {
+    return err("no JSON array in the answer");
+  }
 
   let parsed: unknown;
+
   try {
     parsed = JSON.parse(output.slice(start, end + 1));
-  } catch (e) {
-    return err(`invalid JSON: ${(e as Error).message}`);
+  } catch (error) {
+    return err(`invalid JSON: ${(error as Error).message}`);
   }
-  if (!Array.isArray(parsed) || !parsed.every((s) => typeof s === "string")) {
+
+  if (
+    !Array.isArray(parsed) ||
+    !parsed.every((text) => typeof text === "string")
+  ) {
     return err("the answer is not an array of strings");
   }
+
   if (parsed.length !== expectedCount) {
     return err(`expected ${expectedCount} strings, got ${parsed.length}`);
   }
+
   return ok(parsed);
 }
 
 /** Chave estável de cache para um texto num idioma (FNV-1a de 32 bits + tamanho). */
 export function translationCacheKey(text: string, lang: UiLang): string {
   let hash = 0x811c9dc5;
+
   for (let i = 0; i < text.length; i++) {
     hash ^= text.charCodeAt(i);
     hash = Math.imul(hash, 0x01000193) >>> 0;
   }
+
   return `${lang}:${hash.toString(16).padStart(8, "0")}:${text.length}`;
 }

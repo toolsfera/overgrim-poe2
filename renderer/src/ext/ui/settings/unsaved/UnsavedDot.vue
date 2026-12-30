@@ -28,11 +28,19 @@ const props = defineProps<{
 
 const { t } = useExtI18n();
 
-// Prop booleana ausente vira `false` no Vue: `dirty` só força a mostrar. Sem `k`,
-// quem manda é só o `dirty` (comparações feitas pela própria página).
+/**
+ * Prop booleana ausente vira `false` no Vue: `dirty` só força a mostrar. Sem
+ * `k`, quem manda é só o `dirty` (comparações feitas pela própria página).
+ */
 const show = computed(() => {
-  if (props.dirty) return true;
-  if (props.k === undefined) return false;
+  if (props.dirty) {
+    return true;
+  }
+
+  if (props.k === undefined) {
+    return false;
+  }
+
   return isFieldDirty(props.obj, props.k, props.base);
 });
 </script>
@@ -43,9 +51,9 @@ const show = computed(() => {
   flex-shrink: 0;
   width: 0.5rem;
   height: 0.5rem;
-  margin-left: 0.375rem;
+  margin-left: var(--ext-space-2);
   border-radius: 9999px;
-  background: #fb923c; /* orange-400 */
+  background: var(--ext-verdict-caution);
   vertical-align: middle;
   align-self: center; /* dentro de rótulos flex (ui-checkbox) */
   cursor: help;

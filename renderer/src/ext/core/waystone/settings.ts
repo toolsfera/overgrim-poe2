@@ -22,6 +22,7 @@ export function readWaystoneSettings(raw: unknown): WaystoneSettings {
   if (typeof raw !== "object" || raw === null) {
     return { ...DEFAULT_WAYSTONE_SETTINGS, overrides: [] };
   }
+
   const obj = raw as Record<string, unknown>;
   return {
     damagePresetId: stringOrNull(obj.damagePresetId),
@@ -48,7 +49,10 @@ function stringOrNull(value: unknown): string | null {
 }
 
 function isValidOverride(value: unknown): value is UserModOverride {
-  if (typeof value !== "object" || value === null) return false;
+  if (typeof value !== "object" || value === null) {
+    return false;
+  }
+
   const obj = value as Record<string, unknown>;
   const severities: unknown[] = [1, 2, 3] satisfies Severity[];
   return (
@@ -71,9 +75,17 @@ export function applyOverrideChoice(
   choice: OverrideChoice,
   severity?: Severity,
 ): UserModOverride[] {
-  const rest = overrides.filter((o) => o.statRef !== statRef);
-  if (choice === "preset") return rest;
+  const rest = overrides.filter((override) => override.statRef !== statRef);
+
+  if (choice === "preset") {
+    return rest;
+  }
+
   const next: UserModOverride = { statRef, decision: choice };
-  if (choice === "warning" && severity !== undefined) next.severity = severity;
+
+  if (choice === "warning" && severity !== undefined) {
+    next.severity = severity;
+  }
+
   return [...rest, next];
 }

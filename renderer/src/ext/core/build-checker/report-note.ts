@@ -14,15 +14,23 @@ export function gemsNote(
   lowGems: number,
   hasGuide: boolean,
 ): ReportNote {
-  if (swaps) return { key: "pending", n: swaps, count: swaps };
-  if (lowGems) return { key: "low", n: lowGems, count: lowGems };
+  if (swaps) {
+    return { key: "pending", n: swaps, count: swaps };
+  }
+
+  if (lowGems) {
+    return { key: "low", n: lowGems, count: lowGems };
+  }
+
   return hasGuide
     ? { key: "pending", n: 0, count: 0 }
     : { key: "compare", n: 0 };
 }
 
 export function gearNote(pending: number, hasGuide: boolean): ReportNote {
-  if (pending || hasGuide)
+  if (pending || hasGuide) {
     return { key: "pending", n: pending, count: pending };
+  }
+
   return { key: "fine", n: 0 };
 }

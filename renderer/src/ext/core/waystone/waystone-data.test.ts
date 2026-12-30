@@ -37,7 +37,7 @@ describe("presets padrão de waystone", () => {
           readPublicFile(`ext-data/waystone/presets/${file}`),
         )._unsafeUnwrap().axis,
     );
-    expect(axes.filter((a) => a === "base")).toHaveLength(1);
+    expect(axes.filter((axis) => axis === "base")).toHaveLength(1);
     expect(axes).toContain("damage");
     expect(axes).toContain("defense");
   });
@@ -48,7 +48,7 @@ describe("presets padrão de waystone", () => {
     )._unsafeUnwrap();
 
     expect(`${preset.id}.json`).toBe(file);
-    const refs = preset.mods.map((m) => m.statRef);
+    const refs = preset.mods.map((mod) => mod.statRef);
     expect(refs.filter((ref) => !knownStats.has(ref))).toEqual([]);
     expect(refs.filter((ref) => !isAreaMod(ref))).toEqual([]);
     expect(new Set(refs).size).toBe(refs.length);

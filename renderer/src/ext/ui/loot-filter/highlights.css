@@ -50,7 +50,7 @@
   height: 100%;
   min-height: 2.75rem;
   padding: var(--ext-space-1) var(--ext-space-2);
-  border: 1px solid var(--ext-line);
+  border: 1px solid transparent;
   border-radius: var(--ext-radius);
   background: var(--ext-panel-raised);
 }
@@ -59,37 +59,25 @@
   height: 2rem;
   object-fit: contain;
 }
-/* Lista salva: só o ícone e o rótulo. As ações aparecem no item sob o mouse. */
-.hl-item--quiet {
-  position: relative;
-  grid-template-columns: 2rem minmax(0, 1fr);
-  border-color: transparent;
-  background: none;
+/* O item inteiro abre o visual dele. */
+.hl-item--pick {
+  cursor: pointer;
 }
-/* Por cima do fim do nome, em vez de guardar lugar para botões escondidos. */
-.hl-item--quiet .hl-actions {
-  position: absolute;
-  right: var(--ext-space-1);
+.hl-item--pick:hover {
+  border-color: var(--ext-edge-on);
 }
-.hl-item--quiet:is(:hover, :focus-within),
-.hl-item--quiet:is(:hover, :focus-within) .hl-actions {
-  background: var(--ext-panel-raised);
-}
-.hl-item--quiet:not(:hover, :focus-within)
-  .hl-action:not(.hl-action--on, [aria-pressed="true"]) {
-  opacity: 0;
+.hl-item--pick[data-on] {
+  border-color: var(--ext-gold);
+  background: var(--ext-selected);
 }
 /* Sem ícone nos dados do jogo: o conteúdo ocupa o lugar dele. */
 .hl-item--plain {
   grid-template-columns: minmax(0, 1fr) auto;
 }
-.hl-item--quiet.hl-item--plain {
-  grid-template-columns: minmax(0, 1fr);
-}
 .hl-body {
   display: grid;
   justify-items: start;
-  gap: 0.125rem;
+  gap: var(--ext-space-1);
   min-width: 0;
 }
 /* Nome que não cabe termina em "…"; o rótulo mostra o nome inteiro ao passar o mouse. */
@@ -98,6 +86,9 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.hl-body > .hl-detail {
+  white-space: normal;
 }
 .hl-detail {
   color: var(--ext-muted);

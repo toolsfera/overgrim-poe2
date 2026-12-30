@@ -6,7 +6,7 @@
     :data-quiet="joint?.active.value"
   >
     <h4>
-      <ExtIcon :name="ICON[tone]" />{{ t(`craft_log.advice.${advice}.title`) }}
+      <AppIcon :name="ICON[tone]" />{{ t(`craft_log.advice.${advice}.title`) }}
     </h4>
     <p>
       {{
@@ -24,16 +24,18 @@
         })
       }}
     </p>
+    <EndgameFinish v-if="showFinish" :item="item" />
   </section>
 </template>
 
 <script setup lang="ts">
-import ExtIcon from "../components/ExtIcon.vue";
+import AppIcon from "../components/ui/AppIcon.vue";
 import { computed } from "vue";
 import type { ParsedItem } from "@/parser";
 import { useExtI18n } from "../i18n";
 import { useJointView } from "../pricing/joint-view";
 import { useOrbAdvice } from "../pricing/use-orb-advice";
+import EndgameFinish from "./EndgameFinish.vue";
 
 /** Mais um orbe ou parar? A mesma conta do Ctrl+E, resumida em uma decisão. */
 const props = defineProps<{ item: ParsedItem }>();
@@ -41,10 +43,18 @@ const { t } = useExtI18n();
 
 const { advice, potential, otherPiece } = useOrbAdvice(() => props.item);
 const joint = useJointView();
+const showFinish = computed(
+  () =>
+    advice.value === "equip" ||
+    advice.value === "full" ||
+    advice.value === "worn-full" ||
+    Boolean(joint?.answer.value?.worn),
+);
 
 const TONE = {
   "equip": "good",
   "equip-more": "good",
+  "worn-full": "good",
   "go": "good",
   "risky": "warn",
   "short": "bad",
@@ -62,12 +72,12 @@ const tone = computed(() => (advice.value ? TONE[advice.value] : "warn"));
 .ext-orb {
   --tone: var(--ext-verdict-run);
   display: grid;
-  gap: var(--ext-space-1);
-  padding: var(--ext-space-2) var(--ext-space-3);
-  border: 1px solid color-mix(in srgb, var(--tone) 55%, transparent);
+  gap: var(--ext-space-2);
+  padding: var(--ext-pad-part);
   border-radius: var(--ext-radius);
-  background: var(--ext-panel-raised);
-  font-size: var(--ext-text-sm);
+  background: var(--ext-surface);
+  font-size: var(--ext-text-md);
+  line-height: 1.5;
 }
 .ext-orb[data-tone="warn"] {
   --tone: var(--ext-verdict-caution);
@@ -77,15 +87,15 @@ const tone = computed(() => (advice.value ? TONE[advice.value] : "warn"));
 }
 .ext-orb h4 {
   color: var(--tone);
-  font: 1rem var(--ext-font-display);
+  font: var(--ext-text-lg) var(--ext-font-display);
 }
 .ext-orb h4 i {
   margin-inline-end: var(--ext-space-2);
   font-size: 0.85em;
 }
+/* Com a resposta na faixa do topo, a cor fica só no ícone. */
 .ext-orb[data-quiet="true"] h4 {
   color: var(--ext-ink);
-  font: 0.875rem/1.35 var(--ext-font-body);
 }
 .ext-orb[data-quiet="true"] h4 i {
   color: var(--tone);

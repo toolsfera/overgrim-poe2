@@ -25,14 +25,19 @@ export interface UniqueFit {
 export function useUniqueFit(mods: Ref<Map<string, UniqueMods>>) {
   const guide = computed(() => {
     const out = new Map<string, number>();
+
     for (const slot of selectedBuild.value?.plan?.slots ?? []) {
-      if (!slot.uniqueName) continue;
+      if (!slot.uniqueName) {
+        continue;
+      }
+
       const from = slot.levels.min ?? 1;
       out.set(
         slot.uniqueName,
         Math.min(from, out.get(slot.uniqueName) ?? from),
       );
     }
+
     return out;
   });
   const own = computed(

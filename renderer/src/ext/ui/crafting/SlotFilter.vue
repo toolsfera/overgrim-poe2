@@ -33,7 +33,9 @@ const props = defineProps<{
     slots: ReadonlyArray<{ id: string; label: string }>;
   }>;
 }>();
-const emit = defineEmits<{ (e: "update:modelValue", slot: string): void }>();
+const emit = defineEmits<{
+  (event: "update:modelValue", slot: string): void;
+}>();
 const { t } = useExtI18n();
 const worn = useWornPieces();
 
@@ -91,6 +93,7 @@ const known = computed(() =>
 const wornArt = computed(() => {
   const all = known.value.flatMap((group) => group.slots);
   const art = new Map<string, string>();
+
   for (const piece of worn.value) {
     const itemClass = filterClassOfBase(piece.base) ?? "";
     const slot = all.find(
@@ -98,8 +101,12 @@ const wornArt = computed(() => {
         CLASS_OF_SLOT[id] === itemClass ||
         MORE_CLASSES[id]?.includes(itemClass),
     );
-    if (slot && !art.has(slot.id)) art.set(slot.id, piece.icon ?? slot.art);
+
+    if (slot && !art.has(slot.id)) {
+      art.set(slot.id, piece.icon ?? slot.art);
+    }
   }
+
   return art;
 });
 const shown = computed(() =>

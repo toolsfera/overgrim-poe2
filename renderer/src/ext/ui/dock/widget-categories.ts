@@ -56,13 +56,19 @@ const FOLLOWS: Record<string, string> = {
 
 function keepSequences<T>(items: T[], typeOf: (item: T) => string): T[] {
   const sorted = [...items];
+
   for (const [type, before] of Object.entries(FOLLOWS)) {
     const from = sorted.findIndex((item) => typeOf(item) === type);
-    if (from < 0 || !sorted.some((item) => typeOf(item) === before)) continue;
+
+    if (from < 0 || !sorted.some((item) => typeOf(item) === before)) {
+      continue;
+    }
+
     const [moved] = sorted.splice(from, 1);
-    const at = sorted.findIndex((item) => typeOf(item) === before);
-    sorted.splice(at + 1, 0, moved);
+    const index = sorted.findIndex((item) => typeOf(item) === before);
+    sorted.splice(index + 1, 0, moved);
   }
+
   return sorted;
 }
 

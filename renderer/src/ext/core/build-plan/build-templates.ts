@@ -38,10 +38,15 @@ export function parseBuildTemplates(
         slots: Object.fromEntries(
           Object.keys(slots).map((slot) => [
             slot,
-            optionalArray(slots, slot, `${path}.slots`).map((text, at) => {
-              if (typeof text !== "string")
-                throw new FieldError(`${path}.slots.${slot}[${at}]`, "string");
-              return parseStatPriority(at + 1, text);
+            optionalArray(slots, slot, `${path}.slots`).map((text, index) => {
+              if (typeof text !== "string") {
+                throw new FieldError(
+                  `${path}.slots.${slot}[${index}]`,
+                  "string",
+                );
+              }
+
+              return parseStatPriority(index + 1, text);
             }),
           ]),
         ),

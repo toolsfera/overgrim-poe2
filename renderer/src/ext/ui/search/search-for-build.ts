@@ -16,11 +16,17 @@ export async function searchForBuild(
       ? buildItemSearch({
           slots: build.slots,
           level: build.character.level,
-          goodValues: new Map(blocks.vendor.map((b) => [b.ref, b.min])),
+          goodValues: new Map(
+            blocks.vendor.map((block) => [block.ref, block.min]),
+          ),
           resolve: resolveStatText,
           maxLength: blocks.maxLength,
         })
       : "";
-  if (text) pasteInGameSearch(text);
-  else showToast({ severity: "info", summary: t("build_search.no_guide") });
+
+  if (text) {
+    pasteInGameSearch(text);
+  } else {
+    showToast({ severity: "info", summary: t("build_search.no_guide") });
+  }
 }

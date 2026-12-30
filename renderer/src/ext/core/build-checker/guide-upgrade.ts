@@ -38,9 +38,12 @@ export function upgradeMinMatches(stats: number): number {
 export function topUpgradeStats(stats: readonly UpgradeStat[]): UpgradeStat[] {
   const seen = new Set<string>();
   return [...stats]
-    .sort((a, b) => a.rank - b.rank)
+    .sort((left, right) => left.rank - right.rank)
     .filter((stat) => {
-      if (seen.has(stat.id)) return false;
+      if (seen.has(stat.id)) {
+        return false;
+      }
+
       seen.add(stat.id);
       return true;
     })
@@ -62,7 +65,10 @@ function statGroups(
   stats: readonly UpgradeStat[],
   strictness: UpgradeStrictness,
 ) {
-  if (!stats.length) return [{ type: "and", filters: [] }];
+  if (!stats.length) {
+    return [{ type: "and", filters: [] }];
+  }
+
   if (strictness === "loose" || stats.length < 3) {
     return [
       {
@@ -72,6 +78,7 @@ function statGroups(
       },
     ];
   }
+
   const [top, ...rest] = stats;
   const more = Math.min(strictness === "strict" ? 3 : 2, rest.length);
   return [
@@ -88,7 +95,10 @@ export function guideUpgradeQuery(
   search: GuideUpgradeSearch,
   strictness: UpgradeStrictness = "loose",
 ) {
-  if (search.uniqueName) return uniqueQuery(search.uniqueName, search.category);
+  if (search.uniqueName) {
+    return uniqueQuery(search.uniqueName, search.category);
+  }
+
   const stats = topUpgradeStats(search.stats);
   const level =
     search.level && Number.isFinite(search.level) && search.level > 0

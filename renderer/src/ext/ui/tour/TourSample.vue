@@ -4,16 +4,16 @@
     :data-moving="moving || undefined"
     aria-hidden="true"
   >
-    <ExtBadge tone="gold" :label="t('tour.sample.tag')" />
+    <AppBadge tone="gold" :label="t('tour.sample.tag')" />
     <div class="ext-tsample__gems">
       <header>
         <h3>{{ t("build_checker.gems.pinned_name") }}</h3>
-        <ExtIcon name="eye" />
+        <AppIcon name="eye" />
       </header>
       <p v-for="[take, put, gain] in SWAPS" :key="take">
         <img :src="gemIcon(take)" alt="" />
         <span class="ext-tsample__out">{{ localGemName(take) }}</span>
-        <ExtIcon name="arrow-right" />
+        <AppIcon name="arrow-right" />
         <img :src="gemIcon(put)" alt="" />
         <span>{{ localGemName(put) }}</span>
         <b>{{ gain }}</b>
@@ -25,13 +25,13 @@
     :data-moving="moving || undefined"
     aria-hidden="true"
   >
-    <ExtBadge tone="gold" :label="t('tour.sample.tag')" />
+    <AppBadge tone="gold" :label="t('tour.sample.tag')" />
     <XpStrip :level="44" known :area="45" show-exp :editable="false">
       <div class="ext-tsample__sights">
         <span v-for="[kind, name, done] in SIGHTS" :key="kind">
           <img :src="sightIcon(kind)" alt="" />
           {{ t(`tour.sample.${name}`) }}
-          <ExtIcon v-if="done" name="check" />
+          <AppIcon v-if="done" name="check" />
         </span>
       </div>
     </XpStrip>
@@ -41,7 +41,7 @@
 <script setup lang="ts">
 import { gemIcon, localGemName } from "../../adapters/ee2-data/gem-text";
 import { sightIcon } from "../area/sight-chips";
-import { ExtBadge, ExtIcon } from "../components";
+import { AppBadge, AppIcon } from "../components";
 import { useExtI18n } from "../i18n";
 import XpStrip from "../leveling/XpStrip.vue";
 
@@ -73,8 +73,7 @@ const SIGHTS = [
 }
 .ext-tsample--gems {
   top: 9%;
-  left: 50%;
-  margin-left: -14rem;
+  left: calc(50% - 14rem);
   width: 28rem;
 }
 /* Acima da paginação do tour, perto de onde ela fica no jogo. */

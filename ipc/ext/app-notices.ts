@@ -33,8 +33,8 @@ export interface AppNotice {
 const LEVELS: readonly string[] = ["info", "attention", "urgent"];
 const VERSION = /^(?:\d{1,4}\.\d{1,4}\.\d{1,4})?$/;
 
-const isRecord = (v: unknown): v is Record<string, unknown> =>
-  !!v && typeof v === "object" && !Array.isArray(v);
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  !!value && typeof value === "object" && !Array.isArray(value);
 
 /** `https://site` e `https://site/...`, nunca `https://site.outro.com`. */
 function isInside(homes: readonly string[], url: string): boolean {
@@ -45,29 +45,63 @@ function isInside(homes: readonly string[], url: string): boolean {
 }
 
 function bothLanguages(raw: unknown, limit: number) {
-  if (!isRecord(raw)) return null;
+  if (!isRecord(raw)) {
+    return null;
+  }
+
   const { pt, en } = raw;
-  if (typeof pt !== "string" || typeof en !== "string") return null;
-  if (!pt.trim() || !en.trim()) return null;
+
+  if (typeof pt !== "string" || typeof en !== "string") {
+    return null;
+  }
+
+  if (!pt.trim() || !en.trim()) {
+    return null;
+  }
+
   return { pt: pt.slice(0, limit), en: en.slice(0, limit) };
 }
 
 function readNotice(raw: unknown, homes: readonly string[]): AppNotice | null {
-  if (!isRecord(raw)) return null;
+  if (!isRecord(raw)) {
+    return null;
+  }
+
   const { id, level, url, since, until, expiresAt } = raw;
   const title = bothLanguages(raw.title, APP_NOTICES_LIMITS.title);
   const text = bothLanguages(raw.text, APP_NOTICES_LIMITS.text);
-  if (!title || !text) return null;
-  if (typeof id !== "string" || !/^[a-z0-9-]{1,40}$/.test(id)) return null;
-  if (typeof level !== "string" || !LEVELS.includes(level)) return null;
-  if (typeof url !== "string" || (url && !isInside(homes, url))) return null;
-  if (typeof since !== "string" || !VERSION.test(since)) return null;
-  if (typeof until !== "string" || !VERSION.test(until)) return null;
+
+  if (!title || !text) {
+    return null;
+  }
+
+  if (typeof id !== "string" || !/^[a-z0-9-]{1,40}$/.test(id)) {
+    return null;
+  }
+
+  if (typeof level !== "string" || !LEVELS.includes(level)) {
+    return null;
+  }
+
+  if (typeof url !== "string" || (url && !isInside(homes, url))) {
+    return null;
+  }
+
+  if (typeof since !== "string" || !VERSION.test(since)) {
+    return null;
+  }
+
+  if (typeof until !== "string" || !VERSION.test(until)) {
+    return null;
+  }
+
   if (
     typeof expiresAt !== "string" ||
     (expiresAt && Number.isNaN(Date.parse(expiresAt)))
-  )
+  ) {
     return null;
+  }
+
   return {
     id,
     level: level as AppNoticeLevel,
@@ -88,8 +122,14 @@ export function readAppNotices(
   raw: unknown,
   homes: readonly string[],
 ): AppNotice[] | null {
-  if (!isRecord(raw) || raw.schema !== APP_NOTICES_SCHEMA) return null;
-  if (!Array.isArray(raw.notices)) return null;
+  if (!isRecord(raw) || raw.schema !== APP_NOTICES_SCHEMA) {
+    return null;
+  }
+
+  if (!Array.isArray(raw.notices)) {
+    return null;
+  }
+
   return raw.notices
     .slice(0, APP_NOTICES_LIMITS.notices)
     .flatMap((notice) => readNotice(notice, homes) ?? []);
@@ -97,18 +137,23 @@ export function readAppNotices(
 
 /** A versão do jogo que o projeto viu sair, junto dos avisos; `null` se o arquivo não disser. */
 export function readLatestGame(raw: unknown): string | null {
-  if (!isRecord(raw) || raw.schema !== APP_NOTICES_SCHEMA) return null;
+  if (!isRecord(raw) || raw.schema !== APP_NOTICES_SCHEMA) {
+    return null;
+  }
+
   const { game } = raw;
   return typeof game === "string" && /^\d+\.\d+\.\d+[a-z]?$/.test(game)
     ? game
     : null;
 }
 
-function compareVersions(a: string, b: string): number {
+function compareVersions(left: string, right: string): number {
   // "0.2.0-beta.1" conta como 0.2.0.
-  const [x, y] = [a, b].map((v) => v.split("-")[0].split(".").map(Number));
-  const at = x.findIndex((part, i) => part !== y[i]);
-  return at < 0 ? 0 : x[at] - y[at];
+  const [leftParts, rightParts] = [left, right].map((version) =>
+    version.split("-")[0].split(".").map(Number),
+  );
+  const index = leftParts.findIndex((part, i) => part !== rightParts[i]);
+  return index < 0 ? 0 : leftParts[index] - rightParts[index];
 }
 
 /** Os que valem para esta versão do app, agora. */

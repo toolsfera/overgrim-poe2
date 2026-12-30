@@ -1,90 +1,8 @@
 <template>
   <div class="ext-listings">
-    <p v-if="!league" class="ext-listings__muted">
-      {{ t("upgrade.no_league") }}
-    </p>
-    <p v-else-if="loading && !rows" class="ext-listings__muted" role="status">
-      <ExtIcon name="spinner" spin />
-      {{ t("trade_dialog.searching") }}
-    </p>
-    <ExtNote
-      v-if="error"
-      tone="warn"
-      :text="t('next_upgrade.error', { message: error })"
-    />
-
-    <template v-if="rows">
-      <HideoutNotice :needs-login="rows.length > 0 && !signedIn" />
-      <p v-if="!rows.length" class="ext-listings__muted">
-        {{ t("trade_dialog.none") }}
-      </p>
-      <table v-else class="ext-listings__table">
-        <thead>
-          <tr>
-            <th>{{ stacked ? t("trade_dialog.amount") : "" }}</th>
-            <th>{{ t("trade_dialog.seller") }}</th>
-            <th class="ext-listings__num">{{ t("trade_dialog.price") }}</th>
-            <th v-if="stacked" class="ext-listings__num">
-              {{ t("trade_dialog.each") }}
-            </th>
-            <th />
-          </tr>
-        </thead>
-        <tbody>
-          <template v-for="row in rows" :key="row.id">
-            <tr>
-              <td>
-                <span class="ext-listings__item">
-                  <img v-if="row.icon" :src="row.icon" alt="" />
-                  <template v-if="stacked">{{ row.stack }}×</template>
-                  <template v-else-if="row.level">{{
-                    t("trade_dialog.level_n", { n: row.level })
-                  }}</template>
-                </span>
-              </td>
-              <td>
-                <span class="ext-listings__seller">{{ row.seller }}</span>
-                <span class="ext-listings__muted">{{ row.listed }}</span>
-              </td>
-              <td class="ext-listings__price ext-listings__num">
-                <PriceTag :amount="row.amount" :currency="row.currency" />
-              </td>
-              <td v-if="stacked" class="ext-listings__muted ext-listings__num">
-                <PriceTag
-                  :amount="row.amount / row.stack"
-                  :currency="row.currency"
-                />
-              </td>
-              <td class="ext-listings__go">
-                <HideoutTravelButton
-                  v-if="travelEnabled && row.hideoutToken"
-                  :id="row.id"
-                  :token="row.hideoutToken"
-                />
-                <ExtButton
-                  v-else-if="row.buyUrl"
-                  small
-                  :href="row.buyUrl"
-                  icon="external"
-                  :hint="t('next_upgrade.buy_title')"
-                  :label="t('next_upgrade.buy')"
-                />
-              </td>
-            </tr>
-            <!-- Única e base mudam de um anúncio para outro: os mods entram embaixo. -->
-            <tr v-if="row.mods.length" class="ext-listings__mods">
-              <td :colspan="columns">
-                <span v-for="(mod, i) in row.mods" :key="i">{{ mod }}</span>
-              </td>
-            </tr>
-          </template>
-        </tbody>
-      </table>
-    </template>
-
-    <footer class="ext-listings__foot">
+    <header class="ext-listings__head">
       <span class="ext-listings__muted">
-        <span v-if="reference" class="ext-listings__reference">
+        <span v-if="reference && !exchange" class="ext-listings__reference">
           {{ t("trade_dialog.reference") }}
           <PriceTag :divines="reference" />
         </span>
@@ -92,16 +10,7 @@
           {{ t("trade_dialog.found", { shown: rows.length, total }) }}
         </template>
       </span>
-      <ExtButton
-        v-if="pending.length"
-        small
-        variant="ghost"
-        icon="chevron-down"
-        :loading="loadingMore"
-        :label="t('next_upgrade.more')"
-        @click="loadMore"
-      />
-      <ExtButton
+      <AppButton
         small
         variant="ghost"
         icon="refresh"
@@ -109,7 +18,7 @@
         :label="t('next_upgrade.again')"
         @click="search"
       />
-      <ExtButton
+      <AppButton
         v-if="tradeUrl"
         small
         :href="tradeUrl"
@@ -117,7 +26,159 @@
         :hint="t('next_upgrade.open_site_hint')"
         :label="t('next_upgrade.open_site')"
       />
-    </footer>
+    </header>
+    <p v-if="!league" class="ext-listings__muted">
+      {{ t("upgrade.no_league") }}
+    </p>
+    <AppLoader
+      v-else-if="loading && !rows"
+      class="ext-listings__wait"
+      :label="t('trade_dialog.searching')"
+    />
+    <AppCallout
+      v-if="error"
+      tone="warn"
+      :text="t('next_upgrade.error', { message: error })"
+    />
+
+    <TradeExchange
+      v-if="exchange && league"
+      :item="target.ref"
+      :tag="exchange"
+      :league="league"
+    />
+    <template v-if="rows">
+      <HideoutNotice :needs-login="false" />
+      <p v-if="!rows.length && !tag" class="ext-listings__muted">
+        {{ t("trade_dialog.none") }}
+      </p>
+      <template v-else-if="rows.length">
+        <!-- O que não muda de um anúncio para outro aparece uma vez só. -->
+        <p v-if="table.same.length" class="ext-listings__same">
+          <span>{{ t("trade_dialog.same") }}</span>
+          <b v-for="line in table.same" :key="line">{{ line }}</b>
+        </p>
+        <table class="ext-table ext-table--stack ext-listings__table">
+          <thead>
+            <tr>
+              <th scope="col" :aria-sort="ariaSort('price')">
+                <AppSortHeader
+                  :sort="sort"
+                  k="price"
+                  :label="t('trade_dialog.price')"
+                  @sort="sortBy"
+                />
+              </th>
+              <th v-if="stacked" scope="col" class="ext-table__num">
+                {{ t("trade_dialog.stack") }}
+              </th>
+              <th v-if="leveled" scope="col" class="ext-table__num">
+                {{ t("trade_dialog.level") }}
+              </th>
+              <th
+                v-for="(column, i) in table.columns"
+                :key="column.key"
+                scope="col"
+                class="ext-table__num ext-listings__stat"
+                :aria-sort="ariaSort(modKeys[i])"
+              >
+                <AppSortHeader
+                  :sort="sort"
+                  :k="modKeys[i]"
+                  :label="labelOf(column.label)"
+                  @sort="sortBy"
+                />
+              </th>
+              <th scope="col">{{ t("trade_dialog.seller") }}</th>
+              <th scope="col" />
+            </tr>
+          </thead>
+          <tbody>
+            <template v-for="row in sorted" :key="row.id">
+              <tr>
+                <td class="ext-listings__price" data-lead>
+                  <PriceTag :amount="row.amount" :currency="row.currency" />
+                  <small v-if="stacked && row.stack > 1">
+                    {{ t("trade_dialog.each") }}
+                    <PriceTag
+                      :amount="row.amount / row.stack"
+                      :currency="row.currency"
+                    />
+                  </small>
+                </td>
+                <td
+                  v-if="stacked"
+                  class="ext-table__num"
+                  :data-label="t('trade_dialog.stack')"
+                >
+                  {{ row.stack }}×
+                </td>
+                <td
+                  v-if="leveled"
+                  class="ext-table__num"
+                  :data-label="t('trade_dialog.level')"
+                >
+                  {{ row.level }}
+                </td>
+                <td
+                  v-for="(cell, i) in row.cells"
+                  :key="i"
+                  class="ext-table__num ext-listings__value"
+                  :data-label="labelOf(table.columns[i].label)"
+                  :data-best="(cell && cell.value === best[i]) || undefined"
+                  :title="
+                    cell && cell.value === best[i]
+                      ? t('trade_dialog.best')
+                      : undefined
+                  "
+                >
+                  {{ cell?.text ?? "" }}
+                </td>
+                <td
+                  class="ext-listings__seller"
+                  :data-label="t('trade_dialog.seller')"
+                >
+                  <span>{{ row.seller }}</span>
+                  <small>{{ row.listed }}</small>
+                </td>
+                <td class="ext-listings__go">
+                  <HideoutTravelButton
+                    v-if="travelEnabled && row.hideoutToken"
+                    :id="row.id"
+                    :token="row.hideoutToken"
+                  />
+                  <AppButton
+                    v-else-if="row.buyUrl"
+                    small
+                    :href="row.buyUrl"
+                    icon="external"
+                    :hint="t('next_upgrade.buy_title')"
+                    :label="t('next_upgrade.buy')"
+                  />
+                </td>
+              </tr>
+              <!-- Mods que só alguns anúncios têm (bases, corrompidos). -->
+              <tr v-if="row.rest.length" class="ext-table__aside">
+                <td :colspan="width">
+                  <ul class="ext-listings__mods">
+                    <li v-for="(mod, i) in row.rest" :key="i">{{ mod }}</li>
+                  </ul>
+                </td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+      </template>
+      <AppButton
+        v-if="pending.length"
+        small
+        class="ext-listings__more"
+        icon="chevron-down"
+        :loading="loadingMore"
+        :label="t('next_upgrade.more')"
+        @click="loadMore"
+      />
+    </template>
   </div>
 </template>
 
@@ -127,15 +188,21 @@ export default { name: "ExtTradeListings" };
 
 <script setup lang="ts">
 import { computed, onMounted } from "vue";
-import type { PricingResult } from "@/web/price-check/trade/pathofexile-trade";
-import { ExtButton, ExtIcon, ExtNote } from "../components";
+import { ITEM_BY_REF } from "@/assets/data";
+import type { PricingResult } from "../../adapters/ee2/trade";
+import { AppButton, AppLoader, AppCallout, AppSortHeader } from "../components";
 import { priceByName } from "../../adapters/ee2-data/known-uniques";
+import { tradeLineBetter } from "../../adapters/ee2-data/trade-stat-ref";
+import { bestValues, listingTable } from "../../core/trade/listing-columns";
 import { useExtI18n } from "../i18n";
 import { travelEnabled } from "../pricing/hideout-travel";
 import HideoutNotice from "../pricing/HideoutNotice.vue";
 import HideoutTravelButton from "../pricing/HideoutTravelButton.vue";
 import PriceTag from "../pricing/PriceTag.vue";
+import { plainPriority } from "../pricing/priority-label";
 import { describeTarget, type TradeTarget } from "./trade-store";
+import TradeExchange from "./TradeExchange.vue";
+import { useListingSort, type Listing } from "./use-listing-sort";
 import { useTradeSearch } from "./use-trade-search";
 
 /** Anúncios de uma coisa pelo nome, do mais barato. Busca uma vez ao abrir: o clique foi no carrinho. */
@@ -145,6 +212,12 @@ const props = defineProps<{
 const { t } = useExtI18n();
 const described = computed(() => describeTarget(props.target));
 const query = computed(() => described.value.query);
+/** Moeda, essência, presságio...: tem código na troca em quantidade. */
+const tag = computed(() =>
+  props.target.kind === "item"
+    ? ITEM_BY_REF("ITEM", props.target.ref)?.[0]?.tradeTag
+    : undefined,
+);
 
 const {
   league,
@@ -154,12 +227,16 @@ const {
   total,
   rows,
   pending,
-  signedIn,
   siteFor,
   tradeUrl,
   search,
   loadMore,
 } = useTradeSearch(() => [query.value], rowOf);
+
+/** Sem anúncio avulso, a caixa mostra a cotação no lugar da lista. */
+const exchange = computed(() =>
+  error.value || rows.value?.length === 0 ? tag.value : undefined,
+);
 
 onMounted(() => {
   search().catch(() => undefined);
@@ -167,7 +244,6 @@ onMounted(() => {
 
 /** Moeda, runa e presságio vêm em pilha: aí importa a quantidade e o preço de cada um. */
 const stacked = computed(() => props.target.kind === "item");
-const columns = computed(() => (stacked.value ? 5 : 4));
 
 /** Média do poe.ninja, em divines, para saber se o anúncio está caro. */
 const reference = computed(() =>
@@ -180,21 +256,6 @@ const reference = computed(() =>
         props.target.ref,
       ),
 );
-
-interface Listing {
-  id: string;
-  stack: number;
-  level?: string;
-  icon?: string;
-  amount: number;
-  currency: string;
-  seller: string;
-  listed: string;
-  hideoutToken?: string;
-  mods: string[];
-  /** O site só com este vendedor, para comprar por lá. */
-  buyUrl?: string;
-}
 
 function rowOf(result: PricingResult): Listing {
   const display = result.displayItem;
@@ -219,13 +280,35 @@ function rowOf(result: PricingResult): Listing {
       ? [
           ...(display?.implicitMods ?? []),
           ...(display?.explicitMods ?? []),
-        ].map((line) => line.text)
+        ].map((line) => ({
+          text: line.text,
+          better: tradeLineBetter(line.hash, line.text),
+        }))
       : [],
     buyUrl: result.accountName
       ? siteFor(sellerQuery(result.accountName))
       : undefined,
   };
 }
+
+const leveled = computed(() => rows.value?.some((row) => row.level) ?? false);
+
+const table = computed(() =>
+  listingTable((rows.value ?? []).map((row) => row.mods)),
+);
+const best = computed(() => bestValues(table.value));
+/** O título da coluna: o texto do mod sem o número. */
+const labelOf = plainPriority;
+/** Preço, vendedor e botão, mais o que esta busca mostra. */
+const width = computed(
+  () =>
+    3 +
+    Number(stacked.value) +
+    Number(leveled.value) +
+    table.value.columns.length,
+);
+
+const { modKeys, sort, sorted, sortBy, ariaSort } = useListingSort(rows, table);
 
 /** A mesma busca, só com os anúncios deste vendedor. */
 function sellerQuery(account: string) {
@@ -245,48 +328,91 @@ function sellerQuery(account: string) {
 
 <style scoped>
 .ext-listings {
-  display: flex;
-  flex-direction: column;
-  gap: var(--ext-space-2);
+  display: grid;
+  gap: var(--ext-space-3);
 }
 .ext-listings__muted {
   margin: 0;
   color: var(--ext-muted);
   font-size: 0.8125rem;
 }
-.ext-listings__table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.9375rem;
-  font-variant-numeric: tabular-nums;
-}
-.ext-listings__table th {
-  padding: var(--ext-space-1) var(--ext-space-2);
+.ext-listings__same {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ext-space-1) var(--ext-space-3);
+  margin: 0;
+  padding: var(--ext-space-2) var(--ext-space-3);
+  border-radius: var(--ext-radius);
+  background: var(--ext-surface);
   color: var(--ext-muted);
-  font-size: 0.8125rem;
+  font-size: var(--ext-text-sm);
+}
+.ext-listings__same b {
+  color: var(--ext-rarity-magic);
   font-weight: normal;
-  text-align: start;
 }
-.ext-listings__table td {
-  padding: var(--ext-space-2);
-  border-top: 1px solid var(--ext-line);
+.ext-listings__table {
+  margin: 0;
 }
-.ext-listings__table .ext-listings__num {
-  text-align: end;
+.ext-listings__table small {
+  display: block;
+  color: var(--ext-muted);
+  font-size: var(--ext-text-xs);
+}
+.ext-listings__table > thead th {
+  vertical-align: bottom;
+  font-size: var(--ext-text-sm);
+}
+/* O nome do atributo é comprido: quebra em até três linhas para a coluna ficar estreita. */
+.ext-listings__stat {
+  max-width: 9rem;
+  line-height: 1.25;
+}
+.ext-listings__stat :deep(.ext-sorthead) {
+  white-space: normal;
+  text-align: right;
 }
 .ext-listings__price {
   color: var(--ext-gold);
+  font-size: var(--ext-text-lg);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.ext-listings__item {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--ext-space-2);
+.ext-listings__value {
+  color: var(--ext-rarity-magic);
 }
-.ext-listings__item img {
-  width: 2.25rem;
-  height: 2.25rem;
-  object-fit: contain;
+.ext-listings__value[data-best] {
+  color: var(--ext-verdict-run);
+  font-weight: 600;
+}
+.ext-listings__seller > span {
+  display: block;
+  overflow: hidden;
+  max-width: 12rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ext-listings__go {
+  width: 1%;
+  white-space: nowrap;
+}
+.ext-listings__mods {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 0 var(--ext-space-4);
+  margin: 0;
+  padding: 0 0 var(--ext-space-2);
+  color: var(--ext-rarity-magic);
+  font-size: var(--ext-text-sm);
+  list-style: none;
+}
+/* A altura de uma lista curta: a caixa não pula quando os anúncios chegam. */
+.ext-listings__wait {
+  min-height: 22rem;
+}
+.ext-listings__more {
+  justify-self: center;
 }
 .ext-listings__reference {
   display: inline-flex;
@@ -294,30 +420,13 @@ function sellerQuery(account: string) {
   gap: var(--ext-space-1);
   margin-inline-end: var(--ext-space-2);
 }
-.ext-listings__seller {
-  margin-inline-end: var(--ext-space-2);
-}
-.ext-listings__go {
-  text-align: end;
-  white-space: nowrap;
-}
-.ext-listings__mods td {
-  padding-top: 0;
-  border-top: 0;
-  color: var(--ext-rarity-magic);
-  font-size: 0.8125rem;
-}
-.ext-listings__mods span {
-  display: block;
-}
-.ext-listings__foot {
+.ext-listings__head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--ext-space-2);
-  padding-top: var(--ext-space-2);
 }
-.ext-listings__foot > span {
+.ext-listings__head > span {
   flex: 1 1 14rem;
 }
 </style>

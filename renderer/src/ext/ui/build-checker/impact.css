@@ -1,13 +1,11 @@
 /* "O que ajuda", no Verificador: a mesma folha para a tela e os dois lados dela. */
-.ext-impact {
-  display: grid;
-  gap: var(--ext-space-3);
-  container: impact / inline-size;
-}
-.ext-impact p,
-.ext-impact h2,
-.ext-impact__box h3 {
+.ext-impact :is(p, h2, h3, ul) {
   margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ext-impact > :is(.ext-impact__muted, .ext-loader) {
+  padding: var(--ext-pad-box);
 }
 .ext-impact__muted {
   color: var(--ext-muted);
@@ -24,7 +22,7 @@
   align-items: center;
   gap: var(--ext-space-3);
   padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-line);
+  border: var(--ext-report-hairline);
   border-radius: var(--ext-radius);
   background: var(--ext-well);
 }
@@ -40,170 +38,19 @@
   color: var(--ext-muted);
   overflow-wrap: anywhere;
 }
-.ext-impact__source {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--ext-space-1) var(--ext-space-4);
-  color: var(--ext-muted);
-  font-size: var(--ext-text-md);
-}
-.ext-impact__source > span {
-  cursor: help;
-}
-.ext-impact__source strong {
-  margin-left: var(--ext-space-1);
-  color: var(--ext-ink);
-  font-size: var(--ext-text-lg);
-}
-/* Os cartões das habilidades, com lugar para o nome e o dano. */
-.ext-impact .ext-impact__skills {
-  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
-}
-.ext-impact__skills .ext-piece {
-  color: var(--ext-ink);
-  font-size: var(--ext-text-md);
-}
-.ext-impact__skills .ext-piece > span {
-  padding-inline: var(--ext-space-1);
-}
-/* Aqui a peça é só escolha: o dano vai em texto, sem tarja verde em todas. */
-.ext-impact .ext-impact__skills .ext-piece__state {
-  background: none;
-  color: var(--ext-muted);
-  font-size: var(--ext-text-sm);
-}
-.ext-impact__skills .ext-piece:has([data-idle]):not(:hover) {
-  opacity: var(--ext-dim);
-}
-.ext-impact__hero {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--ext-space-3) var(--ext-space-4);
-  padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-bronze);
-  border-radius: var(--ext-radius);
-  background: var(--ext-panel-raised);
-}
-.ext-impact__hero h2 {
-  color: var(--ext-gold);
-  font: normal var(--ext-text-hero) / 1.2 var(--ext-font-display);
-}
-.ext-impact__hero h2 small {
-  display: block;
-  color: var(--ext-muted);
-  font: var(--ext-text-md) var(--ext-font-body);
-}
-.ext-impact__hero > p:not(.ext-impact__dps) {
-  flex: 1 1 20rem;
-}
-.ext-impact__dps {
-  margin-left: auto !important;
-  color: var(--ext-muted);
-}
-.ext-impact__dps strong {
-  margin-right: var(--ext-space-1);
-  color: var(--ext-ink);
-  font: normal 2rem/1 var(--ext-font-display);
-}
-.ext-impact__sides {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr));
-  align-items: start;
-  gap: var(--ext-space-3);
-}
-.ext-impact__box {
-  display: grid;
-  gap: var(--ext-space-2);
-  min-width: 0;
-  padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
-  container: impact / inline-size;
-}
-.ext-impact__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ext-space-2);
-}
-.ext-impact__using + .ext-impact__head {
-  margin-top: var(--ext-space-3);
-}
-.ext-impact__head h3 {
-  color: var(--ext-ink);
-  font: normal var(--ext-text-box) var(--ext-font-display);
-}
-.ext-impact__head h3 small {
-  margin-left: var(--ext-space-2);
-  color: var(--ext-muted);
-  font: var(--ext-text-sm) var(--ext-font-body);
-}
-.ext-impact__filter {
+.ext-impact__cut {
   display: flex;
   align-items: center;
   gap: var(--ext-space-2);
-  color: var(--ext-muted);
-  font-size: var(--ext-text-sm);
-}
-.ext-impact__using {
-  display: grid;
-  gap: var(--ext-space-1);
-}
-.ext-impact__box ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-/* A conta nova está a caminho: a lista antiga fica, apagada. */
-.ext-impact__box [data-stale] {
-  opacity: var(--ext-dim);
-}
-.ext-impact__out {
-  padding: 0 var(--ext-space-2);
-  border-radius: var(--ext-radius);
-  background: var(--ext-gold);
-  color: var(--ext-bg);
-  font-size: var(--ext-text-sm);
-}
-/* Guarda o lugar, para a coluna não andar quando a escolha muda. */
-.ext-impact__out[data-on="false"] {
-  visibility: hidden;
-}
-.ext-impact__plus {
-  justify-content: center;
-  width: 2rem;
-  color: var(--ext-gold);
-}
-.ext-impact__cut,
-.ext-impact__types {
-  display: flex;
-  align-items: center;
-  gap: 2px;
   color: var(--ext-muted);
   font-size: var(--ext-text-sm);
   white-space: nowrap;
+  min-width: 5.5rem;
 }
-.ext-impact__cut {
-  min-width: 4.75rem;
-}
-.ext-impact__cut img,
-.ext-impact__types img {
+.ext-impact__cut img {
   width: 1.5rem;
   height: 1.5rem;
   object-fit: contain;
-}
-.ext-impact__types {
-  justify-content: flex-end;
-  min-width: 7.5rem;
-  cursor: help;
-}
-.ext-impact__types img {
-  filter: brightness(1.35);
 }
 .ext-impact__foot {
   display: flex;
@@ -215,14 +62,14 @@
 .ext-impact__chips {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--ext-space-1);
+  gap: var(--ext-space-2);
 }
 .ext-impact__chips li {
   display: flex;
   align-items: center;
   gap: var(--ext-space-2);
   padding: var(--ext-pad-chip);
-  border: 1px solid var(--ext-line);
+  border: var(--ext-report-hairline);
   border-radius: var(--ext-radius);
   line-height: 1.2;
 }
@@ -244,12 +91,206 @@
 }
 .ext-impact__nothing li {
   break-inside: avoid;
-  padding: 2px 0;
+  padding: var(--ext-space-1) 0;
 }
-.ext-impact__caution {
-  margin: 0;
-  padding-inline-start: var(--ext-space-2);
-  border-inline-start: 2px solid var(--ext-verdict-caution);
-  color: var(--ext-verdict-caution);
-  font-size: 0.875rem;
+
+/* --- Lista das habilidades --- */
+.ext-impact__list {
+  padding: var(--ext-space-4);
+}
+.ext-impact__list h3 {
+  padding: 0 var(--ext-space-1) var(--ext-space-2);
+  color: var(--ext-ink);
+  font: normal var(--ext-text-lg) var(--ext-font-display);
+}
+.ext-impact__list > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  gap: var(--ext-space-2);
+}
+.ext-impact__list > .ext-impact__life {
+  padding: var(--ext-space-3) var(--ext-space-1) 0;
+  color: var(--ext-muted);
+}
+.ext-impact__life strong {
+  color: var(--ext-ink);
+}
+
+/* --- Ficha da escolhida --- */
+.ext-impact__sheet {
+  container: impact / inline-size;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ext-impact__hero {
+  position: sticky;
+  top: var(--ext-sticky-top, 0px);
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ext-space-2) var(--ext-space-4);
+  padding: var(--ext-pad-part);
+  background: color-mix(in srgb, var(--ext-bg) 72%, var(--ext-panel));
+}
+.ext-impact__hero img {
+  width: 3.25rem;
+  height: 3.25rem;
+  object-fit: contain;
+}
+.ext-impact__hero h2 {
+  flex: 1 1 10rem;
+  min-width: 0;
+  color: var(--ext-gold);
+  font: normal var(--ext-text-hero) / 1.2 var(--ext-font-display);
+}
+.ext-impact__dps {
+  color: var(--ext-muted);
+}
+.ext-impact__dps strong {
+  color: var(--ext-ink);
+  font: normal var(--ext-text-hero) / 1 var(--ext-font-display);
+}
+.ext-impact__note {
+  display: grid;
+  justify-items: start;
+  gap: var(--ext-space-3);
+  max-width: 44rem;
+  padding: var(--ext-pad-box);
+  color: var(--ext-muted);
+}
+.ext-impact__sides {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--ext-space-3);
+  padding: 0 var(--ext-space-3) var(--ext-space-3);
+}
+.ext-impact__duel {
+  --ext-duel-art: 3.5rem;
+  --ext-duel-art-wide: 4.5rem;
+  margin-inline: calc(-1 * var(--ext-space-3));
+}
+.ext-impact__gain {
+  text-align: end;
+}
+.ext-impact__gain strong {
+  color: var(--ext-verdict-run);
+  font: normal 1.75rem/1.1 var(--ext-font-display);
+}
+/* Cada assunto na sua superfície, com o mesmo recuo e espaço entre eles. */
+.ext-impact__col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--ext-space-3);
+}
+.ext-impact__part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--ext-space-4);
+  min-width: 0;
+  padding: var(--ext-pad-part);
+  border-radius: var(--ext-radius);
+  background: color-mix(in srgb, var(--ext-ink) 4%, transparent);
+}
+.ext-impact__part > .ext-button {
+  justify-self: start;
+}
+.ext-impact__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ext-space-2) var(--ext-space-4);
+}
+.ext-impact__head h3 {
+  color: var(--ext-ink);
+  font: normal var(--ext-text-box) / 1.3 var(--ext-font-display);
+}
+.ext-impact__head > small,
+.ext-impact__filter {
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
+}
+.ext-impact__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ext-space-3) var(--ext-space-5);
+}
+.ext-impact__filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ext-space-3);
+}
+.ext-impact__part ul:not(.ext-impact__chips, .ext-impact__nothing) {
+  display: grid;
+  gap: var(--ext-space-2);
+}
+/* A linha já tem o fundo dela. */
+.ext-impact__part .ext-list > li {
+  border: 0;
+  background: none;
+}
+/* A conta nova está a caminho: a lista antiga fica, apagada. */
+.ext-impact__part [data-stale] {
+  opacity: var(--ext-dim);
+}
+/* Todos do mesmo tamanho, em colunas. */
+.ext-impact__using {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: var(--ext-space-2);
+}
+.ext-impact__use {
+  justify-content: flex-start;
+  gap: var(--ext-space-3);
+  height: auto;
+  min-height: 3.5rem;
+  padding: var(--ext-space-2) var(--ext-space-3);
+  text-align: start;
+  white-space: normal;
+}
+.ext-impact__use img {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+}
+.ext-impact__use .ext-icon {
+  flex: none;
+  justify-content: center;
+  width: 2rem;
+  color: var(--ext-gold);
+}
+.ext-impact__use span {
+  color: var(--ext-ink);
+  line-height: 1.3;
+}
+.ext-impact__use em {
+  margin-inline-start: var(--ext-space-2);
+  color: var(--ext-verdict-run);
+  font-size: var(--ext-text-sm);
+  font-style: normal;
+}
+.ext-impact__use small {
+  display: block;
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
+}
+@container impact (min-width: 50rem) {
+  .ext-impact__sides {
+    grid-template: auto 1fr / repeat(2, minmax(0, 1fr));
+  }
+  .ext-impact__sides > .ext-impact__part {
+    height: fit-content;
+  }
+  .ext-impact__duel {
+    grid-column: 1 / -1;
+  }
 }

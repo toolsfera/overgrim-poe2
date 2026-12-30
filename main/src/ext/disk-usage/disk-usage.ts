@@ -29,15 +29,25 @@ export async function measureDiskUsage(
 
 /** Arquivo que some ou não abre no meio da conta vale zero: o número é uma estimativa. */
 async function folderSize(folder: string | undefined, fs: Fs): Promise<number> {
-  if (!folder) return 0;
+  if (!folder) {
+    return 0;
+  }
+
   const entries = await fs
     .readdir(folder, { withFileTypes: true })
     .catch(() => []);
   const sizes = await Promise.all(
     entries.map(async (entry) => {
       const full = path.join(folder, entry.name);
-      if (entry.isDirectory()) return await folderSize(full, fs);
-      if (!entry.isFile()) return 0;
+
+      if (entry.isDirectory()) {
+        return await folderSize(full, fs);
+      }
+
+      if (!entry.isFile()) {
+        return 0;
+      }
+
       return await fs.lstat(full).then(
         ({ size }) => size,
         () => 0,

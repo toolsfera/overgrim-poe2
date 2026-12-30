@@ -4,7 +4,7 @@
     <div class="ext-ppath__search">
       <span>{{ t("build_path.passives.search") }}</span>
       <code>{{ term }}</code>
-      <ExtButton
+      <AppButton
         small
         icon="copy"
         :label="
@@ -17,7 +17,7 @@
     <section>
       <header>
         <h4>{{ t("build_path.passives.notables") }}</h4>
-        <ExtSelect v-model="className" :options="classes" />
+        <AppSelect v-model="className" :options="classes" />
       </header>
       <ul v-if="notables.length">
         <li v-for="node in notables" :key="node.id">
@@ -54,7 +54,7 @@ import { loadPassiveTree } from "../../adapters/ext-data/load-crafting-data";
 import { baseClassOf } from "../../core/build-checker/live-match";
 import type { BuildPath } from "../../core/build-plan/build-paths";
 import type { PassiveTree } from "../../core/build-plan/passive-tree";
-import { ExtButton, ExtSelect } from "../components";
+import { AppButton, AppSelect } from "../components";
 import { gameLocale } from "../game-names";
 import { useExtI18n } from "../i18n";
 import { campaignLive } from "../reference/campaign-live";
@@ -68,20 +68,30 @@ const { t } = useExtI18n();
 
 const tree = shallowRef<PassiveTree>();
 loadPassiveTree()
-  .then((r) => (tree.value = r.unwrapOr(undefined)))
+  .then((result) => (tree.value = result.unwrapOr(undefined)))
   .catch(() => undefined);
+
 /** Nome como o jogo mostra, no idioma do cliente. */
 function nodeName(id: string): string {
   const node = tree.value?.byId.get(id);
   return node ? (gameLocale() === "pt" ? node.namePt : node.name) : "";
 }
+
 /** O nome da ascendência no jogo; sem tradução nos dados, fica o inglês. */
 function localName(name: string): string {
-  if (gameLocale() !== "pt") return name;
-  for (const node of tree.value?.byId.values() ?? [])
-    if (node.name === name) return node.namePt;
+  if (gameLocale() !== "pt") {
+    return name;
+  }
+
+  for (const node of tree.value?.byId.values() ?? []) {
+    if (node.name === name) {
+      return node.namePt;
+    }
+  }
+
   return name;
 }
+
 const texts = (stats: string[]) =>
   translateStatLines(stats).map((line) => line.text);
 
@@ -131,6 +141,7 @@ const TERMS: Record<string, { pt: string; en: string }> = {
 };
 const term = computed(() => TERMS[props.id]?.[gameLocale()] ?? "");
 const copied = ref(false);
+
 async function copy() {
   await navigator.clipboard.writeText(term.value);
   copied.value = true;

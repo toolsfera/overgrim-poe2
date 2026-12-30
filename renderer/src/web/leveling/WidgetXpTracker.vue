@@ -2,7 +2,7 @@
   <Widget
     :config="config"
     :removable="false"
-    :inline-edit="false"
+    edit-mode="settings"
     move-handles="top-bottom"
     keep-size
   >
@@ -13,6 +13,7 @@
         :level="playerLevel"
         :known="levelKnown"
         :area="area"
+        :resting="resting"
         :show-exp="config.showExp"
         :editable="overlayOpen"
         @level="setLevel"
@@ -23,6 +24,7 @@
         :level="playerLevel"
         :known="levelKnown"
         :area="area"
+        :resting="resting"
         :show-exp="config.showExp"
         :editable="overlayOpen"
         @level="setLevel"
@@ -35,6 +37,7 @@
       :level="playerLevel"
       :known="levelKnown"
       :area="area"
+      :resting="resting"
       @level="setLevel"
     />
   </Widget>
@@ -56,7 +59,9 @@ import { XpWidget } from "./widget";
 import { useClientLog } from "../client-log/client-log";
 import XpStrip from "@/ext/ui/leveling/XpStrip.vue"; // [ext]
 import XpThin from "@/ext/ui/leveling/XpThin.vue"; // [ext]
+import { restingPlace } from "@/ext/core/reference/areas"; // [ext]
 import XpGameButtons from "@/ext/ui/leveling/XpGameButtons.vue"; // [ext]
+import { defaultXpAnchor, setXpFormat } from "@/ext/ui/leveling/xp-format"; // [ext]
 import {
   levelKnown,
   markLevelTyped,
@@ -80,11 +85,7 @@ export default defineComponent({
         wmWants: "hide",
         wmZorder: null,
         wmFlags: [],
-        anchor: {
-          pos: "bc",
-          x: 68,
-          y: 98,
-        },
+        anchor: defaultXpAnchor(false), // [ext]
         showExp: true,
       };
     },
@@ -104,13 +105,8 @@ export default defineComponent({
       loadCampaignHistory(); // [ext]
     });
 
-    // [ext] Cada versão lembra o lugar dela; a fina começa em cima da barra de XP do jogo.
     function swapView() {
-      const { config } = props;
-      const here = { ...config.anchor };
-      config.anchor = config.otherAnchor ?? { pos: "bc", x: 51.2, y: 98.4 };
-      config.otherAnchor = here;
-      config.thin = !config.thin;
+      setXpFormat(props.config, !props.config.thin); // [ext]
     }
 
     return {
@@ -121,6 +117,7 @@ export default defineComponent({
       levelKnown,
       // O EE2 só sabe a área depois de entrar em outra; aqui o log antigo já conta.
       area: computed(() => campaignLive.fightLevel),
+      resting: computed(() => restingPlace(campaignLive.zone)), // [ext]
       setLevel(level: number) {
         markLevelTyped();
         setPlayerLevel(level);

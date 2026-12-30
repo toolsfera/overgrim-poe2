@@ -93,7 +93,12 @@ export interface LeagueMechanic {
   rewards: { note: LocalizedText; items: string[] }[];
   /** Passivas do Atlas que rendem mais nela. */
   passives: { name: LocalizedText; effect: LocalizedText }[];
-  more: { title: LocalizedText; points: LocalizedText[] }[];
+  more: {
+    title: LocalizedText;
+    points: LocalizedText[];
+    art?: string;
+    item?: string;
+  }[];
   tablet?: string;
   boss?: string;
 }
@@ -112,49 +117,49 @@ export function parseEndgame(json: string): Result<EndgameData, JsonReadError> {
     return {
       patch: requiredString(root, "patch", "$"),
       reviewedAt: requiredString(root, "reviewedAt", "$"),
-      objectives: list(root, "objectives", "$", (o, at) => ({
-        id: requiredString(o, "id", at),
-        group: requiredOneOf(o, "group", at, OBJECTIVE_GROUPS),
-        name: both(o, "name", at),
-        do: both(o, "do", at),
-        art: requiredString(o, "art", at),
-        gives: maybe(o, "gives", at),
-        items: strings(o, "items", at),
-        seen: strings(o, "seen", at),
-        boss: optionalString(o, "boss", at),
-        mechanic: optionalString(o, "mechanic", at),
+      objectives: list(root, "objectives", "$", (object, path) => ({
+        id: requiredString(object, "id", path),
+        group: requiredOneOf(object, "group", path, OBJECTIVE_GROUPS),
+        name: both(object, "name", path),
+        do: both(object, "do", path),
+        art: requiredString(object, "art", path),
+        gives: maybe(object, "gives", path),
+        items: strings(object, "items", path),
+        seen: strings(object, "seen", path),
+        boss: optionalString(object, "boss", path),
+        mechanic: optionalString(object, "mechanic", path),
       })),
-      bosses: list(root, "bosses", "$", (b, at) => ({
-        id: requiredString(b, "id", at),
-        name: both(b, "name", at),
-        arena: both(b, "arena", at),
-        areas: strings(b, "areas", at),
-        level: optionalNumber(b, "level", at),
-        steps: texts(b, "steps", at),
-        keys: list(b, "keys", at, (k, kAt) => ({
-          item: requiredString(k, "item", kAt),
-          count: requiredNumber(k, "count", kAt),
+      bosses: list(root, "bosses", "$", (right, path) => ({
+        id: requiredString(right, "id", path),
+        name: both(right, "name", path),
+        arena: both(right, "arena", path),
+        areas: strings(right, "areas", path),
+        level: optionalNumber(right, "level", path),
+        steps: texts(right, "steps", path),
+        keys: list(right, "keys", path, (object, kAt) => ({
+          item: requiredString(object, "item", kAt),
+          count: requiredNumber(object, "count", kAt),
         })),
-        repeat: both(b, "repeat", at),
-        uniques: strings(b, "uniques", at),
-        mechanic: optionalString(b, "mechanic", at),
-        atlas: maybe(b, "atlas", at),
-        note: maybe(b, "note", at),
+        repeat: both(right, "repeat", path),
+        uniques: strings(right, "uniques", path),
+        mechanic: optionalString(right, "mechanic", path),
+        atlas: maybe(right, "atlas", path),
+        note: maybe(right, "note", path),
       })),
-      trials: list(root, "trials", "$", (t, at) => ({
-        points: requiredNumber(t, "points", at),
-        ways: list(t, "ways", at, (w, wAt) => ({
-          trial: both(w, "trial", wAt),
-          key: requiredString(w, "key", wAt),
-          how: both(w, "how", wAt),
+      trials: list(root, "trials", "$", (t, path) => ({
+        points: requiredNumber(t, "points", path),
+        ways: list(t, "ways", path, (way, wAt) => ({
+          trial: both(way, "trial", wAt),
+          key: requiredString(way, "key", wAt),
+          how: both(way, "how", wAt),
         })),
       })),
-      tips: list(root, "tips", "$", (t, at) => ({
-        id: requiredString(t, "id", at),
-        name: both(t, "name", at),
-        points: texts(t, "points", at),
-        art: optionalString(t, "art", at),
-        item: optionalString(t, "item", at),
+      tips: list(root, "tips", "$", (t, path) => ({
+        id: requiredString(t, "id", path),
+        name: both(t, "name", path),
+        points: texts(t, "points", path),
+        art: optionalString(t, "art", path),
+        item: optionalString(t, "item", path),
       })),
       oneTry: texts(root, "oneTry", "$"),
     };
@@ -169,27 +174,29 @@ export function parseMechanics(
     return {
       patch: requiredString(root, "patch", "$"),
       reviewedAt: requiredString(root, "reviewedAt", "$"),
-      mechanics: list(root, "mechanics", "$", (m, at) => ({
-        id: requiredString(m, "id", at),
-        kind: requiredOneOf(m, "kind", at, MECHANIC_KINDS),
-        name: both(m, "name", at),
-        what: both(m, "what", at),
-        steps: texts(m, "steps", at),
-        care: texts(m, "care", at),
-        rewards: list(m, "rewards", at, (r, rAt) => ({
-          note: both(r, "note", rAt),
-          items: strings(r, "items", rAt),
+      mechanics: list(root, "mechanics", "$", (object, path) => ({
+        id: requiredString(object, "id", path),
+        kind: requiredOneOf(object, "kind", path, MECHANIC_KINDS),
+        name: both(object, "name", path),
+        what: both(object, "what", path),
+        steps: texts(object, "steps", path),
+        care: texts(object, "care", path),
+        rewards: list(object, "rewards", path, (detail, detailPath) => ({
+          note: both(detail, "note", detailPath),
+          items: strings(detail, "items", detailPath),
         })),
-        passives: list(m, "passives", at, (p, pAt) => ({
-          name: both(p, "name", pAt),
-          effect: both(p, "effect", pAt),
+        passives: list(object, "passives", path, (detail, detailPath) => ({
+          name: both(detail, "name", detailPath),
+          effect: both(detail, "effect", detailPath),
         })),
-        more: list(m, "more", at, (x, xAt) => ({
-          title: both(x, "title", xAt),
-          points: texts(x, "points", xAt),
+        more: list(object, "more", path, (detail, detailPath) => ({
+          title: both(detail, "title", detailPath),
+          points: texts(detail, "points", detailPath),
+          art: optionalString(detail, "art", detailPath),
+          item: optionalString(detail, "item", detailPath),
         })),
-        tablet: optionalString(m, "tablet", at),
-        boss: optionalString(m, "boss", at),
+        tablet: optionalString(object, "tablet", path),
+        boss: optionalString(object, "boss", path),
       })),
     };
   });

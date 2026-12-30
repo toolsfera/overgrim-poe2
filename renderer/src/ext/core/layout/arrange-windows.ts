@@ -44,7 +44,10 @@ const outside = (box: Box, screen: Size) =>
 
 /** O que a janela ocupa no lugar dado pelo ímã, ou no dela. */
 export function occupied({ wanted }: LayoutWindow, spot: Spot | null): Box {
-  if (!spot) return wanted;
+  if (!spot) {
+    return wanted;
+  }
+
   return {
     left: spot.left,
     top: spot.top,
@@ -75,12 +78,17 @@ export function arrangeWindows(
   const fit = (order: readonly number[], taken: readonly Box[]): Spots => {
     const spots: Spots = windows.map(() => null);
     const busy = [...taken];
+
     for (const i of order) {
       const one = windows[i];
-      if (!one.free)
+
+      if (!one.free) {
         spots[i] = freeSpot(one.wanted, busy, screen, shrinks(one));
+      }
+
       busy.push(occupied(one, spots[i]));
     }
+
     return spots;
   };
   /** As que continuam por cima de outra coisa ou passando da borda. */
@@ -89,9 +97,12 @@ export function arrangeWindows(
     return boxes.flatMap((box, i) =>
       !windows[i].free &&
       (outside(box, screen) ||
-        obstacles.some((o) => overlaps(box, o)) ||
+        obstacles.some((obstacle) => overlaps(box, obstacle)) ||
         // Entre duas janelas, a culpa é só da que chegou depois.
-        boxes.some((o, j) => j < i && !windows[j].free && overlaps(box, o)))
+        boxes.some(
+          (other, index) =>
+            index < i && !windows[index].free && overlaps(box, other),
+        ))
         ? [i]
         : [],
     );
@@ -101,25 +112,35 @@ export function arrangeWindows(
   const inPlace = (): Spots =>
     windows.map((one, i) => {
       const { wanted, free } = one;
-      if (free || !shrinks(one)) return null;
+
+      if (free || !shrinks(one)) {
+        return null;
+      }
+
       const below = [
         screen.height + GAP_PX,
         ...[
           ...obstacles,
-          ...windows.filter((_, j) => j !== i).map((w) => w.wanted),
+          ...windows
+            .filter((_, index) => index !== i)
+            .map((window) => window.wanted),
         ]
           .filter(
-            (o) =>
-              o.top > wanted.top && overlaps({ ...o, top: wanted.top }, wanted),
+            (obstacle) =>
+              obstacle.top > wanted.top &&
+              overlaps({ ...obstacle, top: wanted.top }, wanted),
           )
-          .map((o) => o.top),
+          .map((obstacle) => obstacle.top),
       ];
       const maxHeight = Math.min(...below) - GAP_PX - wanted.top;
+
       if (
         maxHeight >= height(wanted) ||
         maxHeight < height(wanted) * MIN_IN_PLACE
-      )
+      ) {
         return null;
+      }
+
       const { left, top } = wanted;
       return { left, top, maxWidth: screen.width - left, maxHeight };
     });
@@ -129,29 +150,40 @@ export function arrangeWindows(
   let left = stuck(best);
   const attempt = (spots: Spots) => {
     const now = stuck(spots);
-    if (now.length < left.length) [best, left] = [spots, now];
+
+    if (now.length < left.length) {
+      [best, left] = [spots, now];
+    }
   };
-  if (left.length) attempt(fit(all, obstacles));
+
+  if (left.length) {
+    attempt(fit(all, obstacles));
+  }
+
   if (left.length) {
     const area = (i: number) =>
       width(windows[i].wanted) * height(windows[i].wanted);
     attempt(
       fit(
-        [...all].sort((a, b) => area(b) - area(a)),
+        [...all].sort((left, right) => area(right) - area(left)),
         obstacles,
       ),
     );
   }
+
   // As que encolhem ficam para o fim, com o que sobrar.
-  if (left.length)
+  if (left.length) {
     attempt(
       fit(
         [...all].sort(
-          (a, b) => Number(shrinks(windows[a])) - Number(shrinks(windows[b])),
+          (left, right) =>
+            Number(shrinks(windows[left])) - Number(shrinks(windows[right])),
         ),
         obstacles,
       ),
     );
+  }
+
   if (left.length) {
     const wide = all.filter((i) => !windows[i].free && big(windows[i]));
     const small = all.filter((i) => !wide.includes(i));
@@ -161,33 +193,37 @@ export function arrangeWindows(
       [...obstacles, ...small.map((i) => occupied(windows[i], spots[i]))],
       screen,
     );
-    wide.forEach((i, k) => (spots[i] = columns[k]));
+    wide.forEach((i, index) => (spots[i] = columns[index]));
     attempt(spots);
   }
+
   if (left.length) {
     // Melhor por cima de outra janela do que atrás do menu.
-    const covers = obstacles.filter((o) => o.covers);
+    const covers = obstacles.filter((obstacle) => obstacle.covers);
     const visible = largestHole(covers, screen);
-    if (visible)
-      left.forEach((i, k) => {
+
+    if (visible) {
+      left.forEach((i, index) => {
         const { wanted } = windows[i];
-        const x = Math.max(
+        const posX = Math.max(
           visible.left,
           Math.min(wanted.left, visible.right - width(wanted)),
         );
-        const y = Math.max(
+        const posY = Math.max(
           visible.top,
           Math.min(wanted.top, visible.bottom - height(wanted)),
         );
-        const step = k * CASCADE_PX;
+        const step = index * CASCADE_PX;
         best[i] = {
-          left: x + step,
-          top: y + step,
-          maxWidth: visible.right - x - step,
-          maxHeight: visible.bottom - y - step,
+          left: posX + step,
+          top: posY + step,
+          maxWidth: visible.right - posX - step,
+          maxHeight: visible.bottom - posY - step,
         };
       });
+    }
   }
+
   return best;
 }
 
@@ -208,8 +244,12 @@ export function topBand(
   below: readonly number[],
 ): Spot | null {
   const area = largestHole(obstacles, screen);
-  if (!area || width(area) < BAND_MIN_WIDTH) return null;
-  const needed = below.reduce((sum, h) => sum + h + GAP_PX, 0);
+
+  if (!area || width(area) < BAND_MIN_WIDTH) {
+    return null;
+  }
+
+  const needed = below.reduce((sum, rowHeight) => sum + rowHeight + GAP_PX, 0);
   const share = 1 - needed / height(area);
   return {
     left: area.left,
@@ -236,16 +276,19 @@ export function stackByWidth(
   const order = windows
     .map((_, i) => i)
     .sort(
-      (a, b) =>
-        width(windows[b].wanted) - width(windows[a].wanted) ||
-        height(windows[b].wanted) - height(windows[a].wanted),
+      (left, right) =>
+        width(windows[right].wanted) - width(windows[left].wanted) ||
+        height(windows[right].wanted) - height(windows[left].wanted),
     );
   const fallback = () => ({
     order,
     spots: arrangeWindows(windows, obstacles, screen),
   });
   const area = largestHole(obstacles, screen);
-  if (!area) return fallback();
+
+  if (!area) {
+    return fallback();
+  }
 
   // Altura demais para o espaço: quem tem rolagem cede, na proporção da altura de cada uma.
   const tall = (i: number) => height(windows[i].wanted) > screen.height * TALL;
@@ -262,19 +305,24 @@ export function stackByWidth(
   const spots: Spots = windows.map(() => null);
   const busy: Box[] = [...obstacles];
   let top = area.top;
+
   for (const i of order) {
     const { wanted } = windows[i];
     // Faltando pouco para caber, ela estreita em vez de ficar por cima das outras.
-    const w = width(wanted) * NARROW;
-    const h = height(wanted) * (tall(i) ? kept : 1);
+    const narrowWidth = width(wanted) * NARROW;
+    const keptHeight = height(wanted) * (tall(i) ? kept : 1);
     let spot: Spot | null = {
       left: area.left,
       top,
       maxWidth: area.right - area.left,
       // As outras podem crescer: aí o ímã arruma de novo.
-      maxHeight: tall(i) ? h : area.bottom - top,
+      maxHeight: tall(i) ? keptHeight : area.bottom - top,
     };
-    if (area.left + w > area.right || top + h > area.bottom + 0.5) {
+
+    if (
+      area.left + narrowWidth > area.right ||
+      top + keptHeight > area.bottom + 0.5
+    ) {
       const corner = {
         left: area.left,
         top: area.top,
@@ -282,10 +330,17 @@ export function stackByWidth(
         bottom: area.top + height(wanted),
       };
       spot = freeSpot(corner, busy, screen, tall(i));
-      if (!spot) return fallback();
-    } else top += h + GAP_PX;
+
+      if (!spot) {
+        return fallback();
+      }
+    } else {
+      top += keptHeight + GAP_PX;
+    }
+
     spots[i] = spot;
     busy.push(occupied(windows[i], spot));
   }
+
   return { order, spots };
 }

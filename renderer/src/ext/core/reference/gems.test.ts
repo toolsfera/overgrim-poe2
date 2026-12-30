@@ -42,9 +42,13 @@ const JSON_DATA = JSON.stringify({
 });
 
 function data() {
-  const r = parseGems(JSON_DATA);
-  if (r.isErr()) throw new Error(JSON.stringify(r.error));
-  return r.value;
+  const result = parseGems(JSON_DATA);
+
+  if (result.isErr()) {
+    throw new Error(JSON.stringify(result.error));
+  }
+
+  return result.value;
 }
 
 describe("gemas", () => {
@@ -78,12 +82,16 @@ describe("gemas", () => {
   it("filtra por tipo e atributo e ordena por tier", () => {
     const list = data();
     expect(
-      filterGems(list, { kind: "support", attribute: null }).map((g) => g.name),
+      filterGems(list, { kind: "support", attribute: null }).map(
+        (gem) => gem.name,
+      ),
     ).toEqual(["Rapid Attacks I"]);
     expect(
-      filterGems(list, { kind: "skill", attribute: "int" }).map((g) => g.name),
+      filterGems(list, { kind: "skill", attribute: "int" }).map(
+        (gem) => gem.name,
+      ),
     ).toEqual(["Ice Nova"]);
-    expect(sortGems(list, (g) => g.name).map((g) => g.name)).toEqual([
+    expect(sortGems(list, (gem) => gem.name).map((gem) => gem.name)).toEqual([
       "Ice Nova",
       "Rapid Attacks I",
       "Leap Slam",
@@ -92,8 +100,10 @@ describe("gemas", () => {
   });
 
   it("aponta o campo errado", () => {
-    const r = parseGems(JSON.stringify({ gems: [{ name: "X" }] }));
-    expect(r.isErr() && r.error).toMatchObject({ path: "$.gems[0].type" });
+    const result = parseGems(JSON.stringify({ gems: [{ name: "X" }] }));
+    expect(result.isErr() && result.error).toMatchObject({
+      path: "$.gems[0].type",
+    });
   });
 });
 
@@ -108,8 +118,10 @@ describe("gemas do jogo", () => {
     expect(gemToCut("Spectre: Vaal Guard")).toBe("Bind Spectre");
     expect(gemToCut("Companion")).toBe("Tame Beast");
     expect(gemToCut("Chaos Attunement")).toBe("Chaos Attunement");
-    for (const name of ["Bind Spectre", "Tame Beast"])
+
+    for (const name of ["Bind Spectre", "Tame Beast"]) {
       expect(byName.get(name)?.groups.length).toBeGreaterThan(0);
+    }
   });
 
   it("as descrições em português não trazem marcação do jogo", () => {

@@ -22,10 +22,14 @@ export function compareWithLive(
   build: Pick<CharacterSnapshot, "level" | "className" | "ascendancy">,
   live: CurrentCharacter | null,
 ): LiveMismatch | null {
-  if (!live) return null;
+  if (!live) {
+    return null;
+  }
+
   const buildClasses = [build.className, build.ascendancy]
-    .filter((c): c is string => Boolean(c))
-    .map((c) => c.toLowerCase());
+    .filter((name): name is string => Boolean(name))
+    .map((name) => name.toLowerCase());
+
   // O log escreve a classe base ou, depois de ascender, a ascendência.
   if (
     buildClasses.length &&
@@ -38,9 +42,11 @@ export function compareWithLive(
       buildLevel: build.level,
     };
   }
+
   if (Math.abs(live.level - build.level) >= LEVEL_GAP_WARN) {
     return { kind: "level-gap", live, buildLevel: build.level };
   }
+
   return null;
 }
 
@@ -88,7 +94,11 @@ export function guideFitsLive(
   live: Pick<CurrentCharacter, "className"> | null,
 ): boolean {
   const guideClass = /^[A-Za-z]+/.exec(ascendancyId ?? "")?.[0];
-  if (!guideClass || !live) return true;
+
+  if (!guideClass || !live) {
+    return true;
+  }
+
   const liveClass = baseClassOf(live.className);
   return !liveClass || liveClass === guideClass;
 }

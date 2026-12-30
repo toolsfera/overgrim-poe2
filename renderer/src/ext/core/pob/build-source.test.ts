@@ -25,12 +25,15 @@ describe("detectBuildSource", () => {
     expect(
       detectBuildSource("https://maxroll.gg/poe2/build-guides/lich"),
     ).toEqual({ kind: "guide-page", site: "Maxroll" });
+
     for (const page of [
       "https://mobalytics.gg/poe-2/builds/x",
       "www.mobalytics.gg/poe-2/builds/x",
       "https://poe.ninja/poe2/builds/liga/character/conta-1/nome#i=0",
-    ])
+    ]) {
       expect(detectBuildSource(page).kind).toBe("guide-page");
+    }
+
     expect(
       detectBuildSource("<PathOfBuilding2>\n</PathOfBuilding2>").kind,
     ).toBe("xml");
@@ -49,7 +52,8 @@ describe("isBuildDownload", () => {
       "/proxy/pastebin.com/raw/a",
       "/proxy/pobb.in/pob/a?x=1",
       "/proxy/evil.com/pob/a",
-    ])
+    ]) {
       expect(isBuildDownload(url)).toBe(false);
+    }
   });
 });

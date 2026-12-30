@@ -1,5 +1,5 @@
 import { computed, shallowRef, toRaw } from "vue";
-import type { Config } from "@/web/Config";
+import type { Config } from "../../../adapters/ee2/config";
 import {
   getAddonSettings,
   setAddonSettings,
@@ -8,7 +8,8 @@ import {
   getWaystoneSettings,
   setWaystoneSettings,
 } from "../../../adapters/ee2-config/waystone-settings";
-import type { MapCheckConfig } from "@/web/map-check/common";
+import type { MapCheckConfig } from "../../../adapters/ee2/map-check";
+import { defineExtStore } from "../../stores/define-ext-store";
 
 /**
  * Alterações não salvas da janela de configurações.
@@ -21,8 +22,17 @@ import type { MapCheckConfig } from "@/web/map-check/common";
 
 type Tracking = { clone: Config; snapshotJson: string };
 
-const tracking = shallowRef<Tracking | null>(null);
 let originals = new WeakMap<object, object>();
+const { tracking, pendingChoice } = defineExtStore("unsaved", {
+  scope: "session",
+  state: () => ({
+    tracking: shallowRef<Tracking | null>(null),
+    pendingChoice: shallowRef<((choice: UnsavedChoice) => void) | null>(null),
+  }),
+  onReset: () => {
+    originals = new WeakMap();
+  },
+});
 
 /** Começa (ou recomeça, depois de salvar) a comparar `clone` com o estado atual dele. */
 export function startTracking(clone: Config): void {
@@ -42,7 +52,11 @@ export function stopTracking(): void {
 /** Há alguma diferença entre a cópia e o retrato de quando a janela abriu. */
 export const hasUnsavedChanges = computed(() => {
   const t = tracking.value;
-  if (!t) return false;
+
+  if (!t) {
+    return false;
+  }
+
   return JSON.stringify(t.clone) !== t.snapshotJson;
 });
 
@@ -56,10 +70,17 @@ export function isFieldDirty(
   key: PropertyKey,
   base?: object | null,
 ): boolean {
-  if (!tracking.value || obj == null) return false;
+  if (!tracking.value || obj == null) {
+    return false;
+  }
+
   const current = (obj as Record<PropertyKey, unknown>)[key];
   const original = base !== undefined ? base : originals.get(toRaw(obj));
-  if (original == null) return true;
+
+  if (original == null) {
+    return true;
+  }
+
   return !sameValue(current, (original as Record<PropertyKey, unknown>)[key]);
 }
 
@@ -82,13 +103,23 @@ export function isListChanged(
   /** Lista original, quando a página troca o array inteiro (filtrar, arrastar). */
   base?: readonly unknown[] | null,
 ) {
-  if (!tracking.value || list == null) return false;
+  if (!tracking.value || list == null) {
+    return false;
+  }
+
   const before =
     base !== undefined
       ? base
       : (originals.get(toRaw(list)) as unknown[] | undefined);
-  if (!before) return true;
-  if (before.length !== list.length) return true;
+
+  if (!before) {
+    return true;
+  }
+
+  if (before.length !== list.length) {
+    return true;
+  }
+
   return list.some((item, i) =>
     typeof item === "object" && item !== null
       ? originals.get(toRaw(item)) !== before[i]
@@ -98,19 +129,29 @@ export function isListChanged(
 
 /** O objeto do retrato que corresponde a `obj` da cópia (ou undefined se é novo). */
 export function originalOf<T extends object>(obj: T | null | undefined) {
-  if (!tracking.value || obj == null) return undefined;
+  if (!tracking.value || obj == null) {
+    return undefined;
+  }
+
   return originals.get(toRaw(obj)) as T | undefined;
 }
 
-function sameValue(a: unknown, b: unknown): boolean {
-  return JSON.stringify(a) === JSON.stringify(b);
+function sameValue(left: unknown, right: unknown): boolean {
+  return JSON.stringify(left) === JSON.stringify(right);
 }
 
 /** Percorre cópia e retrato juntos (mesma forma, pois um é JSON do outro). */
 function mapTree(live: unknown, snap: unknown): void {
-  if (typeof live !== "object" || live === null) return;
-  if (typeof snap !== "object" || snap === null) return;
+  if (typeof live !== "object" || live === null) {
+    return;
+  }
+
+  if (typeof snap !== "object" || snap === null) {
+    return;
+  }
+
   originals.set(live, snap);
+
   for (const key of Object.keys(live)) {
     mapTree(
       (live as Record<string, unknown>)[key],
@@ -125,19 +166,16 @@ function mapTree(live: unknown, snap: unknown): void {
  */
 function normalizeExtSettings(config: Config): void {
   setAddonSettings(config, getAddonSettings(config));
-  const maps = config.widgets.find((w) => w.wmType === "item-check") as
-    { maps?: MapCheckConfig } | undefined;
-  if (maps?.maps)
+  const maps = config.widgets.find(
+    (widget) => widget.wmType === "item-check",
+  ) as { maps?: MapCheckConfig } | undefined;
+
+  if (maps?.maps) {
     setWaystoneSettings(maps.maps, getWaystoneSettings(maps.maps));
+  }
 }
 
-// --- Diálogo -------------------------------------------------------------------
-
 export type UnsavedChoice = "save" | "discard" | "back";
-
-const pendingChoice = shallowRef<((choice: UnsavedChoice) => void) | null>(
-  null,
-);
 
 export const unsavedDialogOpen = computed(() => pendingChoice.value !== null);
 

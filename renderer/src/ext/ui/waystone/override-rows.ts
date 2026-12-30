@@ -25,13 +25,15 @@ export function overrideRows<M extends OverrideRowMod>(
   presetRules: Map<string, DangerRule>,
   overrides: UserModOverride[],
 ): { rows: OverrideRow<M>[]; total: number } {
-  const byRef = new Map(overrides.map((o) => [o.statRef, o]));
+  const byRef = new Map(
+    overrides.map((override) => [override.statRef, override]),
+  );
   const words = search.toLowerCase().split(/\s+/).filter(Boolean);
 
   const matching = mods
     .filter((mod) =>
       words.length
-        ? words.every((w) => mod.text.toLowerCase().includes(w))
+        ? words.every((word) => mod.text.toLowerCase().includes(word))
         : byRef.has(mod.statRef),
     )
     .map((mod) => ({
@@ -39,7 +41,7 @@ export function overrideRows<M extends OverrideRowMod>(
       presetRule: presetRules.get(mod.statRef),
       override: byRef.get(mod.statRef),
     }))
-    .sort((a, b) => rank(b) - rank(a));
+    .sort((left, right) => rank(right) - rank(left));
 
   return {
     rows: matching.slice(0, MAX_OVERRIDE_ROWS),

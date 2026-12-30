@@ -1,116 +1,130 @@
 <template>
-  <div class="ext-theme ext-omen">
-    <ExtBanner
-      art="omens"
-      :title="t('crafting.omens.name')"
-      :intro="t('crafting.omens.intro')"
+  <AppView
+    class="ext-omen"
+    art="omens"
+    :title="t('crafting.omens.name')"
+    :intro="t('crafting.omens.intro')"
+  >
+    <template #notice>
+      <GameDataStale />
+    </template>
+    <template v-if="total" #toolbar>
+      <GuideSearch v-model="query" guide="omens" :results="shown" />
+      <div class="ext-filters">
+        <AppTabs
+          v-model="aim"
+          :tabs="aimTabs"
+          :label="t('crafting.omens.aim.label')"
+        />
+        <span class="ext-total">{{ t("crafting.omens.total", [shown]) }}</span>
+      </div>
+    </template>
+
+    <AppAsyncState
+      :status="status"
+      :label="t('crafting.omens.loading')"
+      :failure="t('crafting.omens.load_error', [error])"
+      @retry="retry"
     />
-    <GameDataStale />
-    <GuideSearch
-      v-if="total"
-      v-model="query"
-      guide="omens"
-      :results="shown"
-      class="ext-omen__search"
-    />
 
-    <p v-if="error" class="ext-omen__error">
-      {{ t("crafting.omens.load_error", [error]) }}
-    </p>
-    <p v-else-if="slow" class="ext-omen__muted">
-      {{ t("crafting.omens.loading") }}
-    </p>
+    <AppEmptyState
+      v-if="total && !shown"
+      scene="craft"
+      :headline="t('empty_state.search_headline')"
+      :title="t('guides.no_results', [query.trim()])"
+      :description="t('empty_state.search_description')"
+    >
+      <AppButton
+        small
+        variant="ghost"
+        icon="close"
+        :label="t('empty_state.clear_search')"
+        @click="query = ''"
+      />
+    </AppEmptyState>
 
-    <p v-if="total && !shown" class="ext-omen__muted">
-      {{ t("guides.no_results", [query.trim()]) }}
-    </p>
-
-    <table v-if="sections.length" class="ext-table ext-omen__table">
-      <colgroup>
-        <col class="ext-omen__col-name" />
-        <col />
-        <col class="ext-omen__col-price" />
-      </colgroup>
-      <thead>
-        <tr>
-          <th :aria-sort="ariaSort('name')">
-            <ExtSortHeader
-              :sort="sort"
-              k="name"
-              :label="t('crafting.omens.col_omen')"
-              @sort="sortBy"
-            />
-          </th>
-          <th>{{ t("crafting.omens.col_effect") }}</th>
-          <th class="ext-table__num" :aria-sort="ariaSort('price')">
-            <ExtSortHeader
-              :sort="sort"
-              k="price"
-              :label="t('crafting.omens.col_price')"
-              @sort="sortBy"
-            />
-          </th>
-        </tr>
-      </thead>
-      <tbody v-for="section in ordered" :key="section.id">
-        <tr v-if="section.title" class="ext-table__group">
-          <th colspan="3">
-            <div class="ext-omen__name">
-              <img
-                v-if="section.icon"
-                :src="section.icon"
-                alt=""
-                class="ext-omen__icon"
-                loading="lazy"
+    <AppCatalogLayout v-if="sections.length" v-model:open="open">
+      <table class="ext-table ext-omen__table">
+        <colgroup>
+          <col class="ext-omen__col-name" />
+          <col />
+          <col class="ext-omen__col-price" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th :aria-sort="ariaSort('name')">
+              <AppSortHeader
+                :sort="sort"
+                k="name"
+                :label="t('crafting.omens.col_omen')"
+                @sort="sortBy"
               />
-              <span>{{ section.title }}</span>
-            </div>
-          </th>
-        </tr>
-        <tr v-for="row in section.rows" :key="row.id">
-          <th scope="row">
-            <div class="ext-omen__name">
-              <img
-                v-if="row.icon"
-                :src="row.icon"
-                alt=""
-                class="ext-omen__icon"
-                loading="lazy"
+            </th>
+            <th>{{ t("crafting.omens.col_effect") }}</th>
+            <th class="ext-table__num" :aria-sort="ariaSort('price')">
+              <AppSortHeader
+                :sort="sort"
+                k="price"
+                :label="t('crafting.omens.col_price')"
+                @sort="sortBy"
               />
-              <span v-else class="ext-omen__icon" aria-hidden="true"></span>
-              <span>{{ row.name }}</span>
-            </div>
-          </th>
-          <td>
-            <span v-if="row.effect"
-              ><span
-                v-for="(part, i) in row.parts"
-                :key="i"
-                :class="{ 'ext-omen__key': part.key }"
-                >{{ part.text }}</span
-              ></span
-            >
-            <span v-else class="ext-omen__muted">{{
-              t("crafting.omens.no_text")
-            }}</span>
-            <span
-              v-if="row.untranslated"
-              class="ext-omen__flag"
-              :title="t('crafting.omens.untranslated_hint')"
-              >{{ t("crafting.omens.untranslated") }}</span
-            >
-          </td>
-          <td class="ext-table__num">
-            <PriceCell :item="row.ref" />
-          </td>
-        </tr>
-      </tbody>
-    </table>
+            </th>
+          </tr>
+        </thead>
+        <tbody v-for="section in ordered" :key="section.id">
+          <tr v-if="section.title" class="ext-table__group">
+            <th colspan="3">
+              <div class="ext-cell-name">
+                <img
+                  v-if="section.icon"
+                  :src="section.icon"
+                  alt=""
+                  loading="lazy"
+                />
+                <span>{{ section.title }}</span>
+              </div>
+            </th>
+          </tr>
+          <tr v-for="row in section.rows" :key="row.id" v-bind="rowAttrs(row)">
+            <th scope="row">
+              <div class="ext-cell-name">
+                <img v-if="row.icon" :src="row.icon" alt="" loading="lazy" />
+                <span>{{ row.name }}</span>
+              </div>
+            </th>
+            <td>
+              <OmenEffect :omen="row" />
+            </td>
+            <td class="ext-table__num">
+              <PriceCell :item="row.ref" />
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <template v-if="current" #sheet>
+        <AppDetailHeader :image="current.icon" :title="current.name">
+          <template #actions>
+            <PriceCell :item="current.ref" />
+          </template>
+        </AppDetailHeader>
+        <section class="ext-part">
+          <p><OmenEffect :omen="current" /></p>
+        </section>
+        <section v-if="current.aim" class="ext-part" data-tone="goal">
+          <h4>{{ t("crafting.omens.when") }}</h4>
+          <p>{{ t(`crafting.omens.when_text.${current.aim}`) }}</p>
+        </section>
+        <section class="ext-part">
+          <h4>{{ t("crafting.omens.how") }}</h4>
+          <StepList :steps="howTo" />
+        </section>
+      </template>
+    </AppCatalogLayout>
 
     <p v-if="sections.length" class="ext-omen__muted ext-omen__foot">
       {{ t("crafting.omens.price_note") }} {{ t("crafting.omens.source") }}
     </p>
-  </div>
+  </AppView>
 </template>
 
 <script lang="ts">
@@ -121,12 +135,15 @@ import {
   searchHaystack,
   searchTerms,
 } from "../../core/crafting/guide-search";
-import { usePoeninja } from "@/web/background/Prices";
+import { usePoeninja } from "../../adapters/ee2/prices";
 import {
+  OMEN_AIMS,
+  omenAim,
   omenEffect,
   omenEffectParts,
   omenSections,
   type Omen,
+  type OmenAim,
   type OmenTranslations,
 } from "../../core/crafting/omens";
 import {
@@ -134,37 +151,50 @@ import {
   loadOmens,
 } from "../../adapters/ext-data/load-crafting-data";
 import { itemIcon, localItemName } from "../../adapters/ee2-data/crafting-text";
-import { useSlowFlag } from "../composables/use-slow-flag";
+import AppAsyncState from "../components/feedback/AppAsyncState.vue";
+import { useAsyncState } from "../composables/use-async-state";
 import { gameLocale } from "../game-names";
 import { useExtI18n } from "../i18n";
 import GameDataStale from "../game-data/GameDataStale.vue";
 import PriceCell from "../trade/PriceCell.vue";
+import StepList from "../endgame/StepList.vue";
+import OmenEffect from "./OmenEffect.vue";
+import { useCatalog } from "../composables/use-catalog";
 import GuideSearch from "./GuideSearch.vue";
-import { ExtBanner, ExtSortHeader } from "../components";
+import {
+  AppButton,
+  AppCatalogLayout,
+  AppEmptyState,
+  AppDetailHeader,
+  AppSortHeader,
+  AppTabs,
+  AppView,
+} from "../components";
 import { useSort } from "../composables/sort";
 
 /** Os dados dos presságios são fixos: carregam uma vez para todas as janelas. */
-const omens = ref<Omen[]>([]);
-const translations = ref<OmenTranslations>({});
-const error = ref<string | null>(null);
-const pending = ref(true);
-let started = false;
-
-function ensureLoaded() {
-  if (started) return;
-  started = true;
-  Promise.all([loadOmens(), loadOmenTranslations()])
-    .then(([list, pt]) => {
-      list.match(
-        (value) => (omens.value = value),
-        (e) => (error.value = e),
-      );
-      // Sem tradução o guia segue em inglês.
-      pt.map((value) => (translations.value = value));
-    })
-    .catch((e: unknown) => (error.value = String(e)))
-    .finally(() => (pending.value = false));
-}
+const {
+  data: guide,
+  error,
+  status,
+  start,
+  retry,
+} = useAsyncState(
+  async () => {
+    const [list, translations] = await Promise.all([
+      loadOmens(),
+      loadOmenTranslations(),
+    ]);
+    // Sem tradução o guia segue em inglês.
+    return list.map((omens) => ({
+      omens,
+      translations: translations.unwrapOr({}),
+    }));
+  },
+  { omens: [] as Omen[], translations: {} as OmenTranslations },
+);
+const omens = computed(() => guide.value.omens);
+const translations = computed(() => guide.value.translations);
 
 /**
  * Guia de presságios numa tabela só, agrupado pela moeda ou mecânica que cada
@@ -173,23 +203,33 @@ function ensureLoaded() {
 export default defineComponent({
   name: "ExtOmensPanel",
   components: {
+    AppAsyncState,
+    AppView,
     GameDataStale,
-    ExtBanner,
-    ExtSortHeader,
+    AppButton,
+    AppCatalogLayout,
+    AppEmptyState,
+    AppDetailHeader,
+    AppSortHeader,
+    AppTabs,
     GuideSearch,
+    OmenEffect,
     PriceCell,
+    StepList,
   },
   setup() {
     const { t } = useExtI18n();
-    const slow = useSlowFlag(pending);
     const ninja = usePoeninja();
-    ensureLoaded();
+    start();
     // Mesmo pedido de preços que o price check faz (com o cache do EE2).
     ninja.queuePricesFetch();
 
     function divines(name: string): number | undefined {
       // Ler a taxa refaz a tabela quando os preços chegam.
-      if (!ninja.xchgRate.value) return undefined;
+      if (!ninja.xchgRate.value) {
+        return undefined;
+      }
+
       return ninja.findPriceByQuery({ ns: "ITEM", name })?.primaryValue;
     }
 
@@ -213,6 +253,8 @@ export default defineComponent({
               effect: effect.text,
               parts: omenEffectParts(effect.text),
               untranslated: Boolean(effect.text) && !effect.translated,
+              aim: omenAim(omen),
+              currency: group.currency ? title : "",
               value: divines(omen.name),
               // Busca também pelo nome e texto em inglês, que aparecem em guias.
               haystack: searchHaystack([
@@ -228,21 +270,36 @@ export default defineComponent({
       });
     });
 
+    /** O que se quer mexer: só um lado da peça, ou tirar em vez de pôr. */
+    const aim = ref<OmenAim | "">("");
+    const aimTabs = computed(() =>
+      (["", ...OMEN_AIMS] as const).map((value) => ({
+        value,
+        label: t(`crafting.omens.aim.${value || "all"}`),
+      })),
+    );
     const query = toRef(guideQueries, "omens");
     const total = computed(() =>
-      allSections.value.reduce((n, s) => n + s.rows.length, 0),
+      allSections.value.reduce(
+        (total, section) => total + section.rows.length,
+        0,
+      ),
     );
     const sections = computed(() => {
       const terms = searchTerms(query.value);
       return allSections.value
-        .map((s) => ({
-          ...s,
-          rows: s.rows.filter((r) => matchesSearch(r.haystack, terms)),
+        .map((section) => ({
+          ...section,
+          rows: section.rows.filter(
+            (row) =>
+              (!aim.value || row.aim?.includes(aim.value)) &&
+              matchesSearch(row.haystack, terms),
+          ),
         }))
-        .filter((s) => s.rows.length);
+        .filter((section) => section.rows.length);
     });
     const { sort, sorted, sortBy, ariaSort } = useSort(
-      computed(() => sections.value.flatMap((s) => s.rows)),
+      computed(() => sections.value.flatMap((section) => section.rows)),
       {
         name: { value: (row) => row.name },
         price: { value: (row) => row.value, first: "desc" },
@@ -263,17 +320,38 @@ export default defineComponent({
         : sections.value,
     );
     const shown = computed(() =>
-      sections.value.reduce((n, s) => n + s.rows.length, 0),
+      sections.value.reduce((total, section) => total + section.rows.length, 0),
+    );
+
+    const { current, open, rowAttrs } = useCatalog(
+      computed(() => ordered.value.flatMap((section) => section.rows)),
+      (row) => row.id,
+    );
+    const howTo = computed(() =>
+      [
+        t("crafting.omens.steps.activate"),
+        current.value?.currency
+          ? t("crafting.omens.steps.orb", [current.value.currency])
+          : t("crafting.omens.steps.keep"),
+        t("crafting.omens.steps.spent"),
+      ].map((text) => ({ en: text, pt: text })),
     );
 
     return {
       t,
+      aim,
+      aimTabs,
+      current,
+      open,
+      rowAttrs,
+      howTo,
       sort,
       sortBy,
       ariaSort,
       ordered,
       error,
-      slow,
+      status,
+      retry,
       sections,
       query,
       total,
@@ -284,21 +362,10 @@ export default defineComponent({
 </script>
 
 <style scoped>
-.ext-omen {
-  padding: var(--ext-space-3);
-  background: var(--ext-panel-surface);
-}
 .ext-omen__muted {
   margin: var(--ext-space-1) 0;
   color: var(--ext-muted);
   font-size: 0.8125rem;
-}
-.ext-omen__search {
-  margin-top: var(--ext-space-2);
-}
-.ext-omen__error {
-  color: var(--ext-verdict-skip);
-  font-size: 0.875rem;
 }
 .ext-omen__table {
   table-layout: fixed;
@@ -309,26 +376,6 @@ export default defineComponent({
 }
 .ext-omen__col-price {
   width: 9rem;
-}
-.ext-omen__name {
-  display: flex;
-  align-items: center;
-  gap: var(--ext-space-2);
-}
-.ext-omen__icon {
-  width: 1.5rem;
-  height: 1.5rem;
-  object-fit: contain;
-  flex: none;
-}
-.ext-omen__key {
-  color: var(--ext-gold);
-}
-.ext-omen__flag {
-  margin-left: var(--ext-space-2);
-  color: var(--ext-verdict-caution);
-  font-size: 0.75rem;
-  cursor: help;
 }
 .ext-omen__foot {
   margin-top: var(--ext-space-3);

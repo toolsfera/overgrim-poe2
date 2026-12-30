@@ -46,8 +46,8 @@
               :class="['ext-tiers__status', `ext-tiers__status--${row.status}`]"
               :title="row.statusHint"
             >
-              <ExtIcon name="arrow-up" v-if="row.status === 'reach'" />
-              <ExtIcon name="crown" v-else-if="row.status === 'best'" />
+              <AppIcon name="arrow-up" v-if="row.status === 'reach'" />
+              <AppIcon name="crown" v-else-if="row.status === 'best'" />
               {{ row.statusText }}
             </span>
             <span
@@ -76,7 +76,7 @@ export default { name: "ExtModTiers" };
 </script>
 
 <script setup lang="ts">
-import ExtIcon from "../components/ExtIcon.vue";
+import AppIcon from "../components/ui/AppIcon.vue";
 import type { ParsedItem } from "@/parser";
 import { itemModHashes } from "../../adapters/ee2-item/mod-tier-input";
 import { showItemInModsByBase } from "../crafting/mods-by-base-store";
@@ -106,6 +106,7 @@ const { visible, rows, loadError } = useModTierRows(() => props.item, {
 });
 
 const openWidget = useOpenWidget();
+
 /** Abre "Mods por base" na base e no nível deste item, com os mods dele marcados. */
 function openBaseMods() {
   showItemInModsByBase(
@@ -149,8 +150,11 @@ function openBaseMods() {
   font-size: 0.8125rem;
 }
 .ext-tiers__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ext-space-3);
   list-style: none;
-  margin: var(--ext-space-1) 0 0;
+  margin: var(--ext-space-2) 0 0;
   padding: 0;
 }
 /* Por mod: tier | texto, e embaixo do texto o teto do nível e o roll. */
@@ -158,12 +162,8 @@ function openBaseMods() {
   display: grid;
   grid-template-columns: 6.5rem 1fr;
   column-gap: var(--ext-space-2);
-  row-gap: 2px;
-  padding: var(--ext-space-2) 0;
-  border-bottom: 1px solid var(--ext-line);
-}
-.ext-tiers__row:last-child {
-  border-bottom: none;
+  row-gap: var(--ext-space-1);
+  padding: 0;
 }
 .ext-tiers__grade {
   grid-row: span 2;
@@ -173,11 +173,11 @@ function openBaseMods() {
 .ext-tiers__rank {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: var(--ext-space-1);
   grid-row: span 2;
   align-self: start;
   justify-self: start;
-  padding: 0 0.375rem;
+  padding: 0 var(--ext-space-2);
   border: 1px solid var(--ext-line);
   border-radius: 3px;
   color: var(--ext-ink);
@@ -191,7 +191,7 @@ function openBaseMods() {
   line-height: 1.35;
 }
 .ext-tiers__label :deep(.ext-mod-val) {
-  color: #f6dfae;
+  color: color-mix(in srgb, var(--ext-gold) 55%, var(--ext-ink));
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -211,7 +211,7 @@ function openBaseMods() {
 .ext-tiers__status {
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
+  gap: var(--ext-space-2);
   color: var(--ext-muted);
   cursor: help;
 }

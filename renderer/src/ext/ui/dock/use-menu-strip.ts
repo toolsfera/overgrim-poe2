@@ -8,7 +8,7 @@ import {
   watch,
   type Ref,
 } from "vue";
-import type { WidgetManager, WidgetMenu } from "@/web/overlay/interfaces";
+import type { WidgetManager, WidgetMenu } from "../../adapters/ee2/overlay";
 import { edgePadding } from "../../adapters/ee2-config/addon-settings";
 import { MENU_SELECTOR, stripBesideMenu, type Strip } from "./beside-menu";
 
@@ -25,17 +25,28 @@ export function useMenuStrip(visible: Ref<boolean>): Ref<Strip> {
   });
   const observer = new ResizeObserver(measure);
   let observed: Element | null = null;
+
   function measure() {
     screen.value = { width: window.innerWidth, height: window.innerHeight };
     const menu = document.querySelector(MENU_SELECTOR);
+
     if (menu !== observed) {
       observer.disconnect();
-      if (menu) observer.observe(menu);
+
+      if (menu) {
+        observer.observe(menu);
+      }
+
       observed = menu;
     }
+
     const box = menu?.getBoundingClientRect();
-    if (box?.width) menuBox.value = box;
+
+    if (box?.width) {
+      menuBox.value = box;
+    }
   }
+
   onMounted(() => {
     window.addEventListener("resize", measure);
     measure();
@@ -50,7 +61,7 @@ export function useMenuStrip(visible: Ref<boolean>): Ref<Strip> {
       edgePadding(),
       wm &&
         (
-          wm.widgets.value.find((w) => w.wmType === "menu") as
+          wm.widgets.value.find((widget) => widget.wmType === "menu") as
             WidgetMenu | undefined
         )?.anchor,
     ],

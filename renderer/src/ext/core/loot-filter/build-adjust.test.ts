@@ -8,16 +8,18 @@ import { blocksOf, parseFilter } from "./parse-filter";
 
 const doc = parseFilter(readPublicFile("ext-data/loot-filter/default.filter"));
 
-function actionOf(d: typeof doc, tier: string, type: string): string {
-  return blocksOf(d).find((b) => b.tier === tier && b.type === type)!.action;
+function actionOf(document: typeof doc, tier: string, type: string): string {
+  return blocksOf(document).find(
+    (block) => block.tier === tier && block.type === type,
+  )!.action;
 }
 
 describe("buildHiddenTiers", () => {
   it("com arcos mantém o bloco de arcos e esconde o de varinhas", () => {
     const hidden = buildHiddenTiers(doc, ["Bows"]);
     const keys = blocksOf(doc)
-      .filter((b) => hidden.includes(b.key))
-      .map((b) => b.tier);
+      .filter((block) => hidden.includes(block.key))
+      .map((block) => block.tier);
     expect(keys).toContain("wands");
     expect(keys).not.toContain("bows");
   });
@@ -25,8 +27,10 @@ describe("buildHiddenTiers", () => {
   it("aljavas são uma classe própria (Quivers)", () => {
     const hidden = (weaponClasses: string[]) =>
       blocksOf(doc)
-        .filter((b) => buildHiddenTiers(doc, weaponClasses).includes(b.key))
-        .map((b) => b.tier);
+        .filter((block) =>
+          buildHiddenTiers(doc, weaponClasses).includes(block.key),
+        )
+        .map((block) => block.tier);
     expect(hidden(["Bows"])).toContain("quivers");
     expect(hidden(["Bows", "Quivers"])).not.toContain("quivers");
     expect(hidden(["Bows", "Quivers"])).not.toContain("bows");

@@ -14,16 +14,19 @@ const plain = (text: string) => text.replace(/\[[^\]|]*\|([^\]]*)\]/g, "$1");
 
 /** O que a missão dá, em português, e a linha em inglês dos dados da campanha. */
 const BONUS: Array<[RegExp, (value: string) => string]> = [
-  [/^\+(\d+) de Espírito$/i, (n) => `+${n} to Spirit`],
-  [/^\+(\d+) de Vida máxima$/i, (n) => `+${n} to maximum Life`],
+  [/^\+(\d+) de Espírito$/i, (amount) => `+${amount} to Spirit`],
+  [/^\+(\d+) de Vida máxima$/i, (amount) => `+${amount} to maximum Life`],
   [
     /^\+(\d+)% de Resistência a (?:Gelo|Frio)$/i,
-    (n) => `+${n}% to Cold Resistance`,
+    (amount) => `+${amount}% to Cold Resistance`,
   ],
-  [/^\+(\d+)% de Resistência a Fogo$/i, (n) => `+${n}% to Fire Resistance`],
+  [
+    /^\+(\d+)% de Resistência a Fogo$/i,
+    (amount) => `+${amount}% to Fire Resistance`,
+  ],
   [
     /^\+(\d+)% de Resistência a Raios?$/i,
-    (n) => `+${n}% to Lightning Resistance`,
+    (amount) => `+${amount}% to Lightning Resistance`,
   ],
 ];
 
@@ -39,21 +42,32 @@ export type ReceivedLine =
 /** Recompensa permanente do cliente em português; em inglês o EE2 já lê. */
 export function receivedOf(text: string): ReceivedLine | undefined {
   const groups = RECEIVED.exec(text)?.groups;
-  if (!groups) return undefined;
+
+  if (!groups) {
+    return undefined;
+  }
+
   const { name } = groups;
   const what = plain(groups.what);
   const weapon = WEAPON_POINTS.exec(what);
   const points = weapon ?? PASSIVE_POINTS.exec(what);
-  if (points)
+
+  if (points) {
     return {
       kind: "points",
       name,
       points: Number(points[1]),
       weaponSet: !!weapon,
     };
+  }
+
   for (const [pattern, english] of BONUS) {
     const match = pattern.exec(what);
-    if (match) return { kind: "bonus", name, bonus: english(match[1]) };
+
+    if (match) {
+      return { kind: "bonus", name, bonus: english(match[1]) };
+    }
   }
+
   return undefined;
 }

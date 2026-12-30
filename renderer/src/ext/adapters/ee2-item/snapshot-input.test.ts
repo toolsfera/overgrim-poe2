@@ -11,7 +11,7 @@ beforeAll(async () => {
 });
 
 const snapshots = () =>
-  CRAFT_STEPS.map((text, at) => snapshotFromText(text, at)!);
+  CRAFT_STEPS.map((text, index) => snapshotFromText(text, index)!);
 
 describe("snapshotFromText", () => {
   it("lê raridade, nível, mods e valores do texto copiado", () => {
@@ -22,7 +22,7 @@ describe("snapshotFromText", () => {
       base: "Rattling Sceptre",
       corrupted: false,
     });
-    expect(first.stats.map((s) => [s.label, s.value])).toContainEqual([
+    expect(first.stats.map((stat) => [stat.label, stat.value])).toContainEqual([
       "+44 to maximum Mana",
       44,
     ]);

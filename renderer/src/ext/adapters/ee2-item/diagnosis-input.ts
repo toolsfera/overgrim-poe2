@@ -20,8 +20,15 @@ const RARITY: Record<string, DiagnosisItem["rarity"]> = {
 /** Tipo de peça das tabelas de essência: armaduras pelo slot, armas pela classe do jogo. */
 export function essenceSlotOf(category?: string): EssenceSlot | undefined {
   const slot = categorySlot(category);
-  if (slot && Object.hasOwn(ESSENCE_SLOTS, slot)) return slot as EssenceSlot;
-  if (!category) return undefined;
+
+  if (slot && Object.hasOwn(ESSENCE_SLOTS, slot)) {
+    return slot as EssenceSlot;
+  }
+
+  if (!category) {
+    return undefined;
+  }
+
   return (Object.keys(ESSENCE_SLOTS) as EssenceSlot[]).find((id) =>
     (ESSENCE_SLOTS[id] as readonly string[]).includes(category),
   );

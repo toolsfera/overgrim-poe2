@@ -6,7 +6,7 @@
     <div class="ext-craft-filter__controls">
       <label class="ext-craft-filter__level">
         <span>{{ t("reference.bases.crafting.item_level") }}</span>
-        <ExtInput
+        <AppInput
           type="number"
           min="1"
           max="100"
@@ -15,7 +15,7 @@
           @input="updateLevel"
         />
       </label>
-      <ExtButton
+      <AppButton
         v-if="canAddSuggested"
         @click="$emit('addSuggested')"
         :label="t('reference.bases.crafting.add_suggested')"
@@ -33,7 +33,7 @@
       </button>
     </div>
 
-    <ExtFold
+    <AppCollapsible
       v-if="selected.length"
       :label="t('reference.bases.crafting.review')"
     >
@@ -50,19 +50,19 @@
             "
             @click="$emit('remove', name)"
           >
-            <ExtIcon name="close" />
+            <AppIcon name="close" />
           </button>
         </li>
       </ul>
-    </ExtFold>
+    </AppCollapsible>
 
     <div class="ext-craft-filter__controls">
-      <ExtButton
+      <AppButton
         :disabled="!filter"
         @click="copyFilter"
         :label="t('reference.bases.crafting.copy')"
       />
-      <ExtButton
+      <AppButton
         :disabled="!filter"
         @click="downloadFilter"
         :label="t('reference.bases.crafting.download')"
@@ -71,7 +71,7 @@
         copyStatus
       }}</span>
     </div>
-    <ExtFold
+    <AppCollapsible
       v-if="filter"
       :open="copyFailed"
       :label="t('reference.bases.crafting.preview')"
@@ -83,7 +83,7 @@
         :aria-label="t('reference.bases.crafting.preview')"
         readonly
       />
-    </ExtFold>
+    </AppCollapsible>
     <ContextualAi topic="bases" :context="context" :subject="subject" />
   </section>
 </template>
@@ -94,7 +94,7 @@ import { localItemName } from "../../adapters/ee2-data/crafting-text";
 import { craftingBaseFilter } from "../../core/reference/crafting-bases";
 import ContextualAi from "../ai/ContextualAi.vue";
 import { useExtI18n } from "../i18n";
-import { ExtButton, ExtFold, ExtIcon, ExtInput } from "../components";
+import { AppButton, AppCollapsible, AppIcon, AppInput } from "../components";
 
 const props = defineProps<{
   selected: string[];
@@ -104,9 +104,9 @@ const props = defineProps<{
   subject: string;
 }>();
 const emit = defineEmits<{
-  (e: "update:itemLevel", value: number | ""): void;
-  (e: "addSuggested" | "clear"): void;
-  (e: "remove", name: string): void;
+  (event: "update:itemLevel", value: number | ""): void;
+  (event: "addSuggested" | "clear"): void;
+  (event: "remove", name: string): void;
 }>();
 const { t } = useExtI18n();
 const filter = computed(() =>
@@ -126,7 +126,10 @@ function updateLevel(event: Event) {
 }
 
 async function copyFilter() {
-  if (!filter.value) return;
+  if (!filter.value) {
+    return;
+  }
+
   try {
     await navigator.clipboard.writeText(filter.value);
     copyStatus.value = t("reference.bases.crafting.copied");
@@ -138,7 +141,10 @@ async function copyFilter() {
 }
 
 function downloadFilter() {
-  if (!filter.value) return;
+  if (!filter.value) {
+    return;
+  }
+
   const url = URL.createObjectURL(
     new Blob([filter.value], { type: "text/plain" }),
   );

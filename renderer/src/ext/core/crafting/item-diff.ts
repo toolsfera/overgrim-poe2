@@ -86,11 +86,14 @@ function keyOf(stat: SnapshotStat): string {
 /** Dois mods do mesmo stat (um deles híbrido) contam juntos, como na tela do item. */
 function merged(stats: readonly SnapshotStat[]): Map<string, SnapshotStat> {
   const out = new Map<string, SnapshotStat>();
+
   for (const stat of stats) {
     const key = keyOf(stat);
     const same = out.get(key);
-    if (!same) out.set(key, stat);
-    else if (same.value !== undefined && stat.value !== undefined) {
+
+    if (!same) {
+      out.set(key, stat);
+    } else if (same.value !== undefined && stat.value !== undefined) {
       out.set(key, {
         ...same,
         value: same.value + stat.value,
@@ -98,6 +101,7 @@ function merged(stats: readonly SnapshotStat[]): Map<string, SnapshotStat> {
       });
     }
   }
+
   return out;
 }
 
@@ -110,14 +114,18 @@ const RANK: Record<SnapshotRarity, number> = {
 };
 
 /** Parte dos stats rolados que os dois têm em comum, de 0 a 1. */
-function overlap(a: ItemSnapshot, b: ItemSnapshot): number {
-  const rolled = (s: ItemSnapshot) =>
-    new Set(s.stats.filter((x) => ROLLED.has(x.type)).map(keyOf));
-  const left = rolled(a);
-  const right = rolled(b);
+function overlap(first: ItemSnapshot, second: ItemSnapshot): number {
+  const rolled = (snapshot: ItemSnapshot) =>
+    new Set(snapshot.stats.filter((stat) => ROLLED.has(stat.type)).map(keyOf));
+  const left = rolled(first);
+  const right = rolled(second);
   const smaller = Math.min(left.size, right.size);
-  if (!smaller) return 1;
-  return [...left].filter((k) => right.has(k)).length / smaller;
+
+  if (!smaller) {
+    return 1;
+  }
+
+  return [...left].filter((key) => right.has(key)).length / smaller;
 }
 
 /**
@@ -132,23 +140,27 @@ export function isSameItem(before: ItemSnapshot, after: ItemSnapshot): boolean {
     before.itemLevel !== after.itemLevel ||
     RANK[after.rarity] < RANK[before.rarity] ||
     (before.corrupted && !after.corrupted)
-  )
+  ) {
     return false;
-  if (before.rarity === "rare" && after.rarity === "rare")
+  }
+
+  if (before.rarity === "rare" && after.rarity === "rare") {
     return before.name === after.name;
+  }
+
   return overlap(before, after) >= 0.5;
 }
 
 /** Nada mudou: copiar o mesmo item duas vezes não vira um passo. */
-export function isSameState(a: ItemSnapshot, b: ItemSnapshot): boolean {
-  const diff = diffItems(a, b);
+export function isSameState(left: ItemSnapshot, right: ItemSnapshot): boolean {
+  const diff = diffItems(left, right);
   return (
     !diff.rarity &&
     !diff.corrupted &&
     !diff.props.length &&
-    diff.stats.every((s) => s.kind === "kept") &&
-    !typeChanged(a, b, "fractured") &&
-    !typeChanged(a, b, "desecrated")
+    diff.stats.every((stat) => stat.kind === "kept") &&
+    !typeChanged(left, right, "fractured") &&
+    !typeChanged(left, right, "desecrated")
   );
 }
 
@@ -157,8 +169,8 @@ function typeChanged(
   after: ItemSnapshot,
   type: SnapshotStat["type"],
 ): boolean {
-  const count = (s: ItemSnapshot) =>
-    s.stats.filter((x) => x.type === type).length;
+  const count = (snapshot: ItemSnapshot) =>
+    snapshot.stats.filter((stat) => stat.type === type).length;
   return count(after) > count(before);
 }
 
@@ -168,28 +180,68 @@ function guessAction(
   stats: readonly StatChange[],
   props: ItemDiff["props"],
 ): CraftAction | undefined {
-  if (!before.corrupted && after.corrupted) return "vaal";
-  const rolled = stats.filter((s) =>
-    ROLLED.has(s.kind === "removed" ? s.before.type : s.after.type),
+  if (!before.corrupted && after.corrupted) {
+    return "vaal";
+  }
+
+  const rolled = stats.filter((stat) =>
+    ROLLED.has(stat.kind === "removed" ? stat.before.type : stat.after.type),
   );
-  const has = (kind: StatChange["kind"]) => rolled.some((s) => s.kind === kind);
+  const has = (kind: StatChange["kind"]) =>
+    rolled.some((change) => change.kind === kind);
+
   if (before.rarity !== after.rarity) {
-    if (after.rarity === "magic") return "transmute";
-    if (after.rarity !== "rare") return undefined;
-    if (before.rarity === "normal") return "alchemy";
+    if (after.rarity === "magic") {
+      return "transmute";
+    }
+
+    if (after.rarity !== "rare") {
+      return undefined;
+    }
+
+    if (before.rarity === "normal") {
+      return "alchemy";
+    }
+
     // Essência também leva mágico a raro; as duas só acrescentam mod.
     return has("removed") ? undefined : "regal";
   }
-  if (typeChanged(before, after, "fractured")) return "fracture";
-  if (typeChanged(before, after, "desecrated")) return "desecrate";
-  if (has("added") && has("removed")) return "chaos";
-  if (has("added")) return after.rarity === "magic" ? "augment" : "exalted";
-  if (has("removed")) return "annul";
-  if (has("changed")) return "divine";
+
+  if (typeChanged(before, after, "fractured")) {
+    return "fracture";
+  }
+
+  if (typeChanged(before, after, "desecrated")) {
+    return "desecrate";
+  }
+
+  if (has("added") && has("removed")) {
+    return "chaos";
+  }
+
+  if (has("added")) {
+    return after.rarity === "magic" ? "augment" : "exalted";
+  }
+
+  if (has("removed")) {
+    return "annul";
+  }
+
+  if (has("changed")) {
+    return "divine";
+  }
+
   const grew = (prop: SnapshotProp) =>
-    props.some((p) => p.prop === prop && p.after > p.before);
-  if (grew("sockets")) return "socket";
-  if (grew("quality")) return "quality";
+    props.some((part) => part.prop === prop && part.after > part.before);
+
+  if (grew("sockets")) {
+    return "socket";
+  }
+
+  if (grew("quality")) {
+    return "quality";
+  }
+
   return undefined;
 }
 
@@ -197,16 +249,19 @@ export function diffItems(before: ItemSnapshot, after: ItemSnapshot): ItemDiff {
   const old = merged(before.stats);
   const now = merged(after.stats);
   const stats: StatChange[] = [];
+
   for (const [key, stat] of now) {
     const previous = old.get(key);
-    if (!previous) stats.push({ kind: "added", after: stat });
-    else if (
+
+    if (!previous) {
+      stats.push({ kind: "added", after: stat });
+    } else if (
       previous.value === undefined || stat.value === undefined
         ? previous.label === stat.label
         : previous.value === stat.value
-    )
+    ) {
       stats.push({ kind: "kept", after: stat });
-    else
+    } else {
       stats.push({
         kind: "changed",
         before: previous,
@@ -216,17 +271,22 @@ export function diffItems(before: ItemSnapshot, after: ItemSnapshot): ItemDiff {
             ? stat.value - previous.value
             : undefined,
       });
+    }
   }
-  for (const [key, stat] of old)
-    if (!now.has(key)) stats.push({ kind: "removed", before: stat });
+
+  for (const [key, stat] of old) {
+    if (!now.has(key)) {
+      stats.push({ kind: "removed", before: stat });
+    }
+  }
 
   const order = { added: 0, removed: 1, changed: 2, kept: 3 };
-  stats.sort((a, b) => order[a.kind] - order[b.kind]);
+  stats.sort((left, right) => order[left.kind] - order[right.kind]);
 
   const props = SNAPSHOT_PROPS.flatMap((prop) => {
-    const a = before.props[prop] ?? 0;
-    const b = after.props[prop] ?? 0;
-    return a === b ? [] : [{ prop, before: a, after: b }];
+    const value = before.props[prop] ?? 0;
+    const amount = after.props[prop] ?? 0;
+    return value === amount ? [] : [{ prop, before: value, after: amount }];
   });
   return {
     stats,
@@ -273,25 +333,36 @@ export function recordSnapshot(
   saved: readonly CraftHistory[],
   snapshot: ItemSnapshot,
 ): CraftHistory[] {
-  const known = saved.find((h) =>
-    isSameItem(h.steps[h.steps.length - 1], snapshot),
+  const known = saved.find((history) =>
+    isSameItem(history.steps[history.steps.length - 1], snapshot),
   );
   const history = saved.filter(
-    (h) => h === known || !isExpired(h, snapshot.at),
+    (history) => history === known || !isExpired(history, snapshot.at),
   );
+
   if (known) {
     const last = known.steps[known.steps.length - 1];
     const steps = isSameState(last, snapshot)
       ? known.steps
       : trimSteps([...known.steps, snapshot]);
-    return [{ ...known, steps }, ...history.filter((h) => h !== known)];
+    return [
+      { ...known, steps },
+      ...history.filter((history) => history !== known),
+    ];
   }
-  const id = Math.max(0, ...saved.map((h) => h.id)) + 1;
+
+  const id = Math.max(0, ...saved.map((history) => history.id)) + 1;
   const next = [{ id, steps: [snapshot] }, ...history];
-  if (next.length <= MAX_ITEMS) return next;
+
+  if (next.length <= MAX_ITEMS) {
+    return next;
+  }
+
   let single = -1;
-  next.forEach((h, i) => {
-    if (i > 0 && h.steps.length === 1) single = i;
+  next.forEach((history, i) => {
+    if (i > 0 && history.steps.length === 1) {
+      single = i;
+    }
   });
   const drop = single > 0 ? single : next.length - 1;
   return next.filter((_, i) => i !== drop);

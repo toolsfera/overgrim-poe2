@@ -17,6 +17,7 @@ import {
 } from "@ipc/ext/build-files";
 import {
   POB_APP_CLOSE_ROUTE,
+  POB_APP_FORCE_PARAM,
   POB_APP_OPEN_ROUTE,
   POB_APP_ROUTE,
   type PobAppResponse,
@@ -41,7 +42,11 @@ export async function listBuildFiles(
   const body = await getJson<BuildFilesListResponse>(
     `${BUILD_FILES_ROUTE}?kind=${kind}`,
   );
-  if (body.isErr()) return err(body.error);
+
+  if (body.isErr()) {
+    return err(body.error);
+  }
+
   return body.value.ok
     ? ok({ folder: body.value.folder, files: body.value.files })
     : err(body.value.error);
@@ -55,7 +60,11 @@ export async function readBuildFile(
   const body = await getJson<BuildFileReadResponse>(
     `${BUILD_FILE_READ_ROUTE}?${query}`,
   );
-  if (body.isErr()) return err(body.error);
+
+  if (body.isErr()) {
+    return err(body.error);
+  }
+
   return body.value.ok ? ok(body.value.contents) : err(body.value.error);
 }
 
@@ -69,20 +78,35 @@ export async function trashBuildFile(
     `${BUILD_FILE_TRASH_ROUTE}?${query}`,
     "POST",
   );
-  if (body.isErr()) return err(body.error);
+
+  if (body.isErr()) {
+    return err(body.error);
+  }
+
   return body.value.ok ? ok(null) : err(body.value.error);
 }
 
 /** Path of Building instalado: situação, abrir e fechar (como o X da janela). */
 export async function pobApp(
   action: "status" | "open" | "close",
+  opts: { force?: boolean } = {},
 ): Promise<
   Result<PobAppResponse, { kind: "host-unreachable"; detail: string }>
 > {
-  if (action === "status") return await getJson<PobAppResponse>(POB_APP_ROUTE);
+  if (action === "status") {
+    return await getJson<PobAppResponse>(POB_APP_ROUTE);
+  }
+
+  if (action === "close") {
+    return await getJson<PobAppResponse>(POB_APP_CLOSE_ROUTE, "POST");
+  }
+
+  const query = opts.force ? `?${POB_APP_FORCE_PARAM}=1` : "";
+  // Abrir pode incluir a atualização do personagem, que espera o PoB baixar.
   return await getJson<PobAppResponse>(
-    action === "open" ? POB_APP_OPEN_ROUTE : POB_APP_CLOSE_ROUTE,
+    POB_APP_OPEN_ROUTE + query,
     "POST",
+    OPEN_TIMEOUT_MS,
   );
 }
 
@@ -100,19 +124,28 @@ export async function fetchCurrentCharacter(): Promise<
   return await getJson<CurrentCharacterResponse>(CURRENT_CHARACTER_ROUTE);
 }
 
+/** O app responde em milésimos: sem resposta nisto, a tela diz o que houve em vez de girar. */
+const TIMEOUT_MS = 15_000;
+const OPEN_TIMEOUT_MS = 70_000;
+
 async function getJson<T>(
   url: string,
   method: "GET" | "POST" = "GET",
+  timeoutMs = TIMEOUT_MS,
 ): Promise<Result<T, { kind: "host-unreachable"; detail: string }>> {
   try {
     const res = await fetch(url, {
       method,
       headers: { [EXT_CLIENT_HEADER]: "1" },
+      signal: AbortSignal.timeout(timeoutMs),
     });
-    if (!res.ok)
+
+    if (!res.ok) {
       return err({ kind: "host-unreachable", detail: `HTTP ${res.status}` });
+    }
+
     return ok((await res.json()) as T);
-  } catch (e) {
-    return err({ kind: "host-unreachable", detail: (e as Error).message });
+  } catch (error) {
+    return err({ kind: "host-unreachable", detail: (error as Error).message });
   }
 }

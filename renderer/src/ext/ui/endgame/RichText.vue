@@ -45,7 +45,7 @@ const parts = computed(() => textParts(say(props.text)));
   display: inline-block;
   width: 1.5em;
   height: 1.5em;
-  margin-inline-end: 0.25em;
+  margin-inline-end: var(--ext-space-1);
   object-fit: contain;
   vertical-align: middle;
 }

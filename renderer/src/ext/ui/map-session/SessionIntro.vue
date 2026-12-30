@@ -1,13 +1,18 @@
 <template>
-  <ol class="ext-sess-intro">
-    <li v-for="(step, i) in STEPS" :key="step.id">
-      <img :src="widgetImage(step.art)" alt="" />
-      <div>
-        <h3>{{ i + 1 }}. {{ t(`map_session.intro.${step.id}.title`) }}</h3>
-        <p>{{ t(`map_session.intro.${step.id}.text`) }}</p>
-      </div>
-    </li>
-  </ol>
+  <AppTopicBand
+    :title="t('map_session.how')"
+    :note="t('map_session.how_note', [STEPS.length])"
+  >
+    <ol class="ext-sess-intro">
+      <li v-for="(step, i) in STEPS" :key="step">
+        <b>{{ i + 1 }}</b>
+        <div>
+          <strong>{{ t(`map_session.intro.${step}.title`) }}</strong>
+          <p>{{ t(`map_session.intro.${step}.text`) }}</p>
+        </div>
+      </li>
+    </ol>
+  </AppTopicBand>
 </template>
 
 <script lang="ts">
@@ -15,52 +20,40 @@ export default { name: "ExtSessionIntro" };
 </script>
 
 <script setup lang="ts">
-import { widgetImage } from "../dock/widget-icons";
+import { AppTopicBand } from "../components";
 import { useExtI18n } from "../i18n";
 
 /** Sem nenhuma sessão ainda: o que ela faz, em vez de uma aba vazia. */
 const { t } = useExtI18n();
-const STEPS = [
-  { id: "start", art: "timer" },
-  { id: "play", art: "ext-map-session" },
-  { id: "money", art: "ext-currency-exchange" },
-  { id: "compare", art: "ext-unique-ranking" },
-];
+const STEPS = ["start", "play", "money", "compare"];
 </script>
 
 <style scoped>
 .ext-sess-intro {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-  gap: var(--ext-space-2);
+  gap: var(--ext-space-4);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .ext-sess-intro li {
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
   gap: var(--ext-space-3);
-  padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
 }
-.ext-sess-intro img {
-  flex: none;
-  width: 5rem;
-  height: 5rem;
-  object-fit: contain;
-}
-.ext-sess-intro h3 {
-  margin: 0;
+.ext-sess-intro b {
   color: var(--ext-gold);
-  font: normal var(--ext-text-box) var(--ext-font-display);
+  font: normal 1.375rem/1.1 var(--ext-font-display);
+  text-align: center;
+}
+.ext-sess-intro strong {
+  color: var(--ext-ink);
+  font-size: var(--ext-text-lg);
+  font-weight: 600;
 }
 .ext-sess-intro p {
   margin: 0;
   color: var(--ext-muted);
-  font-size: 1rem;
-  line-height: 1.4;
+  line-height: 1.55;
 }
 </style>

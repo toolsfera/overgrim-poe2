@@ -5,19 +5,19 @@
  * e a que está salva no app não pode entrar nela.
  */
 
-/* --- Botão principal: um por janela (ExtButton variant="primary") ------- */
-.ext-button--primary {
+/* --- Botão principal: um por tela (AppButton variant="cta") -------------- */
+.ext-button--cta {
   min-height: var(--ext-option);
   padding-inline: var(--ext-space-4);
   font-size: var(--ext-nav-text);
 }
-.ext-button--primary.ext-button--sm {
+.ext-button--cta.ext-button--sm {
   min-height: var(--ext-control);
   padding-inline: var(--ext-space-3);
   font-size: var(--ext-text-md);
 }
 @scope ([data-ext-button="forjado"]) to (:scope .ext-sample) {
-  :scope .ext-button--primary:not(:disabled) {
+  :scope .ext-button--cta:not(:disabled) {
     border-color: var(--ext-gold);
     background: linear-gradient(
       color-mix(in srgb, var(--ext-gold) 26%, var(--ext-panel)),
@@ -30,7 +30,7 @@
   }
 }
 @scope ([data-ext-button="forjado"]) to (:scope .ext-sample) {
-  :scope .ext-button--primary:hover:not(:disabled) {
+  :scope .ext-button--cta:hover:not(:disabled) {
     background: linear-gradient(
       color-mix(in srgb, var(--ext-gold) 40%, var(--ext-panel)),
       color-mix(in srgb, var(--ext-gold) 16%, var(--ext-bg))
@@ -39,7 +39,7 @@
   }
 }
 @scope ([data-ext-button="ouro"], [data-ext-button="lamina"]) to (:scope .ext-sample) {
-  :scope .ext-button--primary:not(:disabled) {
+  :scope .ext-button--cta:not(:disabled) {
     border-color: color-mix(in srgb, var(--ext-gold) 60%, #fff);
     background: linear-gradient(
       color-mix(in srgb, var(--ext-gold) 82%, #fff),
@@ -49,8 +49,9 @@
   }
 }
 @scope ([data-ext-button="lamina"]) to (:scope .ext-sample) {
-  :scope .ext-button--primary:not(:disabled) {
-    padding-inline: 1.625rem;
+  :scope .ext-button--cta:not(:disabled) {
+    --blade-tip: 1.625rem;
+    padding-inline: var(--blade-tip);
     border-color: transparent;
     clip-path: polygon(
       0.75rem 0,
@@ -63,12 +64,12 @@
   }
 }
 @scope ([data-ext-button="ouro"], [data-ext-button="lamina"]) to (:scope .ext-sample) {
-  :scope .ext-button--primary:hover:not(:disabled) {
+  :scope .ext-button--cta:hover:not(:disabled) {
     background: color-mix(in srgb, var(--ext-gold) 75%, #fff);
   }
 }
 @scope ([data-ext-button="brasa"]) to (:scope .ext-sample) {
-  :scope .ext-button--primary:not(:disabled) {
+  :scope .ext-button--cta:not(:disabled) {
     border-color: color-mix(in srgb, var(--ext-glow) 60%, #fff);
     background: linear-gradient(
       color-mix(in srgb, var(--ext-glow) 72%, #000),
@@ -78,7 +79,7 @@
   }
 }
 @scope ([data-ext-button="brasa"]) to (:scope .ext-sample) {
-  :scope .ext-button--primary:hover:not(:disabled) {
+  :scope .ext-button--cta:hover:not(:disabled) {
     background: color-mix(in srgb, var(--ext-glow) 78%, #000);
   }
 }
@@ -196,7 +197,7 @@
 }
 @scope ([data-ext-gear="grade"]) to (:scope .ext-sample) {
   :scope .ext-gear__pick .ext-slot {
-    --ext-slot-size: 3.5rem !important;
+    --ext-slot-size: 2.75rem !important;
     border-color: transparent;
     background: none;
     box-shadow: none;
@@ -211,23 +212,91 @@
 @scope ([data-ext-gear="grade"]) to (:scope .ext-sample) {
   :scope .ext-gear .ext-gear__state {
     justify-self: stretch;
-    padding-bottom: var(--ext-space-2);
+    padding-bottom: var(--ext-space-1);
   }
 }
 
 @container (min-width: 52rem) {
   @scope ([data-ext-gear="lista"]) to (:scope .ext-sample) {
-    :scope .ext-gear .ext-gear__cols {
-      grid-template-columns: 21rem minmax(0, 1fr);
+    :scope .ext-gear .ext-pick-sheet__cols {
+      grid-template-columns: 22.5rem minmax(0, 1fr);
     }
     :scope .ext-gear .ext-gear__list {
       grid-template-columns: 1fr;
     }
   }
+}
+/* Em notebooks, telas intermediárias e janela solta (em px para não depender do scaleFor):
+   coluna estreita preservando espaço amplo para o detalhe da peça. */
+@container (min-width: 560px) and (max-width: 1079px) {
+  @scope ([data-ext-gear="grade"]) to (:scope .ext-sample) {
+    :scope .ext-gear .ext-pick-sheet__cols {
+      grid-template-columns: clamp(14rem, 28cqi, 16rem) minmax(0, 1fr);
+    }
+    :scope .ext-gear .ext-gear__list {
+      grid-template-columns: 1fr;
+    }
+    /* Numa coluna só, dez cartões empurram a ficha: cada peça vira uma linha. */
+    :scope .ext-gear .ext-gear__pick {
+      display: flex;
+      gap: var(--ext-space-2);
+      padding: 0 var(--ext-space-2);
+      text-align: start;
+    }
+    :scope .ext-gear__pick .ext-slot {
+      --ext-slot-size: 2rem !important;
+    }
+    :scope .ext-gear .ext-gear__names {
+      align-self: center;
+      padding: 0;
+    }
+    :scope .ext-gear .ext-gear__state {
+      /* "Dá para melhorar" quebra em duas linhas em vez de cobrir o nome. */
+      max-width: 4.5rem;
+      padding: 0;
+      text-align: end;
+    }
+    :scope .ext-gear .ext-gear__mods {
+      display: none;
+    }
+  }
+}
+/* Sem largura para a ficha ao lado, as dez peças viram linhas baixas: a ficha fica logo embaixo. */
+@container (max-width: 559px) {
+  @scope ([data-ext-gear="grade"]) to (:scope .ext-sample) {
+    :scope .ext-gear .ext-gear__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: var(--ext-space-2);
+    }
+    :scope .ext-gear .ext-gear__pick {
+      grid-template: "arte nome" auto "arte estado" auto / auto minmax(0, 1fr);
+      align-content: center;
+      justify-items: start;
+      column-gap: var(--ext-space-2);
+      height: 100%;
+      padding: 0 var(--ext-space-2);
+      text-align: start;
+    }
+    :scope .ext-gear__pick .ext-slot {
+      --ext-slot-size: 2rem !important;
+      grid-area: arte;
+      align-self: center;
+    }
+    :scope .ext-gear .ext-gear__names {
+      grid-area: nome;
+      padding: 0;
+    }
+    :scope .ext-gear .ext-gear__state {
+      grid-area: estado;
+      padding: 0;
+    }
+  }
+}
+@container (min-width: 1080px) {
   /* Duas colunas ao lado: as dez peças e os detalhes da escolhida cabem juntos. */
   @scope ([data-ext-gear="grade"]) to (:scope .ext-sample) {
-    :scope .ext-gear .ext-gear__cols {
-      grid-template-columns: 27rem minmax(0, 1fr);
+    :scope .ext-gear .ext-pick-sheet__cols {
+      grid-template-columns: 28.5rem minmax(0, 1fr);
     }
     :scope .ext-gear .ext-gear__list {
       grid-template-columns: 1fr 1fr;
@@ -239,7 +308,7 @@
 @scope ([data-ext-banner="baixo"]) to (:scope .ext-sample) {
   :scope .ext-theme .ext-banner {
     min-height: 3.25rem;
-    padding-block: var(--ext-space-2);
+    padding-block: var(--ext-space-3);
   }
 }
 /* O título e a explicação na mesma linha, com a arte à direita. */
@@ -250,7 +319,8 @@
     align-content: center;
     justify-content: flex-start;
     gap: 0 var(--ext-space-4);
-    padding-inline-end: 13rem;
+    --banner-art: 13rem;
+    padding-inline-end: var(--banner-art);
   }
 }
 @scope ([data-ext-banner="baixo"]) to (:scope .ext-sample) {
@@ -282,7 +352,7 @@
   --ext-space-4: 1.375rem;
 }
 
-/* --- Arte dos itens (ExtSlot) -------------------------------------------- */
+/* --- Arte dos itens (AppItemSlot) -------------------------------------------- */
 @scope ([data-ext-frame="solta"]) to (:scope .ext-sample) {
   :scope .ext-slot:not(.ext-slot--on, .ext-slot--danger) {
     border-color: transparent;
@@ -296,5 +366,85 @@
 @scope ([data-ext-titles="claro"]) to (:scope .ext-sample) {
   :scope .ext-theme :is(h2, h3, h4, h5) {
     color: var(--ext-ink) !important;
+  }
+}
+
+/* --- Superfície (Clássico / Foco) ---------------------------------------- */
+/* Preset Foco: textura zerada, corpo sans legível, moldura ornamental só no dock e no menu,
+   e superfícies internas calmas para os dados e decisões respirarem. */
+@scope ([data-ext-surface="foco"]) to (:scope .ext-sample) {
+  :scope {
+    --ext-texture-opacity: 0%;
+    --ext-font-body: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+    --ext-well: color-mix(in srgb, var(--ext-bg) 42%, transparent);
+  }
+  :scope .ext-theme .ext-dock__inner,
+  :scope .ext-theme .ext-side-panel__inner,
+  :scope .ext-theme .ext-decider__bar,
+  :scope .ext-theme .ext-step__compact-bar {
+    background: var(--ext-panel);
+  }
+  :scope :is(.ext-side-panel, .ext-decider, .ext-step) .ext-frame {
+    padding: 0;
+  }
+  :scope :is(.ext-side-panel, .ext-decider, .ext-step) .ext-frame::before,
+  :scope
+    :is(.ext-side-panel, .ext-decider, .ext-step)
+    :is(
+      .ext-frame__rail,
+      .ext-frame__img-corner,
+      .ext-frame__img-crest,
+      .ext-frame__img-foot,
+      .ext-frame__img-side,
+      .ext-frame__corner,
+      .ext-frame__crest,
+      .ext-frame__foot
+    ) {
+    display: none;
+  }
+  :scope
+    :is(.ext-side-panel__inner, .ext-decider__bar, .ext-step__compact-bar) {
+    border: 1px solid var(--ext-line);
+    box-shadow: 0 8px 24px rgb(0 0 0 / calc(0.45 * var(--ext-shade)));
+  }
+  :scope .ext-theme .ext-well,
+  :scope .ext-theme .ext-card {
+    box-shadow: none;
+  }
+  :scope .ext-rswitch__option {
+    background: transparent;
+    border-color: var(--ext-line);
+  }
+  :scope .ext-rswitch__option::before {
+    display: none;
+  }
+  :scope .ext-rswitch__option[aria-selected="true"] {
+    background: var(--ext-panel-raised);
+    border-color: var(--ext-line);
+    box-shadow: inset 0 -2px 0 var(--ext-gold);
+  }
+  :scope .ext-defences .ext-stat[data-tone="low"] {
+    background: color-mix(
+      in srgb,
+      var(--ext-verdict-caution) 8%,
+      var(--ext-well)
+    );
+  }
+  :scope .ext-defences .ext-stat[data-tone="bad"] {
+    background: color-mix(
+      in srgb,
+      var(--ext-verdict-skip) 12%,
+      var(--ext-well)
+    );
+  }
+  :scope .ext-gear__pick {
+    border-inline-start-width: 2px;
+  }
+  :scope .ext-gear__pick[data-urgent] {
+    background: color-mix(
+      in srgb,
+      oklch(from var(--ext-verdict-skip) var(--ext-tint)) 8%,
+      var(--ext-well)
+    );
   }
 }

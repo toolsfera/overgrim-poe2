@@ -15,13 +15,21 @@ export function loadTakenRewards(
 ): TakenRewards {
   try {
     const raw = JSON.parse(storage?.getItem(STORAGE_KEY) ?? "{}") as unknown;
-    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+      return {};
+    }
+
     const out: TakenRewards = {};
+
     for (const [char, keys] of Object.entries(raw)) {
       if (Array.isArray(keys)) {
-        out[char] = keys.filter((k): k is string => typeof k === "string");
+        out[char] = keys.filter(
+          (key): key is string => typeof key === "string",
+        );
       }
     }
+
     return out;
   } catch {
     return {};

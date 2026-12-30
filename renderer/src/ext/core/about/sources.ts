@@ -30,34 +30,43 @@ export function parseDataSources(
   return readJson(json, (raw) => {
     const root = asObject(raw, "$");
     const reviewedAt = requiredString(root, "reviewedAt", "$");
+
     if (!/^\d{4}-\d{2}-\d{2}$/.test(reviewedAt)) {
       throw new FieldError("$.reviewedAt", "date AAAA-MM-DD");
     }
+
     if (!Array.isArray(root.sources)) {
       throw new FieldError("$.sources", "array");
     }
+
     return {
       reviewedAt,
-      sources: root.sources.map((s, i) => {
+      sources: root.sources.map((text, i) => {
         const path = `$.sources[${i}]`;
-        const o = asObject(s, path);
-        const url = requiredString(o, "url", path);
+        const object = asObject(text, path);
+        const url = requiredString(object, "url", path);
+
         // Só links https: a lista abre no navegador do app.
         if (!url.startsWith("https://")) {
           throw new FieldError(`${path}.url`, "https URL");
         }
-        const feeds = asObject(o.feeds, `${path}.feeds`);
+
+        const feeds = asObject(object.feeds, `${path}.feeds`);
         const source: DataSource = {
-          id: requiredString(o, "id", path),
-          name: requiredString(o, "name", path),
+          id: requiredString(object, "id", path),
+          name: requiredString(object, "name", path),
           url,
           feeds: {
             en: requiredString(feeds, "en", `${path}.feeds`),
             pt: optionalString(feeds, "pt", `${path}.feeds`),
           },
         };
-        const license = optionalString(o, "license", path);
-        if (license) source.license = license;
+        const license = optionalString(object, "license", path);
+
+        if (license) {
+          source.license = license;
+        }
+
         return source;
       }),
     };

@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { campaignByAct, parseCampaign, totalQuestPoints } from "./areas";
+import {
+  campaignByAct,
+  parseCampaign,
+  restingPlace,
+  totalQuestPoints,
+} from "./areas";
 
 const JSON_DATA = JSON.stringify({
   areas: [
@@ -32,19 +37,23 @@ const JSON_DATA = JSON.stringify({
 });
 
 function data() {
-  const r = parseCampaign(JSON_DATA);
-  if (r.isErr()) throw new Error(JSON.stringify(r.error));
-  return r.value;
+  const result = parseCampaign(JSON_DATA);
+
+  if (result.isErr()) {
+    throw new Error(JSON.stringify(result.error));
+  }
+
+  return result.value;
 }
 
 describe("campanha", () => {
   it("agrupa por ato com as recompensas e a faixa de nível", () => {
     const acts = campaignByAct(data());
-    expect(acts.map((a) => a.act)).toEqual([1, 2]);
+    expect(acts.map((act) => act.act)).toEqual([1, 2]);
     expect(acts[0].levels).toEqual([1, 2]);
     expect(acts[0].areas[0].area.town).toBe(true);
     expect(acts[0].areas[2].rewards[0].quest).toBe("Beira");
-    expect(acts[1].areas[0].rewards.map((r) => r.quest)).toEqual([
+    expect(acts[1].areas[0].rewards.map((reward) => reward.quest)).toEqual([
       "Kabala",
       "Medallion",
     ]);
@@ -53,10 +62,9 @@ describe("campanha", () => {
 
   it("pode mostrar só as áreas com recompensa", () => {
     const acts = campaignByAct(data(), true);
-    expect(acts.flatMap((a) => a.areas.map((x) => x.area.id))).toEqual([
-      "G1_2",
-      "G2_1",
-    ]);
+    expect(
+      acts.flatMap((act) => act.areas.map((area) => area.area.id)),
+    ).toEqual(["G1_2", "G2_1"]);
     // A faixa de nível continua sendo a do ato todo.
     expect(acts[0].levels).toEqual([1, 2]);
   });
@@ -66,7 +74,15 @@ describe("campanha", () => {
   });
 
   it("aponta o campo errado", () => {
-    const r = parseCampaign(JSON.stringify({ areas: [{ id: "x" }] }));
-    expect(r.isErr() && r.error).toMatchObject({ path: "$.areas[0].name" });
+    const result = parseCampaign(JSON.stringify({ areas: [{ id: "x" }] }));
+    expect(result.isErr() && result.error).toMatchObject({
+      path: "$.areas[0].name",
+    });
+  });
+
+  it("sabe que na cidade e no refúgio não há combate", () => {
+    expect(restingPlace("g3_town")).toBe("town");
+    expect(restingPlace("HideoutFelled")).toBe("hideout");
+    expect(restingPlace("g3_11")).toBeUndefined();
   });
 });

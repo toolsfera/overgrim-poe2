@@ -1,0 +1,7 @@
+{
+  "name": "overgrim-dev",
+  "private": true,
+  "scripts": {
+    "dev": "node dev.mjs --default-ongoing"
+  }
+}

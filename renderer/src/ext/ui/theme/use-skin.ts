@@ -44,14 +44,21 @@ export function applySkinToDocument(
   skinId: SkinId,
   textureOpacity = DEFAULT_APPEARANCE.textureOpacity,
 ): void {
-  if (typeof document === "undefined") return;
+  if (typeof document === "undefined") {
+    return;
+  }
+
   const root = document.documentElement;
-  const vars = skinCssVars(getSkin(skinId));
+  const skin = getSkin(skinId);
+  const vars = skinCssVars(skin);
+
   for (const [name, value] of Object.entries(vars)) {
     root.style.setProperty(name, value);
   }
+
   root.style.setProperty("--ext-texture-opacity", `${textureOpacity}%`);
   root.dataset.extSkin = skinId;
+  root.dataset.extMode = skin.mode ?? "dark";
 }
 
 export function installSkinWatcher(
@@ -64,8 +71,10 @@ export function installSkinWatcher(
       applySkinToDocument(skin, textureOpacity);
       const root = document.documentElement;
       root.style.setProperty("--ext-fade", `${fadeMs}ms`);
-      for (const id of PIECE_IDS)
+
+      for (const id of PIECE_IDS) {
         root.setAttribute(`data-ext-${id}`, pieces[id]);
+      }
     },
     { immediate: true },
   );

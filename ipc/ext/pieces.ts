@@ -2,7 +2,7 @@
  * Peças visuais do app: cada uma tem poucas opções fechadas e a escolha vale para todas as telas.
  * A primeira opção é a padrão. Para criar uma peça ou opção:
  * 1. uma linha aqui; 2. o desenho em renderer/src/ext/ui/theme/pieces.css, pelo atributo
- * `data-ext-<peça>` do <html> (os ícones são exceção: ExtIcon lê a opção direto); 3. o nome dela
+ * `data-ext-<peça>` do <html> (os ícones são exceção: AppIcon lê a opção direto); 3. o nome dela
  * em `settings.pieces` (pt.ts e en.ts). A tela de Configurações → Skins lista sozinha.
  */
 export const PIECES = {
@@ -15,6 +15,7 @@ export const PIECES = {
   gap: ["normal", "junto", "solto"],
   frame: ["moldura", "solta"],
   titles: ["dourado", "claro"],
+  surface: ["classico", "foco"],
 } as const;
 
 export type PieceId = keyof typeof PIECES;

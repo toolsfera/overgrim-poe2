@@ -16,7 +16,11 @@ export function buildSummary(character: CharacterSnapshot) {
       .filter((skill) => skill.enabled)
       .flatMap((skill) => {
         const main = skill.gems.find((gem) => gem.enabled && !gem.isSupport);
-        if (!main) return [];
+
+        if (!main) {
+          return [];
+        }
+
         const supports = skill.gems
           .filter((gem) => gem.enabled && gem.isSupport)
           .map((gem) => gem.name);

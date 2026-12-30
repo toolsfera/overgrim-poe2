@@ -7,21 +7,15 @@
       role="tab"
       class="ext-rswitch__option"
       :aria-selected="option.value === modelValue"
-      :style="{ '--art': `var(--ext-banner-${BANNER[option.art]})` }"
       @click="emit('update:modelValue', option.value)"
     >
       <img :src="widgetImage(`ext-${option.art}`)" alt="" />
-      <span>
+      <span class="ext-rswitch__label">
         <strong>{{ option.label }}</strong>
         <small :data-done="option.count === 0">
-          <ExtIcon name="check" v-if="option.count === 0" />
+          <AppIcon name="check" v-if="option.count === 0" />
           {{ option.note }}
         </small>
-      </span>
-      <!-- O lado fechado diz que abre, sem precisar passar o mouse. -->
-      <span v-if="option.value !== modelValue" class="ext-rswitch__go">
-        <span>{{ t("build_checker.open_side") }}</span>
-        <ExtIcon name="arrow-right" />
       </span>
     </button>
   </div>
@@ -32,11 +26,10 @@ export default { name: "ExtReportSwitch" };
 </script>
 
 <script setup lang="ts">
-import ExtIcon from "../components/ExtIcon.vue";
+import AppIcon from "../components/ui/AppIcon.vue";
 import { widgetImage } from "../dock/widget-icons";
-import { useExtI18n } from "../i18n";
 
-/** Os lados do relatório, com a arte de cada um e quanto falta. */
+/** Os lados do relatório, com o ícone de cada um e quanto falta. */
 defineProps<{
   modelValue: string;
   options: ReadonlyArray<{
@@ -48,88 +41,81 @@ defineProps<{
     art: "bases" | "gems" | "impact";
   }>;
 }>();
-const BANNER = { bases: "bases", gems: "gems", impact: "upgrade" } as const;
-const { t } = useExtI18n();
-const emit = defineEmits<{ (e: "update:modelValue", value: string): void }>();
+const emit = defineEmits<{
+  (event: "update:modelValue", value: string): void;
+}>();
 </script>
 
 <style scoped>
 .ext-rswitch {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: var(--ext-space-3);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ext-space-2);
 }
 .ext-rswitch__option {
-  position: relative;
-  isolation: isolate;
   display: flex;
   align-items: center;
   gap: var(--ext-space-3);
-  overflow: hidden;
-  padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
+  min-width: 0;
+  padding: var(--ext-space-3) var(--ext-space-4);
+  border: 0;
+  border-radius: var(--ext-radius) var(--ext-radius) 0 0;
   background: var(--ext-well);
-  color: var(--ext-ink);
+  color: var(--ext-muted);
   text-align: start;
 }
-.ext-rswitch__option::before {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--art) right center / cover no-repeat;
-  mask-image: linear-gradient(to right, transparent 45%, #000 85%);
-  opacity: 0.25;
-  content: "";
-}
 .ext-rswitch__option img {
-  width: 3.5rem;
-  height: 3.5rem;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
   object-fit: contain;
 }
-.ext-rswitch__option > span:not(.ext-rswitch__go) {
-  display: grid;
-  gap: 2px;
-}
-.ext-rswitch__go {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--ext-space-2);
-  margin-inline-start: auto;
-  color: var(--ext-muted);
-  font-family: var(--ext-font-display);
-}
-/* Três lados numa janela estreita: só a seta, para o texto não ser cortado. */
-@container (max-width: 60rem) {
-  .ext-rswitch__go > span {
-    display: none;
-  }
-}
-.ext-rswitch__option:hover .ext-rswitch__go {
-  color: var(--ext-gold);
+/* O nome e quanto falta na mesma linha; sem espaço, um embaixo do outro. */
+.ext-rswitch__label {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--ext-space-3);
+  min-width: 0;
 }
 .ext-rswitch__option strong {
-  font: normal 1.25rem var(--ext-font-display);
+  overflow-wrap: anywhere;
+  font: normal 1.0625rem var(--ext-font-display);
 }
 .ext-rswitch__option small {
-  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
 }
 .ext-rswitch__option small[data-done="true"] {
   color: var(--ext-verdict-run);
 }
 .ext-rswitch__option:hover {
-  border-color: var(--ext-gold);
-}
-.ext-rswitch__option[aria-selected="true"] {
-  border-color: var(--ext-line);
-  background: var(--ext-panel-raised);
-  box-shadow: inset 0 -3px 0 var(--ext-gold);
+  background: var(--ext-hover);
   color: var(--ext-ink);
 }
-.ext-rswitch__option[aria-selected="true"] strong {
+.ext-rswitch__option[aria-selected="false"] > img {
+  opacity: var(--ext-dim);
+}
+.ext-rswitch__option[aria-selected="true"] {
+  background: var(--ext-report-surface);
+  box-shadow: inset 0 2px 0 var(--ext-gold);
   color: var(--ext-gold);
 }
-.ext-rswitch__option[aria-selected="true"]::before {
-  opacity: 0.85;
+@container (max-width: 48rem) {
+  .ext-rswitch__option {
+    gap: var(--ext-space-1);
+    padding: var(--ext-space-2);
+  }
+  .ext-rswitch__option img {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+@container (max-width: 29rem) {
+  .ext-rswitch__option img {
+    display: none;
+  }
 }
 </style>

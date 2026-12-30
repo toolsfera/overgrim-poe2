@@ -21,10 +21,8 @@ export const changes = (gain: number) => Math.abs(gain) >= NOTHING;
 
 /** Quantos ganhos ficam em destaque numa lista já ordenada. */
 const TOP = 3;
-export const toneAt = (at: number, gain: number) =>
-  !changes(gain) ? "idle" : at < TOP && gain > 0 ? "top" : undefined;
-
-// --- Mods -------------------------------------------------------------------
+export const toneAt = (position: number, gain: number) =>
+  !changes(gain) ? "idle" : position < TOP && gain > 0 ? "top" : undefined;
 
 /** Peças que ninguém escolhe pelo dano da habilidade, ou que o jogo ainda não tem. */
 const SKIPPED_TYPES = new Set([
@@ -60,11 +58,19 @@ function tagSets(
   data: ModTierData,
 ): Array<{ type: string; tags: Set<string> }> {
   const seen = new Map<string, { type: string; tags: Set<string> }>();
+
   for (const { type, tags } of Object.values(data.bases)) {
-    if (SKIPPED_TYPES.has(type)) continue;
+    if (SKIPPED_TYPES.has(type)) {
+      continue;
+    }
+
     const key = `${type}|${[...tags].sort().join()}`;
-    if (!seen.has(key)) seen.set(key, { type, tags: new Set(tags) });
+
+    if (!seen.has(key)) {
+      seen.set(key, { type, tags: new Set(tags) });
+    }
   }
+
   return [...seen.values()];
 }
 
@@ -77,33 +83,50 @@ export function modProbes(data: ModTierData, level: number): ModProbe[] {
   const sets = tagSets(data);
   const typesOf = (mod: TierMod) => [
     ...new Set(
-      sets.filter(({ tags }) => spawnWeight(mod, tags) > 0).map((s) => s.type),
+      sets
+        .filter(({ tags }) => spawnWeight(mod, tags) > 0)
+        .map((set) => set.type),
     ),
   ];
   const families = new Map<
     string,
     { best: TierMod; bestTypes: string[]; types: Set<string> }
   >();
+
   for (const mod of data.mods) {
-    if (mod.level > level || mod.id.startsWith("Local")) continue;
+    if (mod.level > level || mod.id.startsWith("Local")) {
+      continue;
+    }
+
     const types = typesOf(mod);
-    if (!types.length) continue;
+
+    if (!types.length) {
+      continue;
+    }
+
     const key = mod.stats
-      .map((s) => s.hash)
-      .sort((a, b) => a - b)
+      .map((stat) => stat.hash)
+      .sort((left, right) => left - right)
       .join();
     const family = families.get(key);
+
     if (!family) {
       families.set(key, { best: mod, bestTypes: types, types: new Set(types) });
       continue;
     }
-    for (const type of types) family.types.add(type);
+
+    for (const type of types) {
+      family.types.add(type);
+    }
+
     const wider = types.length - family.bestTypes.length;
+
     if (wider > 0 || (wider === 0 && mod.level > family.best.level)) {
       family.best = mod;
       family.bestTypes = types;
     }
   }
+
   return [...families].map(([key, { best, types }]) => ({
     key,
     text: best.text,
@@ -137,28 +160,28 @@ export function modReport(
   return {
     damage: rows
       .filter((row) => changes(row.damage))
-      .sort((a, b) => b.damage - a.damage),
+      .sort((left, right) => right.damage - left.damage),
     life: rows
       .filter((row) => changes(row.life))
-      .sort((a, b) => b.life - a.life),
+      .sort((left, right) => right.life - left.life),
     nothing: rows.filter((row) => !changes(row.damage) && !changes(row.life)),
     unread: probes.length - rows.length,
   };
 }
 
-// --- Habilidades e reforços ---------------------------------------------------
-
 /** As de mais dano primeiro; depois, as que rendem à principal; por fim, as que o PoB não mede. */
 export function sortSkills(skills: readonly EngineSkill[]): EngineSkill[] {
   return [...skills].sort(
-    (a, b) =>
-      b.damage - a.damage || (b.helps?.gain ?? 0) - (a.helps?.gain ?? 0),
+    (left, right) =>
+      right.damage - left.damage ||
+      (right.helps?.gain ?? 0) - (left.helps?.gain ?? 0),
   );
 }
 
 /** O reforço que sai por padrão: o que menos muda o dano hoje. */
 export function weakestSlot(skill: EngineSkill): number | undefined {
-  return [...skill.supports].sort((a, b) => a.gain - b.gain)[0]?.slot;
+  return [...skill.supports].sort((left, right) => left.gain - right.gain)[0]
+    ?.slot;
 }
 
 /**
@@ -170,10 +193,15 @@ export function usableTier(
   names: Iterable<string>,
 ): number {
   let tier = 1;
+
   for (const name of names) {
     const gem = gems.get(name);
-    if (gem?.support && gem.tier) tier = Math.max(tier, gem.tier);
+
+    if (gem?.support && gem.tier) {
+      tier = Math.max(tier, gem.tier);
+    }
   }
+
   return tier;
 }
 
@@ -212,31 +240,46 @@ export function supportReport(
     above: 0,
     uncuttable: 0,
   };
+
   for (const option of options) {
     const gem = gems.get(option.name);
+
     // Sem nome no jogo não dá para procurar nem comprar.
-    if (!gem) continue;
+    if (!gem) {
+      continue;
+    }
+
     const tier = gem.tier ?? undefined;
     const inGuide = filter.guide.has(option.name);
+
     if (inGuide) {
       report.better.push({ ...option, tier, inGuide });
       continue;
     }
+
     if (!tier && !filter.uncuttable) {
       report.uncuttable++;
       continue;
     }
+
     if (tier && tier > filter.maxTier) {
       report.above++;
       continue;
     }
+
     const row = { ...option, tier, inGuide };
-    if (!changes(option.gain)) report.same.push(row);
-    else if (option.gain > 0) report.better.push(row);
-    else report.worse++;
+
+    if (!changes(option.gain)) {
+      report.same.push(row);
+    } else if (option.gain > 0) {
+      report.better.push(row);
+    } else {
+      report.worse++;
+    }
   }
-  report.better.sort((a, b) => b.gain - a.gain);
-  report.same.sort((a, b) => a.name.localeCompare(b.name));
+
+  report.better.sort((left, right) => right.gain - left.gain);
+  report.same.sort((left, right) => left.name.localeCompare(right.name));
   return report;
 }
 
@@ -257,8 +300,11 @@ export function gainCaution(
   /** O encaixe que sai; 0 é pôr a mais. */
   slot: number,
 ): GainCaution {
-  const top = skills.reduce((a, b) => (b.damage > a.damage ? b : a), skill);
-  const leaving = skill.supports.find((s) => s.slot === slot);
+  const top = skills.reduce(
+    (result, right) => (right.damage > result.damage ? right : result),
+    skill,
+  );
+  const leaving = skill.supports.find((support) => support.slot === slot);
   return {
     stronger:
       skill.damage > 0 && skill.damage < top.damage * WEAK_SHARE

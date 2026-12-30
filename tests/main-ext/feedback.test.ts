@@ -11,12 +11,12 @@ import {
   type FeedbackDraft,
 } from "../../ipc/ext/feedback";
 import { LogFiles } from "../../main/src/ext/feedback/log-files";
-import { Feedback } from "../../main/src/ext/feedback/routes";
+import { Feedback } from "../../main/src/ext/feedback/feedback";
 
-const ID = "0b9f2d3e-1111-4222-8333-444455556666";
+const REPORT_ID = "0b9f2d3e-1111-4222-8333-444455556666";
 const SCREEN = { character: "", appLanguage: "pt" };
 const DRAFT: FeedbackDraft = {
-  id: ID,
+  id: REPORT_ID,
   kind: "bug",
   message: "O preço não abre mais.",
   area: "ext-gems",
@@ -41,6 +41,7 @@ describe("limpar o log", () => {
       ].join("\n"),
       ["maria", "Lança-Cega", "Fulano#1234", "Fulano", ""],
     );
+
     for (const leak of [
       "Souza",
       "maria",
@@ -51,8 +52,10 @@ describe("limpar o log", () => {
       "Lança-Cega",
       "Fulano",
       "1234",
-    ])
+    ]) {
       expect(clean).not.toContain(leak);
+    }
+
     expect(clean).toContain(String.raw`C:\Users\***\Documents\a.xml`);
     expect(clean).toContain("ERR_TIMED_OUT (poe.ninja)");
     expect(cleanLog(clean, ["maria"])).toBe(clean);
@@ -75,6 +78,7 @@ describe("limpar o log", () => {
 
   it("cabe no limite do site, contando acento e barra em bytes", () => {
     const size = (text: string) => Buffer.byteLength(text);
+
     for (const line of ["ação é ó\n", String.raw`C:\\a\\b` + "\n", "x\n"]) {
       const log = fitLog(line.repeat(120_000));
       expect(size(log)).toBeLessThanOrEqual(204_800);
@@ -108,10 +112,12 @@ describe("log em arquivo", () => {
 
   it("abre um arquivo por dia e guarda três", () => {
     const log = files();
+
     for (let i = 0; i < 5; i++) {
       day = new Date(2026, 11, 28 + i);
       log.append(`dia ${i}\n`);
     }
+
     expect(fs.readdirSync(dir)).toEqual([
       "2026-12-30.log",
       "2026-12-31.log",
@@ -128,7 +134,11 @@ describe("log em arquivo", () => {
 
   it("não passa do limite: joga fora o começo", () => {
     const log = files(1000);
-    for (let i = 0; i < 200; i++) log.append(`linha ${i} com texto\n`);
+
+    for (let i = 0; i < 200; i++) {
+      log.append(`linha ${i} com texto\n`);
+    }
+
     expect(log.today().length).toBeLessThan(1100);
     expect(log.today()).toMatch(/^linha \d+ com texto\n/);
     expect(log.today()).toMatch(/linha 199 com texto\n$/);
@@ -195,7 +205,7 @@ describe("enviar", () => {
     expect(init.redirect).toBe("error");
     expect(JSON.parse(init.body as string)).toMatchObject({
       schema: 1,
-      id: ID,
+      id: REPORT_ID,
       kind: "bug",
       canPublish: false,
       log: "conta ***",
@@ -246,7 +256,7 @@ describe("enviar", () => {
     feedback.clientError("quebrou");
     feedback.clientError("quebrou");
     feedback.clientError("outro");
-    expect(writeLog.mock.calls.map(([m]) => m)).toEqual([
+    expect(writeLog.mock.calls.map(([message]) => message)).toEqual([
       "error [renderer] quebrou",
       "error [renderer] outro",
     ]);

@@ -1,16 +1,16 @@
 <template>
   <Widget :config="config" move-handles="corners">
-    <ExtFrame>
+    <AppWindowFrame>
       <CampaignPanel class="ext-campaign-window" />
-    </ExtFrame>
+    </AppWindowFrame>
   </Widget>
 </template>
 
 <script lang="ts">
 import { defineComponent, inject, type PropType } from "vue";
-import Widget from "@/web/overlay/Widget.vue";
-import type { WidgetManager, WidgetSpec } from "@/web/overlay/interfaces";
-import ExtFrame from "../components/ExtFrame.vue";
+import Widget from "../../adapters/ee2/WidgetFrame";
+import type { WidgetManager, WidgetSpec } from "../../adapters/ee2/overlay";
+import AppWindowFrame from "../layouts/AppWindowFrame.vue";
 import { extKey } from "../i18n";
 import CampaignPanel from "./CampaignPanel.vue";
 import type { EssencesWidget } from "../crafting/widget";
@@ -22,7 +22,7 @@ export default defineComponent({
     instances: "multi",
     trNameKey: extKey("reference.campaign.name"),
   } satisfies WidgetSpec,
-  components: { Widget, ExtFrame, CampaignPanel },
+  components: { Widget, AppWindowFrame, CampaignPanel },
   props: {
     config: {
       type: Object as PropType<EssencesWidget>,
@@ -31,11 +31,13 @@ export default defineComponent({
   },
   setup(props) {
     const wm = inject<WidgetManager>("wm")!;
+
     if (props.config.wmFlags[0] === "uninitialized") {
       props.config.anchor = { pos: "tc", x: 50, y: 10 };
       props.config.wmFlags = ["invisible-on-blur"];
       wm.show(props.config.wmId);
     }
+
     return {};
   },
 });

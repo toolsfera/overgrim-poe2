@@ -1,6 +1,6 @@
 {
  "patch": "1.0.1",
- "reviewedAt": "2026-12-24",
+ "reviewedAt": "2026-12-27",
  "sources": [
   "repoe",
   "poe2db",
@@ -128,6 +128,7 @@
       "en": "Reforging",
       "pt": "Reforja"
      },
+     "item": "Crimson Iron",
      "points": [
       {
        "en": "In act 1, the quest in the *Mausoleum of the Praetor* unlocks Varric's Reforging Bench.",
@@ -146,8 +147,12 @@
        "pt": "A marca comum pode dar modificador de qualquer nível. A maior dá de nível 35 ou mais, e a perfeita, de 50 ou mais."
       },
       {
-       "en": "Want to *improve* the same modifier? Only the three items that keep it, in the rewards list, and only in acts 1 and 2.",
-       "pt": "Quer *melhorar* o mesmo modificador? Só os três itens que mantêm o mod, na lista do que ela dá, e só nos atos 1 e 2."
+       "en": "Want to *improve* the same modifier? Only the three Sanguar items, such as [[Sanguar Resin]], keep it and raise its tier, in acts 1 and 2 only.",
+       "pt": "Quer *melhorar* o mesmo modificador? Só os três itens Sanguar, como [[Sanguar Resin]], mantêm o mod e sobem 1 tier, e só nos atos 1 e 2."
+      },
+      {
+       "en": "*Bloodvials* such as [[Bloodvial of Sevira]] also go on Varric's *Reforging Bench*: they erase a suffix and put an exclusive modifier in its place, one per item.",
+       "pt": "Os *Frascos de Sangue*, como [[Bloodvial of Sevira]], também entram na *Bancada de Reforja de Varric*: apagam um sufixo e dão um mod exclusivo, um por item."
       }
      ]
     },
@@ -156,6 +161,7 @@
       "en": "Troops",
       "pt": "Tropas"
      },
+     "art": "conquerors",
      "points": [
       {
        "en": "Beasts take double Lightning Damage.",
@@ -176,6 +182,7 @@
       "en": "Commanders and castles",
       "pt": "Comandantes e castelos"
      },
+     "art": "sevira",
      "points": [
       {
        "en": "Up to 3 commanders run maps in real time with your troops and waystones. You keep the items; they keep the gold.",
@@ -231,8 +238,8 @@
    "rewards": [
     {
      "note": {
-      "en": "A full stack becomes a Breachstone",
-      "pt": "Pilha cheia vira Pedra de Fenda"
+      "en": "A full stack becomes [[Breachstone]], used in the Map Device for the boss",
+      "pt": "Pilha cheia vira [[Breachstone]], usada no Dispositivo de Mapas para o chefe"
      },
      "items": [
       "Breach Splinter",
@@ -241,14 +248,29 @@
     },
     {
      "note": {
-      "en": "Wombgifts, to grow at the Genesis Tree",
-      "pt": "Dádivas do Ventre, para crescer na Árvore de Gênese"
+      "en": "Slot at the *Genesis Tree* (*Monastery of the Keepers*) and feed *Hiveblood*: currency, amulet, belt, ring and Breachstone",
+      "pt": "Encaixe na *Árvore de Gênese* (*Monastério dos Protetores*) com *Sangue da Colmeia*: moedas, amuleto, cinto, anel e Pedra de Fenda"
      },
      "items": [
       "Lavish Wombgift",
       "Ornate Wombgift",
       "Banded Wombgift",
-      "Signet Wombgift"
+      "Signet Wombgift",
+      "Revelatory Wombgift"
+     ]
+    },
+    {
+     "note": {
+      "en": "Catalysts add focused quality to rings and amulets; [[Breach Ring]] holds much more quality",
+      "pt": "Catalisadores dão qualidade focada em anéis e amuletos; [[Breach Ring]] aceita bem mais qualidade"
+     },
+     "items": [
+      "Breach Ring",
+      "Flesh Catalyst",
+      "Neural Catalyst",
+      "Reaver Catalyst",
+      "Adaptive Catalyst",
+      "Chayula's Catalyst"
      ]
     }
    ],
@@ -282,6 +304,46 @@
       "en": "Hives have one more wave.",
       "pt": "As colmeias têm uma leva a mais."
      }
+    }
+   ],
+   "more": [
+    {
+     "title": {
+      "en": "Genesis Tree",
+      "pt": "Árvore de Gênese"
+     },
+     "item": "Lavish Wombgift",
+     "points": [
+      {
+       "en": "Talk to *Ailith* at the *Monastery of the Keepers*, slot a Wombgift and spend the *Hiveblood* collected from Breaches.",
+       "pt": "Fale com *Ailith* no *Monastério dos Protetores*, encaixe a Dádiva e gaste o *Sangue da Colmeia* ganho nas Fendas."
+      },
+      {
+       "en": "[[Lavish Wombgift]] grows currency, [[Ornate Wombgift]] an amulet, [[Banded Wombgift]] a belt and [[Signet Wombgift]] a ring.",
+       "pt": "[[Lavish Wombgift]] gera moedas, [[Ornate Wombgift]] amuleto, [[Banded Wombgift]] cinto e [[Signet Wombgift]] anel."
+      },
+      {
+       "en": "[[Revelatory Wombgift]] grows a [[Breachstone]] (area level 80 or higher).",
+       "pt": "[[Revelatory Wombgift]] gera [[Breachstone]] (área 80 ou mais)."
+      }
+     ]
+    },
+    {
+     "title": {
+      "en": "Catalysts and Breach Ring",
+      "pt": "Catalisadores e Anel da Fenda"
+     },
+     "item": "Breach Ring",
+     "points": [
+      {
+       "en": "Right-click a catalyst such as [[Flesh Catalyst]] or [[Reaver Catalyst]] and apply it to a ring or amulet to boost that type of modifier.",
+       "pt": "Clique com o botão direito num catalisador como [[Flesh Catalyst]] ou [[Reaver Catalyst]] e aplique em anéis ou amuletos para amplificar aquele tipo de mod."
+      },
+      {
+       "en": "[[Breach Ring]] accepts much higher quality than an ordinary ring.",
+       "pt": "[[Breach Ring]] aceita qualidade bem acima dos anéis comuns."
+      }
+     ]
     }
    ],
    "tablet": "Breach Tablet",
@@ -325,8 +387,8 @@
    "rewards": [
     {
      "note": {
-      "en": "Liquid Emotions, for amulets and jewels",
-      "pt": "Emoções Líquidas, para amuletos e joias"
+      "en": "Right-click to *Instil*: 3 put a notable on an amulet, or apply to a waystone for permanent Delirium",
+      "pt": "Clique direito para *Instilar*: 3 gravam uma notável no amuleto, ou use na pedra-guia para Delírio permanente"
      },
      "items": [
       "Diluted Liquid Ire",
@@ -343,11 +405,12 @@
     },
     {
      "note": {
-      "en": "For the Simulacrum",
-      "pt": "Para o Simulacrum"
+      "en": "A full stack becomes [[Simulacrum]], opened in the Map Device",
+      "pt": "Pilha cheia vira [[Simulacrum]], aberta no Dispositivo de Mapas"
      },
      "items": [
-      "Simulacrum Splinter"
+      "Simulacrum Splinter",
+      "Simulacrum"
      ]
     }
    ],
@@ -381,6 +444,29 @@
       "en": "50% more mirrors in the fog.",
       "pt": "50% mais espelhos na névoa."
      }
+    }
+   ],
+   "more": [
+    {
+     "title": {
+      "en": "Instilling amulets and waystones",
+      "pt": "Instilar amuletos e pedras-guia"
+     },
+     "item": "Diluted Liquid Greed",
+     "points": [
+      {
+       "en": "Right-click any Liquid Emotion to open *Instil*.",
+       "pt": "Clique com o botão direito em qualquer Emoção Líquida para abrir *Instilar*."
+      },
+      {
+       "en": "On an amulet, 3 Emotions add a passive tree notable. Hover the notable in the tree to see the exact trio.",
+       "pt": "Num amuleto, 3 Emoções adicionam uma notável da árvore. Passe o mouse na notável para ver o trio exato."
+      },
+      {
+       "en": "On a waystone, it makes the map permanently delirious with no timed fog, raising both danger and drops.",
+       "pt": "Numa pedra-guia, deixa o mapa delirante sem névoa com tempo, aumentando o perigo e os espólios."
+      }
+     ]
     }
    ],
    "tablet": "Delirium Tablet",
@@ -424,19 +510,22 @@
    "rewards": [
     {
      "note": {
-      "en": "In endgame, favours are uniques or Omens, such as these",
-      "pt": "No fim de jogo, os favores são únicos ou Presságios, como estes"
+      "en": "Omens: keep in your inventory and right-click to arm before using an orb or fighting",
+      "pt": "Presságios: deixe no inventário e ative com clique direito antes de usar o orbe ou lutar"
      },
      "items": [
-      "Omen of the Ancients",
-      "Omen of the Blessed",
-      "Omen of the Hunt"
+      "Omen of Whittling",
+      "Omen of Amelioration",
+      "Omen of Dextral Annulment",
+      "Omen of Sinistral Annulment",
+      "Omen of Dextral Exaltation",
+      "Omen of Sinistral Exaltation"
      ]
     },
     {
      "note": {
-      "en": "From leftover Tribute",
-      "pt": "Do Tributo que sobra"
+      "en": "Ritual boss key: shows up as a favour and usually needs deferring",
+      "pt": "Chave do chefe do Ritual: aparece como favor no altar e quase sempre exige adiar"
      },
      "items": [
       "An Audience with the King"
@@ -475,6 +564,25 @@
      }
     }
    ],
+   "more": [
+    {
+     "title": {
+      "en": "Using Omens and deferring favours",
+      "pt": "Como usar Presságios e adiar favores"
+     },
+     "item": "Omen of Whittling",
+     "points": [
+      {
+       "en": "An Omen does nothing in your stash. Keep it in your inventory and right-click until it is active; only one fires per action.",
+       "pt": "No baú o Presságio não faz nada. Leve no inventário e clique com o botão direito até ficar ativo; só um dispara por ação."
+      },
+      {
+       "en": "When a costly item such as [[An Audience with the King]] appears without enough Tribute, *defer* it so it returns cheaper on future altars.",
+       "pt": "Ao ver um item caro como [[An Audience with the King]] sem Tributo bastante, *adie* o favor para ele voltar mais barato nos próximos altares."
+      }
+     ]
+    }
+   ],
    "tablet": "Ritual Tablet",
    "boss": "bodach"
   },
@@ -495,29 +603,33 @@
      "pt": "Arme a cadeia de explosivos passando por baús e monstros marcados."
     },
     {
-     "en": "Read the *Verisium Remnants* first: their modifier applies to everything that blows up after them.",
-     "pt": "Leia os *Vestígios de Verísio* antes: o modificador vale para tudo o que explodir depois deles."
+     "en": "Before detonating, select a *runeshape recipe* on each Verisium Remnant in range. The game picks one at random if you skip this step.",
+     "pt": "Antes de detonar, escolha uma *receita de forma rúnica* em cada Vestígio de Verísio que estiver no alcance. Sem escolha, o jogo sorteia uma."
     },
     {
-     "en": "Detonate, beat the monsters and open the chests.",
-     "pt": "Detone, vença os monstros e abra os baús."
-    },
-    {
-     "en": "At the Remnant, complete a runeshape. Each extra inscription adds a wave and improves the reward.",
-     "pt": "No Vestígio, monte uma forma rúnica. Cada inscrição a mais soma uma leva e melhora o prêmio."
+     "en": "Detonate and clear the waves. When the last wave falls, *shatter the Remnant* to claim your selected reward, then open the chests.",
+     "pt": "Detone e vença as levas. Ao terminar a última, *estilhace o Vestígio* para pegar o prêmio escolhido. Abra também os baús."
     }
    ],
    "care": [
     {
-     "en": "Skip Remnants with an immunity or damage your build cannot take. They last until the end of the chain.",
-     "pt": "Pule o Vestígio com imunidade ou dano que a sua build não aguenta. Ele fica até o fim da cadeia."
+     "en": "Leave a Remnant out of the chain if its modifiers shut down your build. For example, skip lightning immunity if lightning is your main damage type.",
+     "pt": "Deixe o Vestígio fora da cadeia se um modificador travar sua build. Por exemplo, pule imunidade a raio se esse for seu dano principal."
+    },
+    {
+     "en": "*Level 55+ rule at the Verisium Anvil:* on items level 56 or higher, runeforging trades part of their base defence (Armour, Evasion or Energy Shield) for *Runic Ward*. Check the preview before confirming.",
+     "pt": "*Regra do nível 55+ na Bigorna de Verísio:* em peças de nível 56 ou mais, runiforjar troca parte da defesa base (Armadura, Evasão ou Escudo de Energia) por *Proteção Rúnica*. Confira a prévia antes de confirmar."
+    },
+    {
+     "en": "*Alloys* erase a random modifier: right-click them straight on a rare item, never on a finished piece without [[Omen of Dextral Crystallisation]] or [[Omen of Sinistral Crystallisation]].",
+     "pt": "As *Ligas* apagam um modificador aleatório: clique direito direto num item raro, nunca numa peça pronta sem [[Omen of Dextral Crystallisation]] ou [[Omen of Sinistral Crystallisation]]."
     }
    ],
    "rewards": [
     {
      "note": {
-      "en": "Verisium, for runeforging",
-      "pt": "Verísio, para runiforjar"
+      "en": "*Verisium Anvil*: regular adds *Runic Ward* to armours, shields and foci; Exceptional is for uniques and endgame",
+      "pt": "*Bigorna de Verísio*: comum põe *Proteção Rúnica* em armaduras, escudos e focos; o Excepcional serve para únicos e fim de jogo"
      },
      "items": [
       "Verisium",
@@ -526,17 +638,69 @@
     },
     {
      "note": {
-      "en": "Logbook, which opens a Grand Expedition",
-      "pt": "Diário, que abre uma Grande Expedição"
+      "en": "Logbook opens *Grand Expedition* islands; [[Liquid Verisium]] rerolls a bad Remnant",
+      "pt": "Diário abre ilhas da *Grande Expedição*; [[Liquid Verisium]] sorteia de novo um Vestígio ruim"
      },
      "items": [
-      "Expedition Logbook"
+      "Expedition Logbook",
+      "Liquid Verisium"
      ]
     },
     {
      "note": {
-      "en": "Alloys",
-      "pt": "Ligas"
+      "en": "Sagas: right-click in your inventory before a Logbook to guarantee a boss or extra modifiers",
+      "pt": "Sagas: ative com clique direito no inventário antes do Diário para garantir um chefe ou mods extras"
+     },
+     "items": [
+      "Aldur's Saga",
+      "Olroth's Saga",
+      "Vorana's Saga",
+      "Uhtred's Saga",
+      "Medved's Saga"
+     ]
+    },
+    {
+     "note": {
+      "en": "Boss Crests: used at the *Verisium Anvil* to runeforge uniques",
+      "pt": "Brasões dos chefes: entram na *Bigorna de Verísio* para runiforjar únicos"
+     },
+     "items": [
+      "Olroth's Crest of the Sun",
+      "Vorana's Crest of the Scythe",
+      "Uhtred's Crest of the Chalice",
+      "Medved's Crest of the Circle"
+     ]
+    },
+    {
+     "note": {
+      "en": "Fluxes: [[Perfect Flux]] sets item skills to 20; elemental swap a resistance; Thaumaturgic levels runeforged gems",
+      "pt": "Fluxos: [[Perfect Flux]] sobe skills do item ao 20; os elementais trocam resistência; o Taumatúrgico sobe gemas runiforjadas"
+     },
+     "items": [
+      "Perfect Flux",
+      "Blazing Flux",
+      "Chilling Flux",
+      "Crackling Flux",
+      "Void Flux",
+      "Thaumaturgic Flux (Level 20)"
+     ]
+    },
+    {
+     "note": {
+      "en": "Starlit Ore: used at the *Verisium Anvil* in Expedition unique recipes",
+      "pt": "Minério Estrelado: usado na *Bigorna de Verísio* em receitas de únicos de Expedição"
+     },
+     "items": [
+      "Warding Starlit Ore",
+      "Veridical Starlit Ore",
+      "Revered Starlit Ore",
+      "Venerable Starlit Ore"
+     ]
+    },
+    {
+     "note": {
+      "en": "*Not for the Anvil*: right-click on a rare item; erases 1 random mod and guarantees 1 exclusive mod",
+      "pt": "*Não vão na Bigorna*: clique direito num item raro; apagam 1 mod aleatório e garantem 1 exclusivo"
      },
      "items": [
       "Swift Alloy",
@@ -566,6 +730,100 @@
       "en": "More logbook chance per runic modifier on the monster.",
       "pt": "Mais chance de diário por modificador rúnico do monstro."
      }
+    }
+   ],
+   "more": [
+    {
+     "title": {
+      "en": "Verisium Anvil (Runeforging)",
+      "pt": "Bigorna de Verísio (Forja Rúnica)"
+     },
+     "item": "Verisium",
+     "points": [
+      {
+       "en": "Unlocked through *Farrow*'s questline: Act 1 adds [[Verisium]] for armours, shields and foci; Act 2 unlocks Alloys; Act 3 unlocks uniques with [[Exceptional Verisium]] and Crests; Act 4 unlocks Ancient Runes.",
+       "pt": "Liberada na missão de *Farrow*: Ato 1 usa [[Verisium]] em armaduras, escudos e focos; Ato 2 libera Ligas; Ato 3 libera únicos com [[Exceptional Verisium]] e Brasões; Ato 4 libera Runas Antigas."
+      },
+      {
+       "en": "*Runic Ward* is an extra defence bar that absorbs damage once your life hits 1 and recovers on its own.",
+       "pt": "A *Proteção Rúnica* é uma barra extra que absorve dano quando a vida chega a 1 e se recupera separada."
+      },
+      {
+       "en": "Up to item level 55, Runic Ward is free. At 56 or higher, the item trades part of its base Armour, Evasion or Energy Shield for it.",
+       "pt": "Até o nível 55 a Proteção Rúnica entra sem perda. A partir do 56, a peça troca parte da Armadura, Evasão ou Escudo de Energia base por ela."
+      },
+      {
+       "en": "Expedition unique recipes combine Crests and Starlit Ores such as [[Warding Starlit Ore]] at the Anvil.",
+       "pt": "Receitas de únicos de Expedição combinam Brasões e Minérios Estrelados como [[Warding Starlit Ore]] na Bigorna."
+      }
+     ]
+    },
+    {
+     "title": {
+      "en": "How runeshapes work",
+      "pt": "Como funcionam as formas rúnicas"
+     },
+     "item": "Liquid Verisium",
+     "points": [
+      {
+       "en": "A *runeshape* is a recipe that pairs a set of inscriptions with a specific reward. The first rune is already set and limits the recipes you can choose. Compare the reward and modifiers in the list.",
+       "pt": "Uma *forma rúnica* é uma receita que combina inscrições e dá um prêmio específico. A primeira runa já vem gravada e limita as receitas disponíveis. Compare o prêmio e os modificadores na lista."
+      },
+      {
+       "en": "The first wave uses the first two inscriptions. Each additional inscription adds a wave and a modifier, from left to right. Choose a recipe you can finish.",
+       "pt": "A primeira leva usa as duas primeiras inscrições. Cada inscrição a mais acrescenta uma leva e um modificador, da esquerda para a direita. Escolha uma receita que você consiga completar."
+      },
+      {
+       "en": "The golden-bordered rune shows the effect that can carry over to monsters from later blasts. Put a useful, manageable Remnant early in the chain to spread its effect.",
+       "pt": "A runa com borda dourada indica o efeito que pode passar aos monstros das próximas explosões. Coloque cedo na cadeia um Vestígio com efeito útil que sua build aguente."
+      },
+      {
+       "en": "If the Remnant layout is bad, [[Liquid Verisium]] rerolls it. Runes such as [[Ward Rune]] and [[Greater Ward Rune]] socket directly into gear to strengthen *Runic Ward*.",
+       "pt": "Se o Vestígio vier ruim, [[Liquid Verisium]] sorteia tudo de novo. Runas como [[Ward Rune]] e [[Greater Ward Rune]] se engastam direto no equipamento para reforçar a *Proteção Rúnica*."
+      }
+     ]
+    },
+    {
+     "title": {
+      "en": "Grand Expedition and Sagas",
+      "pt": "Grande Expedição e Sagas"
+     },
+     "item": "Expedition Logbook",
+     "points": [
+      {
+       "en": "Take [[Expedition Logbook]] to the *Ziggurat Refuge* to reveal and open islands in the ocean.",
+       "pt": "Use [[Expedition Logbook]] no *Refúgio Zigurate* para abrir ilhas no oceano."
+      },
+      {
+       "en": "The four bosses (*Olroth*, *Vorana*, *Uhtred* and *Medved*) grant permanent bonuses on your first win — see the *Objectives* tab in Endgame.",
+       "pt": "Os quatro chefes (*Olroth*, *Vorana*, *Uhtred* e *Medved*) dão bônus permanentes na primeira vitória — veja a aba *Objetivos* do Endgame."
+      },
+      {
+       "en": "Right-click a Saga such as [[Olroth's Saga]] in your inventory before opening a Logbook to guarantee the boss you still need.",
+       "pt": "Ative uma Saga como [[Olroth's Saga]] no inventário antes do Diário para garantir o chefe que falta."
+      }
+     ]
+    },
+    {
+     "title": {
+      "en": "Fluxes and Alloys",
+      "pt": "Fluxos e Ligas"
+     },
+     "item": "Perfect Flux",
+     "points": [
+      {
+       "en": "[[Perfect Flux]] sets skills on an item straight to level 20. Elemental fluxes such as [[Blazing Flux]], [[Chilling Flux]] and [[Crackling Flux]] swap one elemental resistance for another.",
+       "pt": "[[Perfect Flux]] sobe skills de um item direto ao nível 20. Fluxos elementais como [[Blazing Flux]], [[Chilling Flux]] e [[Crackling Flux]] trocam uma resistência elemental por outra."
+      },
+      {
+       "en": "Alloys such as [[Swift Alloy]] and [[Sovereign Alloy]] apply straight to a rare item (outside the Anvil): they remove 1 random modifier and guarantee 1 exclusive modifier.",
+       "pt": "Ligas como [[Swift Alloy]] e [[Sovereign Alloy]] aplicam-se com clique direito num item raro (fora da Bigorna): removem 1 mod aleatório e garantem 1 exclusivo."
+      },
+      {
+       "en": "Arm [[Omen of Dextral Crystallisation]] or [[Omen of Sinistral Crystallisation]] in your inventory to force whether a suffix or prefix is removed.",
+       "pt": "Ative [[Omen of Dextral Crystallisation]] ou [[Omen of Sinistral Crystallisation]] no inventário para travar se sai sufixo ou prefixo."
+      }
+     ]
     }
    ],
    "tablet": "Expedition Tablet",
@@ -609,8 +867,8 @@
    "rewards": [
     {
      "note": {
-      "en": "Bones, to desecrate an item at the Well of Souls",
-      "pt": "Ossos, para profanar um item no Poço das Almas"
+      "en": "Add a hidden mod to a rare, then reveal at the *Well of Souls*: weapon/quiver, armour, jewellery/belt, jewel and waystone",
+      "pt": "Põem mod oculto em raro para revelar no *Poço das Almas*: arma/aljava, armadura, anel/amuleto/cinto, joia e pedra-guia"
      },
      "items": [
       "Preserved Jawbone",
@@ -622,10 +880,22 @@
     },
     {
      "note": {
-      "en": "Boss key",
-      "pt": "Chave do chefe"
+      "en": "*Ancient* bones for endgame: cut low-level modifiers when revealing",
+      "pt": "Ossos *Antigos* de fim de jogo: cortam modificadores de nível baixo ao revelar"
      },
      "items": [
+      "Ancient Jawbone",
+      "Ancient Rib",
+      "Ancient Collarbone"
+     ]
+    },
+    {
+     "note": {
+      "en": "[[Omen of Abyssal Echoes]] rerolls the *Well of Souls* choices once; the invitation opens the boss",
+      "pt": "[[Omen of Abyssal Echoes]] deixa sortear de novo no *Poço das Almas*; o convite abre o chefe"
+     },
+     "items": [
+      "Omen of Abyssal Echoes",
       "Kulemak's Invitation"
      ]
     }
@@ -660,6 +930,29 @@
       "en": "25% more monsters.",
       "pt": "25% mais monstros."
      }
+    }
+   ],
+   "more": [
+    {
+     "title": {
+      "en": "Desecrating at the Well of Souls",
+      "pt": "Profanação no Poço das Almas"
+     },
+     "item": "Preserved Jawbone",
+     "points": [
+      {
+       "en": "First right-click the matching bone: [[Preserved Jawbone]] (weapon or quiver), [[Preserved Rib]] (armour), [[Preserved Collarbone]] (ring, amulet or belt), [[Preserved Cranium]] (jewel) or [[Preserved Vertebrae]] (waystone).",
+       "pt": "Primeiro clique direito no osso certo: [[Preserved Jawbone]] (arma ou aljava), [[Preserved Rib]] (armadura), [[Preserved Collarbone]] (anel, amuleto ou cinto), [[Preserved Cranium]] (joia) ou [[Preserved Vertebrae]] (pedra-guia)."
+      },
+      {
+       "en": "Then take the item to the *Well of Souls* to reveal and pick 1 of 3 modifiers.",
+       "pt": "Depois leve o item ao *Poço das Almas* para revelar e escolher 1 entre 3 opções."
+      },
+      {
+       "en": "*Ancient* bones such as [[Ancient Jawbone]] avoid low-level tiers, and [[Omen of Abyssal Echoes]] armed in your inventory grants one reroll.",
+       "pt": "Ossos *Antigos* como [[Ancient Jawbone]] evitam tiers baixos, e [[Omen of Abyssal Echoes]] ativo no inventário dá uma nova chance na escolha."
+      }
+     ]
     }
    ],
    "tablet": "Abyss Tablet",
@@ -703,15 +996,31 @@
    "rewards": [
     {
      "note": {
-      "en": "Temple currency, for corrupted items",
-      "pt": "Moedas do templo, para itens corrompidos"
+      "en": "Double-corrupts an already corrupted piece or jewel — can upgrade or destroy it",
+      "pt": "Dupla corrupção em equipamento ou joia já corrompido — pode melhorar ou destruir o item"
      },
      "items": [
-      "Architect's Orb",
-      "Vaal Cultivation Orb",
-      "Kamasa's Orb of Sacrifice",
-      "Kopec's Orb of Sacrifice",
+      "Architect's Orb"
+     ]
+    },
+    {
+     "note": {
+      "en": "Changes modifiers on corrupted Vaal uniques or turns a unique corrupted",
+      "pt": "Altera mods de únicos Vaal corrompidos ou gera variante corrompida"
+     },
+     "items": [
+      "Vaal Cultivation Orb"
+     ]
+    },
+    {
+     "note": {
+      "en": "Upgrade a corruption enchantment on a rare and remove 1 random mod: weapon/quiver, armour, jewellery/belt and jewel",
+      "pt": "Aprimoram encantamento de corrupção em raro removendo 1 mod aleatório: arma/aljava, armadura, anel/amuleto/cinto e joia"
+     },
+     "items": [
       "Yaomac's Orb of Sacrifice",
+      "Kopec's Orb of Sacrifice",
+      "Kamasa's Orb of Sacrifice",
       "Yugul's Orb of Sacrifice"
      ]
     }
@@ -748,6 +1057,29 @@
      }
     }
    ],
+   "more": [
+    {
+     "title": {
+      "en": "Temple currency and medallions",
+      "pt": "Moedas do templo e medalhões"
+     },
+     "item": "Architect's Orb",
+     "points": [
+      {
+       "en": "[[Architect's Orb]] carries a high risk of destroying the item. [[Vaal Cultivation Orb]] targets corrupted Vaal uniques.",
+       "pt": "[[Architect's Orb]] tem risco alto de destruir o item. [[Vaal Cultivation Orb]] foca em únicos Vaal corrompidos."
+      },
+      {
+       "en": "Each *Orb of Sacrifice* upgrades a corruption enchantment for its item class while removing 1 random modifier.",
+       "pt": "Cada *Orbe do Sacrifício* melhora um encantamento corrompido da sua classe removendo 1 mod aleatório."
+      },
+      {
+       "en": "*Medallions* drop inside the temple and unlock special rooms or the royal path to *Atziri*.",
+       "pt": "Os *medalhões* caem dentro do templo e liberam salas especiais ou o acesso real até *Atziri*."
+      }
+     ]
+    }
+   ],
    "tablet": "Temple Tablet",
    "boss": "atziri"
   },
@@ -781,13 +1113,45 @@
    "rewards": [
     {
      "note": {
-      "en": "Examples",
-      "pt": "Exemplos"
+      "en": "Lesser and Greater: upgrade a magic item to rare with 1 guaranteed mod",
+      "pt": "Menor e Maior: promovem item mágico para raro garantindo 1 modificador"
      },
      "items": [
       "Lesser Essence of the Body",
-      "Greater Essence of the Body",
-      "Perfect Essence of the Body"
+      "Greater Essence of the Body"
+     ]
+    },
+    {
+     "note": {
+      "en": "Perfect and Corrupted: on a rare item, erase 1 random mod and guarantee 1 exclusive mod",
+      "pt": "Perfeita e Corrompidas: vão em item raro, apagam 1 mod aleatório e garantem 1 exclusivo"
+     },
+     "items": [
+      "Perfect Essence of the Body",
+      "Essence of Horror",
+      "Essence of Delirium",
+      "Essence of Insanity",
+      "Essence of Hysteria",
+      "Essence of the Abyss"
+     ]
+    }
+   ],
+   "more": [
+    {
+     "title": {
+      "en": "Corrupting crystals and protecting mods",
+      "pt": "Corromper cristais e proteger mods"
+     },
+     "item": "Vaal Orb",
+     "points": [
+      {
+       "en": "Lesser and Greater turn a magic item into a rare. Perfect and Corrupted work on rares and erase 1 random mod — arm [[Omen of Dextral Crystallisation]] or [[Omen of Sinistral Crystallisation]] to protect prefixes or suffixes.",
+       "pt": "Menor e Maior transformam item mágico em raro. Perfeita e Corrompidas vão em raro e apagam 1 mod aleatório — ative [[Omen of Dextral Crystallisation]] ou [[Omen of Sinistral Crystallisation]] para proteger prefixos ou sufixos."
+      },
+      {
+       "en": "Use a [[Vaal Orb]] on the crystal before freeing the monster for a chance at Corrupted Essences such as [[Essence of Horror]].",
+       "pt": "Use [[Vaal Orb]] no cristal antes de soltar o monstro para tentar Essências Corrompidas como [[Essence of Horror]]."
+      }
      ]
     }
    ],
@@ -827,6 +1191,12 @@
     {
      "en": "The *Cartographer's* gives waystones, and the *Researcher's* gives currency.",
      "pt": "A *do Cartógrafo* dá pedras-guia, e a *do Pesquisador* dá moedas."
+    }
+   ],
+   "care": [
+    {
+     "en": "Strongboxes often trigger traps (freeze, ice nova or corpse explosions). Click and step away immediately.",
+     "pt": "Caixas-fortes costumam disparar armadilhas (congelamento, nova de gelo ou explosão de cadáveres). Clique e saia de cima na hora."
     }
    ],
    "passives": [
@@ -911,6 +1281,35 @@
      "pt": "O possuído fica bem mais forte. Se a luta estiver difícil, não alimente o espírito."
     }
    ],
+   "rewards": [
+    {
+     "note": {
+      "en": "Idols: socket in armour or sceptres for passive or *Presence* bonuses",
+      "pt": "Ídolos: engaste em armaduras ou cetros para bônus passivos ou de *Presença*"
+     },
+     "items": [
+      "Bear Idol",
+      "Fox Idol",
+      "Wolf Idol",
+      "Owl Idol"
+     ]
+    }
+   ],
+   "more": [
+    {
+     "title": {
+      "en": "Where to socket Idols",
+      "pt": "Onde engastar os Ídolos"
+     },
+     "item": "Bear Idol",
+     "points": [
+      {
+       "en": "Idols fit in rune sockets on armours for passive bonuses, or on sceptres where they buff allies in your *Presence*.",
+       "pt": "Os Ídolos entram em espaços de runa em armaduras para bônus passivos, ou em cetros, onde fortalecem aliados na sua *Presença*."
+      }
+     ]
+    }
+   ],
    "passives": [
     {
      "name": {
@@ -943,6 +1342,23 @@
     {
      "en": "If there are runes in the map, use them to activate the circle again.",
      "pt": "Se houver runas no mapa, use-as para ativar o círculo de novo."
+    }
+   ],
+   "care": [
+    {
+     "en": "Finish the main circle before clicking loose runes on the ground so the encounter does not lock up.",
+     "pt": "Finalize o círculo principal antes de clicar em runas soltas no chão para não travar o encontro."
+    }
+   ],
+   "rewards": [
+    {
+     "note": {
+      "en": "Extra bosses in cleansed areas with Atlas investment can drop rare currency",
+      "pt": "Chefes extras em áreas purificadas com investimento no Atlas podem render moedas raras"
+     },
+     "items": [
+      "Fracturing Orb"
+     ]
     }
    ],
    "passives": [

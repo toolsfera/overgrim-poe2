@@ -12,8 +12,8 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  margin: calc(-1 * var(--ext-space-3)) calc(-1 * var(--ext-space-3)) 0;
-  padding: var(--ext-space-3);
+  margin: calc(-1 * var(--ext-window-pad)) calc(-1 * var(--ext-window-pad)) 0;
+  padding: var(--ext-space-3) var(--ext-window-pad);
 }
 .ext-theme .ext-banner::before {
   content: "";
@@ -33,11 +33,11 @@
 }
 .ext-theme .ext-banner > * {
   max-width: max(55%, calc(100% - 24rem));
-  text-shadow: 0 1px 2px rgb(0 0 0 / 0.8);
+  text-shadow: 0 1px 2px rgb(0 0 0 / calc(0.8 * var(--ext-shade)));
 }
 
 .ext-theme .ext-banner--compact {
-  min-height: 3.25rem;
+  min-height: 4rem;
   background-color: var(--ext-bg);
 }
 
@@ -68,4 +68,25 @@
   margin: var(--ext-space-1) 0 0;
   color: var(--ext-muted);
   font-size: var(--ext-text-sm);
+}
+/* Ações da janela, no canto. A arte recua para não passar por trás das letras. */
+.ext-theme .ext-banner > .ext-banner__actions {
+  position: absolute;
+  inset: 0 var(--ext-window-pad) 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-2);
+  max-width: none;
+  text-shadow: none;
+}
+.ext-theme .ext-banner:has(> .ext-banner__actions)::before {
+  opacity: 0.35;
+}
+/* Janela estreita: as ações descem para baixo do título. */
+@container widget-layout (max-width: 40rem) {
+  .ext-theme .ext-banner > .ext-banner__actions {
+    position: static;
+    flex-basis: 100%;
+    margin-top: var(--ext-space-1);
+  }
 }

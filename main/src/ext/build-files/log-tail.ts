@@ -20,13 +20,19 @@ export async function readLogTail(
   config: LogConfig,
   maxBytes: number,
 ): Promise<LogTail> {
-  if (!config.readClientLog) return { ok: true, enabled: false };
+  if (!config.readClientLog) {
+    return { ok: true, enabled: false };
+  }
 
   const logPath =
     config.clientLog || (await guessFileLocation(POSSIBLE_PATH)) || null;
-  if (!logPath) return { ok: false, error: "log-not-found" };
+
+  if (!logPath) {
+    return { ok: false, error: "log-not-found" };
+  }
 
   let file: fs.FileHandle | undefined;
+
   try {
     file = await fs.open(logPath, "r");
     const { size } = await file.stat();

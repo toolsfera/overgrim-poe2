@@ -25,6 +25,7 @@ export function defenceReport(
   rules: FundamentalsRules,
 ): DefenceRow[] {
   const rows: DefenceRow[] = [];
+
   if (stats.life !== undefined || stats.energyShield !== undefined) {
     const value = (stats.life ?? 0) + (stats.energyShield ?? 0);
     const expected = curveAt(rules.pool, level);
@@ -40,10 +41,16 @@ export function defenceReport(
             : "low",
     });
   }
+
   const cap = rules.resistances.elementalCap;
+
   for (const id of ["fire", "cold", "lightning"] as const) {
     const value = stats[`${id}Resist`];
-    if (value === undefined) continue;
+
+    if (value === undefined) {
+      continue;
+    }
+
     rows.push({
       id,
       value,
@@ -51,6 +58,7 @@ export function defenceReport(
       state: value >= cap ? "ok" : cap - value >= RES_GAP ? "bad" : "low",
     });
   }
+
   if (stats.chaosResist !== undefined) {
     const target = chaosTargetAt(rules, level);
     const value = stats.chaosResist;
@@ -61,6 +69,7 @@ export function defenceReport(
       state: target === undefined || value >= target ? "ok" : "low",
     });
   }
+
   // Espírito livre é o que dá para gastar numa aura ou lacaio a mais.
   if (stats.spiritUnreserved !== undefined) {
     rows.push({
@@ -70,6 +79,7 @@ export function defenceReport(
         stats.spiritUnreserved >= rules.gems.unusedSpiritWarnAt ? "low" : "ok",
     });
   }
+
   return rows;
 }
 
@@ -122,7 +132,7 @@ export function gearReport(
           priority,
           have: lines.filter((line) => priorityFor(line, [priority])),
         }));
-      const matched = wanted.filter((w) => w.have.length > 0).length;
+      const matched = wanted.filter((wish) => wish.have.length > 0).length;
       const outdatedBy = outdated(row, character.level, levelingGap);
       return {
         ...row,
@@ -133,7 +143,11 @@ export function gearReport(
       };
     })
     .map((row, index) => ({ row, index }))
-    .sort((a, b) => ORDER[a.row.gear] - ORDER[b.row.gear] || a.index - b.index)
+    .sort(
+      (left, right) =>
+        ORDER[left.row.gear] - ORDER[right.row.gear] ||
+        left.index - right.index,
+    )
     .map(({ row }) => row);
 }
 
@@ -151,10 +165,10 @@ export function urgentSlots(rows: readonly GearRow[]): Set<GearRow["slot"]> {
     rows
       .filter(({ gear }) => gear === "empty" || gear === "replace")
       .sort(
-        (a, b) =>
-          ORDER[a.gear] - ORDER[b.gear] ||
-          share(a) - share(b) ||
-          (b.outdatedBy ?? 0) - (a.outdatedBy ?? 0),
+        (left, right) =>
+          ORDER[left.gear] - ORDER[right.gear] ||
+          share(left) - share(right) ||
+          (right.outdatedBy ?? 0) - (left.outdatedBy ?? 0),
       )
       .slice(0, URGENT)
       .map(({ slot }) => slot),
@@ -170,7 +184,11 @@ function outdated(
   if (!item || item.rarity === "unique" || item.requiredLevel === undefined) {
     return undefined;
   }
-  if (/\bSceptre\b/.test(item.baseType ?? "")) return undefined;
+
+  if (/\bSceptre\b/.test(item.baseType ?? "")) {
+    return undefined;
+  }
+
   const behind = level - item.requiredLevel;
   return behind >= gap ? behind : undefined;
 }
@@ -182,17 +200,34 @@ function gearState(
   outdatedBy: number | undefined,
   isGuideUnique: boolean,
 ): GearState {
-  if (!row.item) return "empty";
-  if (isGuideUnique) return "good";
-  if (row.guideUnique) return "replace";
+  if (!row.item) {
+    return "empty";
+  }
+
+  if (isGuideUnique) {
+    return "good";
+  }
+
+  if (row.guideUnique) {
+    return "replace";
+  }
+
   // Única que o guia não pede: sem mods para contar, não dá para dizer que é ruim.
   if (row.item.rarity === "unique") {
     return wanted && matched * 2 < wanted ? "improve" : "good";
   }
-  if (outdatedBy !== undefined) return "replace";
-  if (wanted && matched * 3 < wanted) return "replace";
+
+  if (outdatedBy !== undefined) {
+    return "replace";
+  }
+
+  if (wanted && matched * 3 < wanted) {
+    return "replace";
+  }
+
   if (row.better.length || (wanted && matched * 3 < wanted * 2)) {
     return "improve";
   }
+
   return "good";
 }

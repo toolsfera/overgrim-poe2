@@ -1,7 +1,7 @@
 <template>
   <ul v-if="shown" class="ext-theme ext-gain" :title="hint">
     <li v-if="!gain" class="ext-gain__wait" role="status">
-      <ExtIcon name="spinner" spin :title="t('item_impact.measuring')" />
+      <AppIcon name="spinner" spin :title="t('item_impact.measuring')" />
     </li>
     <template v-else>
       <li v-if="worn" class="ext-gain__without">
@@ -34,7 +34,7 @@ import {
   selectedBuild,
   selectedBuildForEngine,
 } from "../build-checker/selected-build";
-import { ExtIcon } from "../components";
+import { AppIcon } from "../components";
 import { useExtI18n } from "../i18n";
 import { useItemComparison } from "./use-item-comparison";
 
@@ -51,7 +51,11 @@ const { active, worn, replacedSlot, equippedText } = useItemComparison(
 
 const query = computed(() => {
   const character = selectedBuild.value?.character;
-  if (!character || !active.value || !replacedSlot.value) return null;
+
+  if (!character || !active.value || !replacedSlot.value) {
+    return null;
+  }
+
   const piece = wornPiece(props.item, character);
   const text = piece && pobItemText(piece.item);
   return text
@@ -72,14 +76,18 @@ watch(
   () => [selectedBuildForEngine.value, JSON.stringify(query.value)] as const,
   ([build]) => {
     const id = ++last;
+
     if (!build || !query.value) {
       gain.value = false;
       return;
     }
+
     gain.value = null;
     askPobEngine(build, query.value)
       .then((answer) => {
-        if (id === last) gain.value = answer.unwrapOr(false);
+        if (id === last) {
+          gain.value = answer.unwrapOr(false);
+        }
       })
       // `askPobEngine` já devolve a falha como valor.
       .catch(() => undefined);
@@ -100,7 +108,11 @@ const rows = computed(() => {
 });
 const hint = computed(() => {
   const now = gain.value;
-  if (!now) return t("item_impact.measuring");
+
+  if (!now) {
+    return t("item_impact.measuring");
+  }
+
   return [
     t("item_impact.source"),
     now.skill &&

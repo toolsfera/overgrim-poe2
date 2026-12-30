@@ -30,12 +30,15 @@ spec → branch → pull request → main → (quando o dono decidir) release/X.
 
 - **Branch:** feat/<nome>
 - **Versão:** novidade | correção | só dados | nenhuma
+- **Release alvo:** AAAA-MM-DD | sem data | sem release
 - **Novidade para o jogador:** a linha que vai para o site, em pt e en, ou "nenhuma"
 - **Capturas do site:** quais imagens mudam, ou "nenhuma"
 - **Outro repositório:** o que o site ou o app precisa mudar junto, ou "nada"
 ```
 
 ## 2. Branch
+
+Trabalhe sempre direto na pasta principal do repositório, **numa branch só** (a branch em uso, sem abrir branches paralelas sem o dono pedir) e **sem git worktree** (em Temp nem em outra pasta).
 
 Sempre a partir da `main` atualizada. Nada de commit direto na `main`.
 
@@ -59,6 +62,7 @@ depois quem envia (o app).
   vira versão de verdade quando o dono clica em **Publish release**. Sem a linha em `next.json`, o CI recusa o pull
   request. Mudança que o jogador não percebe leva `Novidade: nenhuma` numa linha do commit.
 - **Nunca** mude a versão em `main/package.json` à mão. O teste falha.
+- **Overlay em dev:** não fique abrindo e fechando o app durante as edições. Ao terminar todas as alterações, garanta o app rodando da pasta principal (`npm run dev`, reiniciando uma única vez se o HMR tiver recarregado ou quebrado o overlay) e confira no log e nos processos se o overlay abriu corretamente, sem erros de console.
 
 ### Testes
 
@@ -97,6 +101,13 @@ Pull request aberto pelo robô de patch não dispara os testes. Feche e reabra c
 ## 5. Lançar uma versão do app
 
 Só quando o dono pedir. O passo a passo é o da skill `lancar-versao`.
+
+Quando o dono definir o dia, registre o ciclo em `.specs/releases/AAAA-MM-DD/spec.md` (horário de São Paulo).
+Vincule as specs pelo campo **Release alvo** e liste os trabalhos pelo slug. A data identifica o ciclo antes de escolher o número.
+
+No dia combinado, faça o corte com o que já entrou na `main` e passou no CI. Compare as specs com o CHANGELOG
+e `news/next.json` para incluir também correções pequenas. Passe o que ainda está em revisão para o próximo ciclo.
+O candidato segue o teste de atualização no Windows antes da publicação.
 
 | O que entrou | Número |
 | --- | --- |

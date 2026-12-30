@@ -1,8 +1,19 @@
 <template>
   <div class="ext-theme ext-answer" :data-tone="tone" :data-quiet="quiet">
     <h3 class="ext-answer__head">
-      <ExtIcon :name="ICON[tone]" />
+      <AppIcon :name="ICON[tone]" />
       <span>{{ headline }}</span>
+      <span
+        v-if="explainBody"
+        class="ext-answer__info"
+        tabindex="0"
+        role="img"
+        :data-tooltip-title="explainTitle"
+        :title="explainBody"
+        :aria-label="explainTitle"
+      >
+        <AppIcon name="info" />
+      </span>
     </h3>
     <ul v-if="pills.length" class="ext-answer__pills">
       <li
@@ -23,7 +34,7 @@
 
 <script setup lang="ts">
 import type { IconName } from "../icons/icons";
-import ExtIcon from "../components/ExtIcon.vue";
+import AppIcon from "../components/ui/AppIcon.vue";
 import type { AnswerTone } from "../../core/crafting/item-answer";
 
 /** A resposta do Ctrl+E de relance: a frase, três selos e os avisos. */
@@ -44,6 +55,9 @@ defineProps<{
   uniqueNote?: string;
   /** A faixa do topo já diz o que fazer: aqui fica só o motivo. */
   quiet?: boolean;
+  /** Título e corpo da dica de cálculo no ícone de informação. */
+  explainTitle?: string;
+  explainBody?: string;
 }>();
 
 const ICON: Record<AnswerTone, IconName> = {
@@ -81,12 +95,38 @@ const ICON: Record<AnswerTone, IconName> = {
   line-height: 1.35;
 }
 [data-quiet="true"] .ext-answer__head {
-  color: var(--ext-ink);
-  font: 0.875rem/1.35 var(--ext-font-body);
+  align-items: center;
+  padding: var(--ext-space-2) var(--ext-space-3);
+  border: 1px solid var(--ext-edge);
+  border-radius: var(--ext-radius);
+  background: color-mix(
+    in srgb,
+    oklch(from var(--tone) var(--ext-tint)) 12%,
+    var(--ext-well)
+  );
+  color: var(--ext-gold);
+  font: 600 0.9375rem/1.3 var(--ext-font-body);
 }
 .ext-answer__head > i {
-  margin-top: 0.2rem;
+  margin-top: var(--ext-space-1);
   color: var(--tone);
+}
+[data-quiet="true"] .ext-answer__head > i {
+  margin-top: 0;
+}
+.ext-answer__info {
+  margin-inline-start: auto;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  padding: var(--ext-space-1);
+  color: var(--ext-muted);
+  font-size: 0.875rem;
+  cursor: help;
+}
+.ext-answer__info:hover,
+.ext-answer__info:focus-visible {
+  color: var(--ext-gold);
 }
 .ext-answer__pills {
   display: grid;
@@ -99,7 +139,7 @@ const ICON: Record<AnswerTone, IconName> = {
 .ext-answer__pill {
   --level: var(--ext-ink);
   display: grid;
-  gap: 0.125rem;
+  gap: var(--ext-space-1);
   padding: var(--ext-pad-chip);
   border: 1px solid var(--ext-line);
   border-radius: var(--ext-radius);

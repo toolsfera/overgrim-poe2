@@ -1,7 +1,7 @@
 import { beforeAll, expect, it } from "vitest";
 import { setupTests } from "@specs/vitest.setup";
 import { init } from "@/assets/data";
-import { parseClipboard } from "@/parser";
+import { ItemRarity, parseClipboard } from "@/parser";
 
 beforeAll(async () => {
   setupTests();
@@ -37,4 +37,13 @@ it.each([
   const item = focus(name)._unsafeUnwrap();
   expect(item.info.refName).toBe("Runed Focus");
   expect(item.quality).toBe(13);
+});
+
+/** Único sem nome em items.ndjson: aparecia como "Item desconhecido" no Ctrl+D. */
+it("reconhece o único Chifres de Brynden", () => {
+  const item = parseClipboard(
+    `Classe do Item: Elmos\nRaridade: Único\nChifres de Brynden\nElmo Grande Enferrujado\n--------\nArmadura: 49 (augmented)\n--------\nNível do Item: 55\n--------\n+20 de armadura\nRaridade de itens encontrados aumentada em 6(5-15)%\n+26(20-30) à Força\nGanha 1 de fúria ao atingir corpo a corpo\nCada fúria também concede Armadura aumentada em 1%\n`,
+  )._unsafeUnwrap();
+  expect(item.rarity).toBe(ItemRarity.Unique);
+  expect(item.info.refName).toBe("Horns of Brynden");
 });

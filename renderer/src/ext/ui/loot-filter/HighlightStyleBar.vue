@@ -4,7 +4,7 @@
       <component :is="as" :class="as === 'h3' ? 'hl-title' : 'lf-style__name'"
         >{{ title }}<span class="hl-count">{{ count }}</span></component
       >
-      <ExtButton
+      <AppButton
         small
         variant="ghost"
         icon="palette"
@@ -18,7 +18,7 @@
     <div v-if="open" class="lf-style__editor">
       <div class="lf-style__head">
         <ItemLabel :text="sample" :visuals="visuals" />
-        <ExtButton
+        <AppButton
           v-if="changed"
           small
           variant="ghost"
@@ -27,7 +27,7 @@
           @click="emit('edit', 'reset')"
         />
       </div>
-      <ExtNote :text="note" />
+      <AppCallout :text="note" />
       <VisualEditor
         :visuals="visuals"
         @change="emit('edit', { set: $event })"
@@ -40,7 +40,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import type { FilterVisuals } from "../../core/loot-filter/types";
-import { ExtButton, ExtNote } from "../components";
+import { AppButton, AppCallout } from "../components";
 import { useExtI18n } from "../i18n";
 import ItemLabel from "./ItemLabel.vue";
 import type { VisualEdit } from "./loot-filter-store";
@@ -62,7 +62,7 @@ defineProps<{
   resetLabel: string;
   note: string;
 }>();
-const emit = defineEmits<{ (e: "edit", edit: VisualEdit): void }>();
+const emit = defineEmits<{ (event: "edit", edit: VisualEdit): void }>();
 const { t } = useExtI18n();
 const open = ref(false);
 </script>

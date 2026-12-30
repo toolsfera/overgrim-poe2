@@ -1,71 +1,57 @@
 <template>
   <!-- [ext] na janela própria (tray) o painel ocupa a janela inteira -->
   <div :class="{ [$style.full]: fullWindow }">
-    <div :class="$style.podium" v-if="podiumVisible && !welcoming">
-      <div v-for="i in [2, 4, 5, 3, 1]">
-        <div
-          v-for="patron in patrons[i - 1]"
-          :key="patron.from"
-          :class="[$style.rating, $style[`rating-${patron.style}`]]"
-        >
-          {{ patron.from
-          }}{{
-            patron.months > 1
-              ? `
-          x${patron.months}`
-              : null
-          }}
-        </div>
-      </div>
-    </div>
-    <div
-      v-if="!welcoming"
-      :class="[$style.patronsHorizontal, { invisible: podiumVisible }]"
-      :onMouseenter="showPodium"
-    >
-      <div
-        class="flex w-44 shrink-0 items-center justify-center rounded bg-gray-800 p-1 text-center"
-      >
-        {{ t("settings.thank_you") }}
-      </div>
-      <div class="overflow-x-hidden whitespace-nowrap p-1 text-base">
-        <span :class="$style.patronsLine">{{ patronsString[0] }}</span><br />
-        <span :class="$style.patronsLine">{{ patronsString[1] }}</span>
-      </div>
-    </div>
     <!-- [ext] instalação nova: as boas-vindas ocupam a janela toda -->
     <div v-if="welcoming" :class="[$style.window, $style.welcome]">
       <WelcomeScreen @done="endWelcome" />
     </div>
-    <div
-      v-else
-      :class="$style.window"
-      class="layout-column grow"
-      :onMouseenter="hidePodium"
-    >
+    <div v-else :class="$style.window" class="layout-column grow">
       <!-- [ext] título com o nome do addon no lugar do upstream -->
       <AppTitleBar
         @close="requestClose"
         :title="t('settings.title').replace(UPSTREAM_NAME, APP_NAME)"
       />
       <div class="flex min-h-0 grow">
-        <div
-          class="flex flex-col gap-1 bg-gray-900 pl-2 pt-2"
-          style="min-width: 10rem"
-        >
-          <template v-for="item of menuItems">
-            <button
-              v-if="item.type === 'menu-item'"
-              @click="item.select"
-              :class="[
-                $style['menu-item'],
-                { [$style['active']]: item.isSelected },
-              ]"
-            >
-              {{ item.name }}
-            </button>
-            <div v-else class="mx-2 border-b border-gray-800" />
-          </template>
+        <aside :class="$style.sidebar">
+          <div :class="$style.search">
+            <input
+              v-model="navQuery"
+              type="search"
+              class="ext-input w-full"
+              :placeholder="t('ext.settings_nav.search')"
+              :aria-label="t('ext.settings_nav.search')"
+            />
+          </div>
+          <div :class="$style['nav-scroll']">
+            <template v-for="item of menuItems">
+              <div
+                v-if="item.type === 'heading'"
+                :key="`h-${item.name}`"
+                :class="$style.heading"
+              >
+                {{ item.name }}
+              </div>
+              <button
+                v-else
+                :key="item.name"
+                type="button"
+                @click="item.select"
+                :class="[
+                  $style['menu-item'],
+                  { [$style['active']]: item.isSelected },
+                ]"
+              >
+                <AppIcon :name="item.icon" :class="$style['menu-icon']" />
+                <span
+                  >{{ item.name }}
+                  <!-- [ext] a opção que a busca achou dentro da página -->
+                  <small v-for="found in item.found" :key="found">{{
+                    found
+                  }}</small></span
+                >
+              </button>
+            </template>
+          </div>
           <button
             v-if="menuItems.length >= 4"
             :class="$style['quit-btn']"
@@ -73,23 +59,19 @@
           >
             {{ t("app.quit") }}
           </button>
-          <!-- <div
-            class="text-gray-400 text-center mt-auto pr-3 pt-4 pb-12"
-            style="max-width: fit-content; min-width: 100%"
-          >
-            <img class="mx-auto mb-1" src="/images/peepoLove2x.webp" />
-            {{ t("Support development on") }}<br />
-            <a
-              href="https://patreon.com/awakened_poe_trade"
-              class="inline-flex mt-1"
-              target="_blank"
-              ><img class="inline h-5" src="/images/Patreon.svg"
-            /></a>
-          </div> -->
-        </div>
-        <div class="layout-column grow bg-gray-900 text-gray-100">
-          <div class="grow overflow-y-auto rounded-tl bg-gray-800">
-            <!-- [ext] key: desfazer remonta a página (algumas guardam cópias locais) -->
+        </aside>
+        <div class="ext-theme layout-column min-w-0 grow">
+          <div ref="pageBody" :class="$style.page">
+            <!-- [ext] título e uma frase em toda página; `key` do conteúdo: desfazer remonta a página -->
+            <header v-if="configClone" :class="$style['page-head']">
+              <AppIcon :name="pageInfo?.icon ?? 'layers'" />
+              <div>
+                <h1>{{ pageTitle }}</h1>
+                <p v-if="pageInfo">
+                  {{ t(`ext.settings.pages.${pageInfo.id}`) }}
+                </p>
+              </div>
+            </header>
             <component
               v-if="configClone"
               :key="revision"
@@ -99,28 +81,17 @@
               v-bind="addonTarget"
             />
           </div>
-          <div
-            class="flex items-center justify-end gap-x-2 border-t border-gray-700 bg-gray-900 p-2"
-          >
+          <footer :class="$style.foot">
             <!-- [ext] aviso de alterações não salvas -->
-            <span
-              v-if="hasUnsavedChanges"
-              class="mr-auto flex items-center gap-x-2 text-orange-300"
-            >
+            <span v-if="hasUnsavedChanges" :class="$style.unsaved">
               <unsaved-dot dirty class="!ml-0" />
               {{ t("ext.unsaved.footer") }}
             </span>
-            <button
-              @click="save"
-              class="ext-button ext-button--sm"
-              :class="{ 'ext-button--primary': hasUnsavedChanges }"
-            >
-              {{ t("ext.unsaved.button_save") }}
-            </button>
             <!-- [ext] Com alterações, Cancelar desfaz (a janela fica aberta); sem elas, o botão fecha. -->
             <button
+              type="button"
+              class="ext-button"
               @click="hasUnsavedChanges ? cancel() : close()"
-              class="ext-button ext-button--sm ext-button--ghost"
             >
               {{
                 t(
@@ -130,7 +101,15 @@
                 )
               }}
             </button>
-          </div>
+            <button
+              type="button"
+              class="ext-button"
+              :class="{ 'ext-button--cta': hasUnsavedChanges }"
+              @click="save"
+            >
+              {{ t("ext.unsaved.button_save") }}
+            </button>
+          </footer>
         </div>
       </div>
       <UnsavedDialog />
@@ -158,7 +137,6 @@ import {
   pushHostConfig,
   Config,
 } from "@/web/Config";
-import { APP_PATRONS } from "@/assets/data";
 import { Host } from "@/web/background/IPC";
 import type {
   Widget,
@@ -171,7 +149,6 @@ import SettingsChat from "./chat.vue";
 import SettingsGeneral from "./general.vue";
 import SettingsAbout from "./about.vue";
 import SettingsPricecheck from "../price-check/settings-price-check.vue";
-import SettingsItemcheck from "../item-check/settings-item-check.vue";
 import SettingsHelp from "./help.vue";
 import SettingsDebug from "./debug.vue";
 import SettingsMaps from "../map-check/settings-maps.vue";
@@ -182,7 +159,12 @@ import SettingsLeveling from "../leveling/settings-leveling.vue";
 import SettingsLibrary from "../library/settings-library.vue";
 // [ext] página de configurações do addon e nome no título
 import { APP_NAME, UPSTREAM_NAME } from "@ipc/ext/brand";
-import SettingsAddon from "@/ext/ui/settings/SettingsAddon.vue";
+import { AppIcon } from "@/ext/ui/components";
+import type { IconName } from "@/ext/ui/icons/icons";
+import SettingsAi from "@/ext/ui/settings/SettingsAi.vue";
+import SettingsLayout from "@/ext/ui/settings/SettingsLayout.vue";
+import SettingsWaystone from "@/ext/ui/settings/SettingsWaystone.vue";
+import { SETTINGS_PAGES } from "@/ext/ui/settings/settings-pages";
 import {
   aiSettingFromFlag,
   type AiSetting,
@@ -205,19 +187,6 @@ import {
   snapshotCopy,
 } from "@/ext/ui/settings/unsaved/unsaved-store";
 import { disableWidget, enableWidget, findWidget } from "./utils";
-
-function shuffle<T>(array: T[]): T[] {
-  let currentIndex = array.length;
-  while (currentIndex !== 0) {
-    const randomIndex = Math.floor(Math.random() * currentIndex);
-    currentIndex--;
-    [array[currentIndex], array[randomIndex]] = [
-      array[randomIndex],
-      array[currentIndex],
-    ];
-  }
-  return array;
-}
 
 function quit() {
   Host.sendEvent({
@@ -242,7 +211,7 @@ export default defineComponent({
       };
     },
   } satisfies WidgetSpec,
-  components: { AppTitleBar, UnsavedDialog, WelcomeScreen },
+  components: { AppTitleBar, AppIcon, UnsavedDialog, WelcomeScreen },
   props: {
     config: {
       type: Object as PropType<Widget>,
@@ -260,13 +229,10 @@ export default defineComponent({
     const selectedComponent = shallowRef<Component>(SettingsHotkeys);
     const aiTarget = shallowRef<AiSetting>(); // [ext]
     const addonTarget = computed(() =>
-      selectedComponent.value === SettingsAddon
+      selectedComponent.value === SettingsAi
         ? { aiTarget: aiTarget.value }
         : {},
     );
-
-    const podiumVisible = shallowRef(false);
-    const patrons = shallowRef<Array<typeof APP_PATRONS>>([]);
 
     const configClone = shallowRef<Config | null>(null);
     const revision = shallowRef(0); // [ext]
@@ -282,9 +248,6 @@ export default defineComponent({
         if (wmWants === "show") {
           configClone.value = reactive(JSON.parse(JSON.stringify(AppConfig())));
           trackAfterWatches(configClone.value!); // [ext]
-          patrons.value = [1, 2, 3, 4, 5].map((i) =>
-            shuffle(APP_PATRONS.filter((row) => row.style === i)),
-          );
         } else {
           stopTracking(); // [ext]
           aiTarget.value = undefined; // [ext]
@@ -293,7 +256,6 @@ export default defineComponent({
             selectedWmId.value = null;
             selectedComponent.value = SettingsHotkeys;
           }
-          podiumVisible.value = false;
         }
       },
     );
@@ -306,12 +268,12 @@ export default defineComponent({
     watch(
       () => props.config.wmFlags,
       (wmFlags) => {
-        // [ext] Um aviso de IA abre o campo correspondente no Addon.
+        // [ext] Um aviso de IA abre o campo correspondente na página IA.
         for (const flag of wmFlags) {
           const target = aiSettingFromFlag(flag);
           if (!target) continue;
           selectedWmId.value = null;
-          selectedComponent.value = SettingsAddon;
+          selectedComponent.value = SettingsAi;
           aiTarget.value = target;
           wm.setFlag(props.config.wmId, flag, false);
           return;
@@ -320,11 +282,16 @@ export default defineComponent({
           flag.startsWith("settings::widget="),
         );
         if (flagStr) {
-          const _wmId = Number(flagStr.split("=")[1]);
-          const _widget = wm.widgets.value.find((w) => w.wmId === _wmId)!;
-          selectedWmId.value = _wmId;
-          selectedComponent.value = menuByType(_widget.wmType)[0][0];
+          const wmId = Number(flagStr.split("=")[1]);
+          const widget = wm.widgets.value.find((w) => w.wmId === wmId);
           wm.setFlag(props.config.wmId, flagStr, false);
+          if (!widget) return;
+          const editor = widgetMenu(widget.wmType)?.[0][0];
+          if (!editor) return;
+          // [ext] O lápis da faixa seleciona Experiência na barra lateral completa.
+          selectedWmId.value =
+            widget.wmType === "experience-tracker" ? null : wmId;
+          selectedComponent.value = editor;
         }
       },
       { deep: true },
@@ -367,22 +334,60 @@ export default defineComponent({
       },
     );
 
-    const menuItems = computed(() =>
-      flatJoin(
-        menuByType(configWidget.value?.wmType).map((group) =>
-          group.map((component) => ({
+    const navQuery = shallowRef("");
+    const foldText = (s: string) =>
+      s
+        .normalize("NFD")
+        .replace(/\p{Diacritic}/gu, "")
+        .toLowerCase();
+    const menuItems = computed(() => {
+      const q = foldText(navQuery.value.trim());
+      const groups = menuByType(configWidget.value?.wmType);
+      const out: Array<
+        | { type: "heading"; name: string }
+        | {
+            type: "menu-item";
+            name: string;
+            icon: IconName;
+            select: () => void;
+            isSelected: boolean;
+            found: string[]; // [ext]
+          }
+      > = [];
+      for (const group of groups) {
+        const matched = group.pages
+          .map((component) => ({
             name: t(component.name!),
+            icon: SETTINGS_PAGES[component.name!]?.icon ?? "layers",
             select() {
               aiTarget.value = undefined; // [ext]
               selectedComponent.value = component;
             },
             isSelected: selectedComponent.value === component,
+            // [ext] a busca acha também as opções de dentro da página
+            found: q
+              ? (SETTINGS_PAGES[component.name!]?.finds ?? [])
+                  .map((key) => t(key))
+                  .filter((label) => foldText(label).includes(q))
+              : [],
             type: "menu-item" as const,
-          })),
-        ),
-        () => ({ type: "separator" as const }),
-      ),
-    );
+          }))
+          .filter(
+            (item) =>
+              !q || item.found.length || foldText(item.name).includes(q),
+          );
+        if (!matched.length) continue;
+        if (group.labelKey) {
+          out.push({ type: "heading", name: t(group.labelKey) });
+        }
+        out.push(...matched);
+      }
+      return out;
+    });
+
+    // [ext] cada página começa do alto
+    const pageBody = shallowRef<HTMLElement | null>(null);
+    watch(selectedComponent, () => pageBody.value?.scrollTo(0, 0));
 
     function applyConfig() {
       updateConfig(configClone.value!);
@@ -479,93 +484,116 @@ export default defineComponent({
           if (choice !== "back") exit();
         });
       },
+      navQuery,
       menuItems,
+      pageBody, // [ext]
+      pageInfo: computed(() => SETTINGS_PAGES[selectedComponent.value.name!]), // [ext]
+      pageTitle: computed(() => t(selectedComponent.value.name!)), // [ext]
       selectedComponent,
       configClone,
       configWidget,
       addonTarget, // [ext]
-      patrons,
-      patronsString: computed(() => {
-        return [true, false].map((firstHalf) => {
-          return patrons.value
-            .flatMap((tier) => {
-              const half = Math.ceil(tier.length / 2);
-              tier = firstHalf ? tier.slice(0, half) : tier.slice(half);
-              return tier.map((e) => e.from);
-            })
-            .reverse()
-            .join(" • ");
-        });
-      }),
-      podiumVisible,
-      showPodium() {
-        if (Host.isSettingsWindow) return; // [ext] sem espaço para o pódio
-        podiumVisible.value = true;
-      },
-      hidePodium() {
-        podiumVisible.value = false;
-      },
     };
   },
 });
 
-function menuByType(type?: string) {
+function widgetMenu(type?: string) {
+  // [ext] só widgets com editor têm uma página aqui
   switch (type) {
     case "stash-search":
       return [[SettingsStashSearch]];
     case "timer":
       return [[SettingsStopwatch]];
     case "item-check":
-      // [ext] SettingsAddon: presets de waystone ficam perto do map-check
-      return [[SettingsItemcheck, SettingsMaps, SettingsAddon]];
+      return [[SettingsHotkeys, SettingsMaps, SettingsWaystone]]; // [ext]
     case "price-check":
       return [[SettingsPricecheck]];
     case "item-search":
       return [[SettingsItemSearch]];
     case "library":
       return [[SettingsLibrary]];
-    default:
-      return [
-        [SettingsHotkeys, SettingsChat],
-        [SettingsGeneral],
-        [SettingsPricecheck, SettingsMaps, SettingsItemcheck],
-        [SettingsLeveling],
-        [SettingsAddon, SettingsSkins], // [ext]
-        [SettingsHelp, SettingsDebug, SettingsAbout],
-        ...(devPages.length ? [devPages] : []), // [ext]
-      ];
+    case "experience-tracker": // [ext] edição da faixa de XP
+      return [[SettingsLeveling]];
   }
 }
 
-function flatJoin<T, J>(arr: T[][], joinEl: () => J) {
-  const out: Array<T | J> = [];
-  for (const nested of arr) {
-    out.push(...nested);
-    out.push(joinEl());
-  }
-  return out.slice(0, -1);
+function menuByType(
+  type?: string,
+): Array<{ labelKey?: string; pages: Component[] }> {
+  const widgetPages = widgetMenu(type);
+  if (widgetPages) return widgetPages.map((pages) => ({ pages }));
+  return [
+    {
+      labelKey: "ext.settings_nav.groups.usage",
+      pages: [SettingsHotkeys, SettingsGeneral, SettingsChat],
+    },
+    {
+      labelKey: "ext.settings_nav.groups.appearance",
+      pages: [SettingsSkins, SettingsLayout, SettingsLeveling],
+    },
+    {
+      labelKey: "ext.settings_nav.groups.data",
+      pages: [SettingsPricecheck, SettingsMaps, SettingsWaystone, SettingsAi],
+    },
+    {
+      labelKey: "ext.settings_nav.groups.advanced",
+      pages: [SettingsHelp, SettingsDebug, SettingsAbout, ...devPages],
+    },
+  ];
 }
 </script>
 
 <style lang="postcss" module>
 .window {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  margin: 0 auto;
-  max-width: 50rem;
-  max-height: 38rem;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(68rem, 94vw);
+  height: min(46rem, 88vh);
+  max-width: min(68rem, 94vw);
+  max-height: min(46rem, 88vh);
   overflow: hidden;
-  @apply bg-gray-800;
-  /* [ext] a mesma moldura das janelas do addon */
-  border: 1px solid var(--ext-bronze);
+  border: 1px solid var(--ext-edge);
+  border-radius: var(--ext-radius);
+  background: var(--ext-panel);
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.8);
+}
 
-  &:global {
-    animation-name: slideInDown;
-    animation-duration: 1s;
-  }
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 13.5rem;
+  min-width: 13.5rem;
+  padding: 0.5rem 0 0.5rem 0.5rem;
+  border-right: 1px solid var(--ext-line);
+  background: var(--ext-bg);
+}
+
+.search {
+  padding-right: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.nav-scroll {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.heading {
+  margin: 1.25rem 0.5rem 0.25rem 0.75rem;
+  color: var(--ext-gold);
+  font: normal var(--ext-text-lg) var(--ext-font-display);
+  pointer-events: none;
+  user-select: none;
+  cursor: default;
+}
+.heading:first-child {
+  margin-top: 0.25rem;
 }
 
 /* [ext] sem o rodapé de agradecimentos */
@@ -574,170 +602,129 @@ function flatJoin<T, J>(arr: T[][], joinEl: () => J) {
 }
 
 .menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
   text-align: left;
-  @apply p-2;
-  line-height: 1;
-  @apply text-gray-600;
-  @apply rounded-l;
+  padding: 0.45rem 0.625rem 0.45rem 0.75rem;
+  line-height: 1.25;
+  color: var(--ext-ink);
+  border-radius: var(--ext-radius) 0 0 var(--ext-radius);
+  font-family: var(--ext-font-body);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition:
+    background-color 120ms,
+    color 120ms;
 
   &:hover {
-    @apply text-gray-100;
+    color: var(--ext-gold);
+    background: var(--ext-hover);
   }
 
   &.active {
-    @apply bg-gray-800;
+    background: var(--ext-panel-raised);
     color: var(--ext-gold);
+    box-shadow: inset 2px 0 0 var(--ext-gold);
   }
+}
+
+.menu-item small {
+  display: block;
+  color: var(--ext-muted);
+  font-size: var(--ext-text-xs);
+  line-height: 1.35;
+}
+
+/* [ext] a página: título, conteúdo que rola e rodapé que fica */
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--ext-panel-surface);
+}
+.page-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ext-space-4);
+  padding: var(--ext-space-5) var(--ext-space-5) var(--ext-space-2);
+}
+.page-head > :first-child {
+  flex: none;
+  width: 2.25rem;
+  color: var(--ext-gold);
+  font-size: 1.75rem;
+  text-align: center;
+}
+.page-head h1 {
+  margin: 0;
+  color: var(--ext-gold);
+  font: normal 1.5rem / 1.2 var(--ext-font-display);
+}
+.page-head p {
+  margin: var(--ext-space-1) 0 0;
+  color: var(--ext-muted);
+  line-height: 1.5;
+}
+.foot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ext-space-2);
+  padding: var(--ext-space-3) var(--ext-space-5);
+  background: var(--ext-well);
+}
+.unsaved {
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-2);
+  margin-right: auto;
+  color: var(--ext-verdict-caution);
+}
+
+.menu-icon {
+  width: 1rem;
+  font-size: 0.85rem;
+  color: var(--ext-muted);
+  opacity: 0.85;
+}
+
+.menu-item:hover .menu-icon,
+.menu-item.active .menu-icon {
+  color: var(--ext-gold);
+  opacity: 1;
 }
 
 .quit-btn {
-  @apply text-gray-600;
-  @apply border border-gray-800;
-  @apply mr-2 mt-2 rounded p-1;
+  color: var(--ext-muted);
+  border: 1px solid var(--ext-line);
+  margin: 0.5rem 0.5rem 0 0;
+  border-radius: var(--ext-radius);
+  padding: 0.35rem 0.5rem;
+  font-size: 0.8125rem;
 
   &:hover {
-    @apply text-red-400;
-    @apply border-red-400;
+    color: var(--ext-verdict-skip);
+    border-color: var(--ext-edge-on);
   }
 }
 
-.patronsHorizontal {
-  @apply gap-1 rounded bg-gray-900 p-1;
-  position: absolute;
-  top: 40rem;
-  left: 0;
-  right: 0;
-  margin: 0 auto;
-  max-width: 50rem;
-  display: flex;
-
-  &:global {
-    animation-name: slideInDown;
-    animation-duration: 1s;
-  }
-}
-
-/* [ext] janela própria: painel em tela cheia e agradecimentos no rodapé */
+/* [ext] janela própria: painel em tela cheia */
 .full .window {
-  bottom: 3.75rem;
-  height: auto; /* .layout-column fixa 100%, o que ignoraria o bottom */
+  top: 0;
+  left: 0;
+  transform: none;
+  width: 100%;
+  height: 100%;
   max-width: none;
   max-height: none;
-  margin: 0;
+  border: 0;
   border-radius: 0;
-  animation: none;
-}
-
-.full .patronsHorizontal {
-  top: auto;
-  bottom: 0;
-  max-width: none;
-  border-radius: 0;
-  animation: none;
-}
-
-@keyframes slide {
-  0% {
-    transform: translate(0%, 0);
-  }
-
-  4% {
-    transform: translate(0%, 0);
-  }
-
-  100% {
-    transform: translate(-99%, 0);
-  }
-}
-
-.patronsLine {
-  display: inline-block;
-  animation: slide 64s linear infinite;
-}
-
-.podium {
-  display: flex;
-  position: absolute;
-  top: auto;
-  bottom: max(0px, calc((100% - 38rem) / 2 - 10rem));
-  align-items: flex-end;
-  width: 100%;
-  justify-content: center;
-  @apply gap-4 p-4;
-
-  &:global {
-    animation-name: fadeIn;
-    animation-duration: 1.5s;
-  }
-}
-
-.podium > div {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  min-width: min-content;
-}
-
-.podium > div:nth-child(1) {
-  max-width: 18rem;
-}
-
-.podium > div:nth-child(2) {
-  max-width: 16rem;
-}
-
-.podium > div:nth-child(3) {
-  flex-direction: column;
-  align-items: center;
-}
-
-.podium > div:nth-child(4) {
-  max-width: 24rem;
-}
-
-.podium > div:nth-child(5) {
-  max-width: 18rem;
-}
-
-.rating {
-  min-width: 3rem;
-  text-align: center;
-  white-space: nowrap;
-  @apply border px-1;
-}
-
-.rating-1 {
-  background-color: rgb(0, 0, 0);
-  color: rgb(190, 178, 135);
-  border-color: currentColor;
-  @apply text-base;
-}
-
-.rating-2 {
-  background-color: rgb(210, 178, 135);
-  color: rgb(0, 0, 0);
-  border-color: currentColor;
-  @apply text-lg;
-}
-
-.rating-3 {
-  background-color: rgb(213, 159, 0);
-  color: rgb(0, 0, 0);
-  border-color: currentColor;
-  @apply text-lg;
-}
-
-.rating-4 {
-  background-color: rgb(240, 90, 35);
-  color: rgb(255, 255, 255);
-  border-color: currentColor;
-  @apply text-xl;
-}
-
-.rating-5 {
-  background-color: rgb(255, 255, 255);
-  color: rgb(255, 0, 0);
-  border-color: currentColor;
-  @apply text-2xl;
+  box-shadow: none;
 }
 </style>

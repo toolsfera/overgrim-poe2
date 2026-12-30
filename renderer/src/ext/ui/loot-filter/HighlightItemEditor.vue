@@ -2,7 +2,7 @@
   <li class="lf-item-look">
     <p>
       <span>{{ t("loot_filter.look.only", { name }) }}</span>
-      <ExtButton
+      <AppButton
         v-if="changed"
         small
         variant="ghost"
@@ -21,14 +21,14 @@
 
 <script setup lang="ts">
 import type { FilterVisuals } from "../../core/loot-filter/types";
-import { ExtButton } from "../components";
+import { AppButton } from "../components";
 import { useExtI18n } from "../i18n";
 import type { VisualEdit } from "./loot-filter-store";
 import VisualEditor from "./VisualEditor.vue";
 
 /** Editor de um item só, na largura toda da grade, logo abaixo dele. */
 defineProps<{ name: string; visuals: FilterVisuals; changed: boolean }>();
-const emit = defineEmits<{ (e: "edit", edit: VisualEdit): void }>();
+const emit = defineEmits<{ (event: "edit", edit: VisualEdit): void }>();
 const { t } = useExtI18n();
 </script>
 

@@ -1,0 +1,9 @@
+.ext-bc__muted {
+  color: var(--ext-muted);
+  font-size: 0.8125rem;
+}
+.ext-bc__error {
+  margin: var(--ext-space-1) 0;
+  color: var(--ext-verdict-skip);
+  font-size: 0.875rem;
+}

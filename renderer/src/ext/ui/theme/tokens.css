@@ -35,10 +35,21 @@
   /* --- Significado: igual em todas as skins --- */
   --ext-verdict-run: #89bd67;
   --ext-verdict-caution: #e9af4c;
-  --ext-verdict-skip: #ff785e;
+  --ext-verdict-skip: #ff856c;
+  --ext-verdict-info: #78a9d1;
+  --ext-verdict-tip: #9e9b97;
+  --ext-alert-line: color-mix(in srgb, var(--ext-glow) 65%, var(--ext-gold));
   --ext-severity-1: #ceb282;
   --ext-severity-2: #e9af4c;
   --ext-severity-3: #ff785e;
+  /* Atributo da gema e tipo de dano. */
+  --ext-attr-str: #d9645a;
+  --ext-attr-dex: #7cc46a;
+  --ext-attr-int: #7f9fe8;
+  --ext-damage-fire: #e8734f;
+  --ext-damage-cold: #7fb2e5;
+  --ext-damage-lightning: #e9d36a;
+  --ext-damage-chaos: #c07ad6;
   /* Cores de raridade no estilo do jogo. */
   --ext-rarity-normal: #c8c8c8;
   --ext-rarity-magic: #a1a2ff;
@@ -51,8 +62,8 @@
   /* Versalete só em títulos e vereditos; frases e listas em Fontin normal. */
   --ext-font-display: "FontinSmallCaps", "Fontin", Georgia, serif;
   --ext-font-body: "Fontin", Georgia, serif;
-  --ext-text-xs: 0.75rem;
-  --ext-text-sm: 0.8125rem;
+  --ext-text-xs: max(0.75rem, 11.5px);
+  --ext-text-sm: max(0.8125rem, 12.5px);
   --ext-text-md: 0.875rem;
   --ext-text-lg: 1rem;
   --ext-text-title: 1.25rem;
@@ -60,10 +71,18 @@
   --ext-space-2: 0.5rem;
   --ext-space-3: 0.75rem;
   --ext-space-4: 1rem;
+  /* Acompanha a peça "Espaço": quem aperta a tela aperta tudo junto. */
+  --ext-space-5: calc(var(--ext-space-4) * 1.25);
   /* Respiro de cada tipo de caixa: conteúdo, linha clicável ou número, e etiqueta. */
+  /** O recuo da janela inteira; o cabeçalho e o rodapé encostam nas bordas descontando ele. */
+  --ext-window-pad: var(--ext-space-5);
+  /* Da moldura pintada até o conteúdo: menu, etapa, abas, lateral e rodapé. */
+  --ext-frame-pad: var(--ext-space-4);
   --ext-pad-box: var(--ext-space-3) var(--ext-space-4);
   --ext-pad-row: var(--ext-space-2) var(--ext-space-3);
   --ext-pad-chip: var(--ext-space-1) var(--ext-space-2);
+  /* Parte de uma ficha ou faixa: é o respiro que separa os assuntos dentro de uma superfície. */
+  --ext-pad-part: var(--ext-space-4) var(--ext-space-5);
   /* Título de seção ou caixa, e nome em destaque. */
   --ext-text-box: 1.125rem;
   --ext-text-hero: 1.375rem;
@@ -89,16 +108,46 @@
   --ext-control-sm-text: 0.8125rem;
 
   /* --- Superfícies, derivadas da paleta --- */
-  --ext-frame: 1px solid var(--ext-bronze);
+  /*
+   * Todo contorno fino é claro e fraco, como o das dicas do jogo; sob o mouse e no escolhido,
+   * mais forte. A cor da skin fica no fundo, nunca numa linha: vermelho em volta é só erro.
+   */
+  --ext-edge: color-mix(in srgb, var(--ext-gold) 32%, #000);
+  --ext-edge-on: color-mix(in srgb, var(--ext-gold) 62%, #000);
+  --ext-frame: 1px solid var(--ext-edge);
   --ext-hairline: 1px solid var(--ext-line);
+  /* Contorno do botão comum: visível, sem disputar com a escolhida nem com a ação da tela. */
+  --ext-button-line: color-mix(
+    in srgb,
+    var(--ext-field-line) 60%,
+    var(--ext-line)
+  );
   /* Campo e encaixe: rebaixados, mais escuros que o painel. */
   --ext-field: color-mix(in srgb, var(--ext-bg) 82%, #000);
   --ext-well: color-mix(in srgb, var(--ext-bg) 55%, transparent);
+  /* Onde se lê: ficha, faixa e o "faça agora". */
+  --ext-surface: color-mix(in srgb, var(--ext-bg) 72%, var(--ext-panel));
   --ext-well-shadow:
-    inset 0 1px 3px rgb(0 0 0 / 0.55), 0 1px 0 rgb(255 255 255 / 0.03);
+    inset 0 1px 3px rgb(0 0 0 / calc(0.55 * var(--ext-shade))),
+    0 1px 0 rgb(255 255 255 / 0.03);
+  /* A força das sombras: 1 na skin escura, bem menos na clara (theme/light.css). */
+  --ext-shade: 1;
+  /* Luz, cor e matiz do fundo tingido por um estado. Na clara, mais luz: âmbar sobre branco não vira bege. */
+  --ext-tint: l c h;
+  /* O contorno que separa um sinal pequeno da arte atrás dele. */
+  --ext-halo: #000;
+  /* O fundo das dicas e do que fica fixo sobre o jogo. */
+  --ext-over: rgb(4 4 3 / 0.9);
+  /* Cada item de uma lista em colunas tem a sua caixa (AppCardGrid). */
+  --ext-cell: color-mix(in srgb, var(--ext-ink) 5%, transparent);
   --ext-hover: color-mix(in srgb, var(--ext-gold) 9%, transparent);
   --ext-selected: color-mix(in srgb, var(--ext-gold) 16%, transparent);
-  --ext-shadow: 0 2px 10px rgb(0 0 0 / 0.7);
+  --ext-shadow: 0 2px 10px rgb(0 0 0 / calc(0.7 * var(--ext-shade)));
+  /*
+   * O fundo escuro atrás de tudo que abre por cima. É uma sombra enorme: não pega o mouse, não cria
+   * rolagem e para na borda da janela que rola.
+   */
+  --ext-scrim: 0 0 0 100vmax rgb(0 0 0 / 0.55);
 
   /*
    * Textura do painel: um tile de 512 px mostrado em 256 px que se repete, sem esticar.
@@ -118,7 +167,6 @@
     var(--ext-panel);
 
   /* --- Arte da skin --- */
-  --ext-skin-emblem: url("/images/ext/skins/forja-wraeclast/emblem.webp");
   --ext-skin-frame-corner: url("/images/ext/skins/forja-wraeclast/frame-corner.webp");
   --ext-skin-frame-crest: url("/images/ext/skins/forja-wraeclast/frame-crest.webp");
   --ext-skin-frame-side: url("/images/ext/skins/forja-wraeclast/frame-side.webp");

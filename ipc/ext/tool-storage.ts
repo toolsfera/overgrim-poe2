@@ -14,6 +14,11 @@ export const TOOL_STORAGE_KEYS = [
   "craft-log",
   "worn-gear",
   "gem-swaps",
+  "accepted-outside-skills",
+  "gem-overlay-mode",
+  "gem-overlay-skills-anchor",
+  "gem-overlay-expanded",
+  "item-quality-tab",
   "build-steps",
   "sight-updates",
   "lookup-recent",
@@ -27,9 +32,11 @@ export const TOOL_STORAGE_KEYS = [
   "endgame",
   "stash-tabs",
   "lore-depth",
+  "lore-spoilers",
   "app-notices",
   "game-data",
   "feedback-draft",
+  "side-pinned",
 ] as const;
 export type ToolStorageKey = (typeof TOOL_STORAGE_KEYS)[number];
 

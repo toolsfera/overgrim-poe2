@@ -12,6 +12,10 @@ export function guidePieceType(
 ): string | undefined {
   const mine = base && tiers.bases[base]?.type;
   const types = wanted.flatMap((name) => tiers.bases[name]?.type ?? []);
-  if (!mine || !types.length || types.includes(mine)) return undefined;
+
+  if (!mine || !types.length || types.includes(mine)) {
+    return undefined;
+  }
+
   return types[0];
 }

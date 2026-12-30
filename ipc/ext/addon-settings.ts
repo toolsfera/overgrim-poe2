@@ -8,6 +8,7 @@
  * Tudo aqui é escolha do usuário (SPEC D10). Valores de produto que não são escolha
  * dele (limiares, pesos) ficam nos JSONs de public/ext-data/.
  */
+import type { EnglishNames } from "./game-language";
 import { readPieces, type Pieces } from "./pieces";
 import { DEFAULT_SKIN_ID, isSkinId, type SkinId } from "./skins";
 
@@ -61,6 +62,10 @@ export interface AddonSettings {
   appearance: AppearanceSettings;
   /** Baixar sozinho os dados do jogo quando sai um patch. */
   autoGameData: boolean;
+  /** Verificar e baixar atualizações do app sozinho (instala ao sair ou com um clique). */
+  autoUpdate: boolean;
+  /** Abrir o Overgrim automaticamente junto com o Windows. */
+  startWithWindows: boolean;
   /** O tour de apresentação já foi visto (ou pulado): não abre mais sozinho. */
   tourSeen: boolean;
   /** Passou pelas boas-vindas. Quem já usava o app não as vê. */
@@ -71,6 +76,8 @@ export interface AddonSettings {
   appLanguage: AppLanguage | null;
   /** O idioma dos itens acompanha o do jogo sozinho. */
   autoGameLanguage: boolean;
+  /** O jogo mostra em inglês os nomes de itens ou de habilidades; acompanha `autoGameLanguage`. */
+  englishNames: EnglishNames;
 }
 
 /** Painel com abas onde as janelas grandes do addon abrem, em vez de soltas. */
@@ -169,6 +176,10 @@ export interface LookupSettings {
   hotkey: string | null;
 }
 
+/** De que aba a busca saiu: diz onde ela serve. */
+export const GAME_SEARCH_PLACES = ["waystone", "vendor", "builder"] as const;
+export type GameSearchPlace = (typeof GAME_SEARCH_PLACES)[number];
+
 export interface SavedGameSearch {
   name: string;
   text: string;
@@ -176,6 +187,8 @@ export interface SavedGameSearch {
   hotkey: string | null;
   /** Termos do montador, quando a busca saiu dele, para editar depois. */
   terms?: BuilderTerm[];
+  /** As guardadas antes de existir este campo não têm. */
+  place?: GameSearchPlace;
 }
 
 /**
@@ -409,7 +422,10 @@ export function defaultAddonSettings(): AddonSettings {
     firstSteps: false,
     appLanguage: null,
     autoGameLanguage: true,
+    englishNames: { items: false, skills: false },
     autoGameData: true,
+    autoUpdate: false,
+    startWithWindows: false,
     wornItem: { hotkey: null },
     buildSearch: { hotkey: null },
     layout: {
@@ -436,11 +452,11 @@ export function defaultAddonSettings(): AddonSettings {
  * ao padrão, para que uma config antiga ou editada à mão não trave o app.
  */
 export function readAddonSettings(raw: unknown): AddonSettings {
-  const d = defaultAddonSettings();
+  const defaults = defaultAddonSettings();
   const root = asRecord(raw);
   const ai = asRecord(root.ai);
-  const bc = asRecord(root.buildChecker);
-  const pc = asRecord(root.priceCheck);
+  const buildChecker = asRecord(root.buildChecker);
+  const priceCheck = asRecord(root.priceCheck);
   const trade = asRecord(root.trade);
   const guides = asRecord(root.guides);
   const gameSearch = asRecord(root.gameSearch);
@@ -456,43 +472,67 @@ export function readAddonSettings(raw: unknown): AddonSettings {
 
   return {
     ai: {
-      enabled: bool(ai.enabled, d.ai.enabled),
-      command: str(ai.command, d.ai.command),
+      enabled: bool(ai.enabled, defaults.ai.enabled),
+      command: str(ai.command, defaults.ai.command),
       args: Array.isArray(ai.args)
-        ? ai.args.filter((a): a is string => typeof a === "string")
-        : d.ai.args,
+        ? ai.args.filter((arg): arg is string => typeof arg === "string")
+        : defaults.ai.args,
       timeoutSeconds: clampInt(
         ai.timeoutSeconds,
         AI_TIMEOUT_LIMITS.min,
         AI_TIMEOUT_LIMITS.max,
-        d.ai.timeoutSeconds,
+        defaults.ai.timeoutSeconds,
       ),
-      translateNotes: bool(ai.translateNotes, d.ai.translateNotes),
+      translateNotes: bool(ai.translateNotes, defaults.ai.translateNotes),
     },
     buildChecker: {
-      pobFolder: str(bc.pobFolder, d.buildChecker.pobFolder),
+      pobFolder: str(buildChecker.pobFolder, defaults.buildChecker.pobFolder),
       gameBuildPlansFolder: str(
-        bc.gameBuildPlansFolder,
-        d.buildChecker.gameBuildPlansFolder,
+        buildChecker.gameBuildPlansFolder,
+        defaults.buildChecker.gameBuildPlansFolder,
       ),
-      template: str(bc.template, d.buildChecker.template),
+      template: str(buildChecker.template, defaults.buildChecker.template),
     },
     priceCheck: {
-      showNinjaPrice: bool(pc.showNinjaPrice, d.priceCheck.showNinjaPrice),
-      showRareEstimate: bool(
-        pc.showRareEstimate,
-        d.priceCheck.showRareEstimate,
+      showNinjaPrice: bool(
+        priceCheck.showNinjaPrice,
+        defaults.priceCheck.showNinjaPrice,
       ),
-      showUniqueRank: bool(pc.showUniqueRank, d.priceCheck.showUniqueRank),
-      showModTiers: bool(pc.showModTiers, d.priceCheck.showModTiers),
-      showPotential: bool(pc.showPotential, d.priceCheck.showPotential),
-      showSideViews: bool(pc.showSideViews, d.priceCheck.showSideViews),
-      travelToHideout: bool(pc.travelToHideout, d.priceCheck.travelToHideout),
-      funReactions: bool(pc.funReactions, d.priceCheck.funReactions),
-      compact: bool(pc.compact, d.priceCheck.compact),
+      showRareEstimate: bool(
+        priceCheck.showRareEstimate,
+        defaults.priceCheck.showRareEstimate,
+      ),
+      showUniqueRank: bool(
+        priceCheck.showUniqueRank,
+        defaults.priceCheck.showUniqueRank,
+      ),
+      showModTiers: bool(
+        priceCheck.showModTiers,
+        defaults.priceCheck.showModTiers,
+      ),
+      showPotential: bool(
+        priceCheck.showPotential,
+        defaults.priceCheck.showPotential,
+      ),
+      showSideViews: bool(
+        priceCheck.showSideViews,
+        defaults.priceCheck.showSideViews,
+      ),
+      travelToHideout: bool(
+        priceCheck.travelToHideout,
+        defaults.priceCheck.travelToHideout,
+      ),
+      funReactions: bool(
+        priceCheck.funReactions,
+        defaults.priceCheck.funReactions,
+      ),
+      compact: bool(priceCheck.compact, defaults.priceCheck.compact),
     },
     trade: {
-      userAgentContact: str(trade.userAgentContact, d.trade.userAgentContact),
+      userAgentContact: str(
+        trade.userAgentContact,
+        defaults.trade.userAgentContact,
+      ),
     },
     guides: { savedSearches: readSavedSearches(guides.savedSearches) },
     gameSearch: {
@@ -510,7 +550,7 @@ export function readAddonSettings(raw: unknown): AddonSettings {
         typeof priceOnly.hotkey === "string" && priceOnly.hotkey.trim()
           ? priceOnly.hotkey
           : priceOnly.hotkey === undefined
-            ? d.priceOnly.hotkey
+            ? defaults.priceOnly.hotkey
             : null,
     },
     craftLog: {
@@ -518,18 +558,33 @@ export function readAddonSettings(raw: unknown): AddonSettings {
         typeof craftLog.hotkey === "string" && craftLog.hotkey.trim()
           ? craftLog.hotkey
           : craftLog.hotkey === undefined
-            ? d.craftLog.hotkey // só abre pela tecla: sem ela, sumiria
+            ? defaults.craftLog.hotkey // só abre pela tecla: sem ela, sumiria
             : null,
     },
-    tourSeen: bool(root.tourSeen, d.tourSeen),
-    welcomeSeen: bool(root.welcomeSeen, bool(root.tourSeen, d.welcomeSeen)),
-    firstSteps: bool(root.firstSteps, d.firstSteps),
+    tourSeen: bool(root.tourSeen, defaults.tourSeen),
+    welcomeSeen: bool(
+      root.welcomeSeen,
+      bool(root.tourSeen, defaults.welcomeSeen),
+    ),
+    firstSteps: bool(root.firstSteps, defaults.firstSteps),
     appLanguage:
       root.appLanguage === "pt" || root.appLanguage === "en"
         ? root.appLanguage
         : null,
-    autoGameLanguage: bool(root.autoGameLanguage, d.autoGameLanguage),
-    autoGameData: bool(root.autoGameData, d.autoGameData),
+    autoGameLanguage: bool(root.autoGameLanguage, defaults.autoGameLanguage),
+    englishNames: {
+      items: bool(
+        asRecord(root.englishNames).items,
+        defaults.englishNames.items,
+      ),
+      skills: bool(
+        asRecord(root.englishNames).skills,
+        defaults.englishNames.skills,
+      ),
+    },
+    autoGameData: bool(root.autoGameData, defaults.autoGameData),
+    autoUpdate: bool(root.autoUpdate, defaults.autoUpdate),
+    startWithWindows: bool(root.startWithWindows, defaults.startWithWindows),
     hideWidgets: {
       hotkey:
         typeof hideWidgets.hotkey === "string" && hideWidgets.hotkey.trim()
@@ -541,7 +596,7 @@ export function readAddonSettings(raw: unknown): AddonSettings {
         typeof xpEdit.hotkey === "string" && xpEdit.hotkey.trim()
           ? xpEdit.hotkey
           : xpEdit.hotkey === undefined
-            ? d.xpEdit.hotkey
+            ? defaults.xpEdit.hotkey
             : null,
     },
     buildSearch: {
@@ -557,38 +612,43 @@ export function readAddonSettings(raw: unknown): AddonSettings {
           : null,
     },
     layout: {
-      dock: bool(layout.dock, d.layout.dock),
+      dock: bool(layout.dock, defaults.layout.dock),
       dockSide: layout.dockSide === "left" ? "left" : "right",
-      dockFill: bool(layout.dockFill, d.layout.dockFill),
+      dockFill: bool(layout.dockFill, defaults.layout.dockFill),
       dockWidth: clampInt(
         layout.dockWidth,
         DOCK_WIDTH_LIMITS.min,
         DOCK_WIDTH_LIMITS.max,
-        d.layout.dockWidth,
+        defaults.layout.dockWidth,
       ),
       dockPos: readDockPos(layout.dockPos),
-      pauseGame: bool(layout.pauseGame, d.layout.pauseGame),
+      pauseGame: bool(layout.pauseGame, defaults.layout.pauseGame),
     },
     appearance: {
-      skin: isSkinId(appearance.skin) ? appearance.skin : d.appearance.skin,
-      ornateFrames: bool(appearance.ornateFrames, d.appearance.ornateFrames),
+      skin: isSkinId(appearance.skin)
+        ? appearance.skin
+        : defaults.appearance.skin,
+      ornateFrames: bool(
+        appearance.ornateFrames,
+        defaults.appearance.ornateFrames,
+      ),
       textureOpacity: clampInt(
         appearance.textureOpacity,
         TEXTURE_OPACITY_LIMITS.min,
         TEXTURE_OPACITY_LIMITS.max,
-        d.appearance.textureOpacity,
+        defaults.appearance.textureOpacity,
       ),
       fadeMs: clampInt(
         appearance.fadeMs,
         FADE_LIMITS.min,
         FADE_LIMITS.max,
-        d.appearance.fadeMs,
+        defaults.appearance.fadeMs,
       ),
       edgePadding: clampInt(
         appearance.edgePadding,
         EDGE_PADDING_LIMITS.min,
         EDGE_PADDING_LIMITS.max,
-        d.appearance.edgePadding,
+        defaults.appearance.edgePadding,
       ),
       pieces: readPieces(appearance.pieces),
     },
@@ -601,47 +661,75 @@ export function readAddonSettings(raw: unknown): AddonSettings {
  */
 export function splitArgs(line: string): string[] {
   const out: string[] = [];
-  const re = /"([^"]*)"|(\S+)/g;
-  for (const m of line.matchAll(re)) out.push(m[1] ?? m[2]);
+  const pattern = /"([^"]*)"|(\S+)/g;
+
+  for (const match of line.matchAll(pattern)) {
+    out.push(match[1] ?? match[2]);
+  }
+
   return out;
 }
 
 /** Inverso de `splitArgs`, para mostrar os argumentos salvos num campo de texto. */
 export function joinArgs(args: string[]): string {
-  return args.map((a) => (a === "" || /\s/.test(a) ? `"${a}"` : a)).join(" ");
+  return args
+    .map((arg) => (arg === "" || /\s/.test(arg) ? `"${arg}"` : arg))
+    .join(" ");
 }
 
 /** Só ids simples de guia e textos não vazios, sem repetir, dentro dos limites. */
 function readSavedSearches(raw: unknown): Record<string, string[]> {
   const out: Record<string, string[]> = {};
+
   for (const [guide, list] of Object.entries(asRecord(raw))) {
-    if (!/^[a-z][a-z0-9-]*$/.test(guide) || !Array.isArray(list)) continue;
+    if (!/^[a-z][a-z0-9-]*$/.test(guide) || !Array.isArray(list)) {
+      continue;
+    }
+
     const seen = new Set<string>();
     const queries: string[] = [];
+
     for (const item of list) {
-      if (typeof item !== "string") continue;
+      if (typeof item !== "string") {
+        continue;
+      }
+
       const query = item.trim().slice(0, SAVED_SEARCH_LIMITS.length);
-      if (!query || seen.has(query)) continue;
+
+      if (!query || seen.has(query)) {
+        continue;
+      }
+
       seen.add(query);
       queries.push(query);
     }
+
     if (queries.length) {
       out[guide] = queries.slice(0, SAVED_SEARCH_LIMITS.perGuide);
     }
   }
+
   return out;
 }
 
 /** Nome e texto não vazios, cortados nos limites; nome repetido fica o primeiro. */
 function readGameSearches(raw: unknown): SavedGameSearch[] {
-  if (!Array.isArray(raw)) return [];
+  if (!Array.isArray(raw)) {
+    return [];
+  }
+
   const out: SavedGameSearch[] = [];
   const names = new Set<string>();
+
   for (const item of raw) {
     const entry = asRecord(item);
     const name = str(entry.name, "").trim().slice(0, GAME_SEARCH_LIMITS.name);
     const text = str(entry.text, "").trim().slice(0, GAME_SEARCH_LIMITS.text);
-    if (!name || !text || names.has(name)) continue;
+
+    if (!name || !text || names.has(name)) {
+      continue;
+    }
+
     names.add(name);
     const hotkey =
       typeof entry.hotkey === "string" && entry.hotkey.trim()
@@ -649,10 +737,24 @@ function readGameSearches(raw: unknown): SavedGameSearch[] {
         : null;
     const saved: SavedGameSearch = { name, text, hotkey };
     const terms = readBuilderTerms(entry.terms);
-    if (terms.length) saved.terms = terms;
+
+    if (terms.length) {
+      saved.terms = terms;
+    }
+
+    const place = GAME_SEARCH_PLACES.find((id) => id === entry.place);
+
+    if (place) {
+      saved.place = place;
+    }
+
     out.push(saved);
-    if (out.length >= GAME_SEARCH_LIMITS.saved) break;
+
+    if (out.length >= GAME_SEARCH_LIMITS.saved) {
+      break;
+    }
   }
+
   return out;
 }
 
@@ -661,21 +763,28 @@ const TERM_ROLES = new Set(["all", "any", "none"]);
 
 /** Termos com tipo e papel conhecidos e valor não vazio; mínimo só em `stat`. */
 export function readBuilderTerms(raw: unknown): BuilderTerm[] {
-  if (!Array.isArray(raw)) return [];
+  if (!Array.isArray(raw)) {
+    return [];
+  }
+
   const out: BuilderTerm[] = [];
+
   for (const item of raw) {
     const entry = asRecord(item);
     const kind = str(entry.kind, "");
     const role = str(entry.role, "");
     const value = str(entry.value, "").slice(0, GAME_SEARCH_LIMITS.value);
+
     if (!TERM_KINDS.has(kind) || !TERM_ROLES.has(role) || !value.trim()) {
       continue;
     }
+
     const term: BuilderTerm = {
       kind: kind as BuilderTerm["kind"],
       role: role as BuilderTerm["role"],
       value,
     };
+
     if (
       kind === "stat" &&
       typeof entry.min === "number" &&
@@ -684,9 +793,14 @@ export function readBuilderTerms(raw: unknown): BuilderTerm[] {
     ) {
       term.min = Math.floor(entry.min);
     }
+
     out.push(term);
-    if (out.length >= GAME_SEARCH_LIMITS.terms) break;
+
+    if (out.length >= GAME_SEARCH_LIMITS.terms) {
+      break;
+    }
   }
+
   return out;
 }
 
@@ -699,8 +813,11 @@ function asRecord(value: unknown): Record<string, unknown> {
 /** Posição do painel solto; qualquer coisa fora de 0..100 volta a prender na lateral. */
 function readDockPos(raw: unknown): LayoutSettings["dockPos"] {
   const pos = asRecord(raw);
-  const inRange = (v: unknown): v is number =>
-    typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 100;
+  const inRange = (value: unknown): value is number =>
+    typeof value === "number" &&
+    Number.isFinite(value) &&
+    value >= 0 &&
+    value <= 100;
   return inRange(pos.x) && inRange(pos.y) ? { x: pos.x, y: pos.y } : null;
 }
 
@@ -718,6 +835,9 @@ function clampInt(
   max: number,
   fallback: number,
 ): number {
-  if (typeof value !== "number" || !Number.isFinite(value)) return fallback;
+  if (typeof value !== "number" || !Number.isFinite(value)) {
+    return fallback;
+  }
+
   return Math.min(max, Math.max(min, Math.round(value)));
 }

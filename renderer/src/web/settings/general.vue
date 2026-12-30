@@ -1,20 +1,20 @@
 <template>
   <div class="ext-theme ext-settings">
-    <ExtSection :title="t('ext.settings.page.language')">
+    <AppSection :title="t('ext.settings.page.language')">
       <LanguageSettings :config="config" />
-      <ExtField
+      <AppField
         v-if="language !== 'en'"
         :label="t(':preferred_trade_site')"
         :dirty="isFieldDirty(config, 'preferredTradeSite')"
       >
-        <ExtSelect
+        <AppSelect
           v-model="preferredTradeSite"
           :options="[
             { value: 'default', label: tradeUrl ?? '' },
             { value: 'www', label: 'www.pathofexile.com' },
           ]"
         />
-      </ExtField>
+      </AppField>
       <div v-if="language === 'cmn-Hant'" class="ext-settings__choice">
         <span>{{ t("realm") }}<unsaved-dot :obj="config" k="realm" /></span>
         <div class="ext-settings__options">
@@ -26,55 +26,60 @@
           }}</ui-radio>
         </div>
       </div>
-    </ExtSection>
-    <ExtSection :title="t('ext.settings.page.game_files')">
-      <ExtField
+    </AppSection>
+    <AppStartSection :config="config" />
+    <AppSection :title="t('ext.settings.page.game_files')">
+      <AppField
         :label="t('settings.poe_log_file')"
         :dirty="isFieldDirty(config, 'clientLog')"
       >
-        <ExtInput
+        <AppInput
           v-model.trim="clientLog"
           placeholder="...?/Grinding Gear Games/Path of Exile 2/logs/Client.txt"
         />
-      </ExtField>
-      <ExtField
+      </AppField>
+      <AppField
         :label="t(':poe_cfg_file')"
         :dirty="isFieldDirty(config, 'gameConfig')"
       >
-        <ExtInput
+        <AppInput
           v-model.trim="gameConfig"
           placeholder="...?/My Games/Path of Exile 2/poe2_production_Config.ini"
         />
-      </ExtField>
+      </AppField>
       <div class="ext-settings__switches">
-        <ExtSwitch v-model="readClientLog"
-          >{{ t(":read_client_log")
-          }}<unsaved-dot :obj="config" k="readClientLog"
-        /></ExtSwitch>
+        <AppSwitch v-model="readClientLog"
+          ><span
+            >{{ t("ext.settings.page.read_log")
+            }}<unsaved-dot :obj="config" k="readClientLog" /><small>{{
+              t("ext.settings.page.read_log_hint")
+            }}</small></span
+          ></AppSwitch
+        >
       </div>
-      <p class="ext-settings__hint">{{ t(":client_log_explain") }}</p>
-    </ExtSection>
-    <ExtSection :title="t('ext.settings.page.overlay')">
-      <ExtField
+    </AppSection>
+    <BuildFoldersSection :config="config" />
+    <AppSection :title="t('ext.settings.page.overlay')">
+      <AppField
         :label="t(':font_size')"
         :dirty="isFieldDirty(config, 'fontSize')"
       >
         <span class="ext-settings__unit"
-          ><ExtInput
+          ><AppInput
             v-model.number="fontSize"
             class="ext-settings__number"
             type="number"
           />
           px</span
         >
-      </ExtField>
+      </AppField>
       <div class="ext-settings__choice">
         <span
           >{{ t(":overlay_bg")
           }}<unsaved-dot :obj="config" k="overlayBackground"
         /></span>
         <div class="ext-settings__options">
-          <ExtInput v-model="overlayBackground" width="14rem" />
+          <AppInput v-model="overlayBackground" width="14rem" />
           <ui-radio
             v-model="overlayBackground"
             value="rgba(255, 255, 255, 0)"
@@ -83,51 +88,54 @@
         </div>
       </div>
       <div class="ext-settings__switches">
-        <ExtSwitch
+        <AppSwitch
           v-if="overlayBackground !== 'rgba(255, 255, 255, 0)'"
           v-model="overlayBackgroundClose"
           >{{ t(":overlay_bg_focus_game")
           }}<unsaved-dot :obj="config" k="overlayBackgroundClose"
-        /></ExtSwitch>
-        <ExtSwitch v-model="restoreClipboard"
+        /></AppSwitch>
+        <AppSwitch v-model="restoreClipboard"
           >{{ t(":restore_clipboard")
           }}<unsaved-dot :obj="config" k="restoreClipboard"
-        /></ExtSwitch>
-        <ExtSwitch v-model="showAttachNotification"
+        /></AppSwitch>
+        <AppSwitch v-model="showAttachNotification"
           >{{ t(":show_overlay_ready")
           }}<unsaved-dot :obj="config" k="showAttachNotification"
-        /></ExtSwitch>
-        <ExtSwitch v-model="overlayAlwaysClose"
+        /></AppSwitch>
+        <AppSwitch v-model="overlayAlwaysClose"
           >{{ t(":overlay_always_close")
           }}<unsaved-dot :obj="config" k="overlayAlwaysClose"
-        /></ExtSwitch>
-        <ExtSwitch v-model="hideOverlayOnBlur"
-          >{{ t(":hide_overlay_on_blur")
-          }}<unsaved-dot :obj="config" k="hideOverlayOnBlur"
-        /></ExtSwitch>
+        /></AppSwitch>
+        <AppSwitch v-model="hideOverlayOnBlur"
+          ><span
+            >{{ t(":hide_overlay_on_blur")
+            }}<unsaved-dot :obj="config" k="hideOverlayOnBlur" /><small>{{
+              t(":hide_overlay_on_blur_hint")
+            }}</small></span
+          ></AppSwitch
+        >
       </div>
-      <p class="ext-settings__hint">{{ t(":hide_overlay_on_blur_hint") }}</p>
-      <ExtField
+      <AppField
         :label="t(':window_title')"
         :hint="t('Restart required')"
         :dirty="isFieldDirty(config, 'windowTitle')"
-        ><ExtInput v-model="windowTitle"
-      /></ExtField>
-    </ExtSection>
-    <ExtSection :title="t('ext.settings.page.experimental')">
+        ><AppInput v-model="windowTitle"
+      /></AppField>
+    </AppSection>
+    <AppSection :title="t('ext.settings.page.experimental')">
       <div class="ext-settings__switches">
-        <ExtSwitch v-model="enableAlphas"
+        <AppSwitch v-model="enableAlphas"
           >{{ t(":enable_alphas") }}<unsaved-dot :obj="config" k="enableAlphas"
-        /></ExtSwitch>
-        <ExtSwitch v-if="enableAlphas" v-model="libraryAlpha"
+        /></AppSwitch>
+        <AppSwitch v-if="enableAlphas" v-model="libraryAlpha"
           >{{ t(":alpha_library") }}<unsaved-dot :dirty="alphaDirty('library')"
-        /></ExtSwitch>
-        <ExtSwitch v-if="enableAlphas" v-model="betaCoeAlpha"
+        /></AppSwitch>
+        <AppSwitch v-if="enableAlphas" v-model="betaCoeAlpha"
           >{{ t(":alpha_beta_coe")
           }}<unsaved-dot :dirty="alphaDirty('beta-coe')"
-        /></ExtSwitch>
+        /></AppSwitch>
       </div>
-    </ExtSection>
+    </AppSection>
   </div>
 </template>
 
@@ -142,24 +150,28 @@ import {
   originalOf,
 } from "@/ext/ui/settings/unsaved/unsaved-store"; // [ext]
 import {
-  ExtField,
-  ExtInput,
-  ExtSection,
-  ExtSelect,
-  ExtSwitch,
+  AppField,
+  AppInput,
+  AppSection,
+  AppSelect,
+  AppSwitch,
 } from "@/ext/ui/components"; // [ext]
 import LanguageSettings from "@/ext/ui/language/LanguageSettings.vue"; // [ext]
+import AppStartSection from "@/ext/ui/settings/AppStartSection.vue"; // [ext]
+import BuildFoldersSection from "@/ext/ui/settings/BuildFoldersSection.vue"; // [ext]
 
 export default defineComponent({
   name: "settings.general",
   components: {
+    AppStartSection,
+    BuildFoldersSection,
     LanguageSettings,
     UiRadio,
-    ExtField,
-    ExtInput,
-    ExtSection,
-    ExtSelect,
-    ExtSwitch,
+    AppField,
+    AppInput,
+    AppSection,
+    AppSelect,
+    AppSwitch,
   },
   props: configProp(),
   setup(props) {

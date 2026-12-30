@@ -3,7 +3,7 @@
     :config="{ ...config, anchor }"
     move-handles="none"
     :removable="false"
-    :inline-edit="false"
+    edit-mode="settings"
   >
     <template v-if="item">
       <MapCheck v-if="isMapLike" :item="item" :config="config.maps" />

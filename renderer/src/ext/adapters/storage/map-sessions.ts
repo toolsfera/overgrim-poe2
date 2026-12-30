@@ -17,7 +17,10 @@ function nonNegative(value: unknown): value is number {
 }
 
 function validMap(map: unknown): map is MapVisit {
-  if (!map || typeof map !== "object") return false;
+  if (!map || typeof map !== "object") {
+    return false;
+  }
+
   const row = map as Partial<MapVisit>;
   return (
     nonNegative(row.id) &&
@@ -33,7 +36,10 @@ function validMap(map: unknown): map is MapVisit {
 }
 
 function validSession(data: unknown): data is MapSession {
-  if (!data || typeof data !== "object") return false;
+  if (!data || typeof data !== "object") {
+    return false;
+  }
+
   const session = data as Partial<MapSession>;
   return (
     nonNegative(session.startedAt) &&
@@ -49,7 +55,10 @@ function validSession(data: unknown): data is MapSession {
 }
 
 function validEntry(data: unknown): data is SessionHistoryEntry {
-  if (!data || typeof data !== "object") return false;
+  if (!data || typeof data !== "object") {
+    return false;
+  }
+
   const entry = data as Partial<SessionHistoryEntry>;
   return nonNegative(entry.endedAt) && validSession(entry.session);
 }

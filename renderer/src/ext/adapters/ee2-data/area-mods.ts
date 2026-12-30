@@ -14,10 +14,15 @@ export interface AreaMod {
  */
 export function listAreaMods(): AreaMod[] {
   const out: AreaMod[] = [];
+
   for (const stat of STATS_ITERATOR("AreaMods")) {
-    if (!stat.fromAreaMods) continue;
+    if (!stat.fromAreaMods) {
+      continue;
+    }
+
     const text = cleanEffect(stat.matchers[0]?.string ?? stat.ref);
     out.push({ statRef: stat.ref, text });
   }
+
   return out;
 }

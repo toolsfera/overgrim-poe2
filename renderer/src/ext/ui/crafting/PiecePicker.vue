@@ -3,6 +3,7 @@
     ref="root"
     class="ext-slots"
     :data-wrap="wraps || undefined"
+    :data-over="over || undefined"
     role="group"
     :aria-label="t('guides.slot.label')"
     @mouseenter="hover(true)"
@@ -17,7 +18,7 @@
       :aria-pressed="!selected.length"
       @click="pick('')"
     >
-      <ExtSlot size="2.75rem" icon="layers" :active="!selected.length" />
+      <AppItemSlot size="2.75rem" icon="layers" :active="!selected.length" />
       <span>{{ all }}</span>
     </button>
     <section
@@ -44,7 +45,7 @@
           :title="slot.hint ?? (slot.worn ? t('guides.slot.worn') : undefined)"
           @click="pick(slot.id)"
         >
-          <ExtSlot size="2.75rem" :image="slot.art" icon="weapon" />
+          <AppItemSlot size="2.75rem" :image="slot.art" icon="weapon" />
           <span>{{ slot.label }}</span>
           <small v-if="slot.worn" class="ext-slots__worn">{{
             t("guides.slot.in_use")
@@ -54,7 +55,7 @@
     </section>
     <!-- O que não coube, cada peça embaixo do cartão do grupo dela, por cima da tabela. -->
     <div
-      v-if="open && cards.some(({ rest }) => rest.length)"
+      v-if="over"
       class="ext-slots__pop ext-appear"
       :style="wraps ? undefined : { gridTemplateColumns: columns }"
     >
@@ -79,7 +80,7 @@
               :aria-pressed="selected.includes(slot.id)"
               @click="pick(slot.id)"
             >
-              <ExtSlot size="2.75rem" :image="slot.art" icon="weapon" />
+              <AppItemSlot size="2.75rem" :image="slot.art" icon="weapon" />
               <span>{{ slot.label }}</span>
             </button>
           </div>
@@ -95,7 +96,7 @@ export default { name: "ExtPiecePicker" };
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { ExtSlot } from "../components";
+import { AppItemSlot } from "../components";
 import { useExtI18n } from "../i18n";
 import { fitPieces, type PieceGroup } from "../../core/layout/fit-pieces";
 
@@ -113,19 +114,28 @@ const props = defineProps<{
   multi?: boolean;
 }>();
 /** O id clicado; vazio é a opção `all`. */
-const emit = defineEmits<{ (e: "pick", id: string): void }>();
+const emit = defineEmits<{ (event: "pick", id: string): void }>();
 const { t } = useExtI18n();
 
-/** Só passar o mouse a caminho da tabela não abre; sair por um instante não fecha. */
-const HOVER_MS = 120;
+/** Só passar o mouse a caminho da tabela não abre; ao sair das peças, fecha na hora. */
+const OPEN_MS = 120;
+/** O bastante para cruzar o vão entre dois cartões. */
+const CLOSE_MS = 40;
 const open = ref(false);
 let timer: ReturnType<typeof setTimeout> | undefined;
-function hover(on: boolean) {
+
+function hover(enabled: boolean) {
   clearTimeout(timer);
-  timer = setTimeout(() => {
-    if (on) measure();
-    open.value = on;
-  }, HOVER_MS);
+  timer = setTimeout(
+    () => {
+      if (enabled) {
+        measure();
+      }
+
+      open.value = enabled;
+    },
+    enabled ? OPEN_MS : CLOSE_MS,
+  );
 }
 
 /** Medidas do estilo abaixo, em rem: cada peça com o vão, a de "Todas" e as bordas do cartão. */
@@ -136,16 +146,22 @@ const root = ref<HTMLElement | null>(null);
 const widthRem = ref(0);
 /** As larguras de "Todas" e de cada cartão: o painel aberto usa as mesmas colunas. */
 const columns = ref("");
+
 function measure() {
   columns.value = [...(root.value?.children ?? [])]
     .filter((el) => !el.matches(".ext-slots__pop"))
     .map((el) => `${el.getBoundingClientRect().width}px`)
     .join(" ");
 }
+
 const observer = new ResizeObserver(([entry]) => {
   const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+
   // Janela escondida mede zero: vale a última largura.
-  if (!entry.contentRect.width) return;
+  if (!entry.contentRect.width) {
+    return;
+  }
+
   widthRem.value = entry.contentRect.width / rem;
   // As peças da fileira mudam com a largura: aberto, o painel ficaria fora do lugar.
   open.value = false;
@@ -155,18 +171,22 @@ onBeforeUnmount(() => {
   clearTimeout(timer);
   observer.disconnect();
 });
+
 function pick(id: string) {
   if (!props.multi) {
     clearTimeout(timer);
     open.value = false;
   }
+
   emit("pick", id);
 }
 
 /** A escolha que decide quem aparece na fileira: marcando várias, ela só muda ao fechar. */
 const settled = ref<readonly string[]>(props.selected);
 watch([open, () => props.selected], ([isOpen, selected]) => {
-  if (!isOpen) settled.value = selected;
+  if (!isOpen) {
+    settled.value = selected;
+  }
 });
 
 /** Quantas peças cabem numa fileira só. */
@@ -186,9 +206,15 @@ const cards = computed(() => {
   );
   return props.groups.map(({ label }, i) => ({ label, ...fitted[i] }));
 });
+/** Há peças abertas por cima da tela. */
+const over = computed(
+  () => open.value && cards.value.some(({ rest }) => rest.length),
+);
 /** Janela tão estreita que nem as vestidas cabem: aí os cartões descem, inteiros. */
 const wraps = computed(
-  () => cards.value.reduce((n, { face }) => n + face.length, 0) > room.value,
+  () =>
+    cards.value.reduce((total, { face }) => total + face.length, 0) >
+    room.value,
 );
 </script>
 
@@ -200,6 +226,14 @@ const wraps = computed(
   display: flex;
   gap: var(--ext-space-2);
   margin: var(--ext-space-2) 0;
+}
+.ext-slots[data-over]::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  box-shadow: var(--ext-scrim);
+  content: "";
+  pointer-events: none;
 }
 .ext-slots[data-wrap] {
   flex-wrap: wrap;
@@ -226,9 +260,9 @@ const wraps = computed(
   margin: 0;
   color: var(--ext-gold);
   font: normal var(--ext-text-md) / 1.3 var(--ext-font-display);
-  white-space: nowrap;
 }
 .ext-slots h4 small {
+  white-space: nowrap;
   color: var(--ext-muted);
   font: var(--ext-text-xs) var(--ext-font-body);
 }
@@ -239,7 +273,7 @@ const wraps = computed(
 }
 .ext-slots__row .ext-piece {
   gap: 0;
-  padding: 0 2px 2px;
+  padding: 0 var(--ext-space-1) var(--ext-space-1);
 }
 .ext-slots__row .ext-piece:not(:hover, [aria-pressed="true"]) {
   border-color: transparent;
@@ -273,15 +307,18 @@ const wraps = computed(
   display: grid;
   align-items: start;
   column-gap: var(--ext-space-2);
+  /* O vazio embaixo de um grupo curto não segura o menu aberto. */
+  pointer-events: none;
 }
 .ext-slots__pop > section {
+  pointer-events: auto;
   padding: var(--ext-space-1) var(--ext-space-2);
   border: 1px solid var(--ext-line);
   border-top: none;
-  border-bottom: 2px solid var(--ext-bronze);
+  border-bottom: 2px solid var(--ext-edge);
   border-radius: 0 0 var(--ext-radius) var(--ext-radius);
   background: var(--ext-panel);
-  box-shadow: 0 10px 14px rgb(0 0 0 / 0.6);
+  box-shadow: 0 10px 14px rgb(0 0 0 / calc(0.6 * var(--ext-shade)));
 }
 .ext-slots__pop > section[data-on] {
   border-color: var(--ext-gold);

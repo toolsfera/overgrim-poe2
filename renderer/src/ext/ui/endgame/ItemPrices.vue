@@ -1,28 +1,22 @@
 <template>
-  <table class="ext-table ext-iprices">
-    <tbody v-for="(group, g) in groups" :key="g">
-      <tr v-if="group.note" class="ext-table__group">
-        <th colspan="2">{{ group.note }}</th>
-      </tr>
-      <tr v-for="row in group.rows" :key="row.ref">
-        <th scope="row">
-          <span class="ext-iprices__name">
-            <ExtSlot size="2.25rem" :image="row.icon" icon="gem" />
-            <span>
-              {{ row.name }}
-              <span v-if="row.count" class="ext-iprices__count">{{
-                `× ${row.count}`
-              }}</span>
-              <small v-if="row.name !== row.ref">{{ row.ref }}</small>
-            </span>
-          </span>
-        </th>
-        <td class="ext-table__num">
-          <PriceCell :item="row.ref" :kind="kind" />
-        </td>
-      </tr>
-    </tbody>
-  </table>
+  <div class="ext-offers">
+    <template v-for="(group, g) in groups" :key="g">
+      <p v-if="group.note">
+        <RichText v-if="typeof group.note === 'object'" :text="group.note" />
+        <template v-else>{{ group.note }}</template>
+      </p>
+      <AppTradeOfferRow
+        v-for="row in group.rows"
+        :key="row.ref"
+        :name="row.count ? `${row.count} × ${row.name}` : row.name"
+        :image="row.icon"
+        icon="gem"
+        :unique="kind === 'unique'"
+      >
+        <template #buy><PriceCell :item="row.ref" :kind="kind" /></template>
+      </AppTradeOfferRow>
+    </template>
+  </div>
 </template>
 
 <script lang="ts">
@@ -40,14 +34,16 @@ import {
   priceByName,
   uniqueCatalog,
 } from "../../adapters/ee2-data/known-uniques";
-import { ExtSlot } from "../components";
+import type { LocalizedText } from "../../core/waystone/types";
+import { AppTradeOfferRow } from "../components";
+import RichText from "./RichText.vue";
 import PriceCell from "../trade/PriceCell.vue";
 
-/** Itens com ícone, nome nos dois idiomas e o preço na última coluna. */
+/** Itens com arte, nome nos dois idiomas e, na ponta da linha, o preço e o carrinho. */
 const props = withDefaults(
   defineProps<{
     lists: ReadonlyArray<{
-      note?: string;
+      note?: string | LocalizedText;
       items: ReadonlyArray<string | { item: string; count: number }>;
     }>;
     kind?: "item" | "unique";
@@ -68,34 +64,17 @@ const groups = computed(() =>
         count: count > 1 ? count : 0,
       };
     });
+
     // Único: o mais caro primeiro. Item comum segue a ordem em que se usa.
-    if (uniqueNames)
+    if (uniqueNames) {
       rows.sort(
-        (a, b) =>
-          (priceByName("UNIQUE", b.ref) ?? -1) -
-          (priceByName("UNIQUE", a.ref) ?? -1),
+        (left, right) =>
+          (priceByName("UNIQUE", right.ref) ?? -1) -
+          (priceByName("UNIQUE", left.ref) ?? -1),
       );
+    }
+
     return { note, rows };
   }),
 );
 </script>
-
-<style scoped>
-.ext-iprices {
-  margin-top: 0;
-}
-.ext-iprices__name {
-  display: flex;
-  align-items: center;
-  gap: var(--ext-space-2);
-  line-height: 1.3;
-}
-.ext-iprices small {
-  display: block;
-  color: var(--ext-muted);
-  font-size: 0.8125rem;
-}
-.ext-iprices__count {
-  color: var(--ext-gold);
-}
-</style>

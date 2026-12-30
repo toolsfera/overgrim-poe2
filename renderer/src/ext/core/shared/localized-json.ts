@@ -17,14 +17,16 @@ export function list<T>(
   read: Read<T>,
 ) {
   return optionalArray(obj, key, path).map((raw, i) => {
-    const at = `${path}.${key}[${i}]`;
-    return read(asObject(raw, at), at);
+    const text = `${path}.${key}[${i}]`;
+    return read(asObject(raw, text), text);
   });
 }
 export const strings = (obj: JsonObject, key: string, path: string) =>
   optionalArray(obj, key, path).map((value, i) => {
-    if (typeof value !== "string")
+    if (typeof value !== "string") {
       throw new FieldError(`${path}.${key}[${i}]`, "string");
+    }
+
     return value;
   });
 /** Aqui os dois idiomas são obrigatórios: a tela mostra um e, nos nomes, os dois. */
@@ -34,10 +36,14 @@ export function both(
   path: string,
 ): LocalizedText {
   const text = localizedField(obj, key, path);
-  if (!text.pt) throw new FieldError(`${path}.${key}.pt`, "string");
+
+  if (!text.pt) {
+    throw new FieldError(`${path}.${key}.pt`, "string");
+  }
+
   return text;
 }
 export const texts = (obj: JsonObject, key: string, path: string) =>
-  list(obj, key, path, (raw, at) => both({ text: raw }, "text", at));
+  list(obj, key, path, (raw, path) => both({ text: raw }, "text", path));
 export const maybe = (obj: JsonObject, key: string, path: string) =>
   obj[key] ? both(obj, key, path) : undefined;

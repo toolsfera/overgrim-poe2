@@ -166,7 +166,9 @@
     ],
     "words": ["atziri"]
   },
-  "bosses/sevira": { "words": ["sevira", "signet", "silas"] },
+  "bosses/sevira": {
+    "words": ["sevira", "signet", "silas"]
+  },
   "objectives/refuge": {
     "glossary": ["WeaponSetPassiveSkillPoints"],
     "words": ["ziggurat refuge"]
@@ -187,7 +189,9 @@
     "glossary": ["Citadel"],
     "words": ["arbiter of ash", "monolith"]
   },
-  "objectives/origin": { "words": ["arbiter of divinity", "origin tower"] },
+  "objectives/origin": {
+    "words": ["arbiter of divinity", "origin tower"]
+  },
   "objectives/boon-olroth": {
     "glossary": ["GrandExpedition"],
     "words": ["olroth"]
@@ -224,6 +228,10 @@
     "glossary": ["ContainsAbyss"],
     "words": ["well of souls", "abyssal power"]
   },
+  "objectives/atziri-temple": {
+    "glossary": ["IncursionCrystal"],
+    "words": ["atziri", "vaal ruins"]
+  },
   "objectives/silas": {
     "glossary": ["ConquerorsSupplies"],
     "words": ["last bastion", "silas"]
@@ -232,9 +240,17 @@
     "glossary": ["CorruptedNexus"],
     "words": ["doryani"]
   },
-  "objectives/jado": { "words": ["jado", "sealed vault"] },
-  "objectives/hilda": { "glossary": ["HildasFavour"], "words": ["hilda"] },
-  "trials/2": { "glossary": ["Honour"], "words": ["ascendan", "sekhema"] },
+  "objectives/jado": {
+    "words": ["jado", "sealed vault"]
+  },
+  "objectives/hilda": {
+    "glossary": ["HildasFavour"],
+    "words": ["hilda"]
+  },
+  "trials/2": {
+    "glossary": ["Honour"],
+    "words": ["ascendan", "sekhema"]
+  },
   "trials/4": {
     "glossary": ["UltimatumRuin"],
     "words": ["ascendan", "trial of chaos", "ultimatum"]
@@ -278,5 +294,80 @@
     "glossary": ["CorruptedNexus", "Cleansed"],
     "atlas": ["RedCleansedNotable"],
     "words": ["nexus", "cleansed"]
+  },
+  "tips/waystone-craft": {
+    "glossary": ["Waystone", "LimitedRespawn"],
+    "words": ["waystone"]
+  },
+  "tips/atlas-points": {
+    "glossary": ["BonusMapEvent"],
+    "words": ["atlas passive", "atlas point"]
+  },
+  "tips/cleansed": {
+    "glossary": ["CorruptedNexus", "Cleansed", "Tablet"],
+    "atlas": ["RedCleansedNotable"],
+    "words": ["cleansed", "tablet"]
+  },
+  "stages/arrive": {
+    "glossary": ["Waystone"],
+    "words": ["ziggurat refuge", "book of specialisation"]
+  },
+  "stages/tower": {
+    "glossary": ["PrecursorTower"],
+    "words": ["precursor tower", "precursor beacon"]
+  },
+  "stages/fortress": {
+    "glossary": ["BonusMapEvent", "Waystone"],
+    "words": ["precursor fortress", "enigma chamber", "gateway"]
+  },
+  "stages/nexus": {
+    "glossary": ["CorruptedNexus"],
+    "words": ["nexus", "atlas master"]
+  },
+  "stages/ash": {
+    "words": ["arbiter of ash", "burning monolith"]
+  },
+  "stages/divinity": {
+    "words": ["arbiter of divinity", "patriarch halls", "matriarch halls"]
+  },
+  "stages/mechanic": {
+    "glossary": ["ContainsRitual", "ContainsExpedition", "ContainsAbyss"],
+    "words": ["ritual", "expedition", "abyss"]
+  },
+  "rewards/boss-last": {
+    "glossary": ["PowerfulMapBoss"],
+    "words": ["map boss"]
+  },
+  "rewards/same-tablet": {
+    "glossary": ["Tablet"],
+    "words": ["tablet"]
+  },
+  "rewards/waystone-mods": {
+    "glossary": ["Waystone", "LimitedRespawn"],
+    "words": ["waystone"]
+  },
+  "rewards/supply": {
+    "glossary": ["Waystone"],
+    "words": ["waystone", "reforging bench"]
+  },
+  "rewards/gold": {
+    "glossary": ["ConquerorsTroopRecruitment"],
+    "words": ["commander", "gold"]
+  },
+  "atlas/route": {
+    "glossary": ["BonusMapEvent"],
+    "atlas": [
+      "WhiteGenericNotable1",
+      "WhiteGenericNotable3_",
+      "WhiteUpgradedRaresGeneric1",
+      "WhiteGenericNotable2",
+      "YellowExceptionalNotable",
+      "RedTowerNotable_",
+      "RedAncientModifiers_",
+      "WhiteUpgradedRaresGeneric2",
+      "RedMatriarchNotable",
+      "RedDivinityNotable"
+    ],
+    "words": ["atlas passive", "atlas tree"]
   }
 }

@@ -34,6 +34,7 @@ it("restores the original alert only where the selected unique base would be hid
   expect(simulateItem(doc, sample).visuals).toEqual(
     simulateItem(source, sample).visuals,
   );
+
   for (const item of [
     { ...sample, baseType: "Chiming Staff", itemClass: "Staves" },
     { ...sample, rarity: "Normal" as const },
@@ -46,6 +47,7 @@ it("restores the original alert only where the selected unique base would be hid
   ]) {
     expect(simulateItem(doc, item)).toEqual(simulateItem(strict, item));
   }
+
   const regular = applyStrictness(source, 2);
   expect(
     simulateItem(
@@ -78,6 +80,7 @@ it("mostra em qualquer rigor uma moeda que o filtro esconderia", () => {
   const other = { ...orb, baseType: "Orb of Augmentation" };
   const strict = applyStrictness(source, 6);
   expect(simulateItem(strict, orb).action).toBe("Hide");
+
   for (const level of [0, 1, 2, 3, 4, 5, 6] as const) {
     const plain = applyStrictness(source, level);
     const doc = protectMarketItems(plain, source, { items: [orb.baseType] });

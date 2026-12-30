@@ -11,7 +11,7 @@ const data = parseModTierData(
 describe("basePools", () => {
   it("turns the body armours into one group per kind of defence", () => {
     const pools = basePools(data, "Body Armour");
-    const kinds = pools.flatMap((p) => poolDefences(p)?.join("+") ?? []);
+    const kinds = pools.flatMap((pool) => poolDefences(pool)?.join("+") ?? []);
     expect(kinds).toContain("armour");
     expect(kinds).toContain("evasion+energyShield");
     expect(pools.length).toBeLessThan(12);
@@ -22,7 +22,9 @@ describe("basePools", () => {
       for (const pool of basePools(data, itemClass)) {
         const keys = (base: string) => {
           const mods = modsForBase(data, base, 100);
-          return [...mods.prefixes, ...mods.suffixes].map((g) => g.key);
+          return [...mods.prefixes, ...mods.suffixes].map(
+            (prefix) => prefix.key,
+          );
         };
         const first = keys(pool.bases[0]);
         expect(keys(pool.bases.at(-1)!)).toEqual(first);
@@ -31,8 +33,8 @@ describe("basePools", () => {
   });
 
   it("knows the element of a wand locked to one", () => {
-    const pool = basePools(data, "Wand").find((p) =>
-      p.bases.includes("Withered Wand"),
+    const pool = basePools(data, "Wand").find((pool) =>
+      pool.bases.includes("Withered Wand"),
     )!;
     expect(poolElement(pool)).toBe("chaos");
   });

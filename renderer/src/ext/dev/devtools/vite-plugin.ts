@@ -42,7 +42,11 @@ export function devToolsHandler(
       });
       res.end(body);
     };
-    if (!isTrustedAppRequest(req, origins())) return send(403, "null");
+
+    if (!isTrustedAppRequest(req, origins())) {
+      return send(403, "null");
+    }
+
     const { pathname, searchParams } = new URL(
       req.url ?? "/",
       "http://localhost",
@@ -60,21 +64,30 @@ export function devToolsHandler(
           job: runner.status(),
         }),
       );
-    if (route === "GET job") return job();
-    if (route === "POST run")
+
+    if (route === "GET job") {
+      return job();
+    }
+
+    if (route === "POST run") {
       return runner.start(searchParams.get("id") ?? "")
         ? job()
         : send(409, "null");
+    }
+
     if (route === "POST stop") {
       runner.stop();
       return job();
     }
-    if (route === "GET status")
+
+    if (route === "GET status") {
       try {
         return send(200, await status(searchParams.has("fresh")));
-      } catch (e) {
-        return send(500, JSON.stringify({ error: String(e) }));
+      } catch (error) {
+        return send(500, JSON.stringify({ error: String(error) }));
       }
+    }
+
     send(404, "null");
   };
 }
@@ -91,8 +104,11 @@ export function devToolsPlugin(): Plugin {
       );
       server.httpServer?.once("close", () => runner.stop());
       server.middlewares.use((req, res, next) => {
-        if (req.url?.startsWith(DEV_ROUTE)) handle(req, res).catch(next);
-        else next();
+        if (req.url?.startsWith(DEV_ROUTE)) {
+          handle(req, res).catch(next);
+        } else {
+          next();
+        }
       });
     },
   };
@@ -107,8 +123,10 @@ export function noDevInBuildPlugin(): Plugin {
       const leaked = Object.values(bundle)
         .flatMap((file) => (file.type === "chunk" ? file.moduleIds : []))
         .filter((id) => id.replace(/\\/g, "/").includes("/src/ext/dev/"));
-      if (leaked.length)
+
+      if (leaked.length) {
         this.error(`Código de desenvolvimento no build:\n${leaked.join("\n")}`);
+      }
     },
   };
 }

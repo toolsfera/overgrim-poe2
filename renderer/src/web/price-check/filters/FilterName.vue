@@ -1,23 +1,29 @@
 <template>
   <div class="filter-name">
     <button
-      class="min-w-0 overflow-hidden text-ellipsis rounded border px-2 py-0.5"
-      :class="{
-        'border-gray-500': showAsActive,
-        'border-gray-900': !showAsActive,
-      }"
+      type="button"
+      class="filter-name__btn min-w-0 overflow-hidden text-ellipsis"
+      :data-active="showAsActive || undefined"
+      :title="filters.searchRelaxed ? msg.search.toggle_scope_hint : undefined"
       @click="toggleAccuracy"
     >
-      {{ label }}
+      <span class="filter-name__dot" aria-hidden="true" />
+      <span class="min-w-0 truncate">{{ label }}</span>
     </button>
-    <button v-if="filters.corrupted" class="shrink-0" @click="toggleCorrupted">
-      <span v-if="!filters.corrupted.value" class="text-gray-600">{{
-        t("item.not_corrupted")
-      }}</span>
-      <span v-else-if="filters.corrupted.twice" class="text-red-500">{{
+    <button
+      v-if="filters.corrupted"
+      type="button"
+      class="filter-name__corrupt shrink-0"
+      :data-corrupted="filters.corrupted.value || undefined"
+      :title="msg.search.toggle_corrupt_hint"
+      @click="toggleCorrupted"
+    >
+      <span class="filter-name__dot" aria-hidden="true" />
+      <span v-if="!filters.corrupted.value">{{ t("item.not_corrupted") }}</span>
+      <span v-else-if="filters.corrupted.twice">{{
         t("item.twice_corrupted")
       }}</span>
-      <span v-else class="text-red-500">{{ t("item.corrupted") }}</span>
+      <span v-else>{{ t("item.corrupted") }}</span>
     </button>
   </div>
 </template>
@@ -28,6 +34,7 @@ import { useI18n } from "vue-i18n";
 import type { ParsedItem } from "@/parser";
 import type { ItemFilters } from "./interfaces";
 import { CATEGORY_TO_TRADE_ID } from "../trade/pathofexile-trade";
+import { usePricingMessages } from "@/ext/ui/pricing/pricing-messages"; // [ext]
 
 export default defineComponent({
   name: "FilterName",
@@ -43,6 +50,7 @@ export default defineComponent({
   },
   setup(props) {
     const { t } = useI18n();
+    const msg = usePricingMessages(); // [ext]
 
     const label = computed(() => {
       const { filters } = props;
@@ -88,6 +96,7 @@ export default defineComponent({
 
     return {
       t,
+      msg, // [ext]
       label,
       showAsActive,
       toggleAccuracy,
@@ -97,13 +106,65 @@ export default defineComponent({
 });
 </script>
 
-<style lang="postcss">
+<style scoped>
 .filter-name {
-  line-height: 1.25rem;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: var(--ext-space-2);
+  line-height: 1.2;
   white-space: nowrap;
+}
+.filter-name__btn,
+.filter-name__corrupt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: var(--ext-control-sm);
+  padding: 0 var(--ext-control-sm-pad);
+  border-radius: var(--ext-radius);
+  font-size: var(--ext-control-sm-text);
+  cursor: pointer;
+  transition:
+    border-color 120ms,
+    background-color 120ms,
+    color 120ms;
+}
+.filter-name__dot {
+  flex: none;
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background: var(--ext-gold);
+}
+.filter-name__btn {
+  border: 1px solid color-mix(in srgb, var(--ext-gold) 45%, var(--ext-line));
+  background: var(--ext-selected);
+  color: var(--ext-ink);
+}
+.filter-name__btn:hover,
+.filter-name__btn[data-active="true"] {
+  border-color: var(--ext-gold);
+  color: var(--ext-gold);
+}
+.filter-name__corrupt {
+  margin-inline-start: auto;
+  border: 1px solid color-mix(in srgb, var(--ext-gold) 35%, var(--ext-line));
+  background: color-mix(in srgb, var(--ext-gold) 7%, var(--ext-well));
+  color: var(--ext-ink);
+}
+.filter-name__corrupt .filter-name__dot {
+  background: color-mix(in srgb, var(--ext-gold) 55%, transparent);
+}
+.filter-name__corrupt:hover {
+  border-color: var(--ext-gold);
+}
+.filter-name__corrupt[data-corrupted="true"] {
+  border-color: var(--ext-edge);
+  background: color-mix(in srgb, var(--ext-verdict-skip) 10%, var(--ext-well));
+  color: var(--ext-verdict-skip);
+}
+.filter-name__corrupt[data-corrupted="true"] .filter-name__dot {
+  background: var(--ext-verdict-skip);
 }
 </style>

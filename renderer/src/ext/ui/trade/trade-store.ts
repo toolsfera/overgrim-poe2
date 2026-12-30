@@ -3,6 +3,7 @@ import type { ItemCategory } from "@/parser";
 import { buyQuery, type BuyKind } from "../../core/trade/buy-query";
 import { itemForTrade } from "../../adapters/ee2-data/skill-base";
 import { itemIcon } from "../../adapters/ee2-data/crafting-text";
+import { defineExtStore } from "../stores/define-ext-store";
 
 /** O que o diálogo de compra mostra: uma coisa pelo nome, ou o próximo upgrade de um lugar. */
 export type TradeTarget =
@@ -14,7 +15,10 @@ export type TradeTarget =
     }
   | { kind: "slot"; category: ItemCategory; title: string };
 
-export const tradeTarget = shallowRef<TradeTarget>();
+export const { tradeTarget } = defineExtStore("trade", {
+  scope: "league",
+  state: () => ({ tradeTarget: shallowRef<TradeTarget>() }),
+});
 
 export function openTradeDialog(target: TradeTarget): void {
   tradeTarget.value = target;

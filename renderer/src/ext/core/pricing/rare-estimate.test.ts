@@ -19,7 +19,7 @@ const mod = (
 
 describe("estimateRare", () => {
   it("item de tiers baixos e cheio vira vendor", () => {
-    const r = estimateRare(
+    const estimate = estimateRare(
       {
         canCraft: true,
         mods: [
@@ -33,7 +33,7 @@ describe("estimateRare", () => {
       },
       weights,
     );
-    expect(r).toMatchObject({
+    expect(estimate).toMatchObject({
       score: 0,
       verdict: "vendor",
       openPrefixes: 0,
@@ -42,7 +42,7 @@ describe("estimateRare", () => {
   });
 
   it("T1 de vida + T1 de velocidade com afixos livres é promissor", () => {
-    const r = estimateRare(
+    const estimate = estimateRare(
       {
         canCraft: true,
         mods: [
@@ -53,9 +53,9 @@ describe("estimateRare", () => {
       weights,
     );
     // 3×1 + 3×1.2 + 4 afixos livres × 0.5
-    expect(r.score).toBe(8.6);
-    expect(r.verdict).toBe("promising");
-    expect(r.reasons.map((x) => x.label)).toEqual([
+    expect(estimate.score).toBe(8.6);
+    expect(estimate.verdict).toBe("promising");
+    expect(estimate.reasons.map((reason) => reason.label)).toEqual([
       "30% increased Movement Speed",
       "+120 to maximum Life",
     ]);
@@ -96,8 +96,49 @@ describe("estimateRare por tipo de peça", () => {
     expect(estimateRare(speed, weights).score).toBe(3.6);
   });
 
+  it("cetro de lacaios com +3 skills, velocidade e dano T4 não vira vendor", () => {
+    const estimate = estimateRare(
+      {
+        canCraft: false,
+        slot: "weapon-caster",
+        mods: [
+          mod(
+            "prefix",
+            2,
+            ["Minion", "gem"],
+            "+3 to Level of all Minion Skills",
+          ),
+          mod(
+            "suffix",
+            2,
+            ["Minion", "Speed"],
+            "12% increased Ally Attack Speed",
+          ),
+          mod("prefix", 4, ["Minion", "Damage"], "74% increased Ally Damage"),
+        ],
+      },
+      weights,
+    );
+    expect(estimate.combos).toContain("sceptre-minion-gem");
+    expect(estimate.combos).toContain("sceptre-minion-pair");
+    expect(estimate.verdict).toBe("promising");
+    // 2×1.6 (gem T2) + 2×1.4 (minion T2) + 0.5×1.4 (minion T4) + combos (2 + 1.5) = 10.2
+    expect(estimate.score).toBe(10.2);
+    expect(estimate.modScore).toBe(6.7);
+    expect(estimate.comboScore).toBe(3.5);
+    expect(estimate.craftScore).toBe(0);
+    expect(estimate.zeroPointMods).toBe(0);
+    expect(estimate.reasons[0]).toMatchObject({
+      tier: 2,
+      tierPoints: 2,
+      tag: "gem",
+      tagWeight: 1.6,
+      points: 3.2,
+    });
+  });
+
   it("vida com duas resistências soma o bônus de combinação", () => {
-    const r = estimateRare(
+    const estimate = estimateRare(
       {
         canCraft: false,
         slot: "helmet",
@@ -109,9 +150,9 @@ describe("estimateRare por tipo de peça", () => {
       },
       weights,
     );
-    expect(r.combos).toEqual(["life-res"]);
+    expect(estimate.combos).toEqual(["life-res"]);
     // 1×1 (vida) + 2×0,7 + 1×0,7 (resistências no elmo) + 2 de bônus
-    expect(r.score).toBe(5.1);
+    expect(estimate.score).toBe(5.1);
   });
 
   it("combinação não vale fora das peças dela nem com mods fracos", () => {

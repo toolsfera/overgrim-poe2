@@ -10,17 +10,12 @@
       }}
     </h3>
     <template v-if="isBuild">
-      <p class="hl-note">
-        {{
-          t(
-            build
-              ? "loot_filter.suggestions.build_source"
-              : "loot_filter.suggestions.build_required",
-          )
-        }}
+      <NeedsBuild v-if="!build" gain="highlights" />
+      <p v-else class="hl-note">
+        {{ t("loot_filter.suggestions.build_source") }}
       </p>
       <div v-if="build" class="loot-suggestions__actions">
-        <ExtButton
+        <AppButton
           :disabled="!canAskAi || busy"
           @click="askAi"
           :label="
@@ -63,7 +58,7 @@
     </template>
 
     <div v-if="availableRows.length" class="hl-review">
-      <ExtCheckbox
+      <AppCheckbox
         :model-value="selectedEntries.length === availableRows.length"
         :indeterminate="
           selectedEntries.length > 0 &&
@@ -74,7 +69,7 @@
           selectedNames = $event ? availableRows.map((row) => row.baseType) : []
         "
       />
-      <ExtButton
+      <AppButton
         :disabled="!selectedEntries.length"
         @click="addSelected"
         :label="
@@ -116,7 +111,7 @@
               aiReasons.get(row.baseType)
             }}</span>
           </span>
-          <ExtIcon
+          <AppIcon
             name="check"
             v-if="alreadyAdded.has(row.baseType)"
             class="loot-suggestions__added"
@@ -142,7 +137,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from "vue";
-import { getSavedConfig } from "@/web/Config";
+import { getSavedConfig } from "../../adapters/ee2/config";
 import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
 import { itemIcon } from "../../adapters/ee2-data/crafting-text";
 import {
@@ -162,10 +157,11 @@ import type { CommunityCraftingBases } from "../../core/reference/crafting-bases
 import AiSettingsNotice from "../ai/AiSettingsNotice.vue";
 import { selectedBuild } from "../build-checker/selected-build";
 import { useExtI18n } from "../i18n";
+import NeedsBuild from "../missing/NeedsBuild.vue";
 import type { BaseChoice } from "./base-catalog";
 import ItemLabel from "./ItemLabel.vue";
 import { overrides } from "./loot-filter-store";
-import { ExtButton, ExtCheckbox, ExtIcon } from "../components";
+import { AppButton, AppCheckbox, AppIcon } from "../components";
 
 const props = defineProps<{
   catalog: BaseChoice[];
@@ -173,7 +169,7 @@ const props = defineProps<{
   view: "build" | "craft";
 }>();
 const emit = defineEmits<{
-  (e: "add", entries: PersonalHighlight[]): void;
+  (event: "add", entries: PersonalHighlight[]): void;
 }>();
 const { t, locale } = useExtI18n();
 const build = selectedBuild;
@@ -182,13 +178,19 @@ const craftData = ref<CommunityCraftingBases>();
 const craftFailed = ref(false);
 onMounted(() => {
   loadBases().then((result) => {
-    if (result.isOk()) baseData.value = result.value;
+    if (result.isOk()) {
+      baseData.value = result.value;
+    }
   });
   loadCommunityCraftingBases().then((result) => {
-    if (result.isOk()) craftData.value = result.value;
-    else craftFailed.value = true;
+    if (result.isOk()) {
+      craftData.value = result.value;
+    } else {
+      craftFailed.value = true;
+    }
   });
 });
+
 function normalize(value: string) {
   return value.normalize("NFD").replace(/\p{M}/gu, "").trim().toLowerCase();
 }
@@ -230,8 +232,13 @@ const candidateData = computed(() => {
 const aiReasons = ref(new Map<string, string>());
 const ai = computed(() => getAddonSettings(getSavedConfig()).ai);
 const aiUnavailable = computed(() => {
-  if (!ai.value.enabled) return "disabled";
-  if (!ai.value.command.trim()) return "not-configured";
+  if (!ai.value.enabled) {
+    return "disabled";
+  }
+
+  if (!ai.value.command.trim()) {
+    return "not-configured";
+  }
 });
 const canAskAi = computed(
   () => !aiUnavailable.value && !!build.value && candidateData.value.length > 0,
@@ -255,7 +262,10 @@ const buildRows = computed(() => {
   const seen = new Set<string>();
   return ordered
     .filter((row) => {
-      if (seen.has(row.baseType)) return false;
+      if (seen.has(row.baseType)) {
+        return false;
+      }
+
       seen.add(row.baseType);
       return true;
     })
@@ -264,7 +274,10 @@ const buildRows = computed(() => {
 });
 
 const craftRows = computed(() => {
-  if (!craftData.value) return [];
+  if (!craftData.value) {
+    return [];
+  }
+
   const classes = new Set([
     ...candidates.value.map((base) => base.itemClass),
     ...(build.value?.character.items.flatMap(
@@ -277,7 +290,8 @@ const craftRows = computed(() => {
       return base && classes.has(base.itemClass) ? [{ ...base, rank }] : [];
     })
     .sort(
-      (a, b) => Number(b.rank === "preferred") - Number(a.rank === "preferred"),
+      (left, right) =>
+        Number(right.rank === "preferred") - Number(left.rank === "preferred"),
     )
     .slice(0, 8);
 });
@@ -318,19 +332,28 @@ const selectedEntries = computed<PersonalHighlight[]>(() =>
       minItemLevel,
     })),
 );
+
 function addSelected() {
-  if (!selectedEntries.value.length) return;
+  if (!selectedEntries.value.length) {
+    return;
+  }
+
   emit("add", selectedEntries.value);
   selectedNames.value = [];
 }
 
 async function askAi() {
   const current = build.value;
-  if (!current || !canAskAi.value || busy.value) return;
+
+  if (!current || !canAskAi.value || busy.value) {
+    return;
+  }
+
   const data = candidateData.value;
   busy.value = true;
   aiError.value = null;
   aiNoMatches.value = false;
+
   try {
     const response = await runAi(
       buildSuggestionsPrompt(
@@ -340,11 +363,16 @@ async function askAi() {
         locale.value,
       ),
     );
-    if (current !== build.value) return;
+
+    if (current !== build.value) {
+      return;
+    }
+
     if (response.isErr()) {
       aiError.value = response.error;
       return;
     }
+
     aiReasons.value = readHighlightSuggestions(
       response.value,
       new Set(data.map((base) => base.name)),

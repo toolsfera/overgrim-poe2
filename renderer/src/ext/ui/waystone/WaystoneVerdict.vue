@@ -44,7 +44,7 @@
           @click="editing = !editing"
         >
           {{ t(editing ? "waystone.done" : "waystone.change") }}
-          <ExtIcon name="chevron-down" class="ext-chevron" />
+          <AppIcon name="chevron-down" class="ext-chevron" />
         </button>
       </div>
       <WaystonePresetPicker
@@ -61,13 +61,13 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import type { ParsedItem } from "@/parser";
-import type { MapCheckConfig } from "@/web/map-check/common";
-import { AppConfig } from "@/web/Config";
+import type { MapCheckConfig } from "../../adapters/ee2/map-check";
+import { AppConfig } from "../../adapters/ee2/config";
 import { getAddonSettings } from "../../adapters/ee2-config/addon-settings";
 import { skinMemeUrl } from "../../core/skins/skins";
 import { valueBand } from "../../core/waystone/bands";
 import { setWaystoneSettings } from "../../adapters/ee2-config/waystone-settings";
-import { ExtIcon } from "../components";
+import { AppIcon } from "../components";
 import { useSlowFlag } from "../composables/use-slow-flag";
 import { formatNumber, localize, useExtI18n } from "../i18n";
 import { activeSkinId } from "../theme/use-skin";
@@ -116,7 +116,10 @@ const rewardHint = computed(() =>
 );
 
 const dangerHint = computed(() => {
-  if (!evaluation.value || !data.value) return "";
+  if (!evaluation.value || !data.value) {
+    return "";
+  }
+
   const { cautionAtDanger, skipAtDanger } = data.value.weights.verdict;
   return t("waystone.danger_hint", {
     score: num(evaluation.value.danger.score),
@@ -129,8 +132,10 @@ const dangerHint = computed(() => {
 const chosenPresets = computed(() => {
   const { damagePresetId, defensePresetId } = waystone.settings.value;
   const names = (data.value?.presets ?? [])
-    .filter((p) => p.id === damagePresetId || p.id === defensePresetId)
-    .map((p) => localize(p.name, locale.value));
+    .filter(
+      (preset) => preset.id === damagePresetId || preset.id === defensePresetId,
+    )
+    .map((preset) => localize(preset.name, locale.value));
   return names.length ? names.join(", ") : t("waystone.only_base");
 });
 </script>
@@ -153,7 +158,7 @@ const chosenPresets = computed(() => {
   width: 42px;
   height: 42px;
   object-fit: contain;
-  filter: drop-shadow(0 2px 5px rgb(0 0 0 / 80%));
+  filter: drop-shadow(0 2px 5px rgb(0 0 0 / calc(0.8 * var(--ext-shade))));
 }
 .ext-waystone__verdict {
   font-family: var(--ext-font-display);

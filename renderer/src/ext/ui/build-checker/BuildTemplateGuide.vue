@@ -1,15 +1,18 @@
 <template>
-  <section v-if="options.length" class="ext-tguide">
-    <h3>{{ t("build_checker.start.template.title") }}</h3>
-    <p>{{ t("build_checker.start.template.text") }}</p>
-    <ExtTabs
+  <AppTopicBand
+    v-if="options.length"
+    class="ext-tguide"
+    :title="t('build_checker.start.template.title')"
+    :note="t('build_checker.start.template.text')"
+  >
+    <AppTabs
       :model-value="templateId"
       :tabs="[{ value: '', label: t('quality.template.none') }, ...options]"
       :label="t('build_checker.start.template.title')"
       @update:model-value="pick(String($event))"
     />
     <template v-if="slots.length">
-      <ExtTabs v-model="part" nav :tabs="parts" />
+      <AppTabs v-model="part" nav :tabs="parts" />
       <BuildPathGems
         v-if="path && part === 'gems'"
         :path="path"
@@ -33,7 +36,7 @@
         {{ t("build_checker.start.template.where") }}
       </p>
     </template>
-  </section>
+  </AppTopicBand>
 </template>
 
 <script lang="ts">
@@ -42,8 +45,8 @@ export default { name: "ExtBuildTemplateGuide" };
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { saveConfig } from "@/web/Config";
-import { ExtTabs } from "../components";
+import { saveConfig } from "../../adapters/ee2/config";
+import { AppTopicBand, AppTabs } from "../components";
 import { useExtI18n } from "../i18n";
 import { plainPriority, usePriorityLabel } from "../pricing/priority-label";
 import BuildPathGems from "./BuildPathGems.vue";
@@ -93,25 +96,20 @@ const slots = computed(() =>
   SLOT_ORDER.flatMap((id) => {
     const priorities = template.value?.slots[id];
     return priorities
-      ? [{ id, mods: priorities.map((p) => plainPriority(priorityLabel(p))) }]
+      ? [
+          {
+            id,
+            mods: priorities.map((priority) =>
+              plainPriority(priorityLabel(priority)),
+            ),
+          },
+        ]
       : [];
   }),
 );
 </script>
 
 <style scoped>
-.ext-tguide {
-  display: grid;
-  gap: var(--ext-space-3);
-  padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
-}
-.ext-tguide h3 {
-  margin: 0;
-  font: normal var(--ext-text-title) var(--ext-font-display);
-}
 .ext-tguide p {
   margin: 0;
   color: var(--ext-muted);
@@ -119,10 +117,15 @@ const slots = computed(() =>
 .ext-tguide ul {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-  gap: var(--ext-space-4);
+  gap: var(--ext-space-2);
   margin: 0;
   padding: 0;
   list-style: none;
+}
+.ext-tguide ul > li {
+  padding: var(--ext-pad-box);
+  border-radius: var(--ext-radius);
+  background: var(--ext-cell);
 }
 .ext-tguide b {
   color: var(--ext-gold);
@@ -130,7 +133,7 @@ const slots = computed(() =>
 }
 .ext-tguide ol {
   margin: var(--ext-space-1) 0 0;
-  padding-inline-start: 1.25rem;
+  padding-inline-start: var(--ext-space-5);
   list-style: decimal;
   font-size: 0.875rem;
   line-height: 1.5;

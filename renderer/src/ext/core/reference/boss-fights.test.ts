@@ -3,19 +3,23 @@ import type { ClientLogEvent } from "@ipc/types";
 import type { AreaSight, AreaSights } from "./area-sights";
 import { createFightTracker, ofCharacter } from "./boss-fights";
 
-const at = { ts: 0, ms: 0 };
-const zone = (id: string, ts = 0): ClientLogEvent => ({
-  ...at,
-  ts,
+const entry = { ts: 0, ms: 0 };
+const zone = (id: string, value = 0): ClientLogEvent => ({
+  ...entry,
+  ts: value,
   type: "load-zone",
   zone: id,
   areaLevel: 41,
   seed: 1,
 });
-const line: ClientLogEvent = { ...at, type: "log" };
-const death: ClientLogEvent = { ...at, type: "player-death", charName: "Eu" };
+const line: ClientLogEvent = { ...entry, type: "log" };
+const death: ClientLogEvent = {
+  ...entry,
+  type: "player-death",
+  charName: "Eu",
+};
 const levelUp = (charName: string): ClientLogEvent => ({
-  ...at,
+  ...entry,
   type: "level-up",
   level: 2,
   charName,
@@ -74,9 +78,12 @@ function tracker() {
       ]),
   );
   const names = (event: ClientLogEvent, text = "") =>
-    t.feed(event, text).map((r) => [r.sight.name.en.split(",")[0], r.sure]);
+    t
+      .feed(event, text)
+      .map((result) => [result.sight.name.en.split(",")[0], result.sure]);
   return names;
 }
+
 const MEKTUL = "Mektul, o Mestre da Forja: <<set:F>><<set:S>><<set:FS>>";
 
 describe("chefes pelo log", () => {
@@ -153,7 +160,11 @@ describe("log do personagem", () => {
       levelUp("Novo"),
       zone("g2_1"),
     ].map((event, id) => ({ event, id }));
-    expect(ofCharacter(log, "Novo").map((e) => e.id)).toEqual([2, 3, 4, 5]);
-    expect(ofCharacter(log, "Antigo").map((e) => e.id)).toEqual([0, 1]);
+    expect(ofCharacter(log, "Novo").map((reason) => reason.id)).toEqual([
+      2, 3, 4, 5,
+    ]);
+    expect(ofCharacter(log, "Antigo").map((reason) => reason.id)).toEqual([
+      0, 1,
+    ]);
   });
 });

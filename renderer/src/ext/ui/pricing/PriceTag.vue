@@ -12,7 +12,7 @@ export default { name: "ExtPriceTag" };
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { usePoeninja } from "@/web/background/Prices";
+import { usePoeninja } from "../../adapters/ee2/prices";
 import { TRADE_TAG_TO_REF } from "@/assets/data";
 import { displayPrice } from "../../core/uniques/ranking";
 import { itemIcon, localItemName } from "../../adapters/ee2-data/crafting-text";
@@ -36,7 +36,11 @@ const shown = computed(() => {
   if (props.amount !== undefined && props.currency) {
     return { amount: props.amount, currency: props.currency };
   }
-  if (!props.divines) return undefined;
+
+  if (!props.divines) {
+    return undefined;
+  }
+
   const rate = ninja.xchgRate.value;
   return displayPrice(
     props.divines,
@@ -72,7 +76,7 @@ const full = computed(() => `${value.value} ${name.value}`);
 .ext-price {
   display: inline-flex;
   align-items: center;
-  gap: 0.3em;
+  gap: var(--ext-space-1);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }

@@ -55,24 +55,32 @@ export function pickReaction(
     points: Math.round(modPoints(mod, weights, input.slot) * 10) / 10,
     tagWeight: tagWeight(mod, weights, input.slot),
   }));
-  if (mods.length < rules.minMods) return null;
 
-  const great = mods.filter((m) => m.points >= rules.greatAt);
-  const good = mods.filter((m) => m.points >= rules.goodAt);
+  if (mods.length < rules.minMods) {
+    return null;
+  }
+
+  const great = mods.filter((mod) => mod.points >= rules.greatAt);
+  const good = mods.filter((mod) => mod.points >= rules.goodAt);
   // O pior primeiro; no empate, o de tag menos útil (o mais "por que isso existe").
   const duds = mods
-    .filter((m) => m.points < rules.dudBelow)
-    .sort((a, b) => a.points - b.points || a.tagWeight - b.tagWeight);
-  const best = [...mods].sort((a, b) => b.points - a.points)[0];
-  const variant = hashLabels(mods.map((m) => m.label)) % rules.variants;
+    .filter((mod) => mod.points < rules.dudBelow)
+    .sort(
+      (left, right) =>
+        left.points - right.points || left.tagWeight - right.tagWeight,
+    );
+  const best = [...mods].sort((left, right) => right.points - left.points)[0];
+  const variant = hashLabels(mods.map((mod) => mod.label)) % rules.variants;
   const open = estimate.openPrefixes + estimate.openSuffixes;
 
   if (!input.canCraft && open > 0 && great.length >= 1 && good.length >= 2) {
     return { kind: "bricked", best: best.label, variant };
   }
+
   if (duds.length === 0 && good.length === mods.length && great.length >= 2) {
     return { kind: "perfect", best: best.label, variant };
   }
+
   if (
     great.length >= 1 &&
     good.length >= 3 &&
@@ -86,18 +94,22 @@ export function pickReaction(
       variant,
     };
   }
+
   if (good.length === 0 && estimate.verdict === "vendor") {
     return { kind: "trash", variant };
   }
+
   return null;
 }
 
 /** FNV-1a dos textos dos mods: a mesma peça sempre ganha a mesma legenda. */
 function hashLabels(labels: string[]): number {
   let hash = 0x811c9dc5;
-  for (const ch of labels.join("\n")) {
-    hash ^= ch.charCodeAt(0);
+
+  for (const text of labels.join("\n")) {
+    hash ^= text.charCodeAt(0);
     hash = Math.imul(hash, 0x01000193) >>> 0;
   }
+
   return hash;
 }

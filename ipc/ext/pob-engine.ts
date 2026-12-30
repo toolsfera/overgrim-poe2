@@ -127,6 +127,7 @@ const isIndex = (value: unknown): value is number =>
 const SLOT =
   /^(?:(?:Weapon|Ring) [12]|Helmet|Body Armour|Gloves|Boots|Amulet|Belt)$/;
 const MAX_ITEM_TEXT = 8000;
+
 function isPiece(value: unknown): value is EnginePiece {
   const { slot, text } = (value ?? {}) as Partial<EnginePiece>;
   return (
@@ -140,6 +141,7 @@ function isPiece(value: unknown): value is EnginePiece {
 const MAX_SWAPS = 100;
 const isName = (value: unknown) =>
   typeof value === "string" && value.length > 0 && value.length <= 100;
+
 function isSwap(value: unknown): value is EngineSwap {
   const { skill, put, take } = (value ?? {}) as Partial<EngineSwap>;
   return (
@@ -155,49 +157,82 @@ const isSwapList = (value: unknown): value is EngineSwap[] =>
 /** A build que veio da tela, conferida; `null` sem o XML ou com uma peça estranha. */
 export function readEngineBuild(value: unknown): EngineBuild | null {
   const { xml, worn, swaps } = (value ?? {}) as Record<string, unknown>;
-  if (typeof xml !== "string" || !xml) return null;
+
+  if (typeof xml !== "string" || !xml) {
+    return null;
+  }
+
   const build: EngineBuild = { xml };
+
   if (worn !== undefined) {
-    if (!Array.isArray(worn) || worn.length > 20 || !worn.every(isPiece))
+    if (!Array.isArray(worn) || worn.length > 20 || !worn.every(isPiece)) {
       return null;
+    }
+
     build.worn = worn;
   }
+
   if (swaps !== undefined) {
-    if (!isSwapList(swaps)) return null;
+    if (!isSwapList(swaps)) {
+      return null;
+    }
+
     build.swaps = swaps;
   }
+
   return build;
 }
 
 /** A pergunta que veio da tela, conferida; `null` se não é nenhuma das conhecidas. */
 export function readEngineQuery(value: unknown): EngineQuery | null {
-  if (typeof value !== "object" || value === null) return null;
-  const { op, index, slot, mods, text, without, swaps } = value as Record<
-    string,
-    unknown
-  >;
-  if (op === "skills") return { op };
-  if (op === "item") {
+  if (typeof value !== "object" || value === null) {
+    return null;
+  }
+
+  const {
+    op: operation,
+    index,
+    slot,
+    mods,
+    text,
+    without,
+    swaps,
+  } = value as Record<string, unknown>;
+
+  if (operation === "skills") {
+    return { op: operation };
+  }
+
+  if (operation === "item") {
     const piece = { slot, text };
     return isPiece(piece)
       ? {
-          op,
+          op: operation,
           slot: piece.slot,
           text: piece.text,
           ...(without === true ? { without } : {}),
         }
       : null;
   }
-  if (op === "swaps") return isSwapList(swaps) ? { op, swaps } : null;
-  if (!isIndex(index)) return null;
-  if (op === "supports")
+
+  if (operation === "swaps") {
+    return isSwapList(swaps) ? { op: operation, swaps } : null;
+  }
+
+  if (!isIndex(index)) {
+    return null;
+  }
+
+  if (operation === "supports") {
     return slot === undefined
-      ? { op, index }
+      ? { op: operation, index }
       : isIndex(slot)
-        ? { op, index, slot }
+        ? { op: operation, index, slot }
         : null;
+  }
+
   if (
-    op === "mods" &&
+    operation === "mods" &&
     Array.isArray(mods) &&
     mods.length <= POB_ENGINE_MAX_MODS &&
     mods.every(
@@ -206,7 +241,9 @@ export function readEngineQuery(value: unknown): EngineQuery | null {
         lines.length > 0 &&
         lines.every((line) => typeof line === "string" && line.length <= 300),
     )
-  )
-    return { op, index, mods: mods as string[][] };
+  ) {
+    return { op: operation, index, mods: mods as string[][] };
+  }
+
   return null;
 }

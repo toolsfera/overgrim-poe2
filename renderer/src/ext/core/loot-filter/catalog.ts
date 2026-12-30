@@ -41,13 +41,21 @@ const SECTION_TITLE = /^# \[\[(\d+)\]\] (.+)$/;
 /** Títulos das seções `[[NNNN]]`, pela primeira vez que aparecem (o índice do topo). */
 export function sectionTitles(doc: FilterDocument): Map<string, string> {
   const titles = new Map<string, string>();
+
   for (const item of doc.items) {
-    if (item.kind !== "text") continue;
+    if (item.kind !== "text") {
+      continue;
+    }
+
     for (const line of item.lines) {
-      const m = SECTION_TITLE.exec(line);
-      if (m && !titles.has(m[1])) titles.set(m[1], m[2].trim());
+      const match = SECTION_TITLE.exec(line);
+
+      if (match && !titles.has(match[1])) {
+        titles.set(match[1], match[2].trim());
+      }
     }
   }
+
   return titles;
 }
 
@@ -61,7 +69,9 @@ export function catalogTier(block: FilterBlock): CatalogTier {
     visuals: blockVisuals(block),
     bases: rule.bases,
     movable: isExactBaseLine(
-      block.lines.find((l) => !l.commented && l.keyword === "BaseType"),
+      block.lines.find(
+        (line) => !line.commented && line.keyword === "BaseType",
+      ),
     ),
     classes: rule.classes,
     rule,
@@ -75,9 +85,14 @@ export function catalogTier(block: FilterBlock): CatalogTier {
 export function buildCatalog(doc: FilterDocument): CatalogSection[] {
   const titles = sectionTitles(doc);
   const sections: CatalogSection[] = [];
+
   for (const block of blocksOf(doc)) {
-    if (!block.type) continue;
-    let section = sections.find((s) => s.code === block.section);
+    if (!block.type) {
+      continue;
+    }
+
+    let section = sections.find((section) => section.code === block.section);
+
     if (!section) {
       section = {
         code: block.section,
@@ -86,12 +101,16 @@ export function buildCatalog(doc: FilterDocument): CatalogSection[] {
       };
       sections.push(section);
     }
+
     let type = section.types.find((t) => t.type === block.type);
+
     if (!type) {
       type = { type: block.type, tiers: [] };
       section.types.push(type);
     }
+
     type.tiers.push(catalogTier(block));
   }
+
   return sections;
 }

@@ -1,4 +1,4 @@
-import { usePoeninja } from "@/web/background/Prices";
+import { usePoeninja } from "../../adapters/ee2/prices";
 import { useExtI18n } from "../i18n";
 import { formatUniquePrice } from "../uniques/format";
 

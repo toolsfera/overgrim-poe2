@@ -34,8 +34,13 @@
         <template v-for="{ entry, drop } in group.rows" :key="entry.baseType">
           <li>
             <div
-              class="hl-item hl-item--quiet"
-              :class="{ 'hl-item--plain': !dropIcon(entry.baseType) }"
+              class="hl-item"
+              :class="{
+                'hl-item--plain': !dropIcon(entry.baseType),
+                'hl-item--pick': drop,
+              }"
+              :data-on="styling === entry.baseType || undefined"
+              @click="drop && toggleStyling(entry.baseType)"
             >
               <img
                 v-if="dropIcon(entry.baseType)"
@@ -58,7 +63,7 @@
                   t("loot_filter.curation.unavailable")
                 }}</span>
               </div>
-              <div class="hl-actions">
+              <div class="hl-actions" @click.stop>
                 <button
                   v-if="drop"
                   type="button"
@@ -69,7 +74,7 @@
                   :aria-pressed="styling === entry.baseType"
                   @click="toggleStyling(entry.baseType)"
                 >
-                  <ExtIcon name="palette" />
+                  <AppIcon name="palette" />
                 </button>
                 <button
                   type="button"
@@ -82,7 +87,7 @@
                   "
                   @click="remove(entry.baseType)"
                 >
-                  <ExtIcon name="close" />
+                  <AppIcon name="close" />
                 </button>
               </div>
             </div>
@@ -102,7 +107,7 @@
 
 <script setup lang="ts">
 import { offerUndo } from "../toast/toast-store";
-import ExtIcon from "../components/ExtIcon.vue";
+import AppIcon from "../components/ui/AppIcon.vue";
 import { computed, ref } from "vue";
 import { itemIcon } from "../../adapters/ee2-data/crafting-text";
 import { gemIcon } from "../../adapters/ee2-data/gem-text";
@@ -165,6 +170,7 @@ const sampleName = computed(() => {
 
 /** Item com o editor aberto; um por vez. */
 const styling = ref<string | null>(null);
+
 function toggleStyling(baseType: string) {
   styling.value = styling.value === baseType ? null : baseType;
 }

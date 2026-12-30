@@ -9,7 +9,9 @@ function isLevelingWeapon(block: FilterBlock): boolean {
 }
 
 function classesOf(block: FilterBlock): string[] {
-  const line = block.lines.find((l) => !l.commented && l.keyword === "Class");
+  const line = block.lines.find(
+    (line) => !line.commented && line.keyword === "Class",
+  );
   return line ? quotedValues(line.text) : [];
 }
 
@@ -31,16 +33,20 @@ export function buildHiddenTiers(
   doc: FilterDocument,
   weaponClasses: string[],
 ): string[] {
-  if (weaponClasses.length === 0) return [];
+  if (weaponClasses.length === 0) {
+    return [];
+  }
+
   return levelingWeaponBlocks(doc)
-    .filter((b) => b.action === "Show")
-    .filter((b) => {
-      const classes = classesOf(b);
+    .filter((block) => block.action === "Show")
+    .filter((block) => {
+      const classes = classesOf(block);
       return (
-        classes.length > 0 && !classes.some((c) => weaponClasses.includes(c))
+        classes.length > 0 &&
+        !classes.some((text) => weaponClasses.includes(text))
       );
     })
-    .map((b) => b.key);
+    .map((block) => block.key);
 }
 
 /** Esconde os blocos de arma da campanha que a build não usa. */

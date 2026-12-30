@@ -48,7 +48,9 @@ describe("readWaystoneSettings", () => {
 describe("selectActivePresets", () => {
   it("sem escolha: só o base", () => {
     expect(
-      selectActivePresets(all, DEFAULT_WAYSTONE_SETTINGS).map((p) => p.id),
+      selectActivePresets(all, DEFAULT_WAYSTONE_SETTINGS).map(
+        (preset) => preset.id,
+      ),
     ).toEqual(["base"]);
   });
 
@@ -57,7 +59,7 @@ describe("selectActivePresets", () => {
       damagePresetId: "damage-caster",
       defensePresetId: "defense-life",
       overrides: [],
-    }).map((p) => p.id);
+    }).map((preset) => preset.id);
     expect(ids).toEqual(["base", "damage-caster", "defense-life"]);
   });
 
@@ -66,7 +68,7 @@ describe("selectActivePresets", () => {
       damagePresetId: "damage-removido",
       defensePresetId: null,
       overrides: [],
-    }).map((p) => p.id);
+    }).map((preset) => preset.id);
     expect(ids).toEqual(["base"]);
   });
 });

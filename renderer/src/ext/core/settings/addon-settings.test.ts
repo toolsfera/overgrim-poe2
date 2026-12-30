@@ -16,7 +16,7 @@ describe("readAddonSettings", () => {
   });
 
   it("mantém os campos válidos e corrige só os inválidos", () => {
-    const s = readAddonSettings({
+    const settings = readAddonSettings({
       ai: {
         enabled: true,
         command: "claude",
@@ -26,7 +26,7 @@ describe("readAddonSettings", () => {
       priceCheck: { showNinjaPrice: false },
       trade: { userAgentContact: "contato" },
     });
-    expect(s.ai).toEqual({
+    expect(settings.ai).toEqual({
       enabled: true,
       command: "claude",
       args: ["-p"],
@@ -34,7 +34,7 @@ describe("readAddonSettings", () => {
       timeoutSeconds: 120,
       translateNotes: false,
     });
-    expect(s.priceCheck).toEqual({
+    expect(settings.priceCheck).toEqual({
       showNinjaPrice: false,
       showRareEstimate: true,
       showUniqueRank: true,
@@ -45,7 +45,7 @@ describe("readAddonSettings", () => {
       funReactions: true,
       compact: false,
     });
-    expect(s.trade.userAgentContact).toBe("contato");
+    expect(settings.trade.userAgentContact).toBe("contato");
   });
 
   it("modo compacto fica ligado depois de salvo", () => {
@@ -59,6 +59,26 @@ describe("readAddonSettings", () => {
       readAddonSettings({ priceCheck: { funReactions: false } }).priceCheck
         .funReactions,
     ).toBe(false);
+  });
+
+  it("autoUpdate e startWithWindows vêm desligados e aceitam booleanos", () => {
+    const defaults = readAddonSettings(undefined);
+    expect(defaults.autoUpdate).toBe(false);
+    expect(defaults.startWithWindows).toBe(false);
+
+    const enabled = readAddonSettings({
+      autoUpdate: true,
+      startWithWindows: true,
+    });
+    expect(enabled.autoUpdate).toBe(true);
+    expect(enabled.startWithWindows).toBe(true);
+
+    const invalid = readAddonSettings({
+      autoUpdate: "sim",
+      startWithWindows: 1,
+    });
+    expect(invalid.autoUpdate).toBe(false);
+    expect(invalid.startWithWindows).toBe(false);
   });
 
   it("aparência valida skin conhecida e faz fallback para o padrão", () => {
@@ -126,7 +146,7 @@ describe("readAddonSettings", () => {
 
   it("buscas salvas: ids simples, textos limpos, sem repetir, até 20", () => {
     const many = Array.from({ length: 30 }, (_, i) => `busca ${i}`);
-    const s = readAddonSettings({
+    const settings = readAddonSettings({
       guides: {
         savedSearches: {
           "omens": ["  caos ", "caos", "", 3, "exaltado"],
@@ -137,7 +157,7 @@ describe("readAddonSettings", () => {
         },
       },
     });
-    expect(s.guides.savedSearches).toEqual({
+    expect(settings.guides.savedSearches).toEqual({
       omens: ["caos", "exaltado"],
       essences: many.slice(0, 20),
     });
@@ -162,7 +182,7 @@ describe("buscas do jogo salvas", () => {
   });
 
   it("guardam nome e texto limpos, sem nome repetido", () => {
-    const s = readAddonSettings({
+    const settings = readAddonSettings({
       gameSearch: {
         saved: [
           { name: " Botas ", text: ' "movimento" ', hotkey: "  " },
@@ -173,7 +193,7 @@ describe("buscas do jogo salvas", () => {
         ],
       },
     });
-    expect(s.gameSearch.saved).toEqual([
+    expect(settings.gameSearch.saved).toEqual([
       { name: "Botas", text: '"movimento"', hotkey: null },
     ]);
   });

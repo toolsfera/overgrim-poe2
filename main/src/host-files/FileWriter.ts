@@ -24,6 +24,8 @@ export class FileWriter {
     clientLogFile: fs.FileHandle | null;
   } = { itemFile: null, clientLogFile: null };
 
+  private _openingClientLog: Promise<boolean> | null = null; // [ext]
+
   private _enabled = false;
 
   private _currentDateTime = 0;
@@ -43,7 +45,22 @@ export class FileWriter {
       if (e.action === "client-log-event") {
         if (!this._state.clientLogFile) {
           const filePath = path.join(this.uploadsPath, "client-log.ndjson");
-          this.openChannel(filePath, FileChannel.ClientLog, true);
+          // [ext] garante a pasta e espera abrir antes de escrever, sem abrir duas vezes em paralelo
+          this._openingClientLog ??= this.openChannel(
+            filePath,
+            FileChannel.ClientLog,
+            true,
+          )
+            .catch(() => {
+              this.logger.write(
+                "error [FileWriter] Failed to open client-log channel.",
+              );
+              return false;
+            })
+            .finally(() => {
+              this._openingClientLog = null;
+            });
+          await this._openingClientLog;
         }
         if (e.data.ts < this._currentDateTime) {
           this.logger.write(
@@ -174,6 +191,7 @@ export class FileWriter {
   ): Promise<boolean> {
     const mode = overwrite || !existsSync(filePath) ? "w" : "a";
 
+    await fs.mkdir(path.dirname(filePath), { recursive: true }); // [ext]
     const file = await fs.open(filePath, mode);
     switch (channel) {
       case FileChannel.Item:

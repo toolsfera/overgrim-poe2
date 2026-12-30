@@ -3,7 +3,7 @@
     <header>
       <h2>{{ t("floating.rolls.title") }}</h2>
       <strong v-if="inSession" class="ext-rolls__on">
-        <ExtIcon name="dot" />
+        <AppIcon name="dot" />
         {{ t("floating.rolls.recording") }}
       </strong>
     </header>
@@ -11,7 +11,7 @@
     <!-- Recurso experimental do EE2: desligado, a janela não grava nada. -->
     <template v-if="!enabled">
       <p class="ext-float__muted">{{ t("floating.rolls.intro") }}</p>
-      <ExtButton
+      <AppButton
         icon="power"
         :label="t('floating.rolls.enable')"
         @click="emit('enable')"
@@ -21,19 +21,23 @@
       <p v-if="!inSession" class="ext-float__muted">
         {{ t("floating.rolls.intro") }}
       </p>
-      <ExtHotkeyLink :hotkey="hotkey" widget-type="library" />
-      <ExtNote v-if="!hotkey" tone="warn" :text="t('floating.rolls.no_key')" />
+      <AppHotkeyLink :hotkey="hotkey" widget-type="library" />
+      <AppCallout
+        v-if="!hotkey"
+        tone="warn"
+        :text="t('floating.rolls.no_key')"
+      />
 
-      <ExtField v-if="!inSession" :label="t('floating.rolls.name')">
-        <ExtInput
+      <AppField v-if="!inSession" :label="t('floating.rolls.name')">
+        <AppInput
           :model-value="name"
           @update:model-value="emit('update:name', $event)"
         />
-      </ExtField>
+      </AppField>
       <p v-else>
         {{ t("floating.rolls.how", { key: hotkey ?? "?", name }) }}
       </p>
-      <ExtButton
+      <AppButton
         :icon="inSession ? 'stop' : 'play'"
         :variant="inSession ? 'danger' : 'default'"
         :disabled="!inSession && (!hotkey || !name.trim())"
@@ -59,7 +63,7 @@
         <p v-else class="ext-float__muted">{{ t("floating.rolls.no_mods") }}</p>
       </template>
     </template>
-    <ExtNote v-if="error" tone="warn" :text="error" />
+    <AppCallout v-if="error" tone="warn" :text="error" />
   </section>
 </template>
 
@@ -70,12 +74,12 @@ export default { name: "ExtRollLogPanel" };
 <script setup lang="ts">
 import { computed } from "vue";
 import {
-  ExtButton,
-  ExtField,
-  ExtHotkeyLink,
-  ExtIcon,
-  ExtInput,
-  ExtNote,
+  AppButton,
+  AppField,
+  AppHotkeyLink,
+  AppIcon,
+  AppInput,
+  AppCallout,
 } from "../components";
 import { intlLocale, useExtI18n } from "../i18n";
 
@@ -96,8 +100,8 @@ const props = defineProps<{
   error?: string | null;
 }>();
 const emit = defineEmits<{
-  (e: "enable" | "start" | "stop"): void;
-  (e: "update:name", name: string): void;
+  (event: "enable" | "start" | "stop"): void;
+  (event: "update:name", name: string): void;
 }>();
 const { t, locale } = useExtI18n();
 const MAX_ROWS = 12;
@@ -114,7 +118,10 @@ const tally = computed(() => {
       share: percent.format(times / Math.max(1, props.rolls)),
       fresh: props.last.includes(text),
     }))
-    .sort((a, b) => Number(b.fresh) - Number(a.fresh) || b.times - a.times)
+    .sort(
+      (left, right) =>
+        Number(right.fresh) - Number(left.fresh) || right.times - left.times,
+    )
     .slice(0, MAX_ROWS);
 });
 </script>

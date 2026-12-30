@@ -42,20 +42,38 @@ export function useTierLabel(): (
     (gameLocale() === "pt" ? filterClasses[name] : undefined) ?? name;
 
   function rangeText({ min, max }: NumberRange): string {
-    if (min !== undefined && min === max) return String(min);
-    if (min === undefined) return say("up_to", { max });
+    if (min !== undefined && min === max) {
+      return String(min);
+    }
+
+    if (min === undefined) {
+      return say("up_to", { max });
+    }
+
     return max === undefined ? `${min}+` : say("between", { min, max });
   }
 
   function areaText({ min, max }: NumberRange): string {
-    if (min === undefined && max === CAMPAIGN_END) return say("campaign");
-    if (min === CAMPAIGN_END + 1 && max === undefined) return say("endgame");
+    if (min === undefined && max === CAMPAIGN_END) {
+      return say("campaign");
+    }
+
+    if (min === CAMPAIGN_END + 1 && max === undefined) {
+      return say("endgame");
+    }
+
     return say("area", { range: rangeText({ min, max }) });
   }
 
   function classesText(classes: string[]): string {
-    if (["Amulets", "Body Armours", "Bows"].every((c) => classes.includes(c)))
+    if (
+      ["Amulets", "Body Armours", "Bows"].every((text) =>
+        classes.includes(text),
+      )
+    ) {
       return say("any_gear");
+    }
+
     const shown = classes.slice(0, CLASSES_SHOWN).map(className).join(", ");
     const more = classes.length - CLASSES_SHOWN;
     return more > 0 ? say("more_classes", { shown, n: more }) : shown;
@@ -85,7 +103,7 @@ export function useTierLabel(): (
           : classes.length
             ? classesText(classes)
             : say("any_item"),
-      rarities.map((r) => say(`rarity.${r}`)).join(say("or")),
+      rarities.map((rarity) => say(`rarity.${rarity}`)).join(say("or")),
       ...RANGE_ORDER.map((key) => {
         const range = ranges[key];
         // "Qualidade 0" e "sem encaixe" só separam da regra ao lado, que diz o que tem.
@@ -93,7 +111,9 @@ export function useTierLabel(): (
           ? say(key, { range: rangeText(range) })
           : "";
       }),
-      ...flags.filter((f) => f !== "decorator").map((f) => say(`flag.${f}`)),
+      ...flags
+        .filter((flag) => flag !== "decorator")
+        .map((flag) => say(`flag.${flag}`)),
       ranges.area ? areaText(ranges.area) : "",
       flags.includes("decorator") ? say("flag.decorator") : "",
     ].filter(Boolean);

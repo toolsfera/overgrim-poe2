@@ -6,6 +6,7 @@ import { searchPobExe } from "../../main/src/ext/build-files/detect-pob";
 import {
   findPobExe,
   tasklistHasImage,
+  tasklistPids,
 } from "../../main/src/ext/pob-app/pob-app";
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "poe2-pob-app-"));
@@ -62,6 +63,7 @@ describe("tasklistHasImage", () => {
     const out =
       '"Path of Building-PoE2.exe","12345","Console","1","210.000 K"\r\n';
     expect(tasklistHasImage(out, "Path of Building-PoE2.exe")).toBe(true);
+    expect(tasklistPids(out, "Path of Building-PoE2.exe")).toEqual([12345]);
   });
 
   it("a mensagem de nenhum processo não conta", () => {

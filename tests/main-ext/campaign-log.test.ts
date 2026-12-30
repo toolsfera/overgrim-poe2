@@ -21,6 +21,7 @@ const DROPPED = [
 describe("o que o log conta da campanha", () => {
   it("devolve áreas, falas e mensagens do sistema, sem o chat", async () => {
     const dir = await mkdtemp(join(tmpdir(), "ext-log-"));
+
     try {
       const clientLog = join(dir, "Client.txt");
       await writeFile(clientLog, [...KEPT, ...DROPPED].join("\r\n"));

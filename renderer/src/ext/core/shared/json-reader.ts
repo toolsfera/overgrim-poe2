@@ -27,19 +27,25 @@ export function readJson<T>(
   read: (raw: unknown) => T,
 ): Result<T, JsonReadError> {
   let raw: unknown;
+
   try {
     raw = JSON.parse(json);
-  } catch (e) {
-    return err({ kind: "invalid-json", message: (e as Error).message });
+  } catch (error) {
+    return err({ kind: "invalid-json", message: (error as Error).message });
   }
 
   try {
     return ok(read(raw));
-  } catch (e) {
-    if (e instanceof FieldError) {
-      return err({ kind: "invalid-field", path: e.path, expected: e.expected });
+  } catch (error) {
+    if (error instanceof FieldError) {
+      return err({
+        kind: "invalid-field",
+        path: error.path,
+        expected: error.expected,
+      });
     }
-    throw e;
+
+    throw error;
   }
 }
 
@@ -47,6 +53,7 @@ export function asObject(value: unknown, path: string): JsonObject {
   if (typeof value !== "object" || value === null || Array.isArray(value)) {
     throw new FieldError(path, "object");
   }
+
   return value as JsonObject;
 }
 
@@ -56,9 +63,11 @@ export function requiredString(
   path: string,
 ): string {
   const value = obj[key];
+
   if (typeof value !== "string") {
     throw new FieldError(`${path}.${key}`, "string");
   }
+
   return value;
 }
 
@@ -67,7 +76,10 @@ export function optionalString(
   key: string,
   path: string,
 ): string | undefined {
-  if (obj[key] === undefined || obj[key] === null) return undefined;
+  if (obj[key] === undefined || obj[key] === null) {
+    return undefined;
+  }
+
   return requiredString(obj, key, path);
 }
 
@@ -77,9 +89,11 @@ export function requiredNumber(
   path: string,
 ): number {
   const value = obj[key];
+
   if (typeof value !== "number" || !Number.isFinite(value)) {
     throw new FieldError(`${path}.${key}`, "number");
   }
+
   return value;
 }
 
@@ -88,7 +102,10 @@ export function optionalNumber(
   key: string,
   path: string,
 ): number | undefined {
-  if (obj[key] === undefined || obj[key] === null) return undefined;
+  if (obj[key] === undefined || obj[key] === null) {
+    return undefined;
+  }
+
   return requiredNumber(obj, key, path);
 }
 
@@ -98,8 +115,15 @@ export function optionalArray(
   path: string,
 ): unknown[] {
   const value = obj[key];
-  if (value === undefined || value === null) return [];
-  if (!Array.isArray(value)) throw new FieldError(`${path}.${key}`, "array");
+
+  if (value === undefined || value === null) {
+    return [];
+  }
+
+  if (!Array.isArray(value)) {
+    throw new FieldError(`${path}.${key}`, "array");
+  }
+
   return value;
 }
 
@@ -110,9 +134,11 @@ export function requiredOneOf<T extends string>(
   allowed: readonly T[],
 ): T {
   const value = obj[key];
+
   if (typeof value !== "string" || !allowed.includes(value as T)) {
     throw new FieldError(`${path}.${key}`, allowed.join(" | "));
   }
+
   return value as T;
 }
 
@@ -122,10 +148,15 @@ export function optionalNumberRecord(
   key: string,
   path: string,
 ): Record<string, number> {
-  if (obj[key] === undefined || obj[key] === null) return {};
+  if (obj[key] === undefined || obj[key] === null) {
+    return {};
+  }
+
   const record = asObject(obj[key], `${path}.${key}`);
+
   for (const entryKey of Object.keys(record)) {
     requiredNumber(record, entryKey, `${path}.${key}`);
   }
+
   return record as Record<string, number>;
 }

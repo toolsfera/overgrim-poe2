@@ -1,0 +1,39 @@
+/* Regras usadas pela janela e pelas partes da sessão em andamento. */
+.map-session__status,
+.map-session__tools,
+.map-session__actions,
+.map-session__inline,
+.map-session__entry,
+.map-session__legend,
+.map-session__card-head,
+.map-session__maps li,
+.map-session__stats div {
+  display: flex;
+  align-items: center;
+  gap: var(--ext-space-2);
+}
+.map-session small,
+.map-session dt,
+.map-session__label,
+.map-session__idle {
+  color: var(--ext-muted);
+}
+.map-session .ext-icon {
+  margin-right: var(--ext-space-1);
+}
+.map-session__stats .ext-icon {
+  margin-right: 0;
+}
+.map-session__part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--ext-space-4);
+  padding: var(--ext-pad-part);
+  border-radius: var(--ext-radius);
+  background: var(--ext-surface);
+}
+.map-session dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}

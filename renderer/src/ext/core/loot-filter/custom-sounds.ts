@@ -12,9 +12,19 @@ export type TopSound = "currency" | "unique" | "gem" | "key";
 /** Categoria do tier S pelo `$type` do bloco (uniques, gems, mapas/chaves; o resto é moeda). */
 export function topSoundOf(type: string | null | undefined): TopSound {
   const t = type ?? "";
-  if (t.startsWith("uniques")) return "unique";
-  if (t.startsWith("gems")) return "gem";
-  if (t.startsWith("maplike") || t.startsWith("miscmapitems")) return "key";
+
+  if (t.startsWith("uniques")) {
+    return "unique";
+  }
+
+  if (t.startsWith("gems")) {
+    return "gem";
+  }
+
+  if (t.startsWith("maplike") || t.startsWith("miscmapitems")) {
+    return "key";
+  }
+
   return "currency";
 }
 
@@ -45,9 +55,16 @@ export function categorySoundOf(
 
 /** Nome do arquivo do som `id` (1–16) num bloco do tipo `type`. */
 export function customSoundFile(id: number, type?: string | null): string {
-  if (id === TOP_SOUND_ID) return `top-${topSoundOf(type)}.mp3`;
+  if (id === TOP_SOUND_ID) {
+    return `top-${topSoundOf(type)}.mp3`;
+  }
+
   const category = id === CATEGORY_SOUND_ID ? categorySoundOf(type) : null;
-  if (category) return `cat-${category}.mp3`;
+
+  if (category) {
+    return `cat-${category}.mp3`;
+  }
+
   return `ec-${String(id).padStart(2, "0")}.mp3`;
 }
 
@@ -56,9 +73,11 @@ export const CUSTOM_SOUND_FILES: string[] = [
   ...Array.from({ length: 16 }, (_, i) => i + 1)
     .filter((id) => id !== TOP_SOUND_ID)
     .map((id) => customSoundFile(id)),
-  ...(["currency", "unique", "gem", "key"] as const).map((k) => `top-${k}.mp3`),
+  ...(["currency", "unique", "gem", "key"] as const).map(
+    (key) => `top-${key}.mp3`,
+  ),
   ...(["gear", "unique", "exotic", "gem", "relic"] as const).map(
-    (k) => `cat-${k}.mp3`,
+    (key) => `cat-${key}.mp3`,
   ),
 ];
 
@@ -67,11 +86,15 @@ const SOUND_LINE = /^PlayAlertSound(?:Positional)?\s+(\d+)(?:\s+(\d+))?\s*$/;
 function convertBlock(block: FilterBlock): FilterBlock {
   let changed = false;
   const lines = block.lines.map((line) => {
-    const m = SOUND_LINE.exec(line.text.trim());
-    if (!m) return line;
+    const match = SOUND_LINE.exec(line.text.trim());
+
+    if (!match) {
+      return line;
+    }
+
     changed = true;
-    const file = `${SOUND_FOLDER}/${customSoundFile(Number(m[1]), block.type)}`;
-    const volume = m[2] ?? "100";
+    const file = `${SOUND_FOLDER}/${customSoundFile(Number(match[1]), block.type)}`;
+    const volume = match[2] ?? "100";
     return {
       ...line,
       keyword: "CustomAlertSound",

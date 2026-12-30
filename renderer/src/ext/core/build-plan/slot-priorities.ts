@@ -35,10 +35,16 @@ export function slotRecommendations(
   level: number,
 ): SlotRecommendations {
   const out: SlotRecommendations = {};
+
   for (const planned of planStageForLevel(plan, level).slots) {
     const slot = PLAN_SLOTS[planned.inventoryId];
-    if (!slot || out[slot]) continue;
+
+    if (!slot || out[slot]) {
+      continue;
+    }
+
     const recommendation = extractSlotRecommendation(planned.noteText ?? "");
+
     if (
       recommendation.priorities.length ||
       recommendation.baseType ||
@@ -49,6 +55,7 @@ export function slotRecommendations(
         : recommendation;
     }
   }
+
   return out;
 }
 
@@ -60,14 +67,19 @@ export function mergePriorities(
   recommendations: Array<SlotRecommendation | undefined>,
 ): StatPriority[] {
   const best = new Map<string, StatPriority>();
+
   for (const recommendation of recommendations) {
     for (const priority of recommendation?.priorities ?? []) {
       const key = priority.template.toLowerCase();
       const current = best.get(key);
-      if (!current || priority.rank < current.rank) best.set(key, priority);
+
+      if (!current || priority.rank < current.rank) {
+        best.set(key, priority);
+      }
     }
   }
-  return [...best.values()].sort((a, b) => a.rank - b.rank);
+
+  return [...best.values()].sort((left, right) => left.rank - right.rank);
 }
 
 /**
@@ -101,7 +113,10 @@ const PSEUDO: Array<[RegExp, RegExp, PseudoKind]> = [
 
 /** Qual soma o pseudo pede (para mostrar no idioma do app); undefined se desconhecido. */
 export function pseudoKind(priority: StatPriority): PseudoKind | undefined {
-  if (!priority.isPseudo) return undefined;
+  if (!priority.isPseudo) {
+    return undefined;
+  }
+
   return PSEUDO.find(([name]) => name.test(priority.template))?.[2];
 }
 
@@ -118,23 +133,35 @@ export function priorityFor(
   text: string,
   priorities: readonly StatPriority[],
 ): StatPriority | undefined {
-  if (!priorities.length) return undefined;
+  if (!priorities.length) {
+    return undefined;
+  }
+
   const templates = text.split("\n").map(statTemplate);
   let best: StatPriority | undefined;
+
   for (const priority of priorities) {
-    if (best && best.rank <= priority.rank) continue;
+    if (best && best.rank <= priority.rank) {
+      continue;
+    }
+
     if (templates.some((template) => matches(template, priority))) {
       best = priority;
     }
   }
+
   return best;
 }
 
 function matches(template: string, priority: StatPriority): boolean {
   if (priority.isPseudo) {
-    if (OTHER_TARGET.test(template)) return false;
+    if (OTHER_TARGET.test(template)) {
+      return false;
+    }
+
     const rule = PSEUDO.find(([name]) => name.test(priority.template));
     return rule ? rule[1].test(template) : false;
   }
+
   return template.toLowerCase() === priority.template.toLowerCase();
 }

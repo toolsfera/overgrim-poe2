@@ -15,14 +15,27 @@ export function applyUniformFontSize(doc: FilterDocument): FilterDocument {
   return {
     ...doc,
     items: doc.items.map((item) => {
-      if (item.kind !== "block") return item;
-      if (!item.lines.some((l) => l.keyword === "SetFontSize")) return item;
+      if (item.kind !== "block") {
+        return item;
+      }
+
+      if (!item.lines.some((line) => line.keyword === "SetFontSize")) {
+        return item;
+      }
+
       return {
         ...item,
         lines: item.lines.map((line) => {
-          if (line.keyword !== "SetFontSize") return line;
+          if (line.keyword !== "SetFontSize") {
+            return line;
+          }
+
           const size = Number(line.text.trim().split(/\s+/)[1]);
-          if (!Number.isFinite(size)) return line;
+
+          if (!Number.isFinite(size)) {
+            return line;
+          }
+
           return { ...line, text: `SetFontSize ${uniformSize(size)}` };
         }),
       };

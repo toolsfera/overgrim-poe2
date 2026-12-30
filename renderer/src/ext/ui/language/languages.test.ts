@@ -18,6 +18,7 @@ vi.mock("@/web/Config", () => ({
 }));
 
 type Game = Config["language"];
+
 function use(app: AppLanguage | null, game: Game, auto = true) {
   const config = { language: game } as Config;
   setAddonSettings(config, {
@@ -27,6 +28,7 @@ function use(app: AppLanguage | null, game: Game, auto = true) {
   });
   state.config = config;
 }
+
 const boss = { en: "The Arbiter of Ash", pt: "O Árbitro das Cinzas" };
 const hint = { en: "Dodge the flames", pt: "Desvie das chamas" };
 afterEach(() => vi.unstubAllGlobals());

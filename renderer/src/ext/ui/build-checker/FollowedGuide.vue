@@ -4,20 +4,20 @@
     class="ext-followed"
     role="status"
   >
-    <ExtIcon name="check" />
+    <AppIcon name="check" />
     <div>
       <strong>{{
         t(`build_checker.following.${guide.kind}`, { name: guide.name })
       }}</strong>
       <p>{{ t(`build_checker.following.${guide.kind}_text`) }}</p>
     </div>
-    <ExtButton
+    <AppButton
       v-if="guide.kind === 'template'"
       small
       :label="t('build_checker.following.stop')"
       @click="stop"
     />
-    <ExtButton
+    <AppButton
       small
       variant="ghost"
       icon="close"
@@ -34,9 +34,9 @@ export default { name: "ExtFollowedGuide" };
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { saveConfig } from "@/web/Config";
+import { saveConfig } from "../../adapters/ee2/config";
 import { useToolStorage } from "../../adapters/host/tool-storage";
-import { ExtButton, ExtIcon } from "../components";
+import { AppButton, AppIcon } from "../components";
 import { useExtI18n } from "../i18n";
 import { useModGuide } from "./mod-guide";
 
@@ -48,6 +48,7 @@ const dismissed = useToolStorage<string>("followed-notice", "");
 const mark = computed(() =>
   guide.value ? `${guide.value.kind}:${guide.value.name}` : "",
 );
+
 function stop() {
   pickTemplate("");
   saveConfig();
@@ -61,10 +62,8 @@ function stop() {
   gap: var(--ext-space-3);
   margin-top: var(--ext-space-3);
   padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-bronze);
-  border-inline-start: 4px solid var(--ext-verdict-run);
   border-radius: var(--ext-radius);
-  background: var(--ext-well);
+  background: var(--ext-surface);
 }
 .ext-followed > .ext-icon {
   color: var(--ext-verdict-run);

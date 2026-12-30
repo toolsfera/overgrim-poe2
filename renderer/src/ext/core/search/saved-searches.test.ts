@@ -26,9 +26,9 @@ describe("buscas do jogo salvas", () => {
       { name: "Pedras", text: "b", hotkey: null },
     ]);
     expect(saveGameSearch(list, { name: "", text: "x" })).toBe(list);
-    expect(removeGameSearch(list, "Botas").map((s) => s.name)).toEqual([
-      "Pedras",
-    ]);
+    expect(
+      removeGameSearch(list, "Botas").map((search) => search.name),
+    ).toEqual(["Pedras"]);
   });
 
   it("aponta atalhos repetidos", () => {

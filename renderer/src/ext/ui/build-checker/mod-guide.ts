@@ -1,5 +1,5 @@
 import { computed, shallowRef, type ComputedRef } from "vue";
-import { AppConfig } from "@/web/Config";
+import { AppConfig } from "../../adapters/ee2/config";
 import {
   getAddonSettings,
   setAddonSettings,
@@ -43,27 +43,37 @@ export function useModGuide(category: () => string | undefined): {
   pickTemplate: (id: string) => void;
 } {
   const { locale } = useExtI18n();
+
   if (!started) {
     started = true;
     loadBuildTemplates()
-      .then((r) => (templates.value = r.unwrapOr([])))
+      .then((result) => (templates.value = result.unwrapOr([])))
       .catch(() => (started = false));
   }
+
   const nameOf = (template: BuildTemplate) =>
     template.name[locale.value === "pt" ? "pt" : "en"];
 
   const templateId = computed(() => {
     const { template } = getAddonSettings(AppConfig()).buildChecker;
-    return templates.value.some((x) => x.id === template) ? template : "";
+    return templates.value.some(
+      (buildTemplate) => buildTemplate.id === template,
+    )
+      ? template
+      : "";
   });
   const template = computed(() =>
-    templates.value.find((x) => x.id === templateId.value),
+    templates.value.find((template) => template.id === templateId.value),
   );
 
   const guide = computed<ModGuide | undefined>(() => {
-    if (selectedBuild.value) return undefined;
+    if (selectedBuild.value) {
+      return undefined;
+    }
+
     const plan = selectedPlan.value;
-    if (plan)
+
+    if (plan) {
       return {
         kind: "plan",
         name: plan.name,
@@ -72,6 +82,8 @@ export function useModGuide(category: () => string | undefined): {
           slotRecommendations(plan, campaignLive.charLevel || LAST_STAGE),
         ),
       };
+    }
+
     const picked = template.value;
     return (
       picked && {
@@ -85,7 +97,10 @@ export function useModGuide(category: () => string | undefined): {
   return {
     guide,
     options: computed(() =>
-      templates.value.map((x) => ({ value: x.id, label: nameOf(x) })),
+      templates.value.map((template) => ({
+        value: template.id,
+        label: nameOf(template),
+      })),
     ),
     templateId,
     template,

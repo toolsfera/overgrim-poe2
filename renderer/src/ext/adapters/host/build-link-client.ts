@@ -10,11 +10,19 @@ export async function downloadBuildCode(
 ): Promise<Result<string, string>> {
   try {
     const response = await Host.proxy(url);
-    if (!response.ok) return err(`HTTP ${response.status}`);
+
+    if (!response.ok) {
+      return err(`HTTP ${response.status}`);
+    }
+
     const text = (await response.text()).trim();
-    if (!text || text.length > MAX_CHARS) return err("empty response");
+
+    if (!text || text.length > MAX_CHARS) {
+      return err("empty response");
+    }
+
     return ok(text);
-  } catch (e) {
-    return err(e instanceof Error ? e.message : String(e));
+  } catch (error) {
+    return err(error instanceof Error ? error.message : String(error));
   }
 }

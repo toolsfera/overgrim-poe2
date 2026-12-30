@@ -23,7 +23,8 @@ const INDEX = indexEntries([
   entry("area", "Clearfell", ["+10% to Cold Resistance"]),
 ]);
 
-const labels = (q: string) => searchLookup(INDEX, q).map((e) => e.label);
+const labels = (text: string) =>
+  searchLookup(INDEX, text).map((entry) => entry.label);
 
 describe("busca geral", () => {
   it("acha pelo nome no idioma do jogo ou em inglês", () => {

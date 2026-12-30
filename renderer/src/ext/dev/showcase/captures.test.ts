@@ -9,8 +9,11 @@ import {
 describe("capturas do site", () => {
   it("todo caminho que desenha uma imagem existe", () => {
     const { shared, images } = readCaptures();
-    for (const { sources } of Object.values(images))
+
+    for (const { sources } of Object.values(images)) {
       expect(filesOf([...shared, ...sources]).length).toBeGreaterThan(0);
+    }
+
     expect(() => filesOf(["src/ext/ui/nao-existe"])).toThrow("não existe");
   });
   it("acusa a imagem cuja impressão não bate", () => {

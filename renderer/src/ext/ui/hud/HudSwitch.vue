@@ -3,9 +3,12 @@
     v-if="visible"
     ref="root"
     class="ext-theme ext-hud"
-    :style="{ left: `${left}px`, bottom: `${edgePadding()}px` }"
+    :style="{
+      left: `${left}px`,
+      bottom: `${edgePadding() + (movingHud && deciderHeight ? deciderHeight + 8 : 0)}px`,
+    }"
   >
-    <ExtSlot
+    <AppItemSlot
       button
       class="ext-hud__button"
       :image="skinIconUrl(activeSkinId, 'hud-switch')"
@@ -13,7 +16,7 @@
       :label="t(onlyFixed ? 'hud.back' : 'hud.only_fixed')"
       @click="onlyFixed = !onlyFixed"
     />
-    <ExtSlot
+    <AppItemSlot
       button
       class="ext-hud__button"
       :image="skinIconUrl(activeSkinId, 'hud-move')"
@@ -23,18 +26,31 @@
     />
     <div v-if="movingHud" class="ext-hud__bar" role="status">
       <span>{{ t("hud.move_how") }}</span>
-      <ExtButton icon="undo" :label="t('hud.move_undo')" @click="undo" />
-      <ExtButton
+      <AppButton icon="undo" :label="t('hud.move_undo')" @click="undo" />
+      <AppButton
         icon="check"
         variant="primary"
         :label="t('hud.move_done')"
         @click="movingHud = false"
       />
     </div>
-    <!-- Sem as janelas à vista, o texto diz como voltar. -->
-    <p v-else-if="onlyFixed">{{ t(anyFixed ? "hud.back" : "hud.empty") }}</p>
+    <!-- Sem as janelas à vista, deixa claro que estamos ajustando a visão Em jogo (HUD). -->
+    <div v-else-if="onlyFixed" class="ext-hud__bar" role="status">
+      <strong class="ext-hud__badge">{{ t("hud.mode_ingame") }}</strong>
+      <span>{{ anyFixed ? t("hud.mode_ingame_hint") : t("hud.empty") }}</span>
+      <AppButton
+        small
+        variant="primary"
+        :label="t('hud.back')"
+        @click="onlyFixed = false"
+      />
+    </div>
   </div>
-  <div v-if="visible && movingHud" class="ext-hud-grid" aria-hidden="true" />
+  <div
+    v-if="visible && (movingHud || onlyFixed)"
+    class="ext-hud-grid"
+    aria-hidden="true"
+  />
 </template>
 
 <script setup lang="ts">
@@ -47,13 +63,18 @@ import {
   ref,
   watch,
 } from "vue";
-import type { Anchor, Widget, WidgetManager } from "@/web/overlay/interfaces";
-import { edgePadding } from "../../adapters/ee2-config/addon-settings";
+import type { Anchor, Widget, WidgetManager } from "../../adapters/ee2/overlay";
+import { AppConfig } from "../../adapters/ee2/config";
+import {
+  edgePadding,
+  getAddonSettings,
+} from "../../adapters/ee2-config/addon-settings";
 import { skinIconUrl } from "../../core/skins/skins";
-import { ExtButton, ExtSlot } from "../components";
+import { AppButton, AppItemSlot } from "../components";
 import { useDialog } from "../composables/use-dialog";
 import { useLeaveOverlay } from "../composables/use-leave-overlay";
 import { overlayOpenedByHotkey } from "../dock/dock-store";
+import { deciderHeight } from "../dock/side-store";
 import { useExtI18n } from "../i18n";
 import { xpEditing } from "../leveling/xp-edit-store";
 import { activeSkinId } from "../theme/use-skin";
@@ -76,11 +97,12 @@ const { undo } = usePlacesUndo();
 
 const visible = computed(
   () =>
+    !getAddonSettings(AppConfig()).layout.dock &&
     wm.active.value &&
     overlayOpenedByHotkey.value &&
     !xpEditing.value &&
     !wm.widgets.value.some(
-      (w) => w.wmZorder === "exclusive" && w.wmWants === "show",
+      (widget) => widget.wmZorder === "exclusive" && widget.wmWants === "show",
     ),
 );
 const anyFixed = computed(() => wm.widgets.value.some(staysInGame));
@@ -90,41 +112,85 @@ const left = ref(0);
 /** O painel de abas chega até a borda de baixo: onde ele cobriria o botão, termina antes. */
 const ROOM = "data-ext-hud-room";
 const rectOf = (el: Element) => el.getBoundingClientRect();
-function place() {
+let placeRaf = 0;
+
+function placeNow() {
   const own = root.value && rectOf(root.value);
+
   if (!own) {
-    document.documentElement.removeAttribute(ROOM);
+    if (document.documentElement.hasAttribute(ROOM)) {
+      document.documentElement.removeAttribute(ROOM);
+    }
+
     return;
   }
+
   const widgets = [...document.querySelectorAll("[data-wm-widget]")]
     .filter((el) => getComputedStyle(el).visibility !== "hidden")
     .map(rectOf)
-    .filter((r) => r.width && r.height);
+    .filter((rect) => rect.width && rect.height);
+
   // No modo de mover ele não sai de baixo do mouse.
-  if (!movingHud.value)
-    left.value = hudLeft(own, wm.size.value, edgePadding(), widgets);
+  if (!movingHud.value) {
+    const nextLeft = hudLeft(own, wm.size.value, edgePadding(), widgets);
+
+    if (left.value !== nextLeft) {
+      left.value = nextLeft;
+    }
+  }
+
   const dock = document.querySelector(".ext-dock:not(.ext-dock--free)");
   const box = dock && rectOf(dock);
-  document.documentElement.toggleAttribute(
-    ROOM,
-    !!box?.width && box.left < left.value + own.width && box.right > left.value,
-  );
-  document.documentElement.style.setProperty(
-    "--ext-hud-height",
-    `${own.height}px`,
-  );
+  const needsRoom =
+    !!box?.width && box.left < left.value + own.width && box.right > left.value;
+
+  if (document.documentElement.hasAttribute(ROOM) !== needsRoom) {
+    document.documentElement.toggleAttribute(ROOM, needsRoom);
+  }
+
+  const nextH = `${Math.ceil(own.height)}px`;
+
+  if (
+    document.documentElement.style.getPropertyValue("--ext-hud-height") !==
+    nextH
+  ) {
+    document.documentElement.style.setProperty("--ext-hud-height", nextH);
+  }
+}
+
+function place() {
+  if (placeRaf) {
+    cancelAnimationFrame(placeRaf);
+  }
+
+  placeRaf = requestAnimationFrame(() => {
+    placeRaf = 0;
+    placeNow();
+  });
 }
 
 const observer = new ResizeObserver(place);
+
 function watchSizes() {
   observer.disconnect();
-  if (root.value) observer.observe(root.value);
-  for (const el of document.querySelectorAll("[data-wm-widget], .ext-dock"))
+
+  if (root.value) {
+    observer.observe(root.value);
+  }
+
+  for (const el of document.querySelectorAll("[data-wm-widget], .ext-dock")) {
     observer.observe(el);
+  }
+
   place();
 }
+
 onMounted(watchSizes);
 onBeforeUnmount(() => {
+  if (placeRaf) {
+    cancelAnimationFrame(placeRaf);
+  }
+
   observer.disconnect();
   document.documentElement.removeAttribute(ROOM);
 });
@@ -135,9 +201,11 @@ watch(
     movingHud.value,
     wm.size.value,
     edgePadding(),
-    wm.widgets.value.map((w) => [
-      w.wmWants,
-      Object.values((w as Widget & { anchor?: Anchor }).anchor ?? {}).join(),
+    wm.widgets.value.map((widget) => [
+      widget.wmWants,
+      Object.values(
+        (widget as Widget & { anchor?: Anchor }).anchor ?? {},
+      ).join(),
     ]),
   ],
   () => nextTick(watchSizes).catch(() => undefined),
@@ -191,6 +259,15 @@ watch(
     64px 64px;
   opacity: 0.16;
   pointer-events: none;
+}
+.ext-hud__badge {
+  padding: 0 var(--ext-space-2);
+  border: 1px solid var(--ext-edge-on);
+  border-radius: var(--ext-radius);
+  color: var(--ext-gold);
+  font-family: var(--ext-font-display);
+  font-weight: normal;
+  white-space: nowrap;
 }
 .ext-hud p {
   margin: 0;

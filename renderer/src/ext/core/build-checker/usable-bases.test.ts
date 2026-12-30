@@ -33,7 +33,7 @@ const character = { level: 47, stats: { intelligence: 100 } };
 
 it("traz as que ganham da minha e já dá para vestir, com a diferença", () => {
   const list = usableBases({ current: all[1] }, all, character);
-  expect(list.map((b) => [b.base.name, b.gain])).toEqual([
+  expect(list.map((base) => [base.base.name, base.gain])).toEqual([
     ["Best", 38],
     ["Good", 30],
   ]);
@@ -69,5 +69,5 @@ it("base que concede habilidade só troca por outra com a mesma", () => {
     ],
     character,
   );
-  expect(list.map((b) => b.base.name)).toEqual(["Old"]);
+  expect(list.map((base) => base.base.name)).toEqual(["Old"]);
 });

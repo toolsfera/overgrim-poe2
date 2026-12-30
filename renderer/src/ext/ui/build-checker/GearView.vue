@@ -1,23 +1,23 @@
 <template>
-  <section class="ext-gear">
-    <p v-if="!hasGuide" class="ext-gear__muted">
-      {{ t("build_checker.gear.no_guide") }}
-    </p>
-    <div class="ext-gear__cols">
+  <AppMasterDetail ref="layout" class="ext-gear">
+    <template v-if="!hasGuide" #top>
+      <p class="ext-gear__muted">{{ t("build_checker.gear.no_guide") }}</p>
+    </template>
+    <template #list>
       <GearList
         :pieces="pieces"
         :urgent="urgent"
         :selected="current?.row.slot"
-        @pick="selected = $event"
+        @pick="pick"
       />
-      <GearDetail
-        v-if="current"
-        :key="current.row.slot"
-        :piece="current"
-        :has-guide="hasGuide"
-      />
-    </div>
-  </section>
+    </template>
+    <GearDetail
+      v-if="current"
+      :key="current.row.slot"
+      :piece="current"
+      :has-guide="hasGuide"
+    />
+  </AppMasterDetail>
 </template>
 
 <script lang="ts">
@@ -30,7 +30,7 @@ export default { name: "ExtGearView" };
 </script>
 
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, useTemplateRef } from "vue";
 import {
   urgentSlots,
   type GearRow,
@@ -40,6 +40,7 @@ import {
   localBaseName,
   localUniqueName,
 } from "../../adapters/ee2-data/known-uniques";
+import { AppMasterDetail } from "../components";
 import { useExtI18n } from "../i18n";
 import GearList from "./GearList.vue";
 import GearDetail, { type GearPiece } from "./GearDetail.vue";
@@ -68,7 +69,6 @@ const pieces = computed(() =>
       unique,
       slotName: t(`build_checker.slot.${row.slot}`),
       name: row.item ? name : t("build_checker.hints.empty_slot"),
-      english: row.item && name !== ref ? ref : "",
       icon: unique ? uniqueIcon(ref) : itemIcon(ref),
     };
   }),
@@ -78,20 +78,20 @@ const current = computed(
     pieces.value.find(({ row }) => row.slot === selected.value) ??
     pieces.value[0],
 );
+
+const layout = useTemplateRef("layout");
+
+function pick(slot: EquipmentSlot) {
+  selected.value = slot;
+  return layout.value?.reveal();
+}
 </script>
 
 <style scoped>
-.ext-gear {
-  container-type: inline-size;
-}
 .ext-gear__muted {
-  margin: 0 0 var(--ext-space-2);
+  margin: 0;
+  padding: var(--ext-pad-box);
   color: var(--ext-muted);
-  font-size: 0.8125rem;
-}
-.ext-gear__cols {
-  display: grid;
-  align-items: start;
-  gap: var(--ext-space-4);
+  font-size: var(--ext-text-sm);
 }
 </style>

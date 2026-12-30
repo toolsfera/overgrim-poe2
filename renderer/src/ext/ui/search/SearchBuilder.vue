@@ -4,7 +4,7 @@
 
     <div class="ext-sb__add">
       <div class="ext-sb__picker">
-        <ExtInput
+        <AppInput
           v-model="query"
           type="search"
           :placeholder="t('game_search.builder.find_stat')"
@@ -22,116 +22,128 @@
           {{ t("game_search.builder.no_stat") }}
         </p>
       </div>
-      <ExtButton
+      <AppButton
         icon="plus"
         @click="add('text')"
         :label="t('game_search.builder.add_text')"
       />
-      <ExtButton
+      <AppButton
         icon="plus"
         @click="add('regex')"
         :label="t('game_search.builder.add_regex')"
       />
     </div>
 
-    <ol v-if="rows.length" class="ext-sb__terms">
-      <li v-for="(row, i) in rows" :key="i" class="ext-sb__term">
-        <ExtSelect
-          :model-value="row.term.role"
-          :aria-label="t('game_search.builder.role')"
-          @change="setRole(i, $event)"
-        >
-          <option value="all">{{ t("game_search.builder.roles.all") }}</option>
-          <option value="any">{{ t("game_search.builder.roles.any") }}</option>
-          <option value="none">
-            {{ t("game_search.builder.roles.none") }}
-          </option>
-        </ExtSelect>
-        <span class="ext-sb__kind">{{
-          t(`game_search.builder.kinds.${row.term.kind}`)
-        }}</span>
-        <span class="ext-sb__value">
-          <template v-if="row.term.kind === 'stat'">
-            <template v-if="row.stat && row.oneNumber">
-              <span>{{ row.before }}</span>
-              <ExtInput
-                :model-value="row.term.min ?? ''"
-                class="ext-sb__num"
-                type="number"
-                min="0"
-                :placeholder="t('game_search.builder.any_value')"
-                :aria-label="t('game_search.min_of', [display(row.stat)])"
-                @input="setMin(i, $event)"
-              />
-              <span>{{ row.after }}</span>
-            </template>
-            <span v-else-if="row.stat">{{ display(row.stat) }}</span>
-            <span v-else class="ext-sb__error">{{
-              t("game_search.builder.errors.missing-stat")
-            }}</span>
-          </template>
-          <ExtInput
-            v-else
-            :model-value="row.term.value"
-            class="ext-sb__text"
-            :class="{ 'ext-sb__mono': row.term.kind === 'regex' }"
-            :placeholder="t(`game_search.builder.placeholder.${row.term.kind}`)"
-            :aria-label="t(`game_search.builder.kinds.${row.term.kind}`)"
-            @input="setValue(i, $event)"
-          />
+    <div class="ext-sb__cols">
+      <section
+        v-for="column in columns"
+        :key="column.role"
+        class="ext-sb__col"
+        :data-role="column.role"
+        :data-over="dragging !== null || undefined"
+        @dragover.prevent
+        @drop.prevent="drop(column.role)"
+      >
+        <h4>
+          {{ t(`game_search.builder.roles.${column.role}`) }}
+          <small>{{
+            t(`game_search.builder.role_notes.${column.role}`)
+          }}</small>
+        </h4>
+        <div v-for="row in column.rows" :key="row.i" class="ext-sb__term">
+          <!-- Só a alça arrasta: puxar o cartão inteiro atrapalharia marcar o texto do campo. -->
           <span
-            v-if="!row.result.ok && row.result.error !== 'missing-stat'"
-            class="ext-sb__error"
-            >{{ t(`game_search.builder.errors.${row.result.error}`) }}</span
+            class="ext-sb__kind"
+            draggable="true"
+            :title="t('game_search.builder.drag')"
+            @dragstart="dragging = row.i"
+            @dragend="dragging = null"
+            >{{ t(`game_search.builder.kinds.${row.term.kind}`) }}</span
           >
-        </span>
-        <button
-          type="button"
-          class="ext-link"
-          :aria-label="t('game_search.builder.remove_term')"
-          @click="removeAt(i)"
-        >
-          ×
-        </button>
-      </li>
-    </ol>
-    <p v-else class="ext-sb__muted">{{ t("game_search.builder.empty") }}</p>
-
-    <div v-if="rows.length" class="ext-sb__bar">
-      <button type="button" class="ext-link" @click="$emit('update:terms', [])">
-        {{ t("game_search.builder.clear") }}
-      </button>
+          <span class="ext-sb__value">
+            <template v-if="row.term.kind === 'stat'">
+              <template v-if="row.stat && row.oneNumber">
+                <span>{{ row.before }}</span>
+                <AppInput
+                  :model-value="row.term.min ?? ''"
+                  class="ext-sb__num"
+                  type="number"
+                  min="0"
+                  :placeholder="t('game_search.builder.any_value')"
+                  :aria-label="t('game_search.min_of', [display(row.stat)])"
+                  @input="setMin(row.i, $event)"
+                />
+                <span>{{ row.after }}</span>
+              </template>
+              <span v-else-if="row.stat">{{ display(row.stat) }}</span>
+              <span v-else class="ext-sb__error">{{
+                t("game_search.builder.errors.missing-stat")
+              }}</span>
+            </template>
+            <AppInput
+              v-else
+              :model-value="row.term.value"
+              class="ext-sb__text"
+              :class="{ 'ext-sb__mono': row.term.kind === 'regex' }"
+              :placeholder="
+                t(`game_search.builder.placeholder.${row.term.kind}`)
+              "
+              :aria-label="t(`game_search.builder.kinds.${row.term.kind}`)"
+              @input="setValue(row.i, $event)"
+            />
+            <span
+              v-if="!row.result.ok && row.result.error !== 'missing-stat'"
+              class="ext-sb__error"
+              >{{ t(`game_search.builder.errors.${row.result.error}`) }}</span
+            >
+          </span>
+          <AppSelect
+            :model-value="row.term.role"
+            :aria-label="t('game_search.builder.role')"
+            :title="t('game_search.builder.role')"
+            @change="setRole(row.i, $event)"
+          >
+            <option v-for="role in ROLES" :key="role" :value="role">
+              {{ t(`game_search.builder.roles.${role}`) }}
+            </option>
+          </AppSelect>
+          <AppButton
+            small
+            icon-only
+            variant="ghost"
+            icon="close"
+            :label="t('game_search.builder.remove_term')"
+            @click="removeAt(row.i)"
+          />
+        </div>
+        <p class="ext-sb__drop">{{ t("game_search.builder.drop") }}</p>
+      </section>
     </div>
-
-    <SearchResult
-      v-if="rows.length"
-      :text="search"
-      :limit="limit"
-      :name="name"
-      @save="$emit('save', { ...$event, terms })"
-      @test="$emit('test', $event)"
+    <AppButton
+      v-if="terms.length"
+      class="ext-sb__clear"
+      small
+      variant="ghost"
+      icon="close"
+      :label="t('game_search.builder.clear')"
+      @click="$emit('update:terms', [])"
     />
   </section>
 </template>
 
 <script lang="ts">
 import { computed, defineComponent, ref, type PropType } from "vue";
-import {
-  buildFromTerms,
-  termFragment,
-  type BuilderTerm,
-} from "../../core/search/builder";
+import { termFragment, type BuilderTerm } from "../../core/search/builder";
 import { findStats, resolveStatText } from "../../adapters/ee2-data/stat-index";
 import { useExtI18n } from "../i18n";
-import SearchResult from "./SearchResult.vue";
-import { ExtButton, ExtInput, ExtSelect } from "../components";
+import { AppButton, AppInput, AppSelect } from "../components";
 
-function fieldValue(e: Event): string {
-  const target = e.target as HTMLInputElement | HTMLSelectElement | null;
+function fieldValue(event: Event): string {
+  const target = event.target as HTMLInputElement | HTMLSelectElement | null;
   return target?.value ?? "";
 }
 
-const ROLES = new Set<BuilderTerm["role"]>(["all", "any", "none"]);
+const ROLES: readonly BuilderTerm["role"][] = ["all", "any", "none"];
 
 /**
  * Montador livre: a pessoa junta termos (mod do jogo com mínimo, texto ou regex)
@@ -140,25 +152,23 @@ const ROLES = new Set<BuilderTerm["role"]>(["all", "any", "none"]);
  */
 export default defineComponent({
   name: "ExtSearchBuilder",
-  components: { ExtButton, ExtInput, ExtSelect, SearchResult },
+  components: { AppButton, AppInput, AppSelect },
   props: {
     terms: { type: Array as PropType<BuilderTerm[]>, required: true },
-    limit: { type: Number, required: true },
-    /** Nome da busca salva em edição, para salvar por cima. */
-    name: { type: String, default: "" },
   },
-  emits: ["update:terms", "save", "test"],
+  emits: ["update:terms"],
   setup(props, { emit }) {
     const { t } = useExtI18n();
     const query = ref("");
     const found = computed(() => findStats(query.value));
 
     const rows = computed(() =>
-      props.terms.map((term) => {
+      props.terms.map((term, i) => {
         const resolved =
           term.kind === "stat" ? resolveStatText(term.value) : undefined;
         const parts = resolved?.text.split("#") ?? [];
         return {
+          i,
           term,
           stat: resolved?.text,
           oneNumber: parts.length === 2,
@@ -168,25 +178,37 @@ export default defineComponent({
         };
       }),
     );
-    const search = computed(() =>
-      buildFromTerms(
-        rows.value.flatMap((r) =>
-          r.result.ok
-            ? [{ role: r.term.role, fragment: r.result.fragment }]
-            : [],
-        ),
-      ),
+    /** Uma coluna por papel: o termo novo entra em "Precisa ter" e muda de coluna. */
+    const columns = computed(() =>
+      ROLES.map((role) => ({
+        role,
+        rows: rows.value.filter(({ term }) => term.role === role),
+      })),
     );
+    const dragging = ref<number | null>(null);
+
+    function drop(role: BuilderTerm["role"]) {
+      if (dragging.value !== null) {
+        patch(dragging.value, { role });
+      }
+
+      dragging.value = null;
+    }
 
     function change(next: BuilderTerm[]) {
       emit("update:terms", next);
     }
+
     function patch(i: number, update: Partial<BuilderTerm>) {
-      change(props.terms.map((t, j) => (j === i ? { ...t, ...update } : t)));
+      change(
+        props.terms.map((t, index) => (index === i ? { ...t, ...update } : t)),
+      );
     }
+
     function add(kind: BuilderTerm["kind"], value = "") {
       change([...props.terms, { kind, role: "all", value }]);
     }
+
     function addStat(ref: string) {
       add("stat", ref);
       query.value = "";
@@ -196,30 +218,43 @@ export default defineComponent({
       t,
       query,
       found,
-      rows,
-      search,
+      ROLES,
+      columns,
+      dragging,
+      drop,
       display: (text: string) => text.replace(/#/g, "X"),
       add,
       addStat,
       addFirst() {
-        if (found.value.length) addStat(found.value[0].ref);
+        if (found.value.length) {
+          addStat(found.value[0].ref);
+        }
       },
-      setRole(i: number, e: Event) {
-        const role = fieldValue(e) as BuilderTerm["role"];
-        if (ROLES.has(role)) patch(i, { role });
+      setRole(i: number, event: Event) {
+        const role = fieldValue(event) as BuilderTerm["role"];
+
+        if (ROLES.includes(role)) {
+          patch(i, { role });
+        }
       },
-      setValue: (i: number, e: Event) => patch(i, { value: fieldValue(e) }),
-      setMin(i: number, e: Event) {
-        const n = Number.parseInt(fieldValue(e), 10);
-        patch(i, { min: Number.isFinite(n) && n >= 0 ? n : undefined });
+      setValue: (i: number, event: Event) =>
+        patch(i, { value: fieldValue(event) }),
+      setMin(i: number, event: Event) {
+        const int = Number.parseInt(fieldValue(event), 10);
+        patch(i, { min: Number.isFinite(int) && int >= 0 ? int : undefined });
       },
-      removeAt: (i: number) => change(props.terms.filter((_, j) => j !== i)),
+      removeAt: (i: number) =>
+        change(props.terms.filter((_, index) => index !== i)),
     };
   },
 });
 </script>
 
 <style scoped>
+.ext-sb {
+  display: grid;
+  gap: var(--ext-space-3);
+}
 .ext-sb__muted {
   margin: var(--ext-space-1) 0;
   color: var(--ext-muted);
@@ -250,7 +285,7 @@ export default defineComponent({
 .ext-sb__found button {
   display: block;
   width: 100%;
-  padding: 0.125rem var(--ext-space-2);
+  padding: var(--ext-space-1) var(--ext-space-2);
   text-align: left;
   color: var(--ext-ink);
 }
@@ -259,27 +294,6 @@ export default defineComponent({
   background: var(--ext-panel-raised);
   color: var(--ext-gold);
   outline: none;
-}
-.ext-sb__terms {
-  display: grid;
-  gap: var(--ext-space-1);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.ext-sb__term {
-  display: grid;
-  grid-template-columns: 10rem 5rem minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--ext-space-2);
-  padding: var(--ext-pad-row);
-  border: 1px solid var(--ext-line);
-  border-radius: var(--ext-radius);
-  background: var(--ext-well);
-}
-.ext-sb__kind {
-  color: var(--ext-muted);
-  font-size: 0.8125rem;
 }
 .ext-sb__value {
   display: flex;
@@ -301,7 +315,68 @@ export default defineComponent({
   color: var(--ext-verdict-skip);
   font-size: 0.8125rem;
 }
-.ext-sb__bar {
-  margin-top: var(--ext-space-1);
+.ext-sb__cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: var(--ext-space-3);
+}
+.ext-sb__col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--ext-space-2);
+  padding: var(--ext-pad-part);
+  border-radius: var(--ext-radius);
+  background: var(--ext-surface);
+}
+.ext-sb__col h4 {
+  margin: 0 0 var(--ext-space-1);
+  color: var(--ext-verdict-run);
+  font: normal var(--ext-text-box) var(--ext-font-display);
+}
+.ext-sb__col[data-role="any"] h4 {
+  color: var(--ext-verdict-caution);
+}
+.ext-sb__col[data-role="none"] h4 {
+  color: var(--ext-verdict-skip);
+}
+.ext-sb__col h4 small {
+  display: block;
+  color: var(--ext-muted);
+  font: var(--ext-text-sm) var(--ext-font-body);
+}
+.ext-sb__term {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ext-space-2);
+  padding: var(--ext-space-2) var(--ext-space-3);
+  border-radius: var(--ext-radius);
+  background: var(--ext-well);
+}
+.ext-sb__term > .ext-sb__value {
+  flex: 1 1 9rem;
+  min-width: 0;
+}
+.ext-sb__kind {
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
+  cursor: grab;
+}
+.ext-sb__drop {
+  margin: 0;
+  padding: var(--ext-space-2);
+  border: 1px dashed var(--ext-line);
+  border-radius: var(--ext-radius);
+  color: var(--ext-muted);
+  font-size: var(--ext-text-sm);
+  text-align: center;
+}
+.ext-sb__col[data-over] .ext-sb__drop {
+  border-color: var(--ext-gold);
+  color: var(--ext-ink);
+}
+.ext-sb__clear {
+  justify-self: start;
 }
 </style>

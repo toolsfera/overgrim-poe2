@@ -41,11 +41,11 @@ export interface IndexedEntry extends LookupEntry {
 }
 
 export function indexEntries(entries: LookupEntry[]): IndexedEntry[] {
-  return entries.map((e) => ({
-    ...e,
-    nameHaystack: searchHaystack(e.names),
-    haystack: searchHaystack([...e.names, e.detail, ...e.text]),
-    normalizedLabel: normalizeSearchText(e.label),
+  return entries.map((entry) => ({
+    ...entry,
+    nameHaystack: searchHaystack(entry.names),
+    haystack: searchHaystack([...entry.names, entry.detail, ...entry.text]),
+    normalizedLabel: normalizeSearchText(entry.label),
   }));
 }
 
@@ -59,11 +59,26 @@ function score(
   query: string,
   terms: string[],
 ): number | null {
-  if (!matchesSearch(entry.haystack, terms)) return null;
-  if (entry.normalizedLabel === query) return 0;
-  if (entry.normalizedLabel.startsWith(query)) return 1;
-  if (entry.nameHaystack.includes(` ${query}`)) return 2;
-  if (matchesSearch(entry.nameHaystack, terms)) return 3;
+  if (!matchesSearch(entry.haystack, terms)) {
+    return null;
+  }
+
+  if (entry.normalizedLabel === query) {
+    return 0;
+  }
+
+  if (entry.normalizedLabel.startsWith(query)) {
+    return 1;
+  }
+
+  if (entry.nameHaystack.includes(` ${query}`)) {
+    return 2;
+  }
+
+  if (matchesSearch(entry.nameHaystack, terms)) {
+    return 3;
+  }
+
   return 4;
 }
 
@@ -74,19 +89,26 @@ export function searchLookup<T extends IndexedEntry>(
   limit = 40,
 ): T[] {
   const terms = searchTerms(query);
-  if (!terms.length) return [];
+
+  if (!terms.length) {
+    return [];
+  }
+
   const normalized = terms.join(" ");
-  const order = new Map(LOOKUP_KINDS.map((k, i) => [k, i]));
+  const order = new Map(LOOKUP_KINDS.map((key, i) => [key, i]));
   return entries
     .map((entry) => ({ entry, score: score(entry, normalized, terms) }))
-    .filter((x): x is { entry: T; score: number } => x.score !== null)
+    .filter(
+      (scored): scored is { entry: T; score: number } => scored.score !== null,
+    )
     .sort(
-      (a, b) =>
-        a.score - b.score ||
-        (order.get(a.entry.kind) ?? 0) - (order.get(b.entry.kind) ?? 0) ||
-        a.entry.label.length - b.entry.label.length ||
-        a.entry.label.localeCompare(b.entry.label),
+      (left, right) =>
+        left.score - right.score ||
+        (order.get(left.entry.kind) ?? 0) -
+          (order.get(right.entry.kind) ?? 0) ||
+        left.entry.label.length - right.entry.label.length ||
+        left.entry.label.localeCompare(right.entry.label),
     )
     .slice(0, limit)
-    .map((x) => x.entry);
+    .map((scored) => scored.entry);
 }

@@ -5,7 +5,7 @@
     :data-level="notice.level"
     role="status"
   >
-    <ExtIcon :name="notice.level === 'info' ? 'note' : 'warning'" />
+    <AppIcon :name="notice.level === 'info' ? 'note' : 'warning'" />
     <div class="ext-app-notice__text">
       <strong>{{ localize(notice.title, locale) }}</strong>
       <span>{{ localize(notice.text, locale) }}</span>
@@ -18,13 +18,13 @@
         >{{ t("app_notices.more") }}</a
       >
     </div>
-    <ExtButton
+    <AppButton
       v-if="notice.url && notice.level !== 'info'"
       :variant="notice.level === 'urgent' ? 'primary' : 'default'"
       :href="notice.url"
       :label="t('app_notices.more')"
     />
-    <ExtButton
+    <AppButton
       variant="ghost"
       icon="close"
       icon-only
@@ -39,7 +39,7 @@ export default { name: "ExtAppNoticeBar" };
 </script>
 
 <script setup lang="ts">
-import { ExtButton, ExtIcon } from "../components";
+import { AppButton, AppIcon } from "../components";
 import { localize, useExtI18n } from "../i18n";
 import {
   currentAppNotice as notice,
@@ -59,7 +59,11 @@ const { t, locale } = useExtI18n();
   margin: var(--ext-space-2) var(--ext-space-3) 0;
   padding: var(--ext-pad-row);
   border-radius: var(--ext-radius);
-  background: color-mix(in srgb, var(--tone) 14%, var(--ext-panel));
+  background: color-mix(
+    in srgb,
+    oklch(from var(--tone) var(--ext-tint)) 14%,
+    var(--ext-panel)
+  );
 }
 .ext-app-notice[data-level="attention"] {
   --tone: var(--ext-verdict-caution);

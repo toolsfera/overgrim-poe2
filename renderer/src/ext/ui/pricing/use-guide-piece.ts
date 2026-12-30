@@ -22,8 +22,12 @@ export function useGuidePiece(
     const slots = selectedBuild.value?.slots;
     const data = tiers();
     const { category, info } = item();
+
     // Quando o guia quer uma única, o aviso dela já diz isso.
-    if (!data || guideUniqueFor(category, slots)) return "";
+    if (!data || guideUniqueFor(category, slots)) {
+      return "";
+    }
+
     const type = guidePieceType(
       data,
       info.refName,

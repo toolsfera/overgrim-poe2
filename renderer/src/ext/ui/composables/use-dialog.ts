@@ -1,5 +1,5 @@
 import { onScopeDispose, watch } from "vue";
-import { Host } from "@/web/background/IPC";
+import { Host } from "../../adapters/ee2/ipc";
 
 /** Os diálogos abertos, do primeiro ao que está por cima. */
 const opened: Array<() => void> = [];
@@ -7,11 +7,15 @@ let listening = false;
 
 function tellMain(): void {
   // A janela própria de configurações recebe o Esc direto na página.
-  if (!Host.isElectron || Host.isSettingsWindow) return;
+  if (!Host.isElectron || Host.isSettingsWindow) {
+    return;
+  }
+
   if (!listening) {
     listening = true;
     Host.onEvent("MAIN->OVERLAY::close-dialog", closeTopDialog);
   }
+
   Host.sendEvent({
     name: "OVERLAY->MAIN::dialog-open",
     payload: { open: opened.length > 0 },
@@ -29,16 +33,26 @@ export function closeTopDialog(): void {
  */
 export function useDialog(isOpen: () => boolean, close: () => void): void {
   const remove = () => {
-    const at = opened.indexOf(close);
-    if (at < 0) return;
-    opened.splice(at, 1);
+    const index = opened.indexOf(close);
+
+    if (index < 0) {
+      return;
+    }
+
+    opened.splice(index, 1);
     tellMain();
   };
   watch(
     isOpen,
     (open) => {
-      if (!open) return remove();
-      if (opened.includes(close)) return;
+      if (!open) {
+        return remove();
+      }
+
+      if (opened.includes(close)) {
+        return;
+      }
+
       opened.push(close);
       tellMain();
     },

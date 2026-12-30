@@ -27,6 +27,8 @@ export interface TourStep {
   icon?: IconName;
   /** Conteúdo de mentira, só durante o passo: quem acabou de instalar não tem o que ver. */
   sample?: "still" | "moving";
+  /** Entra no tour curto, o que abre sozinho; as outras só no completo. */
+  core?: true;
   /** Só aparece para quem tem esta tecla definida. */
   needs?: "craft";
 }
@@ -37,10 +39,16 @@ export const inMenu = (name: string) =>
 
 /** Uma etapa por janela, na ordem do menu. O passo cujo alvo não está na tela é pulado. */
 export const TOUR_STEPS: readonly TourStep[] = [
-  { id: "welcome", chapter: "start", icon: "flag" },
-  { id: "menu", chapter: "start", icon: "list", target: MENU_SELECTOR },
-  { id: "price", chapter: "start", icon: "tag" },
-  { id: "checker", chapter: "build", opens: "ext-build-checker" },
+  { id: "welcome", chapter: "start", icon: "flag", core: true },
+  {
+    id: "menu",
+    chapter: "start",
+    icon: "list",
+    target: MENU_SELECTOR,
+    core: true,
+  },
+  { id: "price", chapter: "start", icon: "tag", core: true },
+  { id: "checker", chapter: "build", opens: "ext-build-checker", core: true },
   { id: "gems", chapter: "build", opens: "ext-gems" },
   { id: "workshop", chapter: "build", opens: "ext-upgrade" },
   { id: "bases", chapter: "build", opens: "ext-bases" },
@@ -72,8 +80,8 @@ export const TOUR_STEPS: readonly TourStep[] = [
   { id: "league", chapter: "endgame", opens: "ext-league-mechanics" },
   { id: "castles", chapter: "endgame", opens: "ext-endgame-castles" },
   { id: "maps", chapter: "endgame", opens: "ext-map-session" },
-  { id: "filter", chapter: "tools", opens: "ext-loot-filter" },
-  { id: "fixed", chapter: "screen", icon: "eye", sample: "still" },
+  { id: "filter", chapter: "tools", opens: "ext-loot-filter", core: true },
+  { id: "fixed", chapter: "screen", icon: "eye", sample: "still", core: true },
   {
     id: "hud",
     chapter: "screen",
@@ -94,5 +102,11 @@ export const TOUR_STEPS: readonly TourStep[] = [
     icon: "settings",
     target: inMenu("settings"),
   },
-  { id: "done", chapter: "screen", icon: "check", target: inMenu("help") },
+  {
+    id: "done",
+    chapter: "screen",
+    icon: "check",
+    target: inMenu("help"),
+    core: true,
+  },
 ];

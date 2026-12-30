@@ -3,12 +3,12 @@
     :config="config"
     move-handles="corners"
     :removable="false"
-    :inline-edit="false"
+    edit-mode="settings"
   >
     <!-- [ext] painel do addon no lugar da busca por tipo do EE2 -->
-    <ExtFrame corners-only v-if="showSearch || pricePins.length">
-      <QuickPricePanel :active="showSearch" @check="openPriceCheck" />
-    </ExtFrame>
+    <AppWindowFrame corners-only v-if="showSearch || pricePins.length">
+      <QuickPricePanel :active="showSearch" />
+    </AppWindowFrame>
     <UiTimeout
       v-if="!showSearch"
       ref="showTimeout"
@@ -22,7 +22,6 @@
 <script lang="ts">
 import { distance } from "fastest-levenshtein";
 import {
-  BaseType,
   ITEM_BY_TRANSLATED,
   CLIENT_STRINGS as _$,
   GEM_NS_NAMES,
@@ -88,9 +87,7 @@ function fuzzyFindHeistGem(badStr: string) {
 import { shallowRef, nextTick, inject } from "vue";
 import { WidgetManager } from "../overlay/interfaces";
 import { Host } from "@/web/background/IPC";
-import { createVirtualItem, ItemRarity } from "@/parser/ParsedItem";
-import { ItemCategory } from "@/parser";
-import ExtFrame from "@/ext/ui/components/ExtFrame.vue"; // [ext]
+import AppWindowFrame from "@/ext/ui/layouts/AppWindowFrame.vue"; // [ext]
 import { addPricePin, pricePins } from "@/ext/ui/floating/price-pins"; // [ext]
 import QuickPricePanel from "@/ext/ui/floating/QuickPricePanel.vue"; // [ext]
 
@@ -123,31 +120,5 @@ const showSearch = wm.active;
 
 function makeInvisible() {
   props.config.wmFlags = ["invisible-on-blur"];
-}
-
-function openPriceCheck(e: MouseEvent, info: BaseType) {
-  const parsed =
-    info.namespace === "GEM"
-      ? createVirtualItem({
-          category: ItemCategory.Gem,
-          info,
-          gemLevel: 1,
-        })
-      : createVirtualItem({
-          rarity:
-            info.namespace === "UNIQUE" ? ItemRarity.Unique : ItemRarity.Normal,
-          info,
-        });
-
-  Host.selfDispatch({
-    name: "MAIN->CLIENT::item-text",
-    payload: {
-      clipboard: parsed.rawText,
-      item: parsed,
-      position: { x: e.clientX, y: e.clientY },
-      focusOverlay: true,
-      target: "price-check",
-    },
-  });
 }
 </script>

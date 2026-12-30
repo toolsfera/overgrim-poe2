@@ -11,7 +11,11 @@ export function itemTitle(item: ParsedItem): { name: string; base?: string } {
     .slice(2)
     .map((line) => line.trim())
     .filter(Boolean);
-  if (!header.length) return { name: item.info.name };
+
+  if (!header.length) {
+    return { name: item.info.name };
+  }
+
   const [name, base] = header;
   return base ? { name, base } : { name };
 }

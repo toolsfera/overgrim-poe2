@@ -2,7 +2,7 @@
   <form class="lf-base-form" @submit.prevent="save">
     <label class="lf-base-form__field lf-base-form__search">
       <span>{{ t("loot_filter.highlights.base") }}</span>
-      <ExtInput
+      <AppInput
         ref="searchInput"
         :model-value="query"
         type="search"
@@ -12,15 +12,15 @@
     </label>
     <label class="lf-base-form__field">
       <span>{{ t("loot_filter.highlights.purpose") }}</span>
-      <ExtSelect v-model="purpose">
+      <AppSelect v-model="purpose">
         <option v-for="value in PURPOSES" :key="value" :value="value">
           {{ t(`loot_filter.highlights.${value}`) }}
         </option>
-      </ExtSelect>
+      </AppSelect>
     </label>
     <label class="lf-base-form__field lf-base-form__level">
       <span>{{ t("loot_filter.highlights.min_level") }}</span>
-      <ExtInput
+      <AppInput
         v-model.number="minItemLevel"
         type="number"
         min="1"
@@ -30,7 +30,7 @@
       />
     </label>
     <div class="lf-base-form__buttons">
-      <ExtButton
+      <AppButton
         type="submit"
         :disabled="!selected || !isCraftingItemLevel(minItemLevel)"
         :label="
@@ -68,7 +68,7 @@ import type {
 import { isCraftingItemLevel } from "../../core/reference/crafting-bases";
 import { useExtI18n } from "../i18n";
 import type { BaseChoice } from "./base-catalog";
-import { ExtButton, ExtInput, ExtSelect } from "../components";
+import { AppButton, AppInput, AppSelect } from "../components";
 
 const PURPOSES: HighlightPurpose[] = ["build", "craft", "market"];
 
@@ -79,8 +79,8 @@ const props = defineProps<{
   editing: PersonalHighlight | null;
 }>();
 const emit = defineEmits<{
-  (e: "save", entry: PersonalHighlight): void;
-  (e: "close"): void;
+  (event: "save", entry: PersonalHighlight): void;
+  (event: "close"): void;
 }>();
 const { t } = useExtI18n();
 
@@ -99,8 +99,12 @@ const searching = computed(
 function fold(text: string): string {
   return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
 }
+
 const matches = computed(() => {
-  if (!searching.value) return [];
+  if (!searching.value) {
+    return [];
+  }
+
   const term = fold(query.value);
   return props.catalog
     .filter(
@@ -121,6 +125,7 @@ function pick(option: BaseChoice) {
   );
   selected.value = option;
   query.value = option.name;
+
   if (saved) {
     purpose.value = saved.purpose;
     minItemLevel.value = saved.minItemLevel;
@@ -130,7 +135,10 @@ function pick(option: BaseChoice) {
 watch(
   () => props.editing,
   (entry) => {
-    if (entry) pick({ ...entry, name: localizedBaseName(entry.baseType) });
+    if (entry) {
+      pick({ ...entry, name: localizedBaseName(entry.baseType) });
+    }
+
     searchInput.value?.focus();
   },
   { immediate: true },
@@ -140,7 +148,11 @@ onMounted(() => searchInput.value?.focus());
 function save() {
   const choice = selected.value;
   const level = minItemLevel.value;
-  if (!choice || !isCraftingItemLevel(level)) return;
+
+  if (!choice || !isCraftingItemLevel(level)) {
+    return;
+  }
+
   emit("save", {
     baseType: choice.baseType,
     itemClass: choice.itemClass,
@@ -158,7 +170,7 @@ function save() {
   align-items: end;
   gap: var(--ext-space-2) var(--ext-space-3);
   padding: var(--ext-pad-box);
-  border: 1px solid var(--ext-bronze);
+  border: 1px solid var(--ext-edge);
   border-radius: var(--ext-radius);
   background: var(--ext-well);
 }

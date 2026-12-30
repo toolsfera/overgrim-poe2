@@ -58,14 +58,27 @@ export class GameDataStore {
 
   /** O arquivo baixado para um caminho do servidor; `null` deixa o do app valer. */
   resolve(pathname: string): string | null {
-    if (!this.active || !pathname.startsWith("/ext-data/")) return null;
-    const file = pathname.slice("/ext-data/".length);
-    if (file === MANIFEST_FILE) return path.join(this.folder("active"), file);
-    if (!isGameDataFile(file)) return null;
-    const wanted = this.active.files[file];
-    // Igual ao que veio com o app não foi baixado de novo.
-    if (!wanted || this.bundled?.files[file]?.sha256 === wanted.sha256)
+    if (!this.active || !pathname.startsWith("/ext-data/")) {
       return null;
+    }
+
+    const file = pathname.slice("/ext-data/".length);
+
+    if (file === MANIFEST_FILE) {
+      return path.join(this.folder("active"), file);
+    }
+
+    if (!isGameDataFile(file)) {
+      return null;
+    }
+
+    const wanted = this.active.files[file];
+
+    // Igual ao que veio com o app não foi baixado de novo.
+    if (!wanted || this.bundled?.files[file]?.sha256 === wanted.sha256) {
+      return null;
+    }
+
     return path.join(this.folder("active"), file);
   }
 
@@ -85,8 +98,13 @@ export class GameDataStore {
       this.bundled = await this.manifestIn(this.options.bundledDir);
       return;
     }
+
     const now = this.now();
-    if (this.checkedAt !== null && now - this.checkedAt < DUE_MS) return;
+
+    if (this.checkedAt !== null && now - this.checkedAt < DUE_MS) {
+      return;
+    }
+
     await this.check();
   }
 
@@ -96,8 +114,8 @@ export class GameDataStore {
       .then(() => {
         this.error = null;
       })
-      .catch((e: unknown) => {
-        this.error = e instanceof Error ? e.message : String(e);
+      .catch((error: unknown) => {
+        this.error = error instanceof Error ? error.message : String(error);
       })
       .finally(() => {
         this.checkedAt = this.now();
@@ -108,7 +126,10 @@ export class GameDataStore {
 
   /** Põe em uso o que já foi conferido. */
   async apply(): Promise<void> {
-    if (!this.ready) return;
+    if (!this.ready) {
+      return;
+    }
+
     await fs.rm(this.folder("active"), { recursive: true, force: true });
     await fs.rename(this.folder("ready"), this.folder("active"));
     this.active = this.ready;
@@ -116,28 +137,51 @@ export class GameDataStore {
   }
 
   private async download(): Promise<void> {
-    if (!this.options.baseUrl) return;
+    if (!this.options.baseUrl) {
+      return;
+    }
+
     const text = await this.get(MANIFEST_FILE, GAME_DATA_LIMITS.fileBytes);
     const raw: unknown = JSON.parse(text);
     this.needsApp = isNewerFormat(raw);
-    if (this.needsApp) return;
+
+    if (this.needsApp) {
+      return;
+    }
+
     const manifest = readManifest(raw);
-    if (!manifest) throw new Error("manifest-invalid");
+
+    if (!manifest) {
+      throw new Error("manifest-invalid");
+    }
+
     const current = this.ready ?? this.active ?? this.bundled;
-    if (current && manifest.builtAt <= current.builtAt) return;
+
+    if (current && manifest.builtAt <= current.builtAt) {
+      return;
+    }
 
     const staging = this.folder("staging");
     await fs.rm(staging, { recursive: true, force: true });
     await fs.mkdir(staging, { recursive: true });
+
     for (const [file, { sha256, size }] of Object.entries(manifest.files)) {
-      if (this.bundled?.files[file]?.sha256 === sha256) continue;
+      if (this.bundled?.files[file]?.sha256 === sha256) {
+        continue;
+      }
+
       const body = await this.get(file, size);
-      if (contentHash(body) !== sha256) throw new Error(`hash: ${file}`);
+
+      if (contentHash(body) !== sha256) {
+        throw new Error(`hash: ${file}`);
+      }
+
       JSON.parse(body);
       const target = path.join(staging, file);
       await fs.mkdir(path.dirname(target), { recursive: true });
       await fs.writeFile(target, body);
     }
+
     await fs.writeFile(path.join(staging, MANIFEST_FILE), text);
     await fs.rm(this.folder("ready"), { recursive: true, force: true });
     await fs.rename(staging, this.folder("ready"));
@@ -149,11 +193,21 @@ export class GameDataStore {
       `${this.options.baseUrl}/${file}`,
       { signal: AbortSignal.timeout(TIMEOUT_MS), redirect: "error" },
     );
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    if (Number(response.headers.get("content-length") ?? 0) > maxBytes)
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    if (Number(response.headers.get("content-length") ?? 0) > maxBytes) {
       throw new Error(`size: ${file}`);
+    }
+
     const body = await response.text();
-    if (Buffer.byteLength(body) > maxBytes) throw new Error(`size: ${file}`);
+
+    if (Buffer.byteLength(body) > maxBytes) {
+      throw new Error(`size: ${file}`);
+    }
+
     return body;
   }
 
@@ -163,7 +217,11 @@ export class GameDataStore {
   ): Promise<GameDataManifest | null> {
     const folder = this.folder(name);
     const manifest = await this.manifestIn(folder);
-    if (manifest && (await this.isIntact(folder, manifest))) return manifest;
+
+    if (manifest && (await this.isIntact(folder, manifest))) {
+      return manifest;
+    }
+
     await fs.rm(folder, { recursive: true, force: true });
     return null;
   }
@@ -172,18 +230,32 @@ export class GameDataStore {
     folder: string,
     manifest: GameDataManifest,
   ): Promise<boolean> {
-    if (this.bundled && manifest.builtAt <= this.bundled.builtAt) return false;
-    for (const [file, { sha256 }] of Object.entries(manifest.files)) {
-      if (this.bundled?.files[file]?.sha256 === sha256) continue;
-      const body = await readText(path.join(folder, file));
-      if (body === null || contentHash(body) !== sha256) return false;
+    if (this.bundled && manifest.builtAt <= this.bundled.builtAt) {
+      return false;
     }
+
+    for (const [file, { sha256 }] of Object.entries(manifest.files)) {
+      if (this.bundled?.files[file]?.sha256 === sha256) {
+        continue;
+      }
+
+      const body = await readText(path.join(folder, file));
+
+      if (body === null || contentHash(body) !== sha256) {
+        return false;
+      }
+    }
+
     return true;
   }
 
   private async manifestIn(folder: string): Promise<GameDataManifest | null> {
     const text = await readText(path.join(folder, MANIFEST_FILE));
-    if (text === null) return null;
+
+    if (text === null) {
+      return null;
+    }
+
     try {
       return readManifest(JSON.parse(text));
     } catch {
@@ -208,7 +280,10 @@ const UNKNOWN: GameDataVersion = {
 };
 
 function version(manifest: GameDataManifest | null): GameDataVersion | null {
-  if (!manifest) return null;
+  if (!manifest) {
+    return null;
+  }
+
   const { game, export: exported, builtAt, changes } = manifest;
   return { game, export: exported, builtAt, changes };
 }

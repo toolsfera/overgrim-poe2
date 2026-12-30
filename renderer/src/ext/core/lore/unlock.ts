@@ -19,9 +19,9 @@ export const ALL_PROGRESS: LoreProgress = {
 function indexOf(areas: CampaignArea[], id: string): number {
   const lower = id.toLowerCase();
   return areas.findIndex(
-    (a) =>
-      a.id.toLowerCase() === lower ||
-      a.alias.some((x) => x.toLowerCase() === lower),
+    (area) =>
+      area.id.toLowerCase() === lower ||
+      area.alias.some((alia) => alia.toLowerCase() === lower),
   );
 }
 
@@ -30,7 +30,10 @@ export function progressAt(
   areas: CampaignArea[],
   areaId: string | undefined,
 ): LoreProgress {
-  if (!areaId) return NO_PROGRESS;
+  if (!areaId) {
+    return NO_PROGRESS;
+  }
+
   const index = indexOf(areas, areaId);
   return index < 0 ? NO_PROGRESS : { act: areas[index].act, index };
 }
@@ -41,8 +44,10 @@ export function progressThroughAct(
   act: number,
 ): LoreProgress {
   let index = -1;
-  areas.forEach((a, i) => {
-    if (a.act <= act) index = i;
+  areas.forEach((left, i) => {
+    if (left.act <= act) {
+      index = i;
+    }
   });
   return { act, index };
 }
@@ -53,13 +58,36 @@ export function furtherArea(
   current: string | undefined,
   next: string,
 ): string {
-  if (!current) return next;
+  if (!current) {
+    return next;
+  }
+
   return indexOf(areas, next) > indexOf(areas, current) ? next : current;
 }
 
 /** Dos dois progressos, o mais adiantado. */
-export function furtherProgress(a: LoreProgress, b: LoreProgress) {
-  return b.index > a.index ? b : a;
+export function furtherProgress(left: LoreProgress, right: LoreProgress) {
+  return right.index > left.index ? right : left;
+}
+
+/** Progresso aproximado pelo nível do personagem quando o log ainda não leu nenhuma área. */
+export function progressForLevel(
+  areas: CampaignArea[],
+  level: number,
+): LoreProgress {
+  if (level <= 0 || !areas.length) {
+    return NO_PROGRESS;
+  }
+
+  let index = -1;
+
+  for (let i = 0; i < areas.length; i++) {
+    if (areas[i].level > 0 && areas[i].level <= level) {
+      index = i;
+    }
+  }
+
+  return index < 0 ? NO_PROGRESS : { act: areas[index].act, index };
 }
 
 /** O ato 1 e a introdução estão sempre abertos: são o começo do jogo. */
@@ -73,7 +101,11 @@ export function isCharacterOpen(
   progress: LoreProgress,
 ): boolean {
   const index = character.area ? indexOf(areas, character.area) : -1;
-  if (index < 0) return isActOpen(character.act, progress);
+
+  if (index < 0) {
+    return isActOpen(character.act, progress);
+  }
+
   return progress.index >= index;
 }
 
@@ -84,8 +116,13 @@ export function charactersAt(
   areaId: string,
 ): LoreCharacter[] {
   const index = indexOf(areas, areaId);
-  if (index < 0) return [];
+
+  if (index < 0) {
+    return [];
+  }
+
   return characters.filter(
-    (c) => c.area !== undefined && indexOf(areas, c.area) === index,
+    (character) =>
+      character.area !== undefined && indexOf(areas, character.area) === index,
   );
 }

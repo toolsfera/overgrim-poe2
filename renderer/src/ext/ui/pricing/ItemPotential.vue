@@ -1,7 +1,7 @@
 <template>
   <section class="ext-potential" :data-level="potential.level">
     <h4 class="ext-potential__title">
-      <ExtIcon name="craft" />
+      <AppIcon name="craft" />
       {{ t(`quality.potential.level.${potential.level}`) }}
       <span class="ext-potential__open">{{
         t("quality.potential.open", { n: potential.open }, potential.open)
@@ -24,7 +24,7 @@
 </template>
 
 <script setup lang="ts">
-import ExtIcon from "../components/ExtIcon.vue";
+import AppIcon from "../components/ui/AppIcon.vue";
 import { computed } from "vue";
 import type { ItemPotential } from "../../core/crafting/potential";
 import { useExtI18n } from "../i18n";
@@ -42,12 +42,15 @@ const { modText } = useWorkshopSteps();
 const lines = computed(() => props.potential.added.map(modText));
 const summary = computed(() => {
   const { beats } = props.potential;
-  if (beats === undefined)
+
+  if (beats === undefined) {
     return t(
       props.potential.level === "low"
         ? "quality.potential.few"
         : "quality.potential.enough",
     );
+  }
+
   const name = props.equipped || t("quality.potential.current");
   return t(beats ? "quality.potential.beats" : "quality.potential.short", {
     name,
@@ -94,7 +97,7 @@ const summary = computed(() => {
 }
 .ext-potential ul {
   margin: 0;
-  padding-inline-start: 1.25rem;
+  padding-inline-start: var(--ext-space-5);
   list-style: disc;
 }
 .ext-potential .ext-potential__odds {

@@ -94,6 +94,8 @@ export interface DropEntry {
 
 export interface BaseType {
   name: string;
+  /** [ext] o nome no idioma dos dados, quando `name` mostra o inglês (shown-names.ts) */
+  localName?: string;
   refName: string;
   namespace: "DIVINATION_CARD" | "CAPTURED_BEAST" | "UNIQUE" | "ITEM" | "GEM";
   icon: string;

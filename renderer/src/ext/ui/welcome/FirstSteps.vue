@@ -3,7 +3,7 @@
     <header>
       <h2>{{ t("first_steps.title") }}</h2>
       <span>{{ t("first_steps.progress", [done]) }}</span>
-      <ExtButton
+      <AppButton
         variant="ghost"
         :label="t('first_steps.hide')"
         @click="hideFirstSteps"
@@ -24,14 +24,16 @@
             <kbd v-if="row.id === 'price'">{{ priceKey() }}</kbd></span
           >
         </div>
-        <ExtIcon v-if="row.done" name="check" />
-        <ExtButton
+        <AppIcon v-if="row.done" name="check" />
+        <AppButton
           v-else-if="row.id === 'log'"
+          :variant="row.next ? 'primary' : 'default'"
           :label="t('first_steps.turn_on')"
           @click="turnLogOn"
         />
-        <ExtButton
+        <AppButton
           v-else-if="OPENS[row.id]"
+          :variant="row.next ? 'primary' : 'default'"
           :label="t('first_steps.open')"
           @click="openWidget?.(OPENS[row.id]!)"
         />
@@ -46,18 +48,18 @@ export default { name: "ExtFirstSteps" };
 
 <script setup lang="ts">
 import { computed, inject, onBeforeUnmount, ref, watch } from "vue";
-import { AppConfig, pushHostConfig, saveConfig } from "@/web/Config";
-import type { WidgetManager } from "@/web/overlay/interfaces";
+import type { WidgetManager } from "../../adapters/ee2/overlay";
 import {
   boxesOverlap,
   type FirstStep,
 } from "../../core/onboarding/first-steps";
-import { ExtButton, ExtIcon } from "../components";
+import { AppButton, AppIcon } from "../components";
 import { stepReady } from "../build-checker/stage-step-store";
 import { useOpenWidget } from "../composables/use-open-widget";
 import { overlayOpenedByHotkey, stripBox } from "../dock/dock-store";
 import { useMenuStrip } from "../dock/use-menu-strip";
 import { widgetImage } from "../dock/widget-icons";
+import { turnLogOn } from "../missing/game-log";
 import { movingHud, onlyFixed } from "../hud/hud-mode";
 import { useExtI18n } from "../i18n";
 import { priceKey } from "../tour/price-key";
@@ -94,20 +96,15 @@ const visible = computed(
     // O aviso da build usa o mesmo lugar e é mais urgente.
     !stepReady.value &&
     !wm.widgets.value.some(
-      (w) => w.wmZorder === "exclusive" && w.wmWants === "show",
+      (widget) => widget.wmZorder === "exclusive" && widget.wmWants === "show",
     ),
 );
 // Terminou: mostra tudo marcado enquanto o overlay está aberto e não volta mais.
 watch(overlayOpenedByHotkey, (open) => {
-  if (!open && firstStepsOn.value && done.value === firstSteps.value.length)
+  if (!open && firstStepsOn.value && done.value === firstSteps.value.length) {
     hideFirstSteps();
+  }
 });
-
-function turnLogOn() {
-  AppConfig().readClientLog = true;
-  saveConfig();
-  pushHostConfig();
-}
 
 const strip = useMenuStrip(visible);
 const overlapsWidget = ref(false);
@@ -122,6 +119,7 @@ const place = computed(() => ({
 const card = ref<HTMLElement | null>(null);
 let floatingWidgets: Element[] = [];
 let mine: typeof stripBox.value = null;
+
 function publish() {
   const box = card.value?.getBoundingClientRect();
   overlapsWidget.value =
@@ -131,27 +129,38 @@ function publish() {
         getComputedStyle(widget).visibility !== "hidden" &&
         boxesOverlap(box, widget.getBoundingClientRect()),
     );
-  if (box && !overlapsWidget.value) stripBox.value = mine = box;
-  else {
-    if (stripBox.value === mine) stripBox.value = null;
+
+  if (box && !overlapsWidget.value) {
+    stripBox.value = mine = box;
+  } else {
+    if (stripBox.value === mine) {
+      stripBox.value = null;
+    }
+
     mine = null;
   }
 }
+
 const sizes = new ResizeObserver(publish);
 const positions = new MutationObserver(publish);
 watch(
-  () => [card.value, ...wm.widgets.value.map((w) => w.wmWants)],
+  () => [card.value, ...wm.widgets.value.map((widget) => widget.wmWants)],
   () => {
     sizes.disconnect();
     positions.disconnect();
     floatingWidgets = card.value
       ? [...document.querySelectorAll("[data-wm-widget]")]
       : [];
-    if (card.value) sizes.observe(card.value);
+
+    if (card.value) {
+      sizes.observe(card.value);
+    }
+
     for (const widget of floatingWidgets) {
       sizes.observe(widget);
       positions.observe(widget, { attributeFilter: ["style", "class"] });
     }
+
     publish();
   },
   { flush: "post" },
@@ -160,7 +169,10 @@ watch(strip, publish, { flush: "post" });
 onBeforeUnmount(() => {
   sizes.disconnect();
   positions.disconnect();
-  if (stripBox.value === mine) stripBox.value = null;
+
+  if (stripBox.value === mine) {
+    stripBox.value = null;
+  }
 });
 </script>
 
@@ -170,8 +182,8 @@ onBeforeUnmount(() => {
   z-index: 900;
   box-sizing: border-box;
   max-width: 62rem;
-  padding: var(--ext-space-3) var(--ext-space-4);
-  border: 1px solid var(--ext-bronze);
+  padding: var(--ext-pad-part);
+  border: 1px solid var(--ext-edge);
   border-radius: var(--ext-radius);
   background: var(--ext-panel-surface);
   color: var(--ext-ink);
@@ -181,7 +193,7 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: baseline;
   gap: var(--ext-space-3);
-  margin-bottom: var(--ext-space-3);
+  margin-bottom: var(--ext-space-4);
 }
 .ext-first h2 {
   margin: 0;
@@ -194,7 +206,7 @@ onBeforeUnmount(() => {
 .ext-first ul {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-  gap: var(--ext-space-2);
+  gap: var(--ext-space-3);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -203,18 +215,34 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   gap: var(--ext-space-3);
-  padding: var(--ext-pad-row);
-  border: 1px solid var(--ext-line);
+  padding: var(--ext-space-3) var(--ext-space-4);
   border-radius: var(--ext-radius);
-  background: var(--ext-well);
+  background: var(--ext-surface);
+}
+/* O próximo passo usa o mesmo fundo do "faça agora" das janelas. */
+.ext-first [data-next] {
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--ext-bronze) 30%, transparent),
+      transparent 85%
+    ),
+    var(--ext-surface);
+}
+.ext-first [data-done] > :is(img, div) {
+  opacity: 0.55;
+}
+.ext-first li > .ext-icon {
+  color: var(--ext-verdict-run);
 }
 .ext-first li > img {
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.5rem;
+  height: 2.5rem;
 }
 .ext-first li > div {
   display: grid;
   flex: 1;
+  gap: var(--ext-space-1);
   min-width: 0;
   line-height: 1.4;
 }
@@ -229,24 +257,8 @@ onBeforeUnmount(() => {
   border: 1px solid var(--ext-field-line);
   border-radius: var(--ext-radius);
   background: var(--ext-field);
-  color: var(--ext-gold);
+  color: var(--ext-ink);
   font-family: var(--ext-font-body);
   white-space: nowrap;
-}
-.ext-first li[data-next] {
-  border-color: transparent;
-  background: color-mix(
-    in srgb,
-    var(--ext-verdict-caution) 16%,
-    var(--ext-panel)
-  );
-}
-.ext-first li[data-done] {
-  opacity: var(--ext-dim);
-}
-.ext-first li > .ext-icon {
-  flex: none;
-  color: var(--ext-verdict-run);
-  font-size: 1.25rem;
 }
 </style>

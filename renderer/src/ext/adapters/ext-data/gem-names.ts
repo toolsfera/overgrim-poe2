@@ -7,8 +7,8 @@ async function table(url: string): Promise<Names> {
   try {
     const res = await fetch(url);
     return res.ok ? ((await res.json()) as Names) : {};
-  } catch (e) {
-    console.warn("gem names", e);
+  } catch (error) {
+    console.warn("gem names", error);
     return {};
   }
 }

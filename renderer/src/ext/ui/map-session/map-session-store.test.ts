@@ -23,11 +23,11 @@ it("conta a morte do personagem sem precisar subir de nível antes", async () =>
   await vi.waitFor(() =>
     expect(mapSessions.value.active?.character).toBe("Eu"),
   );
-  const ts = Date.now() + 1000;
+  const value = Date.now() + 1000;
   const death = (charName: string, ms: number): ClientLogEvent => ({
     type: "player-death",
     charName,
-    ts: ts + ms,
+    ts: value + ms,
     ms,
   });
   trackSessionLog(death("Outro", 1));

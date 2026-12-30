@@ -2,15 +2,17 @@
   <div class="ext-theme ext-side">
     <MapCheck v-if="isWaystone(item) && maps" :item="item" :config="maps" />
     <template v-else>
-      <section class="ext-side__cell ext-side__cell--build">
-        <ColumnTitle id="build" inset>
-          <PobActions
-            v-if="selectedBuild"
-            small
-            :busy="buildBusy"
-            @refresh="buildRefreshTick++"
-          />
-          <ExtBadge
+      <section class="ext-side__pane ext-side__pane--build">
+        <ColumnTitle id="build">
+          <div v-if="selectedBuild" class="ext-side__utility">
+            <PobActions
+              small
+              secondary
+              :busy="buildBusy"
+              @refresh="refreshBuildFromItem"
+            />
+          </div>
+          <AppBadge
             v-else-if="guide"
             tone="gold"
             icon="check"
@@ -21,18 +23,15 @@
             "
           />
         </ColumnTitle>
-        <ChargedItemReview
-          v-if="isChargedItem(item) && !item.isUnidentified"
-          :item="item"
-        />
-        <ItemQuality v-else :item="item" embedded :open-compare="!hasSteps" />
+        <div class="ext-side__body">
+          <ChargedItemReview
+            v-if="isChargedItem(item) && !item.isUnidentified"
+            :item="item"
+          />
+          <ItemQuality v-else :item="item" embedded />
+        </div>
       </section>
-      <section
-        class="ext-side__cell ext-side__cell--craft"
-        :class="{ 'ext-side__cell--half': hasSteps }"
-      >
-        <CraftLogPanel embedded />
-      </section>
+      <CraftLogPanel embedded class="ext-side__pane--craft" />
     </template>
   </div>
 </template>
@@ -40,18 +39,19 @@
 <script setup lang="ts">
 import { computed, inject } from "vue";
 import type { ParsedItem } from "@/parser";
-import type { ItemCheckWidget } from "@/web/item-check/widget";
-import MapCheck from "@/web/map-check/MapCheck.vue";
-import type { WidgetManager } from "@/web/overlay/interfaces";
+import type {
+  ItemCheckWidget,
+  WidgetManager,
+} from "../../adapters/ee2/overlay";
+import MapCheck from "../../adapters/ee2/MapCheck";
 import { isChargedItem } from "../../adapters/ee2-item/charged-item";
-import { craftHistory, openCraftId } from "../craft-log/craft-log-store";
-import { ExtBadge } from "../components";
+import { AppBadge } from "../components";
 import { useExtI18n } from "../i18n";
 import { useModGuide } from "../build-checker/mod-guide";
 import PobActions from "../build-checker/PobActions.vue";
 import {
   buildBusy,
-  buildRefreshTick,
+  refreshSelectedBuild,
   selectedBuild,
 } from "../build-checker/selected-build";
 import CraftLogPanel from "../craft-log/CraftLogPanel.vue";
@@ -61,26 +61,26 @@ import ItemQuality from "./ItemQuality.vue";
 import { isWaystone } from "./use-item-views";
 
 /**
- * Ao lado do preço, cada quadro com uma pergunta: serve para a build (em cima) e vale
- * gastar mais um orbe (embaixo). Nome, valor e atalhos ficam só na janela de preço.
+ * Ao lado do preço, dois quadros: o item serve para a build (em cima, com ao menos 60% da altura) e
+ * vale gastar mais um orbe (preso embaixo da tela, só do tamanho que precisar).
+ * Nome, valor e atalhos ficam só na janela de preço.
  */
 defineProps<{ item: ParsedItem }>();
 const { t } = useExtI18n();
+
+function refreshBuildFromItem() {
+  refreshSelectedBuild().catch(() => undefined);
+}
+
 /** Sem build, o guia ou modelo que marca os mods. */
 const { guide } = useModGuide(() => undefined);
 const wm = inject<WidgetManager>("wm")!;
 const maps = computed(
   () =>
     (
-      wm.widgets.value.find((w) => w.wmType === "item-check") as
+      wm.widgets.value.find((widget) => widget.wmType === "item-check") as
         ItemCheckWidget | undefined
     )?.maps,
-);
-/** Sem passos ainda, só cabe o conselho do orbe: o quadro fica pequeno. */
-const hasSteps = computed(
-  () =>
-    (craftHistory.value.find((h) => h.id === openCraftId.value)?.steps.length ??
-      0) > 1,
 );
 </script>
 
@@ -88,27 +88,37 @@ const hasSteps = computed(
 .ext-side {
   display: flex;
   flex-direction: column;
-  height: 100%;
-  border-inline: 1px solid var(--ext-line);
-  background: var(--ext-panel-surface);
+  gap: var(--ext-space-3);
+  min-height: 0;
+  background: var(--ext-bg);
   color: var(--ext-ink);
   font-family: var(--ext-font-body);
 }
-.ext-side__cell {
-  overflow-y: auto;
-  padding: var(--ext-space-3);
-}
-/* Ocupa o que o quadro de baixo deixar; assim a coluna vai até o fim da tela. */
-.ext-side__cell--build {
-  flex: 1 1 0;
+.ext-side__pane {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
   min-height: 0;
+  background: var(--ext-panel-surface);
 }
-.ext-side__cell--craft {
+.ext-side__body {
+  flex: 0 1 auto;
+  min-height: 0;
+  padding: var(--ext-space-4);
+  overflow-y: auto;
+}
+.ext-side__pane--craft {
   flex: none;
-  max-height: 50%;
-  border-top: 1px solid var(--ext-bronze);
+  max-height: calc(var(--ext-side-room, 90vh) * 0.4);
 }
-.ext-side__cell--half {
-  flex-basis: 50%;
+.ext-side__utility :deep(button) {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ext-muted);
+}
+.ext-side__utility :deep(button:hover) {
+  background: var(--ext-hover);
+  color: var(--ext-gold);
 }
 </style>

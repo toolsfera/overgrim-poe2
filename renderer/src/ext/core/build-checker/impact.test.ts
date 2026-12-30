@@ -86,9 +86,9 @@ describe("mods para medir", () => {
     const probes = modProbes(data, 100);
     expect(probes.length).toBeGreaterThan(80);
     expect(probes.length).toBeLessThan(600);
-    expect(probes.every((p) => p.lines.every((l) => !/\(\d/.test(l)))).toBe(
-      true,
-    );
+    expect(
+      probes.every((probe) => probe.lines.every((line) => !/\(\d/.test(line))),
+    ).toBe(true);
   });
 });
 
@@ -102,9 +102,9 @@ describe("leitura dos mods", () => {
       false,
       { damage: -3, life: 0 },
     ]);
-    expect(report.damage.map((r) => r.key)).toEqual(["b", "a", "e"]);
-    expect(report.life.map((r) => r.key)).toEqual(["b"]);
-    expect(report.nothing.map((r) => r.key)).toEqual(["c"]);
+    expect(report.damage.map((row) => row.key)).toEqual(["b", "a", "e"]);
+    expect(report.life.map((row) => row.key)).toEqual(["b"]);
+    expect(report.nothing.map((row) => row.key)).toEqual(["c"]);
     expect(report.unread).toBe(1);
   });
 });
@@ -126,7 +126,7 @@ describe("habilidades e reforços", () => {
       skill({ name: "fraca", damage: 10 }),
       skill({ name: "forte", damage: 90 }),
     ];
-    expect(sortSkills(list).map((s) => s.name)).toEqual([
+    expect(sortSkills(list).map((skill) => skill.name)).toEqual([
       "forte",
       "fraca",
       "oferenda",
@@ -181,7 +181,7 @@ describe("habilidades e reforços", () => {
       maxTier: 5,
       uncuttable: true,
     });
-    expect(all.better.map((r) => r.gain)).toEqual([90, 70, 40, 0]);
+    expect(all.better.map((row) => row.gain)).toEqual([90, 70, 40, 0]);
   });
 
   it("o reforço do guia aparece mesmo acima do nível de gema", () => {
@@ -190,7 +190,7 @@ describe("habilidades e reforços", () => {
       uncuttable: false,
       guide: new Set(["Meat Shield II"]),
     });
-    expect(report.better.map((r) => r.name)).toEqual(["Meat Shield II"]);
+    expect(report.better.map((row) => row.name)).toEqual(["Meat Shield II"]);
     expect([report.above, report.worse]).toEqual([0, 0]);
   });
 });

@@ -4,7 +4,7 @@
     :class="{ 'ext-lf-tier--disabled': tier.disabled && !tier.visible }"
   >
     <div class="ext-lf-tier__head">
-      <ExtCheckbox
+      <AppCheckbox
         class="ext-lf-tier__check"
         :title="
           tier.disabled
@@ -41,7 +41,7 @@
         :aria-label="t('loot_filter_tabs.tier.reset')"
         @click="reset"
       >
-        <ExtIcon name="undo" />
+        <AppIcon name="undo" />
       </button>
       <button
         type="button"
@@ -56,7 +56,7 @@
         :aria-pressed="editing"
         @click="editing = !editing"
       >
-        <ExtIcon name="palette" />
+        <AppIcon name="palette" />
       </button>
       <button
         v-if="tier.bases.length"
@@ -71,7 +71,7 @@
         :aria-expanded="open"
         @click="open = !open"
       >
-        <ExtIcon name="chevron-down" class="ext-chevron" />
+        <AppIcon name="chevron-down" class="ext-chevron" />
       </button>
     </div>
 
@@ -99,7 +99,7 @@
           aria-hidden="true"
         ></span>
         <span class="ext-lf-tier__base">{{ localizedBaseName(base) }}</span>
-        <ExtSelect
+        <AppSelect
           v-if="targets.length"
           class="ext-lf-tier__move"
           :title="
@@ -118,7 +118,7 @@
           <option v-for="s in targets" :key="s.key" :value="s.key">
             {{ optionText(s) }}
           </option>
-        </ExtSelect>
+        </AppSelect>
       </li>
     </ul>
   </div>
@@ -141,7 +141,7 @@ import {
   resetTier,
   setTierOverride,
 } from "./loot-filter-store";
-import { ExtCheckbox, ExtIcon, ExtSelect } from "../components";
+import { AppCheckbox, AppIcon, AppSelect } from "../components";
 
 const props = defineProps<{
   tier: CatalogTier;
@@ -164,21 +164,27 @@ const label = computed(() => labelOf(props.tier, props.wanted));
 const code = computed(() =>
   t("loot_filter_tabs.tier.code", [`${blockType.value} | ${props.tier.tier}`]),
 );
+
 function optionText(tier: CatalogTier): string {
   const { sample, text } = labelOf(tier);
   return `${sample}: ${text}`;
 }
+
 /** Outra linha do mesmo grupo diz a mesma coisa: o código desempata. */
 const ambiguous = computed(() =>
   props.siblings.some(
-    (s) => s.key !== props.tier.key && optionText(s) === optionText(props.tier),
+    (sibling) =>
+      sibling.key !== props.tier.key &&
+      optionText(sibling) === optionText(props.tier),
   ),
 );
 
 /** Tiers de destino de uma base: irmãos com lista exata de bases. */
 const targets = computed(() =>
   props.tier.movable
-    ? props.siblings.filter((s) => s.key !== props.tier.key && s.movable)
+    ? props.siblings.filter(
+        (sibling) => sibling.key !== props.tier.key && sibling.movable,
+      )
     : [],
 );
 
@@ -186,7 +192,7 @@ const changed = computed(
   () =>
     props.tier.key in overrides.value.tiers ||
     overrides.value.moves.some(
-      (m) => m.from === props.tier.key || m.to === props.tier.key,
+      (move) => move.from === props.tier.key || move.to === props.tier.key,
     ),
 );
 
@@ -200,11 +206,14 @@ function onVisible(visible: boolean) {
   });
 }
 
-function onMove(base: string, e: Event) {
-  const select = e.target as HTMLSelectElement;
+function onMove(base: string, event: Event) {
+  const select = event.target as HTMLSelectElement;
   const to = select.value;
   select.value = "";
-  if (to) moveBase(base, props.tier.key, to);
+
+  if (to) {
+    moveBase(base, props.tier.key, to);
+  }
 }
 
 function reset() {
@@ -214,7 +223,12 @@ function reset() {
 
 <style scoped>
 .ext-lf-tier {
+  container-type: inline-size;
   padding: var(--ext-space-2);
+  border-radius: var(--ext-radius);
+}
+.ext-lf-tier:nth-child(odd) {
+  background: color-mix(in srgb, var(--ext-ink) 3%, transparent);
 }
 .ext-lf-tier--disabled .ext-lf-tier__rule {
   color: var(--ext-dim);
@@ -222,7 +236,7 @@ function reset() {
 .ext-lf-tier__head {
   display: flex;
   align-items: center;
-  gap: var(--ext-space-2);
+  gap: var(--ext-space-3);
 }
 .ext-lf-tier__check {
   display: inline-flex;
@@ -240,6 +254,34 @@ function reset() {
 .ext-lf-tier__rule small {
   color: var(--ext-muted);
 }
+/* Estreita, a regra desce: o nome do item não encurta para ela caber. */
+@container (max-width: 40rem) {
+  .ext-lf-tier__head {
+    flex-wrap: wrap;
+  }
+  .ext-lf-tier__head > .ext-lf-tier__preview {
+    flex: 1 1 60%;
+  }
+  .ext-lf-tier__head > .ext-lf-tier__rule {
+    flex: 1 0 100%;
+    order: 1;
+    --check: 1.25rem;
+    padding-inline-start: calc(var(--check) + var(--ext-space-3));
+    color: var(--ext-muted);
+  }
+}
+@container (max-width: 28rem) {
+  .ext-lf-tier__head > .ext-lf-tier__preview {
+    flex: 1 0 100%;
+    order: 1;
+  }
+  .ext-lf-tier__head > .ext-lf-tier__check {
+    margin-inline-end: auto;
+  }
+  .ext-lf-tier__head > .ext-lf-tier__rule {
+    padding: 0;
+  }
+}
 .ext-lf-tier__changed {
   flex: none;
   color: var(--ext-verdict-caution);
@@ -255,7 +297,7 @@ function reset() {
   border-radius: var(--ext-radius);
   color: var(--ext-muted);
   cursor: pointer;
-  padding: 0.125rem var(--ext-space-2);
+  padding: var(--ext-space-1) var(--ext-space-2);
 }
 .ext-lf-tier__btn:hover,
 .ext-lf-tier__btn--on {
@@ -274,7 +316,7 @@ function reset() {
   display: inline-flex;
   align-items: center;
   gap: var(--ext-space-2);
-  padding: 2px var(--ext-space-2);
+  padding: 0 var(--ext-space-2);
   background: var(--ext-panel-raised);
   border: 1px solid var(--ext-line);
   border-radius: var(--ext-radius);

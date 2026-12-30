@@ -22,7 +22,7 @@
         class="ext-ai-cards__card"
         :data-kind="card.kind"
       >
-        <ExtIcon
+        <AppIcon
           :name="card.kind === 'risk' ? 'warning' : 'tip'"
           class="ext-ai-cards__icon"
           :title="t(`context_ai.kinds.${card.kind}`)"
@@ -35,7 +35,7 @@
 </template>
 
 <script setup lang="ts">
-import ExtIcon from "../components/ExtIcon.vue";
+import AppIcon from "../components/ui/AppIcon.vue";
 import { computed, defineComponent, h, type PropType } from "vue";
 import type { AiCard, StructuredAnswer } from "../../core/ai/structured-answer";
 import { useExtI18n } from "../i18n";
@@ -43,22 +43,22 @@ import { useExtI18n } from "../i18n";
 const props = defineProps<{ answer: StructuredAnswer }>();
 const { t } = useExtI18n();
 const steps = computed(() =>
-  props.answer.cards.filter((c) => c.kind === "step"),
+  props.answer.cards.filter((card) => card.kind === "step"),
 );
 const others = computed(() =>
-  props.answer.cards.filter((c) => c.kind !== "step"),
+  props.answer.cards.filter((card) => card.kind !== "step"),
 );
 
 const AiCardBody = defineComponent({
   props: { card: { type: Object as PropType<AiCard>, required: true } },
-  setup(p) {
+  setup(required) {
     return () =>
       h("div", { class: "ext-ai-cards__body" }, [
-        p.card.title ? h("strong", p.card.title) : null,
-        p.card.item
-          ? h("span", { class: "ext-ai-cards__item" }, p.card.item)
+        required.card.title ? h("strong", required.card.title) : null,
+        required.card.item
+          ? h("span", { class: "ext-ai-cards__item" }, required.card.item)
           : null,
-        p.card.detail ? h("p", p.card.detail) : null,
+        required.card.detail ? h("p", required.card.detail) : null,
       ]);
   },
 });
@@ -93,21 +93,25 @@ const AiCardBody = defineComponent({
   background: var(--ext-well);
 }
 .ext-ai-cards__card[data-kind="risk"] {
-  border-color: var(--ext-verdict-skip);
+  background: color-mix(
+    in srgb,
+    oklch(from var(--ext-verdict-skip) var(--ext-tint)) 12%,
+    var(--ext-well)
+  );
 }
 .ext-ai-cards__number {
   display: grid;
   place-items: center;
   width: 1.5rem;
   height: 1.5rem;
-  border: 1px solid var(--ext-bronze);
+  border: 1px solid var(--ext-edge);
   border-radius: 50%;
   color: var(--ext-gold);
   font-family: var(--ext-font-display);
   font-size: 0.8125rem;
 }
 .ext-ai-cards__icon {
-  padding-top: 0.2rem;
+  padding-top: var(--ext-space-1);
   color: var(--ext-muted);
   text-align: center;
 }
