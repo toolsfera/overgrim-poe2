@@ -1,26 +1,9 @@
 {
  "schema": 1,
  "game": "1.0.1",
- "export": "1.0.1.2.2",
- "builtAt": "2026-12-27T22:33:59.848Z",
- "changes": [
-  {
-   "pt": "Anéis e amuletos: novos tiers de dano",
-   "en": "Rings and amulets: new damage tiers"
-  },
-  {
-   "pt": "Novos itens: Ídolo do Morcego e amuletos enriquecidos",
-   "en": "New items: Bat Idol and enriched amulets"
-  },
-  {
-   "pt": "Gemas de armadilha e veneno revistas, com duas novas",
-   "en": "Trap and poison gems reviewed, with two new ones"
-  },
-  {
-   "pt": "Árvore de passivas atualizada",
-   "en": "Passive tree updated"
-  }
- ],
+ "export": "1.0.1.2.3",
+ "builtAt": "2026-12-31T17:14:21.097Z",
+ "changes": [],
  "files": {
   "about/sources.json": {
    "sha256": "78e9de70ff064a1b464c3913dbcc35c9b09eb0191cc511ad6791216c37bee7be",
@@ -87,7 +70,7 @@
    "size": 11267
   },
   "reference/bases.json": {
-   "sha256": "533b43045a8cf7554d6da33848e45b7e49a3ea030d962a6e60e07154d583ead4",
+   "sha256": "7cb9fe027db07c30b63c162495f4c0ba2812ac25d9ca1a6e5dab464f5d86083e",
    "size": 257169
   },
   "reference/crafting-bases.json": {
