@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "collectedAt": "2027-01-02T06:48:13.541Z",
+  "checkedAt": "2027-01-02T06:48:12.487Z",
+  "versions": [
+    {
+      "id": "data",
+      "label": "Dados do app",
+      "ours": "1.0.1",
+      "latest": "1.0.1",
+      "state": "behind"
+    },
+    {
+      "id": "upstream",
+      "label": "Exiled Exchange 2",
+      "ours": "1.0.104",
+      "latest": "1.0.106",
+      "state": "behind",
+      "note": "2 atrás"
+    }
+  ],
+  "notices": [
+    {
+      "id": "patch",
+      "level": "urgent",
+      "title": "Saiu a 1.0.1 e os dados do app são da 1.0.1.",
+      "text": "Refaça os dados e reveja os textos de Endgame e Mecânicas da liga.",
+      "ask": "/atualizar-patch"
+    },
+    {
+      "id": "upstream",
+      "level": "attention",
+      "title": "O Exiled Exchange 2 está 2 versões à frente.",
+      "text": "Item novo pode aparecer sem nome ou não ser reconhecido no preço até juntar.",
+      "ask": "Junte ao nosso app as versões 1.0.105, 1.0.106 do Exiled Exchange 2 (o nosso saiu da 1.0.104). Antes de juntar, diga o que mudou em cada uma. Mantenha os ganchos [ext], rode os testes e não faça push."
+    }
+  ],
+  "specs": []
+}
